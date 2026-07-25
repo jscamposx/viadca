@@ -5,7 +5,7 @@ import { useGSAP } from "@gsap/react";
 import { ArrowUpRight, Check } from "lucide-react";
 import defaultVideo from "/videos/destinations-hero.mp4";
 
-const heroVideo1 = "/videos/video1.webm";
+const heroVideo1 = "/videos/video1.1.mp4";
 const heroVideo2 = "/videos/video2.webm";
 const heroVideo3 = "/videos/video3.webm";
 import { useContactActions } from "../../../hooks/useContactActions";
