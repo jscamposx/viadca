@@ -8,6 +8,7 @@ import {
   useCallback,
 } from "react";
 import Notification from "../components/Notification";
+import { cn } from "../../../shared/utils/cn";
 
 const NotificationContext = createContext();
 
@@ -138,23 +139,25 @@ const AdminLayout = () => {
 
   return (
     <NotificationProvider>
-      <div className="min-h-screen bg-gray-100">
+      <div className="min-h-screen bg-window">
         {/* Solo ocultar AdminNav en móviles cuando estemos en páginas de formulario */}
         {!shouldHideNav && (
           <AdminNav isOpen={isSidebarOpen} setIsOpen={setSidebarOpen} />
         )}
+        {/*
+          Los márgenes siguen los mismos breakpoints que AdminNav (headerbar
+          en móvil, sidebar desde lg), en vez del isMobile por JS que tenía
+          antes: así el layout no depende de un listener de resize.
+        */}
         <main
-          className={`transition-[margin-left] duration-300 ease-in-out ${
-            shouldHideNav
-              ? "" // Sin margen cuando la navbar está oculta (solo móviles)
-              : isMobile
-                ? "pt-16"
-                : isSidebarOpen
-                  ? "ml-64"
-                  : "ml-20"
-          }`}
+          id="main-content"
+          className={cn(
+            "transition-[margin-left] duration-300 ease-in-out",
+            !shouldHideNav && "pt-14 lg:pt-0",
+            !shouldHideNav && (isSidebarOpen ? "lg:ml-64" : "lg:ml-20"),
+          )}
         >
-          <div className="bg-white">
+          <div className="min-h-screen bg-view">
             <Outlet />
           </div>
         </main>
