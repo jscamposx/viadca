@@ -19,8 +19,10 @@ import {
 import { FaWhatsapp, FaCookieBite } from "react-icons/fa";
 import { ROUTES } from "../../../app/routes";
 import LegalSection from "../components/LegalSection";
+import { usePageSeo } from "../../../app/usePageSeo";
 
 const PrivacyPage = () => {
+  usePageSeo(ROUTES.privacy);
   const lastUpdate = "Agosto 2025";
   const { openWhatsApp, getPhoneHref, onPhoneClick, ToastPortal } =
     useContactActions();

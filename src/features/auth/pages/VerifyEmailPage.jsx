@@ -13,8 +13,10 @@ import {
   FiShield,
 } from "react-icons/fi";
 import { ROUTES } from "../../../app/routes";
+import { usePageSeo } from "../../../app/usePageSeo";
 
 const VerifyEmailPage = () => {
+  usePageSeo(ROUTES.verifyEmail);
   const [searchParams] = useSearchParams();
   const { verifyEmail } = useAuth();
 

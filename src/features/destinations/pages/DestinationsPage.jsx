@@ -19,8 +19,10 @@ import Footer from "../../../shared/components/layout/Footer";
 import { useContactInfo } from "../../../hooks/useContactInfo";
 import { useAuth } from "../../../contexts/AuthContext";
 import { ROUTES } from "../../../app/routes";
+import { usePageSeo } from "../../../app/usePageSeo";
 
 const PackageCard = ({ paquete }) => {
+  usePageSeo(ROUTES.packages);
   const img =
     paquete?.primera_imagen ||
     "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80&auto=format&fit=crop";

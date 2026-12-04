@@ -13,8 +13,10 @@ import {
   FiArrowLeft,
 } from "react-icons/fi";
 import { ROUTES } from "../../../app/routes";
+import { usePageSeo } from "../../../app/usePageSeo";
 
 const ResetPasswordPage = () => {
+  usePageSeo(ROUTES.resetPassword);
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const { resetPassword } = useAuth();

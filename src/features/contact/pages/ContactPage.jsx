@@ -8,9 +8,12 @@ import ContactHero from "../components/ContactHero";
 import ContactHours from "../components/ContactHours";
 import ContactMap from "../components/ContactMap";
 import ContactSocials from "../components/ContactSocials";
+import { usePageSeo } from "../../../app/usePageSeo";
+import { ROUTES } from "../../../app/routes";
 
 /** Solo ensambla: los datos salen de useContactChannels (regla 1.4). */
 const ContactPage = () => {
+  usePageSeo(ROUTES.contact);
   const {
     contactInfo,
     canales,

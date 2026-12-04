@@ -17,8 +17,10 @@ import {
   FiChevronRight,
 } from "react-icons/fi";
 import { ROUTES } from "../../../app/routes";
+import { usePageSeo } from "../../../app/usePageSeo";
 
 const PendingApprovalPage = () => {
+  usePageSeo(ROUTES.pendingApproval);
   const { user, logout, updateProfile } = useAuth();
   const navigate = useNavigate();
 

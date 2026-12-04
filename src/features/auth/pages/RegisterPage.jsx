@@ -15,8 +15,10 @@ import {
   FiShield,
 } from "react-icons/fi";
 import { ROUTES } from "../../../app/routes";
+import { usePageSeo } from "../../../app/usePageSeo";
 
 const RegisterPage = () => {
+  usePageSeo(ROUTES.register);
   const navigate = useNavigate();
   const location = useLocation();
   const { register, login } = useAuth();

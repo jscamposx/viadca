@@ -13,8 +13,10 @@ import {
   FiCheckCircle,
 } from "react-icons/fi";
 import { ROUTES } from "../../../app/routes";
+import { usePageSeo } from "../../../app/usePageSeo";
 
 const LoginPage = () => {
+  usePageSeo(ROUTES.login);
   const navigate = useNavigate();
   const location = useLocation();
   const { login, user } = useAuth();

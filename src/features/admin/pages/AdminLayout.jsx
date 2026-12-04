@@ -9,6 +9,8 @@ import {
 } from "react";
 import Notification from "../components/Notification";
 import { cn } from "../../../shared/utils/cn";
+import { useSEO } from "../../../hooks/useSEO";
+import { ADMIN_SEO } from "../../../app/seo";
 
 const NotificationContext = createContext();
 
@@ -102,6 +104,8 @@ const NotificationProvider = ({ children }) => {
 };
 
 const AdminLayout = () => {
+  // Una sola llamada cubre las 11 páginas del panel: ninguna debe indexarse.
+  useSEO(ADMIN_SEO);
   const location = useLocation();
   const [isMobile, setIsMobile] = useState(() => {
     if (typeof window !== "undefined") {

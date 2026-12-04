@@ -1,5 +1,8 @@
 import fs from "fs";
 import path from "path";
+// La lista sale de routes.js para que no pueda desincronizarse del router:
+// antes publicaba /destinos y /aviso-privacidad, dos rutas que no existian.
+import { SITEMAP_ROUTES } from "../src/app/routes.js";
 
 /**
  * Script para generar sitemap.xml dinámico con paquetes
@@ -29,15 +32,19 @@ function formatDate(date) {
 }
 
 function generateSitemap(packages = []) {
-  const staticUrls = [
-    { loc: "", priority: "1.0", changefreq: "daily" },
-    { loc: "/paquetes", priority: "0.9", changefreq: "daily" },
-    { loc: "/preguntas-frecuentes", priority: "0.7", changefreq: "weekly" },
-    { loc: "/contacto", priority: "0.6", changefreq: "monthly" },
-    { loc: "/privacidad", priority: "0.3", changefreq: "yearly" },
-    { loc: "/terminos", priority: "0.3", changefreq: "yearly" },
-    { loc: "/cookies", priority: "0.3", changefreq: "yearly" },
-  ];
+  // Prioridad por profundidad: la home manda, el listado va detras y lo
+  // legal cierra. Las rutas vienen de SITEMAP_ROUTES, que solo incluye
+  // paginas publicas e indexables.
+  const PRIORIDAD = {
+    "/": { priority: "1.0", changefreq: "daily" },
+    "/paquetes": { priority: "0.9", changefreq: "daily" },
+    "/preguntas-frecuentes": { priority: "0.7", changefreq: "weekly" },
+    "/contacto": { priority: "0.6", changefreq: "monthly" },
+  };
+  const staticUrls = SITEMAP_ROUTES.map((ruta) => ({
+    loc: ruta === "/" ? "" : ruta,
+    ...(PRIORIDAD[ruta] ?? { priority: "0.3", changefreq: "yearly" }),
+  }));
 
   const urls = [
     // Static pages

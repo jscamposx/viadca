@@ -18,8 +18,10 @@ import {
   FiRefreshCw,
 } from "react-icons/fi";
 import { ROUTES } from "../../../app/routes";
+import { usePageSeo } from "../../../app/usePageSeo";
 
 const MyPackagesPage = () => {
+  usePageSeo(ROUTES.myPackages);
   const { user, isAuthenticated } = useAuth();
   const { contactInfo, loading: contactLoading } = useContactInfo();
 

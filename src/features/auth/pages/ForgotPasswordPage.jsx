@@ -12,8 +12,10 @@ import {
   FiHelpCircle,
 } from "react-icons/fi";
 import { ROUTES } from "../../../app/routes";
+import { usePageSeo } from "../../../app/usePageSeo";
 
 const ForgotPasswordPage = () => {
+  usePageSeo(ROUTES.forgotPassword);
   const { forgotPassword } = useAuth();
 
   const [email, setEmail] = useState("");

@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "node scripts/generateSitemap.js && vite build",
     "build:seo": "node scripts/generateSitemap.js && vite build",
     "lint": "eslint .",
     "format": "prettier --write .",
