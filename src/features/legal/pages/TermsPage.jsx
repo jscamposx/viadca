@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import PageTransition from "../../../components/ui/PageTransition";
 import UnifiedNav from "../../../components/layout/UnifiedNav";
-import Footer from "../../home/components/Footer";
+import Footer from "../../../shared/components/layout/Footer";
 import { useContactActions } from "../../../hooks/useContactActions";
 import { useContactInfo } from "../../../hooks/useContactInfo";
 import {
@@ -18,6 +18,7 @@ import {
 } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
 import { ROUTES } from "../../../app/routes";
+import LegalSection from "../components/LegalSection";
 
 const TermsPage = () => {
   const lastUpdate = "Agosto 2025";
@@ -29,8 +30,6 @@ const TermsPage = () => {
     "Hola, tengo dudas sobre sus términos y condiciones. ¿Podrían orientarme?";
 
   // Clase reutilizable para mantener consistencia con la página de privacidad
-  const sectionClass =
-    "bg-white p-6 md:p-10 border-b border-slate-100 md:border md:border-slate-200/60 md:rounded-3xl md:shadow-sm transition-all hover:shadow-md h-full";
 
   return (
     <>
@@ -68,7 +67,7 @@ const TermsPage = () => {
           <main className="relative z-20 flex-grow px-0 pb-24 md:-mt-6 md:px-6 lg:px-8">
             <div className="mx-auto max-w-6xl space-y-0 md:space-y-8">
               {/* --- INTRODUCCIÓN --- */}
-              <div className={sectionClass}>
+              <LegalSection>
                 <div className="flex flex-col items-center gap-6 text-center md:flex-row md:items-start md:text-left">
                   <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-orange-50 text-2xl text-orange-600 md:h-16 md:w-16 md:text-3xl">
                     <FiFileText />
@@ -102,12 +101,12 @@ const TermsPage = () => {
                     </div>
                   </div>
                 </div>
-              </div>
+              </LegalSection>
 
               {/* --- GRID DE CONTENIDO (2 Columnas en Desktop) --- */}
               <div className="grid grid-cols-1 gap-0 md:grid-cols-2 md:gap-6">
                 {/* Bloque: Precios */}
-                <div className={sectionClass}>
+                <LegalSection>
                   <div className="mb-6 flex items-center gap-3">
                     <div className="rounded-lg bg-green-50 p-2 text-green-600">
                       <FiDollarSign className="h-5 w-5" />
@@ -138,10 +137,10 @@ const TermsPage = () => {
                       </span>
                     </li>
                   </ul>
-                </div>
+                </LegalSection>
 
                 {/* Bloque: Pagos */}
-                <div className={sectionClass}>
+                <LegalSection>
                   <div className="mb-6 flex items-center gap-3">
                     <div className="rounded-lg bg-blue-50 p-2 text-blue-600">
                       <FiCreditCard className="h-5 w-5" />
@@ -167,10 +166,10 @@ const TermsPage = () => {
                       procesos de la aerolínea u hotel.
                     </p>
                   </div>
-                </div>
+                </LegalSection>
 
                 {/* Bloque: Documentación */}
-                <div className={sectionClass}>
+                <LegalSection>
                   <div className="mb-6 flex items-center gap-3">
                     <div className="rounded-lg bg-purple-50 p-2 text-purple-600">
                       <FiGlobe className="h-5 w-5" />
@@ -190,10 +189,10 @@ const TermsPage = () => {
                       menos 60 días antes de viajar.
                     </span>
                   </div>
-                </div>
+                </LegalSection>
 
                 {/* Bloque: Responsabilidad */}
-                <div className={sectionClass}>
+                <LegalSection>
                   <div className="mb-6 flex items-center gap-3">
                     <div className="rounded-lg bg-rose-50 p-2 text-rose-600">
                       <FiAlertTriangle className="h-5 w-5" />
@@ -215,13 +214,13 @@ const TermsPage = () => {
                       gubernamentales fuera de nuestro control.
                     </p>
                   </div>
-                </div>
+                </LegalSection>
               </div>
 
               {/* --- FOOTER DEL CONTENIDO (Uso del sitio & Modificaciones) --- */}
               <div className="grid grid-cols-1 gap-0 md:grid-cols-2 md:gap-6">
                 {/* Uso */}
-                <div className={sectionClass}>
+                <LegalSection>
                   <div className="flex gap-4">
                     <FiShield className="mt-1 h-6 w-6 text-slate-400" />
                     <div>
@@ -234,10 +233,10 @@ const TermsPage = () => {
                       </p>
                     </div>
                   </div>
-                </div>
+                </LegalSection>
 
                 {/* Modificaciones */}
-                <div className={sectionClass}>
+                <LegalSection>
                   <div className="flex gap-4">
                     <FiRefreshCw className="mt-1 h-6 w-6 text-slate-400" />
                     <div>
@@ -250,7 +249,7 @@ const TermsPage = () => {
                       </p>
                     </div>
                   </div>
-                </div>
+                </LegalSection>
               </div>
 
               {/* --- CTA FINAL --- */}

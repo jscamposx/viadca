@@ -12,7 +12,7 @@ import Reviews from "../components/Reviews";
 import GetStartedSection from "../components/GetStartedSection";
 import LegalFoot from "../components/LegalFoot";
 import Logos from "../components/Logos";
-import Footer from "../components/Footer";
+import Footer from "../../../shared/components/layout/Footer";
 
 const Home = () => {
   const { contactInfo, loading: contactLoading } = useContactInfo();

@@ -5,7 +5,7 @@ import {
 } from "../../../hooks/useScrollAnimations";
 import FaqSchema from "../components/FaqSchema";
 import { useSEO } from "../../../hooks/useSEO";
-import Footer from "../../home/components/Footer";
+import Footer from "../../../shared/components/layout/Footer";
 import { useContactInfo } from "../../../hooks/useContactInfo";
 import UnifiedNav from "../../../components/layout/UnifiedNav";
 import { useContactActions } from "../../../hooks/useContactActions";

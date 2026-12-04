@@ -1,6 +1,6 @@
 import PageTransition from "../../../components/ui/PageTransition";
 import UnifiedNav from "../../../components/layout/UnifiedNav";
-import Footer from "../../home/components/Footer";
+import Footer from "../../../shared/components/layout/Footer";
 import { useContactChannels } from "../hooks/useContactChannels";
 import ContactChannelCards from "../components/ContactChannelCards";
 import ContactCta from "../components/ContactCta";

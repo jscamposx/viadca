@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import PageTransition from "../../../components/ui/PageTransition";
 import UnifiedNav from "../../../components/layout/UnifiedNav";
-import Footer from "../../home/components/Footer";
+import Footer from "../../../shared/components/layout/Footer";
 import { useContactActions } from "../../../hooks/useContactActions";
 import { useContactInfo } from "../../../hooks/useContactInfo";
 import {
@@ -18,6 +18,7 @@ import {
 } from "react-icons/fi";
 import { FaWhatsapp, FaCookieBite } from "react-icons/fa";
 import { ROUTES } from "../../../app/routes";
+import LegalSection from "../components/LegalSection";
 
 const PrivacyPage = () => {
   const lastUpdate = "Agosto 2025";
@@ -31,8 +32,6 @@ const PrivacyPage = () => {
   // Clase reutilizable para los bloques de contenido
   // En móvil: Ancho completo, fondo blanco, borde inferior sutil, sin radio.
   // En escritorio (md): Tarjeta flotante, borde redondeado, sombra suave.
-  const sectionClass =
-    "bg-white p-6 md:p-10 border-b border-slate-100 md:border md:border-slate-200/60 md:rounded-3xl md:shadow-sm transition-all hover:shadow-md";
 
   return (
     <>
@@ -76,7 +75,7 @@ const PrivacyPage = () => {
           <main className="relative z-20 flex-grow px-0 pb-24 md:-mt-6 md:px-6 lg:px-8">
             <div className="mx-auto max-w-5xl space-y-0 md:space-y-8">
               {/* --- BLOQUE 1: INTRODUCCIÓN --- */}
-              <div className={sectionClass}>
+              <LegalSection>
                 <div className="flex flex-col items-start gap-6 md:flex-row">
                   <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-2xl text-blue-600 md:h-16 md:w-16 md:text-3xl">
                     <FiUserCheck />
@@ -94,12 +93,12 @@ const PrivacyPage = () => {
                     </p>
                   </div>
                 </div>
-              </div>
+              </LegalSection>
 
               {/* --- BLOQUE 2: GRID DATOS (2 columnas en escritorio, pila en móvil) --- */}
               <div className="grid grid-cols-1 gap-0 md:grid-cols-2 md:gap-6">
                 {/* Columna Izquierda: Qué pedimos */}
-                <div className={sectionClass}>
+                <LegalSection>
                   <div className="mb-6 flex items-center gap-3">
                     <div className="rounded-lg bg-indigo-50 p-2 text-indigo-600">
                       <FiDatabase className="h-5 w-5" />
@@ -144,10 +143,10 @@ const PrivacyPage = () => {
                       </div>
                     </li>
                   </ul>
-                </div>
+                </LegalSection>
 
                 {/* Columna Derecha: Para qué */}
-                <div className={sectionClass}>
+                <LegalSection>
                   <div className="mb-6 flex items-center gap-3">
                     <div className="rounded-lg bg-emerald-50 p-2 text-emerald-600">
                       <FiGlobe className="h-5 w-5" />
@@ -178,7 +177,7 @@ const PrivacyPage = () => {
                       </p>
                     </div>
                   </div>
-                </div>
+                </LegalSection>
               </div>
 
               {/* --- BLOQUE 3: SEGURIDAD (Ya no es negro) --- */}
@@ -228,7 +227,7 @@ const PrivacyPage = () => {
               </div>
 
               {/* --- BLOQUE 4: COMPARTICIÓN --- */}
-              <div className={sectionClass}>
+              <LegalSection>
                 <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
                   <div>
                     <div className="mb-3 flex items-center gap-3">
@@ -258,7 +257,7 @@ const PrivacyPage = () => {
                     )}
                   </div>
                 </div>
-              </div>
+              </LegalSection>
 
               {/* --- CTA FINAL --- */}
               <div className="mt-12 border-t border-slate-100 px-6 pt-10 md:border-transparent md:px-0">

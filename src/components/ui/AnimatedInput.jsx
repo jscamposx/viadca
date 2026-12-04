@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { cn } from "../../shared/utils/cn";
 
 const AnimatedInput = ({
   label,
@@ -37,7 +38,10 @@ const AnimatedInput = ({
           </motion.div>
         )}
         <motion.input
-          className={`${className} transition-all duration-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-300`}
+          className={cn(
+            "transition-all duration-300 focus:border-accent focus:ring-2 focus:ring-accent/40",
+            className,
+          )}
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.3, delay: delay + 0.2 }}

@@ -14,51 +14,48 @@ import {
   FiEye,
 } from "react-icons/fi";
 import useQueueHistory from "../hooks/useQueueHistory";
+import { Badge } from "../../../shared/components/ui";
 
 const STATUS_CONFIG = {
   completed: {
     label: "Completada",
     icon: FiCheckCircle,
-    color: "text-green-600",
-    bg: "bg-green-50",
-    border: "border-green-200",
+    tone: "success",
   },
   failed: {
     label: "Fallida",
     icon: FiXCircle,
-    color: "text-red-600",
-    bg: "bg-red-50",
-    border: "border-red-200",
+    tone: "destructive",
   },
   started: {
     label: "En Proceso",
     icon: FiLoader,
-    color: "text-blue-600",
-    bg: "bg-blue-50",
-    border: "border-blue-200",
+    tone: "accent",
   },
   enqueued: {
     label: "En Cola",
     icon: FiClock,
-    color: "text-yellow-600",
-    bg: "bg-yellow-50",
-    border: "border-yellow-200",
+    tone: "warning",
   },
   rejected: {
     label: "Rechazada",
     icon: FiPause,
-    color: "text-gray-600",
-    bg: "bg-gray-50",
-    border: "border-gray-200",
+    tone: "neutral",
   },
 };
 
-const METHOD_COLORS = {
-  GET: "bg-blue-100 text-blue-800 border-blue-200",
-  POST: "bg-green-100 text-green-800 border-green-200",
-  PUT: "bg-yellow-100 text-yellow-800 border-yellow-200",
-  DELETE: "bg-red-100 text-red-800 border-red-200",
-  PATCH: "bg-purple-100 text-purple-800 border-purple-200",
+/**
+ * Verbo HTTP -> tono semántico por lo que hace, no por un color arbitrario:
+ * leer es neutro, crear es éxito, modificar avisa y borrar es destructivo.
+ * Antes eran cinco familias de color distintas (azul, verde, amarillo, rojo
+ * y morado) para cinco verbos.
+ */
+const METHOD_TONES = {
+  GET: "neutral",
+  POST: "success",
+  PUT: "warning",
+  PATCH: "warning",
+  DELETE: "destructive",
 };
 
 const formatDate = (dateString) => {
@@ -129,24 +126,22 @@ const QueueHistoryTable = ({ onViewDetails }) => {
     const Icon = config.icon;
 
     return (
-      <span
-        className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium ${config.bg} ${config.color} ${config.border}`}
-      >
-        <Icon className="h-3.5 w-3.5" />
+      <Badge tone={config.tone} variant="subtle">
+        <Icon className="h-3.5 w-3.5" aria-hidden="true" />
         {config.label}
-      </span>
+      </Badge>
     );
   };
 
   const MethodBadge = ({ method }) => {
-    const colorClass =
-      METHOD_COLORS[method] || "bg-gray-100 text-gray-800 border-gray-200";
     return (
-      <span
-        className={`inline-block rounded border px-2 py-1 font-mono text-xs font-semibold ${colorClass}`}
+      <Badge
+        tone={METHOD_TONES[method] ?? "neutral"}
+        variant="subtle"
+        className="rounded-control font-mono font-semibold"
       >
         {method}
-      </span>
+      </Badge>
     );
   };
 

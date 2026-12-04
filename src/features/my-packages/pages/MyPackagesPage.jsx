@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { useAuth } from "../../../contexts/AuthContext";
 import api from "../../../api";
 import UnifiedNav from "../../../components/layout/UnifiedNav";
-import Footer from "../../home/components/Footer";
+import Footer from "../../../shared/components/layout/Footer";
 import PageTransition from "../../../components/ui/PageTransition";
 import { useContactInfo } from "../../../hooks/useContactInfo";
 import OptimizedImage from "../../../components/ui/OptimizedImage";

@@ -53,17 +53,71 @@ export const cardVariants = cva("rounded-card bg-card text-fg", {
 });
 
 export const badgeVariants = cva(
-  "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium",
+  "inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-xs font-medium",
   {
     variants: {
       tone: {
-        neutral: "bg-divider text-fg",
-        accent: "bg-accent-bg text-accent-fg",
-        destructive: "bg-destructive-bg text-destructive-fg",
-        warning: "bg-warning-bg text-warning-fg",
-        success: "bg-success-bg text-success-fg",
+        neutral: "",
+        accent: "",
+        destructive: "",
+        warning: "",
+        success: "",
       },
+      /**
+       * `solid` para destacar una etiqueta suelta; `subtle` para los badges
+       * que van dentro de tablas y listas, donde un relleno saturado por fila
+       * convierte la tabla en un semáforo.
+       */
+      variant: { solid: "", subtle: "border" },
     },
-    defaultVariants: { tone: "neutral" },
+    compoundVariants: [
+      { variant: "solid", tone: "neutral", class: "bg-divider text-fg" },
+      {
+        variant: "solid",
+        tone: "accent",
+        class: "bg-accent-bg text-accent-fg",
+      },
+      {
+        variant: "solid",
+        tone: "destructive",
+        class: "bg-destructive-bg text-destructive-fg",
+      },
+      {
+        variant: "solid",
+        tone: "warning",
+        class: "bg-warning-bg text-warning-fg",
+      },
+      {
+        variant: "solid",
+        tone: "success",
+        class: "bg-success-bg text-success-fg",
+      },
+      {
+        variant: "subtle",
+        tone: "neutral",
+        class: "border-border-subtle bg-divider text-muted",
+      },
+      {
+        variant: "subtle",
+        tone: "accent",
+        class: "border-accent/20 bg-accent/10 text-accent",
+      },
+      {
+        variant: "subtle",
+        tone: "destructive",
+        class: "border-destructive/25 bg-destructive/10 text-destructive",
+      },
+      {
+        variant: "subtle",
+        tone: "warning",
+        class: "border-warning/25 bg-warning/10 text-warning",
+      },
+      {
+        variant: "subtle",
+        tone: "success",
+        class: "border-success/25 bg-success/10 text-success",
+      },
+    ],
+    defaultVariants: { tone: "neutral", variant: "solid" },
   },
 );

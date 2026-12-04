@@ -9,6 +9,7 @@ import {
 } from "react-icons/fi";
 import { cloudinaryService } from "../../services/cloudinaryService.js";
 import OptimizedImage from "./OptimizedImage.jsx";
+import { cn } from "../../shared/utils/cn";
 
 /**
  * Componente para subir imágenes a Cloudinary con preview y validación
@@ -206,7 +207,7 @@ const CloudinaryImageUploader = ({
   }, []);
 
   return (
-    <div className={`cloudinary-uploader ${className}`}>
+    <div className={cn("cloudinary-uploader", className)}>
       {/* Input oculto */}
       <input
         ref={fileInputRef}

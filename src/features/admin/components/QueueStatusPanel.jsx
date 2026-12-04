@@ -11,6 +11,7 @@ import {
   FiCheckCircle,
 } from "react-icons/fi";
 import { useMemo } from "react";
+import { badgeVariants } from "../../../shared/components/ui";
 
 const formatMs = (ms) => {
   if (ms === null || ms === undefined) return "—";
@@ -42,20 +43,14 @@ const formatDateTime = (date) => {
   }
 };
 
-const getBadgeClasses = (type) => {
-  switch (type) {
-    case "completed":
-      return "bg-emerald-100 text-emerald-600 border border-emerald-200";
-    case "started":
-      return "bg-blue-100 text-blue-600 border border-blue-200";
-    case "rejected":
-      return "bg-rose-100 text-rose-600 border border-rose-200";
-    case "failed":
-      return "bg-rose-100 text-rose-600 border border-rose-200";
-    default:
-      return "bg-slate-200 text-slate-700 border border-slate-300";
-  }
+/** Estado de la cola -> tono semántico. Antes eran cinco colores a mano. */
+const BADGE_TONE = {
+  completed: "success",
+  started: "accent",
+  rejected: "destructive",
+  failed: "destructive",
 };
+const getBadgeTone = (type) => BADGE_TONE[type] ?? "neutral";
 
 const getBadgeLabel = (type) => {
   switch (type) {
@@ -283,7 +278,10 @@ const QueueStatusPanel = ({
                     />
                     <div className="flex flex-wrap items-center gap-2">
                       <span
-                        className={`rounded-full px-2 py-0.5 text-xs ${getBadgeClasses(event.type)}`}
+                        className={badgeVariants({
+                          tone: getBadgeTone(event.type),
+                          variant: "subtle",
+                        })}
                       >
                         {getBadgeLabel(event.type)}
                       </span>

@@ -1,6 +1,8 @@
 import React from "react";
 import { FiUser } from "react-icons/fi";
 import { useAuth } from "../../../contexts/AuthContext";
+import { cn } from "../../../shared/utils/cn";
+import { avatarVariants } from "./adminVariants";
 
 const UserAvatar = ({
   name = null,
@@ -34,12 +36,6 @@ const UserAvatar = ({
   const displayName = smartTruncate(normalizedName, 38);
   const displayEmail = smartTruncate(normalizedEmail, 48);
 
-  const sizeClasses = {
-    sm: "w-8 h-8 text-sm",
-    md: "w-10 h-10 text-base",
-    lg: "w-12 h-12 text-lg",
-  };
-
   const getInitials = (name) => {
     if (!name) return "U";
 
@@ -60,7 +56,10 @@ const UserAvatar = ({
   return (
     <div className="flex items-center gap-3">
       <div
-        className={`relative ${sizeClasses[size]} overflow-hidden rounded-full`}
+        className={cn(
+          "relative overflow-hidden rounded-full",
+          avatarVariants({ size }),
+        )}
       >
         {avatarUrl ? (
           <img

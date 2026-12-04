@@ -15,7 +15,7 @@ import CategoryTabs from "../components/CategoryTabs";
 import { FiClock, FiMapPin, FiArrowRight } from "react-icons/fi";
 // import AlphaIndex from '../components/AlphaIndex'; // Eliminado: ya no agrupamos por letra
 import UnifiedNav from "../../../components/layout/UnifiedNav";
-import Footer from "../../home/components/Footer";
+import Footer from "../../../shared/components/layout/Footer";
 import { useContactInfo } from "../../../hooks/useContactInfo";
 import { useAuth } from "../../../contexts/AuthContext";
 import { ROUTES } from "../../../app/routes";

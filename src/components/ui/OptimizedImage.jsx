@@ -7,6 +7,7 @@ import React, {
 } from "react";
 import { getImageUrl, getResponsiveImageUrls } from "../../utils/imageUtils.js";
 import { cloudinaryService } from "../../services/cloudinaryService.js";
+import { cn } from "../../shared/utils/cn";
 
 /**
  * Componente optimizado para mostrar imágenes con soporte completo para Cloudinary
@@ -324,7 +325,11 @@ const OptimizedImage = ({
   // Helper para clases de fade únicamente cuando se desea
   const buildImgClass = (loaded) => {
     if (!fadeIn) return className; // sin transición
-    return `${className} transition-opacity duration-300 ${loaded ? "opacity-100" : "opacity-0"}`;
+    return cn(
+      "transition-opacity duration-300",
+      loaded ? "opacity-100" : "opacity-0",
+      className,
+    );
   };
 
   // Mostrar placeholder si no está en vista (lazy loading)
@@ -332,7 +337,7 @@ const OptimizedImage = ({
     return (
       <div
         ref={imgRef}
-        className={`skeleton-shimmer rounded bg-gray-200 ${className}`}
+        className={cn("skeleton-shimmer rounded bg-divider", className)}
         style={{
           // Evitar romper el layout con tamaños fijos; sólo sugerimos aspect-ratio si existe
           aspectRatio: width && height ? `${width}/${height}` : undefined,
@@ -353,7 +358,10 @@ const OptimizedImage = ({
   if (hasError && triedOriginal) {
     return (
       <div
-        className={`flex items-center justify-center border-2 border-dashed border-gray-300 bg-gray-100 ${className}`}
+        className={cn(
+          "flex items-center justify-center border-2 border-dashed border-border-subtle bg-window",
+          className,
+        )}
         style={{
           aspectRatio: width && height ? `${width}/${height}` : undefined,
         }}
@@ -388,7 +396,7 @@ const OptimizedImage = ({
   if (!isLoaded && placeholder && placeholderUrl) {
     return (
       <div
-        className={`relative ${className}`}
+        className={cn("relative", className)}
         style={{
           aspectRatio: width && height ? `${width}/${height}` : undefined,
         }}

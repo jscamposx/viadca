@@ -1,4 +1,5 @@
 import React from "react";
+import { cn } from "../../shared/utils/cn";
 import {
   FiShield,
   FiHeadphones,
@@ -42,7 +43,7 @@ const items = [
 
 export default function TrustBar({ className = "" }) {
   return (
-    <section className={`relative py-8 sm:py-10 lg:py-12 ${className}`}>
+    <section className={cn("relative py-8 sm:py-10 lg:py-12", className)}>
       <div
         className="absolute inset-0 bg-gradient-to-b from-slate-50/90 via-white/95 to-slate-50/90 sm:bg-gradient-to-r sm:from-slate-50 sm:via-white sm:to-slate-50"
         aria-hidden="true"

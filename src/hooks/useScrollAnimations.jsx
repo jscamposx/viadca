@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { cn } from "../shared/utils/cn";
 
 // Hook simple para animaciones de scroll
 function useScrollAnimation(options = {}) {
@@ -208,7 +209,11 @@ function AnimatedSection({
 
   const appliedClasses = reducedMotion
     ? className
-    : `${animClasses.transition} ${show ? animClasses.animate : animClasses.initial} ${className}`;
+    : cn(
+        animClasses.transition,
+        show ? animClasses.animate : animClasses.initial,
+        className,
+      );
 
   return (
     <div ref={ref} className={appliedClasses} style={style} {...props}>
