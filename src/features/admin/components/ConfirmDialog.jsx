@@ -4,8 +4,8 @@ import {
   Dialog,
   DialogClose,
   DialogContent,
-} from "../../../shared/components/ui";
-import { cn } from "../../../shared/utils/cn";
+} from "@/shared/components/ui";
+import { cn } from "@/shared/utils/cn";
 
 const ESTILOS = {
   danger: {

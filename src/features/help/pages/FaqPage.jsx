@@ -2,13 +2,13 @@ import React, { useMemo } from "react";
 import {
   AnimatedSection,
   useSectionReveal,
-} from "../../../hooks/useScrollAnimations";
-import FaqSchema from "../components/FaqSchema";
-import { useSEO } from "../../../hooks/useSEO";
-import Footer from "../../../shared/components/layout/Footer";
-import { useContactInfo } from "../../../hooks/useContactInfo";
-import UnifiedNav from "../../../components/layout/UnifiedNav";
-import { useContactActions } from "../../../hooks/useContactActions";
+} from "@/shared/hooks/useScrollAnimations";
+import FaqSchema from "@/features/help/components/FaqSchema";
+import { useSEO } from "@/shared/hooks/useSEO";
+import Footer from "@/shared/components/layout/Footer";
+import { useContactInfo } from "@/shared/hooks/useContactInfo";
+import UnifiedNav from "@/shared/components/layout/UnifiedNav";
+import { useContactActions } from "@/shared/hooks/useContactActions";
 
 // Estructuramos las FAQs en categorías con preguntas y respuestas.
 const faqCategories = [

@@ -7,8 +7,8 @@ import {
   useMemo,
 } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { usePaginatedPackages } from "../../package/hooks/usePaginatedPackages";
-import { useAllMayoristas } from "../hooks/useAllMayoristas";
+import { usePaginatedPackages } from "@/features/package/hooks/usePaginatedPackages";
+import { useAllMayoristas } from "@/features/admin/hooks/useAllMayoristas";
 import {
   FiDownload,
   FiArrowUp,
@@ -35,18 +35,21 @@ import {
   FiHeart,
   FiFileText,
 } from "react-icons/fi";
-import AdminHeaderCard from "../components/AdminHeaderCard";
-import api from "../../../api";
-import apiClient from "../../../api/axiosConfig";
+import AdminHeaderCard from "@/features/admin/components/AdminHeaderCard";
+import api from "@/shared/api";
+import apiClient from "@/shared/api/axiosConfig";
 // import { useNotification } from "./AdminLayout";
-import { useNotifications } from "../hooks/useNotifications";
-import Pagination from "../../../components/ui/Pagination";
-import OptimizedImage from "../../../components/ui/OptimizedImage";
-import { getImageUrl } from "../../../utils/imageUtils";
-import ConfirmDialog from "../components/ConfirmDialog";
-import { formatPrecio, sanitizeMoneda } from "../../../utils/priceUtils";
-import { getOperation, clearOperation } from "../utils/operationBus";
-import { ROUTES, toPackage } from "../../../app/routes";
+import { useNotifications } from "@/features/admin/hooks/useNotifications";
+import Pagination from "@/shared/components/ui/Pagination";
+import OptimizedImage from "@/shared/components/ui/OptimizedImage";
+import { getImageUrl } from "@/shared/utils/imageUtils";
+import ConfirmDialog from "@/features/admin/components/ConfirmDialog";
+import { formatPrecio, sanitizeMoneda } from "@/shared/utils/priceUtils";
+import {
+  getOperation,
+  clearOperation,
+} from "@/features/admin/utils/operationBus";
+import { ROUTES, toPackage } from "@/app/routes";
 
 const AdminPaquetes = () => {
   const fieldId = useId();

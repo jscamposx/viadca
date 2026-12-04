@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import contactService from "../api/contactService";
+import contactService from "@/shared/api/contactService";
 
 export const useContactInfo = () => {
   const [contactInfo, setContactInfo] = useState({

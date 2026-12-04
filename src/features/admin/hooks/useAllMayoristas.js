@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import api from "../../../api";
+import api from "@/shared/api";
 
 // Hook para cargar TODOS los mayoristas sin paginación (para filtros rápidos)
 export const useAllMayoristas = () => {

@@ -1,8 +1,8 @@
 import { Link } from "react-router-dom";
-import { useAllPackages } from "../../package/hooks/useAllPackages";
-import { useMayoristas } from "../hooks/useMayoristas";
+import { useAllPackages } from "@/features/package/hooks/useAllPackages";
+import { useMayoristas } from "@/features/admin/hooks/useMayoristas";
 import { useEffect, useState, useMemo, useRef } from "react";
-import api from "../../../api";
+import api from "@/shared/api";
 import {
   FiRefreshCw,
   FiPackage,
@@ -15,8 +15,8 @@ import {
   FiLayers,
   FiClipboard,
 } from "react-icons/fi";
-import PackageLookupPanel from "../components/PackageLookupPanel";
-import { ROUTES } from "../../../app/routes";
+import PackageLookupPanel from "@/features/admin/components/PackageLookupPanel";
+import { ROUTES } from "@/app/routes";
 
 const AnimatedNumber = ({ value, duration = 600 }) => {
   const [display, setDisplay] = useState(value);

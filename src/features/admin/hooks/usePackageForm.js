@@ -1,32 +1,32 @@
 import { useState, useEffect, useMemo, useRef, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
-import api from "../../../api";
-import { reverseGeocode } from "../../../services/geocodingService";
+import api from "@/shared/api";
+import { reverseGeocode } from "@/shared/services/geocodingService";
 import {
   preparePatchPayload,
   hasChanges,
   formatPayloadForLogging,
   analyzeImageChanges,
-} from "../../../utils/patchHelper";
+} from "@/shared/utils/patchHelper";
 import {
   isExistingImage,
   createOrderOnlyPayload,
-} from "../../../utils/imageUtils";
+} from "@/shared/utils/imageUtils";
 import {
   logPatchOperation,
   createPatchSummary,
-} from "../../../utils/patchLogger";
-import { sanitizeMoneda } from "../../../utils/priceUtils";
+} from "@/shared/utils/patchLogger";
+import { sanitizeMoneda } from "@/shared/utils/priceUtils";
 import {
   formatDateForBackend,
   formatDateForInput,
   isValidISODate,
-} from "../../../utils/dateHelpers";
+} from "@/shared/utils/dateHelpers";
 // Import Cloudinary (named + default fallback al final para robustez en dev hot reload)
 import cloudinaryDefault, {
   cloudinaryService as cloudinaryNamed,
-} from "../../../services/cloudinaryService.js";
-import { ROUTES } from "../../../app/routes";
+} from "@/shared/services/cloudinaryService.js";
+import { ROUTES } from "@/app/routes";
 
 const isUUID = (str) =>
   /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-5][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$/i.test(

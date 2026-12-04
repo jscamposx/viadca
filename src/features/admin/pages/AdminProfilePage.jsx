@@ -13,8 +13,8 @@ import {
   FiKey,
 } from "react-icons/fi";
 import { motion, AnimatePresence } from "framer-motion";
-import { useAuth } from "../../../contexts/AuthContext";
-import authService from "../../../api/authService";
+import { useAuth } from "@/app/AuthContext";
+import authService from "@/shared/api/authService";
 
 const AdminProfilePage = () => {
   const fieldId = useId();

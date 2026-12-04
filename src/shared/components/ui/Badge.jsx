@@ -1,4 +1,4 @@
-import { cn } from "../../utils/cn";
+import { cn } from "@/shared/utils/cn";
 import { badgeVariants } from "./variants";
 
 const Badge = ({ className, tone, variant, ...props }) => (

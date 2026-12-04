@@ -7,8 +7,8 @@ import {
   FiUser,
   FiUserPlus,
 } from "react-icons/fi";
-import { ROUTES } from "../../app/routes";
-import { Badge } from "../../shared/components/ui";
+import { ROUTES } from "@/app/routes";
+import { Badge } from "@/shared/components/ui";
 import { navRowVariants } from "./navVariants";
 
 /** Zona de cuenta dentro del panel móvil. */

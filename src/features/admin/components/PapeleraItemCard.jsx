@@ -11,10 +11,10 @@ import {
   FiClock,
   FiAlertTriangle,
 } from "react-icons/fi";
-import OptimizedImage from "../../../components/ui/OptimizedImage";
-import { getImageUrl } from "../../../utils/imageUtils";
-import { formatPrecio, sanitizeMoneda } from "../../../utils/priceUtils";
-import { toPackage } from "../../../app/routes";
+import OptimizedImage from "@/shared/components/ui/OptimizedImage";
+import { getImageUrl } from "@/shared/utils/imageUtils";
+import { formatPrecio, sanitizeMoneda } from "@/shared/utils/priceUtils";
+import { toPackage } from "@/app/routes";
 
 const PapeleraItemCard = ({
   item,

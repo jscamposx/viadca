@@ -12,10 +12,10 @@ import {
   FiPlus,
 } from "react-icons/fi";
 import axios from "axios";
-import { cloudinaryService } from "../../../services/cloudinaryService";
-import { safeCreateGeocoder } from "../../../utils/mapsUtils";
-import CloudinaryImageUploader from "../../../components/ui/CloudinaryImageUploader";
-import OptimizedImage from "../../../components/ui/OptimizedImage";
+import { cloudinaryService } from "@/shared/services/cloudinaryService";
+import { safeCreateGeocoder } from "@/shared/utils/mapsUtils";
+import CloudinaryImageUploader from "@/shared/components/ui/CloudinaryImageUploader";
+import OptimizedImage from "@/shared/components/ui/OptimizedImage";
 
 // Helper para extraer componentes de dirección de Google y construir jerarquía
 const extractLocationComponents = (addressComponents = []) => {

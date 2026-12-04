@@ -8,12 +8,14 @@ import {
   useDeferredValue,
   useRef,
 } from "react";
-import { useUsers } from "../../../hooks/useUsers";
-import { useAuth } from "../../../contexts/AuthContext";
-import { useNotifications } from "../hooks/useNotifications";
-const ConfirmDialog = lazy(() => import("../components/ConfirmDialog"));
-const UserCard = lazy(() => import("../components/UserCard"));
-import Pagination from "../../../components/ui/Pagination";
+import { useUsers } from "@/shared/hooks/useUsers";
+import { useAuth } from "@/app/AuthContext";
+import { useNotifications } from "@/features/admin/hooks/useNotifications";
+const ConfirmDialog = lazy(
+  () => import("@/features/admin/components/ConfirmDialog"),
+);
+const UserCard = lazy(() => import("@/features/admin/components/UserCard"));
+import Pagination from "@/shared/components/ui/Pagination";
 
 import {
   FiUsers,
@@ -36,7 +38,7 @@ import {
   FiArrowDown,
   FiPlus,
 } from "react-icons/fi";
-import AdminHeaderCard from "../components/AdminHeaderCard";
+import AdminHeaderCard from "@/features/admin/components/AdminHeaderCard";
 
 const AdminUsersPage = () => {
   const fieldId = useId();

@@ -1,4 +1,4 @@
-import { cn } from "../../../shared/utils/cn";
+import { cn } from "@/shared/utils/cn";
 
 const VALORES = [1, 2, 3, 4, 5];
 

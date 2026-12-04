@@ -1,6 +1,6 @@
 import { createContext, useContext, useState, useEffect, useRef } from "react";
-import authService from "../api/authService";
-import { setAccessToken, clearAccessToken } from "../api/tokenManager";
+import authService from "@/shared/api/authService";
+import { setAccessToken, clearAccessToken } from "@/shared/api/tokenManager";
 
 const AuthContext = createContext();
 

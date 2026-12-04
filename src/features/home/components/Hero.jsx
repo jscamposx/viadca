@@ -8,8 +8,8 @@ import defaultVideo from "/videos/destinations-hero.mp4";
 const heroVideo1 = "/videos/video1.1.mp4";
 const heroVideo2 = "/videos/video2.webm";
 const heroVideo3 = "/videos/video3.webm";
-import { useContactActions } from "../../../hooks/useContactActions";
-import { ROUTES } from "../../../app/routes";
+import { useContactActions } from "@/shared/hooks/useContactActions";
+import { ROUTES } from "@/app/routes";
 
 gsap.registerPlugin(ScrollTrigger);
 

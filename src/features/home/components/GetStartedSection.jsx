@@ -1,6 +1,6 @@
 import React from "react";
 import { ArrowRight } from "lucide-react";
-import { useContactActions } from "../../../hooks/useContactActions";
+import { useContactActions } from "@/shared/hooks/useContactActions";
 
 const GetStartedSection = () => {
   const { openWhatsApp, getPhoneHref, onPhoneClick, ToastPortal } =

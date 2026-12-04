@@ -1,6 +1,6 @@
 import ImageCarousel from "./ImageCarousel";
 import { useState } from "react";
-import LightboxModal from "../../../components/ui/LightboxModal";
+import LightboxModal from "@/shared/components/ui/LightboxModal";
 import { FiStar } from "react-icons/fi";
 
 const Star = ({ filled }) => (

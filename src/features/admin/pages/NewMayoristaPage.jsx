@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { useMayoristas } from "../hooks/useMayoristas";
-// import { useNotifications } from "../hooks/useNotifications";
+import { useMayoristas } from "@/features/admin/hooks/useMayoristas";
+// import { useNotifications } from "@/features/admin/hooks/useNotifications";
 import {
   FiSave,
   FiArrowLeft,
@@ -12,7 +12,7 @@ import {
   FiCheckCircle,
   FiX,
 } from "react-icons/fi";
-import { ROUTES } from "../../../app/routes";
+import { ROUTES } from "@/app/routes";
 
 const NewMayoristaPage = () => {
   const navigate = useNavigate();
@@ -120,7 +120,9 @@ const NewMayoristaPage = () => {
         opPromise = createMayorista(mayoristData);
       }
 
-      const { setOperation } = await import("../utils/operationBus");
+      const { setOperation } = await import(
+        "@/features/admin/utils/operationBus"
+      );
       const opKey = `mayorista:${isEditing ? "update" : "create"}:${Date.now()}`;
       setOperation(opKey, opPromise);
 

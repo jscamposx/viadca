@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { useAuth } from "../../../contexts/AuthContext";
-import PageTransition from "../../../components/ui/PageTransition";
+import { useAuth } from "@/app/AuthContext";
+import PageTransition from "@/shared/components/ui/PageTransition";
 import {
   FiClock,
   FiMail,
@@ -16,8 +16,8 @@ import {
   FiAlertTriangle,
   FiChevronRight,
 } from "react-icons/fi";
-import { ROUTES } from "../../../app/routes";
-import { usePageSeo } from "../../../app/usePageSeo";
+import { ROUTES } from "@/app/routes";
+import { usePageSeo } from "@/app/usePageSeo";
 
 const PendingApprovalPage = () => {
   usePageSeo(ROUTES.pendingApproval);

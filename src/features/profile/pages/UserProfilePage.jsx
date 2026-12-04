@@ -15,11 +15,11 @@ import {
 } from "react-icons/fi";
 import { useLocation, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { useAuth } from "../../../contexts/AuthContext";
-import authService from "../../../api/authService";
-import PageTransition from "../../../components/ui/PageTransition";
-import { ROUTES } from "../../../app/routes";
-import { usePageSeo } from "../../../app/usePageSeo";
+import { useAuth } from "@/app/AuthContext";
+import authService from "@/shared/api/authService";
+import PageTransition from "@/shared/components/ui/PageTransition";
+import { ROUTES } from "@/app/routes";
+import { usePageSeo } from "@/app/usePageSeo";
 
 const UserProfilePage = () => {
   usePageSeo(ROUTES.profile);

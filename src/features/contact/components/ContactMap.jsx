@@ -1,6 +1,6 @@
 import { FiExternalLink, FiMapPin } from "react-icons/fi";
-import { buttonVariants } from "../../../shared/components/ui";
-import { cn } from "../../../shared/utils/cn";
+import { buttonVariants } from "@/shared/components/ui";
+import { cn } from "@/shared/utils/cn";
 
 const ContactMap = ({ direccion, mapaUrl, googleMapsUrl }) => (
   <section aria-labelledby="ubicacion-titulo" className="flex h-full flex-col">

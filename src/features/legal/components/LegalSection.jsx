@@ -1,4 +1,4 @@
-import { cn } from "../../../shared/utils/cn";
+import { cn } from "@/shared/utils/cn";
 
 /**
  * Bloque de contenido de una página legal.

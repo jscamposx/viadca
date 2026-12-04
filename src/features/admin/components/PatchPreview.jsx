@@ -10,7 +10,7 @@ import {
   FiDatabase,
   FiUsers,
 } from "react-icons/fi";
-import { formatPrecio, sanitizeMoneda } from "../../../utils/priceUtils";
+import { formatPrecio, sanitizeMoneda } from "@/shared/utils/priceUtils";
 
 const PatchPreview = ({ patchPayload, onToggle }) => {
   const [isVisible, setIsVisible] = useState(false);

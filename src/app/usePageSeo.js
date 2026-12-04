@@ -1,4 +1,4 @@
-import { useSEO } from "../hooks/useSEO";
+import { useSEO } from "@/shared/hooks/useSEO";
 import { PAGE_SEO, SITE_URL } from "./seo";
 
 /**

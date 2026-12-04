@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
-import { usePackage } from "../hooks/usePackage";
+import { usePackage } from "@/features/package/hooks/usePackage";
 import {
   ImageCarousel,
   Itinerary,
@@ -8,18 +8,18 @@ import {
   Requirements,
   RouteMap,
   HotelInfo,
-} from "../components";
-import { RecommendedPackages } from "../components";
-import WeatherForecast from "../components/WeatherForecast";
-import PackageSkeleton from "../components/PackageSkeleton";
-import { useContactActions } from "../../../hooks/useContactActions";
-import { useContactInfo } from "../../../hooks/useContactInfo";
-import PageTransition from "../../../components/ui/PageTransition";
-import LightboxModal from "../../../components/ui/LightboxModal";
-import { AnimatedSection } from "../../../hooks/useScrollAnimations";
-import Footer from "../../../shared/components/layout/Footer";
-import TrustBar from "../../../components/ui/TrustBar";
-import ExpandableContent from "../../../components/ui/ExpandableContent.jsx";
+} from "@/features/package/components";
+import { RecommendedPackages } from "@/features/package/components";
+import WeatherForecast from "@/features/package/components/WeatherForecast";
+import PackageSkeleton from "@/features/package/components/PackageSkeleton";
+import { useContactActions } from "@/shared/hooks/useContactActions";
+import { useContactInfo } from "@/shared/hooks/useContactInfo";
+import PageTransition from "@/shared/components/ui/PageTransition";
+import LightboxModal from "@/shared/components/ui/LightboxModal";
+import { AnimatedSection } from "@/shared/hooks/useScrollAnimations";
+import Footer from "@/shared/components/layout/Footer";
+import TrustBar from "@/shared/components/ui/TrustBar";
+import ExpandableContent from "@/shared/components/ui/ExpandableContent.jsx";
 import {
   FiMapPin,
   FiCalendar,
@@ -40,8 +40,8 @@ import {
   FiAward,
 } from "react-icons/fi";
 import { FaHandPointer, FaWhatsapp } from "react-icons/fa";
-import { formatPrecio, sanitizeMoneda } from "../../../utils/priceUtils";
-import { useSEO } from "../../../hooks/useSEO";
+import { formatPrecio, sanitizeMoneda } from "@/shared/utils/priceUtils";
+import { useSEO } from "@/shared/hooks/useSEO";
 import {
   generateSEOTitle,
   generateSEODescription,
@@ -50,7 +50,7 @@ import {
   generatePackageOG,
   generatePackageTwitter,
   generateOGExtras,
-} from "../../../utils/seoUtils";
+} from "@/shared/utils/seoUtils";
 
 // LoadingSpinner removido: el skeleton es el \"único\" loading visual
 

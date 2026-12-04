@@ -2,9 +2,9 @@ import { lazy, Suspense } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
 
-import { AuthProvider } from "./contexts/AuthContext";
-import ProtectedRoute from "./components/auth/ProtectedRoute";
-import ScrollToTop from "./components/ui/ScrollToTop";
+import { AuthProvider } from "@/app/AuthContext";
+import ProtectedRoute from "@/app/ProtectedRoute";
+import ScrollToTop from "@/shared/components/ui/ScrollToTop";
 import { ASCII_ALIASES, ROUTES, adminChildPath } from "./app/routes";
 import NotFoundPage from "./app/NotFoundPage";
 import RouteFallback from "./app/RouteFallback";

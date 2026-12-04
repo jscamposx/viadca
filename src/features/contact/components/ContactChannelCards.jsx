@@ -1,6 +1,6 @@
 import { FiArrowRight } from "react-icons/fi";
-import { cn } from "../../../shared/utils/cn";
-import { Card } from "../../../shared/components/ui";
+import { cn } from "@/shared/utils/cn";
+import { Card } from "@/shared/components/ui";
 
 /**
  * Tarjetas de canal. Antes cada una traía su propio degradado, su fondo y su

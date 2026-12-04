@@ -10,7 +10,7 @@ import {
   FiPackage,
   FiLink,
 } from "react-icons/fi";
-import api from "../../../api";
+import api from "@/shared/api";
 
 const UsuariosVisibilidadForm = ({ formData, onFormChange }) => {
   const [usuarios, setUsuarios] = useState([]);

@@ -5,9 +5,12 @@ import React, {
   useRef,
   useEffect,
 } from "react";
-import { getImageUrl, getResponsiveImageUrls } from "../../utils/imageUtils.js";
-import { cloudinaryService } from "../../services/cloudinaryService.js";
-import { cn } from "../../shared/utils/cn";
+import {
+  getImageUrl,
+  getResponsiveImageUrls,
+} from "@/shared/utils/imageUtils.js";
+import { cloudinaryService } from "@/shared/services/cloudinaryService.js";
+import { cn } from "@/shared/utils/cn";
 
 /**
  * Componente optimizado para mostrar imágenes con soporte completo para Cloudinary

@@ -1,6 +1,6 @@
 import { NavLink } from "react-router-dom";
 import { cva } from "class-variance-authority";
-import { cn } from "../../../shared/utils/cn";
+import { cn } from "@/shared/utils/cn";
 
 /**
  * Fila de navegación del panel. Adwaita: fondo plano en la fila activa, sin

@@ -1,7 +1,7 @@
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
-import { useAuth } from "../../contexts/AuthContext";
+import { useAuth } from "@/app/AuthContext";
 import { useEffect, useRef, useState } from "react";
-import { ROUTES } from "../../app/routes";
+import { ROUTES } from "@/app/routes";
 
 const ProtectedRoute = ({ children, requiredRole = null }) => {
   const { user, loading, isAuthenticated, updateProfile } = useAuth();

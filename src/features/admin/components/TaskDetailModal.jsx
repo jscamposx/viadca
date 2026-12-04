@@ -1,5 +1,5 @@
 import React from "react";
-import { Dialog, DialogContent } from "../../../shared/components/ui";
+import { Dialog, DialogContent } from "@/shared/components/ui";
 import {
   FiX,
   FiUser,

@@ -1,6 +1,6 @@
 import * as RadixDialog from "@radix-ui/react-dialog";
 import { FiX } from "react-icons/fi";
-import { cn } from "../../utils/cn";
+import { cn } from "@/shared/utils/cn";
 import Button from "./Button";
 
 /**

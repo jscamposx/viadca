@@ -1,6 +1,6 @@
 import { FiPhone } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
-import { Button } from "../../../shared/components/ui";
+import { Button } from "@/shared/components/ui";
 
 const VENTAJAS = [
   "Asesoría personalizada",

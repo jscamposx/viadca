@@ -1,8 +1,8 @@
 import { useId, useState, useEffect, useCallback, useRef } from "react";
 import StarRating from "./StarRating";
-import { getImageUrl } from "../../../utils/imageUtils";
-import OptimizedImage from "../../../components/ui/OptimizedImage";
-import api from "../../../api";
+import { getImageUrl } from "@/shared/utils/imageUtils";
+import OptimizedImage from "@/shared/components/ui/OptimizedImage";
+import api from "@/shared/api";
 
 const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
   const fieldId = useId();

@@ -1,5 +1,5 @@
 import apiClient from "./axiosConfig";
-import { cloudinaryService } from "../services/cloudinaryService.js";
+import { cloudinaryService } from "@/shared/services/cloudinaryService.js";
 
 // Funciones existentes para paquetes
 export const uploadImageToPaquete = (paqueteId, formData) => {

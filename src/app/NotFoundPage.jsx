@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
-import { useSEO } from "../hooks/useSEO";
-import { buttonVariants } from "../shared/components/ui";
-import { cn } from "../shared/utils/cn";
+import { useSEO } from "@/shared/hooks/useSEO";
+import { buttonVariants } from "@/shared/components/ui";
+import { cn } from "@/shared/utils/cn";
 import { ROUTES } from "./routes";
 
 /**

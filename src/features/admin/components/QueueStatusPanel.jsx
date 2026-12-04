@@ -11,7 +11,7 @@ import {
   FiCheckCircle,
 } from "react-icons/fi";
 import { useMemo } from "react";
-import { badgeVariants } from "../../../shared/components/ui";
+import { badgeVariants } from "@/shared/components/ui";
 
 const formatMs = (ms) => {
   if (ms === null || ms === undefined) return "—";

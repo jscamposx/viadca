@@ -6,9 +6,9 @@ import {
   FiPackage,
   FiUser,
 } from "react-icons/fi";
-import { ROUTES } from "../../app/routes";
-import { cn } from "../../shared/utils/cn";
-import { Badge, Divider } from "../../shared/components/ui";
+import { ROUTES } from "@/app/routes";
+import { cn } from "@/shared/utils/cn";
+import { Badge, Divider } from "@/shared/components/ui";
 import { navRowVariants, userButtonVariants } from "./navVariants";
 import NavAuthButtons from "./NavAuthButtons";
 

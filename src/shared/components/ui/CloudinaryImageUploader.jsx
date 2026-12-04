@@ -7,9 +7,9 @@ import {
   FiAlertCircle,
   FiLoader,
 } from "react-icons/fi";
-import { cloudinaryService } from "../../services/cloudinaryService.js";
+import { cloudinaryService } from "@/shared/services/cloudinaryService.js";
 import OptimizedImage from "./OptimizedImage.jsx";
-import { cn } from "../../shared/utils/cn";
+import { cn } from "@/shared/utils/cn";
 
 /**
  * Componente para subir imágenes a Cloudinary con preview y validación

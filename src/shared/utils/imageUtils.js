@@ -1,5 +1,5 @@
-import { cloudinaryService } from "../services/cloudinaryService.js";
-import { resolveApiBase } from "../api/baseUrl.js";
+import { cloudinaryService } from "@/shared/services/cloudinaryService.js";
+import { resolveApiBase } from "@/shared/api/baseUrl.js";
 
 // Usar el mismo resolver central que axiosConfig para evitar divergencias
 const API_URL = resolveApiBase();

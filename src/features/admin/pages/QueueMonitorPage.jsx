@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { FiActivity, FiClock, FiList, FiBarChart2 } from "react-icons/fi";
-import QueueStatusPanel from "../components/QueueStatusPanel";
-import QueueHistoryTable from "../components/QueueHistoryTable";
-import QueueStatsCards from "../components/QueueStatsCards";
-import TaskDetailModal from "../components/TaskDetailModal";
-import useQueueStatus from "../hooks/useQueueStatus";
+import QueueStatusPanel from "@/features/admin/components/QueueStatusPanel";
+import QueueHistoryTable from "@/features/admin/components/QueueHistoryTable";
+import QueueStatsCards from "@/features/admin/components/QueueStatsCards";
+import TaskDetailModal from "@/features/admin/components/TaskDetailModal";
+import useQueueStatus from "@/features/admin/hooks/useQueueStatus";
 
 const TABS = {
   STATUS: "status",

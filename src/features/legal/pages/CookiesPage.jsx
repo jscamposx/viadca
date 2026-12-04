@@ -1,10 +1,10 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import PageTransition from "../../../components/ui/PageTransition";
-import UnifiedNav from "../../../components/layout/UnifiedNav";
-import Footer from "../../../shared/components/layout/Footer";
-import { useContactActions } from "../../../hooks/useContactActions";
-import { useContactInfo } from "../../../hooks/useContactInfo";
+import PageTransition from "@/shared/components/ui/PageTransition";
+import UnifiedNav from "@/shared/components/layout/UnifiedNav";
+import Footer from "@/shared/components/layout/Footer";
+import { useContactActions } from "@/shared/hooks/useContactActions";
+import { useContactInfo } from "@/shared/hooks/useContactInfo";
 import {
   FiSettings,
   FiLayers,
@@ -16,9 +16,9 @@ import {
   FiShield,
 } from "react-icons/fi";
 import { FaCookieBite, FaWhatsapp } from "react-icons/fa";
-import { ROUTES } from "../../../app/routes";
-import LegalSection from "../components/LegalSection";
-import { usePageSeo } from "../../../app/usePageSeo";
+import { ROUTES } from "@/app/routes";
+import LegalSection from "@/features/legal/components/LegalSection";
+import { usePageSeo } from "@/app/usePageSeo";
 
 const CookiesPage = () => {
   usePageSeo(ROUTES.cookies);

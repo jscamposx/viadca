@@ -1,5 +1,5 @@
-import { useFetch } from "../../../hooks/useFetch";
-import api from "../../../api";
+import { useFetch } from "@/shared/hooks/useFetch";
+import api from "@/shared/api";
 
 export const usePackage = (identifier, isId = false) => {
   const fetchFunction = isId

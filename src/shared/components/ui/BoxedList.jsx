@@ -1,5 +1,5 @@
 import { forwardRef } from "react";
-import { cn } from "../../utils/cn";
+import { cn } from "@/shared/utils/cn";
 
 /**
  * El patrón de "boxed list" de GNOME: un contenedor redondeado cuyas filas

@@ -1,0 +1,31 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "noEmit": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "useDefineForClassFields": true,
+
+    "strict": true,
+    "noUnusedLocals": false,
+    "noFallthroughCasesInSwitch": true,
+
+    /* La migracion es por fases: los .js conviven sin comprobarse hasta que
+       les toca reescribirse. Encender checkJs ahora inundaria de errores
+       archivos que estan en cola para desaparecer. La fase 9 quita allowJs
+       cuando ya no quede ninguno. */
+    "allowJs": true,
+    "checkJs": false,
+
+    /* TypeScript 7 retiro baseUrl: las rutas se resuelven ya relativas
+       a este archivo. */
+    "paths": { "@/*": ["./src/*"] }
+  },
+  "include": ["src"]
+}

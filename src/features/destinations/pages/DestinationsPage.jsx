@@ -1,25 +1,25 @@
 import React, { useEffect, useState, useMemo, useRef } from "react";
 import { createPortal } from "react-dom";
-import DestinationsHero from "../components/DestinationsHero";
-import PackagesSearchBar from "../components/PackagesSearchBar";
-import PackagesSection from "../components/PackagesSection";
-// import { getPaquetesPublic         <div className="flex flex-col min-h-screen bg-gradient-to-br from-slate-50 via-white to-blue-50/30 overflow-x-hidden [contain:paint]"> from '../../../api/packagesService';
-import apiClient from "../../../api/axiosConfig";
-import OptimizedImage from "../../../components/ui/OptimizedImage";
-import { formatPrecio, sanitizeMoneda } from "../../../utils/priceUtils";
-import PageTransition from "../../../components/ui/PageTransition";
-import { AnimatedSection } from "../../../hooks/useScrollAnimations";
+import DestinationsHero from "@/features/destinations/components/DestinationsHero";
+import PackagesSearchBar from "@/features/destinations/components/PackagesSearchBar";
+import PackagesSection from "@/features/destinations/components/PackagesSection";
+// import { getPaquetesPublic         <div className="flex flex-col min-h-screen bg-gradient-to-br from-slate-50 via-white to-blue-50/30 overflow-x-hidden [contain:paint]"> from '@/shared/api/packagesService';
+import apiClient from "@/shared/api/axiosConfig";
+import OptimizedImage from "@/shared/components/ui/OptimizedImage";
+import { formatPrecio, sanitizeMoneda } from "@/shared/utils/priceUtils";
+import PageTransition from "@/shared/components/ui/PageTransition";
+import { AnimatedSection } from "@/shared/hooks/useScrollAnimations";
 import { Link } from "react-router-dom";
-import FiltersPanel from "../components/FiltersPanel";
-import CategoryTabs from "../components/CategoryTabs";
+import FiltersPanel from "@/features/destinations/components/FiltersPanel";
+import CategoryTabs from "@/features/destinations/components/CategoryTabs";
 import { FiClock, FiMapPin, FiArrowRight } from "react-icons/fi";
-// import AlphaIndex from '../components/AlphaIndex'; // Eliminado: ya no agrupamos por letra
-import UnifiedNav from "../../../components/layout/UnifiedNav";
-import Footer from "../../../shared/components/layout/Footer";
-import { useContactInfo } from "../../../hooks/useContactInfo";
-import { useAuth } from "../../../contexts/AuthContext";
-import { ROUTES } from "../../../app/routes";
-import { usePageSeo } from "../../../app/usePageSeo";
+// import AlphaIndex from '@/features/destinations/components/AlphaIndex'; // Eliminado: ya no agrupamos por letra
+import UnifiedNav from "@/shared/components/layout/UnifiedNav";
+import Footer from "@/shared/components/layout/Footer";
+import { useContactInfo } from "@/shared/hooks/useContactInfo";
+import { useAuth } from "@/app/AuthContext";
+import { ROUTES } from "@/app/routes";
+import { usePageSeo } from "@/app/usePageSeo";
 
 const PackageCard = ({ paquete }) => {
   usePageSeo(ROUTES.packages);

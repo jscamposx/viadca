@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { useAuth } from "../../../contexts/AuthContext";
-import PageTransition from "../../../components/ui/PageTransition";
+import { useAuth } from "@/app/AuthContext";
+import PageTransition from "@/shared/components/ui/PageTransition";
 import {
   FiMail,
   FiArrowLeft,
@@ -11,8 +11,8 @@ import {
   FiLock,
   FiHelpCircle,
 } from "react-icons/fi";
-import { ROUTES } from "../../../app/routes";
-import { usePageSeo } from "../../../app/usePageSeo";
+import { ROUTES } from "@/app/routes";
+import { usePageSeo } from "@/app/usePageSeo";
 
 const ForgotPasswordPage = () => {
   usePageSeo(ROUTES.forgotPassword);

@@ -1,18 +1,18 @@
 import React from "react";
 import { useLocation } from "react-router-dom";
-import UnifiedNav from "../../../components/layout/UnifiedNav";
-import PageTransition from "../../../components/ui/PageTransition";
-import { useContactInfo } from "../../../hooks/useContactInfo";
-import { useSEO } from "../../../hooks/useSEO";
-import Hero from "../components/Hero";
-import Features from "../components/Features";
-import Carousel from "../components/Carousel";
-import GrowthSection from "../components/GrowthSection";
-import Reviews from "../components/Reviews";
-import GetStartedSection from "../components/GetStartedSection";
-import LegalFoot from "../components/LegalFoot";
-import Logos from "../components/Logos";
-import Footer from "../../../shared/components/layout/Footer";
+import UnifiedNav from "@/shared/components/layout/UnifiedNav";
+import PageTransition from "@/shared/components/ui/PageTransition";
+import { useContactInfo } from "@/shared/hooks/useContactInfo";
+import { useSEO } from "@/shared/hooks/useSEO";
+import Hero from "@/features/home/components/Hero";
+import Features from "@/features/home/components/Features";
+import Carousel from "@/features/home/components/Carousel";
+import GrowthSection from "@/features/home/components/GrowthSection";
+import Reviews from "@/features/home/components/Reviews";
+import GetStartedSection from "@/features/home/components/GetStartedSection";
+import LegalFoot from "@/features/home/components/LegalFoot";
+import Logos from "@/features/home/components/Logos";
+import Footer from "@/shared/components/layout/Footer";
 
 const Home = () => {
   const { contactInfo, loading: contactLoading } = useContactInfo();

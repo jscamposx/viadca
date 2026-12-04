@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { cn } from "../../utils/cn";
+import { cn } from "@/shared/utils/cn";
 import {
   Badge,
   BoxedList,
@@ -8,7 +8,7 @@ import {
   Card,
   Divider,
   Input,
-} from "../ui";
+} from "@/shared/components/ui";
 
 // Nombres completos: Tailwind escanea texto, no resuelve `bg-${var}`.
 const SURFACES = [

@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { searchLocations } from "../../../services/geocodingService";
+import { searchLocations } from "@/shared/services/geocodingService";
 import { FiSearch, FiMapPin, FiX } from "react-icons/fi";
 
 const LocationSearch = ({

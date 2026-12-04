@@ -1,12 +1,12 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import apiClient from "../../../api/axiosConfig";
-import OptimizedImage from "../../../components/ui/OptimizedImage.jsx";
-import { formatPrecio, sanitizeMoneda } from "../../../utils/priceUtils";
+import apiClient from "@/shared/api/axiosConfig";
+import OptimizedImage from "@/shared/components/ui/OptimizedImage.jsx";
+import { formatPrecio, sanitizeMoneda } from "@/shared/utils/priceUtils";
 import {
   AnimatedSection,
   useSectionReveal,
-} from "../../../hooks/useScrollAnimations";
+} from "@/shared/hooks/useScrollAnimations";
 import {
   FiArrowRight,
   FiClock,
@@ -16,7 +16,7 @@ import {
   FiPlus,
 } from "react-icons/fi";
 import { FaShip, FaRoute } from "react-icons/fa";
-import { ROUTES } from "../../../app/routes";
+import { ROUTES } from "@/app/routes";
 
 // Badge config (copiado del Home para mantener consistencia visual)
 const getBadgeConfig = (rawType) => {

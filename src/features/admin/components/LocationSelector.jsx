@@ -17,7 +17,7 @@ import {
   FiTrash2,
 } from "react-icons/fi";
 import LocationSearch from "./LocationSearch";
-import { reverseGeocode } from "../../../services/geocodingService";
+import { reverseGeocode } from "@/shared/services/geocodingService";
 
 const center = [23.6345, -102.5528];
 

@@ -1,5 +1,5 @@
 import { FiCheckSquare } from "react-icons/fi";
-import ExpandableContent from "../../../components/ui/ExpandableContent.jsx";
+import ExpandableContent from "@/shared/components/ui/ExpandableContent.jsx";
 
 const Requirements = ({ requisitos }) => {
   const procesarRequisitos = (reqs) => {

@@ -8,7 +8,7 @@ import {
   useRef,
 } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { useMayoristas } from "../hooks/useMayoristas";
+import { useMayoristas } from "@/features/admin/hooks/useMayoristas";
 import {
   FiArrowUp,
   FiArrowDown,
@@ -20,14 +20,17 @@ import {
   FiTag,
   FiRefreshCw,
 } from "react-icons/fi";
-import AdminHeaderCard from "../components/AdminHeaderCard";
-import MayoristaCard from "../components/MayoristaCard";
-import ConfirmDialog from "../components/ConfirmDialog";
-import { useNotifications } from "../hooks/useNotifications";
-import Pagination from "../../../components/ui/Pagination";
-import api from "../../../api";
-import { getOperation, clearOperation } from "../utils/operationBus";
-import { ROUTES } from "../../../app/routes";
+import AdminHeaderCard from "@/features/admin/components/AdminHeaderCard";
+import MayoristaCard from "@/features/admin/components/MayoristaCard";
+import ConfirmDialog from "@/features/admin/components/ConfirmDialog";
+import { useNotifications } from "@/features/admin/hooks/useNotifications";
+import Pagination from "@/shared/components/ui/Pagination";
+import api from "@/shared/api";
+import {
+  getOperation,
+  clearOperation,
+} from "@/features/admin/utils/operationBus";
+import { ROUTES } from "@/app/routes";
 
 const AdminMayoristasPage = () => {
   const fieldId = useId();

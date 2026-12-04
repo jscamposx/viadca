@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowRightLeft } from "lucide-react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { getPaquetesPublic } from "../../../api/packagesService";
+import { getPaquetesPublic } from "@/shared/api/packagesService";
 
 const FALLBACK_ROUTES = [
   {

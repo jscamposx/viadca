@@ -1,4 +1,4 @@
-import apiClient from "../api/axiosConfig";
+import apiClient from "@/shared/api/axiosConfig";
 
 // Nota: No exponer API_SECRET en frontend. Usamos unsigned preset.
 

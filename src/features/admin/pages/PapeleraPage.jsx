@@ -2,14 +2,18 @@
 import { useState, useMemo, lazy, Suspense } from "react";
 import { Link } from "react-router-dom";
 import { FiTrash2, FiRefreshCw, FiSearch, FiHome } from "react-icons/fi";
-import { useNotifications } from "../hooks/useNotifications";
-import Pagination from "../../../components/ui/Pagination";
-import usePapelera from "../hooks/usePapelera";
-import AdminHeaderCard from "../components/AdminHeaderCard";
-import { ROUTES } from "../../../app/routes";
+import { useNotifications } from "@/features/admin/hooks/useNotifications";
+import Pagination from "@/shared/components/ui/Pagination";
+import usePapelera from "@/features/admin/hooks/usePapelera";
+import AdminHeaderCard from "@/features/admin/components/AdminHeaderCard";
+import { ROUTES } from "@/app/routes";
 
-const PapeleraItemCard = lazy(() => import("../components/PapeleraItemCard"));
-const ConfirmDialog = lazy(() => import("../components/ConfirmDialog"));
+const PapeleraItemCard = lazy(
+  () => import("@/features/admin/components/PapeleraItemCard"),
+);
+const ConfirmDialog = lazy(
+  () => import("@/features/admin/components/ConfirmDialog"),
+);
 
 const ITEMS_PER_PAGE = 12;
 

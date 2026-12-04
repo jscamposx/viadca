@@ -1,13 +1,13 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { useAuth } from "../../../contexts/AuthContext";
-import api from "../../../api";
-import UnifiedNav from "../../../components/layout/UnifiedNav";
-import Footer from "../../../shared/components/layout/Footer";
-import PageTransition from "../../../components/ui/PageTransition";
-import { useContactInfo } from "../../../hooks/useContactInfo";
-import OptimizedImage from "../../../components/ui/OptimizedImage";
-import { formatPrecio, sanitizeMoneda } from "../../../utils/priceUtils";
+import { useAuth } from "@/app/AuthContext";
+import api from "@/shared/api";
+import UnifiedNav from "@/shared/components/layout/UnifiedNav";
+import Footer from "@/shared/components/layout/Footer";
+import PageTransition from "@/shared/components/ui/PageTransition";
+import { useContactInfo } from "@/shared/hooks/useContactInfo";
+import OptimizedImage from "@/shared/components/ui/OptimizedImage";
+import { formatPrecio, sanitizeMoneda } from "@/shared/utils/priceUtils";
 import {
   FiPackage,
   FiLock,
@@ -17,8 +17,8 @@ import {
   FiAlertCircle,
   FiRefreshCw,
 } from "react-icons/fi";
-import { ROUTES } from "../../../app/routes";
-import { usePageSeo } from "../../../app/usePageSeo";
+import { ROUTES } from "@/app/routes";
+import { usePageSeo } from "@/app/usePageSeo";
 
 const MyPackagesPage = () => {
   usePageSeo(ROUTES.myPackages);

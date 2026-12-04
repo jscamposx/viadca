@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import api from "../../../api";
+import api from "@/shared/api";
 
 // Cache y control de petición en vuelo a nivel de módulo
 let __allPackagesCache = null; // array o null

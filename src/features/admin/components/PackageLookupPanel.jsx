@@ -6,13 +6,13 @@ import {
   FiFileText,
   FiLink,
 } from "react-icons/fi";
-import { useNotifications } from "../../admin/hooks/useNotifications";
-import { exportToExcel, getPaqueteByUrl } from "../../../api/packagesService";
-import apiClient from "../../../api/axiosConfig";
-import { formatPrecio, sanitizeMoneda } from "../../../utils/priceUtils";
-import { getImageUrl } from "../../../utils/imageUtils";
-import OptimizedImage from "../../../components/ui/OptimizedImage";
-import { toPackage } from "../../../app/routes";
+import { useNotifications } from "@/features/admin/hooks/useNotifications";
+import { exportToExcel, getPaqueteByUrl } from "@/shared/api/packagesService";
+import apiClient from "@/shared/api/axiosConfig";
+import { formatPrecio, sanitizeMoneda } from "@/shared/utils/priceUtils";
+import { getImageUrl } from "@/shared/utils/imageUtils";
+import OptimizedImage from "@/shared/components/ui/OptimizedImage";
+import { toPackage } from "@/app/routes";
 import { Link } from "react-router-dom";
 
 /**

@@ -1,5 +1,5 @@
 import { Outlet, useOutletContext, useLocation } from "react-router-dom";
-import AdminNav from "../components/AdminNav";
+import AdminNav from "@/features/admin/components/AdminNav";
 import {
   useState,
   useEffect,
@@ -7,10 +7,10 @@ import {
   useContext,
   useCallback,
 } from "react";
-import Notification from "../components/Notification";
-import { cn } from "../../../shared/utils/cn";
-import { useSEO } from "../../../hooks/useSEO";
-import { ADMIN_SEO } from "../../../app/seo";
+import Notification from "@/features/admin/components/Notification";
+import { cn } from "@/shared/utils/cn";
+import { useSEO } from "@/shared/hooks/useSEO";
+import { ADMIN_SEO } from "@/app/seo";
 
 const NotificationContext = createContext();
 

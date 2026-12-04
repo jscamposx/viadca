@@ -1,5 +1,5 @@
 import React, { useRef, useState, useEffect } from "react";
-import { AnimatedSection } from "../../../hooks/useScrollAnimations";
+import { AnimatedSection } from "@/shared/hooks/useScrollAnimations";
 
 const fallbackImg = "/images/destinations-hero-fallback.jpg";
 

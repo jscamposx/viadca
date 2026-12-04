@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { FiUsers, FiSearch, FiX, FiCheck, FiAlertCircle } from "react-icons/fi";
-import api from "../../../api";
+import api from "@/shared/api";
 
 const UsuariosAutorizadosSelector = ({
   usuariosAutorizadosIds = [],

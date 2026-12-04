@@ -1,4 +1,4 @@
-import { cn } from "../../utils/cn";
+import { cn } from "@/shared/utils/cn";
 
 /** Divisor de 1px. En Adwaita sustituye a la sombra para separar superficies. */
 const Divider = ({ className, orientation = "horizontal", ...props }) => (

@@ -1,15 +1,15 @@
-import PageTransition from "../../../components/ui/PageTransition";
-import UnifiedNav from "../../../components/layout/UnifiedNav";
-import Footer from "../../../shared/components/layout/Footer";
-import { useContactChannels } from "../hooks/useContactChannels";
-import ContactChannelCards from "../components/ContactChannelCards";
-import ContactCta from "../components/ContactCta";
-import ContactHero from "../components/ContactHero";
-import ContactHours from "../components/ContactHours";
-import ContactMap from "../components/ContactMap";
-import ContactSocials from "../components/ContactSocials";
-import { usePageSeo } from "../../../app/usePageSeo";
-import { ROUTES } from "../../../app/routes";
+import PageTransition from "@/shared/components/ui/PageTransition";
+import UnifiedNav from "@/shared/components/layout/UnifiedNav";
+import Footer from "@/shared/components/layout/Footer";
+import { useContactChannels } from "@/features/contact/hooks/useContactChannels";
+import ContactChannelCards from "@/features/contact/components/ContactChannelCards";
+import ContactCta from "@/features/contact/components/ContactCta";
+import ContactHero from "@/features/contact/components/ContactHero";
+import ContactHours from "@/features/contact/components/ContactHours";
+import ContactMap from "@/features/contact/components/ContactMap";
+import ContactSocials from "@/features/contact/components/ContactSocials";
+import { usePageSeo } from "@/app/usePageSeo";
+import { ROUTES } from "@/app/routes";
 
 /** Solo ensambla: los datos salen de useContactChannels (regla 1.4). */
 const ContactPage = () => {

@@ -1,7 +1,7 @@
 import { FiMail, FiPhone } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
-import { useContactInfo } from "../../../hooks/useContactInfo";
-import { useContactActions } from "../../../hooks/useContactActions";
+import { useContactInfo } from "@/shared/hooks/useContactInfo";
+import { useContactActions } from "@/shared/hooks/useContactActions";
 
 const DURANGO = { lat: 24.0277, lng: -104.6532 };
 const COORD_RE = /(-?\d+\.\d+),\s*(-?\d+\.\d+)/;

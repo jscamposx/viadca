@@ -9,7 +9,7 @@ import {
   FiGlobe,
   FiFileText,
 } from "react-icons/fi";
-import { formatPrecio, sanitizeMoneda } from "../../../utils/priceUtils";
+import { formatPrecio, sanitizeMoneda } from "@/shared/utils/priceUtils";
 
 const ConfigurationForm = ({ formData, onFormChange, isEdit = false }) => {
   // Moneda normalizada para el paquete

@@ -7,10 +7,10 @@ import {
   FiMenu,
   FiX,
 } from "react-icons/fi";
-import { useAuth } from "../../../contexts/AuthContext";
-import { ROUTES } from "../../../app/routes";
-import { cn } from "../../../shared/utils/cn";
-import { Button, Divider } from "../../../shared/components/ui";
+import { useAuth } from "@/app/AuthContext";
+import { ROUTES } from "@/app/routes";
+import { cn } from "@/shared/utils/cn";
+import { Button, Divider } from "@/shared/components/ui";
 import UserAvatar from "./UserAvatar";
 import AdminNavItem from "./AdminNavItem";
 import {

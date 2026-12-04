@@ -1,5 +1,5 @@
 import { forwardRef } from "react";
-import { cn } from "../../utils/cn";
+import { cn } from "@/shared/utils/cn";
 import { cardVariants } from "./variants";
 
 const Card = forwardRef(({ className, variant, padding, ...props }, ref) => (

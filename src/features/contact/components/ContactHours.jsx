@@ -1,5 +1,5 @@
 import { FiCalendar, FiClock } from "react-icons/fi";
-import { BoxedList, BoxedListRow } from "../../../shared/components/ui";
+import { BoxedList, BoxedListRow } from "@/shared/components/ui";
 
 const estaCerrado = (horario) => horario.toLowerCase().includes("cerrado");
 

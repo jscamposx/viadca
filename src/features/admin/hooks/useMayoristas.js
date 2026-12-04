@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from "react";
-import api from "../../../api";
+import api from "@/shared/api";
 
 // Caché y promesa en curso a nivel de módulo por combinación page|limit|search
 const mayoristasCache = new Map(); // key -> { list, totalPages, totalItems }

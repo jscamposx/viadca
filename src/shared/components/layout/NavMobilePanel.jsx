@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { FiHelpCircle, FiHome, FiPackage } from "react-icons/fi";
-import { ROUTES } from "../../app/routes";
-import { Divider } from "../../shared/components/ui";
+import { ROUTES } from "@/app/routes";
+import { Divider } from "@/shared/components/ui";
 import { navRowVariants } from "./navVariants";
 import NavMobileUser from "./NavMobileUser";
 

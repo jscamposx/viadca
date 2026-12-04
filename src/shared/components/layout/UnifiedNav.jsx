@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { FiMenu, FiX } from "react-icons/fi";
-import { useAuth } from "../../contexts/AuthContext";
-import { PUBLIC_NAV_LINKS, ROUTES } from "../../app/routes";
-import { cn } from "../../shared/utils/cn";
-import { Button } from "../../shared/components/ui";
-import OptimizedImage from "../ui/OptimizedImage";
+import { useAuth } from "@/app/AuthContext";
+import { PUBLIC_NAV_LINKS, ROUTES } from "@/app/routes";
+import { cn } from "@/shared/utils/cn";
+import { Button } from "@/shared/components/ui";
+import OptimizedImage from "@/shared/components/ui/OptimizedImage";
 import {
   useActiveSection,
   useClickOutside,

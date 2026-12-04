@@ -1,7 +1,7 @@
 import React from "react";
 import { FiUser } from "react-icons/fi";
-import { useAuth } from "../../../contexts/AuthContext";
-import { cn } from "../../../shared/utils/cn";
+import { useAuth } from "@/app/AuthContext";
+import { cn } from "@/shared/utils/cn";
 import { avatarVariants } from "./adminVariants";
 
 const UserAvatar = ({

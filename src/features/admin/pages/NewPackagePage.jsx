@@ -15,21 +15,21 @@ import {
   FiCheck,
   FiChevronRight,
 } from "react-icons/fi";
-import { usePackage } from "../../package/hooks/usePackage";
-import { usePackageForm } from "../hooks/usePackageForm";
-import BasicInfoForm from "../components/BasicInfoForm";
-import PricingForm from "../components/PricingForm";
-import LocationSelector from "../components/LocationSelector";
-import DestinationImageManager from "../components/DestinationImageManager";
-import HotelFinder from "../components/HotelFinder.jsx";
-import MayoristasForm from "../components/MayoristasForm";
-import ConfigurationForm from "../components/ConfigurationForm";
-import UsuariosVisibilidadForm from "../components/UsuariosVisibilidadForm";
-import Loading from "../../package/components/Loading";
-import Error from "../../package/components/Error";
-import PatchPreview from "../components/PatchPreview";
-import { setOperation } from "../utils/operationBus";
-import { ROUTES } from "../../../app/routes";
+import { usePackage } from "@/features/package/hooks/usePackage";
+import { usePackageForm } from "@/features/admin/hooks/usePackageForm";
+import BasicInfoForm from "@/features/admin/components/BasicInfoForm";
+import PricingForm from "@/features/admin/components/PricingForm";
+import LocationSelector from "@/features/admin/components/LocationSelector";
+import DestinationImageManager from "@/features/admin/components/DestinationImageManager";
+import HotelFinder from "@/features/admin/components/HotelFinder.jsx";
+import MayoristasForm from "@/features/admin/components/MayoristasForm";
+import ConfigurationForm from "@/features/admin/components/ConfigurationForm";
+import UsuariosVisibilidadForm from "@/features/admin/components/UsuariosVisibilidadForm";
+import Loading from "@/features/package/components/Loading";
+import Error from "@/features/package/components/Error";
+import PatchPreview from "@/features/admin/components/PatchPreview";
+import { setOperation } from "@/features/admin/utils/operationBus";
+import { ROUTES } from "@/app/routes";
 
 // Página de creación y edición de paquetes
 const NuevoPaquete = () => {

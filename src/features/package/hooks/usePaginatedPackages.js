@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from "react";
-import api from "../../../api";
+import api from "@/shared/api";
 
 // Caché e in-flight por combinación page|limit|search|filters a nivel de módulo
 const paquetesCache = new Map(); // key -> { data, totalPages, totalItems }

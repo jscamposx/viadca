@@ -1,7 +1,7 @@
 import React, { useId, useState, useEffect } from "react";
 import { FiUsers, FiTag, FiSearch, FiLoader } from "react-icons/fi";
-import { useMayoristas } from "../hooks/useMayoristas";
-import Pagination from "../../../components/ui/Pagination";
+import { useMayoristas } from "@/features/admin/hooks/useMayoristas";
+import Pagination from "@/shared/components/ui/Pagination";
 
 const MayoristasForm = ({ formData, onFormChange }) => {
   const fieldId = useId();

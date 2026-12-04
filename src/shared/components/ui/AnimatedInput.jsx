@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { cn } from "../../shared/utils/cn";
+import { cn } from "@/shared/utils/cn";
 
 const AnimatedInput = ({
   label,

@@ -13,8 +13,8 @@ import {
   FiPause,
   FiEye,
 } from "react-icons/fi";
-import useQueueHistory from "../hooks/useQueueHistory";
-import { Badge } from "../../../shared/components/ui";
+import useQueueHistory from "@/features/admin/hooks/useQueueHistory";
+import { Badge } from "@/shared/components/ui";
 
 const STATUS_CONFIG = {
   completed: {

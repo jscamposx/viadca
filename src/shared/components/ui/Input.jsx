@@ -1,5 +1,5 @@
 import { forwardRef } from "react";
-import { cn } from "../../utils/cn";
+import { cn } from "@/shared/utils/cn";
 
 const Input = forwardRef(({ className, invalid, ...props }, ref) => (
   <input

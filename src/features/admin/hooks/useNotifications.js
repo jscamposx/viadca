@@ -1,4 +1,4 @@
-import { useNotification } from "../pages/AdminLayout";
+import { useNotification } from "@/features/admin/pages/AdminLayout";
 import { useMemo } from "react";
 
 export const useNotifications = () => {

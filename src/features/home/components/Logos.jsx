@@ -3,7 +3,7 @@ import React from "react";
 import {
   AnimatedSection,
   useSectionReveal,
-} from "../../../hooks/useScrollAnimations";
+} from "@/shared/hooks/useScrollAnimations";
 
 const defaultLogos = [
   {

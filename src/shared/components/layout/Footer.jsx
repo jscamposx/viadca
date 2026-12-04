@@ -1,8 +1,8 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { useContactActions } from "../../../hooks/useContactActions"; // nuevo hook para unificar lógica
-import OptimizedImage from "../../../components/ui/OptimizedImage.jsx";
-import { ROUTES } from "../../../app/routes";
+import { useContactActions } from "@/shared/hooks/useContactActions"; // nuevo hook para unificar lógica
+import OptimizedImage from "@/shared/components/ui/OptimizedImage.jsx";
+import { ROUTES } from "@/app/routes";
 
 const Footer = ({ contactInfo, contactLoading }) => {
   const { openWhatsApp, getPhoneHref, onPhoneClick, ToastPortal } =

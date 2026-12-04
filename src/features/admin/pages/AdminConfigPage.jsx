@@ -17,7 +17,7 @@ import {
   FiAlertCircle,
   FiEye,
 } from "react-icons/fi";
-import contactService from "../../../api/contactService";
+import contactService from "@/shared/api/contactService";
 
 const EMPTY = {
   telefono: "",

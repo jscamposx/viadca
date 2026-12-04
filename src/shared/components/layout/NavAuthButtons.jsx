@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
-import { ROUTES } from "../../app/routes";
-import { cn } from "../../shared/utils/cn";
-import { buttonVariants } from "../../shared/components/ui";
+import { ROUTES } from "@/app/routes";
+import { cn } from "@/shared/utils/cn";
+import { buttonVariants } from "@/shared/components/ui";
 
 /** Accesos de entrar y registrarse cuando no hay sesión (escritorio). */
 const NavAuthButtons = ({ onImage }) => (

@@ -9,7 +9,7 @@ import {
   FiLink,
   FiBarChart2,
 } from "react-icons/fi";
-import useQueueStats from "../hooks/useQueueStats";
+import useQueueStats from "@/features/admin/hooks/useQueueStats";
 
 const formatDuration = (ms) => {
   if (ms === null || ms === undefined) return "0ms";

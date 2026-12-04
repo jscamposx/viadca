@@ -8,7 +8,7 @@ import {
   FiUser,
   FiUsers,
 } from "react-icons/fi";
-import { ROUTES } from "../../../app/routes";
+import { ROUTES } from "@/app/routes";
 
 /** Secciones del panel. Las rutas salen de ROUTES (regla 5.2). */
 export const ADMIN_NAV_LINKS = [

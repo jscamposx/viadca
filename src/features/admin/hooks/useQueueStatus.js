@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import queueService from "../../../api/queueService";
+import queueService from "@/shared/api/queueService";
 
 const DEFAULT_POLL_INTERVAL = 10000; // 10s
 

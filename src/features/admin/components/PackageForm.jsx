@@ -1,7 +1,7 @@
 import { useId, useState, useEffect } from "react";
 import { FiTag, FiX, FiPercent, FiDollarSign, FiUsers } from "react-icons/fi";
-import { useMayoristas } from "../hooks/useMayoristas";
-import { sanitizeMoneda } from "../../../utils/priceUtils";
+import { useMayoristas } from "@/features/admin/hooks/useMayoristas";
+import { sanitizeMoneda } from "@/shared/utils/priceUtils";
 
 const PackageForm = ({ formData, onFormChange }) => {
   const fieldId = useId();

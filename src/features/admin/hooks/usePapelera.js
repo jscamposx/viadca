@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from "react";
-import apiClient from "../../../api/axiosConfig";
+import apiClient from "@/shared/api/axiosConfig";
 
 // Caché y promesas en vuelo por tipo a nivel de módulo
 const trashCache = {

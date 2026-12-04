@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import authService from "../api/authService";
+import authService from "@/shared/api/authService";
 
 let usersCache = null;
 let usersCacheKey = null;

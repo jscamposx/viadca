@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from "react";
-import queueService from "../../../api/queueService";
+import queueService from "@/shared/api/queueService";
 
 /**
  * Hook para obtener estadísticas de la cola
