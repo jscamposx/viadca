@@ -1,8 +1,15 @@
-import React, { useEffect, useState, useRef, useMemo } from "react";
+import React, { useEffect, useState, useRef } from "react";
+import { PUBLIC_NAV_LINKS, ROUTES } from "../../app/routes";
+import {
+  useActiveSection,
+  useClickOutside,
+  useDisplayUser,
+  useHeaderHeight,
+  useNavScroll,
+} from "./useUnifiedNav";
 import { Link, useLocation } from "react-router-dom";
 import { useAuth } from "../../contexts/AuthContext";
 import OptimizedImage from "../ui/OptimizedImage";
-import { ROUTES } from "../../app/routes";
 
 /*
  * Navbar unificada (para /paquetes y futuras páginas) con el mismo look & feel de la homepage.
@@ -20,44 +27,27 @@ const UnifiedNav = ({
   hideNavLinks = false,
 }) => {
   const { user, isAuthenticated, isAdmin, logout } = useAuth();
-  const [isScrolled, setIsScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
   const userBtnRef = useRef(null);
   const dropdownRef = useRef(null);
   const location = useLocation();
   const headerRef = useRef(null);
-  const [activeSectionId, setActiveSectionId] = useState(null);
   const hasSectionNav = sectionLinks && sectionLinks.length > 0;
-  const [headerHeight, setHeaderHeight] = useState(0);
 
-  useEffect(() => {
-    let last = window.scrollY > 50;
-    setIsScrolled(last);
-    let ticking = false;
-    const onScroll = () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        const sc = window.scrollY > 50;
-        if (sc !== last) {
-          last = sc;
-          setIsScrolled(sc);
-        }
-        const doc = document.documentElement;
-        const scrollTop =
-          window.scrollY || doc.scrollTop || document.body.scrollTop || 0;
-        const max = doc.scrollHeight - window.innerHeight;
-        const pct =
-          max > 0 ? Math.min(100, Math.max(0, (scrollTop / max) * 100)) : 0;
-        setScrollProgress(pct);
-        ticking = false;
-      });
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  const { isScrolled, scrollProgress } = useNavScroll();
+  const headerHeight = useHeaderHeight(headerRef, [
+    isScrolled,
+    hasSectionNav,
+    sectionLinks.length,
+  ]);
+  const activeSectionId = useActiveSection(sectionLinks, headerHeight);
+  const { displayName, displayEmail, userInitial } = useDisplayUser(user);
+  useClickOutside(
+    [dropdownRef, userBtnRef],
+    () => setUserMenuOpen(false),
+    userMenuOpen,
+  );
 
   // Cerrar menús al cambiar de ruta
   useEffect(() => {
@@ -65,41 +55,7 @@ const UnifiedNav = ({
     setUserMenuOpen(false);
   }, [location.pathname]);
 
-  const displayName = useMemo(() => {
-    if (!user) return "Usuario";
-    return (
-      user.nombre ||
-      user.name ||
-      user.usuario ||
-      user.username ||
-      (user.email && user.email.split("@")[0]) ||
-      "Usuario"
-    );
-  }, [user]);
-  const displayEmail = user?.email || user?.correo || null;
-  const userInitial = displayName.charAt(0).toUpperCase();
-
-  // Cerrar menú usuario clic fuera
-  useEffect(() => {
-    const onClick = (e) => {
-      if (
-        userMenuOpen &&
-        dropdownRef.current &&
-        !dropdownRef.current.contains(e.target) &&
-        !userBtnRef.current.contains(e.target)
-      ) {
-        setUserMenuOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", onClick);
-    return () => document.removeEventListener("mousedown", onClick);
-  }, [userMenuOpen]);
-
-  const navLinks = [
-    { to: "/", label: "Inicio" },
-    { to: "/paquetes", label: "Paquetes" },
-    { to: "/preguntas-frecuentes", label: "Ayuda" },
-  ];
+  const navLinks = PUBLIC_NAV_LINKS;
 
   // Si el menú móvil está abierto y la navbar es transparente, forzar fondo sólido
   const headerBgClass = isScrolled
@@ -110,58 +66,7 @@ const UnifiedNav = ({
         : "bg-transparent"
       : "bg-white/80 lg:bg-gradient-to-br lg:from-blue-50/90 lg:to-orange-50/90";
 
-  useEffect(() => {
-    if (headerRef.current) {
-      setHeaderHeight(headerRef.current.offsetHeight || 0);
-    }
-  }, [isScrolled, hasSectionNav, sectionLinks.length]);
-
-  useEffect(() => {
-    if (typeof document === "undefined") return;
-    const root = document.documentElement;
-    if (!root) return;
-    const value = `${headerHeight || 0}px`;
-    root.style.setProperty("--unified-nav-height", value);
-    return () => {
-      root.style.removeProperty("--unified-nav-height");
-    };
-  }, [headerHeight]);
-
   // Scroll spy para secciones
-  useEffect(() => {
-    if (!hasSectionNav) return;
-    const ids = sectionLinks.map((s) => s.id);
-    const getScrollMarginTop = (el) => {
-      try {
-        const smt = parseFloat(
-          window.getComputedStyle(el).scrollMarginTop || "0",
-        );
-        return isNaN(smt) ? 0 : smt;
-      } catch {
-        return 0;
-      }
-    };
-    const onScroll = () => {
-      let current = ids[0];
-      for (const id of ids) {
-        const el = document.getElementById(id);
-        if (!el) continue;
-        const rect = el.getBoundingClientRect();
-        // Usar scroll-margin-top de la sección para alinear el umbral con los anclajes CSS
-        const smt = getScrollMarginTop(el);
-        const offset = smt || headerHeight + 24;
-        if (rect.top - offset <= 1) {
-          current = id;
-        } else {
-          break;
-        }
-      }
-      setActiveSectionId(current);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [hasSectionNav, sectionLinks, headerHeight]);
 
   const scrollToSection = (id) => {
     const el = document.getElementById(id);
@@ -394,7 +299,7 @@ const UnifiedNav = ({
                         </svg>
                         <span className="font-medium">Mis Paquetes</span>
                       </Link>
-                      {location.pathname === "/mis-paquetes" && (
+                      {location.pathname === ROUTES.myPackages && (
                         <Link
                           to={ROUTES.home}
                           onClick={() => setUserMenuOpen(false)}
@@ -548,7 +453,7 @@ const UnifiedNav = ({
 
                         // Iconos para cada enlace
                         const getIcon = () => {
-                          if (link.to === "/") {
+                          if (link.to === ROUTES.home) {
                             return (
                               <svg
                                 className="h-5 w-5"
@@ -565,7 +470,7 @@ const UnifiedNav = ({
                                 />
                               </svg>
                             );
-                          } else if (link.to === "/paquetes") {
+                          } else if (link.to === ROUTES.packages) {
                             return (
                               <svg
                                 className="h-5 w-5"
@@ -582,7 +487,7 @@ const UnifiedNav = ({
                                 />
                               </svg>
                             );
-                          } else if (link.to === "/preguntas-frecuentes") {
+                          } else if (link.to === ROUTES.faq) {
                             return (
                               <svg
                                 className="h-5 w-5"
@@ -710,7 +615,7 @@ const UnifiedNav = ({
                         </svg>
                         <span className="font-medium">Mis Paquetes</span>
                       </Link>
-                      {location.pathname === "/mis-paquetes" && (
+                      {location.pathname === ROUTES.myPackages && (
                         <Link
                           to={ROUTES.home}
                           onClick={() => setMobileOpen(false)}
