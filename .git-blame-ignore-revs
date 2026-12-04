@@ -1,0 +1,6 @@
+# Revisiones de solo-formato. Ignóralas en git blame:
+#   git config blame.ignoreRevsFile .git-blame-ignore-revs
+# (o usa: git blame --ignore-revs-file .git-blame-ignore-revs)
+
+# estilo: formatear todo el repo con prettier (fase 1)
+9925110d8e8ad101489546fde5a0121f8b33e7e0
