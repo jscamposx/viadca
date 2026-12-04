@@ -199,8 +199,8 @@ curl -A facebookexternalhit https://www.viadca.app/paquetes/<codigo> | grep "og:
 
 ## 10. Estado actual
 
-**Fases 1 y 2 completadas**, **fase 3 casi** (falta la conversión visual de
-`UnifiedNav`).
+**Fases 1, 2 y 3 completadas.** Siguiente: fase 4, el barrido de paleta,
+superficies y radios.
 
 Deuda conocida, con dueño asignado por fase:
 
@@ -260,15 +260,15 @@ Deuda conocida, con dueño asignado por fase:
   cascada que tenían `index.css` y `App.css` por separado. Se resuelve en la
   fase 4, cuando esa capa pasa a tokens.
 
-### Pendiente inmediato (fase 3)
+### Siguiente paso (fase 4)
 
-**`UnifiedNav` sigue con el diseño viejo.** Se le extrajo la lógica a
-`useUnifiedNav.js` y se le quitaron los literales de ruta, pero las 746
-líneas de JSX conservan los degradados, las sombras y los azules/morados.
-Es el componente que aparece en todas las páginas públicas, con modo
-transparente, panel móvil, menú de usuario y enlaces de sección, así que la
-conversión merece un paso propio con verificación en móvil y escritorio y en
-los dos temas.
+El barrido de paleta. Lo que queda por convertir es el **contenido** de las
+páginas: ~2.000 usos de `slate`/`gray`, 676 de `blue`, y los de `indigo` y
+`purple`, más las 651 utilidades de sombra y los seis radios.
 
-Hasta que eso pase, el modo oscuro sigue siendo opt-in: la cabecera pública
-se vería clara sobre contenido oscuro.
+**Hasta que eso pase, el modo oscuro sigue siendo opt-in**
+(`<html data-theme="dark">`). La navegación y `ContactPage` ya responden a
+los tokens, pero el resto de las páginas sigue con `bg-white` y slate a
+pelo: activar `prefers-color-scheme` ahora dejaría cabecera oscura sobre
+contenido claro. La fase 4 lo activa al terminar, y ahí `theme.css` pasa a
+`color-scheme: light dark`.
