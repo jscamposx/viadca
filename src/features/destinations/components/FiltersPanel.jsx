@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useId, useState, useEffect } from "react";
 import { FiX, FiRotateCcw } from "react-icons/fi";
 
 const defaultState = {
@@ -23,6 +23,7 @@ const TIPOS = [
 const CONTINENTES = ["América", "Europa", "Asia", "África", "Oceanía"];
 
 const FiltersPanel = ({ open, onClose, onApply, initial }) => {
+  const fieldId = useId();
   const [values, setValues] = useState(defaultState);
 
   useEffect(() => {
@@ -136,8 +137,14 @@ const FiltersPanel = ({ open, onClose, onApply, initial }) => {
             </h4>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="mb-1.5 block text-xs text-muted">Desde</label>
+                <label
+                  htmlFor={`${fieldId}-campo1`}
+                  className="mb-1.5 block text-xs text-muted"
+                >
+                  Desde
+                </label>
                 <input
+                  id={`${fieldId}-campo1`}
                   type="number"
                   value={values.minPrecio}
                   placeholder="0"
@@ -146,8 +153,14 @@ const FiltersPanel = ({ open, onClose, onApply, initial }) => {
                 />
               </div>
               <div>
-                <label className="mb-1.5 block text-xs text-muted">Hasta</label>
+                <label
+                  htmlFor={`${fieldId}-campo2`}
+                  className="mb-1.5 block text-xs text-muted"
+                >
+                  Hasta
+                </label>
                 <input
+                  id={`${fieldId}-campo2`}
                   type="number"
                   value={values.maxPrecio}
                   placeholder="∞"
@@ -178,8 +191,14 @@ const FiltersPanel = ({ open, onClose, onApply, initial }) => {
             </h4>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="mb-1.5 block text-xs text-muted">Desde</label>
+                <label
+                  htmlFor={`${fieldId}-campo3`}
+                  className="mb-1.5 block text-xs text-muted"
+                >
+                  Desde
+                </label>
                 <input
+                  id={`${fieldId}-campo3`}
                   type="number"
                   value={values.minDuracion}
                   placeholder="1"
@@ -188,8 +207,14 @@ const FiltersPanel = ({ open, onClose, onApply, initial }) => {
                 />
               </div>
               <div>
-                <label className="mb-1.5 block text-xs text-muted">Hasta</label>
+                <label
+                  htmlFor={`${fieldId}-campo4`}
+                  className="mb-1.5 block text-xs text-muted"
+                >
+                  Hasta
+                </label>
                 <input
+                  id={`${fieldId}-campo4`}
                   type="number"
                   value={values.maxDuracion}
                   placeholder="∞"

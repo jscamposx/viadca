@@ -52,8 +52,10 @@ export default defineConfig([
       "jsx-a11y/click-events-have-key-events": "warn",
       "jsx-a11y/no-static-element-interactions": "warn",
       "jsx-a11y/no-noninteractive-element-interactions": "warn",
-      // 53 pendientes: <label> sin htmlFor junto a <input> sin id
-      "jsx-a11y/label-has-associated-control": "warn",
+      // `depth` por encima del 2 por defecto: varias etiquetas llevan su
+      // texto dentro de un <div><span>, y con la profundidad por defecto la
+      // regla no lo ve y las marca como etiquetas sin texto.
+      "jsx-a11y/label-has-associated-control": ["warn", { depth: 4 }],
       "no-unused-vars": ["error", { varsIgnorePattern: "^[A-Z_]" }],
     },
   },

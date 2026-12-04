@@ -1,4 +1,5 @@
 import {
+  useId,
   useState,
   useEffect,
   useDeferredValue,
@@ -29,6 +30,7 @@ import { getOperation, clearOperation } from "../utils/operationBus";
 import { ROUTES } from "../../../app/routes";
 
 const AdminMayoristasPage = () => {
+  const fieldId = useId();
   const location = useLocation();
   const processedLocationKey = useRef(null);
   const { notify } = useNotifications();
@@ -611,11 +613,15 @@ const AdminMayoristasPage = () => {
               <div className="grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-2 lg:gap-6 xl:grid-cols-3">
                 {/* Tipo de producto */}
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-fg lg:mb-3">
+                  <label
+                    htmlFor={`${fieldId}-campo1`}
+                    className="mb-2 block text-sm font-medium text-fg lg:mb-3"
+                  >
                     <FiTag className="mr-1 inline h-4 w-4" />
                     Tipo de Producto
                   </label>
                   <select
+                    id={`${fieldId}-campo1`}
                     value={tipoFilter}
                     onChange={(e) => setTipoFilter(e.target.value)}
                     className="w-full rounded-control border border-border-subtle px-3 py-2.5 text-sm focus:border-transparent focus:ring-2 focus:ring-accent/30 lg:rounded-card lg:py-3 lg:text-base"

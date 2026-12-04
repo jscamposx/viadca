@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from "react";
+import React, { useId, useState, useMemo, useEffect } from "react";
 import {
   FiDollarSign,
   FiPercent,
@@ -13,6 +13,7 @@ import {
 import { formatPrecio, sanitizeMoneda } from "../../../utils/priceUtils";
 
 const PricingForm = ({ formData, onFormChange, errors = {} }) => {
+  const fieldId = useId();
   // Nuevo enfoque: el usuario ingresa el Total (precio base) y un Descuento opcional.
   // El precio_total (enviado al backend) SIEMPRE representará el precio final (base - descuento).
   // El backend / frontend público reconstruyen precio original = precio_total + descuento.
@@ -216,11 +217,15 @@ const PricingForm = ({ formData, onFormChange, errors = {} }) => {
       <div className="rounded-card border border-accent/25 bg-accent/10 p-6">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <label className="mb-2 flex items-center gap-2 text-sm font-semibold text-fg">
+            <label
+              htmlFor={`${fieldId}-moneda`}
+              className="mb-2 flex items-center gap-2 text-sm font-semibold text-fg"
+            >
               <FiTag className="h-4 w-4 text-accent" />
               Moneda
             </label>
             <select
+              id={`${fieldId}-moneda`}
               name="moneda"
               value={moneda}
               onChange={handleMonedaChange}
@@ -255,7 +260,10 @@ const PricingForm = ({ formData, onFormChange, errors = {} }) => {
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
             {/* Precio Base */}
             <div className="group">
-              <label className="mb-2 flex items-center gap-2 text-sm font-semibold text-fg">
+              <label
+                htmlFor={`${fieldId}-campo1`}
+                className="mb-2 flex items-center gap-2 text-sm font-semibold text-fg"
+              >
                 <div className="rounded-control bg-accent/10 p-1.5">
                   <FiDollarSign className="h-4 w-4 text-accent" />
                 </div>
@@ -271,6 +279,7 @@ const PricingForm = ({ formData, onFormChange, errors = {} }) => {
                   {moneda === "MXN" ? "$" : "$"}
                 </span>
                 <input
+                  id={`${fieldId}-campo1`}
                   type="text"
                   value={formatNumber(precioBase)}
                   onChange={handlePrecioBaseChange}
@@ -293,7 +302,10 @@ const PricingForm = ({ formData, onFormChange, errors = {} }) => {
 
             {/* Descuento */}
             <div className="group">
-              <label className="mb-2 flex items-center gap-2 text-sm font-semibold text-fg">
+              <label
+                htmlFor={`${fieldId}-campo2`}
+                className="mb-2 flex items-center gap-2 text-sm font-semibold text-fg"
+              >
                 <div className="rounded-control bg-success/10 p-1.5">
                   <FiTrendingDown className="h-4 w-4 text-success" />
                 </div>
@@ -309,6 +321,7 @@ const PricingForm = ({ formData, onFormChange, errors = {} }) => {
                   {moneda === "MXN" ? "$" : "$"}
                 </span>
                 <input
+                  id={`${fieldId}-campo2`}
                   type="text"
                   value={formatNumber(descuento)}
                   onChange={handleDescuentoChange}
@@ -336,7 +349,10 @@ const PricingForm = ({ formData, onFormChange, errors = {} }) => {
 
             {/* Anticipo */}
             <div className="group">
-              <label className="mb-2 flex items-center gap-2 text-sm font-semibold text-fg">
+              <label
+                htmlFor={`${fieldId}-anticipo`}
+                className="mb-2 flex items-center gap-2 text-sm font-semibold text-fg"
+              >
                 <div className="rounded-control bg-success/10 p-1.5">
                   <FiCreditCard className="h-4 w-4 text-success" />
                 </div>
@@ -352,6 +368,7 @@ const PricingForm = ({ formData, onFormChange, errors = {} }) => {
                   {moneda === "MXN" ? "$" : "$"}
                 </span>
                 <input
+                  id={`${fieldId}-anticipo`}
                   type="text"
                   name="anticipo"
                   value={formatNumber(formData.anticipo)}
@@ -383,7 +400,10 @@ const PricingForm = ({ formData, onFormChange, errors = {} }) => {
 
             {/* Personas */}
             <div className="group">
-              <label className="mb-2 flex items-center gap-2 text-sm font-semibold text-fg">
+              <label
+                htmlFor={`${fieldId}-personas`}
+                className="mb-2 flex items-center gap-2 text-sm font-semibold text-fg"
+              >
                 <div className="rounded-control bg-accent/10 p-1.5">
                   <FiUsers className="h-4 w-4 text-accent" />
                 </div>
@@ -395,6 +415,7 @@ const PricingForm = ({ formData, onFormChange, errors = {} }) => {
                 </div>
               </label>
               <input
+                id={`${fieldId}-personas`}
                 type="text"
                 name="personas"
                 inputMode="numeric"

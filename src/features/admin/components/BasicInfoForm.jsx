@@ -1,14 +1,19 @@
-import React from "react";
+import React, { useId } from "react";
 
 const BasicInfoForm = ({ formData, onFormChange, errors = {} }) => {
+  const fieldId = useId();
   return (
     <div className="space-y-4 sm:space-y-6">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6">
         <div className="sm:col-span-2">
-          <label className="mb-1 block text-sm font-medium text-fg sm:mb-2">
+          <label
+            htmlFor={`${fieldId}-titulo`}
+            className="mb-1 block text-sm font-medium text-fg sm:mb-2"
+          >
             Título del Paquete *
           </label>
           <input
+            id={`${fieldId}-titulo`}
             type="text"
             name="titulo"
             value={formData.titulo || ""}
@@ -29,10 +34,14 @@ const BasicInfoForm = ({ formData, onFormChange, errors = {} }) => {
         </div>
 
         <div>
-          <label className="mb-1 block text-sm font-medium text-fg sm:mb-2">
+          <label
+            htmlFor={`${fieldId}-fecha_inicio`}
+            className="mb-1 block text-sm font-medium text-fg sm:mb-2"
+          >
             Fecha de Inicio *
           </label>
           <input
+            id={`${fieldId}-fecha_inicio`}
             type="date"
             name="fecha_inicio"
             value={formData.fecha_inicio || ""}
@@ -51,10 +60,14 @@ const BasicInfoForm = ({ formData, onFormChange, errors = {} }) => {
           )}
         </div>
         <div>
-          <label className="mb-1 block text-sm font-medium text-fg sm:mb-2">
+          <label
+            htmlFor={`${fieldId}-fecha_fin`}
+            className="mb-1 block text-sm font-medium text-fg sm:mb-2"
+          >
             Fecha de Fin *
           </label>
           <input
+            id={`${fieldId}-fecha_fin`}
             type="date"
             name="fecha_fin"
             value={formData.fecha_fin || ""}
@@ -72,10 +85,14 @@ const BasicInfoForm = ({ formData, onFormChange, errors = {} }) => {
         </div>
 
         <div className="sm:col-span-2">
-          <label className="mb-1 block text-sm font-medium text-fg sm:mb-2">
+          <label
+            htmlFor={`${fieldId}-incluye`}
+            className="mb-1 block text-sm font-medium text-fg sm:mb-2"
+          >
             ¿Qué Incluye?
           </label>
           <textarea
+            id={`${fieldId}-incluye`}
             name="incluye"
             value={formData.incluye || ""}
             onChange={onFormChange}
@@ -86,10 +103,14 @@ const BasicInfoForm = ({ formData, onFormChange, errors = {} }) => {
         </div>
 
         <div className="sm:col-span-2">
-          <label className="mb-1 block text-sm font-medium text-fg sm:mb-2">
+          <label
+            htmlFor={`${fieldId}-no_incluye`}
+            className="mb-1 block text-sm font-medium text-fg sm:mb-2"
+          >
             ¿Qué NO Incluye?
           </label>
           <textarea
+            id={`${fieldId}-no_incluye`}
             name="no_incluye"
             value={formData.no_incluye || ""}
             onChange={onFormChange}
@@ -100,10 +121,14 @@ const BasicInfoForm = ({ formData, onFormChange, errors = {} }) => {
         </div>
 
         <div className="sm:col-span-2">
-          <label className="mb-1 block text-sm font-medium text-fg sm:mb-2">
+          <label
+            htmlFor={`${fieldId}-requisitos`}
+            className="mb-1 block text-sm font-medium text-fg sm:mb-2"
+          >
             Requisitos
           </label>
           <textarea
+            id={`${fieldId}-requisitos`}
             name="requisitos"
             value={formData.requisitos || ""}
             onChange={onFormChange}

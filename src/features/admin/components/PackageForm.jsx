@@ -1,9 +1,10 @@
-import { useState, useEffect } from "react";
+import { useId, useState, useEffect } from "react";
 import { FiTag, FiX, FiPercent, FiDollarSign, FiUsers } from "react-icons/fi";
 import { useMayoristas } from "../hooks/useMayoristas";
 import { sanitizeMoneda } from "../../../utils/priceUtils";
 
 const PackageForm = ({ formData, onFormChange }) => {
+  const fieldId = useId();
   const [showDiscount, setShowDiscount] = useState(!!formData.descuento);
   const { mayoristas, loading: mayoristasLoading } = useMayoristas();
 
@@ -64,10 +65,14 @@ const PackageForm = ({ formData, onFormChange }) => {
     <div className="space-y-6">
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         <div className="md:col-span-2">
-          <label className="mb-1 block text-sm font-medium text-fg">
+          <label
+            htmlFor={`${fieldId}-titulo`}
+            className="mb-1 block text-sm font-medium text-fg"
+          >
             Título del Paquete *
           </label>
           <input
+            id={`${fieldId}-titulo`}
             type="text"
             name="titulo"
             value={formData.titulo || ""}
@@ -79,10 +84,14 @@ const PackageForm = ({ formData, onFormChange }) => {
         </div>
 
         <div>
-          <label className="mb-1 block text-sm font-medium text-fg">
+          <label
+            htmlFor={`${fieldId}-fecha_inicio`}
+            className="mb-1 block text-sm font-medium text-fg"
+          >
             Fecha de Inicio *
           </label>
           <input
+            id={`${fieldId}-fecha_inicio`}
             type="date"
             name="fecha_inicio"
             value={formData.fecha_inicio || ""}
@@ -92,10 +101,14 @@ const PackageForm = ({ formData, onFormChange }) => {
           />
         </div>
         <div>
-          <label className="mb-1 block text-sm font-medium text-fg">
+          <label
+            htmlFor={`${fieldId}-fecha_fin`}
+            className="mb-1 block text-sm font-medium text-fg"
+          >
             Fecha de Fin *
           </label>
           <input
+            id={`${fieldId}-fecha_fin`}
             type="date"
             name="fecha_fin"
             value={formData.fecha_fin || ""}
@@ -107,10 +120,14 @@ const PackageForm = ({ formData, onFormChange }) => {
 
         {/* Selector de moneda */}
         <div className="md:col-span-2">
-          <label className="mb-1 block text-sm font-medium text-fg">
+          <label
+            htmlFor={`${fieldId}-moneda`}
+            className="mb-1 block text-sm font-medium text-fg"
+          >
             Moneda
           </label>
           <select
+            id={`${fieldId}-moneda`}
             name="moneda"
             value={moneda}
             onChange={handleMonedaChange}
@@ -125,7 +142,10 @@ const PackageForm = ({ formData, onFormChange }) => {
         </div>
 
         <div>
-          <label className="mb-1 block text-sm font-medium text-fg">
+          <label
+            htmlFor={`${fieldId}-precio_total`}
+            className="mb-1 block text-sm font-medium text-fg"
+          >
             Precio Total *
           </label>
           <div className="relative">
@@ -133,6 +153,7 @@ const PackageForm = ({ formData, onFormChange }) => {
               <FiDollarSign />
             </span>
             <input
+              id={`${fieldId}-precio_total`}
               type="text"
               name="precio_total"
               value={formatNumber(formData.precio_total)}
@@ -144,7 +165,10 @@ const PackageForm = ({ formData, onFormChange }) => {
           </div>
         </div>
         <div>
-          <label className="mb-1 block text-sm font-medium text-fg">
+          <label
+            htmlFor={`${fieldId}-anticipo`}
+            className="mb-1 block text-sm font-medium text-fg"
+          >
             Anticipo
           </label>
           <div className="relative">
@@ -152,6 +176,7 @@ const PackageForm = ({ formData, onFormChange }) => {
               <FiDollarSign />
             </span>
             <input
+              id={`${fieldId}-anticipo`}
               type="text"
               name="anticipo"
               value={formatNumber(formData.anticipo)}
@@ -174,7 +199,10 @@ const PackageForm = ({ formData, onFormChange }) => {
             </div>
           ) : (
             <div className="relative">
-              <label className="mb-1 block text-sm font-medium text-fg">
+              <label
+                htmlFor={`${fieldId}-descuento`}
+                className="mb-1 block text-sm font-medium text-fg"
+              >
                 Precio con Descuento
               </label>
               <div className="relative">
@@ -182,6 +210,7 @@ const PackageForm = ({ formData, onFormChange }) => {
                   <FiDollarSign />
                 </span>
                 <input
+                  id={`${fieldId}-descuento`}
                   type="text"
                   name="descuento"
                   value={formatNumber(formData.descuento)}
@@ -202,10 +231,14 @@ const PackageForm = ({ formData, onFormChange }) => {
         </div>
 
         <div className="md:col-span-2">
-          <label className="mb-1 block text-sm font-medium text-fg">
+          <label
+            htmlFor={`${fieldId}-incluye`}
+            className="mb-1 block text-sm font-medium text-fg"
+          >
             Incluye
           </label>
           <textarea
+            id={`${fieldId}-incluye`}
             name="incluye"
             value={formData.incluye || ""}
             onChange={onFormChange}
@@ -215,10 +248,14 @@ const PackageForm = ({ formData, onFormChange }) => {
           ></textarea>
         </div>
         <div className="md:col-span-2">
-          <label className="mb-1 block text-sm font-medium text-fg">
+          <label
+            htmlFor={`${fieldId}-no_incluye`}
+            className="mb-1 block text-sm font-medium text-fg"
+          >
             No Incluye
           </label>
           <textarea
+            id={`${fieldId}-no_incluye`}
             name="no_incluye"
             value={formData.no_incluye || ""}
             onChange={onFormChange}
@@ -228,10 +265,14 @@ const PackageForm = ({ formData, onFormChange }) => {
           ></textarea>
         </div>
         <div className="md:col-span-2">
-          <label className="mb-1 block text-sm font-medium text-fg">
+          <label
+            htmlFor={`${fieldId}-requisitos`}
+            className="mb-1 block text-sm font-medium text-fg"
+          >
             Requisitos
           </label>
           <textarea
+            id={`${fieldId}-requisitos`}
             name="requisitos"
             value={formData.requisitos || ""}
             onChange={onFormChange}
@@ -313,10 +354,14 @@ const PackageForm = ({ formData, onFormChange }) => {
         </div>
 
         <div className="md:col-span-2">
-          <label className="mb-1 block text-sm font-medium text-fg">
+          <label
+            htmlFor={`${fieldId}-notas`}
+            className="mb-1 block text-sm font-medium text-fg"
+          >
             Notas Adicionales
           </label>
           <textarea
+            id={`${fieldId}-notas`}
             name="notas"
             value={formData.notas || ""}
             onChange={onFormChange}

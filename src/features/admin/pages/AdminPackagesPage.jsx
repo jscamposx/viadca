@@ -1,4 +1,11 @@
-import { useState, useEffect, useRef, useDeferredValue, useMemo } from "react";
+import {
+  useId,
+  useState,
+  useEffect,
+  useRef,
+  useDeferredValue,
+  useMemo,
+} from "react";
 import { Link, useLocation } from "react-router-dom";
 import { usePaginatedPackages } from "../../package/hooks/usePaginatedPackages";
 import { useAllMayoristas } from "../hooks/useAllMayoristas";
@@ -42,6 +49,7 @@ import { getOperation, clearOperation } from "../utils/operationBus";
 import { ROUTES, toPackage } from "../../../app/routes";
 
 const AdminPaquetes = () => {
+  const fieldId = useId();
   const location = useLocation();
   const processedLocationKey = useRef(null);
   const {
@@ -992,12 +1000,16 @@ const AdminPaquetes = () => {
               <div className="grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-2 lg:gap-6 xl:grid-cols-4">
                 {/* Rango de precios */}
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-fg lg:mb-3">
+                  <label
+                    htmlFor={`${fieldId}-campo1`}
+                    className="mb-2 block text-sm font-medium text-fg lg:mb-3"
+                  >
                     <FiDollarSign className="mr-1 inline h-4 w-4" /> Rango de
                     precios
                   </label>
                   <div className="grid grid-cols-2 gap-2">
                     <input
+                      id={`${fieldId}-campo1`}
                       type="number"
                       inputMode="decimal"
                       min="0"
@@ -1024,10 +1036,14 @@ const AdminPaquetes = () => {
 
                 {/* Mayorista */}
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-fg lg:mb-3">
+                  <label
+                    htmlFor={`${fieldId}-campo2`}
+                    className="mb-2 block text-sm font-medium text-fg lg:mb-3"
+                  >
                     <FiUsers className="mr-1 inline h-4 w-4" /> Mayorista
                   </label>
                   <select
+                    id={`${fieldId}-campo2`}
                     value={mayoristaFilter}
                     onChange={(e) => setMayoristaFilter(e.target.value)}
                     className="w-full rounded-control border border-border-subtle px-3 py-2.5 text-sm focus:border-transparent focus:ring-2 focus:ring-accent/30 lg:rounded-card lg:py-3 lg:text-base"
@@ -1044,10 +1060,14 @@ const AdminPaquetes = () => {
 
                 {/* Tipo de producto */}
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-fg lg:mb-3">
+                  <label
+                    htmlFor={`${fieldId}-campo3`}
+                    className="mb-2 block text-sm font-medium text-fg lg:mb-3"
+                  >
                     <FiTag className="mr-1 inline h-4 w-4" /> Tipo de producto
                   </label>
                   <select
+                    id={`${fieldId}-campo3`}
                     value={tipoProductoFilter}
                     onChange={(e) => setTipoProductoFilter(e.target.value)}
                     className="w-full rounded-control border border-border-subtle px-3 py-2.5 text-sm focus:border-transparent focus:ring-2 focus:ring-accent/30 lg:rounded-card lg:py-3 lg:text-base"
@@ -1063,11 +1083,15 @@ const AdminPaquetes = () => {
 
                 {/* Estado del paquete */}
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-fg lg:mb-3">
+                  <label
+                    htmlFor={`${fieldId}-campo4`}
+                    className="mb-2 block text-sm font-medium text-fg lg:mb-3"
+                  >
                     <FiActivity className="mr-1 inline h-4 w-4" /> Estado del
                     paquete
                   </label>
                   <select
+                    id={`${fieldId}-campo4`}
                     value={statusFilter}
                     onChange={(e) => setStatusFilter(e.target.value)}
                     className="w-full rounded-control border border-border-subtle px-3 py-2.5 text-sm focus:border-transparent focus:ring-2 focus:ring-accent/30 lg:rounded-card lg:py-3 lg:text-base"

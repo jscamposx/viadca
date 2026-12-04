@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useId, useEffect, useState } from "react";
 import {
   FiUser,
   FiMail,
@@ -21,6 +21,7 @@ import PageTransition from "../../../components/ui/PageTransition";
 import { ROUTES } from "../../../app/routes";
 
 const UserProfilePage = () => {
+  const fieldId = useId();
   const { user, updateProfile } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
@@ -299,11 +300,15 @@ const UserProfilePage = () => {
                   <div className="mb-6 grid grid-cols-1 gap-8 md:grid-cols-2">
                     {/* Input: Nombre */}
                     <div className="space-y-2">
-                      <label className="text-xs font-bold tracking-wider text-muted uppercase">
+                      <label
+                        htmlFor={`${fieldId}-nombre`}
+                        className="text-xs font-bold tracking-wider text-muted uppercase"
+                      >
                         Nombre Completo
                       </label>
                       {isEditing ? (
                         <input
+                          id={`${fieldId}-nombre`}
                           type="text"
                           name="nombre"
                           value={formData.nombre}
@@ -320,11 +325,15 @@ const UserProfilePage = () => {
 
                     {/* Input: Correo */}
                     <div className="space-y-2">
-                      <label className="text-xs font-bold tracking-wider text-muted uppercase">
+                      <label
+                        htmlFor={`${fieldId}-correo`}
+                        className="text-xs font-bold tracking-wider text-muted uppercase"
+                      >
                         Correo Electrónico
                       </label>
                       {isEditing ? (
                         <input
+                          id={`${fieldId}-correo`}
                           type="email"
                           name="correo"
                           value={formData.correo}

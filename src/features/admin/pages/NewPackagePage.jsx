@@ -1,5 +1,5 @@
 import { useParams, useNavigate } from "react-router-dom";
-import { useState, useEffect } from "react";
+import { useId, useState, useEffect } from "react";
 import {
   FiArrowLeft,
   FiCheckCircle,
@@ -33,6 +33,7 @@ import { ROUTES } from "../../../app/routes";
 
 // Página de creación y edición de paquetes
 const NuevoPaquete = () => {
+  const fieldId = useId();
   const { id } = useParams();
   const navigate = useNavigate();
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -546,10 +547,14 @@ const NuevoPaquete = () => {
                         </div>
 
                         <div className="rounded-card border border-border-subtle bg-gradient-to-br from-slate-50 to-white p-4 sm:rounded-card sm:p-6">
-                          <label className="mb-3 block text-sm font-medium text-fg">
+                          <label
+                            htmlFor={`${fieldId}-itinerario_texto`}
+                            className="mb-3 block text-sm font-medium text-fg"
+                          >
                             Descripción del itinerario
                           </label>
                           <textarea
+                            id={`${fieldId}-itinerario_texto`}
                             name="itinerario_texto"
                             value={formData.itinerario_texto || ""}
                             onChange={handleFormChange}

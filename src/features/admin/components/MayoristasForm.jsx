@@ -1,9 +1,10 @@
-import React, { useState, useEffect } from "react";
+import React, { useId, useState, useEffect } from "react";
 import { FiUsers, FiTag, FiSearch, FiLoader } from "react-icons/fi";
 import { useMayoristas } from "../hooks/useMayoristas";
 import Pagination from "../../../components/ui/Pagination";
 
 const MayoristasForm = ({ formData, onFormChange }) => {
+  const fieldId = useId();
   const {
     mayoristas,
     loading,
@@ -60,12 +61,16 @@ const MayoristasForm = ({ formData, onFormChange }) => {
       {/* Controles superiores: búsqueda, límite y estado */}
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end">
         <div className="flex-1">
-          <label className="mb-1 block text-sm font-medium text-fg">
+          <label
+            htmlFor={`${fieldId}-campo1`}
+            className="mb-1 block text-sm font-medium text-fg"
+          >
             Buscar mayoristas
           </label>
           <div className="relative">
             <FiSearch className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted" />
             <input
+              id={`${fieldId}-campo1`}
               type="text"
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}

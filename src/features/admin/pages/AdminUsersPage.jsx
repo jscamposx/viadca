@@ -1,4 +1,5 @@
 import {
+  useId,
   useState,
   useEffect,
   useMemo,
@@ -38,6 +39,7 @@ import {
 import AdminHeaderCard from "../components/AdminHeaderCard";
 
 const AdminUsersPage = () => {
+  const fieldId = useId();
   const { user: currentUser } = useAuth();
   const { notify } = useNotifications();
   const {
@@ -680,11 +682,15 @@ const AdminUsersPage = () => {
               <div className="grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-2 lg:gap-6 xl:grid-cols-3">
                 {/* Filtro por rol */}
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-fg lg:mb-3">
+                  <label
+                    htmlFor={`${fieldId}-campo1`}
+                    className="mb-2 block text-sm font-medium text-fg lg:mb-3"
+                  >
                     <FiUsers className="mr-1 inline h-4 w-4" />
                     Rol de Usuario
                   </label>
                   <select
+                    id={`${fieldId}-campo1`}
                     value={roleFilter}
                     onChange={(e) => setRoleFilter(e.target.value)}
                     className="w-full rounded-control border border-border-subtle px-3 py-2.5 text-sm focus:border-transparent focus:ring-2 focus:ring-accent/30 lg:rounded-card lg:py-3 lg:text-base"
@@ -698,11 +704,15 @@ const AdminUsersPage = () => {
 
                 {/* Filtro por verificación */}
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-fg lg:mb-3">
+                  <label
+                    htmlFor={`${fieldId}-campo2`}
+                    className="mb-2 block text-sm font-medium text-fg lg:mb-3"
+                  >
                     <FiCheckCircle className="mr-1 inline h-4 w-4" />
                     Estado de Verificación
                   </label>
                   <select
+                    id={`${fieldId}-campo2`}
                     value={verificationFilter}
                     onChange={(e) => setVerificationFilter(e.target.value)}
                     className="w-full rounded-control border border-border-subtle px-3 py-2.5 text-sm focus:border-transparent focus:ring-2 focus:ring-accent/30 lg:rounded-card lg:py-3 lg:text-base"
@@ -715,11 +725,15 @@ const AdminUsersPage = () => {
 
                 {/* Filtro por ordenamiento */}
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-fg lg:mb-3">
+                  <label
+                    htmlFor={`${fieldId}-campo3`}
+                    className="mb-2 block text-sm font-medium text-fg lg:mb-3"
+                  >
                     <FiTrendingUp className="mr-1 inline h-4 w-4" />
                     Ordenar por
                   </label>
                   <select
+                    id={`${fieldId}-campo3`}
                     value={`${sortConfig.key}-${sortConfig.direction}`}
                     onChange={(e) => {
                       const [key, direction] = e.target.value.split("-");

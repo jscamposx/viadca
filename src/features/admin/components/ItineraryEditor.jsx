@@ -48,10 +48,14 @@ const ItineraryEditor = ({
             </div>
 
             <div className="flex-grow">
-              <label className="mb-1 block text-sm font-medium text-fg">
+              <label
+                htmlFor={`itinerario-${index}-descripcion`}
+                className="mb-1 block text-sm font-medium text-fg"
+              >
                 Descripción
               </label>
               <textarea
+                id={`itinerario-${index}-descripcion`}
                 name="descripcion"
                 value={item.descripcion}
                 onChange={(e) => onItinerarioChange(index, e)}

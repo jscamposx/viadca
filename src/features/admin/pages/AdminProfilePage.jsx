@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useId, useState, useEffect } from "react";
 import {
   FiUser,
   FiMail,
@@ -17,6 +17,7 @@ import { useAuth } from "../../../contexts/AuthContext";
 import authService from "../../../api/authService";
 
 const AdminProfilePage = () => {
+  const fieldId = useId();
   const { user, updateProfile } = useAuth();
   const [isEditing, setIsEditing] = useState(false);
   const [formData, setFormData] = useState({
@@ -290,7 +291,10 @@ const AdminProfilePage = () => {
                 <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
                   {/* Input Nombre */}
                   <div className="space-y-2">
-                    <label className="ml-1 text-xs font-bold tracking-wider text-muted uppercase">
+                    <label
+                      htmlFor={`${fieldId}-nombre`}
+                      className="ml-1 text-xs font-bold tracking-wider text-muted uppercase"
+                    >
                       Nombre Completo
                     </label>
                     {isEditing ? (
@@ -300,6 +304,7 @@ const AdminProfilePage = () => {
                           size={18}
                         />
                         <input
+                          id={`${fieldId}-nombre`}
                           type="text"
                           name="nombre"
                           value={formData.nombre}
@@ -318,7 +323,10 @@ const AdminProfilePage = () => {
 
                   {/* Input Correo */}
                   <div className="space-y-2">
-                    <label className="ml-1 text-xs font-bold tracking-wider text-muted uppercase">
+                    <label
+                      htmlFor={`${fieldId}-correo`}
+                      className="ml-1 text-xs font-bold tracking-wider text-muted uppercase"
+                    >
                       Correo Electrónico
                     </label>
                     {isEditing ? (
@@ -328,6 +336,7 @@ const AdminProfilePage = () => {
                           size={18}
                         />
                         <input
+                          id={`${fieldId}-correo`}
                           type="email"
                           name="correo"
                           value={formData.correo}

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useId, useState } from "react";
 import {
   FiFilter,
   FiRefreshCw,
@@ -78,6 +78,7 @@ const formatDuration = (ms) => {
 };
 
 const QueueHistoryTable = ({ onViewDetails }) => {
+  const fieldId = useId();
   const [showFilters, setShowFilters] = useState(false);
   const [tempFilters, setTempFilters] = useState({});
 
@@ -204,10 +205,14 @@ const QueueHistoryTable = ({ onViewDetails }) => {
           <div className="mt-4 border-t border-border-subtle pt-4">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
               <div>
-                <label className="mb-1 block text-sm font-medium text-fg">
+                <label
+                  htmlFor={`${fieldId}-campo1`}
+                  className="mb-1 block text-sm font-medium text-fg"
+                >
                   Estado
                 </label>
                 <select
+                  id={`${fieldId}-campo1`}
                   value={tempFilters.status || ""}
                   onChange={(e) =>
                     setTempFilters({
@@ -227,10 +232,14 @@ const QueueHistoryTable = ({ onViewDetails }) => {
               </div>
 
               <div>
-                <label className="mb-1 block text-sm font-medium text-fg">
+                <label
+                  htmlFor={`${fieldId}-campo2`}
+                  className="mb-1 block text-sm font-medium text-fg"
+                >
                   Método HTTP
                 </label>
                 <select
+                  id={`${fieldId}-campo2`}
                   value={tempFilters.method || ""}
                   onChange={(e) =>
                     setTempFilters({
@@ -250,10 +259,14 @@ const QueueHistoryTable = ({ onViewDetails }) => {
               </div>
 
               <div>
-                <label className="mb-1 block text-sm font-medium text-fg">
+                <label
+                  htmlFor={`${fieldId}-campo3`}
+                  className="mb-1 block text-sm font-medium text-fg"
+                >
                   Registros por página
                 </label>
                 <select
+                  id={`${fieldId}-campo3`}
                   value={filters.limit || 50}
                   onChange={(e) =>
                     updateFilters({ limit: parseInt(e.target.value) })

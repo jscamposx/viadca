@@ -1,10 +1,11 @@
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useId, useState, useEffect, useCallback, useRef } from "react";
 import StarRating from "./StarRating";
 import { getImageUrl } from "../../../utils/imageUtils";
 import OptimizedImage from "../../../components/ui/OptimizedImage";
 import api from "../../../api";
 
 const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
+  const fieldId = useId();
   const places = null;
   const [allHotels, setAllHotels] = useState([]);
   const [customHotels, setCustomHotels] = useState([]);
@@ -1302,10 +1303,14 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
 
                   <div className="mb-6 grid grid-cols-1 gap-6 md:grid-cols-2">
                     <div>
-                      <label className="mb-2 block text-sm font-medium text-fg">
+                      <label
+                        htmlFor={`${fieldId}-nombre`}
+                        className="mb-2 block text-sm font-medium text-fg"
+                      >
                         Nombre del Hotel *
                       </label>
                       <input
+                        id={`${fieldId}-nombre`}
                         type="text"
                         name="nombre"
                         placeholder="Ej. Hotel Paradise"
