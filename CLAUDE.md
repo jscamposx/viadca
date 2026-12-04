@@ -199,8 +199,8 @@ curl -A facebookexternalhit https://www.viadca.app/paquetes/<codigo> | grep "og:
 
 ## 10. Estado actual
 
-**Fases 1 a 5 completadas.** Siguiente: fase 6, SEO (llamar a `useSEO`
-desde las 24 páginas que no lo hacen).
+**Fases 1 a 6 completadas.** Siguiente: fase 7, cimientos técnicos
+(TypeScript, `src/shared`, barrels y guardarraíles de ESLint).
 
 Deuda conocida, con dueño asignado por fase:
 
@@ -259,6 +259,24 @@ Deuda conocida, con dueño asignado por fase:
   `.hover-lift:hover` están definidos dos veces. Es intencional — preserva la
   cascada que tenían `index.css` y `App.css` por separado. Se resuelve en la
   fase 4, cuando esa capa pasa a tokens.
+
+### SEO: cómo está montado
+
+Los metadatos de cada página viven en `src/app/seo.js`, no repartidos por
+las páginas, para poder revisar los títulos juntos: compiten entre sí en los
+resultados. `usePageSeo(ROUTES.x)` deriva la canónica de la propia ruta.
+
+**Toda página debe llamarlo**, incluidas las que no quieren título propio:
+`useSEO` escribe en el `<head>` y no limpia al desmontar, así que una página
+que no lo llama se queda con el head de la anterior. Las 11 del panel se
+cubren con una sola llamada en `AdminLayout`.
+
+El sitemap deriva de `SITEMAP_ROUTES` en `routes.js` y lo genera
+`pnpm build`. No puede desincronizarse del router.
+
+Sigue pendiente: el teléfono real (`+52 618 453 7278`) en el JSON-LD de
+`LocalBusiness` de `index.html`, y los fallbacks obsoletos de
+`useContactInfo`.
 
 ### Deuda de accesibilidad que queda (14 avisos)
 
