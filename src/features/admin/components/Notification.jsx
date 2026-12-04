@@ -28,75 +28,75 @@ const Notification = ({
 
   const notificationIcons = {
     success: (
-      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-green-100 ring-2 ring-green-200">
-        <FiCheckCircle className="h-5 w-5 text-green-600" />
+      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-success/10 ring-2 ring-success/30">
+        <FiCheckCircle className="h-5 w-5 text-success" />
       </div>
     ),
     error: (
-      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-red-100 ring-2 ring-red-200">
-        <FiXCircle className="h-5 w-5 text-red-600" />
+      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-destructive/10 ring-2 ring-destructive/30">
+        <FiXCircle className="h-5 w-5 text-destructive" />
       </div>
     ),
     warning: (
-      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-yellow-100 ring-2 ring-yellow-200">
-        <FiAlertTriangle className="h-5 w-5 text-yellow-600" />
+      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-warning/10 ring-2 ring-warning/30">
+        <FiAlertTriangle className="h-5 w-5 text-warning" />
       </div>
     ),
     info: (
-      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 ring-2 ring-blue-200">
-        <FiInfo className="h-5 w-5 text-blue-600" />
+      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-accent/10 ring-2 ring-accent/30">
+        <FiInfo className="h-5 w-5 text-accent" />
       </div>
     ),
     loading: (
-      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-purple-100 ring-2 ring-purple-200">
+      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-accent/10 ring-2 ring-accent/30">
         <div className="relative">
-          <div className="h-5 w-5 animate-spin rounded-full border-2 border-purple-300 border-t-purple-600"></div>
-          <div className="absolute inset-0 h-5 w-5 animate-pulse rounded-full border border-purple-200"></div>
+          <div className="h-5 w-5 animate-spin rounded-full border-2 border-accent/25 border-t-purple-600"></div>
+          <div className="absolute inset-0 h-5 w-5 animate-pulse rounded-full border border-accent/25"></div>
         </div>
       </div>
     ),
     urgent: (
-      <div className="flex h-10 w-10 animate-pulse items-center justify-center rounded-full bg-orange-100 ring-2 ring-orange-200">
-        <FiZap className="h-5 w-5 text-orange-600" />
+      <div className="flex h-10 w-10 animate-pulse items-center justify-center rounded-full bg-warning/10 ring-2 ring-warning/30">
+        <FiZap className="h-5 w-5 text-warning" />
       </div>
     ),
   };
 
   const notificationColors = {
     success: {
-      bg: "bg-gradient-to-r from-green-50 via-green-25 to-emerald-50",
-      border: "border-l-4 border-green-500",
-      text: "text-green-800",
+      bg: "bg-success/10",
+      border: "border-l-4 border-success",
+      text: "text-success",
       shadow: "shadow-green-100/50",
     },
     error: {
-      bg: "bg-gradient-to-r from-red-50 via-red-25 to-rose-50",
-      border: "border-l-4 border-red-500",
-      text: "text-red-800",
+      bg: "bg-destructive/10",
+      border: "border-l-4 border-destructive",
+      text: "text-destructive",
       shadow: "shadow-red-100/50",
     },
     warning: {
-      bg: "bg-gradient-to-r from-yellow-50 via-yellow-25 to-amber-50",
-      border: "border-l-4 border-yellow-500",
-      text: "text-yellow-800",
+      bg: "bg-warning/10",
+      border: "border-l-4 border-warning",
+      text: "text-warning",
       shadow: "shadow-yellow-100/50",
     },
     info: {
-      bg: "bg-gradient-to-r from-blue-50 via-blue-25 to-sky-50",
-      border: "border-l-4 border-blue-500",
-      text: "text-blue-800",
+      bg: "bg-accent/10",
+      border: "border-l-4 border-accent",
+      text: "text-accent",
       shadow: "shadow-blue-100/50",
     },
     loading: {
-      bg: "bg-gradient-to-r from-purple-50 via-purple-25 to-violet-50",
-      border: "border-l-4 border-purple-500",
-      text: "text-purple-800",
+      bg: "bg-accent/10",
+      border: "border-l-4 border-accent",
+      text: "text-accent",
       shadow: "shadow-purple-100/50",
     },
     urgent: {
-      bg: "bg-gradient-to-r from-orange-50 via-orange-25 to-red-50",
-      border: "border-l-4 border-orange-500",
-      text: "text-orange-800",
+      bg: "bg-warning/10",
+      border: "border-l-4 border-warning",
+      text: "text-warning",
       shadow: "shadow-orange-100/50",
     },
   };
@@ -163,16 +163,16 @@ const Notification = ({
             <div
               className={`linear h-full transition-all duration-75 ${
                 type === "success"
-                  ? "bg-green-500"
+                  ? "bg-success-bg"
                   : type === "error"
-                    ? "bg-red-500"
+                    ? "bg-destructive-bg"
                     : type === "warning"
-                      ? "bg-yellow-500"
+                      ? "bg-warning-bg"
                       : type === "loading"
-                        ? "bg-purple-500"
+                        ? "bg-accent-bg"
                         : type === "urgent"
-                          ? "bg-orange-500"
-                          : "bg-blue-500"
+                          ? "bg-warning-bg"
+                          : "bg-accent-bg"
               }`}
               style={{ width: `${progress}%` }}
             />
@@ -227,16 +227,16 @@ const Notification = ({
             <div
               className={`h-2 w-2 rounded-full ${
                 type === "success"
-                  ? "bg-green-400"
+                  ? "bg-success/10"
                   : type === "error"
-                    ? "bg-red-400"
+                    ? "bg-destructive/10"
                     : type === "warning"
-                      ? "bg-yellow-400"
+                      ? "bg-warning/10"
                       : type === "loading"
-                        ? "animate-pulse bg-purple-400"
+                        ? "animate-pulse bg-accent/10"
                         : type === "urgent"
-                          ? "animate-ping bg-orange-400"
-                          : "bg-blue-400"
+                          ? "animate-ping bg-warning/10"
+                          : "bg-accent/10"
               }`}
             />
           </div>
@@ -246,15 +246,15 @@ const Notification = ({
           <div className="absolute top-3 right-12">
             <div className="flex space-x-1">
               <div
-                className="h-1 w-1 animate-bounce rounded-full bg-purple-400"
+                className="h-1 w-1 animate-bounce rounded-full bg-accent/10"
                 style={{ animationDelay: "0ms" }}
               ></div>
               <div
-                className="h-1 w-1 animate-bounce rounded-full bg-purple-400"
+                className="h-1 w-1 animate-bounce rounded-full bg-accent/10"
                 style={{ animationDelay: "150ms" }}
               ></div>
               <div
-                className="h-1 w-1 animate-bounce rounded-full bg-purple-400"
+                className="h-1 w-1 animate-bounce rounded-full bg-accent/10"
                 style={{ animationDelay: "300ms" }}
               ></div>
             </div>

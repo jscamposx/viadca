@@ -61,47 +61,47 @@ const MyPackagesPage = () => {
   if (!isAuthenticated) {
     return (
       <PageTransition>
-        <div className="flex min-h-screen flex-col bg-gradient-to-br from-slate-50 via-purple-50 to-blue-50">
+        <div className="flex min-h-screen flex-col bg-window">
           <UnifiedNav contactInfo={contactInfo} />
           <main className="flex flex-grow items-center justify-center px-4 pt-24 pb-12 md:pt-28">
             <div className="w-full max-w-lg">
               {/* Card principal */}
-              <div className="relative overflow-hidden rounded-3xl border border-purple-100 bg-white p-8 shadow-2xl md:p-10">
+              <div className="relative overflow-hidden rounded-3xl border border-accent/25 bg-white p-8 shadow-2xl md:p-10">
                 {/* Decoración de fondo */}
-                <div className="absolute top-0 right-0 -mt-20 -mr-20 h-40 w-40 rounded-full bg-gradient-to-br from-purple-100 to-blue-100 opacity-50 blur-3xl"></div>
-                <div className="absolute bottom-0 left-0 -mb-16 -ml-16 h-32 w-32 rounded-full bg-gradient-to-tr from-blue-100 to-purple-100 opacity-50 blur-3xl"></div>
+                <div className="absolute top-0 right-0 -mt-20 -mr-20 h-40 w-40 rounded-full bg-accent/10 opacity-50 blur-3xl"></div>
+                <div className="absolute bottom-0 left-0 -mb-16 -ml-16 h-32 w-32 rounded-full bg-accent/10 opacity-50 blur-3xl"></div>
 
                 {/* Contenido */}
                 <div className="relative z-10">
                   {/* Icono animado */}
                   <div className="relative mx-auto mb-6 h-24 w-24">
-                    <div className="absolute inset-0 animate-pulse rounded-2xl bg-gradient-to-br from-purple-500 to-blue-600"></div>
-                    <div className="absolute inset-0 flex items-center justify-center rounded-2xl bg-gradient-to-br from-purple-600 to-blue-700 shadow-xl">
+                    <div className="absolute inset-0 animate-pulse rounded-2xl bg-accent-bg"></div>
+                    <div className="absolute inset-0 flex items-center justify-center rounded-2xl bg-accent-bg shadow-xl">
                       <FiLock className="h-12 w-12 text-white" />
                     </div>
                   </div>
 
                   {/* Título y descripción */}
-                  <h1 className="mb-3 text-center text-3xl font-bold text-slate-900 md:text-4xl">
+                  <h1 className="mb-3 text-center text-3xl font-bold text-fg md:text-4xl">
                     🔐 Inicia Sesión
                   </h1>
-                  <p className="mb-2 text-center text-base text-slate-600 md:text-lg">
+                  <p className="mb-2 text-center text-base text-muted md:text-lg">
                     Para acceder a tus paquetes exclusivos
                   </p>
-                  <p className="mb-8 text-center text-sm text-slate-500">
+                  <p className="mb-8 text-center text-sm text-muted">
                     Inicia sesión para ver los paquetes personalizados y
                     exclusivos asignados especialmente para ti.
                   </p>
 
                   {/* Características */}
-                  <div className="mb-8 rounded-2xl border border-purple-100 bg-gradient-to-br from-purple-50 to-blue-50 p-6">
-                    <h3 className="mb-4 flex items-center gap-2 font-semibold text-slate-800">
-                      <span className="text-purple-600">✨</span>
+                  <div className="mb-8 rounded-2xl border border-accent/25 bg-accent/10 p-6">
+                    <h3 className="mb-4 flex items-center gap-2 font-semibold text-fg">
+                      <span className="text-accent">✨</span>
                       Con tu cuenta podrás:
                     </h3>
                     <ul className="space-y-3">
-                      <li className="flex items-start gap-3 text-sm text-slate-700">
-                        <div className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-purple-500">
+                      <li className="flex items-start gap-3 text-sm text-fg">
+                        <div className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-accent-bg">
                           <svg
                             className="h-3 w-3 text-white"
                             fill="none"
@@ -121,8 +121,8 @@ const MyPackagesPage = () => {
                           especialmente para ti
                         </span>
                       </li>
-                      <li className="flex items-start gap-3 text-sm text-slate-700">
-                        <div className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-blue-500">
+                      <li className="flex items-start gap-3 text-sm text-fg">
+                        <div className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-accent-bg">
                           <svg
                             className="h-3 w-3 text-white"
                             fill="none"
@@ -142,8 +142,8 @@ const MyPackagesPage = () => {
                           disponibles públicamente
                         </span>
                       </li>
-                      <li className="flex items-start gap-3 text-sm text-slate-700">
-                        <div className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-indigo-500">
+                      <li className="flex items-start gap-3 text-sm text-fg">
+                        <div className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-accent-bg">
                           <svg
                             className="h-3 w-3 text-white"
                             fill="none"
@@ -170,7 +170,7 @@ const MyPackagesPage = () => {
                   <div className="space-y-3">
                     <Link
                       to={ROUTES.login}
-                      className="flex w-full transform items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 px-6 py-4 font-bold text-white shadow-lg transition-all duration-300 hover:scale-[1.02] hover:from-purple-700 hover:to-blue-700 hover:shadow-xl"
+                      className="flex w-full transform items-center justify-center gap-2 rounded-xl bg-accent-bg px-6 py-4 font-bold text-white shadow-lg transition-all duration-300 hover:scale-[1.02] hover:from-purple-700 hover:to-blue-700 hover:shadow-xl"
                     >
                       <FiLock className="h-5 w-5" />
                       Iniciar Sesión Ahora
@@ -178,7 +178,7 @@ const MyPackagesPage = () => {
 
                     <Link
                       to={ROUTES.packages}
-                      className="flex w-full items-center justify-center gap-2 rounded-xl bg-slate-100 px-6 py-3 font-semibold text-slate-700 transition-all duration-300 hover:bg-slate-200"
+                      className="flex w-full items-center justify-center gap-2 rounded-xl bg-divider px-6 py-3 font-semibold text-fg transition-all duration-300 hover:bg-divider"
                     >
                       <FiGlobe className="h-5 w-5" />
                       Ver Paquetes Públicos
@@ -186,19 +186,19 @@ const MyPackagesPage = () => {
 
                     <Link
                       to={ROUTES.home}
-                      className="mt-4 block text-center text-sm font-medium text-slate-500 transition-colors hover:text-slate-700"
+                      className="mt-4 block text-center text-sm font-medium text-muted transition-colors hover:text-fg"
                     >
                       ← Volver al Inicio
                     </Link>
                   </div>
 
                   {/* Nota para nuevos usuarios */}
-                  <div className="mt-8 border-t border-slate-200 pt-6 text-center">
-                    <p className="text-sm text-slate-600">
+                  <div className="mt-8 border-t border-border-subtle pt-6 text-center">
+                    <p className="text-sm text-muted">
                       ¿No tienes una cuenta?{" "}
                       <Link
                         to={ROUTES.register}
-                        className="font-semibold text-purple-600 underline hover:text-purple-700"
+                        className="font-semibold text-accent underline hover:text-accent"
                       >
                         Regístrate aquí
                       </Link>
@@ -225,31 +225,31 @@ const MyPackagesPage = () => {
             <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex items-center gap-4">
                 <div className="relative">
-                  <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 opacity-30 blur-lg"></div>
-                  <div className="relative flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-700 shadow-lg md:h-16 md:w-16">
+                  <div className="absolute inset-0 rounded-2xl bg-accent-bg opacity-30 blur-lg"></div>
+                  <div className="relative flex h-14 w-14 items-center justify-center rounded-2xl bg-accent-bg shadow-lg md:h-16 md:w-16">
                     <FiPackage className="h-7 w-7 text-white md:h-8 md:w-8" />
                   </div>
                 </div>
                 <div>
-                  <h1 className="text-3xl font-bold text-slate-900 md:text-4xl lg:text-5xl">
+                  <h1 className="text-3xl font-bold text-fg md:text-4xl lg:text-5xl">
                     Mis Paquetes
                   </h1>
-                  <p className="mt-1 text-sm text-slate-600 md:text-base">
+                  <p className="mt-1 text-sm text-muted md:text-base">
                     Tus ofertas exclusivas
                   </p>
                 </div>
               </div>
 
               {!loading && !error && paquetes.length > 0 && (
-                <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-2 shadow-sm">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-blue-100 to-indigo-100">
-                    <span className="text-xl font-bold text-blue-600">
+                <div className="flex items-center gap-3 rounded-xl border border-border-subtle bg-white px-4 py-2 shadow-sm">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-accent/10">
+                    <span className="text-xl font-bold text-accent">
                       {paquetes.length}
                     </span>
                   </div>
                   <div>
-                    <p className="text-xs font-medium text-slate-500">Total</p>
-                    <p className="text-sm font-bold text-slate-700">
+                    <p className="text-xs font-medium text-muted">Total</p>
+                    <p className="text-sm font-bold text-fg">
                       {paquetes.length === 1 ? "Paquete" : "Paquetes"}
                     </p>
                   </div>
@@ -262,13 +262,13 @@ const MyPackagesPage = () => {
           {loading && (
             <div className="flex flex-col items-center justify-center py-20 md:py-32">
               <div className="relative">
-                <div className="h-20 w-20 rounded-full border-4 border-blue-200"></div>
+                <div className="h-20 w-20 rounded-full border-4 border-accent/25"></div>
                 <div className="absolute top-0 left-0 h-20 w-20 animate-spin rounded-full border-4 border-t-blue-600 border-r-blue-600"></div>
               </div>
-              <p className="mt-6 text-lg font-medium text-slate-600">
+              <p className="mt-6 text-lg font-medium text-muted">
                 Cargando tus paquetes...
               </p>
-              <p className="mt-2 text-sm text-slate-400">
+              <p className="mt-2 text-sm text-muted">
                 Esto solo tomará un momento
               </p>
             </div>
@@ -277,17 +277,17 @@ const MyPackagesPage = () => {
           {/* Error */}
           {error && !loading && (
             <div className="mx-auto max-w-2xl">
-              <div className="rounded-2xl border border-red-200/50 bg-white p-8 text-center shadow-xl md:p-10">
-                <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-red-100">
-                  <FiAlertCircle className="h-8 w-8 text-red-500" />
+              <div className="border-destructive/25/50 rounded-2xl border bg-white p-8 text-center shadow-xl md:p-10">
+                <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-destructive/10">
+                  <FiAlertCircle className="h-8 w-8 text-destructive" />
                 </div>
-                <h3 className="mb-2 text-2xl font-bold text-slate-900">
+                <h3 className="mb-2 text-2xl font-bold text-fg">
                   Error al cargar
                 </h3>
-                <p className="mx-auto mb-6 max-w-md text-slate-600">{error}</p>
+                <p className="mx-auto mb-6 max-w-md text-muted">{error}</p>
                 <button
                   onClick={fetchMisPaquetes}
-                  className="inline-flex transform items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-8 py-4 font-bold text-white shadow-lg transition-all hover:scale-[1.02] hover:from-blue-700 hover:to-indigo-700 hover:shadow-xl"
+                  className="inline-flex transform items-center gap-2 rounded-xl bg-accent-bg px-8 py-4 font-bold text-white shadow-lg transition-all hover:scale-[1.02] hover:from-blue-700 hover:to-indigo-700 hover:shadow-xl"
                 >
                   <FiRefreshCw className="h-5 w-5" />
                   Reintentar
@@ -299,39 +299,39 @@ const MyPackagesPage = () => {
           {/* Empty State */}
           {!loading && !error && paquetes.length === 0 && (
             <div className="mx-auto max-w-3xl">
-              <div className="relative overflow-hidden rounded-3xl border border-slate-200/50 bg-white p-8 shadow-xl md:p-12">
+              <div className="relative overflow-hidden rounded-3xl border border-border-subtle/50 bg-white p-8 shadow-xl md:p-12">
                 {/* Decoración de fondo */}
-                <div className="absolute top-0 right-0 -mt-32 -mr-32 h-64 w-64 rounded-full bg-gradient-to-br from-blue-100 to-indigo-100 opacity-40 blur-3xl"></div>
-                <div className="absolute bottom-0 left-0 -mb-32 -ml-32 h-64 w-64 rounded-full bg-gradient-to-tr from-purple-100 to-pink-100 opacity-40 blur-3xl"></div>
+                <div className="absolute top-0 right-0 -mt-32 -mr-32 h-64 w-64 rounded-full bg-accent/10 opacity-40 blur-3xl"></div>
+                <div className="absolute bottom-0 left-0 -mb-32 -ml-32 h-64 w-64 rounded-full bg-accent/10 opacity-40 blur-3xl"></div>
 
                 <div className="relative text-center">
                   {/* Icono */}
                   <div className="relative mb-6 inline-block">
-                    <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-blue-500 to-indigo-600 opacity-30 blur-2xl"></div>
-                    <div className="relative flex h-24 w-24 items-center justify-center rounded-3xl bg-gradient-to-br from-blue-600 to-indigo-700 shadow-xl">
+                    <div className="absolute inset-0 rounded-3xl bg-accent-bg opacity-30 blur-2xl"></div>
+                    <div className="relative flex h-24 w-24 items-center justify-center rounded-3xl bg-accent-bg shadow-xl">
                       <FiPackage className="h-12 w-12 text-white" />
                     </div>
                   </div>
 
-                  <h3 className="mb-4 text-3xl font-bold text-slate-900 md:text-4xl">
+                  <h3 className="mb-4 text-3xl font-bold text-fg md:text-4xl">
                     No hay paquetes aún
                   </h3>
 
-                  <p className="mx-auto mb-8 max-w-lg text-lg leading-relaxed text-slate-600">
+                  <p className="mx-auto mb-8 max-w-lg text-lg leading-relaxed text-muted">
                     Aún no tienes acceso a paquetes exclusivos. Contáctanos para
                     obtener ofertas personalizadas diseñadas especialmente para
                     ti.
                   </p>
 
                   {/* Features */}
-                  <div className="mx-auto mb-8 max-w-xl rounded-2xl bg-gradient-to-br from-slate-50 to-blue-50 p-6 text-left md:p-8">
-                    <h4 className="mb-5 flex items-center gap-2 text-lg font-bold text-slate-900">
+                  <div className="mx-auto mb-8 max-w-xl rounded-2xl bg-window p-6 text-left md:p-8">
+                    <h4 className="mb-5 flex items-center gap-2 text-lg font-bold text-fg">
                       <span className="text-2xl">✨</span>
                       ¿Qué son los paquetes exclusivos?
                     </h4>
                     <ul className="space-y-4">
-                      <li className="flex items-start gap-3 text-slate-700">
-                        <div className="mt-0.5 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 shadow-md">
+                      <li className="flex items-start gap-3 text-fg">
+                        <div className="mt-0.5 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-accent-bg shadow-md">
                           <svg
                             className="h-3.5 w-3.5 text-white"
                             fill="none"
@@ -347,17 +347,17 @@ const MyPackagesPage = () => {
                           </svg>
                         </div>
                         <div>
-                          <p className="font-semibold text-slate-900">
+                          <p className="font-semibold text-fg">
                             Ofertas personalizadas
                           </p>
-                          <p className="mt-0.5 text-sm text-slate-600">
+                          <p className="mt-0.5 text-sm text-muted">
                             Paquetes diseñados según tus preferencias y
                             necesidades
                           </p>
                         </div>
                       </li>
-                      <li className="flex items-start gap-3 text-slate-700">
-                        <div className="mt-0.5 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-purple-500 to-pink-600 shadow-md">
+                      <li className="flex items-start gap-3 text-fg">
+                        <div className="mt-0.5 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-accent-bg shadow-md">
                           <svg
                             className="h-3.5 w-3.5 text-white"
                             fill="none"
@@ -373,16 +373,16 @@ const MyPackagesPage = () => {
                           </svg>
                         </div>
                         <div>
-                          <p className="font-semibold text-slate-900">
+                          <p className="font-semibold text-fg">
                             Precios especiales
                           </p>
-                          <p className="mt-0.5 text-sm text-slate-600">
+                          <p className="mt-0.5 text-sm text-muted">
                             Tarifas exclusivas no disponibles al público general
                           </p>
                         </div>
                       </li>
-                      <li className="flex items-start gap-3 text-slate-700">
-                        <div className="mt-0.5 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-blue-600 shadow-md">
+                      <li className="flex items-start gap-3 text-fg">
+                        <div className="mt-0.5 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-accent-bg shadow-md">
                           <svg
                             className="h-3.5 w-3.5 text-white"
                             fill="none"
@@ -398,10 +398,10 @@ const MyPackagesPage = () => {
                           </svg>
                         </div>
                         <div>
-                          <p className="font-semibold text-slate-900">
+                          <p className="font-semibold text-fg">
                             Atención prioritaria
                           </p>
-                          <p className="mt-0.5 text-sm text-slate-600">
+                          <p className="mt-0.5 text-sm text-muted">
                             Asesoría personalizada y soporte dedicado
                           </p>
                         </div>
@@ -412,7 +412,7 @@ const MyPackagesPage = () => {
                   {/* Action Button */}
                   <Link
                     to={ROUTES.packages}
-                    className="inline-flex transform items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-8 py-4 font-bold text-white shadow-lg transition-all hover:scale-[1.02] hover:from-blue-700 hover:to-indigo-700 hover:shadow-xl"
+                    className="inline-flex transform items-center justify-center gap-3 rounded-xl bg-accent-bg px-8 py-4 font-bold text-white shadow-lg transition-all hover:scale-[1.02] hover:from-blue-700 hover:to-indigo-700 hover:shadow-xl"
                   >
                     <FiGlobe className="h-5 w-5" />
                     Explorar Paquetes Públicos
@@ -474,7 +474,7 @@ const PackageCard = ({ paquete, isAdmin }) => {
       : "";
 
   return (
-    <article className="group overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-md transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl">
+    <article className="group overflow-hidden rounded-2xl border border-border-subtle bg-white shadow-md transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl">
       {/* Image */}
       <div className="relative h-56 overflow-hidden md:h-64">
         <OptimizedImage
@@ -494,7 +494,7 @@ const PackageCard = ({ paquete, isAdmin }) => {
         {/* Badges */}
         <div className="absolute top-4 right-4 z-10 flex flex-col gap-2">
           {showExclusiveBadge && (
-            <div className="flex items-center gap-1.5 rounded-full bg-gradient-to-r from-purple-600 to-pink-600 px-3 py-1.5 text-xs font-bold text-white shadow-xl backdrop-blur-sm">
+            <div className="flex items-center gap-1.5 rounded-full bg-accent-bg px-3 py-1.5 text-xs font-bold text-white shadow-xl backdrop-blur-sm">
               <svg
                 className="h-3.5 w-3.5"
                 fill="currentColor"
@@ -506,13 +506,13 @@ const PackageCard = ({ paquete, isAdmin }) => {
             </div>
           )}
           {showAdminBadge && (
-            <div className="flex items-center gap-1.5 rounded-full bg-gray-900/90 px-3 py-1.5 text-xs font-bold text-white shadow-xl backdrop-blur-sm">
+            <div className="flex items-center gap-1.5 rounded-full bg-fg/90 px-3 py-1.5 text-xs font-bold text-white shadow-xl backdrop-blur-sm">
               <FiLock className="h-3.5 w-3.5" />
               Privado
             </div>
           )}
           {paquete.descuento > 0 && (
-            <div className="rounded-full bg-red-500 px-3 py-1.5 text-xs font-bold text-white shadow-xl">
+            <div className="rounded-full bg-destructive-bg px-3 py-1.5 text-xs font-bold text-white shadow-xl">
               {paquete.descuento}% OFF
             </div>
           )}
@@ -530,37 +530,35 @@ const PackageCard = ({ paquete, isAdmin }) => {
       <div className="p-5 md:p-6">
         {/* Destination & Duration */}
         <div className="mb-5 space-y-2.5">
-          <div className="flex items-center gap-2.5 text-slate-600">
-            <FiMapPin className="h-5 w-5 flex-shrink-0 text-blue-600" />
+          <div className="flex items-center gap-2.5 text-muted">
+            <FiMapPin className="h-5 w-5 flex-shrink-0 text-accent" />
             <span className="line-clamp-1 text-sm font-medium">
               {destinoPrincipal}
             </span>
           </div>
           {duracion && (
-            <div className="flex items-center gap-2.5 text-slate-600">
-              <FiClock className="h-5 w-5 flex-shrink-0 text-indigo-600" />
+            <div className="flex items-center gap-2.5 text-muted">
+              <FiClock className="h-5 w-5 flex-shrink-0 text-accent" />
               <span className="text-sm font-medium">{duracion}</span>
             </div>
           )}
         </div>
 
         {/* Price */}
-        <div className="mb-5 border-b border-slate-100 pb-5">
+        <div className="mb-5 border-b border-border-subtle pb-5">
           <div className="flex items-baseline justify-between">
             <div>
-              <p className="mb-1 text-xs font-medium text-slate-500">
+              <p className="mb-1 text-xs font-medium text-muted">
                 Precio total
               </p>
-              <span className="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-2xl font-bold text-transparent md:text-3xl">
+              <span className="text-2xl font-bold text-accent md:text-3xl">
                 {precio}
               </span>
             </div>
             {paquete.personas && (
               <div className="text-right">
-                <p className="mb-1 text-xs font-medium text-slate-500">
-                  Personas
-                </p>
-                <span className="text-sm font-bold text-slate-700">
+                <p className="mb-1 text-xs font-medium text-muted">Personas</p>
+                <span className="text-sm font-bold text-fg">
                   {paquete.personas} {paquete.personas === 1 ? "pax" : "pax"}
                 </span>
               </div>
@@ -571,7 +569,7 @@ const PackageCard = ({ paquete, isAdmin }) => {
         {/* CTA Button */}
         <Link
           to={url}
-          className="block w-full transform rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-4 py-3.5 text-center font-bold text-white shadow-md transition-all duration-300 hover:scale-[1.02] hover:from-blue-700 hover:to-indigo-700 hover:shadow-xl"
+          className="block w-full transform rounded-xl bg-accent-bg px-4 py-3.5 text-center font-bold text-white shadow-md transition-all duration-300 hover:scale-[1.02] hover:from-blue-700 hover:to-indigo-700 hover:shadow-xl"
         >
           Ver Detalles
         </Link>

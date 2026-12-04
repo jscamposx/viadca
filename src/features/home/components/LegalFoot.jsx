@@ -34,7 +34,7 @@ const LEGAL_CONTENT = {
           viajes. Puedes ejercer tus derechos ARCO según nuestra{" "}
           <Link
             to={ROUTES.privacy}
-            className="text-gray-700 underline transition-colors hover:text-black"
+            className="text-fg underline transition-colors hover:text-black"
           >
             Política de Privacidad
           </Link>
@@ -51,7 +51,7 @@ const LEGAL_CONTENT = {
           revisar la{" "}
           <Link
             to={ROUTES.cookies}
-            className="text-gray-700 underline transition-colors hover:text-black"
+            className="text-fg underline transition-colors hover:text-black"
           >
             Política de Cookies
           </Link>
@@ -67,7 +67,7 @@ const LEGAL_CONTENT = {
           la versión vigente en{" "}
           <Link
             to={ROUTES.terms}
-            className="text-gray-700 underline transition-colors hover:text-black"
+            className="text-fg underline transition-colors hover:text-black"
           >
             Términos y Condiciones
           </Link>
@@ -92,9 +92,9 @@ const LegalFoot = () => {
   return (
     <section
       aria-label="Notas legales"
-      className="w-full border-t border-gray-100 bg-white px-6 md:px-12"
+      className="w-full border-t border-border-subtle bg-white px-6 md:px-12"
     >
-      <div className="mx-auto grid max-w-375 grid-cols-1 gap-3 text-xs leading-relaxed text-gray-500 md:grid-cols-2">
+      <div className="mx-auto grid max-w-375 grid-cols-1 gap-3 text-xs leading-relaxed text-muted md:grid-cols-2">
         <p className="text-justify">
           {LEGAL_CONTENT.column1.map((item, idx) => (
             <React.Fragment key={item.id}>

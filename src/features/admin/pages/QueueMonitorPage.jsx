@@ -45,15 +45,15 @@ const QueueMonitorPage = () => {
         onClick={() => setActiveTab(tab)}
         className={`flex items-center gap-2 rounded-xl px-4 py-3 text-sm font-medium transition-all ${
           isActive
-            ? "bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-lg shadow-indigo-200"
-            : "border border-slate-200 bg-white text-slate-700 hover:border-indigo-200 hover:bg-slate-50"
+            ? "bg-accent-bg text-white shadow-lg shadow-indigo-200"
+            : "border border-border-subtle bg-white text-fg hover:border-accent/25 hover:bg-window"
         } `}
       >
         <Icon className="h-4 w-4" />
         <span>{label}</span>
         {count !== undefined && (
           <span
-            className={`rounded-full px-2 py-0.5 text-xs font-bold ${isActive ? "bg-white/20" : "bg-indigo-100 text-indigo-700"} `}
+            className={`rounded-full px-2 py-0.5 text-xs font-bold ${isActive ? "bg-white/20" : "bg-accent/10 text-accent"} `}
           >
             {count}
           </span>
@@ -69,20 +69,20 @@ const QueueMonitorPage = () => {
         <section className="glass-panel glass-border-gradient space-y-4 rounded-2xl border border-white/40 p-4 shadow-lg sm:p-6">
           <header className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="space-y-1">
-              <h1 className="flex items-center gap-2 text-2xl font-bold text-indigo-700 sm:text-3xl">
+              <h1 className="flex items-center gap-2 text-2xl font-bold text-accent sm:text-3xl">
                 <FiActivity className="h-6 w-6" /> Monitor de Tareas
               </h1>
-              <p className="text-sm text-slate-600">
+              <p className="text-sm text-muted">
                 Supervisa la actividad de la cola de procesamiento en tiempo
                 real y detecta cuellos de botella rápidamente.
               </p>
             </div>
             {activeTab === TABS.STATUS && (
-              <div className="inline-flex items-center gap-2 rounded-xl border border-white/60 bg-white/70 px-3 py-2 text-xs text-slate-500 shadow-sm">
+              <div className="inline-flex items-center gap-2 rounded-xl border border-white/60 bg-white/70 px-3 py-2 text-xs text-muted shadow-sm">
                 <FiClock className="h-4 w-4" />
                 <span>{`Actualización automática cada ${Math.round((pollInterval || 1000) / 1000)}s`}</span>
                 {isStale && (
-                  <span className="font-medium text-rose-500">
+                  <span className="font-medium text-destructive">
                     · Datos desactualizados
                   </span>
                 )}

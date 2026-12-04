@@ -233,12 +233,12 @@ const Hero = () => {
     <div className="w-full overflow-x-hidden bg-white pt-30">
       <section className="relative mx-auto flex w-full max-w-375 flex-col items-center justify-center px-6 pt-4 pb-12 md:pt-10 md:pb-20">
         <div className="`max-w-177 mb-4 flex w-full justify-center md:mb-0">
-          <span className="block text-center text-[15px] font-bold tracking-wide text-gray-900 uppercase md:text-[28px] md:-tracking-[0.14px]">
+          <span className="block text-center text-[15px] font-bold tracking-wide text-fg uppercase md:text-[28px] md:-tracking-[0.14px]">
             Agencia de viajes
           </span>
         </div>
         <div className="max-w-307.5mt-2 mb-8 w-full md:mt-4 md:mb-12">
-          <h1 className="text-center font-serif text-[42px] leading-[1.05] font-medium tracking-tight text-gray-900 md:text-[90px] md:leading-none md:-tracking-[2.7px]">
+          <h1 className="text-center font-serif text-[42px] leading-[1.05] font-medium tracking-tight text-fg md:text-[90px] md:leading-none md:-tracking-[2.7px]">
             Vive experiencias únicas <br /> y viaja tranquilo con Viadca
           </h1>
         </div>
@@ -250,7 +250,7 @@ const Hero = () => {
                 "Hola, quiero cotizar mi viaje con Viadca. ¿Me ayudas con opciones?",
               )
             }
-            className="group inline-flex min-h-[46px] cursor-pointer items-center justify-center rounded-full border-2 border-black bg-white px-4 py-2 text-xs leading-tight font-semibold whitespace-nowrap text-black transition-colors duration-200 hover:bg-gray-50 sm:min-h-[48px] sm:px-5 sm:py-2.5 sm:text-sm md:px-6 md:py-3 md:text-base"
+            className="group inline-flex min-h-[46px] cursor-pointer items-center justify-center rounded-full border-2 border-black bg-white px-4 py-2 text-xs leading-tight font-semibold whitespace-nowrap text-black transition-colors duration-200 hover:bg-window sm:min-h-[48px] sm:px-5 sm:py-2.5 sm:text-sm md:px-6 md:py-3 md:text-base"
           >
             <span className="block transition-transform duration-300 group-hover:scale-[0.952]">
               Consultar en WhatsApp
@@ -259,7 +259,7 @@ const Hero = () => {
           <a
             href={getPhoneHref()}
             onClick={onPhoneClick}
-            className="group inline-flex min-h-[46px] cursor-pointer items-center justify-center rounded-full border-2 border-black bg-black px-4 py-2 text-xs leading-tight font-semibold whitespace-nowrap text-white transition-colors duration-200 hover:bg-gray-800 sm:min-h-[48px] sm:px-5 sm:py-2.5 sm:text-sm md:px-6 md:py-3 md:text-base"
+            className="group inline-flex min-h-[46px] cursor-pointer items-center justify-center rounded-full border-2 border-black bg-black px-4 py-2 text-xs leading-tight font-semibold whitespace-nowrap text-white transition-colors duration-200 hover:bg-fg sm:min-h-[48px] sm:px-5 sm:py-2.5 sm:text-sm md:px-6 md:py-3 md:text-base"
           >
             <span className="block transition-transform duration-300 group-hover:scale-[0.952]">
               Llamar ahora
@@ -274,7 +274,7 @@ const Hero = () => {
       >
         <div
           ref={leftContentRef}
-          className="relative z-30 order-2 flex flex-col justify-start overflow-hidden border-r border-gray-100 bg-white lg:order-1 lg:justify-center"
+          className="relative z-30 order-2 flex flex-col justify-start overflow-hidden border-r border-border-subtle bg-white lg:order-1 lg:justify-center"
         >
           <div
             ref={leftContentInnerRef}
@@ -289,7 +289,7 @@ const Hero = () => {
                   className={`inline-flex h-10 cursor-pointer items-center justify-center rounded-full border px-3 text-[11px] leading-none font-semibold whitespace-nowrap transition-all duration-200 hover:shadow-md sm:px-4 sm:text-sm ${
                     activeTab === key
                       ? "border-black bg-black text-white"
-                      : "border-gray-200 bg-white text-gray-700 hover:border-gray-400"
+                      : "border-border-subtle bg-white text-fg hover:border-border-subtle"
                   }`}
                 >
                   {contentData[key].label}
@@ -297,25 +297,25 @@ const Hero = () => {
               ))}
             </div>
 
-            <div className="mb-4 hidden h-px w-full bg-gray-200 lg:mb-8 lg:block"></div>
+            <div className="mb-4 hidden h-px w-full bg-divider lg:mb-8 lg:block"></div>
 
             <div className="space-y-4 lg:space-y-6">
-              <h2 className="font-serif text-3xl leading-tight font-bold text-gray-900 lg:text-5xl">
+              <h2 className="font-serif text-3xl leading-tight font-bold text-fg lg:text-5xl">
                 {currentContent.title}
               </h2>
-              <p className="text-base leading-relaxed text-gray-600 lg:text-lg">
+              <p className="text-base leading-relaxed text-muted lg:text-lg">
                 {currentContent.desc}
               </p>
 
               <div>
-                <p className="mb-2 pt-2 text-sm font-bold tracking-wide text-gray-900 uppercase">
+                <p className="mb-2 pt-2 text-sm font-bold tracking-wide text-fg uppercase">
                   Te ayudamos con:
                 </p>
                 <ul className="space-y-2">
                   {currentContent.features.map((item, index) => (
                     <li
                       key={index}
-                      className="flex items-start text-base font-medium text-gray-700"
+                      className="flex items-start text-base font-medium text-fg"
                     >
                       <div className="mt-1 mr-3 shrink-0 rounded-full bg-black p-0.5">
                         <Check className="h-3 w-3 text-white" />

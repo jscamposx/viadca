@@ -41,30 +41,27 @@ const PrivacyPage = () => {
         hideNavLinks={true}
       />
       <PageTransition>
-        <div className="flex min-h-screen flex-col bg-white font-sans selection:bg-blue-100 selection:text-blue-700 md:bg-slate-50">
+        <div className="flex min-h-screen flex-col bg-white font-sans selection:bg-accent/10 selection:text-accent md:bg-window">
           {/* --- HERO SECTION --- */}
           {/* En móvil reducimos padding lateral para dar aire */}
-          <div className="relative overflow-hidden border-b border-slate-100 pt-32 pb-12 md:border-none">
+          <div className="relative overflow-hidden border-b border-border-subtle pt-32 pb-12 md:border-none">
             <div className="relative mx-auto max-w-4xl px-6 text-center lg:px-8">
-              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-3 py-1 text-xs font-bold tracking-wider text-blue-700 uppercase">
+              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/10 px-3 py-1 text-xs font-bold tracking-wider text-accent uppercase">
                 <FiShield className="h-3.5 w-3.5" />
                 Legal & Transparencia
               </div>
 
-              <h1 className="mb-4 text-3xl font-extrabold tracking-tight text-slate-900 md:text-5xl">
+              <h1 className="mb-4 text-3xl font-extrabold tracking-tight text-fg md:text-5xl">
                 Política de Privacidad
               </h1>
 
-              <p className="mx-auto mb-6 max-w-2xl text-lg leading-relaxed text-slate-500">
+              <p className="mx-auto mb-6 max-w-2xl text-lg leading-relaxed text-muted">
                 Tu confianza es nuestra prioridad. Explicamos de forma clara y
                 sin tecnicismos cómo protegemos tus datos en{" "}
-                <span className="font-semibold text-slate-900">
-                  Viadca Viajes
-                </span>
-                .
+                <span className="font-semibold text-fg">Viadca Viajes</span>.
               </p>
 
-              <div className="inline-block rounded-full border border-slate-200 bg-slate-50 px-4 py-1.5 text-sm font-medium text-slate-500">
+              <div className="inline-block rounded-full border border-border-subtle bg-window px-4 py-1.5 text-sm font-medium text-muted">
                 Última actualización: {lastUpdate}
               </div>
             </div>
@@ -77,14 +74,14 @@ const PrivacyPage = () => {
               {/* --- BLOQUE 1: INTRODUCCIÓN --- */}
               <LegalSection>
                 <div className="flex flex-col items-start gap-6 md:flex-row">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-blue-50 text-2xl text-blue-600 md:h-16 md:w-16 md:text-3xl">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-accent/10 text-2xl text-accent md:h-16 md:w-16 md:text-3xl">
                     <FiUserCheck />
                   </div>
                   <div>
-                    <h2 className="mb-2 text-xl font-bold text-slate-900">
+                    <h2 className="mb-2 text-xl font-bold text-fg">
                       Compromiso de Privacidad
                     </h2>
-                    <p className="text-base leading-relaxed text-slate-600 md:text-lg">
+                    <p className="text-base leading-relaxed text-muted md:text-lg">
                       Operamos bajo la estricta normativa vigente en México.{" "}
                       <strong>No vendemos tus datos.</strong> Toda la
                       información que nos compartes se utiliza exclusivamente
@@ -100,41 +97,41 @@ const PrivacyPage = () => {
                 {/* Columna Izquierda: Qué pedimos */}
                 <LegalSection>
                   <div className="mb-6 flex items-center gap-3">
-                    <div className="rounded-lg bg-indigo-50 p-2 text-indigo-600">
+                    <div className="rounded-lg bg-accent/10 p-2 text-accent">
                       <FiDatabase className="h-5 w-5" />
                     </div>
-                    <h2 className="text-lg font-bold text-slate-900 md:text-xl">
+                    <h2 className="text-lg font-bold text-fg md:text-xl">
                       Datos Solicitados
                     </h2>
                   </div>
                   <ul className="space-y-6">
                     <li className="flex gap-4">
-                      <div className="mt-1 shrink-0 text-indigo-500">
+                      <div className="mt-1 shrink-0 text-accent">
                         <FiUserCheck />
                       </div>
                       <div>
-                        <strong className="block text-sm font-semibold text-slate-900">
+                        <strong className="block text-sm font-semibold text-fg">
                           Identidad y Contacto
                         </strong>
-                        <span className="mt-1 block text-sm text-slate-500">
+                        <span className="mt-1 block text-sm text-muted">
                           Nombre completo, teléfono y correo electrónico para la
                           gestión de reservas.
                         </span>
                       </div>
                     </li>
                     <li className="flex gap-4">
-                      <div className="mt-1 shrink-0 text-indigo-500">
+                      <div className="mt-1 shrink-0 text-accent">
                         <FaCookieBite />
                       </div>
                       <div>
-                        <strong className="block text-sm font-semibold text-slate-900">
+                        <strong className="block text-sm font-semibold text-fg">
                           Navegación (Cookies)
                         </strong>
-                        <span className="mt-1 block text-sm text-slate-500">
+                        <span className="mt-1 block text-sm text-muted">
                           Datos técnicos para mejorar la web.{" "}
                           <Link
                             to={ROUTES.cookies}
-                            className="text-indigo-600 hover:underline"
+                            className="text-accent hover:underline"
                           >
                             Ver política
                           </Link>
@@ -148,10 +145,10 @@ const PrivacyPage = () => {
                 {/* Columna Derecha: Para qué */}
                 <LegalSection>
                   <div className="mb-6 flex items-center gap-3">
-                    <div className="rounded-lg bg-emerald-50 p-2 text-emerald-600">
+                    <div className="rounded-lg bg-success/10 p-2 text-success">
                       <FiGlobe className="h-5 w-5" />
                     </div>
-                    <h2 className="text-lg font-bold text-slate-900 md:text-xl">
+                    <h2 className="text-lg font-bold text-fg md:text-xl">
                       Uso de la Información
                     </h2>
                   </div>
@@ -163,15 +160,15 @@ const PrivacyPage = () => {
                     ].map((text, i) => (
                       <div
                         key={i}
-                        className="flex items-start gap-3 text-slate-600"
+                        className="flex items-start gap-3 text-muted"
                       >
-                        <FiCheck className="mt-0.5 h-5 w-5 shrink-0 text-emerald-500" />
+                        <FiCheck className="mt-0.5 h-5 w-5 shrink-0 text-success" />
                         <span className="text-sm md:text-base">{text}</span>
                       </div>
                     ))}
 
-                    <div className="mt-6 border-t border-slate-100 pt-4">
-                      <p className="text-xs text-slate-400">
+                    <div className="mt-6 border-t border-border-subtle pt-4">
+                      <p className="text-xs text-muted">
                         Nota: Solo enviamos promociones con tu consentimiento
                         explícito.
                       </p>
@@ -182,43 +179,43 @@ const PrivacyPage = () => {
 
               {/* --- BLOQUE 3: SEGURIDAD (Ya no es negro) --- */}
               {/* Cambiado a un fondo azul muy claro para diferenciarlo sin ser agresivo */}
-              <div className="relative overflow-hidden border-b border-blue-100 bg-blue-50/50 p-6 md:rounded-3xl md:border md:border-blue-100 md:p-10">
+              <div className="bg-accent/10/50 relative overflow-hidden border-b border-accent/25 p-6 md:rounded-3xl md:border md:border-accent/25 md:p-10">
                 <div className="relative z-10">
                   <div className="mb-8 flex items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-100 text-xl text-blue-600">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent/10 text-xl text-accent">
                       <FiLock />
                     </div>
-                    <h2 className="text-xl font-bold text-slate-900 md:text-2xl">
+                    <h2 className="text-xl font-bold text-fg md:text-2xl">
                       Seguridad de Alto Nivel
                     </h2>
                   </div>
 
                   <div className="grid gap-8 sm:grid-cols-3 md:gap-6">
                     <div className="flex flex-col gap-2">
-                      <FiServer className="mb-1 h-6 w-6 text-blue-600" />
-                      <h3 className="text-sm font-bold tracking-wide text-slate-900 uppercase">
+                      <FiServer className="mb-1 h-6 w-6 text-accent" />
+                      <h3 className="text-sm font-bold tracking-wide text-fg uppercase">
                         Encriptación
                       </h3>
-                      <p className="text-sm text-slate-600">
+                      <p className="text-sm text-muted">
                         Protocolos SSL/TLS para blindar tus datos en tránsito.
                       </p>
                     </div>
                     <div className="flex flex-col gap-2">
-                      <FiShield className="mb-1 h-6 w-6 text-blue-600" />
-                      <h3 className="text-sm font-bold tracking-wide text-slate-900 uppercase">
+                      <FiShield className="mb-1 h-6 w-6 text-accent" />
+                      <h3 className="text-sm font-bold tracking-wide text-fg uppercase">
                         Acceso Limitado
                       </h3>
-                      <p className="text-sm text-slate-600">
+                      <p className="text-sm text-muted">
                         Solo personal autorizado gestiona tu información
                         sensible.
                       </p>
                     </div>
                     <div className="flex flex-col gap-2">
-                      <FiAlertTriangle className="mb-1 h-6 w-6 text-blue-600" />
-                      <h3 className="text-sm font-bold tracking-wide text-slate-900 uppercase">
+                      <FiAlertTriangle className="mb-1 h-6 w-6 text-accent" />
+                      <h3 className="text-sm font-bold tracking-wide text-fg uppercase">
                         Monitoreo
                       </h3>
-                      <p className="text-sm text-slate-600">
+                      <p className="text-sm text-muted">
                         Sistemas activos de detección de amenazas 24/7.
                       </p>
                     </div>
@@ -231,12 +228,12 @@ const PrivacyPage = () => {
                 <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
                   <div>
                     <div className="mb-3 flex items-center gap-3">
-                      <FiShare2 className="h-5 w-5 text-rose-500" />
-                      <h2 className="text-lg font-bold text-slate-900 md:text-xl">
+                      <FiShare2 className="h-5 w-5 text-destructive" />
+                      <h2 className="text-lg font-bold text-fg md:text-xl">
                         Terceros Necesarios
                       </h2>
                     </div>
-                    <p className="max-w-xl text-sm text-slate-600 md:text-base">
+                    <p className="max-w-xl text-sm text-muted md:text-base">
                       Solo compartimos los datos estrictamente necesarios con
                       los proveedores que hacen posible tu viaje (tu nombre para
                       el boleto de avión, por ejemplo).
@@ -249,7 +246,7 @@ const PrivacyPage = () => {
                       (item, i) => (
                         <span
                           key={i}
-                          className="rounded-md border border-slate-200 bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600"
+                          className="rounded-md border border-border-subtle bg-divider px-3 py-1 text-xs font-semibold text-muted"
                         >
                           {item}
                         </span>
@@ -260,13 +257,13 @@ const PrivacyPage = () => {
               </LegalSection>
 
               {/* --- CTA FINAL --- */}
-              <div className="mt-12 border-t border-slate-100 px-6 pt-10 md:border-transparent md:px-0">
-                <div className="flex flex-col items-center justify-between gap-8 rounded-2xl border border-slate-100 bg-white p-6 shadow-sm md:border-none md:bg-transparent md:p-0 md:shadow-none lg:flex-row">
+              <div className="mt-12 border-t border-border-subtle px-6 pt-10 md:border-transparent md:px-0">
+                <div className="flex flex-col items-center justify-between gap-8 rounded-2xl border border-border-subtle bg-white p-6 shadow-sm md:border-none md:bg-transparent md:p-0 md:shadow-none lg:flex-row">
                   <div className="max-w-lg text-center lg:text-left">
-                    <h3 className="mb-2 text-2xl font-bold text-slate-900">
+                    <h3 className="mb-2 text-2xl font-bold text-fg">
                       ¿Dudas sobre tus derechos ARCO?
                     </h3>
-                    <p className="text-slate-500">
+                    <p className="text-muted">
                       Tienes derecho a acceder, rectificar o cancelar tus datos
                       en cualquier momento.
                     </p>
@@ -276,7 +273,7 @@ const PrivacyPage = () => {
                     <button
                       type="button"
                       onClick={() => openWhatsApp(whatsappMsg)}
-                      className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3 font-medium text-white transition-colors hover:bg-blue-700"
+                      className="inline-flex items-center justify-center gap-2 rounded-xl bg-accent-bg px-6 py-3 font-medium text-white transition-colors hover:bg-accent-bg"
                     >
                       <FaWhatsapp className="h-5 w-5" />
                       Chat de Privacidad
@@ -284,7 +281,7 @@ const PrivacyPage = () => {
                     <a
                       href={getPhoneHref()}
                       onClick={onPhoneClick}
-                      className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-6 py-3 font-medium text-slate-700 transition-colors hover:bg-slate-100"
+                      className="inline-flex items-center justify-center gap-2 rounded-xl border border-border-subtle bg-window px-6 py-3 font-medium text-fg transition-colors hover:bg-divider"
                     >
                       Soporte
                     </a>
@@ -295,7 +292,7 @@ const PrivacyPage = () => {
               <div className="pt-8 pb-4 text-center">
                 <Link
                   to={ROUTES.home}
-                  className="text-sm font-semibold text-slate-400 transition-colors hover:text-blue-600"
+                  className="text-sm font-semibold text-muted transition-colors hover:text-accent"
                 >
                   &larr; Volver al inicio
                 </Link>

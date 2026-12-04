@@ -81,7 +81,7 @@ const FiltersPanel = ({ open, onClose, onApply, initial }) => {
     >
       {/* Overlay oscuro */}
       <div
-        className={`absolute inset-0 bg-slate-900/80 backdrop-blur-md transition-opacity duration-300 ${open ? "opacity-100" : "pointer-events-none opacity-0"}`}
+        className={`absolute inset-0 bg-fg/80 backdrop-blur-md transition-opacity duration-300 ${open ? "opacity-100" : "pointer-events-none opacity-0"}`}
         onClick={onClose}
       />
 
@@ -93,18 +93,18 @@ const FiltersPanel = ({ open, onClose, onApply, initial }) => {
         aria-label="Filtros de paquetes"
       >
         {/* Header con botón de cerrar */}
-        <div className="flex flex-shrink-0 items-center justify-between border-b border-slate-200/80 bg-white p-4 sm:p-5 lg:p-6">
+        <div className="flex flex-shrink-0 items-center justify-between border-b border-border-subtle/80 bg-white p-4 sm:p-5 lg:p-6">
           <div>
-            <h3 className="text-lg font-bold text-slate-900 sm:text-xl">
+            <h3 className="text-lg font-bold text-fg sm:text-xl">
               Filtros avanzados
             </h3>
-            <p className="mt-0.5 text-xs text-slate-500 sm:text-sm">
+            <p className="mt-0.5 text-xs text-muted sm:text-sm">
               Personaliza tu búsqueda
             </p>
           </div>
           <button
             onClick={onClose}
-            className="rounded-xl border border-transparent p-2 text-slate-500 shadow-sm transition-all hover:border-slate-200 hover:bg-white hover:text-slate-700 hover:shadow active:scale-95 sm:p-2.5"
+            className="rounded-xl border border-transparent p-2 text-muted shadow-sm transition-all hover:border-border-subtle hover:bg-white hover:text-fg hover:shadow active:scale-95 sm:p-2.5"
             aria-label="Cerrar filtros"
           >
             <FiX className="h-5 w-5 sm:h-6 sm:w-6" />
@@ -115,9 +115,9 @@ const FiltersPanel = ({ open, onClose, onApply, initial }) => {
         <div className="flex-1 space-y-6 overflow-y-auto p-4 sm:space-y-7 sm:p-5 lg:p-6">
           {/* Precio */}
           <div>
-            <h4 className="mb-3 flex items-center gap-2 text-sm font-semibold text-slate-700">
+            <h4 className="mb-3 flex items-center gap-2 text-sm font-semibold text-fg">
               <svg
-                className="h-4 w-4 text-blue-600"
+                className="h-4 w-4 text-accent"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -133,27 +133,23 @@ const FiltersPanel = ({ open, onClose, onApply, initial }) => {
             </h4>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="mb-1.5 block text-xs text-slate-500">
-                  Desde
-                </label>
+                <label className="mb-1.5 block text-xs text-muted">Desde</label>
                 <input
                   type="number"
                   value={values.minPrecio}
                   placeholder="0"
                   onChange={(e) => update({ minPrecio: e.target.value })}
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm transition-all outline-none focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-500"
+                  className="w-full rounded-xl border border-border-subtle bg-window px-4 py-2.5 text-sm transition-all outline-none focus:border-accent focus:bg-white focus:ring-2 focus:ring-accent/30"
                 />
               </div>
               <div>
-                <label className="mb-1.5 block text-xs text-slate-500">
-                  Hasta
-                </label>
+                <label className="mb-1.5 block text-xs text-muted">Hasta</label>
                 <input
                   type="number"
                   value={values.maxPrecio}
                   placeholder="∞"
                   onChange={(e) => update({ maxPrecio: e.target.value })}
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm transition-all outline-none focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-500"
+                  className="w-full rounded-xl border border-border-subtle bg-window px-4 py-2.5 text-sm transition-all outline-none focus:border-accent focus:bg-white focus:ring-2 focus:ring-accent/30"
                 />
               </div>
             </div>
@@ -161,9 +157,9 @@ const FiltersPanel = ({ open, onClose, onApply, initial }) => {
 
           {/* Duración */}
           <div>
-            <h4 className="mb-3 flex items-center gap-2 text-sm font-semibold text-slate-700">
+            <h4 className="mb-3 flex items-center gap-2 text-sm font-semibold text-fg">
               <svg
-                className="h-4 w-4 text-blue-600"
+                className="h-4 w-4 text-accent"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -179,27 +175,23 @@ const FiltersPanel = ({ open, onClose, onApply, initial }) => {
             </h4>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="mb-1.5 block text-xs text-slate-500">
-                  Desde
-                </label>
+                <label className="mb-1.5 block text-xs text-muted">Desde</label>
                 <input
                   type="number"
                   value={values.minDuracion}
                   placeholder="1"
                   onChange={(e) => update({ minDuracion: e.target.value })}
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm transition-all outline-none focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-500"
+                  className="w-full rounded-xl border border-border-subtle bg-window px-4 py-2.5 text-sm transition-all outline-none focus:border-accent focus:bg-white focus:ring-2 focus:ring-accent/30"
                 />
               </div>
               <div>
-                <label className="mb-1.5 block text-xs text-slate-500">
-                  Hasta
-                </label>
+                <label className="mb-1.5 block text-xs text-muted">Hasta</label>
                 <input
                   type="number"
                   value={values.maxDuracion}
                   placeholder="∞"
                   onChange={(e) => update({ maxDuracion: e.target.value })}
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm transition-all outline-none focus:border-blue-500 focus:bg-white focus:ring-2 focus:ring-blue-500"
+                  className="w-full rounded-xl border border-border-subtle bg-window px-4 py-2.5 text-sm transition-all outline-none focus:border-accent focus:bg-white focus:ring-2 focus:ring-accent/30"
                 />
               </div>
             </div>
@@ -207,9 +199,9 @@ const FiltersPanel = ({ open, onClose, onApply, initial }) => {
 
           {/* Tipo de producto */}
           <div>
-            <h4 className="mb-3 flex items-center gap-2 text-sm font-semibold text-slate-700">
+            <h4 className="mb-3 flex items-center gap-2 text-sm font-semibold text-fg">
               <svg
-                className="h-4 w-4 text-blue-600"
+                className="h-4 w-4 text-accent"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -229,7 +221,7 @@ const FiltersPanel = ({ open, onClose, onApply, initial }) => {
                   key={t}
                   type="button"
                   onClick={() => toggleFromArray("tipos", t)}
-                  className={`rounded-xl border-2 px-3.5 py-2 text-sm font-medium transition-all active:scale-95 ${values.tipos.includes(t) ? "border-blue-600 bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg shadow-blue-500/30" : "border-slate-200 bg-white text-slate-600 hover:border-blue-400 hover:bg-blue-50"}`}
+                  className={`rounded-xl border-2 px-3.5 py-2 text-sm font-medium transition-all active:scale-95 ${values.tipos.includes(t) ? "border-accent bg-accent-bg text-white shadow-lg shadow-blue-500/30" : "border-border-subtle bg-white text-muted hover:border-accent/25 hover:bg-accent/10"}`}
                 >
                   {t}
                 </button>
@@ -239,9 +231,9 @@ const FiltersPanel = ({ open, onClose, onApply, initial }) => {
 
           {/* Continente */}
           <div>
-            <h4 className="mb-3 flex items-center gap-2 text-sm font-semibold text-slate-700">
+            <h4 className="mb-3 flex items-center gap-2 text-sm font-semibold text-fg">
               <svg
-                className="h-4 w-4 text-blue-600"
+                className="h-4 w-4 text-accent"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -261,7 +253,7 @@ const FiltersPanel = ({ open, onClose, onApply, initial }) => {
                   key={c}
                   type="button"
                   onClick={() => toggleFromArray("continentes", c)}
-                  className={`rounded-xl border-2 px-3.5 py-2 text-sm font-medium transition-all active:scale-95 ${values.continentes.includes(c) ? "border-indigo-600 bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-lg shadow-indigo-500/30" : "border-slate-200 bg-white text-slate-600 hover:border-indigo-400 hover:bg-indigo-50"}`}
+                  className={`rounded-xl border-2 px-3.5 py-2 text-sm font-medium transition-all active:scale-95 ${values.continentes.includes(c) ? "border-accent bg-accent-bg text-white shadow-lg shadow-indigo-500/30" : "border-border-subtle bg-white text-muted hover:border-accent/25 hover:bg-accent/10"}`}
                 >
                   {c}
                 </button>
@@ -271,17 +263,17 @@ const FiltersPanel = ({ open, onClose, onApply, initial }) => {
         </div>
 
         {/* Footer con botones */}
-        <div className="flex flex-shrink-0 items-center justify-between gap-3 border-t border-slate-200 bg-white p-4 sm:p-5 lg:p-6">
+        <div className="flex flex-shrink-0 items-center justify-between gap-3 border-t border-border-subtle bg-white p-4 sm:p-5 lg:p-6">
           <button
             onClick={reset}
-            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-600 shadow-sm transition-all hover:border-slate-300 hover:bg-white hover:text-slate-800 hover:shadow active:scale-95 sm:px-5 sm:py-3"
+            className="inline-flex items-center gap-2 rounded-xl border border-border-subtle px-4 py-2.5 text-sm font-semibold text-muted shadow-sm transition-all hover:border-border-subtle hover:bg-white hover:text-fg hover:shadow active:scale-95 sm:px-5 sm:py-3"
           >
             <FiRotateCcw className="h-4 w-4" />
             <span className="hidden sm:inline">Limpiar</span>
           </button>
           <button
             onClick={apply}
-            className="flex-1 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-6 py-2.5 text-sm font-bold text-white shadow-lg transition-all hover:from-blue-700 hover:to-indigo-700 hover:shadow-xl focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:outline-none active:scale-95 sm:flex-none sm:px-8 sm:py-3"
+            className="flex-1 rounded-xl bg-accent-bg px-6 py-2.5 text-sm font-bold text-white shadow-lg transition-all hover:from-blue-700 hover:to-indigo-700 hover:shadow-xl focus:ring-2 focus:ring-accent/30 focus:ring-offset-2 focus:outline-none active:scale-95 sm:flex-none sm:px-8 sm:py-3"
           >
             Aplicar filtros
           </button>

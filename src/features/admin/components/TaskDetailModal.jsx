@@ -32,18 +32,18 @@ const formatDuration = (ms) => {
 
 const InfoRow = ({ label, value, icon: Icon, mono = false }) => {
   return (
-    <div className="flex items-start gap-3 border-b border-slate-100 py-3 last:border-0">
+    <div className="flex items-start gap-3 border-b border-border-subtle py-3 last:border-0">
       {Icon && (
-        <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg border border-indigo-200 bg-indigo-50">
-          <Icon className="h-5 w-5 text-indigo-600" />
+        <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg border border-accent/25 bg-accent/10">
+          <Icon className="h-5 w-5 text-accent" />
         </div>
       )}
       <div className="min-w-0 flex-1">
-        <p className="mb-1 text-xs font-medium tracking-wider text-slate-500 uppercase">
+        <p className="mb-1 text-xs font-medium tracking-wider text-muted uppercase">
           {label}
         </p>
         <p
-          className={`text-sm text-slate-800 ${mono ? "font-mono" : ""} ${
+          className={`text-sm text-fg ${mono ? "font-mono" : ""} ${
             value?.length > 50 ? "break-all" : ""
           }`}
         >
@@ -60,37 +60,37 @@ const TaskDetailModal = ({ task, isOpen, onClose }) => {
   const statusConfig = {
     completed: {
       label: "Completada",
-      color: "text-green-600",
-      bg: "bg-green-50",
-      border: "border-green-200",
+      color: "text-success",
+      bg: "bg-success/10",
+      border: "border-success/25",
       icon: FiCheckCircle,
     },
     failed: {
       label: "Fallida",
-      color: "text-red-600",
-      bg: "bg-red-50",
-      border: "border-red-200",
+      color: "text-destructive",
+      bg: "bg-destructive/10",
+      border: "border-destructive/25",
       icon: FiAlertCircle,
     },
     started: {
       label: "En Proceso",
-      color: "text-blue-600",
-      bg: "bg-blue-50",
-      border: "border-blue-200",
+      color: "text-accent",
+      bg: "bg-accent/10",
+      border: "border-accent/25",
       icon: FiActivity,
     },
     enqueued: {
       label: "En Cola",
-      color: "text-yellow-600",
-      bg: "bg-yellow-50",
-      border: "border-yellow-200",
+      color: "text-warning",
+      bg: "bg-warning/10",
+      border: "border-warning/25",
       icon: FiClock,
     },
     rejected: {
       label: "Rechazada",
-      color: "text-gray-600",
-      bg: "bg-gray-50",
-      border: "border-gray-200",
+      color: "text-muted",
+      bg: "bg-window",
+      border: "border-border-subtle",
       icon: FiX,
     },
   };
@@ -113,7 +113,7 @@ const TaskDetailModal = ({ task, isOpen, onClose }) => {
           onClick={(e) => e.stopPropagation()}
         >
           {/* Header */}
-          <div className="relative border-b border-slate-200 bg-gradient-to-r from-indigo-50 to-purple-50 px-6 py-5">
+          <div className="relative border-b border-border-subtle bg-accent/10 px-6 py-5">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div
@@ -122,7 +122,7 @@ const TaskDetailModal = ({ task, isOpen, onClose }) => {
                   <StatusIcon className={`h-6 w-6 ${config.color}`} />
                 </div>
                 <div>
-                  <h2 className="text-xl font-bold text-slate-800">
+                  <h2 className="text-xl font-bold text-fg">
                     Detalles de Tarea #{task.taskId}
                   </h2>
                   <p
@@ -137,7 +137,7 @@ const TaskDetailModal = ({ task, isOpen, onClose }) => {
               </div>
               <button
                 onClick={onClose}
-                className="flex h-10 w-10 items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-800"
+                className="flex h-10 w-10 items-center justify-center rounded-lg text-muted transition-colors hover:bg-divider hover:text-fg"
               >
                 <FiX className="h-5 w-5" />
               </button>
@@ -149,11 +149,11 @@ const TaskDetailModal = ({ task, isOpen, onClose }) => {
             <div className="space-y-6">
               {/* Información del Usuario */}
               <section>
-                <h3 className="mb-3 flex items-center gap-2 text-sm font-bold tracking-wider text-slate-700 uppercase">
-                  <FiUser className="h-4 w-4 text-indigo-600" />
+                <h3 className="mb-3 flex items-center gap-2 text-sm font-bold tracking-wider text-fg uppercase">
+                  <FiUser className="h-4 w-4 text-accent" />
                   Usuario
                 </h3>
-                <div className="glass-panel space-y-3 rounded-xl border border-slate-200 p-4">
+                <div className="glass-panel space-y-3 rounded-xl border border-border-subtle p-4">
                   <InfoRow
                     label="Nombre"
                     value={task.usuarioNombre}
@@ -176,11 +176,11 @@ const TaskDetailModal = ({ task, isOpen, onClose }) => {
 
               {/* Información de la Request */}
               <section>
-                <h3 className="mb-3 flex items-center gap-2 text-sm font-bold tracking-wider text-slate-700 uppercase">
-                  <FiActivity className="h-4 w-4 text-indigo-600" />
+                <h3 className="mb-3 flex items-center gap-2 text-sm font-bold tracking-wider text-fg uppercase">
+                  <FiActivity className="h-4 w-4 text-accent" />
                   Request
                 </h3>
-                <div className="glass-panel space-y-3 rounded-xl border border-slate-200 p-4">
+                <div className="glass-panel space-y-3 rounded-xl border border-border-subtle p-4">
                   <InfoRow label="Método HTTP" value={task.method} mono />
                   <InfoRow label="Endpoint" value={task.endpoint} mono />
                   <InfoRow
@@ -200,66 +200,60 @@ const TaskDetailModal = ({ task, isOpen, onClose }) => {
 
               {/* Tiempos */}
               <section>
-                <h3 className="mb-3 flex items-center gap-2 text-sm font-bold tracking-wider text-slate-700 uppercase">
-                  <FiClock className="h-4 w-4 text-indigo-600" />
+                <h3 className="mb-3 flex items-center gap-2 text-sm font-bold tracking-wider text-fg uppercase">
+                  <FiClock className="h-4 w-4 text-accent" />
                   Métricas de Tiempo
                 </h3>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <div className="rounded-xl border border-blue-200 bg-blue-50 p-4">
-                    <p className="mb-1 text-xs font-medium text-slate-600">
+                  <div className="rounded-xl border border-accent/25 bg-accent/10 p-4">
+                    <p className="mb-1 text-xs font-medium text-muted">
                       Tiempo en Cola
                     </p>
-                    <p className="text-2xl font-bold text-blue-600">
+                    <p className="text-2xl font-bold text-accent">
                       {formatDuration(task.waitTimeMs)}
                     </p>
-                    <p className="mt-1 text-xs text-slate-500">
-                      Antes de iniciar
-                    </p>
+                    <p className="mt-1 text-xs text-muted">Antes de iniciar</p>
                   </div>
 
-                  <div className="rounded-xl border border-purple-200 bg-purple-50 p-4">
-                    <p className="mb-1 text-xs font-medium text-slate-600">
+                  <div className="rounded-xl border border-accent/25 bg-accent/10 p-4">
+                    <p className="mb-1 text-xs font-medium text-muted">
                       Tiempo de Ejecución
                     </p>
-                    <p className="text-2xl font-bold text-purple-600">
+                    <p className="text-2xl font-bold text-accent">
                       {formatDuration(task.executionTimeMs)}
                     </p>
-                    <p className="mt-1 text-xs text-slate-500">Procesamiento</p>
+                    <p className="mt-1 text-xs text-muted">Procesamiento</p>
                   </div>
 
-                  <div className="rounded-xl border border-green-200 bg-green-50 p-4">
-                    <p className="mb-1 text-xs font-medium text-slate-600">
+                  <div className="rounded-xl border border-success/25 bg-success/10 p-4">
+                    <p className="mb-1 text-xs font-medium text-muted">
                       Tiempo Total
                     </p>
-                    <p className="text-2xl font-bold text-green-600">
+                    <p className="text-2xl font-bold text-success">
                       {formatDuration(task.totalTimeMs)}
                     </p>
-                    <p className="mt-1 text-xs text-slate-500">
-                      De inicio a fin
-                    </p>
+                    <p className="mt-1 text-xs text-muted">De inicio a fin</p>
                   </div>
 
-                  <div className="rounded-xl border border-gray-200 bg-gray-50 p-4">
-                    <p className="mb-1 text-xs font-medium text-slate-600">
+                  <div className="rounded-xl border border-border-subtle bg-window p-4">
+                    <p className="mb-1 text-xs font-medium text-muted">
                       Cola al Encolar
                     </p>
-                    <p className="text-2xl font-bold text-gray-600">
+                    <p className="text-2xl font-bold text-muted">
                       {task.queueLengthAtEnqueue ?? "N/A"}
                     </p>
-                    <p className="mt-1 text-xs text-slate-500">
-                      Tareas esperando
-                    </p>
+                    <p className="mt-1 text-xs text-muted">Tareas esperando</p>
                   </div>
                 </div>
               </section>
 
               {/* Fechas */}
               <section>
-                <h3 className="mb-3 flex items-center gap-2 text-sm font-bold tracking-wider text-slate-700 uppercase">
-                  <FiClock className="h-4 w-4 text-indigo-600" />
+                <h3 className="mb-3 flex items-center gap-2 text-sm font-bold tracking-wider text-fg uppercase">
+                  <FiClock className="h-4 w-4 text-accent" />
                   Timeline
                 </h3>
-                <div className="glass-panel space-y-3 rounded-xl border border-slate-200 p-4">
+                <div className="glass-panel space-y-3 rounded-xl border border-border-subtle p-4">
                   <InfoRow
                     label="Encolada"
                     value={formatDate(task.enqueuedAt)}
@@ -289,20 +283,20 @@ const TaskDetailModal = ({ task, isOpen, onClose }) => {
               {/* Error (si existe) */}
               {task.errorMessage && (
                 <section>
-                  <h3 className="mb-3 flex items-center gap-2 text-sm font-bold tracking-wider text-red-700 uppercase">
-                    <FiAlertCircle className="h-4 w-4 text-red-600" />
+                  <h3 className="mb-3 flex items-center gap-2 text-sm font-bold tracking-wider text-destructive uppercase">
+                    <FiAlertCircle className="h-4 w-4 text-destructive" />
                     Error
                   </h3>
-                  <div className="rounded-xl border border-red-200 bg-red-50 p-4">
-                    <p className="mb-2 text-sm font-medium text-red-800">
+                  <div className="rounded-xl border border-destructive/25 bg-destructive/10 p-4">
+                    <p className="mb-2 text-sm font-medium text-destructive">
                       {task.errorMessage}
                     </p>
                     {task.errorStack && (
                       <details className="mt-3">
-                        <summary className="cursor-pointer text-xs font-medium text-red-600 hover:text-red-700">
+                        <summary className="cursor-pointer text-xs font-medium text-destructive hover:text-destructive">
                           Ver stack trace completo
                         </summary>
-                        <pre className="mt-2 overflow-x-auto rounded-lg bg-red-100 p-3 text-xs text-red-700">
+                        <pre className="mt-2 overflow-x-auto rounded-lg bg-destructive/10 p-3 text-xs text-destructive">
                           {task.errorStack}
                         </pre>
                       </details>
@@ -314,12 +308,12 @@ const TaskDetailModal = ({ task, isOpen, onClose }) => {
               {/* Metadata (si existe) */}
               {task.metadata && (
                 <section>
-                  <h3 className="mb-3 flex items-center gap-2 text-sm font-bold tracking-wider text-slate-700 uppercase">
-                    <FiHash className="h-4 w-4 text-indigo-600" />
+                  <h3 className="mb-3 flex items-center gap-2 text-sm font-bold tracking-wider text-fg uppercase">
+                    <FiHash className="h-4 w-4 text-accent" />
                     Metadata
                   </h3>
-                  <div className="glass-panel rounded-xl border border-slate-200 p-4">
-                    <pre className="overflow-x-auto text-xs text-slate-700">
+                  <div className="glass-panel rounded-xl border border-border-subtle p-4">
+                    <pre className="overflow-x-auto text-xs text-fg">
                       {JSON.stringify(task.metadata, null, 2)}
                     </pre>
                   </div>
@@ -329,11 +323,11 @@ const TaskDetailModal = ({ task, isOpen, onClose }) => {
           </div>
 
           {/* Footer */}
-          <div className="border-t border-slate-200 bg-slate-50 px-6 py-4">
+          <div className="border-t border-border-subtle bg-window px-6 py-4">
             <div className="flex justify-end">
               <button
                 onClick={onClose}
-                className="rounded-xl bg-slate-700 px-6 py-2.5 text-sm font-medium text-white shadow-md transition-colors hover:bg-slate-800"
+                className="rounded-xl bg-slate-700 px-6 py-2.5 text-sm font-medium text-white shadow-md transition-colors hover:bg-fg"
               >
                 Cerrar
               </button>

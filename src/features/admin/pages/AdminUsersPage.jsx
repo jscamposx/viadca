@@ -188,20 +188,20 @@ const AdminUsersPage = () => {
       {Array.from({ length: count }).map((_, idx) => (
         <div
           key={idx}
-          className="min-h-[220px] animate-pulse rounded-2xl border border-gray-200 bg-white p-4 shadow-sm sm:p-5"
+          className="min-h-[220px] animate-pulse rounded-2xl border border-border-subtle bg-white p-4 shadow-sm sm:p-5"
         >
           <div className="mb-4 flex items-center gap-3">
-            <div className="h-12 w-12 rounded-full bg-gray-200" />
+            <div className="h-12 w-12 rounded-full bg-divider" />
             <div className="flex-1">
-              <div className="mb-2 h-4 w-2/3 rounded bg-gray-200" />
-              <div className="h-3 w-1/2 rounded bg-gray-200" />
+              <div className="mb-2 h-4 w-2/3 rounded bg-divider" />
+              <div className="h-3 w-1/2 rounded bg-divider" />
             </div>
           </div>
-          <div className="mb-2 h-3 w-full rounded bg-gray-200" />
-          <div className="mb-4 h-3 w-5/6 rounded bg-gray-200" />
+          <div className="mb-2 h-3 w-full rounded bg-divider" />
+          <div className="mb-4 h-3 w-5/6 rounded bg-divider" />
           <div className="mt-auto flex gap-2">
-            <div className="h-9 w-20 rounded-xl bg-gray-200" />
-            <div className="h-9 w-24 rounded-xl bg-gray-200" />
+            <div className="h-9 w-20 rounded-xl bg-divider" />
+            <div className="h-9 w-24 rounded-xl bg-divider" />
           </div>
         </div>
       ))}
@@ -341,11 +341,11 @@ const AdminUsersPage = () => {
   const getRoleColor = (role) => {
     switch (role) {
       case "admin":
-        return "bg-red-100 text-red-800 border-red-200";
+        return "bg-destructive/10 text-destructive border-destructive/25";
       case "pre-autorizado":
-        return "bg-orange-100 text-orange-800 border-orange-200";
+        return "bg-warning/10 text-warning border-warning/25";
       default:
-        return "bg-blue-100 text-blue-800 border-blue-200";
+        return "bg-accent/10 text-accent border-accent/25";
     }
   };
 
@@ -368,7 +368,7 @@ const AdminUsersPage = () => {
   }, [deferredSearch, setSearch, search]);
 
   return (
-    <div className="min-h-screen bg-gray-50 p-2 sm:p-4 md:p-5 lg:p-6 xl:p-8">
+    <div className="min-h-screen bg-window p-2 sm:p-4 md:p-5 lg:p-6 xl:p-8">
       <div className="mx-auto max-w-7xl">
         <AdminHeaderCard
           title="Gestión de Usuarios"
@@ -384,8 +384,8 @@ const AdminUsersPage = () => {
               }}
               className={`group relative flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold whitespace-nowrap transition-all sm:text-base ${
                 loading
-                  ? "border border-gray-200 bg-gray-100 text-gray-400"
-                  : "border border-white/60 bg-white/70 text-gray-700 shadow-sm hover:bg-white/90 hover:shadow"
+                  ? "border border-border-subtle bg-divider text-muted"
+                  : "border border-white/60 bg-white/70 text-fg shadow-sm hover:bg-white/90 hover:shadow"
               }`}
               disabled={loading}
             >
@@ -403,11 +403,11 @@ const AdminUsersPage = () => {
             {/* Búsqueda principal */}
             <div className="relative">
               <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 sm:pl-4">
-                <FiSearch className="text-base text-purple-400 sm:text-lg" />
+                <FiSearch className="text-base text-accent sm:text-lg" />
               </div>
               <input
                 placeholder="Buscar por usuario, email o rol..."
-                className="duración-200 w-full rounded-lg border border-purple-200 bg-purple-50/50 py-3 pr-3 pl-10 text-sm font-medium shadow-md transition-all focus:border-purple-500 focus:shadow-lg focus:ring-2 focus:ring-purple-500 sm:rounded-xl sm:py-4 sm:pr-4 sm:pl-12"
+                className="duración-200 bg-accent/10/50 w-full rounded-lg border border-accent/25 py-3 pr-3 pl-10 text-sm font-medium shadow-md transition-all focus:border-accent focus:shadow-lg focus:ring-2 focus:ring-accent/30 sm:rounded-xl sm:py-4 sm:pr-4 sm:pl-12"
                 type="text"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
@@ -421,8 +421,8 @@ const AdminUsersPage = () => {
                   onClick={() => setIsFiltersOpen(!isFiltersOpen)}
                   className={`flex items-center justify-center gap-2 rounded-lg px-3 py-3 text-xs font-medium transition ${
                     isFiltersOpen
-                      ? "border border-blue-200 bg-blue-100 text-blue-700"
-                      : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                      ? "border border-accent/25 bg-accent/10 text-accent"
+                      : "bg-divider text-fg hover:bg-divider"
                   }`}
                 >
                   <FiFilter className="h-4 w-4" />
@@ -432,8 +432,8 @@ const AdminUsersPage = () => {
                   onClick={() => setIsSortMenuOpen(!isSortMenuOpen)}
                   className={`flex items-center justify-center gap-2 rounded-lg px-3 py-3 text-xs font-medium transition ${
                     isSortMenuOpen
-                      ? "border border-blue-200 bg-blue-100 text-blue-700"
-                      : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                      ? "border border-accent/25 bg-accent/10 text-accent"
+                      : "bg-divider text-fg hover:bg-divider"
                   }`}
                 >
                   {sortConfig.direction === "asc" ? (
@@ -448,7 +448,7 @@ const AdminUsersPage = () => {
               {/* Estadísticas móviles (mejoradas) */}
               <div className="grid grid-cols-2 gap-3 md:hidden">
                 <div
-                  className="rounded-xl bg-gradient-to-r from-red-500 to-red-600 p-3 text-white shadow-md"
+                  className="rounded-xl bg-destructive-bg p-3 text-white shadow-md"
                   aria-label="Administradores"
                 >
                   <div className="flex items-center gap-2">
@@ -466,7 +466,7 @@ const AdminUsersPage = () => {
                   </div>
                 </div>
                 <div
-                  className="rounded-xl bg-gradient-to-r from-orange-500 to-amber-600 p-3 text-white shadow-md"
+                  className="rounded-xl bg-warning-bg p-3 text-white shadow-md"
                   aria-label="Pre-autorizados"
                 >
                   <div className="flex items-center gap-2">
@@ -484,7 +484,7 @@ const AdminUsersPage = () => {
                   </div>
                 </div>
                 <div
-                  className="rounded-xl bg-gradient-to-r from-blue-500 to-indigo-600 p-3 text-white shadow-md"
+                  className="rounded-xl bg-accent-bg p-3 text-white shadow-md"
                   aria-label="Usuarios"
                 >
                   <div className="flex items-center gap-2">
@@ -502,7 +502,7 @@ const AdminUsersPage = () => {
                   </div>
                 </div>
                 <div
-                  className="rounded-xl bg-gradient-to-r from-green-500 to-emerald-600 p-3 text-white shadow-md"
+                  className="rounded-xl bg-success-bg p-3 text-white shadow-md"
                   aria-label="Verificados"
                 >
                   <div className="flex items-center gap-2">
@@ -528,8 +528,8 @@ const AdminUsersPage = () => {
                     onClick={() => setIsFiltersOpen(!isFiltersOpen)}
                     className={`flex items-center justify-center gap-2 rounded-xl px-3 py-3 text-xs font-medium transition lg:px-4 lg:text-sm ${
                       isFiltersOpen
-                        ? "border border-blue-200 bg-blue-100 text-blue-700"
-                        : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                        ? "border border-accent/25 bg-accent/10 text-accent"
+                        : "bg-divider text-fg hover:bg-divider"
                     }`}
                   >
                     <FiFilter className="h-3 w-3 lg:h-4 lg:w-4" />
@@ -540,8 +540,8 @@ const AdminUsersPage = () => {
                     onClick={() => setIsSortMenuOpen(!isSortMenuOpen)}
                     className={`flex items-center justify-center gap-2 rounded-xl px-3 py-3 text-xs font-medium transition lg:px-4 lg:text-sm ${
                       isSortMenuOpen
-                        ? "border border-blue-200 bg-blue-100 text-blue-700"
-                        : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                        ? "border border-accent/25 bg-accent/10 text-accent"
+                        : "bg-divider text-fg hover:bg-divider"
                     }`}
                   >
                     {sortConfig.direction === "asc" ? (
@@ -554,7 +554,7 @@ const AdminUsersPage = () => {
                 </div>
 
                 <div className="flex flex-wrap gap-2 lg:gap-3">
-                  <div className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-red-500 to-red-600 px-3 py-2.5 text-xs font-medium text-white shadow-md lg:px-4 lg:text-sm">
+                  <div className="flex items-center gap-2 rounded-xl bg-destructive-bg px-3 py-2.5 text-xs font-medium text-white shadow-md lg:px-4 lg:text-sm">
                     <FiShield className="h-3 w-3 lg:h-4 lg:w-4" />
                     {isInitialLoading ? (
                       <div className="h-5 w-6 animate-pulse rounded bg-white/30" />
@@ -566,7 +566,7 @@ const AdminUsersPage = () => {
                     <span className="hidden sm:inline">administradores</span>
                     <span className="sm:hidden">admin</span>
                   </div>
-                  <div className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-600 px-3 py-2.5 text-xs font-medium text-white shadow-md lg:px-4 lg:text-sm">
+                  <div className="flex items-center gap-2 rounded-xl bg-warning-bg px-3 py-2.5 text-xs font-medium text-white shadow-md lg:px-4 lg:text-sm">
                     <div className="h-2 w-2 animate-pulse rounded-full bg-white"></div>
                     {isInitialLoading ? (
                       <div className="h-5 w-6 animate-pulse rounded bg-white/30" />
@@ -578,7 +578,7 @@ const AdminUsersPage = () => {
                     <span className="hidden sm:inline">pre-autorizados</span>
                     <span className="sm:hidden">pre-auth</span>
                   </div>
-                  <div className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-500 to-indigo-600 px-3 py-2.5 text-xs font-medium text-white shadow-md lg:px-4 lg:text-sm">
+                  <div className="flex items-center gap-2 rounded-xl bg-accent-bg px-3 py-2.5 text-xs font-medium text-white shadow-md lg:px-4 lg:text-sm">
                     <FiCheckCircle className="h-3 w-3 lg:h-4 lg:w-4" />
                     {isInitialLoading ? (
                       <div className="h-5 w-6 animate-pulse rounded bg-white/30" />
@@ -590,7 +590,7 @@ const AdminUsersPage = () => {
                     <span className="hidden sm:inline">usuarios</span>
                     <span className="sm:hidden">users</span>
                   </div>
-                  <div className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-green-500 to-emerald-600 px-3 py-2.5 text-xs font-medium text-white shadow-md lg:px-4 lg:text-sm">
+                  <div className="flex items-center gap-2 rounded-xl bg-success-bg px-3 py-2.5 text-xs font-medium text-white shadow-md lg:px-4 lg:text-sm">
                     <FiCheckCircle className="h-3 w-3 lg:h-4 lg:w-4" />
                     {isInitialLoading ? (
                       <div className="h-5 w-6 animate-pulse rounded bg-white/30" />
@@ -609,13 +609,13 @@ const AdminUsersPage = () => {
 
           {/* Menú de ordenamiento */}
           {isSortMenuOpen && (
-            <div className="mt-3 rounded-lg bg-gray-50 p-3 sm:mt-4 sm:rounded-xl sm:p-4">
+            <div className="mt-3 rounded-lg bg-window p-3 sm:mt-4 sm:rounded-xl sm:p-4">
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                 <button
                   className={`flex items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium transition ${
                     sortConfig.key === "usuario"
-                      ? "bg-blue-100 text-blue-700"
-                      : "bg-white text-gray-700 hover:bg-gray-100"
+                      ? "bg-accent/10 text-accent"
+                      : "bg-white text-fg hover:bg-divider"
                   }`}
                   onClick={() => handleSort("usuario")}
                 >
@@ -630,8 +630,8 @@ const AdminUsersPage = () => {
                 <button
                   className={`transición flex items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium ${
                     sortConfig.key === "correo"
-                      ? "bg-blue-100 text-blue-700"
-                      : "bg-white text-gray-700 hover:bg-gray-100"
+                      ? "bg-accent/10 text-accent"
+                      : "bg-white text-fg hover:bg-divider"
                   }`}
                   onClick={() => handleSort("correo")}
                 >
@@ -646,8 +646,8 @@ const AdminUsersPage = () => {
                 <button
                   className={`transición flex items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium ${
                     sortConfig.key === "rol"
-                      ? "bg-blue-100 text-blue-700"
-                      : "bg-white text-gray-700 hover:bg-gray-100"
+                      ? "bg-accent/10 text-accent"
+                      : "bg-white text-fg hover:bg-divider"
                   }`}
                   onClick={() => handleSort("rol")}
                 >
@@ -667,28 +667,28 @@ const AdminUsersPage = () => {
           {isFiltersOpen && (
             <div className="mt-3 rounded-lg bg-gradient-to-br from-white via-purple-50/40 to-blue-50/40 p-3 sm:mt-4 sm:rounded-xl sm:p-4 lg:rounded-2xl lg:p-6">
               <div className="mb-3 flex items-center justify-between sm:mb-4 lg:mb-6">
-                <h3 className="text-sm font-semibold text-gray-800 sm:text-base lg:text-xl">
+                <h3 className="text-sm font-semibold text-fg sm:text-base lg:text-xl">
                   Filtros avanzados
                 </h3>
                 <button
                   onClick={() => setIsFiltersOpen(false)}
-                  className="rounded-full p-2 transition hover:bg-gray-200"
+                  className="rounded-full p-2 transition hover:bg-divider"
                 >
-                  <FiX className="h-4 w-4 text-gray-500 sm:h-5 sm:w-5" />
+                  <FiX className="h-4 w-4 text-muted sm:h-5 sm:w-5" />
                 </button>
               </div>
 
               <div className="grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-2 lg:gap-6 xl:grid-cols-3">
                 {/* Filtro por rol */}
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-gray-700 lg:mb-3">
+                  <label className="mb-2 block text-sm font-medium text-fg lg:mb-3">
                     <FiUsers className="mr-1 inline h-4 w-4" />
                     Rol de Usuario
                   </label>
                   <select
                     value={roleFilter}
                     onChange={(e) => setRoleFilter(e.target.value)}
-                    className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:border-transparent focus:ring-2 focus:ring-blue-500 lg:rounded-xl lg:py-3 lg:text-base"
+                    className="w-full rounded-lg border border-border-subtle px-3 py-2.5 text-sm focus:border-transparent focus:ring-2 focus:ring-accent/30 lg:rounded-xl lg:py-3 lg:text-base"
                   >
                     <option value="todos">Todos los roles</option>
                     <option value="admin">Administradores</option>
@@ -699,14 +699,14 @@ const AdminUsersPage = () => {
 
                 {/* Filtro por verificación */}
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-gray-700 lg:mb-3">
+                  <label className="mb-2 block text-sm font-medium text-fg lg:mb-3">
                     <FiCheckCircle className="mr-1 inline h-4 w-4" />
                     Estado de Verificación
                   </label>
                   <select
                     value={verificationFilter}
                     onChange={(e) => setVerificationFilter(e.target.value)}
-                    className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:border-transparent focus:ring-2 focus:ring-blue-500 lg:rounded-xl lg:py-3 lg:text-base"
+                    className="w-full rounded-lg border border-border-subtle px-3 py-2.5 text-sm focus:border-transparent focus:ring-2 focus:ring-accent/30 lg:rounded-xl lg:py-3 lg:text-base"
                   >
                     <option value="todos">Todos los estados</option>
                     <option value="verificado">Email verificado</option>
@@ -716,7 +716,7 @@ const AdminUsersPage = () => {
 
                 {/* Filtro por ordenamiento */}
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-gray-700 lg:mb-3">
+                  <label className="mb-2 block text-sm font-medium text-fg lg:mb-3">
                     <FiTrendingUp className="mr-1 inline h-4 w-4" />
                     Ordenar por
                   </label>
@@ -726,7 +726,7 @@ const AdminUsersPage = () => {
                       const [key, direction] = e.target.value.split("-");
                       setSortConfig({ key, direction });
                     }}
-                    className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:border-transparent focus:ring-2 focus:ring-blue-500 lg:rounded-xl lg:py-3 lg:text-base"
+                    className="w-full rounded-lg border border-border-subtle px-3 py-2.5 text-sm focus:border-transparent focus:ring-2 focus:ring-accent/30 lg:rounded-xl lg:py-3 lg:text-base"
                   >
                     <option value="usuario-asc">Usuario (A-Z)</option>
                     <option value="usuario-desc">Usuario (Z-A)</option>
@@ -741,9 +741,9 @@ const AdminUsersPage = () => {
               </div>
 
               {/* Botones de acción de filtros */}
-              <div className="mt-4 flex flex-col items-center justify-between gap-3 border-t border-gray-200 pt-4 lg:mt-6 lg:flex-row lg:gap-4 lg:pt-6">
-                <div className="order-2 text-center text-sm text-gray-600 lg:order-1 lg:text-left lg:text-base">
-                  <span className="font-semibold text-blue-600">
+              <div className="mt-4 flex flex-col items-center justify-between gap-3 border-t border-border-subtle pt-4 lg:mt-6 lg:flex-row lg:gap-4 lg:pt-6">
+                <div className="order-2 text-center text-sm text-muted lg:order-1 lg:text-left lg:text-base">
+                  <span className="font-semibold text-accent">
                     {filteredUsers.length}
                   </span>
                   <span>
@@ -751,20 +751,20 @@ const AdminUsersPage = () => {
                     usuario{filteredUsers.length !== 1 ? "s" : ""} encontrado
                     {filteredUsers.length !== 1 ? "s" : ""}
                   </span>
-                  <span className="ml-2 text-gray-500">
+                  <span className="ml-2 text-muted">
                     de {users.length} total
                   </span>
                 </div>
                 <div className="order-1 flex w-full gap-3 lg:order-2 lg:w-auto lg:gap-4">
                   <button
                     onClick={clearFilters}
-                    className="duración-200 flex-1 rounded-lg bg-gradient-to-r from-gray-100 to-gray-200 px-4 py-2.5 text-sm font-medium text-gray-700 shadow-sm transition-all hover:from-gray-200 hover:to-gray-300 hover:shadow-md lg:flex-none lg:rounded-xl lg:px-6 lg:py-3 lg:text-base"
+                    className="duración-200 flex-1 rounded-lg bg-window px-4 py-2.5 text-sm font-medium text-fg shadow-sm transition-all hover:from-gray-200 hover:to-gray-300 hover:shadow-md lg:flex-none lg:rounded-xl lg:px-6 lg:py-3 lg:text-base"
                   >
                     Limpiar todo
                   </button>
                   <button
                     onClick={() => setIsFiltersOpen(false)}
-                    className="duración-200 flex flex-1 items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-700 px-4 py-2.5 text-sm font-medium text-white shadow-lg transition-all hover:from-blue-700 hover:to-indigo-800 hover:shadow-xl lg:flex-none lg:rounded-xl lg:px-6 lg:py-3 lg:text-base"
+                    className="duración-200 flex flex-1 items-center justify-center gap-2 rounded-lg bg-accent-bg px-4 py-2.5 text-sm font-medium text-white shadow-lg transition-all hover:from-blue-700 hover:to-indigo-800 hover:shadow-xl lg:flex-none lg:rounded-xl lg:px-6 lg:py-3 lg:text-base"
                   >
                     <FiFilter className="h-4 w-4" />
                     Aplicar filtros
@@ -777,17 +777,17 @@ const AdminUsersPage = () => {
 
         {/* Filtros Rápidos - Mejorado para móvil */}
         <section
-          className="mb-4 rounded-xl border border-gray-100 bg-gradient-to-r from-white via-gray-50 to-white p-3 shadow-lg sm:mb-6 sm:rounded-2xl sm:p-4 lg:p-5"
+          className="mb-4 rounded-xl border border-border-subtle bg-gradient-to-r from-white via-gray-50 to-white p-3 shadow-lg sm:mb-6 sm:rounded-2xl sm:p-4 lg:p-5"
           aria-labelledby="filtros-rapidos-usuarios"
         >
           <div className="space-y-3 sm:space-y-4">
             {/* Header de filtros */}
             <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
               <div className="flex items-center gap-2 sm:gap-3">
-                <div className="h-4 w-1 rounded-full bg-gradient-to-b from-purple-500 to-indigo-600 sm:h-6"></div>
+                <div className="h-4 w-1 rounded-full bg-accent-bg sm:h-6"></div>
                 <h2
                   id="filtros-rapidos-usuarios"
-                  className="text-xs font-semibold text-gray-800 sm:text-sm"
+                  className="text-xs font-semibold text-fg sm:text-sm"
                 >
                   Filtros Rápidos
                 </h2>
@@ -812,8 +812,8 @@ const AdminUsersPage = () => {
                 aria-label="Mostrar todos los usuarios sin filtros"
                 className={`group duración-200 relative rounded-lg px-3 py-2 text-xs font-medium transition-all sm:rounded-xl sm:px-4 sm:py-2.5 sm:text-sm ${
                   roleFilter === "todos" && verificationFilter === "todos"
-                    ? "bg-gradient-to-r from-purple-500 to-indigo-600 text-white shadow-lg"
-                    : "border border-gray-200 bg-white text-gray-600 hover:border-purple-200 hover:bg-purple-50 hover:text-purple-700"
+                    ? "bg-accent-bg text-white shadow-lg"
+                    : "border border-border-subtle bg-white text-muted hover:border-accent/25 hover:bg-accent/10 hover:text-accent"
                 }`}
               >
                 <div className="flex items-center justify-center gap-2">
@@ -833,8 +833,8 @@ const AdminUsersPage = () => {
                 aria-label="Mostrar solo administradores"
                 className={`group duración-200 relative rounded-lg px-3 py-2 text-xs font-medium transition-all sm:rounded-xl sm:px-4 sm:py-2.5 sm:text-sm ${
                   roleFilter === "admin"
-                    ? "bg-gradient-to-r from-red-500 to-red-600 text-white shadow-lg"
-                    : "border border-gray-200 bg-white text-gray-600 hover:border-red-200 hover:bg-red-50 hover:text-red-700"
+                    ? "bg-destructive-bg text-white shadow-lg"
+                    : "border border-border-subtle bg-white text-muted hover:border-destructive/25 hover:bg-destructive/10 hover:text-destructive"
                 }`}
               >
                 <div className="flex items-center justify-center gap-2">
@@ -854,8 +854,8 @@ const AdminUsersPage = () => {
                 aria-label="Mostrar solo usuarios pre-autorizados"
                 className={`group duración-200 relative rounded-lg px-3 py-2 text-xs font-medium transition-all sm:rounded-xl sm:px-4 sm:py-2.5 sm:text-sm ${
                   roleFilter === "pre-autorizado"
-                    ? "bg-gradient-to-r from-orange-500 to-amber-600 text-white shadow-lg"
-                    : "border border-gray-200 bg-white text-gray-600 hover:border-orange-200 hover:bg-orange-50 hover:text-orange-700"
+                    ? "bg-warning-bg text-white shadow-lg"
+                    : "border border-border-subtle bg-white text-muted hover:border-warning/25 hover:bg-warning/10 hover:text-warning"
                 }`}
               >
                 <div className="flex items-center justify-center gap-2">
@@ -875,8 +875,8 @@ const AdminUsersPage = () => {
                 aria-label="Mostrar solo usuarios regulares"
                 className={`group duración-200 relative rounded-lg px-3 py-2 text-xs font-medium transition-all sm:rounded-xl sm:px-4 sm:py-2.5 sm:text-sm ${
                   roleFilter === "usuario"
-                    ? "bg-gradient-to-r from-blue-500 to-indigo-600 text-white shadow-lg"
-                    : "border border-gray-200 bg-white text-gray-600 hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700"
+                    ? "bg-accent-bg text-white shadow-lg"
+                    : "border border-border-subtle bg-white text-muted hover:border-accent/25 hover:bg-accent/10 hover:text-accent"
                 }`}
               >
                 <div className="flex items-center justify-center gap-2">
@@ -890,8 +890,8 @@ const AdminUsersPage = () => {
             {/* Filtros por verificación */}
             <div className="space-y-2 sm:space-y-3">
               <div className="flex items-center gap-2">
-                <FiCheckCircle className="h-3 w-3 text-green-500 sm:h-4 sm:w-4" />
-                <span className="text-xs font-medium text-gray-700 sm:text-sm">
+                <FiCheckCircle className="h-3 w-3 text-success sm:h-4 sm:w-4" />
+                <span className="text-xs font-medium text-fg sm:text-sm">
                   Estado de Verificación:
                 </span>
               </div>
@@ -906,8 +906,8 @@ const AdminUsersPage = () => {
                   aria-label="Mostrar solo usuarios verificados"
                   className={`duración-200 rounded-lg px-3 py-2 text-xs font-medium transition-all sm:rounded-xl sm:px-4 sm:py-2.5 sm:text-sm ${
                     verificationFilter === "verificado"
-                      ? "bg-gradient-to-r from-green-500 to-emerald-600 text-white shadow-lg"
-                      : "border border-gray-200 bg-white text-gray-600 hover:border-green-200 hover:bg-green-50 hover:text-green-700"
+                      ? "bg-success-bg text-white shadow-lg"
+                      : "border border-border-subtle bg-white text-muted hover:border-success/25 hover:bg-success/10 hover:text-success"
                   }`}
                 >
                   <div className="flex items-center justify-center gap-2">
@@ -925,8 +925,8 @@ const AdminUsersPage = () => {
                   aria-label="Mostrar solo usuarios no verificados"
                   className={`duración-200 rounded-lg px-3 py-2 text-xs font-medium transition-all sm:rounded-xl sm:px-4 sm:py-2.5 sm:text-sm ${
                     verificationFilter === "pendiente"
-                      ? "bg-gradient-to-r from-yellow-500 to-orange-600 text-white shadow-lg"
-                      : "border border-gray-200 bg-white text-gray-600 hover:border-yellow-200 hover:bg-yellow-50 hover:text-yellow-700"
+                      ? "bg-warning-bg text-white shadow-lg"
+                      : "border border-border-subtle bg-white text-muted hover:border-warning/25 hover:bg-warning/10 hover:text-warning"
                   }`}
                 >
                   <div className="flex items-center justify-center gap-2">
@@ -941,11 +941,11 @@ const AdminUsersPage = () => {
             {(searchTerm ||
               roleFilter !== "todos" ||
               verificationFilter !== "todos") && (
-              <div className="border-t border-gray-200 pt-2 sm:pt-2">
+              <div className="border-t border-border-subtle pt-2 sm:pt-2">
                 <button
                   onClick={clearFilters}
                   aria-label="Limpiar todos los filtros aplicados"
-                  className="duración-200 flex w-full items-center justify-center gap-2 rounded-lg border border-red-200 bg-gradient-to-r from-red-50 to-pink-50 px-3 py-2 text-xs font-medium text-red-600 transition-all hover:border-red-300 hover:from-red-100 hover:to-pink-100 sm:rounded-xl sm:px-4 sm:py-2.5 sm:text-sm"
+                  className="duración-200 flex w-full items-center justify-center gap-2 rounded-lg border border-destructive/25 bg-destructive/10 px-3 py-2 text-xs font-medium text-destructive transition-all hover:border-destructive/25 hover:from-red-100 hover:to-pink-100 sm:rounded-xl sm:px-4 sm:py-2.5 sm:text-sm"
                 >
                   <FiX className="h-3 w-3 sm:h-4 sm:w-4" />
                   <span className="hidden sm:inline">Limpiar filtros</span>
@@ -993,19 +993,19 @@ const AdminUsersPage = () => {
             </>
           ) : (
             // Estado vacío (solo cuando ya se inicializó y no hay resultados)
-            <div className="rounded-2xl border border-gray-200 bg-gradient-to-br from-white via-gray-50 to-white p-6 text-center shadow-xl sm:rounded-3xl sm:p-8 lg:p-12">
+            <div className="rounded-2xl border border-border-subtle bg-gradient-to-br from-white via-gray-50 to-white p-6 text-center shadow-xl sm:rounded-3xl sm:p-8 lg:p-12">
               <div className="mx-auto max-w-md">
                 {/* Icono central con animación */}
-                <div className="relative mb-4 inline-flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-blue-100 to-indigo-100 text-blue-500 sm:mb-6 sm:h-24 sm:w-24">
+                <div className="relative mb-4 inline-flex h-20 w-20 items-center justify-center rounded-full bg-accent/10 text-accent sm:mb-6 sm:h-24 sm:w-24">
                   <FiUsers className="h-10 w-10 sm:h-12 sm:w-12" />
-                  <div className="absolute inset-0 animate-ping rounded-full bg-gradient-to-br from-blue-500/20 to-indigo-500/20"></div>
+                  <div className="absolute inset-0 animate-ping rounded-full bg-accent-bg"></div>
                 </div>
 
-                <h3 className="mb-3 text-xl font-bold text-indigo-700 sm:mb-4 sm:text-2xl lg:text-3xl">
+                <h3 className="mb-3 text-xl font-bold text-accent sm:mb-4 sm:text-2xl lg:text-3xl">
                   No se encontraron usuarios
                 </h3>
 
-                <p className="mb-6 text-sm leading-relaxed text-gray-600 sm:mb-8 sm:text-base">
+                <p className="mb-6 text-sm leading-relaxed text-muted sm:mb-8 sm:text-base">
                   {deferredSearch
                     ? `No hay resultados para "${deferredSearch}".`
                     : roleFilter !== "todos"
@@ -1021,20 +1021,20 @@ const AdminUsersPage = () => {
                 {(deferredSearch ||
                   roleFilter !== "todos" ||
                   verificationFilter !== "todos") && (
-                  <div className="mb-6 rounded-xl border border-gray-200 bg-gradient-to-r from-gray-50 to-blue-50 p-4 sm:mb-8 sm:rounded-2xl sm:p-6">
-                    <p className="mb-2 text-xs font-semibold text-gray-700 sm:mb-3 sm:text-sm">
+                  <div className="mb-6 rounded-xl border border-border-subtle bg-window p-4 sm:mb-8 sm:rounded-2xl sm:p-6">
+                    <p className="mb-2 text-xs font-semibold text-fg sm:mb-3 sm:text-sm">
                       FILTROS APLICADOS
                     </p>
                     <div className="flex flex-wrap justify-center gap-1 sm:gap-2">
                       {deferredSearch && (
-                        <span className="rounded-lg bg-gradient-to-r from-blue-500 to-indigo-600 px-2 py-1 text-xs font-medium text-white shadow-md sm:rounded-xl sm:px-3 sm:py-2">
+                        <span className="rounded-lg bg-accent-bg px-2 py-1 text-xs font-medium text-white shadow-md sm:rounded-xl sm:px-3 sm:py-2">
                           <span className="hidden sm:inline">Búsqueda: "</span>
                           {deferredSearch}
                           <span className="hidden sm:inline">"</span>
                         </span>
                       )}
                       {roleFilter !== "todos" && (
-                        <span className="rounded-lg bg-gradient-to-r from-orange-500 to-red-600 px-2 py-1 text-xs font-medium text-white shadow-md sm:rounded-xl sm:px-3 sm:py-2">
+                        <span className="rounded-lg bg-warning-bg px-2 py-1 text-xs font-medium text-white shadow-md sm:rounded-xl sm:px-3 sm:py-2">
                           <span className="hidden sm:inline">Rol: </span>
                           {roleFilter}
                         </span>
@@ -1061,7 +1061,7 @@ const AdminUsersPage = () => {
                       setRoleFilter("todos");
                       setVerificationFilter("todos");
                     }}
-                    className="group transición-all duración-300 transform rounded-xl bg-gradient-to-r from-gray-100 to-gray-200 px-4 py-2.5 text-sm font-semibold text-gray-700 shadow-md hover:-translate-y-1 hover:from-gray-200 hover:to-gray-300 hover:shadow-lg sm:rounded-2xl sm:px-6 sm:py-3 sm:text-base"
+                    className="group transición-all duración-300 transform rounded-xl bg-window px-4 py-2.5 text-sm font-semibold text-fg shadow-md hover:-translate-y-1 hover:from-gray-200 hover:to-gray-300 hover:shadow-lg sm:rounded-2xl sm:px-6 sm:py-3 sm:text-base"
                   >
                     <span className="flex items-center justify-center gap-2">
                       <FiX className="transición-transform duración-200 h-4 w-4 group-hover:rotate-90" />
@@ -1074,7 +1074,7 @@ const AdminUsersPage = () => {
                     onClick={() => {
                       refresh(); // Actualizar lista sin notificaciones
                     }}
-                    className="group transición-all duración-300 transform rounded-xl bg-gradient-to-r from-blue-600 to-indigo-700 px-4 py-2.5 text-sm font-semibold text-white shadow-lg hover:-translate-y-1 hover:from-blue-700 hover:to-indigo-800 hover:shadow-xl sm:rounded-2xl sm:px-6 sm:py-3 sm:text-base"
+                    className="group transición-all duración-300 transform rounded-xl bg-accent-bg px-4 py-2.5 text-sm font-semibold text-white shadow-lg hover:-translate-y-1 hover:from-blue-700 hover:to-indigo-800 hover:shadow-xl sm:rounded-2xl sm:px-6 sm:py-3 sm:text-base"
                   >
                     <span className="flex items-center justify-center gap-2">
                       <FiRefreshCw className="transición-transform duración-300 h-4 w-4 group-hover:rotate-180" />

@@ -55,13 +55,13 @@ const VerifyEmailPage = () => {
         return {
           icon: (
             <FiLoader
-              className="h-16 w-16 animate-spin text-indigo-600"
+              className="h-16 w-16 animate-spin text-accent"
               aria-hidden="true"
             />
           ),
           bg: "from-indigo-50 to-blue-50",
-          card: "border-indigo-200 bg-white",
-          text: "text-indigo-700",
+          card: "border-accent/25 bg-white",
+          text: "text-accent",
           title: "Verificando Email",
           button:
             "from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700",
@@ -71,13 +71,13 @@ const VerifyEmailPage = () => {
         return {
           icon: (
             <FiCheckCircle
-              className="h-16 w-16 text-green-600"
+              className="h-16 w-16 text-success"
               aria-hidden="true"
             />
           ),
           bg: "from-green-50 to-emerald-50",
-          card: "border-green-200 bg-white",
-          text: "text-green-700",
+          card: "border-success/25 bg-white",
+          text: "text-success",
           title: "¡Email Verificado!",
           button:
             "from-green-600 to-emerald-700 hover:from-green-700 hover:to-emerald-800",
@@ -87,13 +87,13 @@ const VerifyEmailPage = () => {
         return {
           icon: (
             <FiAlertCircle
-              className="h-16 w-16 text-red-600"
+              className="h-16 w-16 text-destructive"
               aria-hidden="true"
             />
           ),
           bg: "from-red-50 to-rose-50",
-          card: "border-red-200 bg-white",
-          text: "text-red-700",
+          card: "border-destructive/25 bg-white",
+          text: "text-destructive",
           title: "Error de Verificación",
           button:
             "from-red-600 to-rose-700 hover:from-red-700 hover:to-rose-800",
@@ -101,12 +101,10 @@ const VerifyEmailPage = () => {
         };
       default:
         return {
-          icon: (
-            <FiMail className="h-16 w-16 text-gray-600" aria-hidden="true" />
-          ),
+          icon: <FiMail className="h-16 w-16 text-muted" aria-hidden="true" />,
           bg: "from-gray-50 to-slate-50",
-          card: "border-gray-200 bg-white",
-          text: "text-gray-600",
+          card: "border-border-subtle bg-white",
+          text: "text-muted",
           title: "Verificación de Email",
           button:
             "from-gray-600 to-slate-700 hover:from-gray-700 hover:to-slate-800",
@@ -119,12 +117,12 @@ const VerifyEmailPage = () => {
 
   return (
     <PageTransition>
-      <div className="flex min-h-screen flex-col overflow-hidden bg-gradient-to-br from-gray-50 to-gray-100 md:flex-row">
+      <div className="flex min-h-screen flex-col overflow-hidden bg-window md:flex-row">
         {/* Panel izquierdo */}
-        <div className="relative hidden min-h-screen overflow-hidden bg-gradient-to-br from-indigo-600 to-blue-600 md:flex md:w-1/2">
+        <div className="relative hidden min-h-screen overflow-hidden bg-accent-bg md:flex md:w-1/2">
           <div className="absolute inset-0">
-            <div className="absolute top-0 right-0 h-96 w-96 rounded-full bg-blue-500/10 blur-3xl"></div>
-            <div className="absolute bottom-20 left-20 h-80 w-80 rounded-full bg-indigo-500/20 blur-3xl"></div>
+            <div className="absolute top-0 right-0 h-96 w-96 rounded-full bg-accent-bg/10 blur-3xl"></div>
+            <div className="absolute bottom-20 left-20 h-80 w-80 rounded-full bg-accent-bg/20 blur-3xl"></div>
             <div className="absolute top-1/3 left-1/4 h-64 w-64 rounded-full bg-white/10 blur-2xl"></div>
 
             <div className="absolute inset-0 opacity-20" aria-hidden="true">
@@ -138,14 +136,14 @@ const VerifyEmailPage = () => {
             <div>
               <div className="mb-6">
                 <div className="text-3xl font-bold">VIADCA</div>
-                <div className="text-sm text-blue-200">by Zafiro Tours</div>
+                <div className="text-sm text-accent">by Zafiro Tours</div>
               </div>
 
               <div className="mt-12 max-w-md lg:mt-16">
                 <h2 className="mb-4 text-3xl font-bold md:text-4xl">
                   Verificación de cuenta
                 </h2>
-                <p className="text-blue-100 opacity-90">
+                <p className="text-accent opacity-90">
                   Estamos verificando tu dirección de email para garantizar la
                   seguridad de tu cuenta y activar todas las funciones
                   disponibles.
@@ -154,13 +152,13 @@ const VerifyEmailPage = () => {
             </div>
 
             <div className="flex flex-col gap-3">
-              <div className="flex items-center gap-2 text-blue-200">
+              <div className="flex items-center gap-2 text-accent">
                 <FiShield className="h-5 w-5" aria-hidden="true" />
                 <span>Protección de datos garantizada</span>
               </div>
-              <div className="flex items-center gap-2 text-blue-200">
+              <div className="flex items-center gap-2 text-accent">
                 <div
-                  className="h-3 w-3 animate-pulse rounded-full bg-green-400"
+                  className="h-3 w-3 animate-pulse rounded-full bg-success/10"
                   aria-hidden="true"
                 ></div>
                 <span>+50,000 viajeros satisfechos</span>
@@ -176,7 +174,7 @@ const VerifyEmailPage = () => {
             <div className="mb-6 md:hidden">
               <Link
                 to={ROUTES.home}
-                className="group inline-flex items-center gap-2 font-medium text-indigo-600 transition-colors hover:text-indigo-800"
+                className="group inline-flex items-center gap-2 font-medium text-accent transition-colors hover:text-accent"
               >
                 <FiArrowLeft
                   className="h-5 w-5 transition-transform group-hover:-translate-x-1"
@@ -188,7 +186,7 @@ const VerifyEmailPage = () => {
 
             {/* Tarjeta principal */}
             <div
-              className={`overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-xl`}
+              className={`overflow-hidden rounded-2xl border border-border-subtle bg-white shadow-xl`}
             >
               {/* Cabecera con gradiente */}
               <div
@@ -205,7 +203,7 @@ const VerifyEmailPage = () => {
                 <h1 className="text-center text-2xl font-bold text-white">
                   {statusConfig.title}
                 </h1>
-                <p className="mt-1 text-center text-blue-100">
+                <p className="mt-1 text-center text-accent">
                   {status === "loading"
                     ? "Estamos procesando tu verificación"
                     : status === "success"
@@ -242,7 +240,7 @@ const VerifyEmailPage = () => {
                     <div className="text-center">
                       <Link
                         to={ROUTES.home}
-                        className="font-medium text-indigo-600 transition-colors hover:text-indigo-800"
+                        className="font-medium text-accent transition-colors hover:text-accent"
                       >
                         Volver al inicio
                       </Link>
@@ -261,7 +259,7 @@ const VerifyEmailPage = () => {
                       </Link>
                       <Link
                         to={ROUTES.login}
-                        className="rounded-xl border border-indigo-600 bg-white px-6 py-3.5 text-center font-semibold text-indigo-600 shadow-sm transition-colors hover:bg-indigo-50"
+                        className="rounded-xl border border-accent bg-white px-6 py-3.5 text-center font-semibold text-accent shadow-sm transition-colors hover:bg-accent/10"
                       >
                         Intentar Iniciar Sesión
                       </Link>
@@ -269,7 +267,7 @@ const VerifyEmailPage = () => {
                     <div className="text-center">
                       <Link
                         to={ROUTES.home}
-                        className="text-gray-600 transition-colors hover:text-gray-800"
+                        className="text-muted transition-colors hover:text-fg"
                       >
                         Volver al inicio
                       </Link>
@@ -279,11 +277,11 @@ const VerifyEmailPage = () => {
 
                 {status === "loading" && (
                   <div className="text-center">
-                    <p className="mb-4 text-sm text-gray-600">
+                    <p className="mb-4 text-sm text-muted">
                       Por favor espera mientras verificamos tu email...
                     </p>
-                    <div className="rounded-xl border border-indigo-200 bg-indigo-50 p-4">
-                      <p className="text-sm text-indigo-700">
+                    <div className="rounded-xl border border-accent/25 bg-accent/10 p-4">
+                      <p className="text-sm text-accent">
                         Este proceso puede tomar unos segundos. No cierres esta
                         página.
                       </p>
@@ -295,19 +293,19 @@ const VerifyEmailPage = () => {
 
             {/* Información adicional */}
             {status === "success" && (
-              <div className="mt-6 rounded-xl border border-green-200 bg-white p-4 shadow-sm">
+              <div className="mt-6 rounded-xl border border-success/25 bg-white p-4 shadow-sm">
                 <div className="flex items-start gap-3">
-                  <div className="rounded-full bg-green-100 p-2">
+                  <div className="rounded-full bg-success/10 p-2">
                     <FiCheckCircle
-                      className="h-5 w-5 text-green-600"
+                      className="h-5 w-5 text-success"
                       aria-hidden="true"
                     />
                   </div>
                   <div>
-                    <h3 className="mb-1 font-semibold text-green-800">
+                    <h3 className="mb-1 font-semibold text-success">
                       ¡Cuenta verificada!
                     </h3>
-                    <p className="text-sm text-green-700">
+                    <p className="text-sm text-success">
                       Ahora puedes acceder a todas las funciones del sistema. Te
                       recomendamos completar tu perfil para una mejor
                       experiencia.
@@ -319,21 +317,21 @@ const VerifyEmailPage = () => {
 
             {status === "error" && (
               <div
-                className="mt-6 rounded-xl border border-red-200 bg-white p-4 shadow-sm"
+                className="mt-6 rounded-xl border border-destructive/25 bg-white p-4 shadow-sm"
                 role="note"
               >
                 <div className="flex items-start gap-3">
-                  <div className="rounded-full bg-red-100 p-2">
+                  <div className="rounded-full bg-destructive/10 p-2">
                     <FiHelpCircle
-                      className="h-5 w-5 text-red-600"
+                      className="h-5 w-5 text-destructive"
                       aria-hidden="true"
                     />
                   </div>
                   <div>
-                    <h3 className="mb-1 font-semibold text-red-800">
+                    <h3 className="mb-1 font-semibold text-destructive">
                       ¿Necesitas ayuda?
                     </h3>
-                    <p className="text-sm text-red-700">
+                    <p className="text-sm text-destructive">
                       Si continúas teniendo problemas, contacta a nuestro equipo
                       de soporte en soporte@empresa.com o intenta registrarte
                       nuevamente.
@@ -344,14 +342,14 @@ const VerifyEmailPage = () => {
             )}
 
             {/* Pie de página móvil */}
-            <div className="mt-4 text-center text-sm text-gray-500 md:hidden">
+            <div className="mt-4 text-center text-sm text-muted md:hidden">
               © {new Date().getFullYear()} VIADCA by Zafiro Tours
             </div>
           </div>
         </div>
 
         {/* Pie de página desktop */}
-        <div className="absolute right-0 bottom-0 hidden p-6 text-sm text-gray-500 md:block">
+        <div className="absolute right-0 bottom-0 hidden p-6 text-sm text-muted md:block">
           © {new Date().getFullYear()} VIADCA by Zafiro Tours. Todos los
           derechos reservados.
         </div>

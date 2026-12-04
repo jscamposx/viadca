@@ -178,10 +178,10 @@ const RegisterPage = () => {
     message.includes("Bienvenido");
 
   const getPasswordStrengthColor = () => {
-    if (passwordStrength >= 75) return "bg-green-500";
-    if (passwordStrength >= 50) return "bg-yellow-500";
-    if (passwordStrength >= 25) return "bg-orange-500";
-    return "bg-red-500";
+    if (passwordStrength >= 75) return "bg-success-bg";
+    if (passwordStrength >= 50) return "bg-warning-bg";
+    if (passwordStrength >= 25) return "bg-warning-bg";
+    return "bg-destructive-bg";
   };
 
   const getPasswordStrengthText = () => {
@@ -194,12 +194,12 @@ const RegisterPage = () => {
 
   return (
     <PageTransition animationType="zoom">
-      <div className="flex min-h-screen flex-col overflow-hidden bg-gradient-to-br from-gray-50 to-gray-100 md:flex-row">
+      <div className="flex min-h-screen flex-col overflow-hidden bg-window md:flex-row">
         {/* Panel izquierdo */}
-        <div className="relative hidden min-h-screen overflow-hidden bg-gradient-to-br from-indigo-600 to-purple-700 md:flex md:w-1/2">
+        <div className="relative hidden min-h-screen overflow-hidden bg-accent-bg md:flex md:w-1/2">
           <div className="absolute inset-0">
-            <div className="absolute top-0 right-0 h-96 w-96 rounded-full bg-purple-500/10 blur-3xl"></div>
-            <div className="absolute bottom-20 left-20 h-80 w-80 rounded-full bg-indigo-500/20 blur-3xl"></div>
+            <div className="absolute top-0 right-0 h-96 w-96 rounded-full bg-accent-bg/10 blur-3xl"></div>
+            <div className="absolute bottom-20 left-20 h-80 w-80 rounded-full bg-accent-bg/20 blur-3xl"></div>
             <div className="absolute top-1/3 left-1/4 h-64 w-64 rounded-full bg-white/10 blur-2xl"></div>
 
             <div className="absolute inset-0 opacity-20">
@@ -213,14 +213,14 @@ const RegisterPage = () => {
             <div>
               <div className="mb-6">
                 <div className="text-3xl font-bold">VIADCA</div>
-                <div className="text-sm text-indigo-200">by Zafiro Tours</div>
+                <div className="text-sm text-accent">by Zafiro Tours</div>
               </div>
 
               <div className="mt-16 max-w-md">
                 <h2 className="mb-4 text-3xl font-bold md:text-4xl">
                   Únete a nuestra comunidad
                 </h2>
-                <p className="text-indigo-100 opacity-90">
+                <p className="text-accent opacity-90">
                   Regístrate para acceder a descuentos exclusivos, gestionar tus
                   reservas y descubrir nuevas experiencias de viaje.
                 </p>
@@ -228,12 +228,12 @@ const RegisterPage = () => {
             </div>
 
             <div className="flex flex-col gap-3">
-              <div className="flex items-center gap-2 text-indigo-200">
+              <div className="flex items-center gap-2 text-accent">
                 <FiShield className="h-5 w-5" />
                 <span>Protección de datos garantizada</span>
               </div>
-              <div className="flex items-center gap-2 text-indigo-200">
-                <div className="h-3 w-3 animate-pulse rounded-full bg-green-400"></div>
+              <div className="flex items-center gap-2 text-accent">
+                <div className="h-3 w-3 animate-pulse rounded-full bg-success/10"></div>
                 <span>+50,000 viajeros satisfechos</span>
               </div>
             </div>
@@ -246,21 +246,19 @@ const RegisterPage = () => {
             {/* Cabecera para móvil */}
             <div className="mb-6 text-center md:hidden">
               <div className="mb-4 flex justify-center">
-                <div className="inline-flex rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 p-3">
+                <div className="inline-flex rounded-full bg-accent-bg p-3">
                   <FiUserPlus className="h-8 w-8 text-white" />
                 </div>
               </div>
-              <h1 className="mb-1 text-2xl font-bold text-gray-800">
-                Crear Cuenta
-              </h1>
-              <p className="text-gray-600">Únete a nuestra comunidad</p>
+              <h1 className="mb-1 text-2xl font-bold text-fg">Crear Cuenta</h1>
+              <p className="text-muted">Únete a nuestra comunidad</p>
             </div>
 
             {/* Volver al inicio */}
             <div className="mb-6 flex flex-wrap items-center gap-4">
               <Link
                 to={ROUTES.home}
-                className="group inline-flex items-center gap-2 font-medium text-gray-600 transition-colors hover:text-gray-900"
+                className="group inline-flex items-center gap-2 font-medium text-muted transition-colors hover:text-fg"
               >
                 <FiArrowLeft className="h-5 w-5 transition-transform group-hover:-translate-x-1" />
                 <span>Volver al inicio</span>
@@ -268,14 +266,14 @@ const RegisterPage = () => {
             </div>
 
             {/* Contenedor del formulario con diseño optimizado */}
-            <div className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-xl">
+            <div className="overflow-hidden rounded-2xl border border-border-subtle bg-white shadow-xl">
               <div className="p-6 md:p-8">
                 {/* Título para escritorio */}
                 <div className="mb-6 hidden md:block">
-                  <h1 className="mb-2 text-3xl font-bold text-gray-800">
+                  <h1 className="mb-2 text-3xl font-bold text-fg">
                     Crear Cuenta
                   </h1>
-                  <p className="text-gray-500">
+                  <p className="text-muted">
                     Completa el formulario para registrarte
                   </p>
                 </div>
@@ -287,8 +285,8 @@ const RegisterPage = () => {
                     aria-live="polite"
                     className={`animate-fade-in mb-6 flex items-start gap-3 rounded-xl p-4 ${
                       isSuccessMessage
-                        ? "border border-green-200 bg-green-50 text-green-700"
-                        : "border border-red-200 bg-red-50 text-red-700"
+                        ? "border border-success/25 bg-success/10 text-success"
+                        : "border border-destructive/25 bg-destructive/10 text-destructive"
                     }`}
                   >
                     {isSuccessMessage ? (
@@ -309,10 +307,10 @@ const RegisterPage = () => {
                       <div>
                         <label
                           htmlFor="usuario"
-                          className="mb-2 block text-sm font-medium text-gray-700"
+                          className="mb-2 block text-sm font-medium text-fg"
                         >
                           <div className="flex items-center gap-2">
-                            <FiUser className="h-4 w-4 text-indigo-600" />
+                            <FiUser className="h-4 w-4 text-accent" />
                             <span>Usuario</span>
                           </div>
                         </label>
@@ -322,10 +320,10 @@ const RegisterPage = () => {
                           name="usuario"
                           value={formData.usuario}
                           onChange={handleInputChange}
-                          className={`w-full rounded-xl border px-4 py-3 transition-all duration-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-300 ${
+                          className={`w-full rounded-xl border px-4 py-3 transition-all duration-300 focus:border-accent focus:ring-2 focus:ring-accent/30 ${
                             errors.usuario
-                              ? "border-red-300 bg-red-50"
-                              : "border-gray-300 hover:border-gray-400"
+                              ? "border-destructive/25 bg-destructive/10"
+                              : "border-border-subtle hover:border-border-subtle"
                           }`}
                           placeholder="Ej: juan_perez"
                           disabled={isLoading}
@@ -337,7 +335,7 @@ const RegisterPage = () => {
                         {errors.usuario && (
                           <p
                             id="usuario-error"
-                            className="mt-2 flex items-center gap-2 text-sm text-red-600"
+                            className="mt-2 flex items-center gap-2 text-sm text-destructive"
                           >
                             <FiAlertCircle className="h-4 w-4" />
                             {errors.usuario}
@@ -349,10 +347,10 @@ const RegisterPage = () => {
                       <div>
                         <label
                           htmlFor="correo"
-                          className="mb-2 block text-sm font-medium text-gray-700"
+                          className="mb-2 block text-sm font-medium text-fg"
                         >
                           <div className="flex items-center gap-2">
-                            <FiMail className="h-4 w-4 text-indigo-600" />
+                            <FiMail className="h-4 w-4 text-accent" />
                             <span>Email</span>
                           </div>
                         </label>
@@ -362,10 +360,10 @@ const RegisterPage = () => {
                           name="correo"
                           value={formData.correo}
                           onChange={handleInputChange}
-                          className={`w-full rounded-xl border px-4 py-3 transition-all duration-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-300 ${
+                          className={`w-full rounded-xl border px-4 py-3 transition-all duration-300 focus:border-accent focus:ring-2 focus:ring-accent/30 ${
                             errors.correo
-                              ? "border-red-300 bg-red-50"
-                              : "border-gray-300 hover:border-gray-400"
+                              ? "border-destructive/25 bg-destructive/10"
+                              : "border-border-subtle hover:border-border-subtle"
                           }`}
                           placeholder="tu@email.com"
                           disabled={isLoading}
@@ -377,7 +375,7 @@ const RegisterPage = () => {
                         {errors.correo && (
                           <p
                             id="correo-error"
-                            className="mt-2 flex items-center gap-2 text-sm text-red-600"
+                            className="mt-2 flex items-center gap-2 text-sm text-destructive"
                           >
                             <FiAlertCircle className="h-4 w-4" />
                             {errors.correo}
@@ -392,10 +390,10 @@ const RegisterPage = () => {
                       <div>
                         <label
                           htmlFor="contrasena"
-                          className="mb-2 block text-sm font-medium text-gray-700"
+                          className="mb-2 block text-sm font-medium text-fg"
                         >
                           <div className="flex items-center gap-2">
-                            <FiLock className="h-4 w-4 text-indigo-600" />
+                            <FiLock className="h-4 w-4 text-accent" />
                             <span>Contraseña</span>
                           </div>
                         </label>
@@ -406,10 +404,10 @@ const RegisterPage = () => {
                             name="contrasena"
                             value={formData.contrasena}
                             onChange={handleInputChange}
-                            className={`w-full rounded-xl border px-4 py-3 pr-12 transition-all duration-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-300 ${
+                            className={`w-full rounded-xl border px-4 py-3 pr-12 transition-all duration-300 focus:border-accent focus:ring-2 focus:ring-accent/30 ${
                               errors.contrasena
-                                ? "border-red-300 bg-red-50"
-                                : "border-gray-300 hover:border-gray-400"
+                                ? "border-destructive/25 bg-destructive/10"
+                                : "border-border-subtle hover:border-border-subtle"
                             }`}
                             placeholder="Mínimo 6 caracteres"
                             disabled={isLoading}
@@ -421,7 +419,7 @@ const RegisterPage = () => {
                           <button
                             type="button"
                             onClick={() => setShowPassword(!showPassword)}
-                            className="absolute top-1/2 right-3 -translate-y-1/2 transform text-gray-400 transition-colors hover:text-gray-600"
+                            className="absolute top-1/2 right-3 -translate-y-1/2 transform text-muted transition-colors hover:text-muted"
                             disabled={isLoading}
                             aria-label={
                               showPassword
@@ -441,7 +439,7 @@ const RegisterPage = () => {
                         {formData.contrasena && (
                           <div className="mt-2" aria-live="polite">
                             <div
-                              className="mb-1 h-1.5 w-full rounded-full bg-gray-200"
+                              className="mb-1 h-1.5 w-full rounded-full bg-divider"
                               aria-hidden="true"
                             >
                               <div
@@ -449,9 +447,9 @@ const RegisterPage = () => {
                                 style={{ width: `${passwordStrength}%` }}
                               ></div>
                             </div>
-                            <div className="flex justify-between text-xs text-gray-500">
+                            <div className="flex justify-between text-xs text-muted">
                               <span>Seguridad</span>
-                              <span className="font-medium text-gray-700">
+                              <span className="font-medium text-fg">
                                 {getPasswordStrengthText()}
                               </span>
                             </div>
@@ -461,7 +459,7 @@ const RegisterPage = () => {
                         {errors.contrasena && (
                           <p
                             id="contrasena-error"
-                            className="mt-2 flex items-center gap-2 text-sm text-red-600"
+                            className="mt-2 flex items-center gap-2 text-sm text-destructive"
                           >
                             <FiAlertCircle className="h-4 w-4" />
                             {errors.contrasena}
@@ -473,10 +471,10 @@ const RegisterPage = () => {
                       <div>
                         <label
                           htmlFor="confirmarContrasena"
-                          className="mb-2 block text-sm font-medium text-gray-700"
+                          className="mb-2 block text-sm font-medium text-fg"
                         >
                           <div className="flex items-center gap-2">
-                            <FiLock className="h-4 w-4 text-indigo-600" />
+                            <FiLock className="h-4 w-4 text-accent" />
                             <span>Confirmar Contraseña</span>
                           </div>
                         </label>
@@ -487,10 +485,10 @@ const RegisterPage = () => {
                             name="confirmarContrasena"
                             value={formData.confirmarContrasena}
                             onChange={handleInputChange}
-                            className={`w-full rounded-xl border px-4 py-3 pr-12 transition-all duration-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-300 ${
+                            className={`w-full rounded-xl border px-4 py-3 pr-12 transition-all duration-300 focus:border-accent focus:ring-2 focus:ring-accent/30 ${
                               errors.confirmarContrasena
-                                ? "border-red-300 bg-red-50"
-                                : "border-gray-300 hover:border-gray-400"
+                                ? "border-destructive/25 bg-destructive/10"
+                                : "border-border-subtle hover:border-border-subtle"
                             }`}
                             placeholder="Confirma tu contraseña"
                             disabled={isLoading}
@@ -506,7 +504,7 @@ const RegisterPage = () => {
                             onClick={() =>
                               setShowConfirmPassword(!showConfirmPassword)
                             }
-                            className="absolute top-1/2 right-3 -translate-y-1/2 transform text-gray-400 transition-colors hover:text-gray-600"
+                            className="absolute top-1/2 right-3 -translate-y-1/2 transform text-muted transition-colors hover:text-muted"
                             disabled={isLoading}
                             aria-label={
                               showConfirmPassword
@@ -524,7 +522,7 @@ const RegisterPage = () => {
                         {errors.confirmarContrasena && (
                           <p
                             id="confirmar-error"
-                            className="mt-2 flex items-center gap-2 text-sm text-red-600"
+                            className="mt-2 flex items-center gap-2 text-sm text-destructive"
                           >
                             <FiAlertCircle className="h-4 w-4" />
                             {errors.confirmarContrasena}
@@ -538,10 +536,10 @@ const RegisterPage = () => {
                   <div>
                     <label
                       htmlFor="nombre"
-                      className="mb-2 block text-sm font-medium text-gray-700"
+                      className="mb-2 block text-sm font-medium text-fg"
                     >
                       <div className="flex items-center gap-2">
-                        <FiUser className="h-4 w-4 text-indigo-600" />
+                        <FiUser className="h-4 w-4 text-accent" />
                         <span>Nombre completo (opcional)</span>
                       </div>
                     </label>
@@ -551,7 +549,7 @@ const RegisterPage = () => {
                       name="nombre"
                       value={formData.nombre}
                       onChange={handleInputChange}
-                      className="w-full rounded-xl border border-gray-300 px-4 py-3 transition-all duration-300 hover:border-gray-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-300"
+                      className="w-full rounded-xl border border-border-subtle px-4 py-3 transition-all duration-300 hover:border-border-subtle focus:border-accent focus:ring-2 focus:ring-accent/30"
                       placeholder="Ej: Juan Pérez"
                       disabled={isLoading}
                     />
@@ -566,7 +564,7 @@ const RegisterPage = () => {
                         type="checkbox"
                         checked={acceptedTerms}
                         onChange={(e) => setAcceptedTerms(e.target.checked)}
-                        className="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+                        className="h-4 w-4 rounded border-border-subtle text-accent focus:ring-accent/30"
                         aria-invalid={Boolean(errors.terms)}
                         aria-describedby={
                           errors.terms ? "terms-error" : undefined
@@ -574,14 +572,14 @@ const RegisterPage = () => {
                       />
                     </div>
                     <div className="ml-3 text-sm">
-                      <label htmlFor="terms" className="text-gray-600">
+                      <label htmlFor="terms" className="text-muted">
                         Acepto los{" "}
                         <Link
                           to={{ pathname: ROUTES.terms }}
                           state={{ from: ROUTES.register }}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="font-medium text-indigo-600 hover:text-indigo-800"
+                          className="font-medium text-accent hover:text-accent"
                         >
                           Términos y Condiciones
                         </Link>{" "}
@@ -591,7 +589,7 @@ const RegisterPage = () => {
                           state={{ from: ROUTES.register }}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="font-medium text-indigo-600 hover:text-indigo-800"
+                          className="font-medium text-accent hover:text-accent"
                         >
                           Política de Privacidad
                         </Link>
@@ -599,7 +597,7 @@ const RegisterPage = () => {
                       {errors.terms && (
                         <p
                           id="terms-error"
-                          className="mt-1 flex items-center gap-2 text-sm text-red-600"
+                          className="mt-1 flex items-center gap-2 text-sm text-destructive"
                         >
                           <FiAlertCircle className="h-4 w-4" />
                           {errors.terms}
@@ -613,7 +611,7 @@ const RegisterPage = () => {
                     type="submit"
                     disabled={isLoading}
                     aria-busy={isLoading}
-                    className="group w-full transform rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 px-6 py-3.5 font-medium text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:from-indigo-700 hover:to-purple-700 hover:shadow-lg disabled:transform-none disabled:cursor-not-allowed disabled:opacity-50"
+                    className="group w-full transform rounded-xl bg-accent-bg px-6 py-3.5 font-medium text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:from-indigo-700 hover:to-purple-700 hover:shadow-lg disabled:transform-none disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {isLoading ? (
                       <div className="flex items-center justify-center gap-2">
@@ -635,10 +633,10 @@ const RegisterPage = () => {
                 {/* Separador */}
                 <div className="relative my-6">
                   <div className="absolute inset-0 flex items-center">
-                    <div className="w-full border-t border-gray-200"></div>
+                    <div className="w-full border-t border-border-subtle"></div>
                   </div>
                   <div className="relative flex justify-center text-sm">
-                    <span className="bg-white px-3 text-gray-500">
+                    <span className="bg-white px-3 text-muted">
                       ¿Ya tienes cuenta?
                     </span>
                   </div>
@@ -648,7 +646,7 @@ const RegisterPage = () => {
                 <div>
                   <Link
                     to={ROUTES.login}
-                    className="group block w-full rounded-xl border border-gray-300 bg-white px-6 py-3.5 text-center font-medium text-gray-700 shadow-sm transition-all duration-300 hover:border-gray-400 hover:bg-gray-50"
+                    className="group block w-full rounded-xl border border-border-subtle bg-white px-6 py-3.5 text-center font-medium text-fg shadow-sm transition-all duration-300 hover:border-border-subtle hover:bg-window"
                   >
                     <div className="flex items-center justify-center gap-2">
                       <span>Iniciar sesión</span>
@@ -672,14 +670,14 @@ const RegisterPage = () => {
             </div>
 
             {/* Pie de página móvil */}
-            <div className="mt-4 text-center text-sm text-gray-500 md:hidden">
+            <div className="mt-4 text-center text-sm text-muted md:hidden">
               © {new Date().getFullYear()} VIADCA by Zafiro Tours
             </div>
           </div>
         </div>
 
         {/* Pie de página desktop */}
-        <div className="absolute right-0 bottom-0 hidden p-6 text-sm text-gray-500 md:block">
+        <div className="absolute right-0 bottom-0 hidden p-6 text-sm text-muted md:block">
           © {new Date().getFullYear()} VIADCA by Zafiro Tours. Todos los
           derechos reservados.
         </div>

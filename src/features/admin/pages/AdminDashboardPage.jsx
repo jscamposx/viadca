@@ -57,15 +57,15 @@ const StatCard = ({
     className={`group inner-glow stat-refresh-shimmer relative flex items-center gap-4 rounded-xl border border-white/60 bg-white/70 p-4 shadow-sm backdrop-blur-md transition-all duration-500 hover:-translate-y-0.5 hover:shadow-lg ${refreshing ? "stat-refreshing" : ""}`}
   >
     <div
-      className={`rounded-lg p-2.5 shadow-sm ${accent || "bg-blue-50 text-blue-600"} transition-transform duration-300 group-hover:scale-110`}
+      className={`rounded-lg p-2.5 shadow-sm ${accent || "bg-accent/10 text-accent"} transition-transform duration-300 group-hover:scale-110`}
     >
       <Icon className="h-5 w-5" />
     </div>
     <div className="min-w-0 flex-1">
-      <p className="line-clamp-1 text-[10px] font-semibold tracking-[0.15em] text-gray-500/80 uppercase">
+      <p className="line-clamp-1 text-[10px] font-semibold tracking-[0.15em] text-muted/80 uppercase">
         {label}
       </p>
-      <p className="mt-0.5 text-xl font-bold text-gray-900/90 tabular-nums">
+      <p className="mt-0.5 text-xl font-bold text-fg/90 tabular-nums">
         {animate ? <AnimatedNumber value={value} /> : value}
       </p>
     </div>
@@ -79,17 +79,17 @@ const QuickLink = ({ to, icon: Icon, title, desc, color }) => (
     className="group focus-ring-custom relative flex items-center gap-3 rounded-xl border border-white/40 bg-white/60 px-4 py-3 shadow-sm backdrop-blur-md transition-all hover:bg-white/80 hover:shadow-lg focus:outline-none"
   >
     <div
-      className={`rounded-md p-2 text-white shadow ${color || "bg-blue-600"} transition-transform duration-300 group-hover:scale-110`}
+      className={`rounded-md p-2 text-white shadow ${color || "bg-accent-bg"} transition-transform duration-300 group-hover:scale-110`}
     >
       <Icon className="h-4 w-4" />
     </div>
     <div className="min-w-0 flex-1">
-      <p className="line-clamp-1 text-sm font-semibold tracking-tight text-gray-800 group-hover:text-gray-900">
+      <p className="line-clamp-1 text-sm font-semibold tracking-tight text-fg group-hover:text-fg">
         {title}
       </p>
-      <p className="line-clamp-1 text-[11px] text-gray-600/90">{desc}</p>
+      <p className="line-clamp-1 text-[11px] text-muted/90">{desc}</p>
     </div>
-    <FiArrowRight className="h-4 w-4 flex-shrink-0 text-gray-400 transition-transform group-hover:translate-x-0.5 group-hover:text-gray-500" />
+    <FiArrowRight className="h-4 w-4 flex-shrink-0 text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-muted" />
     <span className="pointer-events-none absolute inset-0 rounded-xl bg-gradient-to-r from-transparent via-white/30 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
   </Link>
 );
@@ -253,11 +253,11 @@ const AdminDashboard = () => {
 
   // Skeleton component inline
   const SkeletonCard = () => (
-    <div className="flex animate-pulse items-center gap-4 rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
-      <div className="h-10 w-10 rounded-lg bg-gray-200" />
+    <div className="flex animate-pulse items-center gap-4 rounded-xl border border-border-subtle bg-white p-4 shadow-sm">
+      <div className="h-10 w-10 rounded-lg bg-divider" />
       <div className="flex-1 space-y-2">
-        <div className="h-2 w-20 rounded bg-gray-200" />
-        <div className="h-4 w-12 rounded bg-gray-300" />
+        <div className="h-2 w-20 rounded bg-divider" />
+        <div className="h-4 w-12 rounded bg-divider" />
       </div>
     </div>
   );
@@ -281,10 +281,10 @@ const AdminDashboard = () => {
         <div className="glass-panel glass-border-gradient rounded-2xl p-4 shadow-lg sm:p-6">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div className="min-w-0 flex-1 space-y-2">
-              <h1 className="text-2xl leading-tight font-extrabold tracking-tight text-indigo-700 sm:text-3xl lg:text-4xl">
+              <h1 className="text-2xl leading-tight font-extrabold tracking-tight text-accent sm:text-3xl lg:text-4xl">
                 Panel Administrativo
               </h1>
-              <p className="max-w-2xl text-sm text-gray-600/90 sm:text-base">
+              <p className="max-w-2xl text-sm text-muted/90 sm:text-base">
                 Gestión central, métricas clave y herramientas de cotización en
                 un solo lugar.
               </p>
@@ -296,7 +296,7 @@ const AdminDashboard = () => {
                 disabled={effectiveLoading}
                 aria-label="Actualizar"
                 title="Actualizar"
-                className="group focus-ring-custom relative flex items-center justify-center gap-2 rounded-xl border border-white/60 bg-white/70 px-5 py-3 text-sm font-semibold whitespace-nowrap text-gray-700 shadow-sm transition-all hover:bg-white/90 hover:shadow disabled:opacity-50 sm:text-base"
+                className="group focus-ring-custom relative flex items-center justify-center gap-2 rounded-xl border border-white/60 bg-white/70 px-5 py-3 text-sm font-semibold whitespace-nowrap text-fg shadow-sm transition-all hover:bg-white/90 hover:shadow disabled:opacity-50 sm:text-base"
               >
                 <FiRefreshCw
                   className={`h-5 w-5 ${effectiveLoading ? "animate-spin" : "transition-transform duration-700 group-hover:rotate-180"}`}
@@ -306,7 +306,7 @@ const AdminDashboard = () => {
               </button>
               <Link
                 to={ROUTES.adminPackageNew}
-                className="group focus-ring-custom relative flex transform items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-700 px-6 py-3 text-sm font-semibold whitespace-nowrap text-white shadow-lg transition-all duration-400 ease-out hover:-translate-y-0.5 hover:from-blue-600 hover:via-indigo-500 hover:to-purple-600 hover:shadow-xl sm:text-base"
+                className="group focus-ring-custom relative flex transform items-center justify-center gap-2 rounded-xl bg-accent-bg px-6 py-3 text-sm font-semibold whitespace-nowrap text-white shadow-lg transition-all duration-400 ease-out hover:-translate-y-0.5 hover:from-blue-600 hover:via-indigo-500 hover:to-purple-600 hover:shadow-xl sm:text-base"
               >
                 <FiPlus className="h-5 w-5" />
                 <span>Nuevo Paquete</span>
@@ -340,28 +340,28 @@ const AdminDashboard = () => {
                 icon={FiDownload}
                 label="Activos"
                 value={pkgStats.activos ?? 0}
-                accent="bg-emerald-50 text-emerald-600"
+                accent="bg-success/10 text-success"
                 refreshing={refreshingVisual}
               />
               <StatCard
                 icon={FiClipboard}
                 label="Inactivos"
                 value={pkgStats.inactivos ?? 0}
-                accent="bg-rose-50 text-rose-600"
+                accent="bg-destructive/10 text-destructive"
                 refreshing={refreshingVisual}
               />
               <StatCard
                 icon={FiUsers}
                 label="Mayoristas"
                 value={mayStats.mayoristas ?? 0}
-                accent="bg-indigo-50 text-indigo-600"
+                accent="bg-accent/10 text-accent"
                 refreshing={refreshingVisual}
               />
               <StatCard
                 icon={FiLayers}
                 label="Cotizaciones"
                 value={cotizacionesSesion ?? 0}
-                accent="bg-amber-50 text-amber-600"
+                accent="bg-warning/10 text-warning"
                 refreshing={refreshingVisual}
               />
             </>
@@ -376,35 +376,35 @@ const AdminDashboard = () => {
               icon={FiPackage}
               title="Paquetes"
               desc="Listado y gestión"
-              color="bg-gray-800"
+              color="bg-fg"
             />
             <QuickLink
               to={ROUTES.adminPackageNew}
               icon={FiPlus}
               title="Nuevo Paquete"
               desc="Crear oferta"
-              color="bg-blue-600"
+              color="bg-accent-bg"
             />
             <QuickLink
               to={ROUTES.adminWholesalers}
               icon={FiUsers}
               title="Mayoristas"
               desc="Proveedores"
-              color="bg-green-600"
+              color="bg-success-bg"
             />
             <QuickLink
               to={ROUTES.adminWholesalerNew}
               icon={FiUserPlus}
               title="Nuevo Mayorista"
               desc="Registrar"
-              color="bg-emerald-600"
+              color="bg-success-bg"
             />
             <QuickLink
               to={ROUTES.adminUsers}
               icon={FiUsers}
               title="Usuarios"
               desc="Cuentas y roles"
-              color="bg-indigo-600"
+              color="bg-accent-bg"
             />
             <QuickLink
               to={ROUTES.home}

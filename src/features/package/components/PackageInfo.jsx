@@ -11,7 +11,7 @@ const InfoCard = ({
   index,
 }) => (
   <div
-    className={`group relative overflow-hidden rounded-xl border border-slate-200/50 bg-white shadow-md backdrop-blur-sm transition-all duration-300 hover:shadow-xl md:rounded-2xl md:shadow-lg ${colorClass}`}
+    className={`group relative overflow-hidden rounded-xl border border-border-subtle/50 bg-white shadow-md backdrop-blur-sm transition-all duration-300 hover:shadow-xl md:rounded-2xl md:shadow-lg ${colorClass}`}
     style={{ animationDelay: `${index * 150}ms` }}
   >
     <div
@@ -27,14 +27,14 @@ const InfoCard = ({
       </div>
 
       <div className="flex-1 md:space-y-2">
-        <h3 className="text-xs font-semibold tracking-wider text-slate-500 uppercase md:text-sm">
+        <h3 className="text-xs font-semibold tracking-wider text-muted uppercase md:text-sm">
           {title}
         </h3>
-        <p className="text-lg leading-tight font-bold text-slate-800 md:text-xl">
+        <p className="text-lg leading-tight font-bold text-fg md:text-xl">
           {value}
         </p>
         {subtitle && (
-          <p className="text-xs font-medium text-slate-600 md:text-sm">
+          <p className="text-xs font-medium text-muted md:text-sm">
             {subtitle}
           </p>
         )}
@@ -99,8 +99,8 @@ const PackageInfo = ({ paquete }) => {
           title="Duración Total"
           value={`${paquete.duracion_dias} días`}
           subtitle={`${Math.max((paquete.duracion_dias || 1) - 1, 0)} noches`}
-          colorClass="hover:bg-blue-50/30"
-          gradientClass="bg-gradient-to-br from-blue-500 to-cyan-600"
+          colorClass="hover:bg-accent/10/30"
+          gradientClass="bg-accent-bg"
           index={0}
         />
 
@@ -111,12 +111,12 @@ const PackageInfo = ({ paquete }) => {
             <>
               <span>{precioTotalFormatted}</span>
               {precioTotalFormatted && (
-                <span className="ml-1.5 text-[10px] font-semibold text-amber-700 md:text-xs">
+                <span className="ml-1.5 text-[10px] font-semibold text-warning md:text-xs">
                   ({moneda})
                 </span>
               )}
               {personasValidas && precioPorPersonaFormatted && (
-                <span className="mt-0.5 block text-xs font-semibold text-amber-600 md:mt-1 md:text-sm">
+                <span className="mt-0.5 block text-xs font-semibold text-warning md:mt-1 md:text-sm">
                   {precioPorPersonaFormatted} por persona
                 </span>
               )}
@@ -132,8 +132,8 @@ const PackageInfo = ({ paquete }) => {
               <span>Precio final del paquete</span>
             )
           }
-          colorClass="hover:bg-amber-50/30"
-          gradientClass="bg-gradient-to-br from-amber-500 to-orange-600"
+          colorClass="hover:bg-warning/10/30"
+          gradientClass="bg-warning-bg"
           index={1}
         />
 
@@ -142,8 +142,8 @@ const PackageInfo = ({ paquete }) => {
           title="Fecha de Inicio"
           value={formatDate(paquete.fecha_inicio)}
           subtitle="Salida estimada"
-          colorClass="hover:bg-emerald-50/30"
-          gradientClass="bg-gradient-to-br from-emerald-500 to-green-600"
+          colorClass="hover:bg-success/10/30"
+          gradientClass="bg-success-bg"
           index={2}
         />
 
@@ -152,25 +152,25 @@ const PackageInfo = ({ paquete }) => {
           title="Fecha de Fin"
           value={formatDate(paquete.fecha_fin)}
           subtitle="Regreso estimado"
-          colorClass="hover:bg-purple-50/30"
-          gradientClass="bg-gradient-to-br from-purple-500 to-indigo-600"
+          colorClass="hover:bg-accent/10/30"
+          gradientClass="bg-accent-bg"
           index={3}
         />
       </div>
 
       {(hasPrecioVuelo || hasPrecioHospedaje) && (
-        <div className="rounded-xl border border-slate-200/70 bg-white/70 p-4 shadow-inner backdrop-blur-sm md:rounded-2xl md:p-5 lg:p-6">
-          <h4 className="mb-3 flex items-center gap-2 text-xs font-semibold text-slate-700 md:mb-4 md:text-sm">
-            <FiDollarSign className="h-3.5 w-3.5 text-slate-500 md:h-4 md:w-4" />
+        <div className="rounded-xl border border-border-subtle/70 bg-white/70 p-4 shadow-inner backdrop-blur-sm md:rounded-2xl md:p-5 lg:p-6">
+          <h4 className="mb-3 flex items-center gap-2 text-xs font-semibold text-fg md:mb-4 md:text-sm">
+            <FiDollarSign className="h-3.5 w-3.5 text-muted md:h-4 md:w-4" />
             Desglose de precios
           </h4>
-          <ul className="space-y-2 text-xs text-slate-600 md:text-sm">
+          <ul className="space-y-2 text-xs text-muted md:text-sm">
             {hasPrecioVuelo && (
               <li className="flex justify-between">
                 <span className="font-medium">Vuelo</span>
-                <span className="font-semibold text-slate-800">
+                <span className="font-semibold text-fg">
                   {precioVueloFormatted}
-                  <span className="ml-1 text-[10px] text-slate-500 md:text-[11px]">
+                  <span className="ml-1 text-[10px] text-muted md:text-[11px]">
                     {moneda}
                   </span>
                 </span>
@@ -179,19 +179,19 @@ const PackageInfo = ({ paquete }) => {
             {hasPrecioHospedaje && (
               <li className="flex justify-between">
                 <span className="font-medium">Hospedaje</span>
-                <span className="font-semibold text-slate-800">
+                <span className="font-semibold text-fg">
                   {precioHospedajeFormatted}
-                  <span className="ml-1 text-[10px] text-slate-500 md:text-[11px]">
+                  <span className="ml-1 text-[10px] text-muted md:text-[11px]">
                     {moneda}
                   </span>
                 </span>
               </li>
             )}
-            <li className="mt-1 flex justify-between border-t border-slate-200 pt-2 md:pt-3">
-              <span className="font-semibold text-slate-700">Total</span>
-              <span className="bg-gradient-to-r from-blue-600 to-cyan-600 bg-clip-text font-bold text-transparent">
+            <li className="mt-1 flex justify-between border-t border-border-subtle pt-2 md:pt-3">
+              <span className="font-semibold text-fg">Total</span>
+              <span className="font-bold text-accent">
                 {precioTotalFormatted}
-                <span className="ml-1 text-[10px] text-blue-600 md:text-[11px]">
+                <span className="ml-1 text-[10px] text-accent md:text-[11px]">
                   {moneda}
                 </span>
               </span>
@@ -200,16 +200,16 @@ const PackageInfo = ({ paquete }) => {
         </div>
       )}
 
-      <div className="rounded-xl border border-amber-200 bg-amber-50/70 p-4 md:rounded-2xl md:p-6">
+      <div className="bg-warning/10/70 rounded-xl border border-warning/25 p-4 md:rounded-2xl md:p-6">
         <div className="flex items-start gap-2.5 md:gap-3">
-          <div className="mt-0.5 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-amber-100 md:mt-1 md:h-8 md:w-8">
-            <FiAlertTriangle className="h-3.5 w-3.5 text-amber-700 md:h-4 md:w-4" />
+          <div className="mt-0.5 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-warning/10 md:mt-1 md:h-8 md:w-8">
+            <FiAlertTriangle className="h-3.5 w-3.5 text-warning md:h-4 md:w-4" />
           </div>
           <div>
-            <h4 className="mb-0.5 text-sm font-semibold text-amber-900 md:mb-1 md:text-base">
+            <h4 className="mb-0.5 text-sm font-semibold text-warning md:mb-1 md:text-base">
               Importante
             </h4>
-            <p className="text-xs leading-relaxed text-amber-800 md:text-sm">
+            <p className="text-xs leading-relaxed text-warning md:text-sm">
               Los precios pueden variar según disponibilidad, temporada y tipo
               de cambio. Confirma el costo final al reservar.
             </p>

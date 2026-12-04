@@ -348,7 +348,7 @@ const OptimizedImage = ({
       >
         {/* Skeleton puro, sin texto visible */}
         {placeholder && (
-          <div className="h-full w-full bg-gray-200" aria-hidden="true" />
+          <div className="h-full w-full bg-divider" aria-hidden="true" />
         )}
       </div>
     );
@@ -367,7 +367,7 @@ const OptimizedImage = ({
         }}
         {...props}
       >
-        <div className="text-center text-gray-500">
+        <div className="text-center text-muted">
           <svg
             className="mx-auto mb-2 h-8 w-8"
             fill="none"
@@ -383,7 +383,7 @@ const OptimizedImage = ({
           </svg>
           <span className="text-sm">Error al cargar imagen</span>
           {process.env.NODE_ENV === "development" && (
-            <span className="mt-1 block max-w-[180px] text-[10px] break-all text-gray-400">
+            <span className="mt-1 block max-w-[180px] text-[10px] break-all text-muted">
               {typeof src === "string" ? src : JSON.stringify(src)}
             </span>
           )}
@@ -403,7 +403,7 @@ const OptimizedImage = ({
       >
         {/* Capa skeleton con shimmer mientras la imagen carga */}
         <div
-          className="skeleton-shimmer absolute inset-0 rounded bg-gray-200"
+          className="skeleton-shimmer absolute inset-0 rounded bg-divider"
           aria-hidden="true"
         />
         <img

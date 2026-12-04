@@ -117,7 +117,7 @@ const PackageCard = ({ paquete }) => {
   const tipoConfig = getTipoConfig(tipoPaquete);
 
   return (
-    <article className="group flex h-full transform-gpu flex-col overflow-hidden rounded-xl border border-slate-100 bg-white shadow-lg shadow-md transition-all duration-500 hover:-translate-y-2 hover:scale-[1.02] hover:shadow-xl hover:shadow-blue-500/10">
+    <article className="group flex h-full transform-gpu flex-col overflow-hidden rounded-xl border border-border-subtle bg-white shadow-lg shadow-md transition-all duration-500 hover:-translate-y-2 hover:scale-[1.02] hover:shadow-xl hover:shadow-blue-500/10">
       {/* Imagen del paquete */}
       <div className="relative overflow-hidden">
         <OptimizedImage
@@ -159,7 +159,7 @@ const PackageCard = ({ paquete }) => {
               {tipoConfig.label}
             </span>
           ) : (
-            <span className="flex items-center gap-1 rounded-full border border-white/20 bg-gradient-to-r from-green-500 to-emerald-600 px-2.5 py-1 text-xs font-semibold text-white shadow-lg backdrop-blur-sm">
+            <span className="flex items-center gap-1 rounded-full border border-white/20 bg-success-bg px-2.5 py-1 text-xs font-semibold text-white shadow-lg backdrop-blur-sm">
               <svg
                 stroke="currentColor"
                 fill="currentColor"
@@ -180,11 +180,8 @@ const PackageCard = ({ paquete }) => {
 
         {/* Location badge - appears on hover */}
         <div className="absolute bottom-2 left-2 translate-y-2 transform opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
-          <span className="flex items-center gap-1.5 rounded-lg border border-white/30 bg-white/90 px-2 py-1 text-[11px] font-medium text-slate-800 shadow backdrop-blur-sm">
-            <FiMapPin
-              className="h-3.5 w-3.5 text-blue-600"
-              aria-hidden="true"
-            />
+          <span className="flex items-center gap-1.5 rounded-lg border border-white/30 bg-white/90 px-2 py-1 text-[11px] font-medium text-fg shadow backdrop-blur-sm">
+            <FiMapPin className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
             {destinoPrincipal}
           </span>
         </div>
@@ -194,19 +191,19 @@ const PackageCard = ({ paquete }) => {
       <div className="flex flex-1 flex-col p-4 lg:p-5">
         {/* Título y precio */}
         <div className="mb-2 flex items-start justify-between gap-3">
-          <h3 className="line-clamp-2 min-h-[2.2rem] flex-1 text-sm leading-snug font-bold text-slate-800 transition-colors group-hover:text-blue-600 sm:text-base lg:text-lg">
+          <h3 className="line-clamp-2 min-h-[2.2rem] flex-1 text-sm leading-snug font-bold text-fg transition-colors group-hover:text-accent sm:text-base lg:text-lg">
             {paquete?.titulo || "Paquete"}
           </h3>
 
           <div className="shrink-0 text-right">
-            <span className="block text-[10px] tracking-wide text-slate-500 uppercase">
+            <span className="block text-[10px] tracking-wide text-muted uppercase">
               Desde
             </span>
             <div className="flex items-baseline justify-end gap-0.5">
-              <span className="text-[10px] font-semibold tracking-wide text-slate-500 uppercase">
+              <span className="text-[10px] font-semibold tracking-wide text-muted uppercase">
                 {moneda}
               </span>
-              <div className="text-base leading-tight font-bold text-blue-700">
+              <div className="text-base leading-tight font-bold text-accent">
                 {precio || "—"}
               </div>
             </div>
@@ -215,9 +212,9 @@ const PackageCard = ({ paquete }) => {
 
         {/* Duración */}
         {duracion && (
-          <div className="mb-3 flex items-center text-xs text-slate-600 sm:text-sm">
+          <div className="mb-3 flex items-center text-xs text-muted sm:text-sm">
             <FiClock
-              className="mr-1.5 h-4 w-4 shrink-0 text-slate-400"
+              className="mr-1.5 h-4 w-4 shrink-0 text-muted"
               aria-hidden="true"
             />
             <span className="truncate">{duracion}</span>
@@ -226,14 +223,14 @@ const PackageCard = ({ paquete }) => {
 
         {/* Footer - Location y CTA */}
         <div className="mt-auto flex items-center justify-between pt-1">
-          <div className="flex max-w-[120px] items-center text-[11px] text-slate-500">
-            <FiMapPin className="mr-1 h-3.5 w-3.5 text-blue-500" />
+          <div className="flex max-w-[120px] items-center text-[11px] text-muted">
+            <FiMapPin className="mr-1 h-3.5 w-3.5 text-accent" />
             <span className="truncate">{destinoPrincipal}</span>
           </div>
 
           <Link
             to={url}
-            className="flex items-center gap-1 rounded text-xs font-medium text-blue-600 transition-all group-hover:gap-1.5 hover:text-blue-700 hover:underline focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 focus-visible:outline-none sm:text-sm"
+            className="flex items-center gap-1 rounded text-xs font-medium text-accent transition-all group-hover:gap-1.5 hover:text-accent hover:underline focus-visible:ring-2 focus-visible:ring-accent/30 focus-visible:ring-offset-2 focus-visible:outline-none sm:text-sm"
             aria-label={`Ver detalles de ${paquete?.titulo || "Paquete"}`}
           >
             Ver más
@@ -479,7 +476,7 @@ const DestinationsPage = () => {
           <DestinationsHero />
 
           {/* Barra de búsqueda y filtros */}
-          <div className="border-b border-slate-100 bg-white">
+          <div className="border-b border-border-subtle bg-white">
             <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 sm:py-6 lg:px-8">
               <div className="space-y-4">
                 {/* Barra de búsqueda */}
@@ -502,7 +499,7 @@ const DestinationsPage = () => {
           {/* Contenido principal */}
           <div className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 lg:px-8">
             {error && (
-              <div className="mb-6 flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-600">
+              <div className="mb-6 flex items-start gap-3 rounded-xl border border-destructive/25 bg-destructive/10 p-4 text-sm text-destructive">
                 <svg
                   className="mt-0.5 h-5 w-5 flex-shrink-0"
                   fill="currentColor"
@@ -523,13 +520,13 @@ const DestinationsPage = () => {
                 {Array.from({ length: 8 }).map((_, i) => (
                   <div
                     key={i}
-                    className="h-96 animate-pulse rounded-2xl border border-slate-200 bg-white"
+                    className="h-96 animate-pulse rounded-2xl border border-border-subtle bg-white"
                   >
-                    <div className="h-64 w-full rounded-t-2xl bg-slate-200" />
+                    <div className="h-64 w-full rounded-t-2xl bg-divider" />
                     <div className="space-y-3 p-5">
-                      <div className="h-4 w-3/4 rounded bg-slate-200" />
-                      <div className="h-3 w-1/2 rounded bg-slate-200" />
-                      <div className="h-3 w-2/3 rounded bg-slate-200" />
+                      <div className="h-4 w-3/4 rounded bg-divider" />
+                      <div className="h-3 w-1/2 rounded bg-divider" />
+                      <div className="h-3 w-2/3 rounded bg-divider" />
                     </div>
                   </div>
                 ))}
@@ -544,13 +541,13 @@ const DestinationsPage = () => {
                     key={section.key}
                     className={
                       isDescuentos
-                        ? "-mx-4 my-10 rounded-2xl border-2 border-dashed border-orange-300 bg-gradient-to-br from-orange-50 via-amber-50 to-yellow-50 px-4 py-8 shadow-lg shadow-orange-100 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8"
+                        ? "-mx-4 my-10 rounded-2xl border-2 border-dashed border-warning/25 bg-warning/10 px-4 py-8 shadow-lg shadow-orange-100 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8"
                         : ""
                     }
                   >
                     {isDescuentos && (
                       <div className="mb-8 text-center">
-                        <div className="inline-flex animate-pulse items-center gap-2 rounded-full bg-gradient-to-r from-orange-500 via-red-500 to-pink-500 px-6 py-2.5 text-sm font-bold text-white shadow-xl">
+                        <div className="inline-flex animate-pulse items-center gap-2 rounded-full bg-warning-bg px-6 py-2.5 text-sm font-bold text-white shadow-xl">
                           <svg
                             className="h-5 w-5"
                             fill="currentColor"
@@ -612,9 +609,9 @@ const DestinationsPage = () => {
                 <div className="mx-auto max-w-2xl px-4 py-16 text-center sm:py-24">
                   {/* Ilustración */}
                   <div className="relative mb-8">
-                    <div className="mx-auto flex h-32 w-32 items-center justify-center rounded-full bg-gradient-to-br from-blue-50 to-indigo-100 shadow-lg sm:h-40 sm:w-40">
+                    <div className="mx-auto flex h-32 w-32 items-center justify-center rounded-full bg-accent/10 shadow-lg sm:h-40 sm:w-40">
                       <svg
-                        className="h-16 w-16 text-blue-500 sm:h-20 sm:w-20"
+                        className="h-16 w-16 text-accent sm:h-20 sm:w-20"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -631,7 +628,7 @@ const DestinationsPage = () => {
                     <div className="absolute top-0 left-1/2 w-full -translate-x-1/2">
                       <div className="animate-bounce-slow">
                         <svg
-                          className="mx-auto h-8 w-8 text-blue-300 opacity-50"
+                          className="mx-auto h-8 w-8 text-accent opacity-50"
                           fill="currentColor"
                           viewBox="0 0 20 20"
                         >
@@ -642,10 +639,10 @@ const DestinationsPage = () => {
                   </div>
 
                   {/* Contenido */}
-                  <h2 className="mb-4 text-2xl font-bold text-gray-900 sm:text-3xl md:text-4xl">
+                  <h2 className="mb-4 text-2xl font-bold text-fg sm:text-3xl md:text-4xl">
                     No hay viajes disponibles
                   </h2>
-                  <p className="mb-8 text-base leading-relaxed text-gray-600 sm:text-lg">
+                  <p className="mb-8 text-base leading-relaxed text-muted sm:text-lg">
                     Actualmente no tenemos viajes que coincidan con tu búsqueda.
                     <br className="hidden sm:block" />
                     Intenta ajustar los filtros o contáctanos para opciones
@@ -660,7 +657,7 @@ const DestinationsPage = () => {
                         setFilters({});
                         setActiveCategory("todos");
                       }}
-                      className="inline-flex w-full transform items-center justify-center gap-2 rounded-lg bg-blue-600 px-6 py-3 font-medium text-white shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-lg sm:w-auto"
+                      className="inline-flex w-full transform items-center justify-center gap-2 rounded-lg bg-accent-bg px-6 py-3 font-medium text-white shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent-bg hover:shadow-lg sm:w-auto"
                     >
                       <svg
                         className="h-5 w-5"
@@ -680,7 +677,7 @@ const DestinationsPage = () => {
 
                     <Link
                       to={ROUTES.home}
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-lg border-2 border-gray-300 bg-white px-6 py-3 font-medium text-gray-700 shadow-sm transition-all duration-200 hover:border-blue-600 hover:text-blue-600 hover:shadow-md sm:w-auto"
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-lg border-2 border-border-subtle bg-white px-6 py-3 font-medium text-fg shadow-sm transition-all duration-200 hover:border-accent hover:text-accent hover:shadow-md sm:w-auto"
                     >
                       <svg
                         className="h-5 w-5"
@@ -700,8 +697,8 @@ const DestinationsPage = () => {
                   </div>
 
                   {/* Información de contacto */}
-                  <div className="mt-12 border-t border-gray-200 pt-8">
-                    <p className="mb-4 text-sm text-gray-500">
+                  <div className="mt-12 border-t border-border-subtle pt-8">
+                    <p className="mb-4 text-sm text-muted">
                       ¿Buscas algo específico?
                     </p>
                     <div className="flex flex-col items-center justify-center gap-3 text-sm sm:flex-row">
@@ -711,7 +708,7 @@ const DestinationsPage = () => {
                             ? `https://wa.me/${contactInfo.whatsapp.replace(/\D/g, "")}`
                             : "#"
                         }
-                        className="inline-flex items-center gap-2 font-medium text-green-600 transition-colors hover:text-green-700"
+                        className="inline-flex items-center gap-2 font-medium text-success transition-colors hover:text-success"
                       >
                         <svg
                           className="h-5 w-5"
@@ -724,12 +721,10 @@ const DestinationsPage = () => {
                       </a>
                       {contactInfo?.telefono && (
                         <>
-                          <span className="hidden text-gray-300 sm:inline">
-                            |
-                          </span>
+                          <span className="hidden text-muted sm:inline">|</span>
                           <a
                             href={`tel:${contactInfo.telefono}`}
-                            className="inline-flex items-center gap-2 font-medium text-blue-600 transition-colors hover:text-blue-700"
+                            className="inline-flex items-center gap-2 font-medium text-accent transition-colors hover:text-accent"
                           >
                             <svg
                               className="h-5 w-5"
@@ -784,7 +779,7 @@ const ScrollTopButton = () => {
       type="button"
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
       aria-label="Volver arriba"
-      className={`fixed right-4 bottom-6 z-[100000] inline-flex items-center gap-2 rounded-full border px-4 py-2 shadow-lg transition-all focus:ring-2 focus:ring-blue-600 focus:outline-none sm:right-6 ${visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-6 opacity-0"} border-slate-200 bg-white/95 text-slate-700 hover:bg-blue-600 hover:text-white`}
+      className={`fixed right-4 bottom-6 z-[100000] inline-flex items-center gap-2 rounded-full border px-4 py-2 shadow-lg transition-all focus:ring-2 focus:ring-accent/30 focus:outline-none sm:right-6 ${visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-6 opacity-0"} border-border-subtle bg-white/95 text-fg hover:bg-accent-bg hover:text-white`}
     >
       <svg
         className="h-5 w-5"

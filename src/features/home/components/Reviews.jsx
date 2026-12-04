@@ -79,7 +79,7 @@ const Reviews = () => {
     return Array.from({ length: 5 }, (_, i) => (
       <Star
         key={`star-${i}`}
-        className={`h-4 w-4 ${i < rounded ? "fill-black text-black" : "text-gray-300"}`}
+        className={`h-4 w-4 ${i < rounded ? "fill-black text-black" : "text-muted"}`}
         aria-hidden="true"
       />
     ));
@@ -119,11 +119,11 @@ const Reviews = () => {
             </p>
             <h2
               id="reviews-heading"
-              className="font-serif text-4xl leading-[1.05] font-medium tracking-tight text-gray-900 md:text-[56px]"
+              className="font-serif text-4xl leading-[1.05] font-medium tracking-tight text-fg md:text-[56px]"
             >
               Lo que dicen nuestros clientes.
             </h2>
-            <p className="max-w-xl text-base leading-relaxed text-gray-800 md:text-lg">
+            <p className="max-w-xl text-base leading-relaxed text-fg md:text-lg">
               Experiencias reales de viajeros que eligieron Viadca para planear
               sus vacaciones y viajes de trabajo.
             </p>
@@ -132,7 +132,7 @@ const Reviews = () => {
 
         <div className="relative lg:col-span-8">
           <div className="mb-4 flex items-center justify-between md:mb-6">
-            <p className="text-sm text-gray-800">Historias recientes</p>
+            <p className="text-sm text-fg">Historias recientes</p>
             <div className="hidden gap-3 md:flex">
               <button
                 type="button"
@@ -181,29 +181,29 @@ const Reviews = () => {
                     </div>
                   )}
                   <div className="flex-1">
-                    <p className="text-base leading-tight font-semibold text-gray-900">
+                    <p className="text-base leading-tight font-semibold text-fg">
                       {review.name}
                     </p>
                     {review.role && (
-                      <p className="mt-0.5 text-sm leading-snug text-gray-800">
+                      <p className="mt-0.5 text-sm leading-snug text-fg">
                         {review.role}
                       </p>
                     )}
                   </div>
                 </div>
 
-                <p className="flex-1 text-[17px] leading-relaxed text-gray-900">
+                <p className="flex-1 text-[17px] leading-relaxed text-fg">
                   {review.quote}
                 </p>
 
-                <div className="flex items-center gap-2 text-sm font-semibold text-gray-900">
+                <div className="flex items-center gap-2 text-sm font-semibold text-fg">
                   <div
                     className="flex items-center gap-1"
                     aria-label={`Calificación ${review.score} de 5`}
                   >
                     {renderStars(review.score)}
                   </div>
-                  <span className="ml-1 text-gray-900">{review.score}</span>
+                  <span className="ml-1 text-fg">{review.score}</span>
                 </div>
               </article>
             ))}

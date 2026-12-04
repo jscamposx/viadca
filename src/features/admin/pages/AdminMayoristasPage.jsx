@@ -297,20 +297,20 @@ const AdminMayoristasPage = () => {
       {Array.from({ length: count }).map((_, idx) => (
         <div
           key={idx}
-          className="min-h-[220px] animate-pulse rounded-2xl border border-gray-200 bg-white p-4 shadow-sm sm:p-5"
+          className="min-h-[220px] animate-pulse rounded-2xl border border-border-subtle bg-white p-4 shadow-sm sm:p-5"
         >
           <div className="mb-4 flex items-center gap-3">
-            <div className="h-12 w-12 rounded-xl bg-gray-200" />
+            <div className="h-12 w-12 rounded-xl bg-divider" />
             <div className="flex-1">
-              <div className="mb-2 h-4 w-2/3 rounded bg-gray-200" />
-              <div className="h-3 w-1/2 rounded bg-gray-200" />
+              <div className="mb-2 h-4 w-2/3 rounded bg-divider" />
+              <div className="h-3 w-1/2 rounded bg-divider" />
             </div>
           </div>
-          <div className="mb-2 h-3 w-full rounded bg-gray-200" />
-          <div className="mb-4 h-3 w-5/6 rounded bg-gray-200" />
+          <div className="mb-2 h-3 w-full rounded bg-divider" />
+          <div className="mb-4 h-3 w-5/6 rounded bg-divider" />
           <div className="mt-auto grid grid-cols-2 gap-2">
-            <div className="h-10 rounded-xl bg-gray-200" />
-            <div className="h-10 rounded-xl bg-gray-200" />
+            <div className="h-10 rounded-xl bg-divider" />
+            <div className="h-10 rounded-xl bg-divider" />
           </div>
         </div>
       ))}
@@ -322,15 +322,15 @@ const AdminMayoristasPage = () => {
 
   if (error) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-gray-50 p-4">
-        <div className="max-w-md rounded-2xl bg-red-100 p-6 text-center shadow-md">
-          <div className="mb-3 text-5xl text-red-500">⚠️</div>
-          <h2 className="mb-2 text-xl font-bold text-red-700">
+      <div className="flex min-h-screen flex-col items-center justify-center bg-window p-4">
+        <div className="max-w-md rounded-2xl bg-destructive/10 p-6 text-center shadow-md">
+          <div className="mb-3 text-5xl text-destructive">⚠️</div>
+          <h2 className="mb-2 text-xl font-bold text-destructive">
             Error al cargar los mayoristas
           </h2>
-          <p className="mb-4 text-red-600">{error}</p>
+          <p className="mb-4 text-destructive">{error}</p>
           <button
-            className="transform rounded-lg bg-red-600 px-4 py-2 font-medium text-white transition hover:-translate-y-0.5 hover:bg-red-700"
+            className="transform rounded-lg bg-destructive-bg px-4 py-2 font-medium text-white transition hover:-translate-y-0.5 hover:bg-destructive-bg"
             onClick={() => window.location.reload()}
           >
             Intentar de nuevo
@@ -341,7 +341,7 @@ const AdminMayoristasPage = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 p-2 sm:p-4 lg:p-6">
+    <div className="min-h-screen bg-window p-2 sm:p-4 lg:p-6">
       <div className="mx-auto max-w-7xl">
         <AdminHeaderCard
           title="Gestión de Mayoristas"
@@ -359,8 +359,8 @@ const AdminMayoristasPage = () => {
                 disabled={isRefreshing || loading}
                 className={`group relative flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold whitespace-nowrap transition-all sm:text-base ${
                   isRefreshing || loading
-                    ? "border border-gray-200 bg-gray-100 text-gray-400"
-                    : "border border-white/60 bg-white/70 text-gray-700 shadow-sm hover:bg-white/90 hover:shadow"
+                    ? "border border-border-subtle bg-divider text-muted"
+                    : "border border-white/60 bg-white/70 text-fg shadow-sm hover:bg-white/90 hover:shadow"
                 }`}
                 aria-label="Actualizar lista de mayoristas"
                 title="Actualizar"
@@ -372,7 +372,7 @@ const AdminMayoristasPage = () => {
               </button>
               <Link
                 to={ROUTES.adminWholesalerNew}
-                className="group relative flex transform items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-700 px-5 py-3 text-sm font-semibold whitespace-nowrap text-white shadow-lg transition-all duration-400 ease-out hover:-translate-y-0.5 hover:from-blue-600 hover:via-indigo-500 hover:to-purple-600 hover:shadow-xl sm:text-base"
+                className="group relative flex transform items-center justify-center gap-2 rounded-xl bg-accent-bg px-5 py-3 text-sm font-semibold whitespace-nowrap text-white shadow-lg transition-all duration-400 ease-out hover:-translate-y-0.5 hover:from-blue-600 hover:via-indigo-500 hover:to-purple-600 hover:shadow-xl sm:text-base"
               >
                 <FiPlus className="h-4 w-4 sm:h-5 sm:w-5" />
                 <span>Nuevo Mayorista</span>
@@ -386,12 +386,12 @@ const AdminMayoristasPage = () => {
             {/* Barra de búsqueda */}
             <div className="relative">
               <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 sm:pl-4">
-                <FiSearch className="text-base text-purple-400 sm:text-lg" />
+                <FiSearch className="text-base text-accent sm:text-lg" />
               </div>
               <input
                 type="text"
                 placeholder="Buscar por nombre, clave o tipo de producto..."
-                className="duración-200 w-full rounded-lg border border-purple-200 bg-purple-50/50 py-3 pr-3 pl-10 text-sm font-medium shadow-md transition-all focus:border-purple-500 focus:shadow-lg focus:ring-2 focus:ring-purple-500 sm:rounded-xl sm:py-4 sm:pr-4 sm:pl-12"
+                className="duración-200 bg-accent/10/50 w-full rounded-lg border border-accent/25 py-3 pr-3 pl-10 text-sm font-medium shadow-md transition-all focus:border-accent focus:shadow-lg focus:ring-2 focus:ring-accent/30 sm:rounded-xl sm:py-4 sm:pr-4 sm:pl-12"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
               />
@@ -405,8 +405,8 @@ const AdminMayoristasPage = () => {
                   onClick={() => setIsFiltersOpen(!isFiltersOpen)}
                   className={`flex items-center justify-center gap-2 rounded-lg px-3 py-3 text-xs font-medium transition ${
                     isFiltersOpen
-                      ? "border border-blue-200 bg-blue-100 text-blue-700"
-                      : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                      ? "border border-accent/25 bg-accent/10 text-accent"
+                      : "bg-divider text-fg hover:bg-divider"
                   }`}
                 >
                   <FiFilter className="h-4 w-4" />
@@ -417,8 +417,8 @@ const AdminMayoristasPage = () => {
                   onClick={() => setIsSortMenuOpen(!isSortMenuOpen)}
                   className={`flex items-center justify-center gap-2 rounded-lg px-3 py-3 text-xs font-medium transition ${
                     isSortMenuOpen
-                      ? "border border-blue-200 bg-blue-100 text-blue-700"
-                      : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                      ? "border border-accent/25 bg-accent/10 text-accent"
+                      : "bg-divider text-fg hover:bg-divider"
                   }`}
                 >
                   {sortConfig.direction === "asc" ? (
@@ -433,7 +433,7 @@ const AdminMayoristasPage = () => {
               {/* Estadísticas - Solo en móvil (mejoradas) */}
               <div className="grid grid-cols-2 gap-3 lg:hidden">
                 <div
-                  className="rounded-xl bg-gradient-to-r from-purple-500 to-indigo-600 p-3 text-white shadow-md"
+                  className="rounded-xl bg-accent-bg p-3 text-white shadow-md"
                   aria-label="Mayoristas"
                 >
                   <div className="flex items-center gap-2">
@@ -454,7 +454,7 @@ const AdminMayoristasPage = () => {
                 </div>
 
                 <div
-                  className="rounded-xl bg-gradient-to-r from-teal-500 to-cyan-600 p-3 text-white shadow-md"
+                  className="rounded-xl bg-success-bg p-3 text-white shadow-md"
                   aria-label="Tipos de producto"
                 >
                   <div className="flex items-center gap-2">
@@ -480,8 +480,8 @@ const AdminMayoristasPage = () => {
                     onClick={() => setIsFiltersOpen(!isFiltersOpen)}
                     className={`flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-medium transition ${
                       isFiltersOpen
-                        ? "border border-blue-200 bg-blue-100 text-blue-700"
-                        : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                        ? "border border-accent/25 bg-accent/10 text-accent"
+                        : "bg-divider text-fg hover:bg-divider"
                     }`}
                   >
                     <FiFilter className="h-4 w-4" />
@@ -492,8 +492,8 @@ const AdminMayoristasPage = () => {
                     onClick={() => setIsSortMenuOpen(!isSortMenuOpen)}
                     className={`flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-medium transition ${
                       isSortMenuOpen
-                        ? "border border-blue-200 bg-blue-100 text-blue-700"
-                        : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                        ? "border border-accent/25 bg-accent/10 text-accent"
+                        : "bg-divider text-fg hover:bg-divider"
                     }`}
                   >
                     {sortConfig.direction === "asc" ? (
@@ -506,7 +506,7 @@ const AdminMayoristasPage = () => {
                 </div>
 
                 <div className="flex gap-3">
-                  <div className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-purple-500 to-indigo-600 px-4 py-2.5 text-sm font-medium text-white shadow-md">
+                  <div className="flex items-center gap-2 rounded-xl bg-accent-bg px-4 py-2.5 text-sm font-medium text-white shadow-md">
                     <div className="h-2 w-2 rounded-full bg-white"></div>
                     <span className="font-bold">
                       {statsLoading ? (
@@ -522,7 +522,7 @@ const AdminMayoristasPage = () => {
                     <span>mayoristas</span>
                   </div>
 
-                  <div className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-teal-500 to-cyan-600 px-4 py-2.5 text-sm font-medium text-white shadow-md">
+                  <div className="flex items-center gap-2 rounded-xl bg-success-bg px-4 py-2.5 text-sm font-medium text-white shadow-md">
                     <FiTag className="h-4 w-4" />
                     <span className="font-bold">
                       {statsLoading ? (
@@ -541,13 +541,13 @@ const AdminMayoristasPage = () => {
           </div>
 
           {isSortMenuOpen && (
-            <div className="mt-3 rounded-lg bg-gray-50 p-3 sm:mt-4 sm:rounded-xl sm:p-4">
+            <div className="mt-3 rounded-lg bg-window p-3 sm:mt-4 sm:rounded-xl sm:p-4">
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                 <button
                   className={`flex items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium transition ${
                     sortConfig.key === "nombre"
-                      ? "bg-blue-100 text-blue-700"
-                      : "bg-white text-gray-700 hover:bg-gray-100"
+                      ? "bg-accent/10 text-accent"
+                      : "bg-white text-fg hover:bg-divider"
                   }`}
                   onClick={() => handleSort("nombre")}
                 >
@@ -562,8 +562,8 @@ const AdminMayoristasPage = () => {
                 <button
                   className={`flex items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium transition ${
                     sortConfig.key === "clave"
-                      ? "bg-blue-100 text-blue-700"
-                      : "bg-white text-gray-700 hover:bg-gray-100"
+                      ? "bg-accent/10 text-accent"
+                      : "bg-white text-fg hover:bg-divider"
                   }`}
                   onClick={() => handleSort("clave")}
                 >
@@ -578,8 +578,8 @@ const AdminMayoristasPage = () => {
                 <button
                   className={`flex items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium transition ${
                     sortConfig.key === "tipo_producto"
-                      ? "bg-blue-100 text-blue-700"
-                      : "bg-white text-gray-700 hover:bg-gray-100"
+                      ? "bg-accent/10 text-accent"
+                      : "bg-white text-fg hover:bg-divider"
                   }`}
                   onClick={() => handleSort("tipo_producto")}
                 >
@@ -598,28 +598,28 @@ const AdminMayoristasPage = () => {
           {isFiltersOpen && (
             <div className="mt-3 rounded-lg bg-gradient-to-br from-white via-purple-50/40 to-blue-50/40 p-3 sm:mt-4 sm:rounded-xl sm:p-4 lg:rounded-2xl lg:p-6">
               <div className="mb-3 flex items-center justify-between sm:mb-4 lg:mb-6">
-                <h3 className="text-sm font-semibold text-gray-800 sm:text-base lg:text-xl">
+                <h3 className="text-sm font-semibold text-fg sm:text-base lg:text-xl">
                   Filtros avanzados
                 </h3>
                 <button
                   onClick={() => setIsFiltersOpen(false)}
-                  className="rounded-full p-2 transition hover:bg-gray-200"
+                  className="rounded-full p-2 transition hover:bg-divider"
                 >
-                  <FiX className="h-4 w-4 text-gray-500 sm:h-5 sm:w-5" />
+                  <FiX className="h-4 w-4 text-muted sm:h-5 sm:w-5" />
                 </button>
               </div>
 
               <div className="grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-2 lg:gap-6 xl:grid-cols-3">
                 {/* Tipo de producto */}
                 <div>
-                  <label className="mb-2 block text-sm font-medium text-gray-700 lg:mb-3">
+                  <label className="mb-2 block text-sm font-medium text-fg lg:mb-3">
                     <FiTag className="mr-1 inline h-4 w-4" />
                     Tipo de Producto
                   </label>
                   <select
                     value={tipoFilter}
                     onChange={(e) => setTipoFilter(e.target.value)}
-                    className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:border-transparent focus:ring-2 focus:ring-blue-500 lg:rounded-xl lg:py-3 lg:text-base"
+                    className="w-full rounded-lg border border-border-subtle px-3 py-2.5 text-sm focus:border-transparent focus:ring-2 focus:ring-accent/30 lg:rounded-xl lg:py-3 lg:text-base"
                   >
                     <option value="">Todos los tipos</option>
                     {tiposUnicos.map((tipo) => (
@@ -632,9 +632,9 @@ const AdminMayoristasPage = () => {
               </div>
 
               {/* Botones de acción */}
-              <div className="mt-4 flex flex-col items-center justify-between gap-3 border-t border-gray-200 pt-4 lg:mt-6 lg:flex-row lg:gap-4 lg:pt-6">
-                <div className="order-2 text-center text-sm text-gray-600 lg:order-1 lg:text-left lg:text-base">
-                  <span className="font-semibold text-blue-600">
+              <div className="mt-4 flex flex-col items-center justify-between gap-3 border-t border-border-subtle pt-4 lg:mt-6 lg:flex-row lg:gap-4 lg:pt-6">
+                <div className="order-2 text-center text-sm text-muted lg:order-1 lg:text-left lg:text-base">
+                  <span className="font-semibold text-accent">
                     {filteredMayoristas.length}
                   </span>
                   <span>
@@ -642,20 +642,20 @@ const AdminMayoristasPage = () => {
                     mayorista{filteredMayoristas.length !== 1 ? "s" : ""}{" "}
                     encontrado{filteredMayoristas.length !== 1 ? "s" : ""}
                   </span>
-                  <span className="ml-2 text-gray-500">
+                  <span className="ml-2 text-muted">
                     de {Array.isArray(mayoristas) ? mayoristas.length : 0} total
                   </span>
                 </div>
                 <div className="order-1 flex w-full gap-3 lg:order-2 lg:w-auto lg:gap-4">
                   <button
                     onClick={clearFilters}
-                    className="flex-1 rounded-lg bg-gradient-to-r from-gray-100 to-gray-200 px-4 py-2.5 text-sm font-medium text-gray-700 shadow-sm transition-all duration-200 hover:from-gray-200 hover:to-gray-300 hover:shadow-md lg:flex-none lg:rounded-xl lg:px-6 lg:py-3 lg:text-base"
+                    className="flex-1 rounded-lg bg-window px-4 py-2.5 text-sm font-medium text-fg shadow-sm transition-all duration-200 hover:from-gray-200 hover:to-gray-300 hover:shadow-md lg:flex-none lg:rounded-xl lg:px-6 lg:py-3 lg:text-base"
                   >
                     Limpiar todo
                   </button>
                   <button
                     onClick={() => setIsFiltersOpen(false)}
-                    className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-700 px-4 py-2.5 text-sm font-medium text-white shadow-lg transition-all duration-200 hover:from-blue-700 hover:to-indigo-800 hover:shadow-xl lg:flex-none lg:rounded-xl lg:px-6 lg:py-3 lg:text-base"
+                    className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-accent-bg px-4 py-2.5 text-sm font-medium text-white shadow-lg transition-all duration-200 hover:from-blue-700 hover:to-indigo-800 hover:shadow-xl lg:flex-none lg:rounded-xl lg:px-6 lg:py-3 lg:text-base"
                   >
                     <FiFilter className="h-4 w-4" />
                     Aplicar filtros
@@ -668,16 +668,16 @@ const AdminMayoristasPage = () => {
 
         {/* 🎯 FILTROS RÁPIDOS POR TIPO DE PRODUCTO */}
         <section
-          className="mb-4 rounded-xl border border-gray-100 bg-gradient-to-r from-white via-gray-50 to-white p-3 shadow-lg sm:mb-6 sm:rounded-2xl sm:p-4 lg:p-5"
+          className="mb-4 rounded-xl border border-border-subtle bg-gradient-to-r from-white via-gray-50 to-white p-3 shadow-lg sm:mb-6 sm:rounded-2xl sm:p-4 lg:p-5"
           aria-labelledby="filtros-rapidos-mayoristas"
         >
           <div className="space-y-3 sm:space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
               <div className="flex items-center gap-2 sm:gap-3">
-                <div className="h-4 w-1 rounded-full bg-gradient-to-b from-purple-500 to-indigo-600 sm:h-6"></div>
+                <div className="h-4 w-1 rounded-full bg-accent-bg sm:h-6"></div>
                 <h2
                   id="filtros-rapidos-mayoristas"
-                  className="text-xs font-semibold text-gray-800 sm:text-sm"
+                  className="text-xs font-semibold text-fg sm:text-sm"
                 >
                   Filtros Rápidos
                 </h2>
@@ -699,8 +699,8 @@ const AdminMayoristasPage = () => {
                 aria-label="Mostrar todos los mayoristas sin filtros"
                 className={`group relative rounded-lg px-3 py-2 text-xs font-medium transition-all duration-200 sm:rounded-xl sm:px-4 sm:py-2.5 sm:text-sm ${
                   tipoProductoFilter === ""
-                    ? "bg-gradient-to-r from-purple-500 to-indigo-600 text-white shadow-lg"
-                    : "border border-gray-200 bg-white text-gray-600 hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700"
+                    ? "bg-accent-bg text-white shadow-lg"
+                    : "border border-border-subtle bg-white text-muted hover:border-accent/25 hover:bg-accent/10 hover:text-accent"
                 } `}
               >
                 <div className="flex items-center justify-center gap-2">
@@ -732,8 +732,8 @@ const AdminMayoristasPage = () => {
                 aria-label="Mostrar solo Crucero"
                 className={`group relative rounded-lg px-3 py-2 text-xs font-medium transition-all duration-200 sm:rounded-xl sm:px-4 sm:py-2.5 sm:text-sm ${
                   tipoProductoFilter === "Crucero"
-                    ? "bg-gradient-to-r from-purple-500 to-indigo-600 text-white shadow-lg"
-                    : "border border-gray-200 bg-white text-gray-600 hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700"
+                    ? "bg-accent-bg text-white shadow-lg"
+                    : "border border-border-subtle bg-white text-muted hover:border-accent/25 hover:bg-accent/10 hover:text-accent"
                 } `}
               >
                 <div className="flex items-center justify-center gap-2">
@@ -767,8 +767,8 @@ const AdminMayoristasPage = () => {
                 aria-label="Mostrar solo Circuito"
                 className={`group relative rounded-lg px-3 py-2 text-xs font-medium transition-all duration-200 sm:rounded-xl sm:px-4 sm:py-2.5 sm:text-sm ${
                   tipoProductoFilter === "Circuito"
-                    ? "bg-gradient-to-r from-purple-500 to-indigo-600 text-white shadow-lg"
-                    : "border border-gray-200 bg-white text-gray-600 hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700"
+                    ? "bg-accent-bg text-white shadow-lg"
+                    : "border border-border-subtle bg-white text-muted hover:border-accent/25 hover:bg-accent/10 hover:text-accent"
                 } `}
               >
                 <div className="flex items-center justify-center gap-2">
@@ -802,8 +802,8 @@ const AdminMayoristasPage = () => {
                 aria-label="Mostrar solo Paquete"
                 className={`group relative rounded-lg px-3 py-2 text-xs font-medium transition-all duration-200 sm:rounded-xl sm:px-4 sm:py-2.5 sm:text-sm ${
                   tipoProductoFilter === "Paquete"
-                    ? "bg-gradient-to-r from-purple-500 to-indigo-600 text-white shadow-lg"
-                    : "border border-gray-200 bg-white text-gray-600 hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700"
+                    ? "bg-accent-bg text-white shadow-lg"
+                    : "border border-border-subtle bg-white text-muted hover:border-accent/25 hover:bg-accent/10 hover:text-accent"
                 } `}
               >
                 <div className="flex items-center justify-center gap-2">
@@ -837,8 +837,8 @@ const AdminMayoristasPage = () => {
                 aria-label="Mostrar solo Hotel"
                 className={`group relative rounded-lg px-3 py-2 text-xs font-medium transition-all duration-200 sm:rounded-xl sm:px-4 sm:py-2.5 sm:text-sm ${
                   tipoProductoFilter === "Hotel"
-                    ? "bg-gradient-to-r from-purple-500 to-indigo-600 text-white shadow-lg"
-                    : "border border-gray-200 bg-white text-gray-600 hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700"
+                    ? "bg-accent-bg text-white shadow-lg"
+                    : "border border-border-subtle bg-white text-muted hover:border-accent/25 hover:bg-accent/10 hover:text-accent"
                 } `}
               >
                 <div className="flex items-center justify-center gap-2">
@@ -865,7 +865,7 @@ const AdminMayoristasPage = () => {
           {/* Badge de filtros activos */}
           {tipoProductoFilter && (
             <div className="mt-3">
-              <div className="inline-flex items-center gap-2 rounded-full bg-blue-50 px-3 py-1.5 text-sm text-blue-700">
+              <div className="inline-flex items-center gap-2 rounded-full bg-accent/10 px-3 py-1.5 text-sm text-accent">
                 <svg
                   className="h-4 w-4"
                   fill="none"
@@ -882,7 +882,7 @@ const AdminMayoristasPage = () => {
                 <span>Filtrando por: {tipoProductoFilter}</span>
                 <button
                   onClick={() => setTipoProductoFilter("")}
-                  className="ml-1 rounded-full p-0.5 hover:bg-blue-100"
+                  className="ml-1 rounded-full p-0.5 hover:bg-accent/10"
                   aria-label="Quitar filtro"
                 >
                   <svg
@@ -929,18 +929,18 @@ const AdminMayoristasPage = () => {
             />
           </>
         ) : (
-          <div className="rounded-2xl border border-gray-200 bg-gradient-to-br from-white via-gray-50 to-white p-6 text-center shadow-xl sm:rounded-3xl sm:p-8 lg:p-12">
+          <div className="rounded-2xl border border-border-subtle bg-gradient-to-br from-white via-gray-50 to-white p-6 text-center shadow-xl sm:rounded-3xl sm:p-8 lg:p-12">
             <div className="mx-auto max-w-md">
-              <div className="relative mb-4 inline-flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-purple-100 to-indigo-100 text-purple-500 sm:mb-6 sm:h-24 sm:w-24">
+              <div className="relative mb-4 inline-flex h-20 w-20 items-center justify-center rounded-full bg-accent/10 text-accent sm:mb-6 sm:h-24 sm:w-24">
                 <FiUsers className="h-10 w-10 sm:h-12 sm:w-12" />
-                <div className="absolute inset-0 animate-ping rounded-full bg-gradient-to-br from-purple-500/20 to-indigo-500/20"></div>
+                <div className="absolute inset-0 animate-ping rounded-full bg-accent-bg"></div>
               </div>
 
-              <h3 className="mb-3 text-xl font-bold text-indigo-700 sm:mb-4 sm:text-2xl lg:text-3xl">
+              <h3 className="mb-3 text-xl font-bold text-accent sm:mb-4 sm:text-2xl lg:text-3xl">
                 No se encontraron mayoristas
               </h3>
 
-              <p className="mx-auto mb-6 max-w-prose text-sm leading-relaxed text-gray-600 sm:mb-8 sm:text-base">
+              <p className="mx-auto mb-6 max-w-prose text-sm leading-relaxed text-muted sm:mb-8 sm:text-base">
                 {searchTerm
                   ? `No hay resultados para "${searchTerm}".`
                   : tipoFilter
@@ -951,20 +951,20 @@ const AdminMayoristasPage = () => {
 
               {/* Filtros aplicados */}
               {(searchTerm || tipoFilter) && (
-                <div className="mb-6 rounded-xl border border-gray-200 bg-gradient-to-r from-gray-50 to-purple-50 p-4 sm:mb-8 sm:rounded-2xl sm:p-6">
-                  <p className="mb-2 text-xs font-semibold text-gray-700 sm:mb-3 sm:text-sm">
+                <div className="mb-6 rounded-xl border border-border-subtle bg-window p-4 sm:mb-8 sm:rounded-2xl sm:p-6">
+                  <p className="mb-2 text-xs font-semibold text-fg sm:mb-3 sm:text-sm">
                     FILTROS APLICADOS
                   </p>
                   <div className="flex flex-wrap justify-center gap-1 sm:gap-2">
                     {searchTerm && (
-                      <span className="rounded-lg bg-gradient-to-r from-blue-500 to-indigo-600 px-2 py-1 text-xs font-medium text-white shadow-md sm:rounded-xl sm:px-3 sm:py-2">
+                      <span className="rounded-lg bg-accent-bg px-2 py-1 text-xs font-medium text-white shadow-md sm:rounded-xl sm:px-3 sm:py-2">
                         <span className="hidden sm:inline">Búsqueda: "</span>
                         {searchTerm}
                         <span className="hidden sm:inline">"</span>
                       </span>
                     )}
                     {tipoFilter && (
-                      <span className="rounded-lg bg-gradient-to-r from-teal-500 to-cyan-600 px-2 py-1 text-xs font-medium text-white shadow-md sm:rounded-xl sm:px-3 sm:py-2">
+                      <span className="rounded-lg bg-success-bg px-2 py-1 text-xs font-medium text-white shadow-md sm:rounded-xl sm:px-3 sm:py-2">
                         <span className="hidden sm:inline">Tipo: </span>
                         {tipoFilter}
                       </span>
@@ -976,7 +976,7 @@ const AdminMayoristasPage = () => {
               <div className="flex flex-col justify-center gap-3 sm:flex-row sm:gap-4">
                 <button
                   onClick={clearFilters}
-                  className="group transform rounded-xl bg-gradient-to-r from-gray-100 to-gray-200 px-4 py-2.5 text-sm font-semibold text-gray-700 shadow-md transition-all duration-300 hover:-translate-y-1 hover:from-gray-200 hover:to-gray-300 hover:shadow-lg sm:rounded-2xl sm:px-6 sm:py-3 sm:text-base"
+                  className="group transform rounded-xl bg-window px-4 py-2.5 text-sm font-semibold text-fg shadow-md transition-all duration-300 hover:-translate-y-1 hover:from-gray-200 hover:to-gray-300 hover:shadow-lg sm:rounded-2xl sm:px-6 sm:py-3 sm:text-base"
                 >
                   <span className="flex items-center justify-center gap-2">
                     <FiX className="h-4 w-4 transition-transform duration-200 group-hover:rotate-90" />
@@ -987,7 +987,7 @@ const AdminMayoristasPage = () => {
 
                 <Link
                   to={ROUTES.adminWholesalerNew}
-                  className="group transform rounded-xl bg-gradient-to-r from-purple-600 to-indigo-700 px-4 py-2.5 text-sm font-semibold text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:from-purple-700 hover:to-indigo-800 hover:shadow-xl sm:rounded-2xl sm:px-6 sm:py-3 sm:text-base"
+                  className="group transform rounded-xl bg-accent-bg px-4 py-2.5 text-sm font-semibold text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:from-purple-700 hover:to-indigo-800 hover:shadow-xl sm:rounded-2xl sm:px-6 sm:py-3 sm:text-base"
                 >
                   <span className="flex items-center justify-center gap-2">
                     <FiPlus className="h-4 w-4 transition-transform duration-200 group-hover:rotate-90" />

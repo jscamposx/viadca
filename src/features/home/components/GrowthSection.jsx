@@ -38,7 +38,7 @@ const GrowthSection = () => {
     <section className="w-full bg-white px-6 py-16 font-sans md:px-12 md:py-24 lg:py-32">
       <div className="mx-auto max-w-375">
         <div className="mb-12 max-w-4xl lg:mb-24">
-          <h2 className="font-serif text-4xl leading-[1.05] font-medium tracking-tight text-gray-900 md:text-[56px] lg:text-[64px]">
+          <h2 className="font-serif text-4xl leading-[1.05] font-medium tracking-tight text-fg md:text-[56px] lg:text-[64px]">
             Viaja informado y con respaldo
           </h2>
         </div>
@@ -51,14 +51,14 @@ const GrowthSection = () => {
               return (
                 <div
                   key={item.id}
-                  className="border-t border-gray-200 first:border-t-0 md:first:border-t"
+                  className="border-t border-border-subtle first:border-t-0 md:first:border-t"
                 >
                   <button
                     onClick={() => setActiveId(item.id)}
                     className="group flex w-full cursor-pointer items-start justify-between py-6 text-left focus:outline-none md:py-8"
                   >
                     <h3
-                      className={`pr-6 text-xl font-bold transition-colors md:text-[19px] ${isOpen ? "text-gray-900" : "text-gray-500 hover:text-gray-900"}`}
+                      className={`pr-6 text-xl font-bold transition-colors md:text-[19px] ${isOpen ? "text-fg" : "text-muted hover:text-fg"}`}
                     >
                       {item.title}
                     </h3>
@@ -75,7 +75,7 @@ const GrowthSection = () => {
                     className={`grid transition-[grid-template-rows] duration-500 ease-[cubic-bezier(0.25,0.1,0.25,1)] ${isOpen ? "grid-rows-[1fr] pb-8" : "grid-rows-[0fr]"}`}
                   >
                     <div className="overflow-hidden">
-                      <p className="mb-6 max-w-[90%] text-[17px] leading-relaxed text-gray-600">
+                      <p className="mb-6 max-w-[90%] text-[17px] leading-relaxed text-muted">
                         {item.description}
                       </p>
 

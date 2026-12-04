@@ -147,8 +147,8 @@ const QueueHistoryTable = ({ onViewDetails }) => {
 
   if (error) {
     return (
-      <div className="glass-panel rounded-2xl border border-red-200 bg-red-50 p-6">
-        <div className="flex items-center gap-3 text-red-700">
+      <div className="glass-panel rounded-2xl border border-destructive/25 bg-destructive/10 p-6">
+        <div className="flex items-center gap-3 text-destructive">
           <FiAlertCircle className="h-6 w-6" />
           <div>
             <h3 className="font-semibold">Error al cargar historial</h3>
@@ -165,10 +165,10 @@ const QueueHistoryTable = ({ onViewDetails }) => {
       <div className="glass-panel glass-border-gradient rounded-2xl border border-white/40 p-4">
         <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
           <div>
-            <h2 className="flex items-center gap-2 text-xl font-bold text-slate-800">
+            <h2 className="flex items-center gap-2 text-xl font-bold text-fg">
               Historial de Tareas
             </h2>
-            <p className="mt-1 text-sm text-slate-600">
+            <p className="mt-1 text-sm text-muted">
               Total de {total} registro{total !== 1 ? "s" : ""}
             </p>
           </div>
@@ -178,8 +178,8 @@ const QueueHistoryTable = ({ onViewDetails }) => {
               onClick={() => setShowFilters(!showFilters)}
               className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-medium transition-all ${
                 showFilters
-                  ? "bg-indigo-600 text-white shadow-md"
-                  : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+                  ? "bg-accent-bg text-white shadow-md"
+                  : "border border-border-subtle bg-white text-fg hover:bg-window"
               }`}
             >
               <FiFilter className="h-4 w-4" />
@@ -189,7 +189,7 @@ const QueueHistoryTable = ({ onViewDetails }) => {
             <button
               onClick={refetch}
               disabled={loading}
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition-all hover:bg-slate-50 disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-xl border border-border-subtle bg-white px-4 py-2 text-sm font-medium text-fg transition-all hover:bg-window disabled:opacity-50"
             >
               <FiRefreshCw
                 className={`h-4 w-4 ${loading ? "animate-spin" : ""}`}
@@ -201,10 +201,10 @@ const QueueHistoryTable = ({ onViewDetails }) => {
 
         {/* Panel de Filtros */}
         {showFilters && (
-          <div className="mt-4 border-t border-slate-200 pt-4">
+          <div className="mt-4 border-t border-border-subtle pt-4">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
               <div>
-                <label className="mb-1 block text-sm font-medium text-slate-700">
+                <label className="mb-1 block text-sm font-medium text-fg">
                   Estado
                 </label>
                 <select
@@ -215,7 +215,7 @@ const QueueHistoryTable = ({ onViewDetails }) => {
                       status: e.target.value || undefined,
                     })
                   }
-                  className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                  className="w-full rounded-lg border border-border-subtle px-3 py-2 text-sm focus:ring-2 focus:ring-accent/30 focus:outline-none"
                 >
                   <option value="">Todos</option>
                   <option value="completed">Completadas</option>
@@ -227,7 +227,7 @@ const QueueHistoryTable = ({ onViewDetails }) => {
               </div>
 
               <div>
-                <label className="mb-1 block text-sm font-medium text-slate-700">
+                <label className="mb-1 block text-sm font-medium text-fg">
                   Método HTTP
                 </label>
                 <select
@@ -238,7 +238,7 @@ const QueueHistoryTable = ({ onViewDetails }) => {
                       method: e.target.value || undefined,
                     })
                   }
-                  className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                  className="w-full rounded-lg border border-border-subtle px-3 py-2 text-sm focus:ring-2 focus:ring-accent/30 focus:outline-none"
                 >
                   <option value="">Todos</option>
                   <option value="GET">GET</option>
@@ -250,7 +250,7 @@ const QueueHistoryTable = ({ onViewDetails }) => {
               </div>
 
               <div>
-                <label className="mb-1 block text-sm font-medium text-slate-700">
+                <label className="mb-1 block text-sm font-medium text-fg">
                   Registros por página
                 </label>
                 <select
@@ -258,7 +258,7 @@ const QueueHistoryTable = ({ onViewDetails }) => {
                   onChange={(e) =>
                     updateFilters({ limit: parseInt(e.target.value) })
                   }
-                  className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                  className="w-full rounded-lg border border-border-subtle px-3 py-2 text-sm focus:ring-2 focus:ring-accent/30 focus:outline-none"
                 >
                   <option value={25}>25</option>
                   <option value={50}>50</option>
@@ -270,13 +270,13 @@ const QueueHistoryTable = ({ onViewDetails }) => {
             <div className="mt-4 flex items-center gap-2">
               <button
                 onClick={handleApplyFilters}
-                className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-indigo-700"
+                className="rounded-lg bg-accent-bg px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-bg"
               >
                 Aplicar Filtros
               </button>
               <button
                 onClick={handleClearFilters}
-                className="rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50"
+                className="rounded-lg border border-border-subtle bg-white px-4 py-2 text-sm font-medium text-fg transition-colors hover:bg-window"
               >
                 Limpiar
               </button>
@@ -289,52 +289,47 @@ const QueueHistoryTable = ({ onViewDetails }) => {
       <div className="glass-panel glass-border-gradient overflow-hidden rounded-2xl border border-white/40">
         <div className="overflow-x-auto">
           <table className="w-full">
-            <thead className="border-b border-slate-200 bg-gradient-to-r from-slate-50 to-indigo-50">
+            <thead className="border-b border-border-subtle bg-window">
               <tr>
-                <th className="px-4 py-3 text-left text-xs font-semibold tracking-wider text-slate-700 uppercase">
+                <th className="px-4 py-3 text-left text-xs font-semibold tracking-wider text-fg uppercase">
                   ID
                 </th>
-                <th className="px-4 py-3 text-left text-xs font-semibold tracking-wider text-slate-700 uppercase">
+                <th className="px-4 py-3 text-left text-xs font-semibold tracking-wider text-fg uppercase">
                   Usuario
                 </th>
-                <th className="px-4 py-3 text-left text-xs font-semibold tracking-wider text-slate-700 uppercase">
+                <th className="px-4 py-3 text-left text-xs font-semibold tracking-wider text-fg uppercase">
                   Acción
                 </th>
-                <th className="px-4 py-3 text-left text-xs font-semibold tracking-wider text-slate-700 uppercase">
+                <th className="px-4 py-3 text-left text-xs font-semibold tracking-wider text-fg uppercase">
                   Endpoint
                 </th>
-                <th className="px-4 py-3 text-left text-xs font-semibold tracking-wider text-slate-700 uppercase">
+                <th className="px-4 py-3 text-left text-xs font-semibold tracking-wider text-fg uppercase">
                   Estado
                 </th>
-                <th className="px-4 py-3 text-left text-xs font-semibold tracking-wider text-slate-700 uppercase">
+                <th className="px-4 py-3 text-left text-xs font-semibold tracking-wider text-fg uppercase">
                   Tiempos
                 </th>
-                <th className="px-4 py-3 text-left text-xs font-semibold tracking-wider text-slate-700 uppercase">
+                <th className="px-4 py-3 text-left text-xs font-semibold tracking-wider text-fg uppercase">
                   Fecha
                 </th>
-                <th className="px-4 py-3 text-left text-xs font-semibold tracking-wider text-slate-700 uppercase">
+                <th className="px-4 py-3 text-left text-xs font-semibold tracking-wider text-fg uppercase">
                   Acciones
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 bg-white">
+            <tbody className="divide-y divide-divider bg-white">
               {loading ? (
                 <tr>
                   <td colSpan={8} className="px-4 py-12 text-center">
                     <div className="flex flex-col items-center gap-3">
-                      <FiLoader className="h-8 w-8 animate-spin text-indigo-600" />
-                      <span className="text-slate-600">
-                        Cargando historial...
-                      </span>
+                      <FiLoader className="h-8 w-8 animate-spin text-accent" />
+                      <span className="text-muted">Cargando historial...</span>
                     </div>
                   </td>
                 </tr>
               ) : tasks.length === 0 ? (
                 <tr>
-                  <td
-                    colSpan={8}
-                    className="px-4 py-12 text-center text-slate-500"
-                  >
+                  <td colSpan={8} className="px-4 py-12 text-center text-muted">
                     No se encontraron registros
                   </td>
                 </tr>
@@ -342,22 +337,22 @@ const QueueHistoryTable = ({ onViewDetails }) => {
                 tasks.map((task) => (
                   <tr
                     key={task.id}
-                    className="transition-colors hover:bg-slate-50"
+                    className="transition-colors hover:bg-window"
                   >
-                    <td className="px-4 py-3 font-mono text-sm text-slate-600">
+                    <td className="px-4 py-3 font-mono text-sm text-muted">
                       #{task.taskId}
                     </td>
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-2">
-                        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 text-xs font-semibold text-white">
+                        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-accent-bg text-xs font-semibold text-white">
                           <FiUser className="h-4 w-4" />
                         </div>
                         <div>
-                          <div className="text-sm font-medium text-slate-800">
+                          <div className="text-sm font-medium text-fg">
                             {task.usuarioNombre || "Sistema"}
                           </div>
                           {task.usuarioRol && (
-                            <div className="text-xs text-slate-500 capitalize">
+                            <div className="text-xs text-muted capitalize">
                               {task.usuarioRol}
                             </div>
                           )}
@@ -369,7 +364,7 @@ const QueueHistoryTable = ({ onViewDetails }) => {
                     </td>
                     <td className="px-4 py-3">
                       <div
-                        className="max-w-xs truncate font-mono text-sm text-slate-700"
+                        className="max-w-xs truncate font-mono text-sm text-fg"
                         title={task.endpoint}
                       >
                         {task.endpoint}
@@ -380,29 +375,29 @@ const QueueHistoryTable = ({ onViewDetails }) => {
                     </td>
                     <td className="px-4 py-3">
                       <div className="space-y-1 text-xs">
-                        <div className="flex items-center gap-1 text-slate-600">
+                        <div className="flex items-center gap-1 text-muted">
                           <FiClock className="h-3 w-3" />
                           <span>Espera: {formatDuration(task.waitTimeMs)}</span>
                         </div>
-                        <div className="flex items-center gap-1 text-slate-600">
+                        <div className="flex items-center gap-1 text-muted">
                           <FiLoader className="h-3 w-3" />
                           <span>
                             Ejec: {formatDuration(task.executionTimeMs)}
                           </span>
                         </div>
-                        <div className="flex items-center gap-1 font-medium text-slate-800">
+                        <div className="flex items-center gap-1 font-medium text-fg">
                           Total: {formatDuration(task.totalTimeMs)}
                         </div>
                       </div>
                     </td>
-                    <td className="px-4 py-3 text-xs text-slate-600">
+                    <td className="px-4 py-3 text-xs text-muted">
                       {formatDate(task.creadoEn)}
                     </td>
                     <td className="px-4 py-3">
                       {onViewDetails && (
                         <button
                           onClick={() => onViewDetails(task)}
-                          className="inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-medium text-indigo-600 transition-colors hover:bg-indigo-50 hover:text-indigo-700"
+                          className="inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-medium text-accent transition-colors hover:bg-accent/10 hover:text-accent"
                         >
                           <FiEye className="h-3.5 w-3.5" />
                           Ver
@@ -418,9 +413,9 @@ const QueueHistoryTable = ({ onViewDetails }) => {
 
         {/* Paginación */}
         {!loading && tasks.length > 0 && (
-          <div className="border-t border-slate-200 bg-slate-50 px-4 py-3">
+          <div className="border-t border-border-subtle bg-window px-4 py-3">
             <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
-              <div className="text-sm text-slate-600">
+              <div className="text-sm text-muted">
                 Mostrando {filters.offset + 1} -{" "}
                 {Math.min(filters.offset + filters.limit, total)} de {total}{" "}
                 registros
@@ -430,20 +425,20 @@ const QueueHistoryTable = ({ onViewDetails }) => {
                 <button
                   onClick={prevPage}
                   disabled={!hasPrevPage}
-                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="inline-flex items-center gap-1 rounded-lg border border-border-subtle bg-white px-3 py-2 text-sm font-medium text-fg transition-colors hover:bg-window disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   <FiChevronLeft className="h-4 w-4" />
                   Anterior
                 </button>
 
-                <div className="text-sm text-slate-600">
+                <div className="text-sm text-muted">
                   Página {currentPage + 1} de {totalPages}
                 </div>
 
                 <button
                   onClick={nextPage}
                   disabled={!hasNextPage}
-                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="inline-flex items-center gap-1 rounded-lg border border-border-subtle bg-white px-3 py-2 text-sm font-medium text-fg transition-colors hover:bg-window disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   Siguiente
                   <FiChevronRight className="h-4 w-4" />

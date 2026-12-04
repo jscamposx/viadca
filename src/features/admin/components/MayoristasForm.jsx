@@ -48,10 +48,10 @@ const MayoristasForm = ({ formData, onFormChange }) => {
   return (
     <div className="space-y-6">
       <div>
-        <h3 className="mb-2 text-xl font-semibold text-slate-900">
+        <h3 className="mb-2 text-xl font-semibold text-fg">
           Mayoristas Incluidos
         </h3>
-        <p className="text-slate-600">
+        <p className="text-muted">
           Selecciona los mayoristas que están incluidos en este paquete
           turístico
         </p>
@@ -60,25 +60,25 @@ const MayoristasForm = ({ formData, onFormChange }) => {
       {/* Controles superiores: búsqueda, límite y estado */}
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end">
         <div className="flex-1">
-          <label className="mb-1 block text-sm font-medium text-slate-700">
+          <label className="mb-1 block text-sm font-medium text-fg">
             Buscar mayoristas
           </label>
           <div className="relative">
-            <FiSearch className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <FiSearch className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted" />
             <input
               type="text"
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
               placeholder="Nombre, clave..."
-              className="w-full rounded-lg border border-slate-300 py-2 pr-3 pl-9 text-sm focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500"
+              className="w-full rounded-lg border border-border-subtle py-2 pr-3 pl-9 text-sm focus:border-accent focus:ring-2 focus:ring-accent/30"
             />
             {loading && (
-              <FiLoader className="absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 animate-spin text-indigo-500" />
+              <FiLoader className="absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 animate-spin text-accent" />
             )}
           </div>
         </div>
 
-        <div className="mt-6 text-xs whitespace-nowrap text-slate-500">
+        <div className="mt-6 text-xs whitespace-nowrap text-muted">
           {(totalItems || mayoristas.length) > 0 && (
             <span>
               {totalItems || mayoristas.length} resultado
@@ -89,8 +89,10 @@ const MayoristasForm = ({ formData, onFormChange }) => {
       </div>
 
       {error && (
-        <div className="rounded-lg border border-red-200 bg-red-50 p-6 text-center">
-          <p className="text-red-600">Error al cargar mayoristas: {error}</p>
+        <div className="rounded-lg border border-destructive/25 bg-destructive/10 p-6 text-center">
+          <p className="text-destructive">
+            Error al cargar mayoristas: {error}
+          </p>
         </div>
       )}
 
@@ -101,13 +103,13 @@ const MayoristasForm = ({ formData, onFormChange }) => {
           [...Array(limit)].map((_, i) => (
             <div
               key={i}
-              className="h-32 animate-pulse rounded-xl border-2 border-slate-200 bg-white p-5"
+              className="h-32 animate-pulse rounded-xl border-2 border-border-subtle bg-white p-5"
             >
-              <div className="h-full w-full rounded-lg bg-slate-100" />
+              <div className="h-full w-full rounded-lg bg-divider" />
             </div>
           ))}
         {!loading && mayoristas.length === 0 && !error && (
-          <div className="col-span-full py-10 text-center text-slate-500">
+          <div className="col-span-full py-10 text-center text-muted">
             No se encontraron mayoristas.
           </div>
         )}
@@ -120,8 +122,8 @@ const MayoristasForm = ({ formData, onFormChange }) => {
               key={mayorista.id}
               className={`relative cursor-pointer rounded-xl border-2 p-5 transition-all duration-200 ${
                 isSelected
-                  ? "scale-[1.02] transform border-indigo-200 bg-indigo-50 shadow-md"
-                  : "border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50 hover:shadow-sm"
+                  ? "scale-[1.02] transform border-accent/25 bg-accent/10 shadow-md"
+                  : "border-border-subtle bg-white hover:border-border-subtle hover:bg-window hover:shadow-sm"
               }`}
               onClick={() => handleMayoristaToggle(mayorista)}
             >
@@ -129,8 +131,8 @@ const MayoristasForm = ({ formData, onFormChange }) => {
                 <div
                   className={`flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-md border-2 transition-all ${
                     isSelected
-                      ? "border-indigo-600 bg-indigo-600"
-                      : "border-slate-300"
+                      ? "border-accent bg-accent-bg"
+                      : "border-border-subtle"
                   }`}
                 >
                   {isSelected && (
@@ -150,10 +152,10 @@ const MayoristasForm = ({ formData, onFormChange }) => {
                 <div className="min-w-0 flex-1">
                   <div className="mb-2 flex items-center gap-2">
                     <FiUsers
-                      className={`h-4 w-4 ${isSelected ? "text-indigo-600" : "text-slate-500"}`}
+                      className={`h-4 w-4 ${isSelected ? "text-accent" : "text-muted"}`}
                     />
                     <h4
-                      className={`truncate font-semibold ${isSelected ? "text-indigo-900" : "text-slate-900"}`}
+                      className={`truncate font-semibold ${isSelected ? "text-accent" : "text-fg"}`}
                     >
                       {mayorista.nombre}
                     </h4>
@@ -161,17 +163,17 @@ const MayoristasForm = ({ formData, onFormChange }) => {
                   <div className="space-y-1">
                     <div className="flex items-center gap-2 text-sm">
                       <FiTag
-                        className={`h-3 w-3 ${isSelected ? "text-indigo-500" : "text-slate-400"}`}
+                        className={`h-3 w-3 ${isSelected ? "text-accent" : "text-muted"}`}
                       />
                       <span
-                        className={`rounded-md px-2 py-1 font-mono text-xs ${isSelected ? "bg-indigo-100 text-indigo-700" : "bg-slate-100 text-slate-600"}`}
+                        className={`rounded-md px-2 py-1 font-mono text-xs ${isSelected ? "bg-accent/10 text-accent" : "bg-divider text-muted"}`}
                       >
                         {mayorista.clave}
                       </span>
                     </div>
                     {mayorista.tipo_producto && (
                       <div
-                        className={`inline-block rounded-full px-2 py-1 text-xs ${isSelected ? "bg-indigo-100 text-indigo-700" : "bg-slate-100 text-slate-600"}`}
+                        className={`inline-block rounded-full px-2 py-1 text-xs ${isSelected ? "bg-accent/10 text-accent" : "bg-divider text-muted"}`}
                       >
                         {mayorista.tipo_producto}
                       </div>
@@ -202,26 +204,26 @@ const MayoristasForm = ({ formData, onFormChange }) => {
 
       {/* Sección de confirmación - Mayoristas seleccionados */}
       {selectedMayoristas.length > 0 && (
-        <div className="rounded-xl border border-indigo-200 bg-indigo-50 p-6">
-          <h4 className="mb-4 flex items-center gap-2 text-lg font-semibold text-indigo-900">
-            <FiUsers className="h-5 w-5 text-indigo-600" />
+        <div className="rounded-xl border border-accent/25 bg-accent/10 p-6">
+          <h4 className="mb-4 flex items-center gap-2 text-lg font-semibold text-accent">
+            <FiUsers className="h-5 w-5 text-accent" />
             Mayoristas Incluidos ({selectedMayoristas.length})
           </h4>
           <div className="flex flex-wrap gap-3">
             {selectedMayoristas.map((mayorista) => (
               <div
                 key={mayorista.id}
-                className="inline-flex items-center gap-2 rounded-full border border-indigo-200 bg-indigo-100 px-4 py-2 text-indigo-800"
+                className="inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/10 px-4 py-2 text-accent"
               >
                 <FiTag className="h-3 w-3" />
                 <span className="font-medium">{mayorista.nombre}</span>
-                <span className="rounded bg-indigo-200 px-2 py-0.5 font-mono text-xs text-indigo-700">
+                <span className="rounded bg-accent/10 px-2 py-0.5 font-mono text-xs text-accent">
                   {mayorista.clave}
                 </span>
                 <button
                   type="button"
                   onClick={() => handleMayoristaToggle(mayorista)}
-                  className="ml-1 text-indigo-600 transition-colors hover:text-indigo-800"
+                  className="ml-1 text-accent transition-colors hover:text-accent"
                   aria-label={`Quitar ${mayorista.nombre}`}
                 >
                   <svg
@@ -239,7 +241,7 @@ const MayoristasForm = ({ formData, onFormChange }) => {
               </div>
             ))}
           </div>
-          <p className="mt-3 text-sm text-indigo-700">
+          <p className="mt-3 text-sm text-accent">
             Estos mayoristas están incluidos como parte de este paquete
             turístico.
           </p>

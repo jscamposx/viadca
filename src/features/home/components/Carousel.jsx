@@ -158,7 +158,7 @@ const Carousel = () => {
     >
       <div className="mx-auto w-full max-w-375">
         <div className="mb-8 flex flex-col items-center justify-between gap-4 sm:mb-12 sm:flex-row sm:gap-0">
-          <h1 className="text-center text-4xl font-extrabold tracking-tighter text-gray-900 uppercase sm:text-left sm:text-6xl">
+          <h1 className="text-center text-4xl font-extrabold tracking-tighter text-fg uppercase sm:text-left sm:text-6xl">
             Viajes
           </h1>
 
@@ -166,14 +166,14 @@ const Carousel = () => {
           <div className="hidden gap-4 sm:flex">
             <button
               onClick={() => scroll("left")}
-              className="z-10 flex h-12 w-12 items-center justify-center rounded-full border border-gray-300 bg-white text-gray-800 shadow-sm transition-all hover:border-gray-400 hover:bg-gray-100 focus:outline-none active:scale-95"
+              className="z-10 flex h-12 w-12 items-center justify-center rounded-full border border-border-subtle bg-white text-fg shadow-sm transition-all hover:border-border-subtle hover:bg-divider focus:outline-none active:scale-95"
               aria-label="Scroll left"
             >
               <ArrowLeft className="h-5 w-5" />
             </button>
             <button
               onClick={() => scroll("right")}
-              className="z-10 flex h-12 w-12 items-center justify-center rounded-full border border-gray-300 bg-white text-gray-800 shadow-sm transition-all hover:border-gray-400 hover:bg-gray-100 focus:outline-none active:scale-95"
+              className="z-10 flex h-12 w-12 items-center justify-center rounded-full border border-border-subtle bg-white text-fg shadow-sm transition-all hover:border-border-subtle hover:bg-divider focus:outline-none active:scale-95"
               aria-label="Scroll right"
             >
               <ArrowRight className="h-5 w-5" />
@@ -199,7 +199,7 @@ const Carousel = () => {
                 }}
                 className="route-card group w-[85vw] flex-none cursor-pointer snap-center sm:w-[320px]"
               >
-                <div className="relative mb-5 aspect-3/4 overflow-hidden rounded-3xl bg-gray-200 shadow-sm transition-shadow duration-300 hover:shadow-xl">
+                <div className="relative mb-5 aspect-3/4 overflow-hidden rounded-3xl bg-divider shadow-sm transition-shadow duration-300 hover:shadow-xl">
                   <img
                     src={route.image}
                     alt={route.alt}
@@ -211,22 +211,22 @@ const Carousel = () => {
                 </div>
 
                 <div className="space-y-2 text-center">
-                  <div className="text-xl font-bold tracking-tight text-gray-900">
+                  <div className="text-xl font-bold tracking-tight text-fg">
                     {route.title || route.cityTo || "Paquete"}
                   </div>
 
-                  <p className="text-sm font-medium text-gray-500">
+                  <p className="text-sm font-medium text-muted">
                     {route.dates}
                   </p>
 
-                  <p className="text-base font-bold text-gray-900">
-                    <span className="mr-1 text-xs font-normal tracking-wide text-gray-400 uppercase">
+                  <p className="text-base font-bold text-fg">
+                    <span className="mr-1 text-xs font-normal tracking-wide text-muted uppercase">
                       Desde
                     </span>
                     {route.price}
                   </p>
 
-                  <div className="inline-flex items-center justify-center gap-2 text-sm font-semibold text-indigo-600 transition-colors group-hover:text-indigo-700">
+                  <div className="inline-flex items-center justify-center gap-2 text-sm font-semibold text-accent transition-colors group-hover:text-accent">
                     <span>Ver detalles</span>
                     <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                   </div>

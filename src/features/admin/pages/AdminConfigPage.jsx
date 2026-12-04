@@ -203,20 +203,20 @@ const AdminConfigPage = () => {
   }, {});
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-50 to-gray-100 p-4 sm:p-6 lg:p-8">
+    <div className="min-h-screen bg-window p-4 sm:p-6 lg:p-8">
       <div className="mx-auto max-w-5xl">
         {/* Header */}
-        <div className="mb-6 rounded-xl border border-gray-200 bg-white p-4 shadow-lg sm:p-6">
+        <div className="mb-6 rounded-xl border border-border-subtle bg-white p-4 shadow-lg sm:p-6">
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center sm:gap-4">
             <div className="flex items-center gap-3 sm:gap-4">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 text-white shadow-lg ring-1 ring-white/70 sm:h-12 sm:w-12">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-bg text-white shadow-lg ring-1 ring-white/70 sm:h-12 sm:w-12">
                 <FiSettings className="h-5 w-5 flex-none sm:h-6 sm:w-6" />
               </div>
               <div className="min-w-0">
-                <h1 className="text-lg leading-tight font-bold text-gray-800 sm:text-2xl">
+                <h1 className="text-lg leading-tight font-bold text-fg sm:text-2xl">
                   Configuración de Contacto
                 </h1>
-                <p className="text-sm text-gray-600 sm:text-base">
+                <p className="text-sm text-muted sm:text-base">
                   Administra la información de contacto pública
                 </p>
               </div>
@@ -227,7 +227,7 @@ const AdminConfigPage = () => {
               <button
                 onClick={() => fetchData(true)}
                 disabled={loading || saving}
-                className="col-span-1 flex w-full items-center justify-center gap-2 rounded-lg bg-gray-100 px-3 py-2.5 text-sm text-gray-700 transition-colors hover:bg-gray-200 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto sm:px-4 sm:text-base"
+                className="col-span-1 flex w-full items-center justify-center gap-2 rounded-lg bg-divider px-3 py-2.5 text-sm text-fg transition-colors hover:bg-divider disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto sm:px-4 sm:text-base"
               >
                 <FiRefreshCw
                   className={`h-4 w-4 ${loading ? "animate-spin" : ""}`}
@@ -237,7 +237,7 @@ const AdminConfigPage = () => {
               <button
                 onClick={handlePreview}
                 disabled={saving || loading}
-                className="col-span-1 flex w-full items-center justify-center gap-2 rounded-lg border border-blue-200 bg-white px-3 py-2.5 text-sm text-blue-600 transition-colors hover:bg-blue-50 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto sm:px-4 sm:text-base"
+                className="col-span-1 flex w-full items-center justify-center gap-2 rounded-lg border border-accent/25 bg-white px-3 py-2.5 text-sm text-accent transition-colors hover:bg-accent/10 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto sm:px-4 sm:text-base"
                 title="Abrir vista previa del footer en una nueva pestaña"
               >
                 <FiEye className="h-4 w-4" />
@@ -246,7 +246,7 @@ const AdminConfigPage = () => {
               <button
                 onClick={handleSave}
                 disabled={!dirty || saving || loading}
-                className="col-span-2 flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-blue-500 to-indigo-600 px-3 py-2.5 text-sm text-white shadow-sm transition-all hover:from-blue-600 hover:to-indigo-700 disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto sm:px-4 sm:text-base"
+                className="col-span-2 flex w-full items-center justify-center gap-2 rounded-lg bg-accent-bg px-3 py-2.5 text-sm text-white shadow-sm transition-all hover:from-blue-600 hover:to-indigo-700 disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto sm:px-4 sm:text-base"
               >
                 <FiSave
                   className={`h-4 w-4 ${saving ? "animate-pulse" : ""}`}
@@ -257,18 +257,18 @@ const AdminConfigPage = () => {
           </div>
 
           {/* Status Bar */}
-          <div className="mt-5 flex flex-col items-start justify-between gap-3 border-t border-gray-100 pt-4 sm:flex-row sm:items-center">
+          <div className="mt-5 flex flex-col items-start justify-between gap-3 border-t border-border-subtle pt-4 sm:flex-row sm:items-center">
             <div className="flex items-center gap-2">
               <div
                 className={`h-3 w-3 rounded-full ${
                   loading || saving
-                    ? "animate-pulse bg-blue-500"
+                    ? "animate-pulse bg-accent-bg"
                     : dirty
-                      ? "bg-yellow-500"
-                      : "bg-green-500"
+                      ? "bg-warning-bg"
+                      : "bg-success-bg"
                 }`}
               ></div>
-              <span className="text-sm font-medium text-gray-700">
+              <span className="text-sm font-medium text-fg">
                 {loading || saving
                   ? "Procesando..."
                   : dirty
@@ -281,8 +281,8 @@ const AdminConfigPage = () => {
               <div
                 className={`flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium ${
                   message.type === "error"
-                    ? "bg-red-100 text-red-700"
-                    : "bg-green-100 text-green-700"
+                    ? "bg-destructive/10 text-destructive"
+                    : "bg-success/10 text-success"
                 }`}
               >
                 {message.type === "error" ? (
@@ -299,13 +299,13 @@ const AdminConfigPage = () => {
         {/* Form Sections */}
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           {/* Sección de Contacto */}
-          <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-lg">
-            <div className="border-b border-gray-200 bg-gradient-to-r from-blue-50 to-indigo-50 px-6 py-4">
-              <h2 className="flex items-center gap-2 text-lg font-semibold text-gray-800">
-                <FiPhone className="text-blue-500" />
+          <div className="overflow-hidden rounded-xl border border-border-subtle bg-white shadow-lg">
+            <div className="border-b border-border-subtle bg-accent/10 px-6 py-4">
+              <h2 className="flex items-center gap-2 text-lg font-semibold text-fg">
+                <FiPhone className="text-accent" />
                 Información de Contacto
               </h2>
-              <p className="mt-1 text-sm text-gray-600">
+              <p className="mt-1 text-sm text-muted">
                 Detalles para que los clientes puedan contactarte
               </p>
             </div>
@@ -316,12 +316,12 @@ const AdminConfigPage = () => {
                   <div key={key} className="space-y-2">
                     <label
                       htmlFor={key}
-                      className="block text-sm font-medium text-gray-700"
+                      className="block text-sm font-medium text-fg"
                     >
                       {label}
                     </label>
                     <div className="relative">
-                      <div className="absolute top-1/2 left-3 -translate-y-1/2 text-gray-400">
+                      <div className="absolute top-1/2 left-3 -translate-y-1/2 text-muted">
                         <Icon className="h-4 w-4" />
                       </div>
                       <input
@@ -332,7 +332,7 @@ const AdminConfigPage = () => {
                         onChange={(e) => handleChange(key, e.target.value)}
                         placeholder={placeholder}
                         disabled={loading || saving}
-                        className="w-full rounded-lg border border-gray-300 bg-white py-3 pr-4 pl-10 transition-colors hover:bg-gray-50 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 disabled:cursor-not-allowed disabled:bg-gray-100"
+                        className="w-full rounded-lg border border-border-subtle bg-white py-3 pr-4 pl-10 transition-colors hover:bg-window focus:border-accent focus:ring-2 focus:ring-accent/30 disabled:cursor-not-allowed disabled:bg-divider"
                       />
                     </div>
                   </div>
@@ -342,13 +342,13 @@ const AdminConfigPage = () => {
           </div>
 
           {/* Sección de Redes Sociales */}
-          <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-lg">
-            <div className="border-b border-gray-200 bg-gradient-to-r from-purple-50 to-pink-50 px-6 py-4">
-              <h2 className="flex items-center gap-2 text-lg font-semibold text-gray-800">
-                <FiInstagram className="text-purple-500" />
+          <div className="overflow-hidden rounded-xl border border-border-subtle bg-white shadow-lg">
+            <div className="border-b border-border-subtle bg-accent/10 px-6 py-4">
+              <h2 className="flex items-center gap-2 text-lg font-semibold text-fg">
+                <FiInstagram className="text-accent" />
                 Redes Sociales
               </h2>
-              <p className="mt-1 text-sm text-gray-600">
+              <p className="mt-1 text-sm text-muted">
                 Enlaces a tus perfiles en redes sociales
               </p>
             </div>
@@ -359,12 +359,12 @@ const AdminConfigPage = () => {
                   <div key={key} className="space-y-2">
                     <label
                       htmlFor={key}
-                      className="block text-sm font-medium text-gray-700"
+                      className="block text-sm font-medium text-fg"
                     >
                       {label}
                     </label>
                     <div className="relative">
-                      <div className="absolute top-1/2 left-3 -translate-y-1/2 text-gray-400">
+                      <div className="absolute top-1/2 left-3 -translate-y-1/2 text-muted">
                         <Icon className="h-4 w-4" />
                       </div>
                       <input
@@ -375,7 +375,7 @@ const AdminConfigPage = () => {
                         onChange={(e) => handleChange(key, e.target.value)}
                         placeholder={placeholder}
                         disabled={loading || saving}
-                        className="w-full rounded-lg border border-gray-300 bg-white py-3 pr-4 pl-10 transition-colors hover:bg-gray-50 focus:border-purple-500 focus:ring-2 focus:ring-purple-500 disabled:cursor-not-allowed disabled:bg-gray-100"
+                        className="w-full rounded-lg border border-border-subtle bg-white py-3 pr-4 pl-10 transition-colors hover:bg-window focus:border-accent focus:ring-2 focus:ring-accent/30 disabled:cursor-not-allowed disabled:bg-divider"
                       />
                     </div>
                   </div>
@@ -386,11 +386,11 @@ const AdminConfigPage = () => {
         </div>
 
         {/* Nota informativa */}
-        <div className="mt-6 flex items-start gap-3 rounded-xl border border-blue-100 bg-gradient-to-r from-blue-50 to-indigo-50 p-4">
+        <div className="mt-6 flex items-start gap-3 rounded-xl border border-accent/25 bg-accent/10 p-4">
           <div className="mt-1">
-            <FiInfo className="h-5 w-5 text-blue-500" />
+            <FiInfo className="h-5 w-5 text-accent" />
           </div>
-          <p className="text-sm text-blue-700">
+          <p className="text-sm text-accent">
             Todos los campos son opcionales. Los cambios se aplicarán
             inmediatamente después de guardar. Las URLs deben incluir el
             protocolo (ej: https://).

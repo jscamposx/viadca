@@ -139,14 +139,14 @@ const PatchPreview = ({ patchPayload, onToggle }) => {
     ) {
       return {
         label: "Precio",
-        color: "bg-emerald-100 text-emerald-700 border-emerald-200",
+        color: "bg-success/10 text-success border-success/25",
         icon: FiDollarSign,
       };
     }
     if (fieldName === "personas") {
       return {
         label: "Capacidad",
-        color: "bg-cyan-100 text-cyan-700 border-cyan-200",
+        color: "bg-accent/10 text-accent border-accent/25",
         icon: FiUsers,
       };
     }
@@ -155,7 +155,7 @@ const PatchPreview = ({ patchPayload, onToggle }) => {
     ) {
       return {
         label: "Contenido",
-        color: "bg-indigo-100 text-indigo-700 border-indigo-200",
+        color: "bg-accent/10 text-accent border-accent/25",
         icon: FiImage,
       };
     }
@@ -170,27 +170,27 @@ const PatchPreview = ({ patchPayload, onToggle }) => {
     ) {
       return {
         label: "Texto",
-        color: "bg-blue-100 text-blue-700 border-blue-200",
+        color: "bg-accent/10 text-accent border-accent/25",
         icon: FiFileText,
       };
     }
     if (fieldName === "activo") {
       return {
         label: "Estado",
-        color: "bg-amber-100 text-amber-700 border-amber-200",
+        color: "bg-warning/10 text-warning border-warning/25",
         icon: FiInfo,
       };
     }
     if (fieldName === "moneda") {
       return {
         label: "Moneda",
-        color: "bg-fuchsia-100 text-fuchsia-700 border-fuchsia-200",
+        color: "bg-accent/10 text-accent border-accent/25",
         icon: FiDatabase,
       };
     }
     return {
       label: "Cambio",
-      color: "bg-gray-100 text-gray-700 border-gray-200",
+      color: "bg-divider text-fg border-border-subtle",
       icon: FiInfo,
     };
   };
@@ -203,8 +203,8 @@ const PatchPreview = ({ patchPayload, onToggle }) => {
           onClick={() => setIsVisible(!isVisible)}
           className={`flex items-center gap-2 rounded-xl border-2 px-4 py-3 text-sm font-medium shadow-lg transition-all duration-300 sm:px-5 sm:py-3 sm:text-base ${
             changeCount > 0
-              ? "animate-pulse border-orange-500 bg-orange-500 text-white hover:bg-orange-600"
-              : "border-gray-200 bg-white text-gray-600 hover:bg-gray-50"
+              ? "animate-pulse border-warning bg-warning-bg text-white hover:bg-warning-bg"
+              : "border-border-subtle bg-white text-muted hover:bg-window"
           }`}
         >
           <FiEye className="h-3 w-3 sm:h-4 sm:w-4" />
@@ -213,25 +213,25 @@ const PatchPreview = ({ patchPayload, onToggle }) => {
           </span>
           <span className="sm:hidden">{changeCount}</span>
           {changeCount > 0 && (
-            <div className="absolute -top-2 -right-2 h-3 w-3 animate-ping rounded-full bg-red-500 sm:h-4 sm:w-4"></div>
+            <div className="absolute -top-2 -right-2 h-3 w-3 animate-ping rounded-full bg-destructive-bg sm:h-4 sm:w-4"></div>
           )}
         </button>
 
         {isVisible && (
-          <div className="absolute top-full right-0 mt-3 max-h-80 w-80 max-w-[calc(100vw-3rem)] overflow-y-auto rounded-xl border border-gray-200 bg-white shadow-2xl sm:max-h-[32rem] sm:w-96">
-            <div className="flex items-center justify-between border-b border-gray-100 p-3 sm:p-4">
+          <div className="absolute top-full right-0 mt-3 max-h-80 w-80 max-w-[calc(100vw-3rem)] overflow-y-auto rounded-xl border border-border-subtle bg-white shadow-2xl sm:max-h-[32rem] sm:w-96">
+            <div className="flex items-center justify-between border-b border-border-subtle p-3 sm:p-4">
               <div className="flex items-center gap-2">
-                <FiInfo className="h-4 w-4 text-orange-500 sm:h-5 sm:w-5" />
-                <h3 className="text-sm font-semibold text-gray-900 sm:text-base">
+                <FiInfo className="h-4 w-4 text-warning sm:h-5 sm:w-5" />
+                <h3 className="text-sm font-semibold text-fg sm:text-base">
                   Campos a actualizar
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setIsVisible(false)}
-                className="rounded-lg p-1 transition-colors hover:bg-gray-100"
+                className="rounded-lg p-1 transition-colors hover:bg-divider"
               >
-                <FiX className="h-3 w-3 text-gray-500 sm:h-4 sm:w-4" />
+                <FiX className="h-3 w-3 text-muted sm:h-4 sm:w-4" />
               </button>
             </div>
 
@@ -241,10 +241,10 @@ const PatchPreview = ({ patchPayload, onToggle }) => {
                 return (
                   <div
                     key={fieldName}
-                    className="group flex flex-col gap-1 rounded-lg border border-gray-100 bg-gradient-to-br from-white via-gray-50 to-white p-2 transition-all duration-300 hover:shadow-md"
+                    className="group flex flex-col gap-1 rounded-lg border border-border-subtle bg-gradient-to-br from-white via-gray-50 to-white p-2 transition-all duration-300 hover:shadow-md"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="flex items-center gap-1 text-[11px] font-semibold tracking-wide text-gray-700 sm:text-xs">
+                      <span className="flex items-center gap-1 text-[11px] font-semibold tracking-wide text-fg sm:text-xs">
                         {getFieldLabel(fieldName)}
                         <span
                           className={`inline-flex items-center gap-1 rounded-full border px-2 py-[2px] text-[10px] font-medium ${meta.color}`}
@@ -253,9 +253,9 @@ const PatchPreview = ({ patchPayload, onToggle }) => {
                           {meta.label}
                         </span>
                       </span>
-                      <span className="h-2 w-2 rounded-full bg-orange-400 transition-transform group-hover:scale-125"></span>
+                      <span className="h-2 w-2 rounded-full bg-warning/10 transition-transform group-hover:scale-125"></span>
                     </div>
-                    <div className="rounded-md border border-gray-100 bg-gray-50/70 px-2 py-1.5 text-[11px] font-medium break-words text-gray-600 group-hover:border-orange-200/70 group-hover:bg-orange-50/60 sm:text-xs">
+                    <div className="group-hover:border-warning/25/70 group-hover:bg-warning/10/60 rounded-md border border-border-subtle bg-window/70 px-2 py-1.5 text-[11px] font-medium break-words text-muted sm:text-xs">
                       {displayValue}
                     </div>
                   </div>
@@ -264,8 +264,8 @@ const PatchPreview = ({ patchPayload, onToggle }) => {
             </div>
 
             {changeCount > 0 && (
-              <div className="border-t border-orange-100/80 bg-gradient-to-r from-orange-50 via-amber-50 to-orange-50 p-3 sm:p-3">
-                <p className="flex items-center gap-1 text-[11px] font-medium text-orange-700 sm:text-xs">
+              <div className="border-warning/25/80 border-t bg-warning/10 p-3 sm:p-3">
+                <p className="flex items-center gap-1 text-[11px] font-medium text-warning sm:text-xs">
                   <FiInfo className="h-3 w-3" />
                   {changeCount} campo{changeCount !== 1 ? "s" : ""} con cambios
                   reales listo{changeCount !== 1 ? "s" : ""} para enviar

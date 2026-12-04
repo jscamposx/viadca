@@ -213,7 +213,7 @@ export default function FaqPage() {
           {/* Sidebar índice */}
           <aside className="hidden lg:col-span-1 lg:block">
             <nav aria-label="Índice FAQs" className="sticky top-28 space-y-4">
-              <h2 className="text-sm font-semibold tracking-wide text-slate-600 uppercase">
+              <h2 className="text-sm font-semibold tracking-wide text-muted uppercase">
                 Categorías
               </h2>
               <ul className="space-y-2 text-sm">
@@ -221,7 +221,7 @@ export default function FaqPage() {
                   <li key={item.id}>
                     <a
                       href={`#${item.id}`}
-                      className="block rounded-md px-3 py-2 text-slate-700 transition hover:bg-slate-50 hover:text-blue-600 focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:outline-none"
+                      className="block rounded-md px-3 py-2 text-fg transition hover:bg-window hover:text-accent focus-visible:ring-2 focus-visible:ring-accent/30 focus-visible:outline-none"
                     >
                       {item.title}
                     </a>
@@ -235,13 +235,13 @@ export default function FaqPage() {
           <div className="space-y-16 lg:col-span-3">
             <header className="max-w-3xl space-y-6 lg:mt-8">
               <AnimatedSection animation="fadeInUp">
-                <p className="text-sm font-semibold tracking-wide text-blue-600 uppercase">
+                <p className="text-sm font-semibold tracking-wide text-accent uppercase">
                   Centro de Ayuda
                 </p>
-                <h1 className="text-4xl leading-tight font-bold text-slate-800 sm:text-5xl">
+                <h1 className="text-4xl leading-tight font-bold text-fg sm:text-5xl">
                   Preguntas Frecuentes
                 </h1>
-                <p className="text-lg text-slate-600">
+                <p className="text-lg text-muted">
                   Encuentra respuestas claras sobre cómo planificamos,
                   personalizamos y protegemos tu viaje. Información fiable,
                   actualizada y optimizada para ayudarte rápido.
@@ -256,7 +256,7 @@ export default function FaqPage() {
                   <a
                     key={item.id}
                     href={`#${item.id}`}
-                    className="shrink-0 rounded-full bg-slate-50 px-3 py-1.5 text-sm text-slate-700 ring-1 ring-slate-200 hover:bg-blue-50 hover:text-blue-700 hover:ring-blue-200"
+                    className="shrink-0 rounded-full bg-window px-3 py-1.5 text-sm text-fg ring-1 ring-border-subtle hover:bg-accent/10 hover:text-accent hover:ring-accent/30"
                   >
                     {item.title}
                   </a>
@@ -278,13 +278,13 @@ export default function FaqPage() {
         <FaqSchema items={allFaqItems} />
 
         {/* --- CTA DE CONTACTO: DISEÑO LIMPIO Y ABIERTO --- */}
-        <section className="mx-auto mt-24 max-w-7xl border-t border-slate-100 pt-12">
+        <section className="mx-auto mt-24 max-w-7xl border-t border-border-subtle pt-12">
           <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center lg:gap-12">
             <div className="max-w-2xl space-y-5">
-              <h2 className="text-3xl leading-tight font-bold text-slate-900">
+              <h2 className="text-3xl leading-tight font-bold text-fg">
                 ¿Aún necesitas ayuda?
               </h2>
-              <p className="text-base leading-relaxed text-slate-600 sm:text-lg">
+              <p className="text-base leading-relaxed text-muted sm:text-lg">
                 Escríbenos y un asesor te responderá personalmente para
                 planificar tu viaje o aclarar cualquier duda que no encontraste
                 arriba.
@@ -292,16 +292,16 @@ export default function FaqPage() {
 
               {/* Badges simples y elegantes */}
               <ul className="flex flex-wrap gap-3">
-                <li className="inline-flex items-center gap-2 rounded-full border border-slate-100 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700">
-                  <span className="h-1.5 w-1.5 rounded-full bg-blue-500" />
+                <li className="inline-flex items-center gap-2 rounded-full border border-border-subtle bg-window px-3 py-1.5 text-xs font-medium text-fg">
+                  <span className="h-1.5 w-1.5 rounded-full bg-accent-bg" />
                   Asesoría personalizada
                 </li>
-                <li className="inline-flex items-center gap-2 rounded-full border border-slate-100 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700">
-                  <span className="h-1.5 w-1.5 rounded-full bg-rose-500" />
+                <li className="inline-flex items-center gap-2 rounded-full border border-border-subtle bg-window px-3 py-1.5 text-xs font-medium text-fg">
+                  <span className="h-1.5 w-1.5 rounded-full bg-destructive-bg" />
                   Respuestas rápidas
                 </li>
-                <li className="inline-flex items-center gap-2 rounded-full border border-slate-100 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-700">
-                  <span className="h-1.5 w-1.5 rounded-full bg-indigo-500" />
+                <li className="inline-flex items-center gap-2 rounded-full border border-border-subtle bg-window px-3 py-1.5 text-xs font-medium text-fg">
+                  <span className="h-1.5 w-1.5 rounded-full bg-accent-bg" />
                   Experiencia en viajes
                 </li>
               </ul>
@@ -311,7 +311,7 @@ export default function FaqPage() {
               <button
                 type="button"
                 onClick={() => openWhatsApp(whatsappMsg)}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3.5 font-medium text-white shadow-md shadow-blue-600/20 transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-lg hover:shadow-blue-600/30"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-accent-bg px-6 py-3.5 font-medium text-white shadow-md shadow-blue-600/20 transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent-bg hover:shadow-lg hover:shadow-blue-600/30"
               >
                 <svg
                   className="h-5 w-5"
@@ -331,10 +331,10 @@ export default function FaqPage() {
               <a
                 href={getPhoneHref()}
                 onClick={onPhoneClick}
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-6 py-3.5 font-medium text-slate-700 transition-all duration-200 hover:border-slate-300 hover:bg-slate-50"
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-border-subtle bg-white px-6 py-3.5 font-medium text-fg transition-all duration-200 hover:border-border-subtle hover:bg-window"
               >
                 <svg
-                  className="h-5 w-5 text-slate-400 group-hover:text-slate-600"
+                  className="h-5 w-5 text-muted group-hover:text-muted"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -382,11 +382,11 @@ function FaqCategorySection({ cat, onFaqClick }) {
       >
         <h2
           id={`${cat.id}-heading`}
-          className="text-2xl font-bold text-slate-800 sm:text-3xl"
+          className="text-2xl font-bold text-fg sm:text-3xl"
         >
           {cat.title}
         </h2>
-        <p className="max-w-2xl text-slate-600">{cat.description}</p>
+        <p className="max-w-2xl text-muted">{cat.description}</p>
       </AnimatedSection>
       <div className="space-y-4">
         {cat.faqs.map((f, idx) => (
@@ -398,14 +398,14 @@ function FaqCategorySection({ cat, onFaqClick }) {
             index={idx}
           >
             <details
-              className="group overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition-all duration-300 hover:border-blue-200 hover:shadow-md"
+              className="group overflow-hidden rounded-xl border border-border-subtle bg-white shadow-sm transition-all duration-300 hover:border-accent/25 hover:shadow-md"
               onToggle={(e) => e.target.open && onFaqClick(f.q)}
             >
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 select-none focus-visible:outline-none sm:px-6">
-                <h3 className="text-base font-semibold text-slate-800 transition-colors group-hover:text-blue-700 sm:text-lg">
+                <h3 className="text-base font-semibold text-fg transition-colors group-hover:text-accent sm:text-lg">
                   {f.q}
                 </h3>
-                <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-50 text-slate-500 ring-1 ring-slate-200 transition-all duration-300 group-open:rotate-180 group-hover:bg-blue-50 group-hover:text-blue-600 group-hover:ring-blue-100">
+                <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-window text-muted ring-1 ring-border-subtle transition-all duration-300 group-open:rotate-180 group-hover:bg-accent/10 group-hover:text-accent group-hover:ring-accent/30">
                   <svg
                     className="h-4 w-4"
                     fill="none"
@@ -423,7 +423,7 @@ function FaqCategorySection({ cat, onFaqClick }) {
                 </span>
               </summary>
               <div className="-mt-1 px-5 pb-5 sm:px-6">
-                <p className="border-t border-slate-100 pt-3 text-sm leading-relaxed whitespace-pre-line text-slate-600 sm:text-base">
+                <p className="border-t border-border-subtle pt-3 text-sm leading-relaxed whitespace-pre-line text-muted sm:text-base">
                   {f.a}
                 </p>
               </div>

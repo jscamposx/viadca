@@ -251,17 +251,17 @@ export default function PackageLookupPanel() {
     <div className="relative p-5 lg:p-7">
       {/* Eliminado overlay decorativo para carga inicial */}
       <div className="relative mb-6 space-y-1">
-        <h2 className="flex items-center gap-2 text-lg font-extrabold tracking-tight text-indigo-700 sm:text-xl">
-          <span className="rounded-lg bg-blue-50 p-2 text-blue-600 shadow-sm">
+        <h2 className="flex items-center gap-2 text-lg font-extrabold tracking-tight text-accent sm:text-xl">
+          <span className="rounded-lg bg-accent/10 p-2 text-accent shadow-sm">
             <FiFileText className="h-5 w-5" />
           </span>
           Cotizador de Paquetes
         </h2>
-        <p className="text-sm text-gray-600/90">
+        <p className="text-sm text-muted/90">
           Escribe el código URL del paquete o pega la URL completa y lo
           detectamos.
         </p>
-        <p className="text-xs text-gray-400">
+        <p className="text-xs text-muted">
           Ejemplo: https://www.viadca.app/paquetes/WMYv0 → código: WMYv0
         </p>
       </div>
@@ -270,19 +270,19 @@ export default function PackageLookupPanel() {
         className="mb-6 flex flex-col gap-3 sm:flex-row"
       >
         <div className="relative flex-1">
-          <FiLink className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-gray-400" />
+          <FiLink className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted" />
           <input
             type="text"
             value={codigo}
             onChange={(e) => setCodigo(e.target.value)}
             placeholder="ej: WMYv0 o aventura-en-costa-rica"
-            className="w-full rounded-xl border border-white/60 bg-white/70 py-3 pr-3 pl-9 text-sm backdrop-blur-md placeholder:text-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
+            className="w-full rounded-xl border border-white/60 bg-white/70 py-3 pr-3 pl-9 text-sm backdrop-blur-md placeholder:text-muted focus:border-accent focus:ring-2 focus:ring-accent/30"
           />
         </div>
         <button
           type="submit"
           disabled={isFetching || !codigo.trim()}
-          className="focus-ring-custom relative inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 px-5 py-3 text-sm font-semibold text-white shadow-lg transition-all hover:-translate-y-0.5 hover:from-blue-600 hover:via-indigo-500 hover:to-purple-600 hover:shadow-xl disabled:opacity-50"
+          className="focus-ring-custom relative inline-flex items-center justify-center gap-2 rounded-xl bg-accent-bg px-5 py-3 text-sm font-semibold text-white shadow-lg transition-all hover:-translate-y-0.5 hover:from-blue-600 hover:via-indigo-500 hover:to-purple-600 hover:shadow-xl disabled:opacity-50"
         >
           <FiSearch className={`h-4 w-4 ${isFetching ? "animate-spin" : ""}`} />
           Añadir
@@ -292,26 +292,26 @@ export default function PackageLookupPanel() {
           <button
             type="button"
             onClick={handleClearAll}
-            className="focus-ring-custom inline-flex items-center justify-center gap-2 rounded-xl border border-white/50 bg-gray-200/60 px-5 py-3 text-sm font-medium text-gray-800 shadow-sm backdrop-blur-md transition hover:bg-gray-300/70 hover:shadow"
+            className="focus-ring-custom inline-flex items-center justify-center gap-2 rounded-xl border border-white/50 bg-divider/60 px-5 py-3 text-sm font-medium text-fg shadow-sm backdrop-blur-md transition hover:bg-divider/70 hover:shadow"
           >
             Limpiar
           </button>
         )}
       </form>
       {error && (
-        <div className="mb-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm font-medium text-red-600">
+        <div className="mb-4 rounded-lg border border-destructive/25 bg-destructive/10 px-3 py-2 text-sm font-medium text-destructive">
           {error}
         </div>
       )}
       {!items.length && (
-        <div className="text-sm text-gray-500 italic">
+        <div className="text-sm text-muted italic">
           No hay paquetes listados todavía.
         </div>
       )}
       {items.length > 0 && (
         <div className="-mx-4 overflow-x-auto rounded-xl border border-white/50 bg-white/60 shadow-inner backdrop-blur-md sm:mx-0">
           <table className="min-w-full text-sm">
-            <thead className="text-gray-700">
+            <thead className="text-fg">
               <tr className="border-b border-white/60 bg-gradient-to-r from-white/80 to-white/50">
                 <th className="px-4 py-2 text-left font-semibold">
                   Código URL
@@ -345,7 +345,7 @@ export default function PackageLookupPanel() {
                             to={toPackage(showCodigo)}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="focus-ring-custom rounded font-medium text-blue-600 hover:underline"
+                            className="focus-ring-custom rounded font-medium text-accent hover:underline"
                             title="Abrir paquete en nueva pestaña"
                           >
                             {showCodigo}
@@ -353,14 +353,14 @@ export default function PackageLookupPanel() {
                           <button
                             onClick={() => handleCopyField(showCodigo)}
                             title="Copiar código"
-                            className="focus-ring-custom rounded-md border border-blue-600/20 bg-blue-600/10 p-1.5 text-blue-600 hover:bg-blue-600/20"
+                            className="focus-ring-custom rounded-md border border-accent/20 bg-accent-bg/10 p-1.5 text-accent hover:bg-accent-bg/20"
                           >
                             <FiLink className="h-4 w-4" />
                           </button>
                         </div>
                       ) : (
                         <span
-                          className="text-red-500"
+                          className="text-destructive"
                           title="Código no disponible"
                         >
                           (sin código)
@@ -378,7 +378,7 @@ export default function PackageLookupPanel() {
                             quality="auto"
                             format="webp"
                             crop="fill"
-                            className="h-9 w-10 rounded-md border border-gray-200 object-cover"
+                            className="h-9 w-10 rounded-md border border-border-subtle object-cover"
                           />
                         )}
                         <button
@@ -390,23 +390,23 @@ export default function PackageLookupPanel() {
                         </button>
                       </div>
                     </td>
-                    <td className="px-4 py-2 font-semibold text-gray-900">
+                    <td className="px-4 py-2 font-semibold text-fg">
                       {formatPrecio(p.precio_total, sanitizeMoneda(p.moneda))}
                     </td>
                     <td className="px-4 py-2">
                       <span
-                        className={`rounded-full border px-2 py-1 text-xs font-medium backdrop-blur-sm ${p.activo ? "border-green-200 bg-green-50/80 text-green-700" : "border-gray-200 bg-gray-100/70 text-gray-600"}`}
+                        className={`rounded-full border px-2 py-1 text-xs font-medium backdrop-blur-sm ${p.activo ? "bg-success/10/80 border-success/25 text-success" : "border-border-subtle bg-divider/70 text-muted"}`}
                       >
                         {p.activo ? "Activo" : "Inactivo"}
                       </span>
                     </td>
                     <td className="px-4 py-2 text-center">
                       <span
-                        className={`inline-block h-2.5 w-2.5 rounded-full ring-2 ring-white/40 ${p.favorito ? "bg-yellow-400" : "bg-gray-300"}`}
+                        className={`inline-block h-2.5 w-2.5 rounded-full ring-2 ring-white/40 ${p.favorito ? "bg-warning/10" : "bg-divider"}`}
                         title={p.favorito ? "Favorito" : "Normal"}
                       ></span>
                     </td>
-                    <td className="px-4 py-2 text-xs text-gray-600">
+                    <td className="px-4 py-2 text-xs text-muted">
                       {p.duracion_dias ? `${p.duracion_dias}d` : "-"}
                     </td>
                     <td className="px-4 py-2">
@@ -415,7 +415,7 @@ export default function PackageLookupPanel() {
                           onClick={() =>
                             handleExportSingle(showId, showCodigo, item.id)
                           }
-                          className="focus-ring-custom inline-flex items-center gap-1.5 rounded-lg border border-blue-600/20 bg-blue-600/10 px-3 py-2 text-xs font-medium text-blue-700 shadow-sm backdrop-blur-sm transition hover:bg-blue-600/20"
+                          className="focus-ring-custom inline-flex items-center gap-1.5 rounded-lg border border-accent/20 bg-accent-bg/10 px-3 py-2 text-xs font-medium text-accent shadow-sm backdrop-blur-sm transition hover:bg-accent-bg/20"
                           title="Cotizar (Excel)"
                         >
                           <FiDownload className="h-4 w-4" />
@@ -423,7 +423,7 @@ export default function PackageLookupPanel() {
                         </button>
                         <button
                           onClick={() => handleRemove(item.id)}
-                          className="focus-ring-custom rounded-lg border border-red-600/20 bg-red-600/10 p-2 text-red-600 backdrop-blur-sm transition hover:bg-red-600/20"
+                          className="focus-ring-custom rounded-lg border border-destructive/20 bg-destructive-bg/10 p-2 text-destructive backdrop-blur-sm transition hover:bg-destructive-bg/20"
                           title="Quitar"
                         >
                           <FiTrash2 className="h-4 w-4" />

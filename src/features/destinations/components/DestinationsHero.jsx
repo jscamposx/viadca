@@ -56,7 +56,7 @@ const DestinationsHero = () => {
             <span className="mb-2 block text-white drop-shadow-2xl sm:mb-3">
               Descubre tu próximo
             </span>
-            <span className="block bg-gradient-to-r from-blue-400 via-cyan-300 to-blue-400 bg-clip-text text-transparent drop-shadow-2xl">
+            <span className="block text-accent-on-image drop-shadow-2xl">
               destino soñado
             </span>
           </h1>
@@ -72,7 +72,7 @@ const DestinationsHero = () => {
       {/* Mensaje de error del video */}
       {videoError && (
         <div className="absolute top-4 right-4 z-20 sm:top-6 sm:right-6">
-          <span className="rounded-lg bg-red-600/90 px-3 py-2 text-xs font-medium text-white shadow-lg backdrop-blur-sm sm:px-4 sm:text-sm">
+          <span className="rounded-lg bg-destructive-bg/90 px-3 py-2 text-xs font-medium text-white shadow-lg backdrop-blur-sm sm:px-4 sm:text-sm">
             Video no disponible
           </span>
         </div>

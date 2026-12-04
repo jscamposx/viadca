@@ -63,7 +63,7 @@ const EmptyState = ({
   title = "Sin imágenes",
   description = "Las imágenes de este destino se cargarán próximamente",
 }) => (
-  <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-gradient-to-br from-slate-100 via-slate-200 to-slate-300">
+  <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-window">
     <div className="absolute inset-0 opacity-10">
       <div className="absolute top-4 left-4 h-16 w-16 rounded-full bg-white sm:top-10 sm:left-10 sm:h-32 sm:w-32"></div>
       <div className="absolute right-4 bottom-4 h-12 w-12 rounded-full bg-white sm:right-10 sm:bottom-10 sm:h-24 sm:w-24"></div>
@@ -71,13 +71,13 @@ const EmptyState = ({
     </div>
 
     <div className="z-10 px-4 text-center">
-      <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-2xl bg-slate-300 sm:mb-4 sm:h-20 sm:w-20">
-        <FiCamera className="h-8 w-8 text-slate-500 sm:h-10 sm:w-10" />
+      <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-2xl bg-divider sm:mb-4 sm:h-20 sm:w-20">
+        <FiCamera className="h-8 w-8 text-muted sm:h-10 sm:w-10" />
       </div>
-      <h3 className="mb-2 text-lg font-bold text-slate-600 sm:text-xl lg:text-2xl">
+      <h3 className="mb-2 text-lg font-bold text-muted sm:text-xl lg:text-2xl">
         {title}
       </h3>
-      <p className="mx-auto max-w-xs text-sm text-slate-500 sm:text-base">
+      <p className="mx-auto max-w-xs text-sm text-muted sm:text-base">
         {description}
       </p>
     </div>
@@ -194,10 +194,10 @@ const ImageCarousel = ({
   return (
     <div className={`group relative h-full w-full ${snapWrapper}`}>
       {showLoadingOverlay && isLoading && (
-        <div className="absolute inset-0 z-30 flex items-center justify-center bg-slate-200">
+        <div className="absolute inset-0 z-30 flex items-center justify-center bg-divider">
           <div className="flex flex-col items-center space-y-2 px-4 sm:flex-row sm:space-y-0 sm:space-x-3">
-            <div className="h-6 w-6 animate-spin rounded-full border-2 border-blue-500 border-t-transparent sm:h-8 sm:w-8 sm:border-3"></div>
-            <span className="text-center text-sm font-medium text-slate-600 sm:text-base">
+            <div className="h-6 w-6 animate-spin rounded-full border-2 border-accent border-t-transparent sm:h-8 sm:w-8 sm:border-3"></div>
+            <span className="text-center text-sm font-medium text-muted sm:text-base">
               Cargando imágenes...
             </span>
           </div>

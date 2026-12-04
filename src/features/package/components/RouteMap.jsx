@@ -192,11 +192,11 @@ const RouteMap = ({ paquete }) => {
     return (
       <div className="flex h-full items-center justify-center">
         <div className="p-6 text-center">
-          <FiMapPin className="mx-auto mb-4 h-12 w-12 text-gray-400" />
-          <h4 className="mb-2 text-lg font-medium text-gray-700">
+          <FiMapPin className="mx-auto mb-4 h-12 w-12 text-muted" />
+          <h4 className="mb-2 text-lg font-medium text-fg">
             Mapa no disponible
           </h4>
-          <p className="text-gray-500">
+          <p className="text-muted">
             Este paquete aún no tiene coordenadas geográficas configuradas.
           </p>
         </div>
@@ -325,22 +325,20 @@ const RouteMap = ({ paquete }) => {
               <Popup>
                 <div className="p-2 text-center">
                   <div className="mb-3 flex items-center gap-2">
-                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-r from-blue-500 to-purple-500">
+                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-accent-bg">
                       <span className="text-sm font-bold text-white">
                         {index + 1}
                       </span>
                     </div>
-                    <h3 className="font-bold text-gray-800">
-                      Destino {index + 1}
-                    </h3>
+                    <h3 className="font-bold text-fg">Destino {index + 1}</h3>
                   </div>
 
-                  <p className="mb-2 text-base font-medium text-blue-600">
+                  <p className="mb-2 text-base font-medium text-accent">
                     {dest.label}
                   </p>
 
                   {dest.descripcion && (
-                    <p className="text-sm leading-relaxed text-gray-600">
+                    <p className="text-sm leading-relaxed text-muted">
                       {dest.descripcion}
                     </p>
                   )}
@@ -371,7 +369,7 @@ const RouteMap = ({ paquete }) => {
             title="Abrir en Google Maps"
           >
             <FiExternalLink
-              className="h-5 w-5 text-green-600 group-hover:text-green-700"
+              className="h-5 w-5 text-success group-hover:text-success"
               aria-hidden="true"
             />
           </button>
@@ -384,7 +382,7 @@ const RouteMap = ({ paquete }) => {
           aria-label="Actualizar mapa"
           title="Actualizar mapa"
         >
-          <FiRefreshCw className="h-5 w-5 text-blue-600" aria-hidden="true" />
+          <FiRefreshCw className="h-5 w-5 text-accent" aria-hidden="true" />
         </button>
       </div>
     </div>

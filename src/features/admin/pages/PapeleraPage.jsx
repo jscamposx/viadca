@@ -176,7 +176,7 @@ const PapeleraPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 p-2 sm:p-4 lg:p-6">
+    <div className="min-h-screen bg-window p-2 sm:p-4 lg:p-6">
       <div className="mx-auto max-w-7xl">
         <AdminHeaderCard
           title="Papelera de Reciclaje"
@@ -190,7 +190,7 @@ const PapeleraPage = () => {
               <button
                 onClick={() => loadDeletedData(true)}
                 disabled={isLoading}
-                className={`group relative flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold whitespace-nowrap transition-all sm:text-base ${isLoading ? "border border-gray-200 bg-gray-100 text-gray-400" : "border border-white/60 bg-white/70 text-gray-700 shadow-sm hover:bg-white/90 hover:shadow"}`}
+                className={`group relative flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold whitespace-nowrap transition-all sm:text-base ${isLoading ? "border border-border-subtle bg-divider text-muted" : "border border-white/60 bg-white/70 text-fg shadow-sm hover:bg-white/90 hover:shadow"}`}
               >
                 <FiRefreshCw
                   className={`h-4 w-4 sm:h-5 sm:w-5 ${isLoading ? "animate-spin" : "transition-transform duration-700 group-hover:rotate-180"}`}
@@ -200,7 +200,7 @@ const PapeleraPage = () => {
               {!safeStats.isEmpty && (
                 <button
                   onClick={() => openConfirmDialog("emptyTrash")}
-                  className="group relative flex transform items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 to-red-600 px-5 py-3 text-sm font-semibold whitespace-nowrap text-white shadow-md transition-all duration-300 ease-in-out hover:-translate-y-0.5 hover:from-orange-600 hover:to-red-700 hover:shadow-lg sm:text-base"
+                  className="group relative flex transform items-center justify-center gap-2 rounded-xl bg-warning-bg px-5 py-3 text-sm font-semibold whitespace-nowrap text-white shadow-md transition-all duration-300 ease-in-out hover:-translate-y-0.5 hover:from-orange-600 hover:to-red-700 hover:shadow-lg sm:text-base"
                 >
                   <FiTrash2 className="h-4 w-4 sm:h-5 sm:w-5" />
                   <span>Vaciar papelera</span>
@@ -216,11 +216,11 @@ const PapeleraPage = () => {
             <div className="flex flex-col gap-4">
               <div className="relative">
                 <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4">
-                  <FiSearch className="text-purple-400" />
+                  <FiSearch className="text-accent" />
                 </div>
                 <input
                   placeholder="Buscar por nombre..."
-                  className="w-full rounded-xl border border-purple-200 bg-purple-50/50 py-3 pr-4 pl-10 text-sm font-medium focus:border-purple-500 focus:ring-2 focus:ring-purple-500"
+                  className="bg-accent/10/50 w-full rounded-xl border border-accent/25 py-3 pr-4 pl-10 text-sm font-medium focus:border-accent focus:ring-2 focus:ring-accent/30"
                   value={searchTerm}
                   onChange={(e) => {
                     setSearchTerm(e.target.value);
@@ -242,7 +242,7 @@ const PapeleraPage = () => {
                       setTypeFilter(btn.key);
                       setCurrentPage(1);
                     }}
-                    className={`rounded-lg px-3 py-2 text-xs font-medium transition ${typeFilter === btn.key ? "bg-gradient-to-r from-purple-500 to-indigo-600 text-white shadow" : "border border-gray-200 bg-white text-gray-600 hover:bg-gray-50"}`}
+                    className={`rounded-lg px-3 py-2 text-xs font-medium transition ${typeFilter === btn.key ? "bg-accent-bg text-white shadow" : "border border-border-subtle bg-white text-muted hover:bg-window"}`}
                   >
                     {btn.label}
                   </button>
@@ -250,7 +250,7 @@ const PapeleraPage = () => {
                 <div className="ml-auto flex gap-2">
                   <button
                     onClick={() => toggleSort("eliminadoEn")}
-                    className={`rounded-lg border px-3 py-2 text-xs font-medium ${sortConfig.key === "eliminadoEn" ? "border-purple-600 bg-purple-600 text-white" : "border-gray-200 bg-white text-gray-600 hover:bg-gray-50"}`}
+                    className={`rounded-lg border px-3 py-2 text-xs font-medium ${sortConfig.key === "eliminadoEn" ? "border-accent bg-accent-bg text-white" : "border-border-subtle bg-white text-muted hover:bg-window"}`}
                   >
                     Fecha{" "}
                     {sortConfig.key === "eliminadoEn"
@@ -261,7 +261,7 @@ const PapeleraPage = () => {
                   </button>
                   <button
                     onClick={() => toggleSort("name")}
-                    className={`rounded-lg border px-3 py-2 text-xs font-medium ${sortConfig.key === "name" ? "border-purple-600 bg-purple-600 text-white" : "border-gray-200 bg-white text-gray-600 hover:bg-gray-50"}`}
+                    className={`rounded-lg border px-3 py-2 text-xs font-medium ${sortConfig.key === "name" ? "border-accent bg-accent-bg text-white" : "border-border-subtle bg-white text-muted hover:bg-window"}`}
                   >
                     Nombre{" "}
                     {sortConfig.key === "name"
@@ -282,26 +282,26 @@ const PapeleraPage = () => {
             {Array.from({ length: ITEMS_PER_PAGE }).map((_, i) => (
               <div
                 key={i}
-                className="min-h-[220px] animate-pulse rounded-2xl border border-gray-200 bg-white p-4 shadow-sm sm:p-5"
+                className="min-h-[220px] animate-pulse rounded-2xl border border-border-subtle bg-white p-4 shadow-sm sm:p-5"
               />
             ))}
           </div>
         ) : totalItems === 0 ? (
-          <div className="rounded-2xl border border-gray-200 bg-gradient-to-br from-white via-gray-50 to-white p-8 text-center shadow-xl">
+          <div className="rounded-2xl border border-border-subtle bg-gradient-to-br from-white via-gray-50 to-white p-8 text-center shadow-xl">
             <div className="mx-auto max-w-md">
-              <div className="relative mb-5 inline-flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-blue-100 to-indigo-100 text-blue-500">
+              <div className="relative mb-5 inline-flex h-20 w-20 items-center justify-center rounded-full bg-accent/10 text-accent">
                 <FiTrash2 className="h-10 w-10" />
-                <div className="absolute inset-0 animate-ping rounded-full bg-gradient-to-br from-blue-500/20 to-indigo-500/20" />
+                <div className="absolute inset-0 animate-ping rounded-full bg-accent-bg" />
               </div>
-              <h3 className="mb-3 text-2xl font-bold text-indigo-700">
+              <h3 className="mb-3 text-2xl font-bold text-accent">
                 ¡Papelera vacía!
               </h3>
-              <p className="mb-6 text-sm text-gray-600 sm:text-base">
+              <p className="mb-6 text-sm text-muted sm:text-base">
                 No hay elementos en la papelera.
               </p>
               <Link
                 to={ROUTES.admin}
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-700 px-6 py-3 font-semibold text-white shadow-lg transition-transform hover:-translate-y-0.5 hover:from-blue-700 hover:to-indigo-800"
+                className="inline-flex items-center gap-2 rounded-xl bg-accent-bg px-6 py-3 font-semibold text-white shadow-lg transition-transform hover:-translate-y-0.5 hover:from-blue-700 hover:to-indigo-800"
               >
                 <FiHome className="h-4 w-4" /> Dashboard
               </Link>
@@ -315,7 +315,7 @@ const PapeleraPage = () => {
                   {Array.from({ length: ITEMS_PER_PAGE }).map((_, i) => (
                     <div
                       key={i}
-                      className="min-h-[220px] animate-pulse rounded-2xl border border-gray-200 bg-white p-4 shadow-sm sm:p-5"
+                      className="min-h-[220px] animate-pulse rounded-2xl border border-border-subtle bg-white p-4 shadow-sm sm:p-5"
                     />
                   ))}
                 </div>

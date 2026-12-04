@@ -28,7 +28,7 @@ export default function AdminHeaderCard({
         "mb-4 rounded-2xl transition-colors sm:mb-6",
         "glass-panel glass-border-gradient p-4 shadow-lg sm:p-5",
         !persistentGlass
-          ? "lg:border lg:border-gray-100 lg:bg-white lg:shadow-md"
+          ? "lg:border lg:border-border-subtle lg:bg-white lg:shadow-md"
           : "",
         className || "",
       ]
@@ -39,18 +39,18 @@ export default function AdminHeaderCard({
         <div className="min-w-0 flex-1 space-y-2 text-center sm:text-left">
           <div className="flex items-center justify-center gap-3 sm:justify-start">
             {Icon && (
-              <span className="rounded-xl bg-blue-50 p-2 text-blue-600 shadow-sm">
+              <span className="rounded-xl bg-accent/10 p-2 text-accent shadow-sm">
                 <Icon className="h-5 w-5" />
               </span>
             )}
-            <h1 className="text-2xl leading-tight font-extrabold tracking-tight text-indigo-700 sm:text-3xl lg:text-3xl">
+            <h1 className="text-2xl leading-tight font-extrabold tracking-tight text-accent sm:text-3xl lg:text-3xl">
               {title}
             </h1>
           </div>
           {loading ? (
             <div className="mx-auto mt-1 h-4 w-60 max-w-full animate-pulse rounded bg-white/50 sm:mx-0" />
           ) : description ? (
-            <p className="mx-auto max-w-2xl text-sm text-gray-600/90 sm:mx-0 sm:text-base">
+            <p className="mx-auto max-w-2xl text-sm text-muted/90 sm:mx-0 sm:text-base">
               {description}
             </p>
           ) : null}

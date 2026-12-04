@@ -38,6 +38,10 @@
   --vd-accent-bg-hover: #094386;
   --vd-accent-fg: #ffffff;
 
+  /* Acento para texto SOBRE una foto. No depende del tema: la imagen manda,
+     y el azul de marca (#0b4fa3) sobre una foto oscura no se lee. */
+  --vd-accent-on-image: #7ab4ea;
+
   /* -- Semánticos -- */
   --vd-destructive: #c01c28;
   --vd-destructive-bg: #c01c28;
@@ -115,6 +119,7 @@
   --color-accent-bg: var(--vd-accent-bg);
   --color-accent-bg-hover: var(--vd-accent-bg-hover);
   --color-accent-fg: var(--vd-accent-fg);
+  --color-accent-on-image: var(--vd-accent-on-image);
 
   --color-destructive: var(--vd-destructive);
   --color-destructive-bg: var(--vd-destructive-bg);

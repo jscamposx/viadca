@@ -15,26 +15,26 @@ const MayoristaCard = ({ mayorista }) => {
   const getTipoColor = (tipo) => {
     switch (tipo.toLowerCase()) {
       case "circuito":
-        return "bg-blue-100 text-blue-800 border-blue-200";
+        return "bg-accent/10 text-accent border-accent/25";
       case "crucero":
-        return "bg-indigo-100 text-indigo-800 border-indigo-200";
+        return "bg-accent/10 text-accent border-accent/25";
       default:
-        return "bg-gray-100 text-gray-800 border-gray-200";
+        return "bg-divider text-fg border-border-subtle";
     }
   };
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-4 transition-all duration-300 hover:border-slate-300 hover:shadow-md sm:p-6">
+    <div className="rounded-xl border border-border-subtle bg-white p-4 transition-all duration-300 hover:border-border-subtle hover:shadow-md sm:p-6">
       <div className="mb-3 flex items-start justify-between">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-slate-100 to-slate-200">
-            <FiUsers className="h-5 w-5 text-slate-600" />
+          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-window">
+            <FiUsers className="h-5 w-5 text-muted" />
           </div>
           <div>
-            <h3 className="text-lg font-semibold text-slate-900">
+            <h3 className="text-lg font-semibold text-fg">
               {mayorista.nombre}
             </h3>
-            <p className="text-sm text-slate-500">Clave: {mayorista.clave}</p>
+            <p className="text-sm text-muted">Clave: {mayorista.clave}</p>
           </div>
         </div>
       </div>
@@ -59,10 +59,8 @@ const MayoristasInfo = ({ mayoristas = [] }) => {
   return (
     <div className="space-y-4">
       <div className="space-y-2 text-center">
-        <h3 className="text-xl font-bold text-slate-900">
-          Operadores turísticos
-        </h3>
-        <p className="text-slate-600">
+        <h3 className="text-xl font-bold text-fg">Operadores turísticos</h3>
+        <p className="text-muted">
           Mayoristas certificados que operan este paquete
         </p>
       </div>
@@ -73,11 +71,11 @@ const MayoristasInfo = ({ mayoristas = [] }) => {
         ))}
       </div>
 
-      <div className="rounded-xl border border-blue-200 bg-blue-50 p-4">
+      <div className="rounded-xl border border-accent/25 bg-accent/10 p-4">
         <div className="flex items-start gap-3">
-          <div className="mt-1 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-blue-100">
+          <div className="mt-1 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-accent/10">
             <svg
-              className="h-4 w-4 text-blue-600"
+              className="h-4 w-4 text-accent"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -91,10 +89,10 @@ const MayoristasInfo = ({ mayoristas = [] }) => {
             </svg>
           </div>
           <div>
-            <h4 className="mb-1 font-semibold text-blue-900">
+            <h4 className="mb-1 font-semibold text-accent">
               ✓ Operadores certificados
             </h4>
-            <p className="text-sm leading-relaxed text-blue-800">
+            <p className="text-sm leading-relaxed text-accent">
               Todos nuestros mayoristas están certificados y cuentan con los
               permisos necesarios para operar viajes turísticos de forma segura
               y legal.

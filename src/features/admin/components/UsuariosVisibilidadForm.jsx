@@ -126,8 +126,8 @@ const UsuariosVisibilidadForm = ({ formData, onFormChange }) => {
       {/* Selector de Tipo de Acceso - 3 opciones */}
       <div>
         <div className="mb-4 flex items-center gap-2">
-          <FiPackage className="h-5 w-5 text-indigo-600" />
-          <h3 className="text-lg font-bold text-slate-900">Tipo de Acceso</h3>
+          <FiPackage className="h-5 w-5 text-accent" />
+          <h3 className="text-lg font-bold text-fg">Tipo de Acceso</h3>
         </div>
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
@@ -137,44 +137,42 @@ const UsuariosVisibilidadForm = ({ formData, onFormChange }) => {
             onClick={() => handleTipoAccesoChange("publico")}
             className={`relative rounded-xl border-2 p-4 text-left transition-all duration-300 sm:p-5 ${
               tipoAcceso === "publico"
-                ? "scale-[1.02] border-green-500 bg-gradient-to-br from-green-50 to-emerald-50 shadow-lg"
-                : "border-slate-200 bg-white hover:border-green-300 hover:shadow-md"
+                ? "scale-[1.02] border-success bg-success/10 shadow-lg"
+                : "border-border-subtle bg-white hover:border-success/25 hover:shadow-md"
             }`}
           >
             {tipoAcceso === "publico" && (
-              <div className="absolute -top-2 -right-2 rounded-full bg-green-500 p-1.5 text-white shadow-lg">
+              <div className="absolute -top-2 -right-2 rounded-full bg-success-bg p-1.5 text-white shadow-lg">
                 <FiCheck className="h-4 w-4" />
               </div>
             )}
 
             <div className="flex flex-col gap-3">
               <div
-                className={`w-fit rounded-xl p-3 ${tipoAcceso === "publico" ? "bg-green-500" : "bg-green-100"}`}
+                className={`w-fit rounded-xl p-3 ${tipoAcceso === "publico" ? "bg-success-bg" : "bg-success/10"}`}
               >
                 <FiGlobe
-                  className={`h-6 w-6 ${tipoAcceso === "publico" ? "text-white" : "text-green-600"}`}
+                  className={`h-6 w-6 ${tipoAcceso === "publico" ? "text-white" : "text-success"}`}
                 />
               </div>
 
               <div>
-                <h4 className="mb-1 text-base font-bold text-slate-900">
-                  Público
-                </h4>
-                <p className="mb-2 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                <h4 className="mb-1 text-base font-bold text-fg">Público</h4>
+                <p className="mb-2 text-xs leading-relaxed text-muted sm:text-sm">
                   Visible para todos en el listado público
                 </p>
 
                 <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-xs text-slate-500">
-                    <FiCheck className="h-3 w-3 text-green-600" />
+                  <div className="flex items-center gap-2 text-xs text-muted">
+                    <FiCheck className="h-3 w-3 text-success" />
                     <span>Aparece en /paquetes</span>
                   </div>
-                  <div className="flex items-center gap-2 text-xs text-slate-500">
-                    <FiCheck className="h-3 w-3 text-green-600" />
+                  <div className="flex items-center gap-2 text-xs text-muted">
+                    <FiCheck className="h-3 w-3 text-success" />
                     <span>No requiere login</span>
                   </div>
-                  <div className="flex items-center gap-2 text-xs text-slate-500">
-                    <FiCheck className="h-3 w-3 text-green-600" />
+                  <div className="flex items-center gap-2 text-xs text-muted">
+                    <FiCheck className="h-3 w-3 text-success" />
                     <span>Accesible por URL directa</span>
                   </div>
                 </div>
@@ -188,44 +186,42 @@ const UsuariosVisibilidadForm = ({ formData, onFormChange }) => {
             onClick={() => handleTipoAccesoChange("privado")}
             className={`relative rounded-xl border-2 p-4 text-left transition-all duration-300 sm:p-5 ${
               tipoAcceso === "privado"
-                ? "scale-[1.02] border-purple-500 bg-gradient-to-br from-purple-50 to-indigo-50 shadow-lg"
-                : "border-slate-200 bg-white hover:border-purple-300 hover:shadow-md"
+                ? "scale-[1.02] border-accent bg-accent/10 shadow-lg"
+                : "border-border-subtle bg-white hover:border-accent/25 hover:shadow-md"
             }`}
           >
             {tipoAcceso === "privado" && (
-              <div className="absolute -top-2 -right-2 rounded-full bg-purple-500 p-1.5 text-white shadow-lg">
+              <div className="absolute -top-2 -right-2 rounded-full bg-accent-bg p-1.5 text-white shadow-lg">
                 <FiCheck className="h-4 w-4" />
               </div>
             )}
 
             <div className="flex flex-col gap-3">
               <div
-                className={`w-fit rounded-xl p-3 ${tipoAcceso === "privado" ? "bg-purple-500" : "bg-purple-100"}`}
+                className={`w-fit rounded-xl p-3 ${tipoAcceso === "privado" ? "bg-accent-bg" : "bg-accent/10"}`}
               >
                 <FiLock
-                  className={`h-6 w-6 ${tipoAcceso === "privado" ? "text-white" : "text-purple-600"}`}
+                  className={`h-6 w-6 ${tipoAcceso === "privado" ? "text-white" : "text-accent"}`}
                 />
               </div>
 
               <div>
-                <h4 className="mb-1 text-base font-bold text-slate-900">
-                  Privado
-                </h4>
-                <p className="mb-2 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                <h4 className="mb-1 text-base font-bold text-fg">Privado</h4>
+                <p className="mb-2 text-xs leading-relaxed text-muted sm:text-sm">
                   Solo usuarios autorizados con login
                 </p>
 
                 <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-xs text-slate-500">
-                    <FiCheck className="h-3 w-3 text-purple-600" />
+                  <div className="flex items-center gap-2 text-xs text-muted">
+                    <FiCheck className="h-3 w-3 text-accent" />
                     <span>Aparece en /mis-paquetes</span>
                   </div>
-                  <div className="flex items-center gap-2 text-xs text-slate-500">
-                    <FiCheck className="h-3 w-3 text-purple-600" />
+                  <div className="flex items-center gap-2 text-xs text-muted">
+                    <FiCheck className="h-3 w-3 text-accent" />
                     <span>Requiere autenticación</span>
                   </div>
-                  <div className="flex items-center gap-2 text-xs text-slate-500">
-                    <FiCheck className="h-3 w-3 text-purple-600" />
+                  <div className="flex items-center gap-2 text-xs text-muted">
+                    <FiCheck className="h-3 w-3 text-accent" />
                     <span>Envía notificaciones email</span>
                   </div>
                 </div>
@@ -239,44 +235,44 @@ const UsuariosVisibilidadForm = ({ formData, onFormChange }) => {
             onClick={() => handleTipoAccesoChange("link-privado")}
             className={`relative rounded-xl border-2 p-4 text-left transition-all duration-300 sm:p-5 ${
               tipoAcceso === "link-privado"
-                ? "scale-[1.02] border-blue-500 bg-gradient-to-br from-blue-50 to-cyan-50 shadow-lg"
-                : "border-slate-200 bg-white hover:border-blue-300 hover:shadow-md"
+                ? "scale-[1.02] border-accent bg-accent/10 shadow-lg"
+                : "border-border-subtle bg-white hover:border-accent/25 hover:shadow-md"
             }`}
           >
             {tipoAcceso === "link-privado" && (
-              <div className="absolute -top-2 -right-2 rounded-full bg-blue-500 p-1.5 text-white shadow-lg">
+              <div className="absolute -top-2 -right-2 rounded-full bg-accent-bg p-1.5 text-white shadow-lg">
                 <FiCheck className="h-4 w-4" />
               </div>
             )}
 
             <div className="flex flex-col gap-3">
               <div
-                className={`w-fit rounded-xl p-3 ${tipoAcceso === "link-privado" ? "bg-blue-500" : "bg-blue-100"}`}
+                className={`w-fit rounded-xl p-3 ${tipoAcceso === "link-privado" ? "bg-accent-bg" : "bg-accent/10"}`}
               >
                 <FiLink
-                  className={`h-6 w-6 ${tipoAcceso === "link-privado" ? "text-white" : "text-blue-600"}`}
+                  className={`h-6 w-6 ${tipoAcceso === "link-privado" ? "text-white" : "text-accent"}`}
                 />
               </div>
 
               <div>
-                <h4 className="mb-1 text-base font-bold text-slate-900">
+                <h4 className="mb-1 text-base font-bold text-fg">
                   Link Privado
                 </h4>
-                <p className="mb-2 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                <p className="mb-2 text-xs leading-relaxed text-muted sm:text-sm">
                   Solo accesible por URL directa
                 </p>
 
                 <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-xs text-slate-500">
-                    <FiCheck className="h-3 w-3 text-blue-600" />
+                  <div className="flex items-center gap-2 text-xs text-muted">
+                    <FiCheck className="h-3 w-3 text-accent" />
                     <span>No aparece en listados</span>
                   </div>
-                  <div className="flex items-center gap-2 text-xs text-slate-500">
-                    <FiCheck className="h-3 w-3 text-blue-600" />
+                  <div className="flex items-center gap-2 text-xs text-muted">
+                    <FiCheck className="h-3 w-3 text-accent" />
                     <span>No requiere login</span>
                   </div>
-                  <div className="flex items-center gap-2 text-xs text-slate-500">
-                    <FiCheck className="h-3 w-3 text-blue-600" />
+                  <div className="flex items-center gap-2 text-xs text-muted">
+                    <FiCheck className="h-3 w-3 text-accent" />
                     <span>Ideal para WhatsApp/Email</span>
                   </div>
                 </div>
@@ -288,24 +284,24 @@ const UsuariosVisibilidadForm = ({ formData, onFormChange }) => {
 
       {/* Selector de usuarios autorizados - Solo visible si es PRIVADO */}
       {tipoAcceso === "privado" && (
-        <div className="rounded-xl border-2 border-purple-200 bg-gradient-to-br from-purple-50 via-white to-indigo-50 p-4 shadow-lg sm:rounded-2xl sm:p-6">
+        <div className="rounded-xl border-2 border-accent/25 bg-gradient-to-br from-purple-50 via-white to-indigo-50 p-4 shadow-lg sm:rounded-2xl sm:p-6">
           {/* Header con contador */}
           <div className="mb-4 flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="rounded-lg bg-purple-500 p-2">
+              <div className="rounded-lg bg-accent-bg p-2">
                 <FiUsers className="h-5 w-5 text-white" />
               </div>
               <div>
-                <h4 className="text-base font-bold text-slate-900 sm:text-lg">
+                <h4 className="text-base font-bold text-fg sm:text-lg">
                   Seleccionar Usuarios
                 </h4>
-                <p className="text-xs text-slate-600">
+                <p className="text-xs text-muted">
                   Quiénes podrán ver este paquete
                 </p>
               </div>
             </div>
             {usuariosSeleccionados.length > 0 && (
-              <div className="rounded-full bg-purple-500 px-4 py-2 text-sm font-bold text-white shadow-md">
+              <div className="rounded-full bg-accent-bg px-4 py-2 text-sm font-bold text-white shadow-md">
                 {usuariosSeleccionados.length}
               </div>
             )}
@@ -313,13 +309,13 @@ const UsuariosVisibilidadForm = ({ formData, onFormChange }) => {
 
           {loading ? (
             <div className="flex flex-col items-center justify-center rounded-xl bg-white py-12">
-              <div className="mb-3 h-10 w-10 animate-spin rounded-full border-b-3 border-purple-600"></div>
-              <span className="text-sm font-medium text-slate-600">
+              <div className="mb-3 h-10 w-10 animate-spin rounded-full border-b-3 border-accent"></div>
+              <span className="text-sm font-medium text-muted">
                 Cargando usuarios...
               </span>
             </div>
           ) : error ? (
-            <div className="flex items-center gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-red-600">
+            <div className="flex items-center gap-3 rounded-xl border border-destructive/25 bg-destructive/10 p-4 text-destructive">
               <FiAlertCircle className="h-5 w-5 flex-shrink-0" />
               <p className="text-sm font-medium">{error}</p>
             </div>
@@ -328,19 +324,19 @@ const UsuariosVisibilidadForm = ({ formData, onFormChange }) => {
               {/* Barra de búsqueda mejorada */}
               <div className="mb-4">
                 <div className="relative">
-                  <FiSearch className="absolute top-1/2 left-4 h-5 w-5 -translate-y-1/2 transform text-purple-400" />
+                  <FiSearch className="absolute top-1/2 left-4 h-5 w-5 -translate-y-1/2 transform text-accent" />
                   <input
                     type="text"
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                     placeholder="Buscar usuarios..."
-                    className="w-full rounded-xl border-2 border-purple-200 bg-white py-3.5 pr-10 pl-12 text-sm font-medium transition-all duration-200 placeholder:text-slate-400 focus:border-purple-500 focus:ring-2 focus:ring-purple-500"
+                    className="w-full rounded-xl border-2 border-accent/25 bg-white py-3.5 pr-10 pl-12 text-sm font-medium transition-all duration-200 placeholder:text-muted focus:border-accent focus:ring-2 focus:ring-accent/30"
                   />
                   {searchTerm && (
                     <button
                       type="button"
                       onClick={() => setSearchTerm("")}
-                      className="absolute top-1/2 right-3 -translate-y-1/2 transform rounded-lg p-1 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-600"
+                      className="absolute top-1/2 right-3 -translate-y-1/2 transform rounded-lg p-1 text-muted transition-colors hover:bg-divider hover:text-muted"
                     >
                       <FiX className="h-5 w-5" />
                     </button>
@@ -353,7 +349,7 @@ const UsuariosVisibilidadForm = ({ formData, onFormChange }) => {
                 <button
                   type="button"
                   onClick={handleSelectAll}
-                  className="flex items-center justify-center gap-2 rounded-lg bg-purple-500 px-4 py-2.5 text-sm font-semibold text-white shadow-md transition-all duration-200 hover:bg-purple-600 hover:shadow-lg"
+                  className="flex items-center justify-center gap-2 rounded-lg bg-accent-bg px-4 py-2.5 text-sm font-semibold text-white shadow-md transition-all duration-200 hover:bg-accent-bg hover:shadow-lg"
                 >
                   <FiCheck className="h-4 w-4" />
                   Todos
@@ -361,7 +357,7 @@ const UsuariosVisibilidadForm = ({ formData, onFormChange }) => {
                 <button
                   type="button"
                   onClick={handleDeselectAll}
-                  className="flex items-center justify-center gap-2 rounded-lg border-2 border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition-all duration-200 hover:border-slate-300 hover:bg-slate-50"
+                  className="flex items-center justify-center gap-2 rounded-lg border-2 border-border-subtle bg-white px-4 py-2.5 text-sm font-semibold text-fg transition-all duration-200 hover:border-border-subtle hover:bg-window"
                 >
                   <FiX className="h-4 w-4" />
                   Ninguno
@@ -369,13 +365,13 @@ const UsuariosVisibilidadForm = ({ formData, onFormChange }) => {
               </div>
 
               {/* Lista de usuarios mejorada */}
-              <div className="max-h-80 overflow-y-auto rounded-xl border-2 border-purple-100 bg-white shadow-inner">
+              <div className="max-h-80 overflow-y-auto rounded-xl border-2 border-accent/25 bg-white shadow-inner">
                 {filteredUsuarios.length === 0 ? (
                   <div className="p-8 text-center">
-                    <div className="mb-3 inline-flex h-16 w-16 items-center justify-center rounded-full bg-slate-100">
-                      <FiUsers className="h-8 w-8 text-slate-400" />
+                    <div className="mb-3 inline-flex h-16 w-16 items-center justify-center rounded-full bg-divider">
+                      <FiUsers className="h-8 w-8 text-muted" />
                     </div>
-                    <p className="text-sm font-medium text-slate-600">
+                    <p className="text-sm font-medium text-muted">
                       {searchTerm
                         ? "No se encontraron usuarios"
                         : "No hay usuarios disponibles"}
@@ -383,14 +379,14 @@ const UsuariosVisibilidadForm = ({ formData, onFormChange }) => {
                     {searchTerm && (
                       <button
                         onClick={() => setSearchTerm("")}
-                        className="mt-2 text-xs font-medium text-purple-600 hover:text-purple-700"
+                        className="mt-2 text-xs font-medium text-accent hover:text-accent"
                       >
                         Limpiar búsqueda
                       </button>
                     )}
                   </div>
                 ) : (
-                  <div className="divide-y divide-slate-100">
+                  <div className="divide-y divide-divider">
                     {filteredUsuarios.map((usuario) => {
                       const isSelected = usuariosSeleccionados.includes(
                         usuario.id,
@@ -401,8 +397,8 @@ const UsuariosVisibilidadForm = ({ formData, onFormChange }) => {
                           key={usuario.id}
                           className={`flex cursor-pointer items-center gap-3 p-4 transition-all duration-200 ${
                             isSelected
-                              ? "bg-purple-50 hover:bg-purple-100"
-                              : "hover:bg-slate-50"
+                              ? "bg-accent/10 hover:bg-accent/10"
+                              : "hover:bg-window"
                           }`}
                         >
                           {/* Checkbox personalizado */}
@@ -416,8 +412,8 @@ const UsuariosVisibilidadForm = ({ formData, onFormChange }) => {
                             <div
                               className={`flex h-6 w-6 items-center justify-center rounded-lg border-2 transition-all duration-200 ${
                                 isSelected
-                                  ? "scale-110 border-purple-500 bg-purple-500"
-                                  : "border-slate-300 bg-white hover:border-purple-300"
+                                  ? "scale-110 border-accent bg-accent-bg"
+                                  : "border-border-subtle bg-white hover:border-accent/25"
                               }`}
                             >
                               {isSelected && (
@@ -429,20 +425,20 @@ const UsuariosVisibilidadForm = ({ formData, onFormChange }) => {
                           {/* Info del usuario */}
                           <div className="min-w-0 flex-1">
                             <p
-                              className={`truncate text-sm font-semibold ${isSelected ? "text-purple-900" : "text-slate-900"}`}
+                              className={`truncate text-sm font-semibold ${isSelected ? "text-accent" : "text-fg"}`}
                             >
                               {usuario.nombre_completo ||
                                 usuario.usuario ||
                                 "Sin nombre"}
                             </p>
-                            <p className="truncate text-xs text-slate-500">
+                            <p className="truncate text-xs text-muted">
                               {usuario.correo}
                             </p>
                           </div>
 
                           {/* Badge de rol */}
                           {usuario.rol && usuario.rol !== "usuario" && (
-                            <span className="rounded-full bg-blue-100 px-2.5 py-1 text-xs font-semibold tracking-wide text-blue-700 uppercase">
+                            <span className="rounded-full bg-accent/10 px-2.5 py-1 text-xs font-semibold tracking-wide text-accent uppercase">
                               {usuario.rol}
                             </span>
                           )}
@@ -458,21 +454,21 @@ const UsuariosVisibilidadForm = ({ formData, onFormChange }) => {
       )}
 
       {/* Toggle para estado del paquete - Diseño mejorado */}
-      <div className="rounded-xl border border-slate-200 bg-gradient-to-br from-slate-50 to-white p-4 shadow-sm sm:rounded-2xl sm:p-6">
+      <div className="rounded-xl border border-border-subtle bg-gradient-to-br from-slate-50 to-white p-4 shadow-sm sm:rounded-2xl sm:p-6">
         <div className="mb-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div
               className={`rounded-xl p-2.5 transition-all duration-300 ${
-                formData.activo ? "bg-green-500" : "bg-slate-300"
+                formData.activo ? "bg-success-bg" : "bg-divider"
               }`}
             >
               <FiPackage className="h-5 w-5 text-white" />
             </div>
             <div>
-              <h4 className="text-base font-bold text-slate-900 sm:text-lg">
+              <h4 className="text-base font-bold text-fg sm:text-lg">
                 Estado del Paquete
               </h4>
-              <p className="text-xs text-slate-600">
+              <p className="text-xs text-muted">
                 {formData.activo
                   ? "Visible en la plataforma"
                   : "Oculto para usuarios"}
@@ -486,8 +482,8 @@ const UsuariosVisibilidadForm = ({ formData, onFormChange }) => {
             onClick={() => handleToggleChange("activo", !formData.activo)}
             className={`relative inline-flex h-8 w-14 items-center rounded-full shadow-md transition-all duration-300 focus:ring-2 focus:ring-offset-2 focus:outline-none ${
               formData.activo
-                ? "bg-green-500 focus:ring-green-500"
-                : "bg-slate-300 focus:ring-slate-400"
+                ? "bg-success-bg focus:ring-success/30"
+                : "bg-divider focus:ring-border-subtle"
             }`}
             role="switch"
             aria-checked={formData.activo}
@@ -499,9 +495,9 @@ const UsuariosVisibilidadForm = ({ formData, onFormChange }) => {
             >
               <span className="flex h-full items-center justify-center">
                 {formData.activo ? (
-                  <FiCheck className="h-3 w-3 text-green-500" />
+                  <FiCheck className="h-3 w-3 text-success" />
                 ) : (
-                  <FiX className="h-3 w-3 text-slate-400" />
+                  <FiX className="h-3 w-3 text-muted" />
                 )}
               </span>
             </span>
@@ -512,19 +508,19 @@ const UsuariosVisibilidadForm = ({ formData, onFormChange }) => {
         <div
           className={`rounded-lg border-2 p-3 ${
             formData.activo
-              ? "border-green-200 bg-green-50"
-              : "border-slate-200 bg-slate-50"
+              ? "border-success/25 bg-success/10"
+              : "border-border-subtle bg-window"
           }`}
         >
           <div className="flex items-center gap-2">
             <div
               className={`h-2 w-2 rounded-full ${
-                formData.activo ? "animate-pulse bg-green-500" : "bg-slate-400"
+                formData.activo ? "animate-pulse bg-success-bg" : "bg-divider"
               }`}
             ></div>
             <span
               className={`text-sm font-semibold ${
-                formData.activo ? "text-green-700" : "text-slate-600"
+                formData.activo ? "text-success" : "text-muted"
               }`}
             >
               {formData.activo ? "Paquete Activo" : "Paquete Inactivo"}

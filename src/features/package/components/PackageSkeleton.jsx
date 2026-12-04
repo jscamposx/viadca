@@ -1,10 +1,10 @@
 const PackageSkeleton = () => {
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-window">
       {/* Hero placeholder (match real heights) */}
       <div className="skeleton-shimmer relative h-[100dvh] min-h-[70svh] overflow-hidden sm:min-h-[80svh] md:min-h-[100svh]">
         {/* Image area shimmer */}
-        <div className="absolute inset-0 bg-slate-200/70 motion-safe:animate-pulse" />
+        <div className="absolute inset-0 bg-divider/70 motion-safe:animate-pulse" />
         {/* Subtle overlay, no heavy gradient */}
         <div className="absolute inset-0 bg-black/10" aria-hidden="true" />
 
@@ -26,14 +26,14 @@ const PackageSkeleton = () => {
           {/* Left content (xl: 3 cols) */}
           <div className="space-y-6 sm:space-y-8 xl:col-span-3">
             {/* Info cards block */}
-            <section className="skeleton-shimmer rounded-2xl border border-slate-100 bg-white p-5 shadow sm:p-6 lg:p-8">
+            <section className="skeleton-shimmer rounded-2xl border border-border-subtle bg-white p-5 shadow sm:p-6 lg:p-8">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
                 {[...Array(6)].map((_, i) => (
                   <div key={i} className="flex items-center gap-3">
-                    <div className="h-10 w-10 rounded-xl bg-slate-200 motion-safe:animate-pulse" />
+                    <div className="h-10 w-10 rounded-xl bg-divider motion-safe:animate-pulse" />
                     <div className="flex-1 space-y-2">
-                      <div className="skeleton-shimmer h-4 w-24 rounded-md bg-slate-200" />
-                      <div className="skeleton-shimmer h-3 w-16 rounded bg-slate-100" />
+                      <div className="skeleton-shimmer h-4 w-24 rounded-md bg-divider" />
+                      <div className="skeleton-shimmer h-3 w-16 rounded bg-divider" />
                     </div>
                   </div>
                 ))}
@@ -41,15 +41,15 @@ const PackageSkeleton = () => {
             </section>
 
             {/* Itinerary / sections */}
-            <section className="rounded-2xl border border-slate-100 bg-white p-5 shadow sm:p-6 lg:p-8">
-              <div className="skeleton-shimmer mb-5 h-6 w-40 rounded-md bg-slate-200" />
+            <section className="rounded-2xl border border-border-subtle bg-white p-5 shadow sm:p-6 lg:p-8">
+              <div className="skeleton-shimmer mb-5 h-6 w-40 rounded-md bg-divider" />
               <div className="space-y-4">
                 {[...Array(4)].map((_, i) => (
                   <div key={i} className="grid grid-cols-[auto,1fr] gap-3">
-                    <div className="mt-1 h-5 w-5 rounded-full bg-slate-200 motion-safe:animate-pulse" />
+                    <div className="mt-1 h-5 w-5 rounded-full bg-divider motion-safe:animate-pulse" />
                     <div className="space-y-2">
-                      <div className="skeleton-shimmer h-4 w-1/2 rounded bg-slate-200" />
-                      <div className="skeleton-shimmer h-3 w-3/4 rounded bg-slate-100" />
+                      <div className="skeleton-shimmer h-4 w-1/2 rounded bg-divider" />
+                      <div className="skeleton-shimmer h-3 w-3/4 rounded bg-divider" />
                     </div>
                   </div>
                 ))}
@@ -57,16 +57,16 @@ const PackageSkeleton = () => {
             </section>
 
             {/* Text blocks (incluye / no incluye) */}
-            <section className="rounded-2xl border border-slate-100 bg-white p-5 shadow sm:p-6 lg:p-8">
-              <div className="skeleton-shimmer mb-4 h-6 w-36 rounded-md bg-slate-200" />
+            <section className="rounded-2xl border border-border-subtle bg-white p-5 shadow sm:p-6 lg:p-8">
+              <div className="skeleton-shimmer mb-4 h-6 w-36 rounded-md bg-divider" />
               <div className="space-y-2">
                 {[...Array(5)].map((_, i) => (
                   <div
                     key={i}
-                    className="skeleton-shimmer h-3 w-full rounded bg-slate-100"
+                    className="skeleton-shimmer h-3 w-full rounded bg-divider"
                   />
                 ))}
-                <div className="skeleton-shimmer h-3 w-2/3 rounded bg-slate-100" />
+                <div className="skeleton-shimmer h-3 w-2/3 rounded bg-divider" />
               </div>
             </section>
           </div>
@@ -74,14 +74,14 @@ const PackageSkeleton = () => {
           {/* Right aside (price/contact card) */}
           <aside className="xl:col-span-1">
             <div className="sticky top-24 space-y-6">
-              <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-lg">
-                <div className="skeleton-shimmer mb-3 h-8 w-40 rounded-md bg-slate-200" />
-                <div className="skeleton-shimmer mb-1.5 h-6 w-28 rounded bg-slate-200" />
-                <div className="skeleton-shimmer h-4 w-20 rounded bg-slate-100" />
-                <div className="mt-6 h-12 w-full rounded-xl bg-blue-200/50 motion-safe:animate-pulse" />
+              <div className="rounded-2xl border border-border-subtle bg-white p-6 shadow-lg">
+                <div className="skeleton-shimmer mb-3 h-8 w-40 rounded-md bg-divider" />
+                <div className="skeleton-shimmer mb-1.5 h-6 w-28 rounded bg-divider" />
+                <div className="skeleton-shimmer h-4 w-20 rounded bg-divider" />
+                <div className="bg-accent/10/50 mt-6 h-12 w-full rounded-xl motion-safe:animate-pulse" />
                 <div className="mt-4 grid grid-cols-2 gap-3">
-                  <div className="skeleton-shimmer h-10 rounded-lg bg-slate-100" />
-                  <div className="skeleton-shimmer h-10 rounded-lg bg-slate-100" />
+                  <div className="skeleton-shimmer h-10 rounded-lg bg-divider" />
+                  <div className="skeleton-shimmer h-10 rounded-lg bg-divider" />
                 </div>
               </div>
             </div>

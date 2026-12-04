@@ -15,13 +15,13 @@ const Footer = ({ contactInfo, contactLoading }) => {
       id="footer"
       role="contentinfo"
       aria-labelledby="footer-heading"
-      className="relative overflow-hidden bg-gradient-to-br from-slate-50 via-blue-50/30 to-orange-50/20 pt-20 pb-8 text-slate-700"
+      className="relative overflow-hidden bg-window pt-20 pb-8 text-fg"
     >
       {/* Decorative Elements */}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        <div className="absolute -top-20 -left-32 h-64 w-64 rounded-full bg-blue-200/40 blur-3xl" />
-        <div className="absolute top-1/4 -right-20 h-80 w-80 rounded-full bg-orange-200/30 blur-3xl" />
-        <div className="absolute bottom-20 left-1/3 h-48 w-48 rounded-full bg-purple-200/20 blur-2xl" />
+        <div className="bg-accent/10/40 absolute -top-20 -left-32 h-64 w-64 rounded-full blur-3xl" />
+        <div className="bg-warning/10/30 absolute top-1/4 -right-20 h-80 w-80 rounded-full blur-3xl" />
+        <div className="bg-accent/10/20 absolute bottom-20 left-1/3 h-48 w-48 rounded-full blur-2xl" />
 
         {/* Geometric patterns */}
         <div className="absolute top-10 left-10 opacity-10" aria-hidden="true">
@@ -29,7 +29,7 @@ const Footer = ({ contactInfo, contactLoading }) => {
             {Array.from({ length: 24 }).map((_, i) => (
               <div
                 key={i}
-                className="h-1 w-1 animate-pulse rounded-full bg-blue-500"
+                className="h-1 w-1 animate-pulse rounded-full bg-accent-bg"
                 style={{ animationDelay: `${i * 0.1}s` }}
               />
             ))}
@@ -44,7 +44,7 @@ const Footer = ({ contactInfo, contactLoading }) => {
             {Array.from({ length: 16 }).map((_, i) => (
               <div
                 key={i}
-                className="h-2 w-2 rotate-45 border border-orange-400"
+                className="h-2 w-2 rotate-45 border border-warning"
               />
             ))}
           </div>
@@ -106,10 +106,10 @@ const Footer = ({ contactInfo, contactLoading }) => {
                   decoding="async"
                 />
               </div>
-              <h3 className="text-xl font-bold text-slate-900">
+              <h3 className="text-xl font-bold text-fg">
                 VIADCA by Zafiro Tours
               </h3>
-              <p className="max-w-sm leading-relaxed text-slate-700">
+              <p className="max-w-sm leading-relaxed text-fg">
                 Tu agencia de viajes de confianza en Durango. Más de 15 años
                 creando experiencias inolvidables y conectando sueños con
                 destinos únicos alrededor del mundo.
@@ -123,20 +123,20 @@ const Footer = ({ contactInfo, contactLoading }) => {
               aria-label="Estadísticas rápidas"
             >
               <li className="text-center">
-                <div className="text-2xl font-bold text-blue-700">200+</div>
-                <div className="text-xs tracking-wide text-slate-700 uppercase">
+                <div className="text-2xl font-bold text-accent">200+</div>
+                <div className="text-xs tracking-wide text-fg uppercase">
                   Destinos
                 </div>
               </li>
               <li className="text-center">
-                <div className="text-2xl font-bold text-orange-700">5K+</div>
-                <div className="text-xs tracking-wide text-slate-700 uppercase">
+                <div className="text-2xl font-bold text-warning">5K+</div>
+                <div className="text-xs tracking-wide text-fg uppercase">
                   Clientes
                 </div>
               </li>
               <li className="text-center">
-                <div className="text-2xl font-bold text-green-700">15+</div>
-                <div className="text-xs tracking-wide text-slate-700 uppercase">
+                <div className="text-2xl font-bold text-success">15+</div>
+                <div className="text-xs tracking-wide text-fg uppercase">
                   Años
                 </div>
               </li>
@@ -144,7 +144,7 @@ const Footer = ({ contactInfo, contactLoading }) => {
 
             {/* Social Media */}
             <div className="space-y-3">
-              <h4 className="text-sm font-semibold tracking-wide text-slate-900 uppercase">
+              <h4 className="text-sm font-semibold tracking-wide text-fg uppercase">
                 Síguenos
               </h4>
               <div className="flex items-center gap-3">
@@ -154,11 +154,11 @@ const Footer = ({ contactInfo, contactLoading }) => {
                       href={contactInfo.facebook}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group relative flex h-11 w-11 items-center justify-center rounded-xl border border-blue-200 bg-white shadow-lg transition-all duration-300 hover:scale-110 hover:bg-blue-600 hover:shadow-xl focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 focus-visible:outline-none"
+                      className="group relative flex h-11 w-11 items-center justify-center rounded-xl border border-accent/25 bg-white shadow-lg transition-all duration-300 hover:scale-110 hover:bg-accent-bg hover:shadow-xl focus-visible:ring-2 focus-visible:ring-accent/30 focus-visible:ring-offset-2 focus-visible:outline-none"
                       aria-label="Facebook de Viadca"
                     >
                       <svg
-                        className="h-5 w-5 text-blue-700 transition-colors duration-300 group-hover:text-white"
+                        className="h-5 w-5 text-accent transition-colors duration-300 group-hover:text-white"
                         fill="currentColor"
                         viewBox="0 0 24 24"
                         aria-hidden="true"
@@ -174,11 +174,11 @@ const Footer = ({ contactInfo, contactLoading }) => {
                       href={contactInfo.instagram}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group relative flex h-11 w-11 items-center justify-center rounded-xl border border-purple-200 bg-white shadow-lg transition-all duration-300 hover:scale-110 hover:bg-gradient-to-br hover:from-purple-600 hover:to-pink-600 hover:shadow-xl focus-visible:ring-2 focus-visible:ring-purple-600 focus-visible:ring-offset-2 focus-visible:outline-none"
+                      className="group relative flex h-11 w-11 items-center justify-center rounded-xl border border-accent/25 bg-accent-bg bg-white shadow-lg transition-all duration-300 hover:scale-110 hover:bg-gradient-to-br hover:from-purple-600 hover:to-pink-600 hover:shadow-xl focus-visible:ring-2 focus-visible:ring-accent/30 focus-visible:ring-offset-2 focus-visible:outline-none"
                       aria-label="Instagram de Viadca"
                     >
                       <svg
-                        className="h-5 w-5 text-purple-700 transition-colors duration-300 group-hover:text-white"
+                        className="h-5 w-5 text-accent transition-colors duration-300 group-hover:text-white"
                         fill="currentColor"
                         viewBox="0 0 24 24"
                         aria-hidden="true"
@@ -194,7 +194,7 @@ const Footer = ({ contactInfo, contactLoading }) => {
                       href={contactInfo.tiktok}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group relative flex h-11 w-11 items-center justify-center rounded-xl border border-gray-300 bg-white shadow-lg transition-all duration-300 hover:scale-110 hover:bg-black hover:shadow-xl focus-visible:ring-2 focus-visible:ring-gray-900 focus-visible:ring-offset-2 focus-visible:outline-none"
+                      className="group relative flex h-11 w-11 items-center justify-center rounded-xl border border-border-subtle bg-white shadow-lg transition-all duration-300 hover:scale-110 hover:bg-black hover:shadow-xl focus-visible:ring-2 focus-visible:ring-border-subtle focus-visible:ring-offset-2 focus-visible:outline-none"
                       aria-label="TikTok de Viadca"
                     >
                       <svg
@@ -214,11 +214,11 @@ const Footer = ({ contactInfo, contactLoading }) => {
                       href={contactInfo.youtube}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group relative flex h-11 w-11 items-center justify-center rounded-xl border border-red-200 bg-white shadow-lg transition-all duration-300 hover:scale-110 hover:bg-red-600 hover:shadow-xl focus-visible:ring-2 focus-visible:ring-red-600 focus-visible:ring-offset-2 focus-visible:outline-none"
+                      className="group relative flex h-11 w-11 items-center justify-center rounded-xl border border-destructive/25 bg-white shadow-lg transition-all duration-300 hover:scale-110 hover:bg-destructive-bg hover:shadow-xl focus-visible:ring-2 focus-visible:ring-destructive/30 focus-visible:ring-offset-2 focus-visible:outline-none"
                       aria-label="YouTube de Viadca"
                     >
                       <svg
-                        className="h-5 w-5 text-red-700 transition-colors duration-300 group-hover:text-white"
+                        className="h-5 w-5 text-destructive transition-colors duration-300 group-hover:text-white"
                         fill="currentColor"
                         viewBox="0 0 24 24"
                         aria-hidden="true"
@@ -234,27 +234,27 @@ const Footer = ({ contactInfo, contactLoading }) => {
           {/* Contact Information */}
           <div className="space-y-6 lg:col-span-1">
             <div>
-              <h3 className="mb-6 flex items-center gap-2 text-lg font-bold text-slate-900">
+              <h3 className="mb-6 flex items-center gap-2 text-lg font-bold text-fg">
                 Contacto
               </h3>
 
               {contactLoading ? (
                 <div className="animate-pulse space-y-4" aria-busy="true">
-                  <div className="h-4 w-3/4 rounded bg-gray-200"></div>
-                  <div className="h-4 w-1/2 rounded bg-gray-200"></div>
-                  <div className="h-4 w-2/3 rounded bg-gray-200"></div>
-                  <div className="h-4 w-1/2 rounded bg-gray-200"></div>
+                  <div className="h-4 w-3/4 rounded bg-divider"></div>
+                  <div className="h-4 w-1/2 rounded bg-divider"></div>
+                  <div className="h-4 w-2/3 rounded bg-divider"></div>
+                  <div className="h-4 w-1/2 rounded bg-divider"></div>
                 </div>
               ) : (
                 <div className="space-y-4">
                   {contactInfo.direccion && (
                     <div className="group flex items-start gap-4 rounded-lg p-3 transition-all duration-300 hover:bg-white/60">
                       <div
-                        className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-blue-100 transition-colors duration-300 group-hover:bg-blue-200"
+                        className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-accent/10 transition-colors duration-300 group-hover:bg-accent/10"
                         aria-hidden="true"
                       >
                         <svg
-                          className="h-5 w-5 text-blue-700"
+                          className="h-5 w-5 text-accent"
                           fill="none"
                           stroke="currentColor"
                           viewBox="0 0 24 24"
@@ -274,10 +274,10 @@ const Footer = ({ contactInfo, contactLoading }) => {
                         </svg>
                       </div>
                       <div className="min-w-0 flex-1">
-                        <div className="mb-1 text-xs font-medium tracking-wide text-slate-700 uppercase">
+                        <div className="mb-1 text-xs font-medium tracking-wide text-fg uppercase">
                           Dirección
                         </div>
-                        <div className="text-sm font-medium text-slate-800">
+                        <div className="text-sm font-medium text-fg">
                           {contactInfo.direccion}
                         </div>
                       </div>
@@ -287,11 +287,11 @@ const Footer = ({ contactInfo, contactLoading }) => {
                   {contactInfo.telefono && (
                     <div className="group flex items-start gap-4 rounded-lg p-3 transition-all duration-300 hover:bg-white/60">
                       <div
-                        className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-green-100 transition-colors duration-300 group-hover:bg-green-200"
+                        className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-success/10 transition-colors duration-300 group-hover:bg-success/10"
                         aria-hidden="true"
                       >
                         <svg
-                          className="h-5 w-5 text-green-700"
+                          className="h-5 w-5 text-success"
                           fill="none"
                           stroke="currentColor"
                           viewBox="0 0 24 24"
@@ -305,13 +305,13 @@ const Footer = ({ contactInfo, contactLoading }) => {
                         </svg>
                       </div>
                       <div className="min-w-0 flex-1">
-                        <div className="mb-1 text-xs font-medium tracking-wide text-slate-700 uppercase">
+                        <div className="mb-1 text-xs font-medium tracking-wide text-fg uppercase">
                           Teléfono
                         </div>
                         <a
                           href={getPhoneHref()}
                           onClick={onPhoneClick}
-                          className="text-sm font-medium text-slate-800 transition-colors hover:text-blue-700 focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 focus-visible:outline-none"
+                          className="text-sm font-medium text-fg transition-colors hover:text-accent focus-visible:ring-2 focus-visible:ring-accent/30 focus-visible:ring-offset-2 focus-visible:outline-none"
                         >
                           {contactInfo.telefono}
                         </a>
@@ -326,11 +326,11 @@ const Footer = ({ contactInfo, contactLoading }) => {
                   {contactInfo.whatsapp && (
                     <div className="group flex items-start gap-4 rounded-lg p-3 transition-all duration-300 hover:bg-white/60">
                       <div
-                        className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-emerald-100 transition-colors duration-300 group-hover:bg-emerald-200"
+                        className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-success/10 transition-colors duration-300 group-hover:bg-success/10"
                         aria-hidden="true"
                       >
                         <svg
-                          className="h-5 w-5 text-emerald-700"
+                          className="h-5 w-5 text-success"
                           fill="currentColor"
                           viewBox="0 0 24 24"
                         >
@@ -338,13 +338,13 @@ const Footer = ({ contactInfo, contactLoading }) => {
                         </svg>
                       </div>
                       <div className="min-w-0 flex-1">
-                        <div className="mb-1 text-xs font-medium tracking-wide text-slate-700 uppercase">
+                        <div className="mb-1 text-xs font-medium tracking-wide text-fg uppercase">
                           WhatsApp
                         </div>
                         <button
                           type="button"
                           onClick={() => openWhatsApp(whatsappFooterMsg)}
-                          className="text-left text-sm font-medium text-slate-800 transition-colors hover:text-emerald-700 focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 focus-visible:outline-none"
+                          className="text-left text-sm font-medium text-fg transition-colors hover:text-success focus-visible:ring-2 focus-visible:ring-success/30 focus-visible:ring-offset-2 focus-visible:outline-none"
                           aria-label="Abrir conversación de WhatsApp"
                         >
                           {contactInfo.whatsapp}
@@ -356,11 +356,11 @@ const Footer = ({ contactInfo, contactLoading }) => {
                   {contactInfo.email && (
                     <div className="group flex items-start gap-4 rounded-lg p-3 transition-all duration-300 hover:bg-white/60">
                       <div
-                        className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-purple-100 transition-colors duration-300 group-hover:bg-purple-200"
+                        className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-accent/10 transition-colors duration-300 group-hover:bg-accent/10"
                         aria-hidden="true"
                       >
                         <svg
-                          className="h-5 w-5 text-purple-700"
+                          className="h-5 w-5 text-accent"
                           fill="none"
                           stroke="currentColor"
                           viewBox="0 0 24 24"
@@ -374,12 +374,12 @@ const Footer = ({ contactInfo, contactLoading }) => {
                         </svg>
                       </div>
                       <div className="min-w-0 flex-1">
-                        <div className="mb-1 text-xs font-medium tracking-wide text-slate-700 uppercase">
+                        <div className="mb-1 text-xs font-medium tracking-wide text-fg uppercase">
                           Email
                         </div>
                         <a
                           href={`mailto:${contactInfo.email}`}
-                          className="text-sm font-medium text-slate-800 transition-colors hover:text-purple-700 focus-visible:ring-2 focus-visible:ring-purple-600 focus-visible:ring-offset-2 focus-visible:outline-none"
+                          className="text-sm font-medium text-fg transition-colors hover:text-accent focus-visible:ring-2 focus-visible:ring-accent/30 focus-visible:ring-offset-2 focus-visible:outline-none"
                         >
                           {contactInfo.email}
                         </a>
@@ -390,11 +390,11 @@ const Footer = ({ contactInfo, contactLoading }) => {
                   {contactInfo.horario && (
                     <div className="group flex items-start gap-4 rounded-lg p-3 transition-all duration-300 hover:bg-white/60">
                       <div
-                        className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-orange-100 transition-colors duration-300 group-hover:bg-orange-200"
+                        className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-warning/10 transition-colors duration-300 group-hover:bg-warning/10"
                         aria-hidden="true"
                       >
                         <svg
-                          className="h-5 w-5 text-orange-700"
+                          className="h-5 w-5 text-warning"
                           fill="none"
                           stroke="currentColor"
                           viewBox="0 0 24 24"
@@ -408,10 +408,10 @@ const Footer = ({ contactInfo, contactLoading }) => {
                         </svg>
                       </div>
                       <div className="min-w-0 flex-1">
-                        <div className="mb-1 text-xs font-medium tracking-wide text-slate-700 uppercase">
+                        <div className="mb-1 text-xs font-medium tracking-wide text-fg uppercase">
                           Horario
                         </div>
-                        <div className="text-sm font-medium text-slate-800">
+                        <div className="text-sm font-medium text-fg">
                           {contactInfo.horario}
                         </div>
                       </div>
@@ -425,13 +425,13 @@ const Footer = ({ contactInfo, contactLoading }) => {
           {/* Map Section */}
           <div className="space-y-6 lg:col-span-1">
             <div>
-              <h3 className="mb-6 flex items-center gap-2 text-lg font-bold text-slate-900">
+              <h3 className="mb-6 flex items-center gap-2 text-lg font-bold text-fg">
                 Ubicación
               </h3>
 
               <div className="group relative">
                 <div
-                  className="absolute inset-0 rounded-2xl bg-gradient-to-r from-blue-500 to-orange-500 opacity-25 blur transition-opacity duration-300 group-hover:opacity-40"
+                  className="absolute inset-0 rounded-2xl bg-accent-bg opacity-25 blur transition-opacity duration-300 group-hover:opacity-40"
                   aria-hidden="true"
                 ></div>
                 <div className="relative overflow-hidden rounded-2xl border-4 border-white bg-white shadow-xl">
@@ -449,7 +449,7 @@ const Footer = ({ contactInfo, contactLoading }) => {
               </div>
 
               <div className="mt-4 rounded-xl border border-white/80 bg-white/60 p-4 backdrop-blur-sm">
-                <p className="text-sm leading-relaxed text-slate-700">
+                <p className="text-sm leading-relaxed text-fg">
                   {contactInfo.direccion
                     ? `Nos encontramos en ${contactInfo.direccion}. Te esperamos para planificar tu próxima aventura.`
                     : "Contáctanos para conocer nuestra ubicación exacta y agendar una visita."}
@@ -463,17 +463,17 @@ const Footer = ({ contactInfo, contactLoading }) => {
         <div className="mt-16 border-t border-white/60 pt-8">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-              <p className="text-sm text-slate-700">
+              <p className="text-sm text-fg">
                 © {currentYear}{" "}
-                <span className="font-semibold text-slate-900">
+                <span className="font-semibold text-fg">
                   VIADCA by Zafiro Tours
                 </span>
                 . Todos los derechos reservados.
               </p>
-              <div className="flex items-center gap-1 text-xs text-slate-700">
+              <div className="flex items-center gap-1 text-xs text-fg">
                 <span>Hecho con</span>
                 <svg
-                  className="h-4 w-4 animate-pulse text-red-600"
+                  className="h-4 w-4 animate-pulse text-destructive"
                   fill="currentColor"
                   viewBox="0 0 24 24"
                   aria-hidden="true"
@@ -490,43 +490,43 @@ const Footer = ({ contactInfo, contactLoading }) => {
             >
               <Link
                 to={ROUTES.contact}
-                className="text-slate-700 transition-colors duration-300 hover:text-blue-700 hover:underline focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 focus-visible:outline-none"
+                className="text-fg transition-colors duration-300 hover:text-accent hover:underline focus-visible:ring-2 focus-visible:ring-accent/30 focus-visible:ring-offset-2 focus-visible:outline-none"
               >
                 Contacto
               </Link>
-              <span className="text-slate-400" aria-hidden="true">
+              <span className="text-muted" aria-hidden="true">
                 •
               </span>
               <Link
                 to={ROUTES.faq}
-                className="text-slate-700 transition-colors duration-300 hover:text-blue-700 hover:underline focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 focus-visible:outline-none"
+                className="text-fg transition-colors duration-300 hover:text-accent hover:underline focus-visible:ring-2 focus-visible:ring-accent/30 focus-visible:ring-offset-2 focus-visible:outline-none"
               >
                 Ayuda / FAQ
               </Link>
-              <span className="text-slate-400" aria-hidden="true">
+              <span className="text-muted" aria-hidden="true">
                 •
               </span>
               <Link
                 to={ROUTES.privacy}
-                className="text-slate-700 transition-colors duration-300 hover:text-blue-700 hover:underline focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 focus-visible:outline-none"
+                className="text-fg transition-colors duration-300 hover:text-accent hover:underline focus-visible:ring-2 focus-visible:ring-accent/30 focus-visible:ring-offset-2 focus-visible:outline-none"
               >
                 Privacidad
               </Link>
-              <span className="text-slate-400" aria-hidden="true">
+              <span className="text-muted" aria-hidden="true">
                 •
               </span>
               <Link
                 to={ROUTES.terms}
-                className="text-slate-700 transition-colors duration-300 hover:text-blue-700 hover:underline focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 focus-visible:outline-none"
+                className="text-fg transition-colors duration-300 hover:text-accent hover:underline focus-visible:ring-2 focus-visible:ring-accent/30 focus-visible:ring-offset-2 focus-visible:outline-none"
               >
                 Términos
               </Link>
-              <span className="text-slate-400" aria-hidden="true">
+              <span className="text-muted" aria-hidden="true">
                 •
               </span>
               <Link
                 to={ROUTES.cookies}
-                className="text-slate-700 transition-colors duration-300 hover:text-blue-700 hover:underline focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 focus-visible:outline-none"
+                className="text-fg transition-colors duration-300 hover:text-accent hover:underline focus-visible:ring-2 focus-visible:ring-accent/30 focus-visible:ring-offset-2 focus-visible:outline-none"
               >
                 Cookies
               </Link>

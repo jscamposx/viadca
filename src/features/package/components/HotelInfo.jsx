@@ -5,7 +5,7 @@ import { FiStar } from "react-icons/fi";
 
 const Star = ({ filled }) => (
   <FiStar
-    className={`h-5 w-5 ${filled ? "fill-current text-yellow-400" : "text-gray-300"}`}
+    className={`h-5 w-5 ${filled ? "fill-current text-warning" : "text-muted"}`}
   />
 );
 
@@ -30,15 +30,15 @@ const HotelInfo = ({ hotel }) => {
   return (
     <div className="flex h-full flex-col">
       <div>
-        <h3 className="text-lg font-semibold text-gray-700">{hotel.nombre}</h3>
+        <h3 className="text-lg font-semibold text-fg">{hotel.nombre}</h3>
         <div className="my-2 flex items-center">
           <StarRatingDisplay rating={hotel.estrellas} />
-          <span className="ml-2 text-sm text-gray-600">
+          <span className="ml-2 text-sm text-muted">
             {hotel.estrellas} estrellas
           </span>
         </div>
         {hotel.total_calificaciones !== null && (
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-muted">
             {hotel.total_calificaciones} calificaciones
           </p>
         )}

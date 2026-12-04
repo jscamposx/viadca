@@ -37,10 +37,10 @@ const ProtectedRoute = ({ children, requiredRole = null }) => {
 
   if (loading || checking) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-gray-50">
+      <div className="flex min-h-screen items-center justify-center bg-window">
         <div className="text-center">
-          <div className="mx-auto mb-4 h-16 w-16 animate-spin rounded-full border-4 border-blue-500 border-t-transparent"></div>
-          <p className="text-lg font-medium text-gray-600">
+          <div className="mx-auto mb-4 h-16 w-16 animate-spin rounded-full border-4 border-accent border-t-transparent"></div>
+          <p className="text-lg font-medium text-muted">
             Verificando acceso...
           </p>
         </div>
@@ -64,11 +64,11 @@ const ProtectedRoute = ({ children, requiredRole = null }) => {
   // Verificar rol si es requerido
   if (requiredRole && user?.rol !== requiredRole) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-gray-50 p-4">
+      <div className="flex min-h-screen items-center justify-center bg-window p-4">
         <div className="max-w-md text-center">
-          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-red-100 p-4">
+          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-destructive/10 p-4">
             <svg
-              className="h-8 w-8 text-red-600"
+              className="h-8 w-8 text-destructive"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -81,15 +81,13 @@ const ProtectedRoute = ({ children, requiredRole = null }) => {
               />
             </svg>
           </div>
-          <h1 className="mb-2 text-2xl font-bold text-gray-800">
-            Acceso Denegado
-          </h1>
-          <p className="mb-6 text-gray-600">
+          <h1 className="mb-2 text-2xl font-bold text-fg">Acceso Denegado</h1>
+          <p className="mb-6 text-muted">
             No tienes permisos para acceder a esta página.
           </p>
           <button
             onClick={() => navigate(ROUTES.home)}
-            className="rounded-lg bg-blue-600 px-4 py-2 font-semibold text-white transition-colors hover:bg-blue-700"
+            className="rounded-lg bg-accent-bg px-4 py-2 font-semibold text-white transition-colors hover:bg-accent-bg"
           >
             Volver a Homepage
           </button>

@@ -75,7 +75,7 @@ export default function ExpandableContent({
           <button
             type="button"
             onClick={() => setExpanded((v) => !v)}
-            className="inline-flex items-center gap-2 rounded px-2 py-1 text-sm font-semibold text-blue-700 hover:underline focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 focus-visible:outline-none"
+            className="inline-flex items-center gap-2 rounded px-2 py-1 text-sm font-semibold text-accent hover:underline focus-visible:ring-2 focus-visible:ring-accent/30 focus-visible:ring-offset-2 focus-visible:outline-none"
             aria-expanded={expanded}
             aria-controls={contentId}
           >

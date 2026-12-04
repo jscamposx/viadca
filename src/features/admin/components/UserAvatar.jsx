@@ -68,7 +68,7 @@ const UserAvatar = ({
             className="h-full w-full object-cover"
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-blue-500 via-indigo-600 to-purple-700 font-semibold text-white shadow-md">
+          <div className="flex h-full w-full items-center justify-center bg-accent-bg font-semibold text-white shadow-md">
             {displayName ? (
               getInitials(displayName)
             ) : (
@@ -78,19 +78,19 @@ const UserAvatar = ({
         )}
 
         {/* Indicator en línea */}
-        <div className="absolute -right-1 -bottom-1 h-3 w-3 rounded-full border-2 border-white bg-green-500 shadow-sm"></div>
+        <div className="absolute -right-1 -bottom-1 h-3 w-3 rounded-full border-2 border-white bg-success-bg shadow-sm"></div>
       </div>
 
       {showInfo && (
         <div className="max-w-[10.5rem] min-w-0 flex-1 sm:max-w-[12rem] md:max-w-[13rem] xl:max-w-[14rem]">
           <p
-            className="truncate leading-snug font-semibold text-gray-800"
+            className="truncate leading-snug font-semibold text-fg"
             title={normalizedName}
           >
             {displayName}
           </p>
           <p
-            className="truncate text-xs leading-tight text-gray-500"
+            className="truncate text-xs leading-tight text-muted"
             title={normalizedEmail}
           >
             {displayEmail}

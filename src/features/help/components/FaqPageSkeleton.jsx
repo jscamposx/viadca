@@ -10,11 +10,11 @@ export default function FaqPageSkeleton() {
         {/* Sidebar skeleton */}
         <aside className="hidden lg:col-span-1 lg:block">
           <div className="sticky top-28 space-y-4">
-            <div className="skeleton-shimmer h-4 w-32 rounded bg-gray-200" />
+            <div className="skeleton-shimmer h-4 w-32 rounded bg-divider" />
             <ul className="space-y-2">
               {Array.from({ length: 6 }).map((_, i) => (
                 <li key={i}>
-                  <div className="skeleton-shimmer h-8 rounded-md bg-gray-200" />
+                  <div className="skeleton-shimmer h-8 rounded-md bg-divider" />
                 </li>
               ))}
             </ul>
@@ -24,27 +24,27 @@ export default function FaqPageSkeleton() {
         {/* Content skeleton */}
         <div className="space-y-12 lg:col-span-3">
           <header className="max-w-3xl space-y-4 lg:mt-8">
-            <div className="skeleton-shimmer h-4 w-28 rounded bg-blue-100" />
-            <div className="skeleton-shimmer h-10 w-3/4 rounded bg-gray-200" />
-            <div className="skeleton-shimmer h-4 w-full max-w-xl rounded bg-gray-200" />
-            <div className="skeleton-shimmer h-4 w-4/5 rounded bg-gray-200" />
+            <div className="skeleton-shimmer h-4 w-28 rounded bg-accent/10" />
+            <div className="skeleton-shimmer h-10 w-3/4 rounded bg-divider" />
+            <div className="skeleton-shimmer h-4 w-full max-w-xl rounded bg-divider" />
+            <div className="skeleton-shimmer h-4 w-4/5 rounded bg-divider" />
           </header>
 
           {Array.from({ length: 3 }).map((_, sectionIdx) => (
             <section key={sectionIdx} className="space-y-4">
-              <div className="skeleton-shimmer h-8 w-2/3 rounded bg-gray-200" />
-              <div className="skeleton-shimmer h-4 w-3/4 rounded bg-gray-200" />
+              <div className="skeleton-shimmer h-8 w-2/3 rounded bg-divider" />
+              <div className="skeleton-shimmer h-4 w-3/4 rounded bg-divider" />
               <div className="mt-4 space-y-3">
                 {Array.from({ length: 4 }).map((_, i) => (
                   <div
                     key={i}
-                    className="rounded-xl border border-slate-200 bg-white p-4"
+                    className="rounded-xl border border-border-subtle bg-white p-4"
                   >
-                    <div className="skeleton-shimmer h-5 w-11/12 rounded bg-gray-200" />
+                    <div className="skeleton-shimmer h-5 w-11/12 rounded bg-divider" />
                     <div className="mt-3 space-y-2">
-                      <div className="skeleton-shimmer h-4 w-full rounded bg-gray-100" />
-                      <div className="skeleton-shimmer h-4 w-5/6 rounded bg-gray-100" />
-                      <div className="skeleton-shimmer h-4 w-2/3 rounded bg-gray-100" />
+                      <div className="skeleton-shimmer h-4 w-full rounded bg-divider" />
+                      <div className="skeleton-shimmer h-4 w-5/6 rounded bg-divider" />
+                      <div className="skeleton-shimmer h-4 w-2/3 rounded bg-divider" />
                     </div>
                   </div>
                 ))}

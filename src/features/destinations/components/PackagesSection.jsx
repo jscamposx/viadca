@@ -102,11 +102,11 @@ const PackagesSection = ({
         <AnimatedSection animation="fadeUpPremium" className="mb-8">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <h2 className="mb-2 text-2xl font-bold text-slate-900 sm:text-3xl lg:text-4xl">
+              <h2 className="mb-2 text-2xl font-bold text-fg sm:text-3xl lg:text-4xl">
                 {title}
               </h2>
               {description && (
-                <p className="max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
+                <p className="max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
                   {description}
                 </p>
               )}
@@ -150,7 +150,7 @@ const PackagesSection = ({
                 type="button"
                 onClick={() => scrollBy(-1)}
                 aria-label="Desplazar a la izquierda"
-                className="absolute top-1/2 -left-5 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-xl transition-all duration-200 hover:scale-110 hover:border-blue-600 hover:bg-blue-600 hover:text-white hover:shadow-2xl focus:ring-2 focus:ring-blue-600 focus:ring-offset-2 focus:outline-none active:scale-95 sm:flex lg:-left-6 lg:h-12 lg:w-12"
+                className="absolute top-1/2 -left-5 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-border-subtle bg-white text-fg shadow-xl transition-all duration-200 hover:scale-110 hover:border-accent hover:bg-accent-bg hover:text-white hover:shadow-2xl focus:ring-2 focus:ring-accent/30 focus:ring-offset-2 focus:outline-none active:scale-95 sm:flex lg:-left-6 lg:h-12 lg:w-12"
               >
                 <FiChevronLeft className="h-6 w-6" />
               </button>
@@ -160,7 +160,7 @@ const PackagesSection = ({
                 type="button"
                 onClick={() => scrollBy(1)}
                 aria-label="Desplazar a la derecha"
-                className="absolute top-1/2 -right-5 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-xl transition-all duration-200 hover:scale-110 hover:border-blue-600 hover:bg-blue-600 hover:text-white hover:shadow-2xl focus:ring-2 focus:ring-blue-600 focus:ring-offset-2 focus:outline-none active:scale-95 sm:flex lg:-right-6 lg:h-12 lg:w-12"
+                className="absolute top-1/2 -right-5 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-border-subtle bg-white text-fg shadow-xl transition-all duration-200 hover:scale-110 hover:border-accent hover:bg-accent-bg hover:text-white hover:shadow-2xl focus:ring-2 focus:ring-accent/30 focus:ring-offset-2 focus:outline-none active:scale-95 sm:flex lg:-right-6 lg:h-12 lg:w-12"
               >
                 <FiChevronRight className="h-6 w-6" />
               </button>
@@ -172,22 +172,22 @@ const PackagesSection = ({
                 <div
                   className={`h-2 w-2 rounded-full transition-all duration-300 ${
                     scrollPosition === 0
-                      ? "scale-125 bg-blue-600"
-                      : "bg-slate-300"
+                      ? "scale-125 bg-accent-bg"
+                      : "bg-divider"
                   }`}
                 />
                 <div
                   className={`h-2 w-2 rounded-full transition-all duration-300 ${
                     scrollPosition === 1
-                      ? "scale-125 bg-blue-600"
-                      : "bg-slate-300"
+                      ? "scale-125 bg-accent-bg"
+                      : "bg-divider"
                   }`}
                 />
                 <div
                   className={`h-2 w-2 rounded-full transition-all duration-300 ${
                     scrollPosition === 2
-                      ? "scale-125 bg-blue-600"
-                      : "bg-slate-300"
+                      ? "scale-125 bg-accent-bg"
+                      : "bg-divider"
                   }`}
                 />
               </div>
@@ -205,7 +205,7 @@ const PackagesSection = ({
                 }).map((_, i) => (
                   <div
                     key={i}
-                    className="h-96 animate-pulse rounded-2xl border border-slate-200 bg-slate-100"
+                    className="h-96 animate-pulse rounded-2xl border border-border-subtle bg-divider"
                   />
                 ))}
               </div>

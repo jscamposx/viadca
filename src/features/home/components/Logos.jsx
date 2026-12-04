@@ -171,7 +171,7 @@ const Logos = ({ logos: logosProp }) => {
           animation="scaleInPremium"
           delay={200}
           forceVisible={sectionVisible}
-          className="relative overflow-hidden rounded-2xl border border-slate-100/50 bg-white/70 backdrop-blur supports-[backdrop-filter]:bg-white/50"
+          className="relative overflow-hidden rounded-2xl border border-border-subtle/50 bg-white/70 backdrop-blur supports-[backdrop-filter]:bg-white/50"
           aria-live="polite"
           ref={containerRef}
           onMouseEnter={() => setPaused(true)}
@@ -215,7 +215,7 @@ const Logos = ({ logos: logosProp }) => {
                     <div
                       className={`${"flex items-center justify-center"} ${
                         logo.boxed
-                          ? "rounded-2xl border border-slate-100 bg-white/90 p-6 shadow-xl backdrop-blur"
+                          ? "rounded-2xl border border-border-subtle bg-white/90 p-6 shadow-xl backdrop-blur"
                           : ""
                       }`}
                       role="img"
@@ -228,7 +228,7 @@ const Logos = ({ logos: logosProp }) => {
                         height={logo.height || undefined}
                         className={`${
                           logo.h || "h-16"
-                        } w-auto drop-shadow grayscale transition-all duration-500 ease-linear hover:grayscale-0 focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 focus-visible:outline-none`}
+                        } w-auto drop-shadow grayscale transition-all duration-500 ease-linear hover:grayscale-0 focus-visible:ring-2 focus-visible:ring-accent/30 focus-visible:ring-offset-2 focus-visible:outline-none`}
                         decoding="async"
                         loading="lazy"
                         draggable="false" // Buena práctica en carruseles para evitar arrastrar la imagen fantasma

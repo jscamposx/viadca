@@ -126,19 +126,19 @@ const WeatherForecast = ({ lat, lon = "Ubicación Actual" }) => {
 
   if (error) {
     return (
-      <div className="mt-4 rounded-xl border border-red-200 bg-red-50 p-4 sm:mt-6 sm:rounded-2xl sm:p-6">
+      <div className="mt-4 rounded-xl border border-destructive/25 bg-destructive/10 p-4 sm:mt-6 sm:rounded-2xl sm:p-6">
         <div className="mb-3 flex items-center gap-2 sm:mb-4 sm:gap-3">
-          <FiAlertCircle className="h-5 w-5 flex-shrink-0 text-red-500 sm:h-6 sm:w-6" />
-          <h3 className="text-lg font-bold text-gray-800 sm:text-xl">
+          <FiAlertCircle className="h-5 w-5 flex-shrink-0 text-destructive sm:h-6 sm:w-6" />
+          <h3 className="text-lg font-bold text-fg sm:text-xl">
             Pronóstico del Clima
           </h3>
         </div>
-        <p className="mb-3 text-sm text-red-600 sm:mb-4 sm:text-base">
+        <p className="mb-3 text-sm text-destructive sm:mb-4 sm:text-base">
           {error}
         </p>
         <button
           onClick={() => fetchWeather()}
-          className="flex items-center gap-2 rounded-lg bg-red-500 px-3 py-2 text-sm text-white transition-colors duration-200 hover:bg-red-600 sm:px-4 sm:text-base"
+          className="flex items-center gap-2 rounded-lg bg-destructive-bg px-3 py-2 text-sm text-white transition-colors duration-200 hover:bg-destructive-bg sm:px-4 sm:text-base"
         >
           <FiRefreshCw className="h-4 w-4" />
           Reintentar
@@ -152,7 +152,7 @@ const WeatherForecast = ({ lat, lon = "Ubicación Actual" }) => {
       <div className="mb-4 flex items-center justify-end sm:mb-6">
         <div className="flex items-center gap-2 sm:gap-3">
           {lastUpdate && (
-            <p className="hidden text-xs text-gray-500 sm:block">
+            <p className="hidden text-xs text-muted sm:block">
               Actualizado:{" "}
               {lastUpdate.toLocaleTimeString("es-MX", {
                 hour: "2-digit",
@@ -163,11 +163,11 @@ const WeatherForecast = ({ lat, lon = "Ubicación Actual" }) => {
           <button
             onClick={handleRefresh}
             disabled={refreshing}
-            className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg p-3 transition-colors duration-200 hover:bg-gray-100 disabled:opacity-50 sm:p-3"
+            className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg p-3 transition-colors duration-200 hover:bg-divider disabled:opacity-50 sm:p-3"
             aria-label="Actualizar pronóstico del tiempo"
           >
             <FiRefreshCw
-              className={`h-4 w-4 text-gray-600 sm:h-5 sm:w-5 ${refreshing ? "animate-spin" : ""}`}
+              className={`h-4 w-4 text-muted sm:h-5 sm:w-5 ${refreshing ? "animate-spin" : ""}`}
               aria-hidden="true"
             />
           </button>
@@ -176,25 +176,25 @@ const WeatherForecast = ({ lat, lon = "Ubicación Actual" }) => {
 
       {loading ? (
         <div className="flex flex-col items-center justify-center py-8 sm:py-12">
-          <FiLoader className="mb-3 animate-spin text-2xl text-blue-500 sm:mb-4 sm:text-4xl" />
-          <p className="px-4 text-center text-sm text-gray-600 sm:text-base">
+          <FiLoader className="mb-3 animate-spin text-2xl text-accent sm:mb-4 sm:text-4xl" />
+          <p className="px-4 text-center text-sm text-muted sm:text-base">
             Cargando pronóstico del tiempo...
           </p>
         </div>
       ) : (
         <>
           {currentWeather && (
-            <div className="mb-4 rounded-lg border border-gray-200 bg-gray-50 p-3 sm:mb-6 sm:p-4">
+            <div className="mb-4 rounded-lg border border-border-subtle bg-window p-3 sm:mb-6 sm:p-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2 sm:gap-4">
-                  <div className="text-2xl font-bold text-gray-800 sm:text-3xl">
+                  <div className="text-2xl font-bold text-fg sm:text-3xl">
                     {Math.round(currentWeather.main.temp)}°C
                   </div>
                   <div>
-                    <p className="text-base font-semibold text-gray-700 capitalize sm:text-lg">
+                    <p className="text-base font-semibold text-fg capitalize sm:text-lg">
                       {currentWeather.weather[0].description}
                     </p>
-                    <p className="text-xs text-gray-500 sm:text-sm">
+                    <p className="text-xs text-muted sm:text-sm">
                       Sensación térmica:{" "}
                       {Math.round(currentWeather.main.feels_like)}°C
                     </p>
@@ -207,28 +207,28 @@ const WeatherForecast = ({ lat, lon = "Ubicación Actual" }) => {
                 />
               </div>
 
-              <div className="mt-3 grid grid-cols-2 gap-2 border-t border-gray-200 pt-3 sm:mt-4 sm:gap-4 sm:pt-4 lg:grid-cols-4">
+              <div className="mt-3 grid grid-cols-2 gap-2 border-t border-border-subtle pt-3 sm:mt-4 sm:gap-4 sm:pt-4 lg:grid-cols-4">
                 <div className="flex items-center gap-1.5 sm:gap-2">
-                  <FiDroplet className="h-3 w-3 flex-shrink-0 text-blue-500 sm:h-4 sm:w-4" />
-                  <span className="text-xs text-gray-600 sm:text-sm">
+                  <FiDroplet className="h-3 w-3 flex-shrink-0 text-accent sm:h-4 sm:w-4" />
+                  <span className="text-xs text-muted sm:text-sm">
                     {currentWeather.main.humidity}%
                   </span>
                 </div>
                 <div className="flex items-center gap-1.5 sm:gap-2">
-                  <FiWind className="h-3 w-3 flex-shrink-0 text-gray-500 sm:h-4 sm:w-4" />
-                  <span className="text-xs text-gray-600 sm:text-sm">
+                  <FiWind className="h-3 w-3 flex-shrink-0 text-muted sm:h-4 sm:w-4" />
+                  <span className="text-xs text-muted sm:text-sm">
                     {Math.round(currentWeather.wind.speed)} m/s
                   </span>
                 </div>
                 <div className="flex items-center gap-1.5 sm:gap-2">
-                  <FiEye className="h-3 w-3 flex-shrink-0 text-gray-500 sm:h-4 sm:w-4" />
-                  <span className="text-xs text-gray-600 sm:text-sm">
+                  <FiEye className="h-3 w-3 flex-shrink-0 text-muted sm:h-4 sm:w-4" />
+                  <span className="text-xs text-muted sm:text-sm">
                     {Math.round(currentWeather.visibility / 1000)} km
                   </span>
                 </div>
                 <div className="flex items-center gap-1.5 sm:gap-2">
-                  <FiThermometer className="h-3 w-3 flex-shrink-0 text-gray-500 sm:h-4 sm:w-4" />
-                  <span className="text-xs text-gray-600 sm:text-sm">
+                  <FiThermometer className="h-3 w-3 flex-shrink-0 text-muted sm:h-4 sm:w-4" />
+                  <span className="text-xs text-muted sm:text-sm">
                     {currentWeather.main.pressure} hPa
                   </span>
                 </div>
@@ -258,21 +258,19 @@ const DayForecast = ({ day, isToday }) => {
     <div
       className={`relative cursor-pointer overflow-hidden rounded-lg border transition-all duration-300 ${
         isToday
-          ? "border-blue-400 bg-gradient-to-b from-blue-500 to-blue-600 text-white shadow-lg"
-          : "border-gray-200 bg-gray-50 hover:bg-gray-100"
+          ? "border-accent/25 bg-accent-bg text-white shadow-lg"
+          : "border-border-subtle bg-window hover:bg-divider"
       } ${isExpanded ? "z-10 scale-105" : "hover:scale-102"} `}
       onClick={() => setIsExpanded(!isExpanded)}
     >
       <div className="p-2 sm:p-3 lg:p-4">
         <div className="mb-2 text-center sm:mb-3">
           <p
-            className={`text-xs font-bold sm:text-sm ${isToday ? "text-white" : "text-gray-800"}`}
+            className={`text-xs font-bold sm:text-sm ${isToday ? "text-white" : "text-fg"}`}
           >
             {isToday ? "Hoy" : day.day}
           </p>
-          <p
-            className={`text-xs ${isToday ? "text-blue-100" : "text-gray-500"}`}
-          >
+          <p className={`text-xs ${isToday ? "text-accent" : "text-muted"}`}>
             {day.dayNumber}
           </p>
         </div>
@@ -287,7 +285,7 @@ const DayForecast = ({ day, isToday }) => {
         </div>
 
         <p
-          className={`mb-2 text-center text-xs capitalize sm:mb-3 ${isToday ? "text-blue-100" : "text-gray-600"} px-1 leading-tight`}
+          className={`mb-2 text-center text-xs capitalize sm:mb-3 ${isToday ? "text-accent" : "text-muted"} px-1 leading-tight`}
         >
           {day.weather.description}
         </p>
@@ -295,12 +293,12 @@ const DayForecast = ({ day, isToday }) => {
         <div className="mb-2 flex justify-center space-x-2 sm:space-x-3">
           <div className="text-center">
             <span
-              className={`block text-xs ${isToday ? "text-blue-100" : "text-gray-600"}`}
+              className={`block text-xs ${isToday ? "text-accent" : "text-muted"}`}
             >
               Máx
             </span>
             <span
-              className={`text-sm font-bold ${isToday ? "text-white" : "text-red-700"}`}
+              className={`text-sm font-bold ${isToday ? "text-white" : "text-destructive"}`}
             >
               {Math.round(day.maxTemp)}°
             </span>
@@ -308,12 +306,12 @@ const DayForecast = ({ day, isToday }) => {
 
           <div className="text-center">
             <span
-              className={`block text-xs ${isToday ? "text-blue-100" : "text-gray-600"}`}
+              className={`block text-xs ${isToday ? "text-accent" : "text-muted"}`}
             >
               Mín
             </span>
             <span
-              className={`text-sm font-bold ${isToday ? "text-blue-100" : "text-blue-700"}`}
+              className={`text-sm font-bold ${isToday ? "text-accent" : "text-accent"}`}
             >
               {Math.round(day.minTemp)}°
             </span>
@@ -322,7 +320,7 @@ const DayForecast = ({ day, isToday }) => {
 
         {isExpanded && (
           <div
-            className={`mt-2 border-t pt-2 sm:mt-3 sm:pt-3 ${isToday ? "border-blue-400" : "border-gray-200"} animate-in slide-in-from-top-2 duration-300`}
+            className={`mt-2 border-t pt-2 sm:mt-3 sm:pt-3 ${isToday ? "border-accent/25" : "border-border-subtle"} animate-in slide-in-from-top-2 duration-300`}
           >
             <div className="grid grid-cols-2 gap-1 text-xs sm:gap-2">
               <div className="flex items-center gap-1">

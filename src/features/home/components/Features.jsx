@@ -151,14 +151,14 @@ const FeatureModal = ({ feature, onClose }) => {
         className="relative flex h-full w-full flex-col overflow-hidden bg-white shadow-2xl will-change-transform md:h-[92vh] md:w-[96%] md:max-w-375 md:rounded-xl"
       >
         <div className="flex shrink-0 items-start justify-between bg-white px-8 pt-10 pb-8 md:px-16 md:pt-14">
-          <h2 className="max-w-4xl text-3xl font-bold tracking-tight text-gray-900 md:text-5xl">
+          <h2 className="max-w-4xl text-3xl font-bold tracking-tight text-fg md:text-5xl">
             {feature.title}
           </h2>
           <button
             onClick={handleClose}
-            className="-mt-2 -mr-2 rounded-full p-3 transition-colors hover:bg-gray-100"
+            className="-mt-2 -mr-2 rounded-full p-3 transition-colors hover:bg-divider"
           >
-            <X className="h-8 w-8 text-gray-900" />
+            <X className="h-8 w-8 text-fg" />
           </button>
         </div>
         <div className="custom-scrollbar flex-1 overflow-y-auto px-8 pb-16 md:px-16">
@@ -167,12 +167,12 @@ const FeatureModal = ({ feature, onClose }) => {
               feature.modalDetails.map((item, idx) => (
                 <div
                   key={idx}
-                  className="flex flex-col gap-4 border-t border-gray-300 pt-8"
+                  className="flex flex-col gap-4 border-t border-border-subtle pt-8"
                 >
-                  <h4 className="text-lg leading-snug font-bold text-gray-900">
+                  <h4 className="text-lg leading-snug font-bold text-fg">
                     {item.headline}
                   </h4>
-                  <p className="text-[17px] leading-relaxed font-light text-gray-600">
+                  <p className="text-[17px] leading-relaxed font-light text-muted">
                     {item.text}
                   </p>
                 </div>
@@ -221,24 +221,24 @@ const Features = () => {
       >
         <div className="mx-auto max-w-375">
           <div className="mb-16">
-            <h2 className="mx-automax-w-375 text-center text-4xl leading-[1.05] tracking-[-0.02em] text-gray-900 md:text-[64px]">
+            <h2 className="mx-automax-w-375 text-center text-4xl leading-[1.05] tracking-[-0.02em] text-fg md:text-[64px]">
               Viaja con respaldo total en cada etapa
             </h2>
           </div>
 
-          <div className="mt-16 border-t border-gray-200"></div>
+          <div className="mt-16 border-t border-border-subtle"></div>
 
           <div className="flex flex-col">
             {FEATURES_DATA.map((feature, index) => (
               <div key={feature.id || index} className="feature-card group">
                 <div
                   className={`grid grid-cols-1 items-start gap-y-8 py-14 md:grid-cols-12 md:gap-x-20 ${
-                    index !== 0 ? "border-t border-gray-200" : ""
+                    index !== 0 ? "border-t border-border-subtle" : ""
                   }`}
                 >
                   <div className="col-span-1 w-full md:col-span-5">
                     <div
-                      className="aspect-video w-full max-w-130 cursor-pointer overflow-hidden rounded-2xl bg-gray-50"
+                      className="aspect-video w-full max-w-130 cursor-pointer overflow-hidden rounded-2xl bg-window"
                       onClick={() => setSelectedFeature(feature)}
                     >
                       <img
@@ -250,11 +250,11 @@ const Features = () => {
                   </div>
 
                   <div className="col-span-1 flex flex-col justify-start md:col-span-7">
-                    <h3 className="mb-0 text-2xl leading-tight font-semibold text-gray-900">
+                    <h3 className="mb-0 text-2xl leading-tight font-semibold text-fg">
                       {feature.title}
                     </h3>
 
-                    <p className="mt-4 max-w-130 text-base leading-relaxed text-gray-600">
+                    <p className="mt-4 max-w-130 text-base leading-relaxed text-muted">
                       {feature.description}
                     </p>
 

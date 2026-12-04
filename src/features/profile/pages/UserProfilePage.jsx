@@ -172,7 +172,7 @@ const UserProfilePage = () => {
     <PageTransition>
       <div className="relative min-h-screen bg-[#f8fafc] pb-12 font-sans">
         {/* --- BANNER SUPERIOR (Diseño Solicitado) --- */}
-        <div className="absolute top-0 left-0 z-0 h-72 w-full bg-gradient-to-r from-blue-600 to-indigo-700 shadow-sm">
+        <div className="absolute top-0 left-0 z-0 h-72 w-full bg-accent-bg shadow-sm">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,#ffffff_1px,transparent_0)] bg-[length:20px_20px] opacity-10"></div>
         </div>
 
@@ -183,9 +183,9 @@ const UserProfilePage = () => {
               {/* Botón Volver */}
               <button
                 onClick={handleBack}
-                className="group mb-4 flex items-center gap-2 text-sm font-medium text-blue-100 transition-colors hover:text-white"
+                className="group mb-4 flex items-center gap-2 text-sm font-medium text-accent transition-colors hover:text-white"
               >
-                <div className="rounded-full border border-blue-300/30 p-1 transition-colors group-hover:border-white">
+                <div className="border-accent/25/30 rounded-full border p-1 transition-colors group-hover:border-white">
                   <FiArrowLeft />
                 </div>
                 Volver
@@ -193,7 +193,7 @@ const UserProfilePage = () => {
               <h1 className="text-3xl font-bold text-white md:text-4xl">
                 Mi Perfil
               </h1>
-              <p className="mt-2 text-sm text-blue-100">
+              <p className="mt-2 text-sm text-accent">
                 Administra tu información personal y seguridad.
               </p>
             </div>
@@ -202,50 +202,48 @@ const UserProfilePage = () => {
           <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
             {/* --- COLUMNA IZQUIERDA: TARJETA DE IDENTIDAD (Sticky) --- */}
             <div className="lg:sticky lg:top-6 lg:col-span-4">
-              <div className="relative flex flex-col items-center overflow-hidden rounded-2xl border border-slate-100 bg-white p-8 text-center shadow-sm">
+              <div className="relative flex flex-col items-center overflow-hidden rounded-2xl border border-border-subtle bg-white p-8 text-center shadow-sm">
                 {/* Avatar */}
-                <div className="mb-4 flex h-24 w-24 items-center justify-center rounded-full bg-blue-600 text-3xl font-bold text-white shadow-lg ring-4 ring-white">
+                <div className="mb-4 flex h-24 w-24 items-center justify-center rounded-full bg-accent-bg text-3xl font-bold text-white shadow-lg ring-4 ring-white">
                   {getInitials(
                     user?.nombre || user?.nombre_completo || user?.usuario,
                   )}
                 </div>
 
-                <h2 className="text-xl font-bold text-slate-800">
+                <h2 className="text-xl font-bold text-fg">
                   {user?.nombre || user?.nombre_completo || "Usuario"}
                 </h2>
-                <p className="mt-1 text-sm font-medium text-slate-400">
+                <p className="mt-1 text-sm font-medium text-muted">
                   @{user?.usuario}
                 </p>
 
                 {/* Badge Rol */}
-                <div className="mt-3 flex items-center gap-1.5 rounded-full border border-blue-100 bg-blue-50 px-4 py-1 text-xs font-bold tracking-wide text-blue-700 uppercase">
+                <div className="mt-3 flex items-center gap-1.5 rounded-full border border-accent/25 bg-accent/10 px-4 py-1 text-xs font-bold tracking-wide text-accent uppercase">
                   <FiUser className="h-3 w-3" />
                   {user?.rol || "Cliente"}
                 </div>
 
                 {/* Stats List */}
-                <div className="mt-8 w-full space-y-4 border-t border-slate-100 pt-6">
+                <div className="mt-8 w-full space-y-4 border-t border-border-subtle pt-6">
                   <div className="flex items-center justify-between text-sm">
-                    <div className="flex items-center gap-2 text-slate-500">
+                    <div className="flex items-center gap-2 text-muted">
                       <FiCheckCircle
-                        className={
-                          isVerified ? "text-emerald-500" : "text-slate-300"
-                        }
+                        className={isVerified ? "text-success" : "text-muted"}
                       />
                       <span>Estado</span>
                     </div>
                     <span
-                      className={`font-bold ${isVerified ? "text-emerald-600" : "text-slate-400"}`}
+                      className={`font-bold ${isVerified ? "text-success" : "text-muted"}`}
                     >
                       {isVerified ? "Verificado" : "Pendiente"}
                     </span>
                   </div>
                   <div className="flex items-center justify-between text-sm">
-                    <div className="flex items-center gap-2 text-slate-500">
-                      <FiClock className="text-slate-400" />
+                    <div className="flex items-center gap-2 text-muted">
+                      <FiClock className="text-muted" />
                       <span>Miembro desde</span>
                     </div>
-                    <span className="font-bold text-slate-700 capitalize">
+                    <span className="font-bold text-fg capitalize">
                       {formatDate(user?.creadoEn || user?.createdAt)}
                     </span>
                   </div>
@@ -256,7 +254,7 @@ const UserProfilePage = () => {
               <button
                 onClick={refreshProfile}
                 disabled={loading}
-                className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white p-3 text-sm font-medium text-slate-600 shadow-sm transition-all hover:bg-slate-50 hover:text-blue-600"
+                className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-border-subtle bg-white p-3 text-sm font-medium text-muted shadow-sm transition-all hover:bg-window hover:text-accent"
               >
                 <FiRefreshCw
                   className={`h-4 w-4 ${loading ? "animate-spin" : ""}`}
@@ -268,17 +266,17 @@ const UserProfilePage = () => {
             {/* --- COLUMNA DERECHA: FORMULARIOS --- */}
             <div className="space-y-6 lg:col-span-8">
               {/* --- TARJETA 1: DATOS PERSONALES --- */}
-              <div className="rounded-2xl border border-slate-100 bg-white p-8 shadow-sm">
+              <div className="rounded-2xl border border-border-subtle bg-white p-8 shadow-sm">
                 <div className="mb-8 flex items-center justify-between">
                   <div className="flex items-center gap-4">
-                    <div className="rounded-xl bg-blue-50 p-3 text-blue-600">
+                    <div className="rounded-xl bg-accent/10 p-3 text-accent">
                       <FiUser size={22} />
                     </div>
                     <div>
-                      <h3 className="text-lg font-bold text-slate-900">
+                      <h3 className="text-lg font-bold text-fg">
                         Datos Personales
                       </h3>
-                      <p className="text-xs text-slate-400">
+                      <p className="text-xs text-muted">
                         Información básica de tu cuenta.
                       </p>
                     </div>
@@ -286,7 +284,7 @@ const UserProfilePage = () => {
                   {!isEditing && (
                     <button
                       onClick={() => setIsEditing(true)}
-                      className="flex items-center gap-2 rounded-lg bg-blue-50 px-4 py-2 text-sm font-bold text-blue-600 transition-all hover:bg-blue-100"
+                      className="flex items-center gap-2 rounded-lg bg-accent/10 px-4 py-2 text-sm font-bold text-accent transition-all hover:bg-accent/10"
                     >
                       <FiEdit3 className="h-4 w-4" />
                       <span>Editar</span>
@@ -298,7 +296,7 @@ const UserProfilePage = () => {
                   <div className="mb-6 grid grid-cols-1 gap-8 md:grid-cols-2">
                     {/* Input: Nombre */}
                     <div className="space-y-2">
-                      <label className="text-xs font-bold tracking-wider text-slate-400 uppercase">
+                      <label className="text-xs font-bold tracking-wider text-muted uppercase">
                         Nombre Completo
                       </label>
                       {isEditing ? (
@@ -307,11 +305,11 @@ const UserProfilePage = () => {
                           name="nombre"
                           value={formData.nombre}
                           onChange={handleChange}
-                          className="w-full border-b-2 border-slate-200 bg-transparent px-0 py-2 text-base font-bold text-slate-800 placeholder-slate-300 transition-colors outline-none focus:border-blue-600"
+                          className="w-full border-b-2 border-border-subtle bg-transparent px-0 py-2 text-base font-bold text-fg placeholder-muted transition-colors outline-none focus:border-accent"
                           placeholder="Tu Nombre"
                         />
                       ) : (
-                        <div className="border-b border-transparent py-2 text-base font-bold text-slate-800">
+                        <div className="border-b border-transparent py-2 text-base font-bold text-fg">
                           {formData.nombre || "Sin nombre"}
                         </div>
                       )}
@@ -319,7 +317,7 @@ const UserProfilePage = () => {
 
                     {/* Input: Correo */}
                     <div className="space-y-2">
-                      <label className="text-xs font-bold tracking-wider text-slate-400 uppercase">
+                      <label className="text-xs font-bold tracking-wider text-muted uppercase">
                         Correo Electrónico
                       </label>
                       {isEditing ? (
@@ -328,10 +326,10 @@ const UserProfilePage = () => {
                           name="correo"
                           value={formData.correo}
                           onChange={handleChange}
-                          className="w-full border-b-2 border-slate-200 bg-transparent px-0 py-2 text-base font-bold text-slate-800 placeholder-slate-300 transition-colors outline-none focus:border-blue-600"
+                          className="w-full border-b-2 border-border-subtle bg-transparent px-0 py-2 text-base font-bold text-fg placeholder-muted transition-colors outline-none focus:border-accent"
                         />
                       ) : (
-                        <div className="border-b border-transparent py-2 text-base font-bold text-slate-800">
+                        <div className="border-b border-transparent py-2 text-base font-bold text-fg">
                           {formData.correo}
                         </div>
                       )}
@@ -347,10 +345,10 @@ const UserProfilePage = () => {
                         exit={{ opacity: 0, height: 0 }}
                         className={`mb-6 flex items-center gap-2 rounded-lg p-3 text-sm font-medium ${
                           message.type === "success"
-                            ? "bg-emerald-50 text-emerald-700"
+                            ? "bg-success/10 text-success"
                             : message.type === "error"
-                              ? "bg-rose-50 text-rose-700"
-                              : "bg-blue-50 text-blue-700"
+                              ? "bg-destructive/10 text-destructive"
+                              : "bg-accent/10 text-accent"
                         }`}
                       >
                         {message.type === "success" ? (
@@ -370,19 +368,19 @@ const UserProfilePage = () => {
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
-                        className="flex justify-end gap-3 border-t border-slate-100 pt-4"
+                        className="flex justify-end gap-3 border-t border-border-subtle pt-4"
                       >
                         <button
                           type="button"
                           onClick={handleCancel}
-                          className="rounded-lg px-4 py-2 text-sm font-bold text-slate-500 transition-colors hover:bg-slate-50"
+                          className="rounded-lg px-4 py-2 text-sm font-bold text-muted transition-colors hover:bg-window"
                         >
                           Cancelar
                         </button>
                         <button
                           type="submit"
                           disabled={loading}
-                          className="flex items-center gap-2 rounded-lg bg-blue-600 px-6 py-2 text-sm font-bold text-white shadow-md transition-all hover:bg-blue-700 disabled:opacity-70"
+                          className="flex items-center gap-2 rounded-lg bg-accent-bg px-6 py-2 text-sm font-bold text-white shadow-md transition-all hover:bg-accent-bg disabled:opacity-70"
                         >
                           {loading ? "Guardando..." : "Guardar Cambios"}
                         </button>
@@ -393,16 +391,14 @@ const UserProfilePage = () => {
               </div>
 
               {/* --- TARJETA 2: SEGURIDAD (Estilo Blanco Limpio) --- */}
-              <div className="flex flex-col items-start justify-between gap-6 rounded-2xl border border-slate-100 bg-white p-6 shadow-sm md:flex-row md:items-center md:p-8">
+              <div className="flex flex-col items-start justify-between gap-6 rounded-2xl border border-border-subtle bg-white p-6 shadow-sm md:flex-row md:items-center md:p-8">
                 <div className="flex items-center gap-4">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-slate-100 bg-slate-50 text-slate-600">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-border-subtle bg-window text-muted">
                     <FiLock size={24} />
                   </div>
                   <div>
-                    <h3 className="text-base font-bold text-slate-900">
-                      Contraseña
-                    </h3>
-                    <p className="mt-1 text-xs text-slate-400 md:text-sm">
+                    <h3 className="text-base font-bold text-fg">Contraseña</h3>
+                    <p className="mt-1 text-xs text-muted md:text-sm">
                       Te enviaremos un enlace para restablecerla.
                     </p>
                   </div>
@@ -410,7 +406,7 @@ const UserProfilePage = () => {
                 <button
                   onClick={sendPasswordReset}
                   disabled={pwdLoading}
-                  className="rounded-lg border border-slate-200 px-5 py-2.5 text-sm font-bold whitespace-nowrap text-slate-700 transition-all hover:border-slate-300 hover:bg-slate-50 disabled:opacity-50"
+                  className="rounded-lg border border-border-subtle px-5 py-2.5 text-sm font-bold whitespace-nowrap text-fg transition-all hover:border-border-subtle hover:bg-window disabled:opacity-50"
                 >
                   {pwdLoading ? "Enviando..." : "Cambiar Contraseña"}
                 </button>
@@ -418,15 +414,15 @@ const UserProfilePage = () => {
 
               {/* Alerta de Verificación (Si no está verificado) */}
               {!isVerified && (
-                <div className="flex items-start gap-3 rounded-xl border border-amber-100 bg-amber-50 p-4">
-                  <div className="rounded-full bg-amber-100 p-2 text-amber-600">
+                <div className="flex items-start gap-3 rounded-xl border border-warning/25 bg-warning/10 p-4">
+                  <div className="rounded-full bg-warning/10 p-2 text-warning">
                     <FiShield />
                   </div>
                   <div>
-                    <h4 className="text-sm font-bold text-amber-800">
+                    <h4 className="text-sm font-bold text-warning">
                       Verificación Requerida
                     </h4>
-                    <p className="mt-1 text-xs text-amber-700">
+                    <p className="mt-1 text-xs text-warning">
                       Tu cuenta aún no está verificada. Algunas funciones
                       podrían estar limitadas. Revisa tu correo.
                     </p>

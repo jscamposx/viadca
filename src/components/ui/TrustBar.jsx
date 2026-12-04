@@ -61,10 +61,10 @@ export default function TrustBar({ className = "" }) {
                 <Icon className="h-5 w-5" aria-hidden="true" />
               </div>
               <div>
-                <div className="text-[13px] font-semibold text-slate-800 sm:text-sm">
+                <div className="text-[13px] font-semibold text-fg sm:text-sm">
                   {title}
                 </div>
-                <div className="text-[11px] text-slate-600 sm:text-xs">
+                <div className="text-[11px] text-muted sm:text-xs">
                   {subtitle}
                 </div>
               </div>
