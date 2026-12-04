@@ -199,16 +199,21 @@ curl -A facebookexternalhit https://www.viadca.app/paquetes/<codigo> | grep "og:
 
 ## 10. Estado actual
 
-**Fase 1 completada** (limpieza, bugs de producción, reglas escritas).
+**Fases 1 y 2 completadas**, **fase 3 casi** (falta la conversión visual de
+`UnifiedNav`).
 
 Deuda conocida, con dueño asignado por fase:
 
-- **`pnpm lint` falla con 139 errores y 27 warnings, y es preexistente**
-  (en `main` eran 155 y 28; el código muerto cargaba 16). Son casi todos
-  `no-unused-vars`, parámetros de `catch` sin usar y `no-prototype-builtins`.
-  No es una regresión: **la puerta de cada fase es "sin errores nuevos", no
-  "cero errores"**. La migración a TypeScript (fase 7) los saca a flote de
-  todos modos.
+- **`pnpm lint` falla con 124 errores y 27 warnings, y es preexistente**
+  (en `main` eran 155 y 28). Son casi todos `no-unused-vars`, parámetros de
+  `catch` sin usar y `no-prototype-builtins`. **La puerta de cada fase es
+  "sin errores nuevos", no "cero errores"**; la migración a TypeScript
+  (fase 7) los saca a flote de todos modos.
+  Ojo con la cuenta: 15 de los que parecían errores eran falsos positivos del
+  propio config, que no incluía `eslint-plugin-react` y por tanto no sabía
+  que `<Foo />` usa la variable `Foo`. Se activó `react/jsx-uses-vars` en la
+  fase 3; el apaño `varsIgnorePattern: "^[A-Z_]"` sigue ahí y la fase 7 debe
+  poder quitarlo.
 - **`server-og.js` no puede ejecutarse**: importa `express` y `node-fetch`, y
   **ninguno de los dos está declarado como dependencia**; tampoco hay script
   `start`. Es código muerto, no un camino de servido vivo, aunque
@@ -230,12 +235,12 @@ Deuda conocida, con dueño asignado por fase:
   API se cae en producción, el sitio enseña un teléfono que no es del
   negocio. En desarrollo pasa siempre, porque sin `VITE_API_URL` la base
   resuelve a `http://localhost:3000` y no hay backend local.
-- **Aprobación de scripts de build de pnpm**: se declara en los dos sitios a
+- **Aprobación de scripts de build de pnpm**: declarada en los dos sitios a
   propósito. `pnpm` 12 (el local) lee `allowBuilds` de `pnpm-workspace.yaml`;
   `pnpm` 10 (lo que usaría un CI) lee `pnpm.onlyBuiltDependencies` de
-  `package.json`. `@swc/core`, `@tailwindcss/oxide` y `esbuild` compilan
-  binarios nativos y los necesitan; `core-js` solo imprime un mensaje de
-  donaciones, así que queda desaprobado.
+  `package.json`. Resuelto en la fase 3: `@swc/core`, `@tailwindcss/oxide` y
+  `esbuild` ya compilan sus binarios; `core-js` queda desaprobado porque su
+  postinstall solo imprime un mensaje de donaciones.
 - **`PackageViewPage.jsx` todavía navega con recarga completa** (regla 5.1):
   `window.location.href = "/"` en `:185` y `:242`, `= "/paquetes"` en `:249`,
   y `window.location.assign("/")` en `:424`, `:434` y `:437`. Funciona, pero
@@ -254,3 +259,16 @@ Deuda conocida, con dueño asignado por fase:
   `.hover-lift:hover` están definidos dos veces. Es intencional — preserva la
   cascada que tenían `index.css` y `App.css` por separado. Se resuelve en la
   fase 4, cuando esa capa pasa a tokens.
+
+### Pendiente inmediato (fase 3)
+
+**`UnifiedNav` sigue con el diseño viejo.** Se le extrajo la lógica a
+`useUnifiedNav.js` y se le quitaron los literales de ruta, pero las 746
+líneas de JSX conservan los degradados, las sombras y los azules/morados.
+Es el componente que aparece en todas las páginas públicas, con modo
+transparente, panel móvil, menú de usuario y enlaces de sección, así que la
+conversión merece un paso propio con verificación en móvil y escritorio y en
+los dos temas.
+
+Hasta que eso pase, el modo oscuro sigue siendo opt-in: la cabecera pública
+se vería clara sobre contenido oscuro.
