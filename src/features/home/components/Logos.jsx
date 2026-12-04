@@ -1,6 +1,6 @@
 import React from "react";
 
-import { AnimatedSection, useSectionReveal } from "../../../hooks/scrollAnimations";
+import { AnimatedSection, useSectionReveal } from "../../../hooks/useScrollAnimations";
 
 const defaultLogos = [
   { src: "/HomePage/logo1.avif", alt: "Partner 1", h: "h-24", width: 240, height: 96 },

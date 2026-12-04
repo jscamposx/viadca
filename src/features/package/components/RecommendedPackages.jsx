@@ -6,7 +6,7 @@ import { formatPrecio, sanitizeMoneda } from "../../../utils/priceUtils";
 import {
   AnimatedSection,
   useSectionReveal,
-} from "../../../hooks/scrollAnimations";
+} from "../../../hooks/useScrollAnimations";
 import {
   FiArrowRight,
   FiClock,

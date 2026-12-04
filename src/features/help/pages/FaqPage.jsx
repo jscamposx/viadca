@@ -2,7 +2,7 @@ import React, { useMemo } from "react";
 import {
   AnimatedSection,
   useSectionReveal,
-} from "../../../hooks/scrollAnimations";
+} from "../../../hooks/useScrollAnimations";
 import FaqSchema from "../components/FaqSchema";
 import { useSEO } from "../../../hooks/useSEO";
 import Footer from "../../home/components/Footer";

@@ -1,5 +1,5 @@
 import React, { useRef, useCallback, useEffect, useState } from "react";
-import { AnimatedSection } from "../../../hooks/scrollAnimations";
+import { AnimatedSection } from "../../../hooks/useScrollAnimations";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import "../styles/destinations.css";
 

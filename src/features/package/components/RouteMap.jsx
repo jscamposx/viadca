@@ -268,7 +268,7 @@ const RouteMap = ({ paquete }) => {
       const lat = parseFloat(dest.destino_lat);
       const lng = parseFloat(dest.destino_lng);
       const url = `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
-      window.open(url, '_blank');
+      window.open(url, '_blank', 'noopener,noreferrer');
     } else {
       // Múltiples destinos: crear ruta
       const origin = destinosConCoordenadas[0];
@@ -284,7 +284,7 @@ const RouteMap = ({ paquete }) => {
         url += `&waypoints=${waypoints}`;
       }
       
-      window.open(url, '_blank');
+      window.open(url, '_blank', 'noopener,noreferrer');
     }
   };
 

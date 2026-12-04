@@ -58,7 +58,7 @@ export const useContactActions = () => {
             ? customMessage.trim()
             : defaultText;
         const url = `https://wa.me/${phone}?text=${encodeURIComponent(safeMessage)}`;
-        window.open(url, "_blank");
+        window.open(url, "_blank", "noopener,noreferrer");
       } catch (e) {
         console.error("No se pudo abrir WhatsApp:", e);
       }

@@ -8,7 +8,7 @@ import apiClient from "../../../api/axiosConfig";
 import OptimizedImage from "../../../components/ui/OptimizedImage";
 import { formatPrecio, sanitizeMoneda } from "../../../utils/priceUtils";
 import PageTransition from "../../../components/ui/PageTransition";
-import { AnimatedSection } from "../../../hooks/scrollAnimations";
+import { AnimatedSection } from "../../../hooks/useScrollAnimations";
 import { Link } from "react-router-dom";
 import FiltersPanel from "../components/FiltersPanel";
 import CategoryTabs from "../components/CategoryTabs";

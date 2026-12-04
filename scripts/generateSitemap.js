@@ -28,11 +28,11 @@ function generateSitemap(packages = []) {
   const staticUrls = [
     { loc: "", priority: "1.0", changefreq: "daily" },
     { loc: "/paquetes", priority: "0.9", changefreq: "daily" },
-    { loc: "/destinos", priority: "0.8", changefreq: "weekly" },
     { loc: "/preguntas-frecuentes", priority: "0.7", changefreq: "weekly" },
     { loc: "/contacto", priority: "0.6", changefreq: "monthly" },
-    { loc: "/aviso-privacidad", priority: "0.3", changefreq: "yearly" },
+    { loc: "/privacidad", priority: "0.3", changefreq: "yearly" },
     { loc: "/terminos", priority: "0.3", changefreq: "yearly" },
+    { loc: "/cookies", priority: "0.3", changefreq: "yearly" },
   ];
 
   const urls = [

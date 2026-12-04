@@ -1,8 +1,8 @@
 {
-  "name": "demo-viaje",
+  "name": "viadca-frontend",
   "private": true,
   "version": "0.0.0",
-  "homepage": "https://viadca.onrender.com",
+  "homepage": "https://www.viadca.app",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -16,7 +16,6 @@
     "build:analyze": "vite build && npx vite-bundle-analyzer",
     "build:gzip": "vite build && gzip-size-cli dist/**/*.{js,css}",
     "serve:compressed": "vite preview --host",
-    "env-check": "node env-check.js",
     "generate-sitemap": "node scripts/generateSitemap.js"
   },
   "dependencies": {
@@ -42,13 +41,13 @@
     "@types/react-dom": "^19.1.6",
     "@vitejs/plugin-legacy": "^7.2.1",
     "@vitejs/plugin-react-swc": "^3.10.2",
-    "autoprefixer": "^10.4.20",
     "eslint": "^9.29.0",
     "eslint-config-prettier": "^10.1.5",
     "eslint-plugin-react-hooks": "^5.2.0",
     "eslint-plugin-react-refresh": "^0.4.20",
     "globals": "^16.2.0",
     "prettier": "^3.6.2",
+    "prettier-plugin-tailwindcss": "^0.8.1",
     "terser": "^5.43.1",
     "vite": "^7.0.0",
     "vite-plugin-compression": "^0.5.1"
@@ -59,5 +58,12 @@
     "not op_mini all",
     "iOS >= 12",
     "Safari >= 13"
-  ]
+  ],
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@swc/core",
+      "@tailwindcss/oxide",
+      "esbuild"
+    ]
+  }
 }
