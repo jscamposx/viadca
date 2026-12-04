@@ -29,7 +29,7 @@ const StatCard = ({
 }) => {
   return (
     <div
-      className={`glass-panel glass-border-gradient rounded-2xl border p-5 ${borderColor} ${bgColor} transition-all hover:shadow-lg`}
+      className={`rounded-card border p-5 ${borderColor} ${bgColor} transition-colors`}
     >
       <div className="flex items-start justify-between">
         <div className="flex-1">
@@ -38,7 +38,7 @@ const StatCard = ({
           {subtitle && <p className="text-xs text-muted">{subtitle}</p>}
         </div>
         <div
-          className={`h-12 w-12 rounded-xl ${bgColor} border ${borderColor} flex items-center justify-center`}
+          className={`h-12 w-12 rounded-card ${bgColor} border ${borderColor} flex items-center justify-center`}
         >
           <Icon className={`h-6 w-6 ${color}`} />
         </div>
@@ -56,7 +56,7 @@ const TopItem = ({ name, count, rank, icon: Icon }) => {
   };
 
   return (
-    <div className="flex items-center justify-between gap-2 rounded-lg p-3 transition-colors hover:bg-window">
+    <div className="flex items-center justify-between gap-2 rounded-control p-3 transition-colors hover:bg-window">
       <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
         <span
           className={`inline-flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full border text-xs font-bold sm:h-7 sm:w-7 ${getBadgeColor(rank)}`}
@@ -89,7 +89,7 @@ const QueueStatsCards = () => {
 
   if (loading && !stats) {
     return (
-      <div className="glass-panel rounded-2xl p-12 text-center">
+      <div className="rounded-card border border-border-subtle bg-card p-12 text-center">
         <FiActivity className="mx-auto mb-4 h-12 w-12 animate-spin text-accent" />
         <p className="text-muted">Cargando estadísticas...</p>
       </div>
@@ -98,7 +98,7 @@ const QueueStatsCards = () => {
 
   if (error) {
     return (
-      <div className="glass-panel rounded-2xl border border-destructive/25 bg-destructive/10 p-6">
+      <div className="rounded-card border border-destructive/25 bg-destructive/10 p-6">
         <div className="flex items-center gap-3 text-destructive">
           <FiXCircle className="h-6 w-6" />
           <div>
@@ -158,13 +158,13 @@ const QueueStatsCards = () => {
       </div>
 
       {/* Tiempos Promedio */}
-      <div className="glass-panel glass-border-gradient rounded-2xl border border-white/40 p-6">
+      <div className="rounded-card border border-white/40 bg-card p-6">
         <h3 className="mb-4 flex items-center gap-2 text-lg font-bold text-fg">
           <FiClock className="h-5 w-5 text-accent" />
           Tiempos Promedio de Ejecución
         </h3>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <div className="rounded-xl border border-accent/25 bg-accent/10 p-4">
+          <div className="rounded-card border border-accent/25 bg-accent/10 p-4">
             <p className="mb-1 text-xs font-medium text-muted">
               Tiempo en Cola
             </p>
@@ -174,7 +174,7 @@ const QueueStatsCards = () => {
             <p className="mt-1 text-xs text-muted">Antes de iniciar</p>
           </div>
 
-          <div className="rounded-xl border border-accent/25 bg-accent/10 p-4">
+          <div className="rounded-card border border-accent/25 bg-accent/10 p-4">
             <p className="mb-1 text-xs font-medium text-muted">
               Tiempo de Ejecución
             </p>
@@ -184,7 +184,7 @@ const QueueStatsCards = () => {
             <p className="mt-1 text-xs text-muted">Procesamiento activo</p>
           </div>
 
-          <div className="rounded-xl border border-success/25 bg-success/10 p-4">
+          <div className="rounded-card border border-success/25 bg-success/10 p-4">
             <p className="mb-1 text-xs font-medium text-muted">Tiempo Total</p>
             <p className="text-2xl font-bold text-success">
               {formatDuration(stats.avgTotalTimeMs)}
@@ -196,7 +196,7 @@ const QueueStatsCards = () => {
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {/* Top Endpoints */}
-        <div className="glass-panel glass-border-gradient rounded-2xl border border-white/40 p-6">
+        <div className="rounded-card border border-white/40 bg-card p-6">
           <h3 className="mb-4 flex items-center gap-2 text-lg font-bold text-fg">
             <FiLink className="h-5 w-5 text-accent" />
             Endpoints Más Utilizados
@@ -223,7 +223,7 @@ const QueueStatsCards = () => {
         </div>
 
         {/* Top Usuarios */}
-        <div className="glass-panel glass-border-gradient rounded-2xl border border-white/40 p-6">
+        <div className="rounded-card border border-white/40 bg-card p-6">
           <h3 className="mb-4 flex items-center gap-2 text-lg font-bold text-fg">
             <FiUsers className="h-5 w-5 text-accent" />
             Usuarios Más Activos
@@ -251,7 +251,7 @@ const QueueStatsCards = () => {
       </div>
 
       {/* Distribución por Método HTTP */}
-      <div className="glass-panel glass-border-gradient rounded-2xl border border-white/40 p-6">
+      <div className="rounded-card border border-white/40 bg-card p-6">
         <h3 className="mb-4 flex items-center gap-2 text-lg font-bold text-fg">
           <FiBarChart2 className="h-5 w-5 text-accent" />
           Distribución por Método HTTP
@@ -296,7 +296,7 @@ const QueueStatsCards = () => {
               return (
                 <div
                   key={method}
-                  className={`${colors.bg} border ${colors.border} rounded-xl p-4 text-center`}
+                  className={`${colors.bg} border ${colors.border} rounded-card p-4 text-center`}
                 >
                   <p className="mb-1 text-xs font-medium text-muted">
                     {method}
@@ -315,7 +315,7 @@ const QueueStatsCards = () => {
       </div>
 
       {/* Estado Detallado */}
-      <div className="glass-panel glass-border-gradient rounded-2xl border border-white/40 p-6">
+      <div className="rounded-card border border-white/40 bg-card p-6">
         <h3 className="mb-4 flex items-center gap-2 text-lg font-bold text-fg">
           <FiActivity className="h-5 w-5 text-accent" />
           Resumen por Estado
@@ -374,7 +374,7 @@ const QueueStatsCards = () => {
               return (
                 <div
                   key={status}
-                  className={`${config.bg} border ${config.border} rounded-xl p-4`}
+                  className={`${config.bg} border ${config.border} rounded-card p-4`}
                 >
                   <div className="mb-2 flex items-center justify-center">
                     <Icon className={`h-5 w-5 ${config.color}`} />

@@ -70,7 +70,7 @@ const UsuariosAutorizadosSelector = ({
 
   if (loading) {
     return (
-      <div className="rounded-xl border border-border-subtle bg-gradient-to-br from-slate-50 to-white p-4 shadow-sm sm:rounded-2xl sm:p-6">
+      <div className="rounded-card border border-border-subtle bg-gradient-to-br from-slate-50 to-white p-4 sm:rounded-card sm:p-6">
         <div className="flex items-center justify-center py-8">
           <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-accent"></div>
           <span className="ml-3 text-muted">Cargando usuarios...</span>
@@ -81,7 +81,7 @@ const UsuariosAutorizadosSelector = ({
 
   if (error) {
     return (
-      <div className="rounded-xl border border-destructive/25 bg-gradient-to-br from-slate-50 to-white p-4 shadow-sm sm:rounded-2xl sm:p-6">
+      <div className="rounded-card border border-destructive/25 bg-gradient-to-br from-slate-50 to-white p-4 sm:rounded-card sm:p-6">
         <div className="flex items-center gap-3 text-destructive">
           <FiAlertCircle className="h-5 w-5 flex-shrink-0" />
           <p className="text-sm">{error}</p>
@@ -91,9 +91,9 @@ const UsuariosAutorizadosSelector = ({
   }
 
   return (
-    <div className="rounded-xl border border-border-subtle bg-gradient-to-br from-slate-50 to-white p-4 shadow-sm sm:rounded-2xl sm:p-6">
+    <div className="rounded-card border border-border-subtle bg-gradient-to-br from-slate-50 to-white p-4 sm:rounded-card sm:p-6">
       <h4 className="mb-4 flex items-center gap-2 text-base font-semibold text-fg sm:mb-6 sm:gap-3 sm:text-lg">
-        <div className="rounded-lg bg-accent/10 p-1.5 sm:p-2">
+        <div className="rounded-control bg-accent/10 p-1.5 sm:p-2">
           <FiUsers className="h-4 w-4 text-accent sm:h-5 sm:w-5" />
         </div>
         <span className="flex-1">Usuarios Autorizados</span>
@@ -109,7 +109,7 @@ const UsuariosAutorizadosSelector = ({
       </h4>
 
       {/* Banner de información */}
-      <div className="mb-4 rounded-lg border border-accent/25 bg-accent/10 p-3 sm:rounded-xl sm:p-4">
+      <div className="mb-4 rounded-control border border-accent/25 bg-accent/10 p-3 sm:rounded-card sm:p-4">
         <div className="flex gap-3">
           <FiUsers className="mt-0.5 h-5 w-5 flex-shrink-0 text-accent" />
           <div>
@@ -134,7 +134,7 @@ const UsuariosAutorizadosSelector = ({
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Buscar por nombre, usuario o correo..."
-            className="w-full rounded-lg border border-border-subtle bg-white py-3 pr-10 pl-10 text-sm transition-all duration-200 focus:border-transparent focus:ring-2 focus:ring-accent/30"
+            className="w-full rounded-control border border-border-subtle bg-card py-3 pr-10 pl-10 text-sm transition-all duration-200 focus:border-transparent focus:ring-2 focus:ring-accent/30"
           />
           {searchTerm && (
             <button
@@ -152,21 +152,21 @@ const UsuariosAutorizadosSelector = ({
         <button
           type="button"
           onClick={handleSelectAll}
-          className="flex-1 rounded-lg bg-accent/10 px-3 py-2 text-sm font-medium text-accent transition-colors duration-200 hover:bg-accent/10"
+          className="flex-1 rounded-control bg-accent/10 px-3 py-2 text-sm font-medium text-accent transition-colors duration-200 hover:bg-accent/10"
         >
           Seleccionar todos
         </button>
         <button
           type="button"
           onClick={handleDeselectAll}
-          className="flex-1 rounded-lg bg-divider px-3 py-2 text-sm font-medium text-fg transition-colors duration-200 hover:bg-divider"
+          className="flex-1 rounded-control bg-divider px-3 py-2 text-sm font-medium text-fg transition-colors duration-200 hover:bg-divider"
         >
           Limpiar selección
         </button>
       </div>
 
       {/* Lista de usuarios */}
-      <div className="max-h-80 overflow-y-auto rounded-lg border border-border-subtle bg-white">
+      <div className="max-h-80 overflow-y-auto rounded-control border border-border-subtle bg-card">
         {filteredUsuarios.length === 0 ? (
           <div className="p-8 text-center text-muted">
             <FiUsers className="mx-auto mb-3 h-12 w-12 text-muted" />
@@ -196,10 +196,10 @@ const UsuariosAutorizadosSelector = ({
                       className="sr-only"
                     />
                     <div
-                      className={`flex h-5 w-5 items-center justify-center rounded border-2 transition-all duration-200 ${
+                      className={`flex h-5 w-5 items-center justify-center rounded-control border-2 transition-all duration-200 ${
                         isSelected
                           ? "border-accent bg-accent-bg"
-                          : "border-border-subtle bg-white"
+                          : "border-border-subtle bg-card"
                       }`}
                     >
                       {isSelected && <FiCheck className="h-3 w-3 text-white" />}
@@ -231,7 +231,7 @@ const UsuariosAutorizadosSelector = ({
 
       {/* Información adicional */}
       {usuariosAutorizadosIds.length === 0 && !esPublico && (
-        <div className="mt-4 rounded-lg border border-warning/25 bg-warning/10 p-3">
+        <div className="mt-4 rounded-control border border-warning/25 bg-warning/10 p-3">
           <p className="flex items-start gap-2 text-xs text-warning">
             <FiAlertCircle className="mt-0.5 h-4 w-4 flex-shrink-0" />
             <span>

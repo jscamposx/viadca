@@ -201,10 +201,10 @@ const PatchPreview = ({ patchPayload, onToggle }) => {
         <button
           type="button"
           onClick={() => setIsVisible(!isVisible)}
-          className={`flex items-center gap-2 rounded-xl border-2 px-4 py-3 text-sm font-medium shadow-lg transition-all duration-300 sm:px-5 sm:py-3 sm:text-base ${
+          className={`flex items-center gap-2 rounded-card border-2 px-4 py-3 text-sm font-medium transition-all duration-300 sm:px-5 sm:py-3 sm:text-base ${
             changeCount > 0
               ? "animate-pulse border-warning bg-warning-bg text-white hover:bg-warning-bg"
-              : "border-border-subtle bg-white text-muted hover:bg-window"
+              : "border-border-subtle bg-card text-muted hover:bg-window"
           }`}
         >
           <FiEye className="h-3 w-3 sm:h-4 sm:w-4" />
@@ -218,7 +218,7 @@ const PatchPreview = ({ patchPayload, onToggle }) => {
         </button>
 
         {isVisible && (
-          <div className="absolute top-full right-0 mt-3 max-h-80 w-80 max-w-[calc(100vw-3rem)] overflow-y-auto rounded-xl border border-border-subtle bg-white shadow-2xl sm:max-h-[32rem] sm:w-96">
+          <div className="absolute top-full right-0 mt-3 max-h-80 w-80 max-w-[calc(100vw-3rem)] overflow-y-auto rounded-card border border-border-subtle bg-card sm:max-h-[32rem] sm:w-96">
             <div className="flex items-center justify-between border-b border-border-subtle p-3 sm:p-4">
               <div className="flex items-center gap-2">
                 <FiInfo className="h-4 w-4 text-warning sm:h-5 sm:w-5" />
@@ -229,7 +229,7 @@ const PatchPreview = ({ patchPayload, onToggle }) => {
               <button
                 type="button"
                 onClick={() => setIsVisible(false)}
-                className="rounded-lg p-1 transition-colors hover:bg-divider"
+                className="rounded-control p-1 transition-colors hover:bg-divider"
               >
                 <FiX className="h-3 w-3 text-muted sm:h-4 sm:w-4" />
               </button>
@@ -241,7 +241,7 @@ const PatchPreview = ({ patchPayload, onToggle }) => {
                 return (
                   <div
                     key={fieldName}
-                    className="group flex flex-col gap-1 rounded-lg border border-border-subtle bg-gradient-to-br from-white via-gray-50 to-white p-2 transition-all duration-300 hover:shadow-md"
+                    className="group flex flex-col gap-1 rounded-control border border-border-subtle bg-gradient-to-br from-white via-gray-50 to-white p-2 transition-all duration-300"
                   >
                     <div className="flex items-center justify-between">
                       <span className="flex items-center gap-1 text-[11px] font-semibold tracking-wide text-fg sm:text-xs">
@@ -255,7 +255,7 @@ const PatchPreview = ({ patchPayload, onToggle }) => {
                       </span>
                       <span className="h-2 w-2 rounded-full bg-warning/10 transition-transform group-hover:scale-125"></span>
                     </div>
-                    <div className="group-hover:border-warning/25/70 group-hover:bg-warning/10/60 rounded-md border border-border-subtle bg-window/70 px-2 py-1.5 text-[11px] font-medium break-words text-muted sm:text-xs">
+                    <div className="group-hover:border-warning/25/70 group-hover:bg-warning/10/60 rounded-control border border-border-subtle bg-window/70 px-2 py-1.5 text-[11px] font-medium break-words text-muted sm:text-xs">
                       {displayValue}
                     </div>
                   </div>

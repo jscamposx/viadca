@@ -39,9 +39,9 @@ const TermsPage = () => {
         hideNavLinks={true}
       />
       <PageTransition>
-        <div className="flex min-h-screen flex-col bg-white font-sans selection:bg-warning/10 selection:text-warning md:bg-window">
+        <div className="flex min-h-screen flex-col bg-card font-sans selection:bg-warning/10 selection:text-warning md:bg-window">
           {/* --- HERO SECTION --- */}
-          <div className="relative overflow-hidden border-b border-border-subtle bg-white pt-32 pb-12 md:border-none">
+          <div className="relative overflow-hidden border-b border-border-subtle bg-card pt-32 pb-12 md:border-none">
             <div className="relative mx-auto max-w-4xl px-6 text-center lg:px-8">
               <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-warning/25 bg-warning/10 px-3 py-1 text-xs font-bold tracking-wider text-warning uppercase">
                 <FiFileText className="h-3.5 w-3.5" />
@@ -69,7 +69,7 @@ const TermsPage = () => {
               {/* --- INTRODUCCIÓN --- */}
               <LegalSection>
                 <div className="flex flex-col items-center gap-6 text-center md:flex-row md:items-start md:text-left">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-warning/10 text-2xl text-warning md:h-16 md:w-16 md:text-3xl">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-card bg-warning/10 text-2xl text-warning md:h-16 md:w-16 md:text-3xl">
                     <FiFileText />
                   </div>
                   <div>
@@ -93,7 +93,7 @@ const TermsPage = () => {
                       ].map((tag, i) => (
                         <span
                           key={i}
-                          className="rounded-md border border-border-subtle bg-divider px-3 py-1 text-xs font-semibold text-muted"
+                          className="rounded-control border border-border-subtle bg-divider px-3 py-1 text-xs font-semibold text-muted"
                         >
                           {tag}
                         </span>
@@ -108,7 +108,7 @@ const TermsPage = () => {
                 {/* Bloque: Precios */}
                 <LegalSection>
                   <div className="mb-6 flex items-center gap-3">
-                    <div className="rounded-lg bg-success/10 p-2 text-success">
+                    <div className="rounded-control bg-success/10 p-2 text-success">
                       <FiDollarSign className="h-5 w-5" />
                     </div>
                     <h2 className="text-lg font-bold text-fg md:text-xl">
@@ -142,7 +142,7 @@ const TermsPage = () => {
                 {/* Bloque: Pagos */}
                 <LegalSection>
                   <div className="mb-6 flex items-center gap-3">
-                    <div className="rounded-lg bg-accent/10 p-2 text-accent">
+                    <div className="rounded-control bg-accent/10 p-2 text-accent">
                       <FiCreditCard className="h-5 w-5" />
                     </div>
                     <h2 className="text-lg font-bold text-fg md:text-xl">
@@ -153,7 +153,7 @@ const TermsPage = () => {
                     <p className="text-sm">
                       Las reglas de juego las pone cada proveedor:
                     </p>
-                    <div className="rounded-xl border border-border-subtle bg-window p-4 text-sm">
+                    <div className="rounded-card border border-border-subtle bg-window p-4 text-sm">
                       <strong>Importante:</strong> Algunas tarifas son{" "}
                       <span className="font-medium text-destructive">
                         no reembolsables
@@ -171,7 +171,7 @@ const TermsPage = () => {
                 {/* Bloque: Documentación */}
                 <LegalSection>
                   <div className="mb-6 flex items-center gap-3">
-                    <div className="rounded-lg bg-accent/10 p-2 text-accent">
+                    <div className="rounded-control bg-accent/10 p-2 text-accent">
                       <FiGlobe className="h-5 w-5" />
                     </div>
                     <h2 className="text-lg font-bold text-fg md:text-xl">
@@ -182,7 +182,7 @@ const TermsPage = () => {
                     Es tu responsabilidad contar con pasaporte vigente, visas y
                     vacunas necesarias.
                   </p>
-                  <div className="bg-accent/10/50 flex items-start gap-3 rounded-lg border border-accent/25 p-3 text-sm text-accent">
+                  <div className="bg-accent/10/50 flex items-start gap-3 rounded-control border border-accent/25 p-3 text-sm text-accent">
                     <FiAlertCircle className="mt-0.5 shrink-0" />
                     <span>
                       Recomendación: Verifica los requisitos migratorios al
@@ -194,7 +194,7 @@ const TermsPage = () => {
                 {/* Bloque: Responsabilidad */}
                 <LegalSection>
                   <div className="mb-6 flex items-center gap-3">
-                    <div className="rounded-lg bg-destructive/10 p-2 text-destructive">
+                    <div className="rounded-control bg-destructive/10 p-2 text-destructive">
                       <FiAlertTriangle className="h-5 w-5" />
                     </div>
                     <h2 className="text-lg font-bold text-fg md:text-xl">
@@ -205,7 +205,7 @@ const TermsPage = () => {
                     No somos responsables por retrasos de aerolíneas, clima o
                     situaciones de fuerza mayor.
                   </p>
-                  <div className="rounded-xl border border-border-subtle bg-window p-4">
+                  <div className="rounded-card border border-border-subtle bg-window p-4">
                     <h4 className="mb-1 text-xs font-semibold text-fg uppercase">
                       Fuerza Mayor
                     </h4>
@@ -252,7 +252,7 @@ const TermsPage = () => {
 
               {/* --- CTA FINAL --- */}
               <div className="mt-12 border-t border-border-subtle px-6 pt-10 md:border-transparent md:px-0">
-                <div className="flex flex-col items-center justify-between gap-8 rounded-2xl border border-border-subtle bg-white p-6 shadow-sm md:border-none md:bg-transparent md:p-0 md:shadow-none lg:flex-row">
+                <div className="flex flex-col items-center justify-between gap-8 rounded-card border border-border-subtle bg-card p-6 md:border-none md:bg-transparent md:p-0 lg:flex-row">
                   <div className="max-w-lg text-center lg:text-left">
                     <h3 className="mb-2 text-2xl font-bold text-fg">
                       ¿Dudas sobre la letra pequeña?
@@ -267,7 +267,7 @@ const TermsPage = () => {
                     <button
                       type="button"
                       onClick={() => openWhatsApp(whatsappMsg)}
-                      className="inline-flex items-center justify-center gap-2 rounded-xl bg-warning-bg px-6 py-3 font-medium text-white shadow-sm transition-colors hover:bg-warning-bg hover:shadow-md"
+                      className="inline-flex items-center justify-center gap-2 rounded-card bg-accent-bg px-6 py-3 font-medium text-accent-fg transition-colors hover:bg-accent-bg-hover"
                     >
                       <FaWhatsapp className="h-5 w-5" />
                       Consultar en WhatsApp
@@ -275,7 +275,7 @@ const TermsPage = () => {
                     <a
                       href={getPhoneHref()}
                       onClick={onPhoneClick}
-                      className="inline-flex items-center justify-center gap-2 rounded-xl border border-border-subtle bg-window px-6 py-3 font-medium text-fg transition-colors hover:bg-divider"
+                      className="inline-flex items-center justify-center gap-2 rounded-card border border-border-subtle bg-window px-6 py-3 font-medium text-fg transition-colors hover:bg-divider"
                     >
                       Llamar a Soporte
                     </a>

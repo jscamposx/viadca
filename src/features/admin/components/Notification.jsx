@@ -67,37 +67,31 @@ const Notification = ({
       bg: "bg-success/10",
       border: "border-l-4 border-success",
       text: "text-success",
-      shadow: "shadow-green-100/50",
     },
     error: {
       bg: "bg-destructive/10",
       border: "border-l-4 border-destructive",
       text: "text-destructive",
-      shadow: "shadow-red-100/50",
     },
     warning: {
       bg: "bg-warning/10",
       border: "border-l-4 border-warning",
       text: "text-warning",
-      shadow: "shadow-yellow-100/50",
     },
     info: {
       bg: "bg-accent/10",
       border: "border-l-4 border-accent",
       text: "text-accent",
-      shadow: "shadow-blue-100/50",
     },
     loading: {
       bg: "bg-accent/10",
       border: "border-l-4 border-accent",
       text: "text-accent",
-      shadow: "shadow-purple-100/50",
     },
     urgent: {
       bg: "bg-warning/10",
       border: "border-l-4 border-warning",
       text: "text-warning",
-      shadow: "shadow-orange-100/50",
     },
   };
 
@@ -156,7 +150,7 @@ const Notification = ({
       }}
     >
       <div
-        className={`${notificationColors[type].bg} ${notificationColors[type].border} ${notificationColors[type].shadow} transform overflow-hidden rounded-xl border border-white/20 shadow-2xl backdrop-blur-sm transition-all duration-300 hover:scale-[1.02] hover:shadow-2xl`}
+        className={`${notificationColors[type].bg} ${notificationColors[type].border} overflow-hidden rounded-card border border-border-subtle shadow-dialog transition-colors duration-300`}
       >
         {!persistent && type !== "loading" && (
           <div className="h-1 w-full bg-white/30">
@@ -212,7 +206,7 @@ const Notification = ({
                 <div className="mt-3">
                   <button
                     onClick={action.onClick}
-                    className={`rounded-lg bg-white/20 px-3 py-1.5 text-xs font-medium backdrop-blur-sm transition-all duration-200 hover:scale-105 active:scale-95 ${notificationColors[type].text} hover:bg-white/30`}
+                    className={`rounded-control bg-white/20 px-3 py-1.5 text-xs font-medium backdrop-blur-sm transition-all duration-200 hover:scale-105 active:scale-95 ${notificationColors[type].text} hover:bg-white/30`}
                   >
                     {action.label}
                   </button>

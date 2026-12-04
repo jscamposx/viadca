@@ -76,9 +76,9 @@ const ForgotPasswordPage = () => {
 
             {/* Patrón geométrico */}
             <div className="absolute inset-0 opacity-20">
-              <div className="absolute top-10 left-10 h-16 w-16 rotate-45 rounded-lg border-2 border-white"></div>
-              <div className="absolute top-40 right-20 h-24 w-24 rotate-12 rounded-lg border-2 border-white"></div>
-              <div className="absolute bottom-20 left-1/3 h-20 w-20 rotate-30 rounded-lg border-2 border-white"></div>
+              <div className="absolute top-10 left-10 h-16 w-16 rotate-45 rounded-control border-2 border-white"></div>
+              <div className="absolute top-40 right-20 h-24 w-24 rotate-12 rounded-control border-2 border-white"></div>
+              <div className="absolute bottom-20 left-1/3 h-20 w-20 rotate-30 rounded-control border-2 border-white"></div>
             </div>
           </div>
 
@@ -102,7 +102,7 @@ const ForgotPasswordPage = () => {
 
             <div>
               <div className="flex items-center gap-2 text-sm text-success">
-                <div className="h-3 w-3 animate-pulse rounded-full bg-white"></div>
+                <div className="h-3 w-3 animate-pulse rounded-full bg-card"></div>
                 <span>+50,000 viajeros protegidos</span>
               </div>
             </div>
@@ -137,7 +137,7 @@ const ForgotPasswordPage = () => {
             </div>
 
             {/* Contenedor del formulario con altura adaptable */}
-            <div className="overflow-hidden rounded-2xl border border-success/25 bg-white shadow-xl">
+            <div className="overflow-hidden rounded-card border border-success/25 bg-card">
               <div className="p-6 md:p-8">
                 {/* Título para escritorio */}
                 <div className="mb-8 hidden md:block">
@@ -149,7 +149,7 @@ const ForgotPasswordPage = () => {
 
                 {/* Mensaje */}
                 <div
-                  className="mb-6 flex items-start gap-3 rounded-xl border border-success/25 bg-success/10 p-4 text-success"
+                  className="mb-6 flex items-start gap-3 rounded-card border border-success/25 bg-success/10 p-4 text-success"
                   role="alert"
                   aria-live="polite"
                 >
@@ -160,7 +160,7 @@ const ForgotPasswordPage = () => {
                 <div className="space-y-6">
                   <Link
                     to={ROUTES.login}
-                    className="inline-block w-full transform rounded-xl bg-success-bg px-6 py-3.5 text-center font-semibold text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:from-green-700 hover:to-emerald-700 hover:shadow-lg"
+                    className="inline-block w-full transform rounded-card bg-success-bg px-6 py-3.5 text-center font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:from-green-700 hover:to-emerald-700"
                   >
                     Volver al Login
                   </Link>
@@ -180,7 +180,7 @@ const ForgotPasswordPage = () => {
             </div>
 
             {/* Información adicional */}
-            <div className="mt-6 rounded-xl border border-success/25 bg-white p-4 shadow-sm">
+            <div className="mt-6 rounded-card border border-success/25 bg-card p-4">
               <div className="flex items-start gap-3">
                 <div className="rounded-full bg-success/10 p-2">
                   <FiHelpCircle className="h-5 w-5 text-success" />
@@ -225,9 +225,9 @@ const ForgotPasswordPage = () => {
 
             {/* Patrón geométrico */}
             <div className="absolute inset-0 opacity-20">
-              <div className="absolute top-10 left-10 h-16 w-16 rotate-45 rounded-lg border-2 border-white"></div>
-              <div className="absolute top-40 right-20 h-24 w-24 rotate-12 rounded-lg border-2 border-white"></div>
-              <div className="absolute bottom-20 left-1/3 h-20 w-20 rotate-30 rounded-lg border-2 border-white"></div>
+              <div className="absolute top-10 left-10 h-16 w-16 rotate-45 rounded-control border-2 border-white"></div>
+              <div className="absolute top-40 right-20 h-24 w-24 rotate-12 rounded-control border-2 border-white"></div>
+              <div className="absolute bottom-20 left-1/3 h-20 w-20 rotate-30 rounded-control border-2 border-white"></div>
             </div>
           </div>
 
@@ -286,7 +286,7 @@ const ForgotPasswordPage = () => {
             </div>
 
             {/* Contenedor del formulario con altura adaptable */}
-            <div className="overflow-hidden rounded-2xl border border-border-subtle bg-white shadow-xl">
+            <div className="overflow-hidden rounded-card border border-border-subtle bg-card">
               <div className="p-6 md:p-8">
                 {/* Título para escritorio */}
                 <div className="mb-8 hidden md:block">
@@ -301,7 +301,7 @@ const ForgotPasswordPage = () => {
                 {/* Mensaje de error */}
                 {error && (
                   <div
-                    className="mb-6 flex items-start gap-3 rounded-xl border border-destructive/25 bg-destructive/10 p-4 text-destructive"
+                    className="mb-6 flex items-start gap-3 rounded-card border border-destructive/25 bg-destructive/10 p-4 text-destructive"
                     role="alert"
                     aria-live="assertive"
                   >
@@ -328,7 +328,7 @@ const ForgotPasswordPage = () => {
                         type="email"
                         value={email}
                         onChange={handleEmailChange}
-                        className={`w-full rounded-xl border py-3.5 pr-4 pl-11 transition-all duration-300 focus:border-accent focus:ring-2 focus:ring-accent/30 ${
+                        className={`w-full rounded-card border py-3.5 pr-4 pl-11 transition-all duration-300 focus:border-accent focus:ring-2 focus:ring-accent/30 ${
                           error
                             ? "border-destructive/25 bg-destructive/10"
                             : "border-border-subtle hover:border-border-subtle"
@@ -356,7 +356,7 @@ const ForgotPasswordPage = () => {
                     type="submit"
                     disabled={isLoading}
                     aria-busy={isLoading}
-                    className="group w-full transform rounded-xl bg-accent-bg px-6 py-3.5 font-medium text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:from-indigo-700 hover:to-purple-700 hover:shadow-lg disabled:transform-none disabled:cursor-not-allowed disabled:opacity-70"
+                    className="group w-full transform rounded-card bg-accent-bg px-6 py-3.5 font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:from-indigo-700 hover:to-purple-700 disabled:transform-none disabled:cursor-not-allowed disabled:opacity-70"
                   >
                     <div className="flex items-center justify-center gap-3">
                       {isLoading ? (
@@ -399,7 +399,7 @@ const ForgotPasswordPage = () => {
             </div>
 
             {/* Información adicional */}
-            <div className="mt-6 rounded-xl border border-accent/25 bg-white p-4 shadow-sm">
+            <div className="mt-6 rounded-card border border-accent/25 bg-card p-4">
               <div className="flex items-start gap-3">
                 <div className="rounded-full bg-accent/10 p-2">
                   <FiHelpCircle className="h-5 w-5 text-accent" />

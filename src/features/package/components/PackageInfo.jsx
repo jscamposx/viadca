@@ -11,7 +11,7 @@ const InfoCard = ({
   index,
 }) => (
   <div
-    className={`group relative overflow-hidden rounded-xl border border-border-subtle/50 bg-white shadow-md backdrop-blur-sm transition-all duration-300 hover:shadow-xl md:rounded-2xl md:shadow-lg ${colorClass}`}
+    className={`group relative overflow-hidden rounded-card border border-border-subtle/50 bg-card backdrop-blur-sm transition-all duration-300 md:rounded-card ${colorClass}`}
     style={{ animationDelay: `${index * 150}ms` }}
   >
     <div
@@ -21,7 +21,7 @@ const InfoCard = ({
     {/* Mobile: Diseño horizontal compacto */}
     <div className="relative flex items-center gap-4 p-4 md:block md:items-start md:gap-0 md:p-6">
       <div
-        className={`inline-flex h-12 w-12 items-center justify-center rounded-xl md:mb-4 md:h-14 md:w-14 md:rounded-2xl ${gradientClass} flex-shrink-0 shadow-lg transition-transform duration-300 md:group-hover:scale-110`}
+        className={`inline-flex h-12 w-12 items-center justify-center rounded-card md:mb-4 md:h-14 md:w-14 md:rounded-card ${gradientClass} flex-shrink-0 transition-transform duration-300 md:group-hover:scale-110`}
       >
         <div className="scale-90 text-white md:scale-100">{icon}</div>
       </div>
@@ -159,7 +159,7 @@ const PackageInfo = ({ paquete }) => {
       </div>
 
       {(hasPrecioVuelo || hasPrecioHospedaje) && (
-        <div className="rounded-xl border border-border-subtle/70 bg-white/70 p-4 shadow-inner backdrop-blur-sm md:rounded-2xl md:p-5 lg:p-6">
+        <div className="rounded-card border border-border-subtle/70 bg-white/70 p-4 backdrop-blur-sm md:rounded-card md:p-5 lg:p-6">
           <h4 className="mb-3 flex items-center gap-2 text-xs font-semibold text-fg md:mb-4 md:text-sm">
             <FiDollarSign className="h-3.5 w-3.5 text-muted md:h-4 md:w-4" />
             Desglose de precios
@@ -200,7 +200,7 @@ const PackageInfo = ({ paquete }) => {
         </div>
       )}
 
-      <div className="bg-warning/10/70 rounded-xl border border-warning/25 p-4 md:rounded-2xl md:p-6">
+      <div className="bg-warning/10/70 rounded-card border border-warning/25 p-4 md:rounded-card md:p-6">
         <div className="flex items-start gap-2.5 md:gap-3">
           <div className="mt-0.5 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-warning/10 md:mt-1 md:h-8 md:w-8">
             <FiAlertTriangle className="h-3.5 w-3.5 text-warning md:h-4 md:w-4" />

@@ -41,10 +41,10 @@ const CategoryTabs = ({ categories, current, onChange }) => {
               key={cat.value}
               ref={active ? activeButtonRef : null}
               onClick={() => onChange?.(cat.value)}
-              className={`flex-shrink-0 touch-manipulation rounded-lg px-5 py-2.5 text-sm font-semibold whitespace-nowrap transition-all duration-200 focus-visible:ring-2 focus-visible:ring-accent/30 focus-visible:ring-offset-2 focus-visible:outline-none ${
+              className={`flex-shrink-0 touch-manipulation rounded-control px-5 py-2.5 text-sm font-semibold whitespace-nowrap transition-all duration-200 focus-visible:ring-2 focus-visible:ring-accent/30 focus-visible:ring-offset-2 focus-visible:outline-none ${
                 active
-                  ? "bg-accent-bg text-white shadow-sm"
-                  : "border border-border-subtle bg-white text-fg hover:bg-window"
+                  ? "bg-accent-bg text-white"
+                  : "border border-border-subtle bg-card text-fg hover:bg-window"
               } `}
               type="button"
             >

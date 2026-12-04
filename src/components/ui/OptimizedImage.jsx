@@ -337,7 +337,7 @@ const OptimizedImage = ({
     return (
       <div
         ref={imgRef}
-        className={cn("skeleton-shimmer rounded bg-divider", className)}
+        className={cn("skeleton-shimmer rounded-control bg-divider", className)}
         style={{
           // Evitar romper el layout con tamaños fijos; sólo sugerimos aspect-ratio si existe
           aspectRatio: width && height ? `${width}/${height}` : undefined,
@@ -403,7 +403,7 @@ const OptimizedImage = ({
       >
         {/* Capa skeleton con shimmer mientras la imagen carga */}
         <div
-          className="skeleton-shimmer absolute inset-0 rounded bg-divider"
+          className="skeleton-shimmer absolute inset-0 rounded-control bg-divider"
           aria-hidden="true"
         />
         <img
@@ -472,7 +472,7 @@ export const ThumbnailImage = ({ src, alt = "Thumbnail", ...props }) => (
     crop="thumb"
     quality={80}
     format="auto"
-    className={`rounded-lg object-cover ${props.className || ""}`}
+    className={`rounded-control object-cover ${props.className || ""}`}
     {...props}
   />
 );
@@ -511,7 +511,7 @@ export const GalleryImage = ({ src, alt = "Gallery image", ...props }) => (
     quality={85}
     format="auto"
     responsive
-    className={`rounded-lg object-cover transition-transform duration-300 hover:scale-105 ${props.className || ""}`}
+    className={`rounded-control object-cover transition-transform duration-300 hover:scale-105 ${props.className || ""}`}
     {...props}
   />
 );

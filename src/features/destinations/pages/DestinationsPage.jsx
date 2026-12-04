@@ -117,7 +117,7 @@ const PackageCard = ({ paquete }) => {
   const tipoConfig = getTipoConfig(tipoPaquete);
 
   return (
-    <article className="group flex h-full transform-gpu flex-col overflow-hidden rounded-xl border border-border-subtle bg-white shadow-lg shadow-md transition-all duration-500 hover:-translate-y-2 hover:scale-[1.02] hover:shadow-xl hover:shadow-blue-500/10">
+    <article className="group flex h-full transform-gpu flex-col overflow-hidden rounded-card border border-border-subtle bg-card transition-all duration-500 hover:-translate-y-2 hover:scale-[1.02]">
       {/* Imagen del paquete */}
       <div className="relative overflow-hidden">
         <OptimizedImage
@@ -142,7 +142,7 @@ const PackageCard = ({ paquete }) => {
         <div className="absolute top-3 right-3 flex flex-col items-end gap-2">
           {tipoPaquete ? (
             <span
-              className={`bg-gradient-to-r ${tipoConfig.gradient} flex items-center gap-1 rounded-full border border-white/20 px-2.5 py-1 text-xs font-semibold text-white shadow-lg backdrop-blur-sm`}
+              className={`bg-gradient-to-r ${tipoConfig.gradient} flex items-center gap-1 rounded-full border border-white/20 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur-sm`}
             >
               <svg
                 stroke="currentColor"
@@ -159,7 +159,7 @@ const PackageCard = ({ paquete }) => {
               {tipoConfig.label}
             </span>
           ) : (
-            <span className="flex items-center gap-1 rounded-full border border-white/20 bg-success-bg px-2.5 py-1 text-xs font-semibold text-white shadow-lg backdrop-blur-sm">
+            <span className="flex items-center gap-1 rounded-full border border-white/20 bg-success-bg px-2.5 py-1 text-xs font-semibold text-white backdrop-blur-sm">
               <svg
                 stroke="currentColor"
                 fill="currentColor"
@@ -180,7 +180,7 @@ const PackageCard = ({ paquete }) => {
 
         {/* Location badge - appears on hover */}
         <div className="absolute bottom-2 left-2 translate-y-2 transform opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
-          <span className="flex items-center gap-1.5 rounded-lg border border-white/30 bg-white/90 px-2 py-1 text-[11px] font-medium text-fg shadow backdrop-blur-sm">
+          <span className="flex items-center gap-1.5 rounded-control border border-white/30 bg-white/90 px-2 py-1 text-[11px] font-medium text-fg shadow backdrop-blur-sm">
             <FiMapPin className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
             {destinoPrincipal}
           </span>
@@ -230,7 +230,7 @@ const PackageCard = ({ paquete }) => {
 
           <Link
             to={url}
-            className="flex items-center gap-1 rounded text-xs font-medium text-accent transition-all group-hover:gap-1.5 hover:text-accent hover:underline focus-visible:ring-2 focus-visible:ring-accent/30 focus-visible:ring-offset-2 focus-visible:outline-none sm:text-sm"
+            className="flex items-center gap-1 rounded-control text-xs font-medium text-accent transition-all group-hover:gap-1.5 hover:text-accent hover:underline focus-visible:ring-2 focus-visible:ring-accent/30 focus-visible:ring-offset-2 focus-visible:outline-none sm:text-sm"
             aria-label={`Ver detalles de ${paquete?.titulo || "Paquete"}`}
           >
             Ver más
@@ -476,7 +476,7 @@ const DestinationsPage = () => {
           <DestinationsHero />
 
           {/* Barra de búsqueda y filtros */}
-          <div className="border-b border-border-subtle bg-white">
+          <div className="border-b border-border-subtle bg-card">
             <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 sm:py-6 lg:px-8">
               <div className="space-y-4">
                 {/* Barra de búsqueda */}
@@ -499,7 +499,7 @@ const DestinationsPage = () => {
           {/* Contenido principal */}
           <div className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 lg:px-8">
             {error && (
-              <div className="mb-6 flex items-start gap-3 rounded-xl border border-destructive/25 bg-destructive/10 p-4 text-sm text-destructive">
+              <div className="mb-6 flex items-start gap-3 rounded-card border border-destructive/25 bg-destructive/10 p-4 text-sm text-destructive">
                 <svg
                   className="mt-0.5 h-5 w-5 flex-shrink-0"
                   fill="currentColor"
@@ -520,13 +520,13 @@ const DestinationsPage = () => {
                 {Array.from({ length: 8 }).map((_, i) => (
                   <div
                     key={i}
-                    className="h-96 animate-pulse rounded-2xl border border-border-subtle bg-white"
+                    className="h-96 animate-pulse rounded-card border border-border-subtle bg-card"
                   >
-                    <div className="h-64 w-full rounded-t-2xl bg-divider" />
+                    <div className="h-64 w-full rounded-t-card bg-divider" />
                     <div className="space-y-3 p-5">
-                      <div className="h-4 w-3/4 rounded bg-divider" />
-                      <div className="h-3 w-1/2 rounded bg-divider" />
-                      <div className="h-3 w-2/3 rounded bg-divider" />
+                      <div className="h-4 w-3/4 rounded-control bg-divider" />
+                      <div className="h-3 w-1/2 rounded-control bg-divider" />
+                      <div className="h-3 w-2/3 rounded-control bg-divider" />
                     </div>
                   </div>
                 ))}
@@ -541,13 +541,13 @@ const DestinationsPage = () => {
                     key={section.key}
                     className={
                       isDescuentos
-                        ? "-mx-4 my-10 rounded-2xl border-2 border-dashed border-warning/25 bg-warning/10 px-4 py-8 shadow-lg shadow-orange-100 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8"
+                        ? "-mx-4 my-10 rounded-card border-2 border-dashed border-warning/25 bg-warning/10 px-4 py-8 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8"
                         : ""
                     }
                   >
                     {isDescuentos && (
                       <div className="mb-8 text-center">
-                        <div className="inline-flex animate-pulse items-center gap-2 rounded-full bg-warning-bg px-6 py-2.5 text-sm font-bold text-white shadow-xl">
+                        <div className="inline-flex animate-pulse items-center gap-2 rounded-full bg-warning-bg px-6 py-2.5 text-sm font-bold text-white">
                           <svg
                             className="h-5 w-5"
                             fill="currentColor"
@@ -609,7 +609,7 @@ const DestinationsPage = () => {
                 <div className="mx-auto max-w-2xl px-4 py-16 text-center sm:py-24">
                   {/* Ilustración */}
                   <div className="relative mb-8">
-                    <div className="mx-auto flex h-32 w-32 items-center justify-center rounded-full bg-accent/10 shadow-lg sm:h-40 sm:w-40">
+                    <div className="mx-auto flex h-32 w-32 items-center justify-center rounded-full bg-accent/10 sm:h-40 sm:w-40">
                       <svg
                         className="h-16 w-16 text-accent sm:h-20 sm:w-20"
                         fill="none"
@@ -657,7 +657,7 @@ const DestinationsPage = () => {
                         setFilters({});
                         setActiveCategory("todos");
                       }}
-                      className="inline-flex w-full transform items-center justify-center gap-2 rounded-lg bg-accent-bg px-6 py-3 font-medium text-white shadow-md transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent-bg hover:shadow-lg sm:w-auto"
+                      className="inline-flex w-full transform items-center justify-center gap-2 rounded-control bg-accent-bg px-6 py-3 font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent-bg sm:w-auto"
                     >
                       <svg
                         className="h-5 w-5"
@@ -677,7 +677,7 @@ const DestinationsPage = () => {
 
                     <Link
                       to={ROUTES.home}
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-lg border-2 border-border-subtle bg-white px-6 py-3 font-medium text-fg shadow-sm transition-all duration-200 hover:border-accent hover:text-accent hover:shadow-md sm:w-auto"
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-control border-2 border-border-subtle bg-card px-6 py-3 font-medium text-fg transition-all duration-200 hover:border-accent hover:text-accent sm:w-auto"
                     >
                       <svg
                         className="h-5 w-5"
@@ -779,7 +779,7 @@ const ScrollTopButton = () => {
       type="button"
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
       aria-label="Volver arriba"
-      className={`fixed right-4 bottom-6 z-[100000] inline-flex items-center gap-2 rounded-full border px-4 py-2 shadow-lg transition-all focus:ring-2 focus:ring-accent/30 focus:outline-none sm:right-6 ${visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-6 opacity-0"} border-border-subtle bg-white/95 text-fg hover:bg-accent-bg hover:text-white`}
+      className={`fixed right-4 bottom-6 z-[100000] inline-flex items-center gap-2 rounded-full border px-4 py-2 transition-all focus:ring-2 focus:ring-accent/30 focus:outline-none sm:right-6 ${visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-6 opacity-0"} border-border-subtle bg-white/95 text-fg hover:bg-accent-bg hover:text-white`}
     >
       <svg
         className="h-5 w-5"

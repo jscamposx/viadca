@@ -49,7 +49,7 @@ const Pagination = ({
             aria-label="Página anterior"
             onClick={() => onPageChange(currentPage - 1)}
             disabled={currentPage === 1}
-            className="flex items-center rounded-lg bg-divider px-2.5 py-2 text-xs text-fg transition-colors hover:bg-divider disabled:cursor-not-allowed disabled:opacity-50 sm:px-3 sm:text-sm"
+            className="flex items-center rounded-control bg-divider px-2.5 py-2 text-xs text-fg transition-colors hover:bg-divider disabled:cursor-not-allowed disabled:opacity-50 sm:px-3 sm:text-sm"
           >
             <FiChevronLeft className="h-4 w-4" />
             <span className="ml-1 hidden sm:inline">Anterior</span>
@@ -66,7 +66,7 @@ const Pagination = ({
                 <button
                   type="button"
                   onClick={() => onPageChange(1)}
-                  className="min-w-[34px] rounded-lg bg-divider px-2.5 py-1.5 text-xs text-fg hover:bg-divider sm:text-sm"
+                  className="min-w-[34px] rounded-control bg-divider px-2.5 py-1.5 text-xs text-fg hover:bg-divider sm:text-sm"
                 >
                   1
                 </button>
@@ -84,7 +84,7 @@ const Pagination = ({
                 type="button"
                 key={pageNum}
                 onClick={() => onPageChange(pageNum)}
-                className={`min-w-[34px] rounded-lg px-2.5 py-1.5 text-xs whitespace-nowrap transition-colors sm:text-sm ${
+                className={`min-w-[34px] rounded-control px-2.5 py-1.5 text-xs whitespace-nowrap transition-colors sm:text-sm ${
                   currentPage === pageNum
                     ? "bg-accent-bg text-white"
                     : "bg-divider text-fg hover:bg-divider"
@@ -106,7 +106,7 @@ const Pagination = ({
                 <button
                   type="button"
                   onClick={() => onPageChange(totalPages)}
-                  className="min-w-[34px] rounded-lg bg-divider px-2.5 py-1.5 text-xs text-fg hover:bg-divider sm:text-sm"
+                  className="min-w-[34px] rounded-control bg-divider px-2.5 py-1.5 text-xs text-fg hover:bg-divider sm:text-sm"
                 >
                   {totalPages}
                 </button>
@@ -119,7 +119,7 @@ const Pagination = ({
             aria-label="Página siguiente"
             onClick={() => onPageChange(currentPage + 1)}
             disabled={currentPage === totalPages}
-            className="flex items-center rounded-lg bg-divider px-2.5 py-2 text-xs text-fg transition-colors hover:bg-divider disabled:cursor-not-allowed disabled:opacity-50 sm:px-3 sm:text-sm"
+            className="flex items-center rounded-control bg-divider px-2.5 py-2 text-xs text-fg transition-colors hover:bg-divider disabled:cursor-not-allowed disabled:opacity-50 sm:px-3 sm:text-sm"
           >
             <span className="mr-1 hidden sm:inline">Siguiente</span>
             <FiChevronRight className="h-4 w-4" />

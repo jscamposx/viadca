@@ -160,11 +160,11 @@ const NewMayoristaPage = () => {
     <div className="min-h-screen bg-window p-2 sm:p-4 lg:p-6">
       <div className="mx-auto w-full max-w-4xl">
         {/* Header mejorado */}
-        <div className="mb-4 rounded-2xl border border-accent/25 bg-gradient-to-br from-white via-purple-50 to-white p-4 shadow-xl sm:mb-6 sm:p-6">
+        <div className="mb-4 rounded-card border border-accent/25 bg-gradient-to-br from-white via-purple-50 to-white p-4 sm:mb-6 sm:p-6">
           <div className="flex items-center gap-3 sm:gap-4">
             <button
               onClick={handleCancel}
-              className="flex-shrink-0 rounded-lg p-2 transition-colors hover:bg-divider"
+              className="flex-shrink-0 rounded-control p-2 transition-colors hover:bg-divider"
             >
               <FiArrowLeft className="h-4 w-4 text-muted sm:h-5 sm:w-5" />
             </button>
@@ -183,12 +183,12 @@ const NewMayoristaPage = () => {
         </div>
 
         {/* Formulario mejorado */}
-        <div className="overflow-hidden rounded-2xl border border-border-subtle bg-gradient-to-br from-white via-gray-50 to-white shadow-xl">
+        <div className="overflow-hidden rounded-card border border-border-subtle bg-gradient-to-br from-white via-gray-50 to-white">
           <form onSubmit={handleSubmit} className="divide-y divide-divider">
             {/* Header del formulario con gradiente */}
             <div className="border-b border-border-subtle bg-accent/10 p-4 sm:p-6">
               <div className="flex items-center gap-3 sm:gap-4">
-                <div className="rounded-xl border border-white/50 bg-white/80 p-2 shadow-md backdrop-blur-sm sm:p-3">
+                <div className="rounded-card border border-white/50 bg-white/80 p-2 backdrop-blur-sm sm:p-3">
                   <FiType className="text-lg text-accent sm:text-xl" />
                 </div>
                 <div>
@@ -212,7 +212,7 @@ const NewMayoristaPage = () => {
                     className="mb-3 block text-sm font-bold text-fg"
                   >
                     <div className="flex items-center gap-3">
-                      <div className="rounded-lg bg-accent/10 p-2">
+                      <div className="rounded-control bg-accent/10 p-2">
                         <FiUsers className="h-4 w-4 text-accent" />
                       </div>
                       <span>Nombre del Mayorista</span>
@@ -225,12 +225,12 @@ const NewMayoristaPage = () => {
                       name="nombre"
                       value={formData.nombre}
                       onChange={handleInputChange}
-                      className={`focus:ring-accent/30/30 w-full rounded-2xl border-2 px-6 py-4 text-base font-medium placeholder-muted shadow-sm transition-all duration-300 hover:shadow-md focus:border-accent focus:ring-4 ${
+                      className={`focus:ring-accent/30/30 w-full rounded-card border-2 px-6 py-4 text-base font-medium placeholder-muted transition-all duration-300 focus:border-accent focus:ring-4 ${
                         errors.nombre
                           ? "focus:ring-destructive/30/30 border-destructive/25 bg-destructive/10 focus:border-destructive"
                           : formData.nombre.trim()
                             ? "focus:ring-success/30/30 border-success/25 bg-success/10 focus:border-success"
-                            : "border-border-subtle bg-window hover:border-border-subtle hover:bg-white"
+                            : "border-border-subtle bg-window hover:border-border-subtle hover:bg-card"
                       }`}
                       placeholder="Ej: Agencia de Viajes Central"
                     />
@@ -250,7 +250,7 @@ const NewMayoristaPage = () => {
                     )}
                   </div>
                   {errors.nombre && (
-                    <div className="mt-3 rounded-xl border-2 border-destructive/25 bg-destructive/10 p-4">
+                    <div className="mt-3 rounded-card border-2 border-destructive/25 bg-destructive/10 p-4">
                       <p className="flex items-center gap-3 text-sm font-semibold text-destructive">
                         <FiAlertCircle className="h-5 w-5" />
                         {errors.nombre}
@@ -266,7 +266,7 @@ const NewMayoristaPage = () => {
                     className="mb-3 block text-sm font-bold text-fg"
                   >
                     <div className="flex items-center gap-3">
-                      <div className="rounded-lg bg-success/10 p-2">
+                      <div className="rounded-control bg-success/10 p-2">
                         <FiTag className="h-4 w-4 text-success" />
                       </div>
                       <span>Tipo de Producto</span>
@@ -278,12 +278,12 @@ const NewMayoristaPage = () => {
                       name="tipo_producto"
                       value={formData.tipo_producto}
                       onChange={handleInputChange}
-                      className={`focus:ring-accent/30/30 w-full cursor-pointer appearance-none rounded-2xl border-2 px-6 py-4 text-base font-medium shadow-sm transition-all duration-300 hover:shadow-md focus:border-accent focus:ring-4 ${
+                      className={`focus:ring-accent/30/30 w-full cursor-pointer appearance-none rounded-card border-2 px-6 py-4 text-base font-medium transition-all duration-300 focus:border-accent focus:ring-4 ${
                         errors.tipo_producto
                           ? "focus:ring-destructive/30/30 border-destructive/25 bg-destructive/10 focus:border-destructive"
                           : formData.tipo_producto
                             ? "focus:ring-success/30/30 border-success/25 bg-success/10 focus:border-success"
-                            : "border-border-subtle bg-window hover:border-border-subtle hover:bg-white"
+                            : "border-border-subtle bg-window hover:border-border-subtle hover:bg-card"
                       }`}
                     >
                       <option value="">Selecciona un tipo de producto</option>
@@ -315,7 +315,7 @@ const NewMayoristaPage = () => {
                     )}
                   </div>
                   {errors.tipo_producto && (
-                    <div className="mt-3 rounded-xl border-2 border-destructive/25 bg-destructive/10 p-4">
+                    <div className="mt-3 rounded-card border-2 border-destructive/25 bg-destructive/10 p-4">
                       <p className="flex items-center gap-3 text-sm font-semibold text-destructive">
                         <FiAlertCircle className="h-5 w-5" />
                         {errors.tipo_producto}
@@ -332,7 +332,7 @@ const NewMayoristaPage = () => {
                 <button
                   type="button"
                   onClick={handleCancel}
-                  className="group flex transform items-center justify-center gap-2 rounded-xl border-2 border-border-subtle px-4 py-3 text-sm font-semibold text-fg shadow-md transition-all duration-300 hover:-translate-y-1 hover:border-border-subtle hover:bg-white hover:shadow-lg sm:gap-3 sm:rounded-2xl sm:px-6 sm:py-4 sm:text-base"
+                  className="group flex transform items-center justify-center gap-2 rounded-card border-2 border-border-subtle px-4 py-3 text-sm font-semibold text-fg transition-all duration-300 hover:-translate-y-1 hover:border-border-subtle hover:bg-card sm:gap-3 sm:rounded-card sm:px-6 sm:py-4 sm:text-base"
                   disabled={isLoading}
                 >
                   <FiX className="h-4 w-4 transition-transform duration-300 group-hover:rotate-90 sm:h-5 sm:w-5" />
@@ -341,7 +341,7 @@ const NewMayoristaPage = () => {
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="group flex transform items-center justify-center gap-2 rounded-xl bg-accent-bg px-6 py-3 text-sm font-semibold text-white shadow-xl transition-all duration-300 hover:-translate-y-1 hover:from-purple-700 hover:to-indigo-800 hover:shadow-2xl disabled:cursor-not-allowed disabled:opacity-50 sm:gap-3 sm:rounded-2xl sm:px-8 sm:py-4 sm:text-base"
+                  className="group flex transform items-center justify-center gap-2 rounded-card bg-accent-bg px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:from-purple-700 hover:to-indigo-800 disabled:cursor-not-allowed disabled:opacity-50 sm:gap-3 sm:rounded-card sm:px-8 sm:py-4 sm:text-base"
                 >
                   {isLoading ? (
                     <>

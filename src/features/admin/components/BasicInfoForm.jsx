@@ -13,7 +13,7 @@ const BasicInfoForm = ({ formData, onFormChange, errors = {} }) => {
             name="titulo"
             value={formData.titulo || ""}
             onChange={onFormChange}
-            className={`w-full rounded-lg border p-2.5 text-sm focus:ring-2 sm:rounded-md sm:p-3 sm:text-base ${
+            className={`w-full rounded-control border p-2.5 text-sm focus:ring-2 sm:rounded-control sm:p-3 sm:text-base ${
               errors.titulo
                 ? "border-destructive focus:ring-destructive/30"
                 : "border-border-subtle focus:ring-accent/30"
@@ -37,7 +37,7 @@ const BasicInfoForm = ({ formData, onFormChange, errors = {} }) => {
             name="fecha_inicio"
             value={formData.fecha_inicio || ""}
             onChange={onFormChange}
-            className={`w-full rounded-lg border p-2.5 text-sm focus:ring-2 sm:rounded-md sm:p-3 sm:text-base ${
+            className={`w-full rounded-control border p-2.5 text-sm focus:ring-2 sm:rounded-control sm:p-3 sm:text-base ${
               errors.fecha_inicio
                 ? "border-destructive focus:ring-destructive/30"
                 : "border-border-subtle focus:ring-accent/30"
@@ -59,7 +59,7 @@ const BasicInfoForm = ({ formData, onFormChange, errors = {} }) => {
             name="fecha_fin"
             value={formData.fecha_fin || ""}
             onChange={onFormChange}
-            className={`w-full rounded-lg border p-2.5 text-sm focus:ring-2 sm:rounded-md sm:p-3 sm:text-base ${
+            className={`w-full rounded-control border p-2.5 text-sm focus:ring-2 sm:rounded-control sm:p-3 sm:text-base ${
               errors.fecha_fin
                 ? "border-destructive focus:ring-destructive/30"
                 : "border-border-subtle focus:ring-accent/30"
@@ -80,7 +80,7 @@ const BasicInfoForm = ({ formData, onFormChange, errors = {} }) => {
             value={formData.incluye || ""}
             onChange={onFormChange}
             rows="3"
-            className="w-full resize-none rounded-lg border border-border-subtle p-2.5 text-sm focus:ring-2 focus:ring-accent/30 sm:rounded-md sm:p-3 sm:text-base"
+            className="w-full resize-none rounded-control border border-border-subtle p-2.5 text-sm focus:ring-2 focus:ring-accent/30 sm:rounded-control sm:p-3 sm:text-base"
             placeholder="Detalla qué incluye el paquete: hospedaje, tours, comidas, etc..."
           ></textarea>
         </div>
@@ -94,7 +94,7 @@ const BasicInfoForm = ({ formData, onFormChange, errors = {} }) => {
             value={formData.no_incluye || ""}
             onChange={onFormChange}
             rows="3"
-            className="w-full resize-none rounded-lg border border-border-subtle p-2.5 text-sm focus:ring-2 focus:ring-accent/30 sm:rounded-md sm:p-3 sm:text-base"
+            className="w-full resize-none rounded-control border border-border-subtle p-2.5 text-sm focus:ring-2 focus:ring-accent/30 sm:rounded-control sm:p-3 sm:text-base"
             placeholder="Detalla qué NO incluye el paquete: seguros, comidas no especificadas, etc..."
           ></textarea>
         </div>
@@ -108,7 +108,7 @@ const BasicInfoForm = ({ formData, onFormChange, errors = {} }) => {
             value={formData.requisitos || ""}
             onChange={onFormChange}
             rows="3"
-            className="w-full resize-none rounded-lg border border-border-subtle p-2.5 text-sm focus:ring-2 focus:ring-accent/30 sm:rounded-md sm:p-3 sm:text-base"
+            className="w-full resize-none rounded-control border border-border-subtle p-2.5 text-sm focus:ring-2 focus:ring-accent/30 sm:rounded-control sm:p-3 sm:text-base"
             placeholder="Pasaporte con vigencia mínima, visas requeridas, vacunas, etc..."
           ></textarea>
         </div>

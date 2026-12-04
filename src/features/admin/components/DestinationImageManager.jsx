@@ -146,27 +146,27 @@ const ImageTile = ({
     onDragEnd={onDragEnd}
     onDragOver={(e) => onDragOver(e, index)}
     onDrop={(e) => onDrop(e, index)}
-    className={`group relative aspect-square overflow-hidden rounded-xl border-2 border-border-subtle bg-white shadow-md transition-all duration-300 ${
+    className={`group relative aspect-square overflow-hidden rounded-card border-2 border-border-subtle bg-card transition-all duration-300 ${
       isDragOver && draggedIndex !== index
         ? "drop-target-active ring-4 ring-accent/30"
         : ""
-    } ${isDragging && draggedIndex === index ? "image-tile-dragging opacity-70" : "cursor-grab hover:cursor-grab"} hover:scale-105 hover:border-border-subtle hover:shadow-xl active:cursor-grabbing`}
+    } ${isDragging && draggedIndex === index ? "image-tile-dragging opacity-70" : "cursor-grab hover:cursor-grab"} hover:scale-105 hover:border-border-subtle active:cursor-grabbing`}
     style={{
       transformStyle: "preserve-3d",
       zIndex: isDragging && draggedIndex === index ? 1000 : "auto",
     }}
   >
     <div
-      className={`absolute ${index === 0 ? "bottom-3 left-3" : "top-3 left-3"} z-20 flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold text-white shadow-lg transition-all duration-200 ${
-        index === 0 ? "glow-effect bg-warning-bg" : "bg-slate-600"
+      className={`absolute ${index === 0 ? "bottom-3 left-3" : "top-3 left-3"} z-20 flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold text-white transition-all duration-200 ${
+        index === 0 ? "glow-effect bg-warning-bg" : "bg-fg"
       }`}
     >
       {index === 0 && <FiStar className="h-3 w-3" />}#{index + 1}
     </div>
 
     {isDragOver && draggedIndex !== index && (
-      <div className="absolute inset-0 z-30 flex items-center justify-center rounded-xl border-4 border-dashed border-accent/25 bg-accent/10 backdrop-blur-sm">
-        <div className="flex animate-bounce items-center gap-2 rounded-xl bg-accent-bg px-4 py-2 text-sm font-semibold text-white shadow-lg">
+      <div className="absolute inset-0 z-30 flex items-center justify-center rounded-card border-4 border-dashed border-accent/25 bg-accent/10 backdrop-blur-sm">
+        <div className="flex animate-bounce items-center gap-2 rounded-card bg-accent-bg px-4 py-2 text-sm font-semibold text-white">
           <FiMove className="h-4 w-4" />
           Soltar en posición #{index + 1}
         </div>
@@ -224,7 +224,7 @@ const ImageTile = ({
           e.stopPropagation();
           onRemove(image.id);
         }}
-        className="nav-hover-lift rounded-full bg-destructive-bg p-2 text-white shadow-lg transition-all duration-200 hover:scale-110 hover:bg-destructive-bg"
+        className="nav-hover-lift rounded-full bg-destructive-bg p-2 text-white transition-all duration-200 hover:scale-110 hover:bg-destructive-bg"
         aria-label="Eliminar imagen"
       >
         <FiTrash2 className="h-4 w-4" />
@@ -232,7 +232,7 @@ const ImageTile = ({
     </div>
 
     <div className="absolute right-3 bottom-3 left-3 z-20 translate-y-2 transform opacity-0 transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100">
-      <div className="flex items-center justify-between gap-2 rounded-lg bg-white/90 px-3 py-1.5 text-xs font-medium text-fg shadow-md backdrop-blur-sm">
+      <div className="flex items-center justify-between gap-2 rounded-control bg-white/90 px-3 py-1.5 text-xs font-medium text-fg backdrop-blur-sm">
         <div className="flex items-center gap-2">
           <FiMove className="h-3 w-3" />
           Arrastra para reordenar
@@ -293,11 +293,11 @@ const AddMoreTile = ({ batchCount, remainingCount, onClick }) => {
       type="button"
       onClick={onClick}
       aria-label={`Cargar ${batchCount} imágenes adicionales. ${remainingCount} restantes.`}
-      className="group focus-visible:ring-accent/30/50 relative aspect-square cursor-pointer overflow-hidden rounded-xl border-2 border-border-subtle bg-white shadow-md transition-all duration-300 hover:scale-105 hover:border-border-subtle hover:shadow-xl focus:outline-none focus-visible:ring-4"
+      className="group focus-visible:ring-accent/30/50 relative aspect-square cursor-pointer overflow-hidden rounded-card border-2 border-border-subtle bg-card transition-all duration-300 hover:scale-105 hover:border-border-subtle focus:outline-none focus-visible:ring-4"
       style={{ transformStyle: "preserve-3d" }}
     >
       {/* Badge superior izquierdo similar a numeración */}
-      <div className="absolute top-3 left-3 z-20 flex items-center gap-1 rounded-full bg-accent-bg px-2.5 py-1 text-xs font-bold text-white shadow-lg transition-colors group-hover:bg-accent-bg">
+      <div className="absolute top-3 left-3 z-20 flex items-center gap-1 rounded-full bg-accent-bg px-2.5 py-1 text-xs font-bold text-white transition-colors group-hover:bg-accent-bg">
         <FiPlus className="h-3 w-3" />+{batchCount}
       </div>
       {/* Contenido central */}
@@ -328,11 +328,11 @@ const AddMoreTile = ({ batchCount, remainingCount, onClick }) => {
         {/* Líneas diagonales muy sutiles */}
         <div className="absolute inset-0 bg-[linear-gradient(115deg,rgba(255,255,255,0.15)_0%,rgba(255,255,255,0)_35%)] opacity-[0.07]" />
         {/* Shimmer animado */}
-        <div className="absolute inset-0 overflow-hidden rounded-xl">
+        <div className="absolute inset-0 overflow-hidden rounded-card">
           <div className="absolute -inset-[40%] animate-[spin_9s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,transparent_0deg,rgba(255,255,255,0.18)_90deg,transparent_180deg)]" />
         </div>
         {/* Borde glow al hacer hover */}
-        <div className="absolute inset-0 rounded-xl shadow-[0_0_0_1px_rgba(255,255,255,0.06),0_4px_30px_-4px_rgba(0,0,0,0.6)] ring-1 ring-white/10 ring-inset group-hover:ring-white/25" />
+        <div className="absolute inset-0 rounded-card ring-1 ring-white/10 ring-inset group-hover:ring-white/25" />
       </div>
     </button>
   );
@@ -1023,7 +1023,7 @@ const DestinationImageManager = ({
 
   return (
     <div
-      className={`rounded-xl transition-all duration-300 ${
+      className={`rounded-card transition-all duration-300 ${
         isDragging
           ? "bg-accent/10/50 border-4 border-dashed border-accent backdrop-blur-sm"
           : "border-2 border-transparent"
@@ -1034,14 +1034,14 @@ const DestinationImageManager = ({
       onDrop={handleContainerDrop}
     >
       {globalUploading && (
-        <div className="mb-4 flex items-center gap-3 rounded-lg border border-border-subtle bg-window px-4 py-2 text-sm text-muted">
+        <div className="mb-4 flex items-center gap-3 rounded-control border border-border-subtle bg-window px-4 py-2 text-sm text-muted">
           <div className="h-4 w-4 animate-spin rounded-full border-2 border-border-subtle border-t-blue-600" />
           <span>Subiendo imágenes a Cloudinary…</span>
         </div>
       )}
       {isDragging && (
-        <div className="bg-accent/10/80 absolute inset-0 z-50 flex items-center justify-center rounded-xl backdrop-blur-sm">
-          <div className="flex items-center gap-3 rounded-xl bg-accent-bg px-6 py-4 text-white shadow-xl">
+        <div className="bg-accent/10/80 absolute inset-0 z-50 flex items-center justify-center rounded-card backdrop-blur-sm">
+          <div className="flex items-center gap-3 rounded-card bg-accent-bg px-6 py-4 text-white">
             <FiUpload className="h-6 w-6" />
             <div>
               <p className="font-semibold">Suelta las imágenes aquí</p>
@@ -1054,7 +1054,7 @@ const DestinationImageManager = ({
       )}
       <div className="mb-2 flex flex-col gap-4 sm:mb-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-          <label className="group relative flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-accent-bg px-6 py-3 font-semibold text-white shadow-lg transition-all duration-200 hover:scale-105 hover:bg-accent-bg hover:shadow-xl sm:w-auto">
+          <label className="group relative flex w-full cursor-pointer items-center justify-center gap-2 rounded-card bg-accent-bg px-6 py-3 font-semibold text-white transition-all duration-200 hover:scale-105 hover:bg-accent-bg sm:w-auto">
             <FiUpload className="h-4 w-4" />
             <span>Subir Imágenes</span>
             <input
@@ -1081,7 +1081,7 @@ const DestinationImageManager = ({
                   <button
                     type="button"
                     onClick={handleClearPexelsImages}
-                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-destructive-bg px-6 py-3 font-semibold text-white shadow-lg transition-all duration-200 hover:scale-105 hover:bg-destructive-bg hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100 sm:w-auto"
+                    className="flex w-full items-center justify-center gap-2 rounded-card bg-destructive-bg px-6 py-3 font-semibold text-white transition-all duration-200 hover:scale-105 hover:bg-destructive-bg disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100 sm:w-auto"
                     disabled={status === "loading"}
                   >
                     <FiTrash2 className="h-4 w-4" />
@@ -1094,7 +1094,7 @@ const DestinationImageManager = ({
                   <button
                     type="button"
                     onClick={() => fetchImagesFromPexels(destination)}
-                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-success-bg px-6 py-3 font-semibold text-white shadow-lg transition-all duration-200 hover:scale-105 hover:bg-success-bg hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100 sm:w-auto"
+                    className="flex w-full items-center justify-center gap-2 rounded-card bg-success-bg px-6 py-3 font-semibold text-white transition-all duration-200 hover:scale-105 hover:bg-success-bg disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100 sm:w-auto"
                     disabled={status === "loading"}
                   >
                     <FiSearch className="h-4 w-4" />
@@ -1117,7 +1117,7 @@ const DestinationImageManager = ({
             {/* Indicadores de tipos de imagen */}
             <div className="flex flex-wrap items-center gap-3">
               {images.filter((img) => img.isUploaded).length > 0 && (
-                <div className="flex items-center gap-1 rounded-lg bg-success/10 px-2 py-1 text-xs font-medium text-success">
+                <div className="flex items-center gap-1 rounded-control bg-success/10 px-2 py-1 text-xs font-medium text-success">
                   <FiUpload className="h-3 w-3" />
                   <span className="whitespace-nowrap">
                     {images.filter((img) => img.isUploaded).length} Subida
@@ -1128,7 +1128,7 @@ const DestinationImageManager = ({
                 </div>
               )}
               {images.filter((img) => !img.isUploaded).length > 0 && (
-                <div className="flex items-center gap-1 rounded-lg bg-accent/10 px-2 py-1 text-xs font-medium text-accent">
+                <div className="flex items-center gap-1 rounded-control bg-accent/10 px-2 py-1 text-xs font-medium text-accent">
                   <FiSearch className="h-3 w-3" />
                   <span className="whitespace-nowrap">
                     {images.filter((img) => !img.isUploaded).length} URL
@@ -1143,7 +1143,7 @@ const DestinationImageManager = ({
       {status === "loading" && images.length === 0 && <Spinner />}
 
       {status === "error" && (
-        <div className="rounded-xl border border-destructive/25 bg-destructive/10 p-6 text-center">
+        <div className="rounded-card border border-destructive/25 bg-destructive/10 p-6 text-center">
           <div className="mb-3 flex justify-center">
             <div className="rounded-full bg-destructive/10 p-3">
               <FiImage className="h-6 w-6 text-destructive" />
@@ -1157,7 +1157,7 @@ const DestinationImageManager = ({
             <button
               type="button"
               onClick={retryFailedUploads}
-              className="mt-4 inline-flex items-center gap-2 rounded-lg bg-destructive-bg px-4 py-2 text-sm font-medium text-white shadow transition hover:bg-destructive-bg focus:ring-2 focus:ring-destructive/30 focus:ring-offset-1 focus:outline-none"
+              className="mt-4 inline-flex items-center gap-2 rounded-control bg-destructive-bg px-4 py-2 text-sm font-medium text-white shadow transition hover:bg-destructive-bg focus:ring-2 focus:ring-destructive/30 focus:ring-offset-1 focus:outline-none"
             >
               Reintentar fallidas ({failedUploads.length})
             </button>
@@ -1166,7 +1166,7 @@ const DestinationImageManager = ({
       )}
 
       {status === "partial" && (
-        <div className="rounded-xl border border-warning/25 bg-warning/10 p-6 text-center">
+        <div className="rounded-card border border-warning/25 bg-warning/10 p-6 text-center">
           <div className="mb-3 flex justify-center">
             <div className="rounded-full bg-warning/10 p-3">
               <FiImage className="h-6 w-6 text-warning" />
@@ -1185,7 +1185,7 @@ const DestinationImageManager = ({
             <button
               type="button"
               onClick={retryFailedUploads}
-              className="mt-4 inline-flex items-center gap-2 rounded-lg bg-warning-bg px-4 py-2 text-sm font-medium text-white shadow transition hover:bg-warning-bg focus:ring-2 focus:ring-warning/30 focus:ring-offset-1 focus:outline-none"
+              className="mt-4 inline-flex items-center gap-2 rounded-control bg-warning-bg px-4 py-2 text-sm font-medium text-white shadow transition hover:bg-warning-bg focus:ring-2 focus:ring-warning/30 focus:ring-offset-1 focus:outline-none"
             >
               Reintentar fallidas ({failedUploads.length})
             </button>
@@ -1195,7 +1195,7 @@ const DestinationImageManager = ({
 
       {status === "idle" && (
         <div
-          className={`rounded-xl border-2 border-dashed p-8 text-center transition-all duration-300 ${
+          className={`rounded-card border-2 border-dashed p-8 text-center transition-all duration-300 ${
             isDragging
               ? "border-accent bg-accent/10"
               : "border-border-subtle bg-window hover:border-border-subtle"
@@ -1216,7 +1216,7 @@ const DestinationImageManager = ({
       )}
 
       {status === "no_photos" && (
-        <div className="rounded-xl border border-warning/25 bg-warning/10 p-6 text-center">
+        <div className="rounded-card border border-warning/25 bg-warning/10 p-6 text-center">
           <div className="mb-3 flex justify-center">
             <div className="rounded-full bg-warning/10 p-3">
               <FiSearch className="h-6 w-6 text-warning" />
@@ -1280,7 +1280,7 @@ const DestinationImageManager = ({
 
       {/* Mensaje informativo en modo edición */}
       {isEdit && (
-        <div className="-mt-1 mb-4 flex items-start gap-2 rounded-lg border border-warning/25 bg-warning/10 px-3 py-2 text-xs text-warning sm:text-sm">
+        <div className="-mt-1 mb-4 flex items-start gap-2 rounded-control border border-warning/25 bg-warning/10 px-3 py-2 text-xs text-warning sm:text-sm">
           <FiInfo className="mt-0.5 h-4 w-4 flex-shrink-0" />
           <span>
             Puedes generar o subir más imágenes. Los cambios solo se guardarán

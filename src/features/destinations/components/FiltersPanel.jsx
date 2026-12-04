@@ -87,13 +87,13 @@ const FiltersPanel = ({ open, onClose, onApply, initial }) => {
 
       {/* Panel de filtros */}
       <aside
-        className={`fixed top-0 right-0 bottom-0 z-[999999] flex w-full flex-col bg-white shadow-2xl transition-transform duration-300 ease-out sm:w-[440px] sm:max-w-[90vw] md:w-[480px] ${open ? "translate-x-0" : "translate-x-full"}`}
+        className={`fixed top-0 right-0 bottom-0 z-[999999] flex w-full flex-col bg-card transition-transform duration-300 ease-out sm:w-[440px] sm:max-w-[90vw] md:w-[480px] ${open ? "translate-x-0" : "translate-x-full"}`}
         role="dialog"
         aria-modal="true"
         aria-label="Filtros de paquetes"
       >
         {/* Header con botón de cerrar */}
-        <div className="flex flex-shrink-0 items-center justify-between border-b border-border-subtle/80 bg-white p-4 sm:p-5 lg:p-6">
+        <div className="flex flex-shrink-0 items-center justify-between border-b border-border-subtle/80 bg-card p-4 sm:p-5 lg:p-6">
           <div>
             <h3 className="text-lg font-bold text-fg sm:text-xl">
               Filtros avanzados
@@ -104,7 +104,7 @@ const FiltersPanel = ({ open, onClose, onApply, initial }) => {
           </div>
           <button
             onClick={onClose}
-            className="rounded-xl border border-transparent p-2 text-muted shadow-sm transition-all hover:border-border-subtle hover:bg-white hover:text-fg hover:shadow active:scale-95 sm:p-2.5"
+            className="rounded-card border border-transparent p-2 text-muted transition-all hover:border-border-subtle hover:bg-card hover:text-fg hover:shadow active:scale-95 sm:p-2.5"
             aria-label="Cerrar filtros"
           >
             <FiX className="h-5 w-5 sm:h-6 sm:w-6" />
@@ -139,7 +139,7 @@ const FiltersPanel = ({ open, onClose, onApply, initial }) => {
                   value={values.minPrecio}
                   placeholder="0"
                   onChange={(e) => update({ minPrecio: e.target.value })}
-                  className="w-full rounded-xl border border-border-subtle bg-window px-4 py-2.5 text-sm transition-all outline-none focus:border-accent focus:bg-white focus:ring-2 focus:ring-accent/30"
+                  className="w-full rounded-card border border-border-subtle bg-window px-4 py-2.5 text-sm transition-all outline-none focus:border-accent focus:bg-card focus:ring-2 focus:ring-accent/30"
                 />
               </div>
               <div>
@@ -149,7 +149,7 @@ const FiltersPanel = ({ open, onClose, onApply, initial }) => {
                   value={values.maxPrecio}
                   placeholder="∞"
                   onChange={(e) => update({ maxPrecio: e.target.value })}
-                  className="w-full rounded-xl border border-border-subtle bg-window px-4 py-2.5 text-sm transition-all outline-none focus:border-accent focus:bg-white focus:ring-2 focus:ring-accent/30"
+                  className="w-full rounded-card border border-border-subtle bg-window px-4 py-2.5 text-sm transition-all outline-none focus:border-accent focus:bg-card focus:ring-2 focus:ring-accent/30"
                 />
               </div>
             </div>
@@ -181,7 +181,7 @@ const FiltersPanel = ({ open, onClose, onApply, initial }) => {
                   value={values.minDuracion}
                   placeholder="1"
                   onChange={(e) => update({ minDuracion: e.target.value })}
-                  className="w-full rounded-xl border border-border-subtle bg-window px-4 py-2.5 text-sm transition-all outline-none focus:border-accent focus:bg-white focus:ring-2 focus:ring-accent/30"
+                  className="w-full rounded-card border border-border-subtle bg-window px-4 py-2.5 text-sm transition-all outline-none focus:border-accent focus:bg-card focus:ring-2 focus:ring-accent/30"
                 />
               </div>
               <div>
@@ -191,7 +191,7 @@ const FiltersPanel = ({ open, onClose, onApply, initial }) => {
                   value={values.maxDuracion}
                   placeholder="∞"
                   onChange={(e) => update({ maxDuracion: e.target.value })}
-                  className="w-full rounded-xl border border-border-subtle bg-window px-4 py-2.5 text-sm transition-all outline-none focus:border-accent focus:bg-white focus:ring-2 focus:ring-accent/30"
+                  className="w-full rounded-card border border-border-subtle bg-window px-4 py-2.5 text-sm transition-all outline-none focus:border-accent focus:bg-card focus:ring-2 focus:ring-accent/30"
                 />
               </div>
             </div>
@@ -221,7 +221,7 @@ const FiltersPanel = ({ open, onClose, onApply, initial }) => {
                   key={t}
                   type="button"
                   onClick={() => toggleFromArray("tipos", t)}
-                  className={`rounded-xl border-2 px-3.5 py-2 text-sm font-medium transition-all active:scale-95 ${values.tipos.includes(t) ? "border-accent bg-accent-bg text-white shadow-lg shadow-blue-500/30" : "border-border-subtle bg-white text-muted hover:border-accent/25 hover:bg-accent/10"}`}
+                  className={`rounded-card border-2 px-3.5 py-2 text-sm font-medium transition-all active:scale-95 ${values.tipos.includes(t) ? "border-accent bg-accent-bg text-white" : "border-border-subtle bg-card text-muted hover:border-accent/25 hover:bg-accent/10"}`}
                 >
                   {t}
                 </button>
@@ -253,7 +253,7 @@ const FiltersPanel = ({ open, onClose, onApply, initial }) => {
                   key={c}
                   type="button"
                   onClick={() => toggleFromArray("continentes", c)}
-                  className={`rounded-xl border-2 px-3.5 py-2 text-sm font-medium transition-all active:scale-95 ${values.continentes.includes(c) ? "border-accent bg-accent-bg text-white shadow-lg shadow-indigo-500/30" : "border-border-subtle bg-white text-muted hover:border-accent/25 hover:bg-accent/10"}`}
+                  className={`rounded-card border-2 px-3.5 py-2 text-sm font-medium transition-all active:scale-95 ${values.continentes.includes(c) ? "border-accent bg-accent-bg text-white" : "border-border-subtle bg-card text-muted hover:border-accent/25 hover:bg-accent/10"}`}
                 >
                   {c}
                 </button>
@@ -263,17 +263,17 @@ const FiltersPanel = ({ open, onClose, onApply, initial }) => {
         </div>
 
         {/* Footer con botones */}
-        <div className="flex flex-shrink-0 items-center justify-between gap-3 border-t border-border-subtle bg-white p-4 sm:p-5 lg:p-6">
+        <div className="flex flex-shrink-0 items-center justify-between gap-3 border-t border-border-subtle bg-card p-4 sm:p-5 lg:p-6">
           <button
             onClick={reset}
-            className="inline-flex items-center gap-2 rounded-xl border border-border-subtle px-4 py-2.5 text-sm font-semibold text-muted shadow-sm transition-all hover:border-border-subtle hover:bg-white hover:text-fg hover:shadow active:scale-95 sm:px-5 sm:py-3"
+            className="inline-flex items-center gap-2 rounded-card border border-border-subtle px-4 py-2.5 text-sm font-semibold text-muted transition-all hover:border-border-subtle hover:bg-card hover:text-fg hover:shadow active:scale-95 sm:px-5 sm:py-3"
           >
             <FiRotateCcw className="h-4 w-4" />
             <span className="hidden sm:inline">Limpiar</span>
           </button>
           <button
             onClick={apply}
-            className="flex-1 rounded-xl bg-accent-bg px-6 py-2.5 text-sm font-bold text-white shadow-lg transition-all hover:from-blue-700 hover:to-indigo-700 hover:shadow-xl focus:ring-2 focus:ring-accent/30 focus:ring-offset-2 focus:outline-none active:scale-95 sm:flex-none sm:px-8 sm:py-3"
+            className="flex-1 rounded-card bg-accent-bg px-6 py-2.5 text-sm font-bold text-white transition-all hover:from-blue-700 hover:to-indigo-700 focus:ring-2 focus:ring-accent/30 focus:ring-offset-2 focus:outline-none active:scale-95 sm:flex-none sm:px-8 sm:py-3"
           >
             Aplicar filtros
           </button>

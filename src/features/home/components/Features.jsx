@@ -148,9 +148,9 @@ const FeatureModal = ({ feature, onClose }) => {
       ></div>
       <div
         ref={modalRef}
-        className="relative flex h-full w-full flex-col overflow-hidden bg-white shadow-2xl will-change-transform md:h-[92vh] md:w-[96%] md:max-w-375 md:rounded-xl"
+        className="relative flex h-full w-full flex-col overflow-hidden bg-card will-change-transform md:h-[92vh] md:w-[96%] md:max-w-375 md:rounded-card"
       >
-        <div className="flex shrink-0 items-start justify-between bg-white px-8 pt-10 pb-8 md:px-16 md:pt-14">
+        <div className="flex shrink-0 items-start justify-between bg-card px-8 pt-10 pb-8 md:px-16 md:pt-14">
           <h2 className="max-w-4xl text-3xl font-bold tracking-tight text-fg md:text-5xl">
             {feature.title}
           </h2>
@@ -217,7 +217,7 @@ const Features = () => {
     <>
       <section
         ref={containerRef}
-        className="w-full bg-white px-6 py-24 md:px-12"
+        className="w-full bg-card px-6 py-24 md:px-12"
       >
         <div className="mx-auto max-w-375">
           <div className="mb-16">
@@ -238,7 +238,7 @@ const Features = () => {
                 >
                   <div className="col-span-1 w-full md:col-span-5">
                     <div
-                      className="aspect-video w-full max-w-130 cursor-pointer overflow-hidden rounded-2xl bg-window"
+                      className="aspect-video w-full max-w-130 cursor-pointer overflow-hidden rounded-card bg-window"
                       onClick={() => setSelectedFeature(feature)}
                     >
                       <img
@@ -261,7 +261,7 @@ const Features = () => {
                     <div className="mt-6">
                       <button
                         onClick={() => setSelectedFeature(feature)}
-                        className="inline-flex items-center text-base font-bold text-black decoration-2 underline-offset-4 transition-all hover:text-black hover:underline"
+                        className="inline-flex items-center text-base font-bold text-fg decoration-2 underline-offset-4 transition-all hover:text-fg hover:underline"
                       >
                         Más información{" "}
                         <Plus className="ml-1 h-4 w-4 stroke-3" />

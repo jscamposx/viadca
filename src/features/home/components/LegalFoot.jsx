@@ -34,7 +34,7 @@ const LEGAL_CONTENT = {
           viajes. Puedes ejercer tus derechos ARCO según nuestra{" "}
           <Link
             to={ROUTES.privacy}
-            className="text-fg underline transition-colors hover:text-black"
+            className="text-fg underline transition-colors hover:text-fg"
           >
             Política de Privacidad
           </Link>
@@ -51,7 +51,7 @@ const LEGAL_CONTENT = {
           revisar la{" "}
           <Link
             to={ROUTES.cookies}
-            className="text-fg underline transition-colors hover:text-black"
+            className="text-fg underline transition-colors hover:text-fg"
           >
             Política de Cookies
           </Link>
@@ -67,7 +67,7 @@ const LEGAL_CONTENT = {
           la versión vigente en{" "}
           <Link
             to={ROUTES.terms}
-            className="text-fg underline transition-colors hover:text-black"
+            className="text-fg underline transition-colors hover:text-fg"
           >
             Términos y Condiciones
           </Link>
@@ -92,7 +92,7 @@ const LegalFoot = () => {
   return (
     <section
       aria-label="Notas legales"
-      className="w-full border-t border-border-subtle bg-white px-6 md:px-12"
+      className="w-full border-t border-border-subtle bg-card px-6 md:px-12"
     >
       <div className="mx-auto grid max-w-375 grid-cols-1 gap-3 text-xs leading-relaxed text-muted md:grid-cols-2">
         <p className="text-justify">

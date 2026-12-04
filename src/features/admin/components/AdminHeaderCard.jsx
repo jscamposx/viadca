@@ -1,8 +1,8 @@
 import React from "react";
+import { cn } from "../../../shared/utils/cn";
 
 /**
  * Cabecera reutilizable para páginas de administración.
- * - En mobile (por defecto) muestra tarjeta glass (estilo del dashboard que te gustó)
  * - En pantallas >= lg mantiene el estilo clásico (o se puede ajustar con props)
  * Props:
  *  - title: string
@@ -11,7 +11,6 @@ import React from "react";
  *  - actions: node (botones derecha)
  *  - icon: optional React component (icono decorativo opcional)
  *  - className: extra classes wrapper
- *  - persistentGlass: si true fuerza glass también en desktop
  */
 export default function AdminHeaderCard({
   title,
@@ -20,26 +19,19 @@ export default function AdminHeaderCard({
   actions = null,
   icon: Icon = null,
   className = "",
-  persistentGlass = false,
 }) {
   return (
     <div
-      className={[
-        "mb-4 rounded-2xl transition-colors sm:mb-6",
-        "glass-panel glass-border-gradient p-4 shadow-lg sm:p-5",
-        !persistentGlass
-          ? "lg:border lg:border-border-subtle lg:bg-white lg:shadow-md"
-          : "",
-        className || "",
-      ]
-        .filter(Boolean)
-        .join(" ")}
+      className={cn(
+        "mb-4 rounded-card border border-border-subtle bg-card p-4 transition-colors sm:mb-6 sm:p-5",
+        className,
+      )}
     >
       <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
         <div className="min-w-0 flex-1 space-y-2 text-center sm:text-left">
           <div className="flex items-center justify-center gap-3 sm:justify-start">
             {Icon && (
-              <span className="rounded-xl bg-accent/10 p-2 text-accent shadow-sm">
+              <span className="rounded-card bg-accent/10 p-2 text-accent">
                 <Icon className="h-5 w-5" />
               </span>
             )}
@@ -48,7 +40,7 @@ export default function AdminHeaderCard({
             </h1>
           </div>
           {loading ? (
-            <div className="mx-auto mt-1 h-4 w-60 max-w-full animate-pulse rounded bg-white/50 sm:mx-0" />
+            <div className="mx-auto mt-1 h-4 w-60 max-w-full animate-pulse rounded-control bg-white/50 sm:mx-0" />
           ) : description ? (
             <p className="mx-auto max-w-2xl text-sm text-muted/90 sm:mx-0 sm:text-base">
               {description}

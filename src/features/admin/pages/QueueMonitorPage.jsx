@@ -43,10 +43,10 @@ const QueueMonitorPage = () => {
     return (
       <button
         onClick={() => setActiveTab(tab)}
-        className={`flex items-center gap-2 rounded-xl px-4 py-3 text-sm font-medium transition-all ${
+        className={`flex items-center gap-2 rounded-card px-4 py-3 text-sm font-medium transition-all ${
           isActive
-            ? "bg-accent-bg text-white shadow-lg shadow-indigo-200"
-            : "border border-border-subtle bg-white text-fg hover:border-accent/25 hover:bg-window"
+            ? "bg-accent-bg text-white"
+            : "border border-border-subtle bg-card text-fg hover:border-accent/25 hover:bg-window"
         } `}
       >
         <Icon className="h-4 w-4" />
@@ -63,10 +63,10 @@ const QueueMonitorPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-white p-3 sm:p-4 lg:p-6">
+    <div className="min-h-screen bg-card p-3 sm:p-4 lg:p-6">
       <div className="mx-auto max-w-7xl space-y-6">
         {/* Header */}
-        <section className="glass-panel glass-border-gradient space-y-4 rounded-2xl border border-white/40 p-4 shadow-lg sm:p-6">
+        <section className="space-y-4 rounded-card border border-white/40 bg-card p-4 sm:p-6">
           <header className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="space-y-1">
               <h1 className="flex items-center gap-2 text-2xl font-bold text-accent sm:text-3xl">
@@ -78,7 +78,7 @@ const QueueMonitorPage = () => {
               </p>
             </div>
             {activeTab === TABS.STATUS && (
-              <div className="inline-flex items-center gap-2 rounded-xl border border-white/60 bg-white/70 px-3 py-2 text-xs text-muted shadow-sm">
+              <div className="inline-flex items-center gap-2 rounded-card border border-white/60 bg-white/70 px-3 py-2 text-xs text-muted">
                 <FiClock className="h-4 w-4" />
                 <span>{`Actualización automática cada ${Math.round((pollInterval || 1000) / 1000)}s`}</span>
                 {isStale && (

@@ -112,7 +112,7 @@ export const useContactActions = () => {
         aria-live="polite"
       >
         <div className="pointer-events-auto w-full max-w-md">
-          <div className="flex items-center gap-3 rounded-2xl border border-border-subtle bg-white px-5 py-4 text-fg shadow-2xl">
+          <div className="flex items-center gap-3 rounded-card border border-border-subtle bg-card px-5 py-4 text-fg">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 24 24"
@@ -131,7 +131,7 @@ export const useContactActions = () => {
             </span>
             <button
               onClick={() => setToast((t) => ({ ...t, visible: false }))}
-              className="ml-auto rounded-md px-2 py-1 text-muted transition hover:bg-divider hover:text-fg"
+              className="ml-auto rounded-control px-2 py-1 text-muted transition hover:bg-divider hover:text-fg"
               aria-label="Cerrar notificación"
             >
               ✕

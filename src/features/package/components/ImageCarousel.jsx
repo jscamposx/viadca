@@ -26,7 +26,7 @@ const CustomArrow = ({ direction, onClick, isVisible }) => {
       }`}
       aria-label={isPrev ? "Imagen anterior" : "Imagen siguiente"}
     >
-      <div className="flex h-8 w-8 items-center justify-center rounded-full border border-white/30 bg-white/20 shadow-lg backdrop-blur-md transition-all duration-300 hover:scale-110 hover:bg-white/30 sm:h-10 sm:w-10 lg:h-12 lg:w-12">
+      <div className="flex h-8 w-8 items-center justify-center rounded-full border border-white/30 bg-white/20 backdrop-blur-md transition-all duration-300 hover:scale-110 hover:bg-white/30 sm:h-10 sm:w-10 lg:h-12 lg:w-12">
         {isPrev ? (
           <FiChevronLeft
             className="h-4 w-4 text-white group-hover:text-white sm:h-5 sm:w-5 lg:h-6 lg:w-6"
@@ -52,7 +52,7 @@ const CustomIndicator = ({ isSelected, index, onClick }) => (
     onClick={onClick}
     className={`mx-1 rounded-full border-2 transition-all duration-300 ${
       isSelected
-        ? "h-3 w-8 border-white bg-white"
+        ? "h-3 w-8 border-white bg-card"
         : "h-3 w-3 border-white/50 bg-white/50 hover:bg-white/70"
     }`}
     aria-label={`Ir a imagen ${index + 1}`}
@@ -65,13 +65,13 @@ const EmptyState = ({
 }) => (
   <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-window">
     <div className="absolute inset-0 opacity-10">
-      <div className="absolute top-4 left-4 h-16 w-16 rounded-full bg-white sm:top-10 sm:left-10 sm:h-32 sm:w-32"></div>
-      <div className="absolute right-4 bottom-4 h-12 w-12 rounded-full bg-white sm:right-10 sm:bottom-10 sm:h-24 sm:w-24"></div>
-      <div className="absolute top-1/2 left-1/2 h-20 w-20 -translate-x-1/2 -translate-y-1/2 transform rounded-full bg-white sm:h-40 sm:w-40"></div>
+      <div className="absolute top-4 left-4 h-16 w-16 rounded-full bg-card sm:top-10 sm:left-10 sm:h-32 sm:w-32"></div>
+      <div className="absolute right-4 bottom-4 h-12 w-12 rounded-full bg-card sm:right-10 sm:bottom-10 sm:h-24 sm:w-24"></div>
+      <div className="absolute top-1/2 left-1/2 h-20 w-20 -translate-x-1/2 -translate-y-1/2 transform rounded-full bg-card sm:h-40 sm:w-40"></div>
     </div>
 
     <div className="z-10 px-4 text-center">
-      <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-2xl bg-divider sm:mb-4 sm:h-20 sm:w-20">
+      <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-card bg-divider sm:mb-4 sm:h-20 sm:w-20">
         <FiCamera className="h-8 w-8 text-muted sm:h-10 sm:w-10" />
       </div>
       <h3 className="mb-2 text-lg font-bold text-muted sm:text-xl lg:text-2xl">
@@ -283,7 +283,7 @@ const ImageCarousel = ({
               e.stopPropagation();
               onRequestFullscreen?.(resolvedUrls, currentSlide);
             }}
-            className="flex items-center justify-center rounded-full border border-white/20 bg-black/60 p-3 text-white shadow-md hover:bg-black/70 sm:p-2"
+            className="flex items-center justify-center rounded-full border border-white/20 bg-black/60 p-3 text-white hover:bg-black/70 sm:p-2"
           >
             <FiMaximize className="h-5 w-5" />
           </button>

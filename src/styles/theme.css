@@ -5,16 +5,12 @@
    destructivo / alerta / éxito. Superficies planas: borde de 1px y divisores,
    con elevación reservada a diálogos y popovers.
 
-   MODO OSCURO: los valores están definidos en pares desde el primer día, pero
-   durante las fases 2-4 el oscuro es OPT-IN con <html data-theme="dark">.
-   Todavía no se engancha a prefers-color-scheme porque la mayoría de la app
-   sigue con bg-white y slate/gray a pelo: activarlo ahora dejaría media
-   interfaz clara sobre tokens oscuros. La fase 4, al terminar el barrido de
-   paleta, añade el @media y pasa color-scheme a "light dark".
+   MODO OSCURO: los valores van en pares y el tema sigue a
+   prefers-color-scheme. Se puede forzar con <html data-theme="light|dark">.
    ============================================================================ */
 
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
 
   /* -- Superficies (valores de libadwaita) -- */
   --vd-window: #fafafa;
@@ -54,7 +50,51 @@
   --vd-success-fg: #1d1d20;
 }
 
-[data-theme="dark"] {
+/* ----------------------------------------------------------------------------
+   Tema oscuro. Se aplica en dos contextos y por eso el bloque va dos veces:
+   CSS no permite compartir un cuerpo de reglas entre dentro y fuera de una
+   media query, y `light-dark()` pide Safari 17.5, por encima del
+   `Safari >= 13` del browserslist de este proyecto.
+
+     1. preferencia del sistema, salvo que se haya forzado el claro
+     2. forzado explicito con <html data-theme="dark">
+   -------------------------------------------------------------------------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --vd-window: #242424;
+    --vd-view: #1e1e1e;
+    --vd-headerbar: #303030;
+    --vd-card: rgb(255 255 255 / 0.08);
+    --vd-border: rgb(255 255 255 / 0.15);
+    --vd-divider: rgb(255 255 255 / 0.1);
+
+    --vd-fg: #ffffff;
+    --vd-muted: rgb(255 255 255 / 0.7);
+
+    /* El azul de marca #0b4fa3 sobre #1e1e1e es azul oscuro sobre casi-negro:
+     ni el texto se lee ni el botón se separa del fondo. En oscuro el acento
+     de texto se aclara y el relleno sube a un azul más saturado, los dos
+     derivados de la marca y los dos por encima de 4.5:1. */
+    --vd-accent: #7ab4ea;
+    --vd-accent-bg: #1a6fd4;
+    --vd-accent-bg-hover: #2a7fe4;
+    --vd-accent-fg: #ffffff;
+
+    --vd-destructive: #ff938c;
+    --vd-destructive-bg: #c01c28;
+    --vd-destructive-fg: #ffffff;
+    --vd-warning: #f8e45c;
+    --vd-warning-bg: #e5a50a;
+    --vd-warning-fg: #1d1d20;
+    --vd-success: #8ff0a4;
+    --vd-success-bg: #2ec27e;
+    --vd-success-fg: #1d1d20;
+  }
+}
+
+:root[data-theme="dark"] {
   color-scheme: dark;
 
   --vd-window: #242424;
@@ -85,6 +125,10 @@
   --vd-success: #8ff0a4;
   --vd-success-bg: #2ec27e;
   --vd-success-fg: #1d1d20;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
 }
 
 /* ----------------------------------------------------------------------------

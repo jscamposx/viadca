@@ -135,7 +135,7 @@ const ResetPasswordPage = () => {
           </div>
 
           {/* Tarjeta de error */}
-          <div className="overflow-hidden rounded-2xl border border-border-subtle bg-white shadow-xl">
+          <div className="overflow-hidden rounded-card border border-border-subtle bg-card">
             {/* Cabecera con gradiente */}
             <div className="bg-destructive-bg px-6 py-6 sm:px-8">
               <div className="mb-4 flex items-center justify-center">
@@ -169,7 +169,7 @@ const ResetPasswordPage = () => {
                 <div className="space-y-4">
                   <Link
                     to={ROUTES.forgotPassword}
-                    className="inline-block w-full transform rounded-lg bg-destructive-bg px-6 py-3 font-semibold text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:from-red-700 hover:to-rose-800 hover:shadow-lg"
+                    className="inline-block w-full transform rounded-control bg-destructive-bg px-6 py-3 font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:from-red-700 hover:to-rose-800"
                   >
                     Solicitar Nuevo Enlace
                   </Link>
@@ -217,7 +217,7 @@ const ResetPasswordPage = () => {
           </div>
 
           {/* Tarjeta de éxito */}
-          <div className="overflow-hidden rounded-2xl border border-border-subtle bg-white shadow-xl">
+          <div className="overflow-hidden rounded-card border border-border-subtle bg-card">
             {/* Cabecera con gradiente */}
             <div className="bg-success-bg px-6 py-6 sm:px-8">
               <div className="mb-4 flex items-center justify-center">
@@ -249,7 +249,7 @@ const ResetPasswordPage = () => {
 
                 <Link
                   to={ROUTES.login}
-                  className="inline-block w-full transform rounded-lg bg-success-bg px-6 py-3 font-semibold text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:from-green-700 hover:to-emerald-800 hover:shadow-lg"
+                  className="inline-block w-full transform rounded-control bg-success-bg px-6 py-3 font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:from-green-700 hover:to-emerald-800"
                 >
                   Iniciar Sesión
                 </Link>
@@ -289,7 +289,7 @@ const ResetPasswordPage = () => {
           </div>
 
           {/* Tarjeta principal */}
-          <div className="overflow-hidden rounded-2xl border border-border-subtle bg-white shadow-xl">
+          <div className="overflow-hidden rounded-card border border-border-subtle bg-card">
             {/* Cabecera con gradiente */}
             <div className="bg-accent-bg px-6 py-6 sm:px-8">
               <div className="mb-4 flex items-center justify-center">
@@ -310,7 +310,7 @@ const ResetPasswordPage = () => {
               {/* Mensaje de estado */}
               {message && (
                 <div
-                  className="mb-6 flex items-start gap-3 rounded-xl border border-destructive/25 bg-destructive/10 p-4 text-destructive"
+                  className="mb-6 flex items-start gap-3 rounded-card border border-destructive/25 bg-destructive/10 p-4 text-destructive"
                   role="alert"
                   aria-live="assertive"
                 >
@@ -344,10 +344,10 @@ const ResetPasswordPage = () => {
                       name="password"
                       value={formData.password}
                       onChange={handleInputChange}
-                      className={`focus:ring-accent/30/20 w-full rounded-lg border px-4 py-3 pr-12 transition-all duration-300 focus:border-accent focus:ring-4 ${
+                      className={`focus:ring-accent/30/20 w-full rounded-control border px-4 py-3 pr-12 transition-all duration-300 focus:border-accent focus:ring-4 ${
                         errors.password
                           ? "focus:ring-destructive/30/20 border-destructive/25 bg-destructive/10 focus:border-destructive"
-                          : "border-border-subtle bg-window hover:bg-white"
+                          : "border-border-subtle bg-window hover:bg-card"
                       }`}
                       placeholder="Mínimo 6 caracteres"
                       disabled={isLoading}
@@ -410,10 +410,10 @@ const ResetPasswordPage = () => {
                       name="confirmPassword"
                       value={formData.confirmPassword}
                       onChange={handleInputChange}
-                      className={`focus:ring-accent/30/20 w-full rounded-lg border px-4 py-3 pr-12 transition-all duration-300 focus:border-accent focus:ring-4 ${
+                      className={`focus:ring-accent/30/20 w-full rounded-control border px-4 py-3 pr-12 transition-all duration-300 focus:border-accent focus:ring-4 ${
                         errors.confirmPassword
                           ? "focus:ring-destructive/30/20 border-destructive/25 bg-destructive/10 focus:border-destructive"
-                          : "border-border-subtle bg-window hover:bg-white"
+                          : "border-border-subtle bg-window hover:bg-card"
                       }`}
                       placeholder="Confirma tu nueva contraseña"
                       disabled={isLoading}
@@ -460,7 +460,7 @@ const ResetPasswordPage = () => {
                 </div>
 
                 {/* Consejos de seguridad */}
-                <div className="rounded-lg border border-accent/25 bg-accent/10 p-4">
+                <div className="rounded-control border border-accent/25 bg-accent/10 p-4">
                   <h3 className="mb-2 flex items-center gap-2 font-semibold text-accent">
                     <FiShield className="h-4 w-4" aria-hidden="true" />
                     Consejos de Seguridad
@@ -485,7 +485,7 @@ const ResetPasswordPage = () => {
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="w-full transform rounded-lg bg-accent-bg px-6 py-3 font-semibold text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:from-indigo-700 hover:to-blue-700 hover:shadow-lg disabled:transform-none disabled:cursor-not-allowed disabled:opacity-50"
+                  className="w-full transform rounded-control bg-accent-bg px-6 py-3 font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:from-indigo-700 hover:to-blue-700 disabled:transform-none disabled:cursor-not-allowed disabled:opacity-50"
                   aria-busy={isLoading}
                 >
                   {isLoading ? (

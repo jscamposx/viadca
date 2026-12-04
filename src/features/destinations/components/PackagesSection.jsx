@@ -150,7 +150,7 @@ const PackagesSection = ({
                 type="button"
                 onClick={() => scrollBy(-1)}
                 aria-label="Desplazar a la izquierda"
-                className="absolute top-1/2 -left-5 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-border-subtle bg-white text-fg shadow-xl transition-all duration-200 hover:scale-110 hover:border-accent hover:bg-accent-bg hover:text-white hover:shadow-2xl focus:ring-2 focus:ring-accent/30 focus:ring-offset-2 focus:outline-none active:scale-95 sm:flex lg:-left-6 lg:h-12 lg:w-12"
+                className="absolute top-1/2 -left-5 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-border-subtle bg-card text-fg transition-all duration-200 hover:scale-110 hover:border-accent hover:bg-accent-bg hover:text-white focus:ring-2 focus:ring-accent/30 focus:ring-offset-2 focus:outline-none active:scale-95 sm:flex lg:-left-6 lg:h-12 lg:w-12"
               >
                 <FiChevronLeft className="h-6 w-6" />
               </button>
@@ -160,7 +160,7 @@ const PackagesSection = ({
                 type="button"
                 onClick={() => scrollBy(1)}
                 aria-label="Desplazar a la derecha"
-                className="absolute top-1/2 -right-5 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-border-subtle bg-white text-fg shadow-xl transition-all duration-200 hover:scale-110 hover:border-accent hover:bg-accent-bg hover:text-white hover:shadow-2xl focus:ring-2 focus:ring-accent/30 focus:ring-offset-2 focus:outline-none active:scale-95 sm:flex lg:-right-6 lg:h-12 lg:w-12"
+                className="absolute top-1/2 -right-5 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-border-subtle bg-card text-fg transition-all duration-200 hover:scale-110 hover:border-accent hover:bg-accent-bg hover:text-white focus:ring-2 focus:ring-accent/30 focus:ring-offset-2 focus:outline-none active:scale-95 sm:flex lg:-right-6 lg:h-12 lg:w-12"
               >
                 <FiChevronRight className="h-6 w-6" />
               </button>
@@ -205,7 +205,7 @@ const PackagesSection = ({
                 }).map((_, i) => (
                   <div
                     key={i}
-                    className="h-96 animate-pulse rounded-2xl border border-border-subtle bg-divider"
+                    className="h-96 animate-pulse rounded-card border border-border-subtle bg-divider"
                   />
                 ))}
               </div>

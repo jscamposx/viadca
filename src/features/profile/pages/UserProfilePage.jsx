@@ -172,7 +172,7 @@ const UserProfilePage = () => {
     <PageTransition>
       <div className="relative min-h-screen bg-[#f8fafc] pb-12 font-sans">
         {/* --- BANNER SUPERIOR (Diseño Solicitado) --- */}
-        <div className="absolute top-0 left-0 z-0 h-72 w-full bg-accent-bg shadow-sm">
+        <div className="absolute top-0 left-0 z-0 h-72 w-full bg-accent-bg">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,#ffffff_1px,transparent_0)] bg-[length:20px_20px] opacity-10"></div>
         </div>
 
@@ -202,9 +202,9 @@ const UserProfilePage = () => {
           <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
             {/* --- COLUMNA IZQUIERDA: TARJETA DE IDENTIDAD (Sticky) --- */}
             <div className="lg:sticky lg:top-6 lg:col-span-4">
-              <div className="relative flex flex-col items-center overflow-hidden rounded-2xl border border-border-subtle bg-white p-8 text-center shadow-sm">
+              <div className="relative flex flex-col items-center overflow-hidden rounded-card border border-border-subtle bg-card p-8 text-center">
                 {/* Avatar */}
-                <div className="mb-4 flex h-24 w-24 items-center justify-center rounded-full bg-accent-bg text-3xl font-bold text-white shadow-lg ring-4 ring-white">
+                <div className="mb-4 flex h-24 w-24 items-center justify-center rounded-full bg-accent-bg text-3xl font-bold text-white ring-4 ring-white">
                   {getInitials(
                     user?.nombre || user?.nombre_completo || user?.usuario,
                   )}
@@ -254,7 +254,7 @@ const UserProfilePage = () => {
               <button
                 onClick={refreshProfile}
                 disabled={loading}
-                className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-border-subtle bg-white p-3 text-sm font-medium text-muted shadow-sm transition-all hover:bg-window hover:text-accent"
+                className="mt-4 flex w-full items-center justify-center gap-2 rounded-card border border-border-subtle bg-card p-3 text-sm font-medium text-muted transition-all hover:bg-window hover:text-accent"
               >
                 <FiRefreshCw
                   className={`h-4 w-4 ${loading ? "animate-spin" : ""}`}
@@ -266,10 +266,10 @@ const UserProfilePage = () => {
             {/* --- COLUMNA DERECHA: FORMULARIOS --- */}
             <div className="space-y-6 lg:col-span-8">
               {/* --- TARJETA 1: DATOS PERSONALES --- */}
-              <div className="rounded-2xl border border-border-subtle bg-white p-8 shadow-sm">
+              <div className="rounded-card border border-border-subtle bg-card p-8">
                 <div className="mb-8 flex items-center justify-between">
                   <div className="flex items-center gap-4">
-                    <div className="rounded-xl bg-accent/10 p-3 text-accent">
+                    <div className="rounded-card bg-accent/10 p-3 text-accent">
                       <FiUser size={22} />
                     </div>
                     <div>
@@ -284,7 +284,7 @@ const UserProfilePage = () => {
                   {!isEditing && (
                     <button
                       onClick={() => setIsEditing(true)}
-                      className="flex items-center gap-2 rounded-lg bg-accent/10 px-4 py-2 text-sm font-bold text-accent transition-all hover:bg-accent/10"
+                      className="flex items-center gap-2 rounded-control bg-accent/10 px-4 py-2 text-sm font-bold text-accent transition-all hover:bg-accent/10"
                     >
                       <FiEdit3 className="h-4 w-4" />
                       <span>Editar</span>
@@ -343,7 +343,7 @@ const UserProfilePage = () => {
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: "auto" }}
                         exit={{ opacity: 0, height: 0 }}
-                        className={`mb-6 flex items-center gap-2 rounded-lg p-3 text-sm font-medium ${
+                        className={`mb-6 flex items-center gap-2 rounded-control p-3 text-sm font-medium ${
                           message.type === "success"
                             ? "bg-success/10 text-success"
                             : message.type === "error"
@@ -373,14 +373,14 @@ const UserProfilePage = () => {
                         <button
                           type="button"
                           onClick={handleCancel}
-                          className="rounded-lg px-4 py-2 text-sm font-bold text-muted transition-colors hover:bg-window"
+                          className="rounded-control px-4 py-2 text-sm font-bold text-muted transition-colors hover:bg-window"
                         >
                           Cancelar
                         </button>
                         <button
                           type="submit"
                           disabled={loading}
-                          className="flex items-center gap-2 rounded-lg bg-accent-bg px-6 py-2 text-sm font-bold text-white shadow-md transition-all hover:bg-accent-bg disabled:opacity-70"
+                          className="flex items-center gap-2 rounded-control bg-accent-bg px-6 py-2 text-sm font-bold text-white transition-all hover:bg-accent-bg disabled:opacity-70"
                         >
                           {loading ? "Guardando..." : "Guardar Cambios"}
                         </button>
@@ -391,9 +391,9 @@ const UserProfilePage = () => {
               </div>
 
               {/* --- TARJETA 2: SEGURIDAD (Estilo Blanco Limpio) --- */}
-              <div className="flex flex-col items-start justify-between gap-6 rounded-2xl border border-border-subtle bg-white p-6 shadow-sm md:flex-row md:items-center md:p-8">
+              <div className="flex flex-col items-start justify-between gap-6 rounded-card border border-border-subtle bg-card p-6 md:flex-row md:items-center md:p-8">
                 <div className="flex items-center gap-4">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-border-subtle bg-window text-muted">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-card border border-border-subtle bg-window text-muted">
                     <FiLock size={24} />
                   </div>
                   <div>
@@ -406,7 +406,7 @@ const UserProfilePage = () => {
                 <button
                   onClick={sendPasswordReset}
                   disabled={pwdLoading}
-                  className="rounded-lg border border-border-subtle px-5 py-2.5 text-sm font-bold whitespace-nowrap text-fg transition-all hover:border-border-subtle hover:bg-window disabled:opacity-50"
+                  className="rounded-control border border-border-subtle px-5 py-2.5 text-sm font-bold whitespace-nowrap text-fg transition-all hover:border-border-subtle hover:bg-window disabled:opacity-50"
                 >
                   {pwdLoading ? "Enviando..." : "Cambiar Contraseña"}
                 </button>
@@ -414,7 +414,7 @@ const UserProfilePage = () => {
 
               {/* Alerta de Verificación (Si no está verificado) */}
               {!isVerified && (
-                <div className="flex items-start gap-3 rounded-xl border border-warning/25 bg-warning/10 p-4">
+                <div className="flex items-start gap-3 rounded-card border border-warning/25 bg-warning/10 p-4">
                   <div className="rounded-full bg-warning/10 p-2 text-warning">
                     <FiShield />
                   </div>

@@ -90,7 +90,7 @@ const NotificationProvider = ({ children }) => {
           <div className="pointer-events-auto mt-4 flex justify-end">
             <button
               onClick={clearAll}
-              className="rounded-lg bg-gray-600 px-3 py-1.5 text-xs text-white shadow-lg transition-all duration-200 hover:scale-105 hover:bg-gray-700 active:scale-95"
+              className="rounded-control bg-fg px-3 py-1.5 text-xs text-white transition-all duration-200 hover:scale-105 hover:bg-fg active:scale-95"
             >
               Limpiar todas ({notifications.length})
             </button>

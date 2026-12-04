@@ -28,7 +28,7 @@ const ConfigurationForm = ({ formData, onFormChange, isEdit = false }) => {
     <div className="space-y-6 sm:space-y-8">
       {/* Header con icono animado */}
       <div className="text-center">
-        <div className="group mb-3 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-fg shadow-lg sm:mb-4 sm:h-16 sm:w-16 sm:rounded-2xl">
+        <div className="group mb-3 inline-flex h-12 w-12 items-center justify-center rounded-card bg-fg sm:mb-4 sm:h-16 sm:w-16 sm:rounded-card">
           <FiSettings className="h-6 w-6 text-white transition-transform duration-300 group-hover:rotate-180 sm:h-8 sm:w-8" />
         </div>
         <h3 className="mb-2 text-xl font-bold text-fg sm:text-2xl">
@@ -40,9 +40,9 @@ const ConfigurationForm = ({ formData, onFormChange, isEdit = false }) => {
       </div>
 
       {/* Notas adicionales */}
-      <div className="rounded-xl border border-border-subtle bg-gradient-to-br from-slate-50 to-white p-4 shadow-sm sm:rounded-2xl sm:p-6">
+      <div className="rounded-card border border-border-subtle bg-gradient-to-br from-slate-50 to-white p-4 sm:rounded-card sm:p-6">
         <h4 className="mb-4 flex items-center gap-2 text-base font-semibold text-fg sm:mb-6 sm:gap-3 sm:text-lg">
-          <div className="rounded-lg bg-divider p-1.5 sm:p-2">
+          <div className="rounded-control bg-divider p-1.5 sm:p-2">
             <FiFileText className="h-4 w-4 text-muted sm:h-5 sm:w-5" />
           </div>
           <span className="flex-1">Notas para el Viajero</span>
@@ -52,7 +52,7 @@ const ConfigurationForm = ({ formData, onFormChange, isEdit = false }) => {
           value={formData.notas || ""}
           onChange={onFormChange}
           rows="6"
-          className="w-full resize-none rounded-lg border border-border-subtle bg-white p-3 text-sm transition-all duration-200 hover:border-border-subtle focus:border-transparent focus:ring-2 focus:ring-border-subtle sm:rounded-xl sm:p-4 sm:text-base"
+          className="w-full resize-none rounded-control border border-border-subtle bg-card p-3 text-sm transition-all duration-200 hover:border-border-subtle focus:border-transparent focus:ring-2 focus:ring-border-subtle sm:rounded-card sm:p-4 sm:text-base"
           placeholder="Notas importantes para el viajero:&#10;&#10;• Condiciones especiales&#10;• Recomendaciones de equipaje&#10;• Documentos necesarios&#10;• Restricciones&#10;• Cualquier información adicional relevante..."
         />
         <p className="mt-2 text-xs text-muted">
@@ -62,7 +62,7 @@ const ConfigurationForm = ({ formData, onFormChange, isEdit = false }) => {
       </div>
 
       {/* Resumen del paquete */}
-      <div className="rounded-lg border border-accent/25 bg-accent/10 p-4 sm:p-6">
+      <div className="rounded-control border border-accent/25 bg-accent/10 p-4 sm:p-6">
         <h4 className="mb-3 text-sm font-medium text-accent sm:mb-4 sm:text-base">
           Resumen del Paquete
         </h4>

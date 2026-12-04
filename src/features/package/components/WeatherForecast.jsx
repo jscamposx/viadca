@@ -126,7 +126,7 @@ const WeatherForecast = ({ lat, lon = "Ubicación Actual" }) => {
 
   if (error) {
     return (
-      <div className="mt-4 rounded-xl border border-destructive/25 bg-destructive/10 p-4 sm:mt-6 sm:rounded-2xl sm:p-6">
+      <div className="mt-4 rounded-card border border-destructive/25 bg-destructive/10 p-4 sm:mt-6 sm:rounded-card sm:p-6">
         <div className="mb-3 flex items-center gap-2 sm:mb-4 sm:gap-3">
           <FiAlertCircle className="h-5 w-5 flex-shrink-0 text-destructive sm:h-6 sm:w-6" />
           <h3 className="text-lg font-bold text-fg sm:text-xl">
@@ -138,7 +138,7 @@ const WeatherForecast = ({ lat, lon = "Ubicación Actual" }) => {
         </p>
         <button
           onClick={() => fetchWeather()}
-          className="flex items-center gap-2 rounded-lg bg-destructive-bg px-3 py-2 text-sm text-white transition-colors duration-200 hover:bg-destructive-bg sm:px-4 sm:text-base"
+          className="flex items-center gap-2 rounded-control bg-destructive-bg px-3 py-2 text-sm text-white transition-colors duration-200 hover:bg-destructive-bg sm:px-4 sm:text-base"
         >
           <FiRefreshCw className="h-4 w-4" />
           Reintentar
@@ -148,7 +148,7 @@ const WeatherForecast = ({ lat, lon = "Ubicación Actual" }) => {
   }
 
   return (
-    <div className="bg-white">
+    <div className="bg-card">
       <div className="mb-4 flex items-center justify-end sm:mb-6">
         <div className="flex items-center gap-2 sm:gap-3">
           {lastUpdate && (
@@ -163,7 +163,7 @@ const WeatherForecast = ({ lat, lon = "Ubicación Actual" }) => {
           <button
             onClick={handleRefresh}
             disabled={refreshing}
-            className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg p-3 transition-colors duration-200 hover:bg-divider disabled:opacity-50 sm:p-3"
+            className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-control p-3 transition-colors duration-200 hover:bg-divider disabled:opacity-50 sm:p-3"
             aria-label="Actualizar pronóstico del tiempo"
           >
             <FiRefreshCw
@@ -184,7 +184,7 @@ const WeatherForecast = ({ lat, lon = "Ubicación Actual" }) => {
       ) : (
         <>
           {currentWeather && (
-            <div className="mb-4 rounded-lg border border-border-subtle bg-window p-3 sm:mb-6 sm:p-4">
+            <div className="mb-4 rounded-control border border-border-subtle bg-window p-3 sm:mb-6 sm:p-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2 sm:gap-4">
                   <div className="text-2xl font-bold text-fg sm:text-3xl">
@@ -256,9 +256,9 @@ const DayForecast = ({ day, isToday }) => {
 
   return (
     <div
-      className={`relative cursor-pointer overflow-hidden rounded-lg border transition-all duration-300 ${
+      className={`relative cursor-pointer overflow-hidden rounded-control border transition-all duration-300 ${
         isToday
-          ? "border-accent/25 bg-accent-bg text-white shadow-lg"
+          ? "border-accent/25 bg-accent-bg text-white"
           : "border-border-subtle bg-window hover:bg-divider"
       } ${isExpanded ? "z-10 scale-105" : "hover:scale-102"} `}
       onClick={() => setIsExpanded(!isExpanded)}

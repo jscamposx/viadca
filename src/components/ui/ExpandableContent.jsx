@@ -65,7 +65,7 @@ export default function ExpandableContent({
         {!expanded && canExpand && (
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-16 rounded-b-xl bg-gradient-to-t from-white/90 to-transparent"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-16 rounded-b-card bg-gradient-to-t from-white/90 to-transparent"
           />
         )}
       </div>
@@ -75,7 +75,7 @@ export default function ExpandableContent({
           <button
             type="button"
             onClick={() => setExpanded((v) => !v)}
-            className="inline-flex items-center gap-2 rounded px-2 py-1 text-sm font-semibold text-accent hover:underline focus-visible:ring-2 focus-visible:ring-accent/30 focus-visible:ring-offset-2 focus-visible:outline-none"
+            className="inline-flex items-center gap-2 rounded-control px-2 py-1 text-sm font-semibold text-accent hover:underline focus-visible:ring-2 focus-visible:ring-accent/30 focus-visible:ring-offset-2 focus-visible:outline-none"
             aria-expanded={expanded}
             aria-controls={contentId}
           >

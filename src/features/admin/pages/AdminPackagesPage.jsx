@@ -655,14 +655,14 @@ const AdminPaquetes = () => {
   if (error) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center bg-window p-4">
-        <div className="max-w-md rounded-2xl bg-destructive/10 p-6 text-center shadow-md">
+        <div className="max-w-md rounded-card bg-destructive/10 p-6 text-center">
           <div className="mb-3 text-5xl text-destructive">⚠️</div>
           <h2 className="mb-2 text-xl font-bold text-destructive">
             Error al cargar los paquetes
           </h2>
           <p className="mb-4 text-destructive">{error}</p>
           <button
-            className="transform rounded-lg bg-destructive-bg px-4 py-2 font-medium text-white transition hover:-translate-y-0.5 hover:bg-destructive-bg"
+            className="transform rounded-control bg-destructive-bg px-4 py-2 font-medium text-white transition hover:-translate-y-0.5 hover:bg-destructive-bg"
             onClick={() => window.location.reload()}
           >
             Intentar de nuevo
@@ -682,17 +682,16 @@ const AdminPaquetes = () => {
             !isStatsOrListLoading &&
             "Administra todos tus paquetes turísticos en un solo lugar"
           }
-          persistentGlass
           actions={
             <>
               <button
                 type="button"
                 onClick={handleRefresh}
                 disabled={isRefreshing || isLoading}
-                className={`group relative flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold whitespace-nowrap transition-all sm:text-base ${
+                className={`group relative flex items-center justify-center gap-2 rounded-card px-4 py-3 text-sm font-semibold whitespace-nowrap transition-all sm:text-base ${
                   isRefreshing || isLoading
                     ? "border border-border-subtle bg-divider text-muted"
-                    : "border border-white/60 bg-white/70 text-fg shadow-sm hover:bg-white/90 hover:shadow"
+                    : "border border-white/60 bg-white/70 text-fg hover:bg-white/90 hover:shadow"
                 }`}
                 aria-label="Actualizar lista de paquetes"
                 title="Actualizar"
@@ -704,7 +703,7 @@ const AdminPaquetes = () => {
               </button>
               <Link
                 to={ROUTES.adminPackageNew}
-                className="group relative flex transform items-center justify-center gap-2 rounded-xl bg-accent-bg px-5 py-3 text-sm font-semibold whitespace-nowrap text-white shadow-lg transition-all duration-400 ease-out hover:-translate-y-0.5 hover:from-blue-600 hover:via-indigo-500 hover:to-purple-600 hover:shadow-xl sm:text-base"
+                className="group relative flex transform items-center justify-center gap-2 rounded-card bg-accent-bg px-5 py-3 text-sm font-semibold whitespace-nowrap text-white transition-all duration-400 ease-out hover:-translate-y-0.5 hover:from-blue-600 hover:via-indigo-500 hover:to-purple-600 sm:text-base"
               >
                 <FiPlus className="h-4 w-4 sm:h-5 sm:w-5" />
                 <span>Nuevo Paquete</span>
@@ -713,7 +712,7 @@ const AdminPaquetes = () => {
           }
         />
 
-        <div className="mb-4 rounded-xl border border-white/40 bg-gradient-to-br from-white/95 via-purple-50/30 to-blue-50/30 p-3 shadow-lg backdrop-blur-sm sm:mb-6 sm:rounded-2xl sm:p-4 lg:p-6">
+        <div className="mb-4 rounded-card border border-white/40 bg-gradient-to-br from-white/95 via-purple-50/30 to-blue-50/30 p-3 backdrop-blur-sm sm:mb-6 sm:rounded-card sm:p-4 lg:p-6">
           <div className="space-y-3 sm:space-y-4">
             {/* Barra de búsqueda */}
             <div className="relative">
@@ -723,7 +722,7 @@ const AdminPaquetes = () => {
               <input
                 type="text"
                 placeholder="Buscar por título, precio o destino..."
-                className="duración-200 bg-accent/10/50 w-full rounded-lg border border-accent/25 py-3 pr-3 pl-10 text-sm font-medium shadow-md transition-all focus:border-accent focus:shadow-lg focus:ring-2 focus:ring-accent/30 sm:rounded-xl sm:py-4 sm:pr-4 sm:pl-12"
+                className="duración-200 bg-accent/10/50 w-full rounded-control border border-accent/25 py-3 pr-3 pl-10 text-sm font-medium transition-all focus:border-accent focus:ring-2 focus:ring-accent/30 sm:rounded-card sm:py-4 sm:pr-4 sm:pl-12"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
               />
@@ -735,7 +734,7 @@ const AdminPaquetes = () => {
               <div className="grid grid-cols-1 gap-2 lg:hidden">
                 <button
                   onClick={() => setIsFiltersOpen(!isFiltersOpen)}
-                  className={`flex items-center justify-center gap-2 rounded-lg px-3 py-3 text-xs font-medium transition ${
+                  className={`flex items-center justify-center gap-2 rounded-control px-3 py-3 text-xs font-medium transition ${
                     isFiltersOpen
                       ? "border border-accent/25 bg-accent/10 text-accent"
                       : "bg-divider text-fg hover:bg-divider"
@@ -750,7 +749,7 @@ const AdminPaquetes = () => {
               {/* Estadísticas - Solo en móvil, mejoradas */}
               <div className="grid grid-cols-2 gap-3 lg:hidden">
                 <div
-                  className="rounded-xl bg-accent-bg p-3 text-white shadow-md"
+                  className="rounded-card bg-accent-bg p-3 text-white"
                   aria-label="Paquetes (totales)"
                 >
                   <div className="flex items-center gap-2">
@@ -758,7 +757,7 @@ const AdminPaquetes = () => {
                     <span className="text-xs font-medium">Paquetes</span>
                   </div>
                   {isStatsOrListLoading ? (
-                    <div className="mt-1 h-6 w-10 animate-pulse rounded bg-white/40" />
+                    <div className="mt-1 h-6 w-10 animate-pulse rounded-control bg-white/40" />
                   ) : (
                     <div className="mt-1 text-2xl leading-none font-extrabold">
                       {(stats?.total ?? stats?.paquetes) || 0}
@@ -767,7 +766,7 @@ const AdminPaquetes = () => {
                 </div>
 
                 <div
-                  className="rounded-xl bg-success-bg p-3 text-white shadow-md"
+                  className="rounded-card bg-success-bg p-3 text-white"
                   aria-label="Activos"
                 >
                   <div className="flex items-center gap-2">
@@ -775,7 +774,7 @@ const AdminPaquetes = () => {
                     <span className="text-xs font-medium">Activos</span>
                   </div>
                   {isStatsOrListLoading ? (
-                    <div className="mt-1 h-6 w-10 animate-pulse rounded bg-white/40" />
+                    <div className="mt-1 h-6 w-10 animate-pulse rounded-control bg-white/40" />
                   ) : (
                     <div className="mt-1 text-2xl leading-none font-extrabold">
                       {stats?.activos ?? 0}
@@ -784,10 +783,10 @@ const AdminPaquetes = () => {
                 </div>
 
                 <div className="hidden gap-3 md:flex">
-                  <div className="flex items-center gap-2 rounded-xl bg-accent-bg px-4 py-2.5 text-sm font-medium text-white shadow-md">
-                    <div className="h-2 w-2 rounded-full bg-white"></div>
+                  <div className="flex items-center gap-2 rounded-card bg-accent-bg px-4 py-2.5 text-sm font-medium text-white">
+                    <div className="h-2 w-2 rounded-full bg-card"></div>
                     {isStatsOrListLoading ? (
-                      <div className="h-4 w-6 animate-pulse rounded bg-white/40" />
+                      <div className="h-4 w-6 animate-pulse rounded-control bg-white/40" />
                     ) : (
                       <span className="font-bold">
                         {(stats?.total ?? stats?.paquetes) || 0}
@@ -796,10 +795,10 @@ const AdminPaquetes = () => {
                     <span>paquetes</span>
                   </div>
 
-                  <div className="flex items-center gap-2 rounded-xl bg-success-bg px-4 py-2.5 text-sm font-medium text-white shadow-md">
-                    <div className="h-2 w-2 animate-pulse rounded-full bg-white"></div>
+                  <div className="flex items-center gap-2 rounded-card bg-success-bg px-4 py-2.5 text-sm font-medium text-white">
+                    <div className="h-2 w-2 animate-pulse rounded-full bg-card"></div>
                     {isStatsOrListLoading ? (
-                      <div className="h-4 w-6 animate-pulse rounded bg-white/40" />
+                      <div className="h-4 w-6 animate-pulse rounded-control bg-white/40" />
                     ) : (
                       <span className="font-bold">{stats?.activos ?? 0}</span>
                     )}
@@ -807,10 +806,10 @@ const AdminPaquetes = () => {
                   </div>
 
                   {/* Tarjeta de "inactivos" actualizada (ahora en rojo) */}
-                  <div className="flex items-center gap-2 rounded-xl bg-destructive-bg px-4 py-2.5 text-sm font-medium text-white shadow-md">
+                  <div className="flex items-center gap-2 rounded-card bg-destructive-bg px-4 py-2.5 text-sm font-medium text-white">
                     <FiXCircle className="h-4 w-4" />
                     {isStatsOrListLoading ? (
-                      <div className="h-4 w-8 animate-pulse rounded bg-white/40" />
+                      <div className="h-4 w-8 animate-pulse rounded-control bg-white/40" />
                     ) : (
                       <span className="font-bold">
                         {typeof stats?.inactivos === "number"
@@ -830,7 +829,7 @@ const AdminPaquetes = () => {
                 <div className="grid grid-cols-2 gap-2">
                   <button
                     onClick={() => setIsFiltersOpen(!isFiltersOpen)}
-                    className={`flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-medium transition ${
+                    className={`flex items-center justify-center gap-2 rounded-card px-4 py-3 text-sm font-medium transition ${
                       isFiltersOpen
                         ? "border border-accent/25 bg-accent/10 text-accent"
                         : "bg-divider text-fg hover:bg-divider"
@@ -843,7 +842,7 @@ const AdminPaquetes = () => {
 
                   <button
                     onClick={() => setIsSortMenuOpen(!isSortMenuOpen)}
-                    className={`flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-medium transition ${
+                    className={`flex items-center justify-center gap-2 rounded-card px-4 py-3 text-sm font-medium transition ${
                       isSortMenuOpen
                         ? "border border-accent/25 bg-accent/10 text-accent"
                         : "bg-divider text-fg hover:bg-divider"
@@ -860,10 +859,10 @@ const AdminPaquetes = () => {
                 </div>
 
                 <div className="flex gap-3">
-                  <div className="flex items-center gap-2 rounded-xl bg-accent-bg px-4 py-2.5 text-sm font-medium text-white shadow-md">
-                    <div className="h-2 w-2 rounded-full bg-white"></div>
+                  <div className="flex items-center gap-2 rounded-card bg-accent-bg px-4 py-2.5 text-sm font-medium text-white">
+                    <div className="h-2 w-2 rounded-full bg-card"></div>
                     {isStatsOrListLoading ? (
-                      <div className="h-4 w-6 animate-pulse rounded bg-white/40" />
+                      <div className="h-4 w-6 animate-pulse rounded-control bg-white/40" />
                     ) : (
                       <span className="font-bold">
                         {(stats?.total ?? stats?.paquetes) || 0}
@@ -872,10 +871,10 @@ const AdminPaquetes = () => {
                     <span>paquetes</span>
                   </div>
 
-                  <div className="flex items-center gap-2 rounded-xl bg-success-bg px-4 py-2.5 text-sm font-medium text-white shadow-md">
-                    <div className="h-2 w-2 animate-pulse rounded-full bg-white"></div>
+                  <div className="flex items-center gap-2 rounded-card bg-success-bg px-4 py-2.5 text-sm font-medium text-white">
+                    <div className="h-2 w-2 animate-pulse rounded-full bg-card"></div>
                     {isStatsOrListLoading ? (
-                      <div className="h-4 w-6 animate-pulse rounded bg-white/40" />
+                      <div className="h-4 w-6 animate-pulse rounded-control bg-white/40" />
                     ) : (
                       <span className="font-bold">{stats?.activos ?? 0}</span>
                     )}
@@ -883,10 +882,10 @@ const AdminPaquetes = () => {
                   </div>
 
                   {/* Tarjeta de "inactivos" actualizada (ahora en rojo) */}
-                  <div className="flex items-center gap-2 rounded-xl bg-destructive-bg px-4 py-2.5 text-sm font-medium text-white shadow-md">
+                  <div className="flex items-center gap-2 rounded-card bg-destructive-bg px-4 py-2.5 text-sm font-medium text-white">
                     <FiXCircle className="h-4 w-4" />
                     {isStatsOrListLoading ? (
-                      <div className="h-4 w-8 animate-pulse rounded bg-white/40" />
+                      <div className="h-4 w-8 animate-pulse rounded-control bg-white/40" />
                     ) : (
                       <span className="font-bold">
                         {typeof stats?.inactivos === "number"
@@ -905,13 +904,13 @@ const AdminPaquetes = () => {
 
           {/* Menú de ordenamiento ahora anidado dentro del contenedor principal */}
           {isSortMenuOpen && (
-            <div className="mt-3 rounded-lg bg-window p-3 sm:mt-4 sm:rounded-xl sm:p-4">
+            <div className="mt-3 rounded-control bg-window p-3 sm:mt-4 sm:rounded-card sm:p-4">
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-4">
                 <button
-                  className={`flex items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium transition ${
+                  className={`flex items-center justify-center gap-2 rounded-control px-3 py-2.5 text-sm font-medium transition ${
                     sortConfig.key === "titulo"
                       ? "bg-accent/10 text-accent"
-                      : "bg-white text-fg hover:bg-divider"
+                      : "bg-card text-fg hover:bg-divider"
                   }`}
                   onClick={() => requestSort("titulo")}
                 >
@@ -924,10 +923,10 @@ const AdminPaquetes = () => {
                     ))}
                 </button>
                 <button
-                  className={`flex items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium transition ${
+                  className={`flex items-center justify-center gap-2 rounded-control px-3 py-2.5 text-sm font-medium transition ${
                     sortConfig.key === "precio_total"
                       ? "bg-accent/10 text-accent"
-                      : "bg-white text-fg hover:bg-divider"
+                      : "bg-card text-fg hover:bg-divider"
                   }`}
                   onClick={() => requestSort("precio_total")}
                 >
@@ -940,10 +939,10 @@ const AdminPaquetes = () => {
                     ))}
                 </button>
                 <button
-                  className={`flex items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium transition ${
+                  className={`flex items-center justify-center gap-2 rounded-control px-3 py-2.5 text-sm font-medium transition ${
                     sortConfig.key === "fecha_inicio"
                       ? "bg-accent/10 text-accent"
-                      : "bg-white text-fg hover:bg-divider"
+                      : "bg-card text-fg hover:bg-divider"
                   }`}
                   onClick={() => requestSort("fecha_inicio")}
                 >
@@ -956,10 +955,10 @@ const AdminPaquetes = () => {
                     ))}
                 </button>
                 <button
-                  className={`flex items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium transition ${
+                  className={`flex items-center justify-center gap-2 rounded-control px-3 py-2.5 text-sm font-medium transition ${
                     sortConfig.key === "activo"
                       ? "bg-accent/10 text-accent"
-                      : "bg-white text-fg hover:bg-divider"
+                      : "bg-card text-fg hover:bg-divider"
                   }`}
                   onClick={() => requestSort("activo")}
                 >
@@ -977,7 +976,7 @@ const AdminPaquetes = () => {
 
           {/* Filtros avanzados ahora anidados dentro del contenedor principal */}
           {isFiltersOpen && (
-            <div className="mt-3 rounded-lg bg-gradient-to-br from-white via-purple-50/40 to-blue-50/40 p-3 sm:mt-4 sm:rounded-xl sm:p-4 lg:rounded-2xl lg:p-6">
+            <div className="mt-3 rounded-control bg-gradient-to-br from-white via-purple-50/40 to-blue-50/40 p-3 sm:mt-4 sm:rounded-card sm:p-4 lg:rounded-card lg:p-6">
               <div className="mb-3 flex items-center justify-between sm:mb-4 lg:mb-6">
                 <h3 className="text-sm font-semibold text-fg sm:text-base lg:text-xl">
                   Filtros avanzados
@@ -1007,7 +1006,7 @@ const AdminPaquetes = () => {
                       onChange={(e) =>
                         setPriceFilter((p) => ({ ...p, min: e.target.value }))
                       }
-                      className="w-full rounded-lg border border-border-subtle px-3 py-2.5 text-sm focus:border-transparent focus:ring-2 focus:ring-accent/30 lg:rounded-xl lg:py-3 lg:text-base"
+                      className="w-full rounded-control border border-border-subtle px-3 py-2.5 text-sm focus:border-transparent focus:ring-2 focus:ring-accent/30 lg:rounded-card lg:py-3 lg:text-base"
                     />
                     <input
                       type="number"
@@ -1018,7 +1017,7 @@ const AdminPaquetes = () => {
                       onChange={(e) =>
                         setPriceFilter((p) => ({ ...p, max: e.target.value }))
                       }
-                      className="w-full rounded-lg border border-border-subtle px-3 py-2.5 text-sm focus:border-transparent focus:ring-2 focus:ring-accent/30 lg:rounded-xl lg:py-3 lg:text-base"
+                      className="w-full rounded-control border border-border-subtle px-3 py-2.5 text-sm focus:border-transparent focus:ring-2 focus:ring-accent/30 lg:rounded-card lg:py-3 lg:text-base"
                     />
                   </div>
                 </div>
@@ -1031,7 +1030,7 @@ const AdminPaquetes = () => {
                   <select
                     value={mayoristaFilter}
                     onChange={(e) => setMayoristaFilter(e.target.value)}
-                    className="w-full rounded-lg border border-border-subtle px-3 py-2.5 text-sm focus:border-transparent focus:ring-2 focus:ring-accent/30 lg:rounded-xl lg:py-3 lg:text-base"
+                    className="w-full rounded-control border border-border-subtle px-3 py-2.5 text-sm focus:border-transparent focus:ring-2 focus:ring-accent/30 lg:rounded-card lg:py-3 lg:text-base"
                     disabled={mayoristasLoading}
                   >
                     <option value="">Todos los mayoristas</option>
@@ -1051,7 +1050,7 @@ const AdminPaquetes = () => {
                   <select
                     value={tipoProductoFilter}
                     onChange={(e) => setTipoProductoFilter(e.target.value)}
-                    className="w-full rounded-lg border border-border-subtle px-3 py-2.5 text-sm focus:border-transparent focus:ring-2 focus:ring-accent/30 lg:rounded-xl lg:py-3 lg:text-base"
+                    className="w-full rounded-control border border-border-subtle px-3 py-2.5 text-sm focus:border-transparent focus:ring-2 focus:ring-accent/30 lg:rounded-card lg:py-3 lg:text-base"
                   >
                     <option value="">Todos los tipos</option>
                     {tiposUnicos.map((tipo) => (
@@ -1071,7 +1070,7 @@ const AdminPaquetes = () => {
                   <select
                     value={statusFilter}
                     onChange={(e) => setStatusFilter(e.target.value)}
-                    className="w-full rounded-lg border border-border-subtle px-3 py-2.5 text-sm focus:border-transparent focus:ring-2 focus:ring-accent/30 lg:rounded-xl lg:py-3 lg:text-base"
+                    className="w-full rounded-control border border-border-subtle px-3 py-2.5 text-sm focus:border-transparent focus:ring-2 focus:ring-accent/30 lg:rounded-card lg:py-3 lg:text-base"
                   >
                     <option value="">Todos los estados</option>
                     <option value="activo">Paquetes activos</option>
@@ -1098,13 +1097,13 @@ const AdminPaquetes = () => {
                 <div className="order-1 flex w-full gap-3 lg:order-2 lg:w-auto lg:gap-4">
                   <button
                     onClick={clearFilters}
-                    className="flex-1 rounded-lg bg-window px-4 py-2.5 text-sm font-medium text-fg shadow-sm transition-all duration-200 hover:from-gray-200 hover:to-gray-300 hover:shadow-md lg:flex-none lg:rounded-xl lg:px-6 lg:py-3 lg:text-base"
+                    className="flex-1 rounded-control border border-border-subtle bg-window px-4 py-2.5 text-sm font-medium text-fg transition-all duration-200 hover:from-gray-200 hover:to-gray-300 lg:flex-none lg:rounded-card lg:px-6 lg:py-3 lg:text-base"
                   >
                     Limpiar todo
                   </button>
                   <button
                     onClick={() => setIsFiltersOpen(false)}
-                    className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-accent-bg px-4 py-2.5 text-sm font-medium text-white shadow-lg transition-all duration-200 hover:from-blue-700 hover:to-indigo-800 hover:shadow-xl lg:flex-none lg:rounded-xl lg:px-6 lg:py-3 lg:text-base"
+                    className="flex flex-1 items-center justify-center gap-2 rounded-control bg-accent-bg px-4 py-2.5 text-sm font-medium text-white transition-all duration-200 hover:from-blue-700 hover:to-indigo-800 lg:flex-none lg:rounded-card lg:px-6 lg:py-3 lg:text-base"
                   >
                     <FiFilter className="h-4 w-4" />
                     Aplicar filtros
@@ -1117,7 +1116,7 @@ const AdminPaquetes = () => {
 
         {/* Filtros Rápidos - sección separada, consistente con otras páginas */}
         <section
-          className="mb-4 rounded-xl border border-border-subtle bg-gradient-to-r from-white via-gray-50 to-white p-3 shadow-lg sm:mb-6 sm:rounded-2xl sm:p-4 lg:p-5"
+          className="mb-4 rounded-card border border-border-subtle bg-gradient-to-r from-white via-gray-50 to-white p-3 sm:mb-6 sm:rounded-card sm:p-4 lg:p-5"
           aria-labelledby="filtros-rapidos-paquetes"
         >
           <div className="space-y-3 sm:space-y-4">
@@ -1144,10 +1143,10 @@ const AdminPaquetes = () => {
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                 <button
                   onClick={() => handleSort("titulo")}
-                  className={`flex items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium transition ${
+                  className={`flex items-center justify-center gap-2 rounded-control px-3 py-2.5 text-sm font-medium transition ${
                     sortConfig.sortBy === "titulo"
                       ? "bg-accent/10 text-accent"
-                      : "border border-border-subtle bg-white text-fg hover:bg-divider"
+                      : "border border-border-subtle bg-card text-fg hover:bg-divider"
                   }`}
                 >
                   <span>Título</span>
@@ -1173,10 +1172,10 @@ const AdminPaquetes = () => {
                 </button>
                 <button
                   onClick={() => handleSort("precio_total")}
-                  className={`flex items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium transition ${
+                  className={`flex items-center justify-center gap-2 rounded-control px-3 py-2.5 text-sm font-medium transition ${
                     sortConfig.sortBy === "precio_total"
                       ? "bg-accent/10 text-accent"
-                      : "border border-border-subtle bg-white text-fg hover:bg-divider"
+                      : "border border-border-subtle bg-card text-fg hover:bg-divider"
                   }`}
                 >
                   <span>Precio</span>
@@ -1202,10 +1201,10 @@ const AdminPaquetes = () => {
                 </button>
                 <button
                   onClick={() => handleSort("fecha_inicio")}
-                  className={`flex items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium transition ${
+                  className={`flex items-center justify-center gap-2 rounded-control px-3 py-2.5 text-sm font-medium transition ${
                     sortConfig.sortBy === "fecha_inicio"
                       ? "bg-accent/10 text-accent"
-                      : "border border-border-subtle bg-white text-fg hover:bg-divider"
+                      : "border border-border-subtle bg-card text-fg hover:bg-divider"
                   }`}
                 >
                   <span>Fecha inicio</span>
@@ -1231,10 +1230,10 @@ const AdminPaquetes = () => {
                 </button>
                 <button
                   onClick={() => handleSort("activo")}
-                  className={`flex items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium transition ${
+                  className={`flex items-center justify-center gap-2 rounded-control px-3 py-2.5 text-sm font-medium transition ${
                     sortConfig.sortBy === "activo"
                       ? "bg-accent/10 text-accent"
-                      : "border border-border-subtle bg-white text-fg hover:bg-divider"
+                      : "border border-border-subtle bg-card text-fg hover:bg-divider"
                   }`}
                 >
                   <span>Estado</span>
@@ -1282,13 +1281,13 @@ const AdminPaquetes = () => {
                   !favoritoFilter
                 }
                 aria-label="Mostrar todos los paquetes"
-                className={`rounded-lg px-3 py-2 text-xs font-medium transition-all duration-200 sm:rounded-xl sm:px-4 sm:py-2.5 sm:text-sm ${
+                className={`rounded-control px-3 py-2 text-xs font-medium transition-all duration-200 sm:rounded-card sm:px-4 sm:py-2.5 sm:text-sm ${
                   !mayoristaFilter &&
                   !tipoProductoFilter &&
                   !statusFilter &&
                   !favoritoFilter
-                    ? "bg-accent-bg text-white shadow-lg"
-                    : "border border-border-subtle bg-white text-muted hover:border-accent/25 hover:bg-accent/10 hover:text-accent"
+                    ? "bg-accent-bg text-white"
+                    : "border border-border-subtle bg-card text-muted hover:border-accent/25 hover:bg-accent/10 hover:text-accent"
                 }`}
               >
                 <div className="flex items-center justify-center gap-2">
@@ -1306,15 +1305,15 @@ const AdminPaquetes = () => {
                 }}
                 aria-pressed={statusFilter === "activo"}
                 aria-label="Paquetes activos"
-                className={`rounded-lg px-3 py-2 text-xs font-medium transition-all duration-200 sm:rounded-xl sm:px-4 sm:py-2.5 sm:text-sm ${
+                className={`rounded-control px-3 py-2 text-xs font-medium transition-all duration-200 sm:rounded-card sm:px-4 sm:py-2.5 sm:text-sm ${
                   statusFilter === "activo"
-                    ? "bg-success-bg text-white shadow-lg"
-                    : "border border-border-subtle bg-white text-muted hover:border-success/25 hover:bg-success/10 hover:text-success"
+                    ? "bg-success-bg text-white"
+                    : "border border-border-subtle bg-card text-muted hover:border-success/25 hover:bg-success/10 hover:text-success"
                 }`}
               >
                 <div className="flex items-center justify-center gap-2">
                   <div
-                    className={`h-2 w-2 rounded-full ${statusFilter === "activo" ? "bg-white" : "bg-success-bg"}`}
+                    className={`h-2 w-2 rounded-full ${statusFilter === "activo" ? "bg-card" : "bg-success-bg"}`}
                   ></div>
                   <span className="hidden sm:inline">Paquetes Activos</span>
                   <span className="sm:hidden">Activos</span>
@@ -1329,15 +1328,15 @@ const AdminPaquetes = () => {
                 }}
                 aria-pressed={statusFilter === "inactivo"}
                 aria-label="Paquetes inactivos"
-                className={`rounded-lg px-3 py-2 text-xs font-medium transition-all duration-200 sm:rounded-xl sm:px-4 sm:py-2.5 sm:text-sm ${
+                className={`rounded-control px-3 py-2 text-xs font-medium transition-all duration-200 sm:rounded-card sm:px-4 sm:py-2.5 sm:text-sm ${
                   statusFilter === "inactivo"
-                    ? "bg-destructive-bg text-white shadow-lg"
-                    : "border border-border-subtle bg-white text-muted hover:border-destructive/25 hover:bg-destructive/10 hover:text-destructive"
+                    ? "bg-destructive-bg text-white"
+                    : "border border-border-subtle bg-card text-muted hover:border-destructive/25 hover:bg-destructive/10 hover:text-destructive"
                 }`}
               >
                 <div className="flex items-center justify-center gap-2">
                   <div
-                    className={`h-2 w-2 rounded-full ${statusFilter === "inactivo" ? "bg-white" : "bg-destructive-bg"}`}
+                    className={`h-2 w-2 rounded-full ${statusFilter === "inactivo" ? "bg-card" : "bg-destructive-bg"}`}
                   ></div>
                   <span className="hidden sm:inline">Paquetes Inactivos</span>
                   <span className="sm:hidden">Inactivos</span>
@@ -1352,10 +1351,10 @@ const AdminPaquetes = () => {
                 }}
                 aria-pressed={favoritoFilter}
                 aria-label="Paquetes favoritos"
-                className={`rounded-lg px-3 py-2 text-xs font-medium transition-all duration-200 sm:rounded-xl sm:px-4 sm:py-2.5 sm:text-sm ${
+                className={`rounded-control px-3 py-2 text-xs font-medium transition-all duration-200 sm:rounded-card sm:px-4 sm:py-2.5 sm:text-sm ${
                   favoritoFilter
-                    ? "bg-warning/10 text-warning shadow-lg"
-                    : "border border-border-subtle bg-white text-muted hover:border-warning/25 hover:bg-warning/10 hover:text-warning"
+                    ? "bg-warning/10 text-warning"
+                    : "border border-border-subtle bg-card text-muted hover:border-warning/25 hover:bg-warning/10 hover:text-warning"
                 }`}
               >
                 <div className="flex items-center justify-center gap-1.5">
@@ -1390,10 +1389,10 @@ const AdminPaquetes = () => {
                         setIsFiltersOpen(false);
                       }}
                       title={m.nombre}
-                      className={`truncate rounded-lg px-2 py-1.5 text-xs font-medium transition-all duration-200 ${
+                      className={`truncate rounded-control px-2 py-1.5 text-xs font-medium transition-all duration-200 ${
                         mayoristaFilter === m.id
-                          ? "bg-accent-bg text-white shadow-md"
-                          : "border border-border-subtle bg-white text-muted hover:border-accent/25 hover:bg-accent/10 hover:text-accent"
+                          ? "bg-accent-bg text-white"
+                          : "border border-border-subtle bg-card text-muted hover:border-accent/25 hover:bg-accent/10 hover:text-accent"
                       }`}
                     >
                       {m.nombre.length > 12
@@ -1404,7 +1403,7 @@ const AdminPaquetes = () => {
                   {mayoristas.length > 3 && (
                     <button
                       onClick={() => setIsFiltersOpen(true)}
-                      className="col-span-2 rounded-lg border border-border-subtle bg-window px-2 py-1.5 text-xs font-medium text-fg transition-all duration-200 hover:from-gray-200 hover:to-gray-300"
+                      className="col-span-2 rounded-control border border-border-subtle bg-window px-2 py-1.5 text-xs font-medium text-fg transition-all duration-200 hover:from-gray-200 hover:to-gray-300"
                     >
                       +{mayoristas.length - 3} más
                     </button>
@@ -1421,14 +1420,14 @@ const AdminPaquetes = () => {
                         setIsFiltersOpen(false);
                       }}
                       title={`${m.nombre} - ${m.clave}`}
-                      className={`flex items-center gap-2 rounded-xl px-4 py-3 text-sm font-medium transition-all duration-200 ${
+                      className={`flex items-center gap-2 rounded-card px-4 py-3 text-sm font-medium transition-all duration-200 ${
                         mayoristaFilter === m.id
-                          ? "scale-105 transform bg-accent-bg text-white shadow-lg"
-                          : "border border-border-subtle bg-white text-muted hover:border-accent/25 hover:bg-accent/10 hover:text-accent hover:shadow-md"
+                          ? "scale-105 transform bg-accent-bg text-white"
+                          : "border border-border-subtle bg-card text-muted hover:border-accent/25 hover:bg-accent/10 hover:text-accent"
                       }`}
                     >
                       <div
-                        className={`h-2 w-2 rounded-full ${mayoristaFilter === m.id ? "bg-white" : "bg-accent-bg"}`}
+                        className={`h-2 w-2 rounded-full ${mayoristaFilter === m.id ? "bg-card" : "bg-accent-bg"}`}
                       ></div>
                       <span className="truncate">{m.nombre}</span>
                     </button>
@@ -1449,7 +1448,7 @@ const AdminPaquetes = () => {
                 <button
                   onClick={clearFilters}
                   aria-label="Limpiar todos los filtros aplicados"
-                  className="flex w-full items-center justify-center gap-2 rounded-lg border border-destructive/25 bg-destructive/10 px-3 py-2 text-xs font-medium text-destructive transition-all duration-200 hover:border-destructive/25 hover:from-red-100 hover:to-pink-100 sm:rounded-xl sm:px-4 sm:py-2.5 sm:text-sm"
+                  className="flex w-full items-center justify-center gap-2 rounded-control border border-destructive/25 bg-destructive/10 px-3 py-2 text-xs font-medium text-destructive transition-all duration-200 hover:border-destructive/25 hover:from-red-100 hover:to-pink-100 sm:rounded-card sm:px-4 sm:py-2.5 sm:text-sm"
                 >
                   <FiX className="h-3 w-3 sm:h-4 sm:w-4" />
                   <span className="hidden sm:inline">Limpiar filtros</span>
@@ -1467,27 +1466,27 @@ const AdminPaquetes = () => {
               {Array.from({ length: limit || 9 }).map((_, i) => (
                 <div
                   key={i}
-                  className="animate-pulse rounded-2xl border border-border-subtle bg-white p-4 shadow-sm sm:p-5"
+                  className="animate-pulse rounded-card border border-border-subtle bg-card p-4 sm:p-5"
                 >
-                  <div className="mb-4 h-48 rounded-xl bg-divider sm:h-56 lg:h-64" />
-                  <div className="mb-3 h-5 w-3/4 rounded bg-divider" />
+                  <div className="mb-4 h-48 rounded-card bg-divider sm:h-56 lg:h-64" />
+                  <div className="mb-3 h-5 w-3/4 rounded-control bg-divider" />
                   <div className="mb-3 grid grid-cols-3 gap-2 sm:mb-4">
-                    <div className="h-14 rounded bg-divider" />
-                    <div className="h-14 rounded bg-divider" />
-                    <div className="h-14 rounded bg-divider" />
+                    <div className="h-14 rounded-control bg-divider" />
+                    <div className="h-14 rounded-control bg-divider" />
+                    <div className="h-14 rounded-control bg-divider" />
                   </div>
                   <div className="grid grid-cols-2 gap-2">
-                    <div className="h-10 rounded bg-divider" />
-                    <div className="h-10 rounded bg-divider" />
+                    <div className="h-10 rounded-control bg-divider" />
+                    <div className="h-10 rounded-control bg-divider" />
                   </div>
                 </div>
               ))}
             </div>
             {/* Paginación skeleton */}
             <div className="mt-6 flex items-center justify-between sm:mt-8">
-              <div className="h-4 w-24 rounded bg-divider" />
-              <div className="h-10 w-64 rounded bg-divider" />
-              <div className="h-4 w-24 rounded bg-divider" />
+              <div className="h-4 w-24 rounded-control bg-divider" />
+              <div className="h-10 w-64 rounded-control bg-divider" />
+              <div className="h-4 w-24 rounded-control bg-divider" />
             </div>
           </>
         ) : filteredPaquetes.length > 0 ? (
@@ -1512,7 +1511,7 @@ const AdminPaquetes = () => {
               return (
                 <div
                   key={paquete.id}
-                  className="group flex h-full transform flex-col overflow-hidden rounded-2xl border border-border-subtle bg-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl sm:rounded-3xl"
+                  className="group flex h-full transform flex-col overflow-hidden rounded-card border border-border-subtle bg-card transition-all duration-300 hover:-translate-y-1 sm:rounded-card"
                 >
                   {/* Imagen del paquete */}
                   <div className="relative h-48 overflow-hidden sm:h-56 lg:h-64">
@@ -1530,7 +1529,7 @@ const AdminPaquetes = () => {
                       />
                     ) : (
                       <div className="flex h-full w-full flex-col items-center justify-center bg-accent/10 p-4 text-muted sm:p-6">
-                        <div className="mb-3 flex h-16 w-16 items-center justify-center rounded-xl border-2 border-dashed border-border-subtle bg-white/80 shadow-lg backdrop-blur-sm sm:mb-4 sm:h-20 sm:w-20 sm:rounded-2xl">
+                        <div className="mb-3 flex h-16 w-16 items-center justify-center rounded-card border-2 border-dashed border-border-subtle bg-white/80 backdrop-blur-sm sm:mb-4 sm:h-20 sm:w-20 sm:rounded-card">
                           <FiMapPin className="h-8 w-8 text-muted sm:h-10 sm:w-10" />
                         </div>
                         <span className="text-center text-xs font-medium text-muted sm:text-sm">
@@ -1548,7 +1547,7 @@ const AdminPaquetes = () => {
                         type="button"
                         onClick={() => toggleFavorito(paquete)}
                         disabled={!!favoritoLoading[paquete.id]}
-                        className={`group/fav relative flex items-center justify-center rounded-xl border p-2 text-xs font-semibold shadow-md transition-all duration-300 focus:ring-2 focus:ring-warning/30 focus:ring-offset-2 focus:outline-none ${
+                        className={`group/fav relative flex items-center justify-center rounded-card border p-2 text-xs font-semibold transition-all duration-300 focus:ring-2 focus:ring-warning/30 focus:ring-offset-2 focus:outline-none ${
                           paquete.favorito
                             ? "bg-warning/10/95 border-warning/25 text-warning hover:bg-warning/10"
                             : "border-border-subtle bg-white/90 text-muted hover:bg-warning/10 hover:text-warning"
@@ -1574,13 +1573,13 @@ const AdminPaquetes = () => {
                         />
                         <span className="sr-only">Toggle favorito</span>
                         <span
-                          className={`ring-warning/30/40 absolute inset-0 animate-ping rounded-xl ring-2 ${
+                          className={`ring-warning/30/40 absolute inset-0 animate-ping rounded-card ring-2 ${
                             paquete.favorito
                               ? "opacity-70"
                               : "opacity-0 group-hover/fav:opacity-40"
                           }`}
                         />
-                        <span className="pointer-events-none absolute top-full mt-1 rounded-md bg-fg px-2 py-1 text-[10px] font-medium whitespace-nowrap text-white opacity-0 shadow-lg transition-opacity group-hover/fav:opacity-100">
+                        <span className="pointer-events-none absolute top-full mt-1 rounded-control bg-fg px-2 py-1 text-[10px] font-medium whitespace-nowrap text-window opacity-0 transition-opacity group-hover/fav:opacity-100">
                           {paquete.favorito ? "Favorito" : "Marcar favorito"}
                         </span>
                       </button>
@@ -1591,11 +1590,11 @@ const AdminPaquetes = () => {
                       className="absolute right-2 bottom-2 z-20 sm:right-3 sm:bottom-3"
                       title={`Moneda: ${moneda}`}
                     >
-                      <div className="flex items-center gap-1.5 rounded-xl border border-border-subtle/70 bg-white/90 px-2.5 py-1.5 shadow-lg backdrop-blur-md sm:gap-2 sm:px-4 sm:py-2">
+                      <div className="flex items-center gap-1.5 rounded-card border border-border-subtle/70 bg-white/90 px-2.5 py-1.5 backdrop-blur-md sm:gap-2 sm:px-4 sm:py-2">
                         <span className="text-[11px] font-bold tracking-tight text-accent sm:text-sm">
                           {precioTotalFormatted}
                         </span>
-                        <span className="rounded bg-accent-bg/10 px-1.5 py-0.5 text-[9px] leading-none font-semibold tracking-wide text-accent uppercase sm:text-[10px]">
+                        <span className="rounded-control bg-accent-bg/10 px-1.5 py-0.5 text-[9px] leading-none font-semibold tracking-wide text-accent uppercase sm:text-[10px]">
                           {moneda}
                         </span>
                       </div>
@@ -1604,14 +1603,14 @@ const AdminPaquetes = () => {
                     {/* Badge de estado */}
                     <div className="absolute top-2 left-2 sm:top-4 sm:left-4">
                       <div
-                        className={`rounded-lg border px-2 py-1 text-xs font-semibold shadow-md backdrop-blur-sm sm:rounded-xl sm:px-3 sm:py-1.5 ${
+                        className={`rounded-control border px-2 py-1 text-xs font-semibold backdrop-blur-sm sm:rounded-card sm:px-3 sm:py-1.5 ${
                           paquete.activo
                             ? "border-success bg-success-bg text-white"
                             : "border-destructive bg-destructive-bg text-white"
                         }`}
                       >
                         <div className="flex items-center gap-1 sm:gap-2">
-                          <div className="h-1.5 w-1.5 animate-pulse rounded-full bg-white sm:h-2 sm:w-2"></div>
+                          <div className="h-1.5 w-1.5 animate-pulse rounded-full bg-card sm:h-2 sm:w-2"></div>
                           <span className="hidden sm:inline">
                             {paquete.activo ? "ACTIVO" : "INACTIVO"}
                           </span>
@@ -1625,7 +1624,7 @@ const AdminPaquetes = () => {
                     {/* Clave mayorista */}
                     {paquete.clave_mayorista && (
                       <div className="absolute bottom-2 left-2 sm:bottom-4 sm:left-4">
-                        <div className="rounded-lg border border-border-subtle bg-white/90 px-2 py-1 text-xs font-semibold text-fg shadow-lg backdrop-blur-sm sm:rounded-xl sm:px-3 sm:py-1.5">
+                        <div className="rounded-control border border-border-subtle bg-white/90 px-2 py-1 text-xs font-semibold text-fg backdrop-blur-sm sm:rounded-card sm:px-3 sm:py-1.5">
                           {paquete.clave_mayorista}
                         </div>
                       </div>
@@ -1644,7 +1643,7 @@ const AdminPaquetes = () => {
                       {/* Información en cards pequeñas */}
                       <div className="mb-3 grid grid-cols-3 gap-1.5 sm:mb-4 sm:grid-cols-4 sm:gap-2">
                         {paquete.fecha_inicio && (
-                          <div className="cursor-pointer rounded-lg bg-accent/10 p-2 text-center transition-all duration-200 hover:scale-105 hover:bg-accent/10 hover:shadow-md sm:rounded-xl sm:p-3">
+                          <div className="cursor-pointer rounded-control bg-accent/10 p-2 text-center transition-all duration-200 hover:scale-105 hover:bg-accent/10 sm:rounded-card sm:p-3">
                             <FiCalendar className="duración-200 mx-auto mb-1 h-3 w-3 text-accent transition-transform sm:h-4 sm:w-4" />
                             <div className="text-xs font-medium text-accent">
                               {new Date(
@@ -1659,7 +1658,7 @@ const AdminPaquetes = () => {
 
                         {paquete.mayoristas &&
                           paquete.mayoristas.length > 0 && (
-                            <div className="cursor-pointer rounded-lg bg-accent/10 p-2 text-center transition-all duration-200 hover:scale-105 hover:bg-accent/10 hover:shadow-md sm:rounded-xl sm:p-3">
+                            <div className="cursor-pointer rounded-control bg-accent/10 p-2 text-center transition-all duration-200 hover:scale-105 hover:bg-accent/10 sm:rounded-card sm:p-3">
                               <FiUsers className="duración-200 mx-auto mb-1 h-3 w-3 text-accent transition-transform sm:h-4 sm:w-4" />
                               <div className="text-xs font-medium text-accent">
                                 {paquete.mayoristas.length}{" "}
@@ -1669,7 +1668,7 @@ const AdminPaquetes = () => {
                           )}
 
                         {paquete.destinos && paquete.destinos.length > 0 && (
-                          <div className="cursor-pointer rounded-lg bg-success/10 p-2 text-center transition-all duration-200 hover:scale-105 hover:bg-success/10 hover:shadow-md sm:rounded-xl sm:p-3">
+                          <div className="cursor-pointer rounded-control bg-success/10 p-2 text-center transition-all duration-200 hover:scale-105 hover:bg-success/10 sm:rounded-card sm:p-3">
                             <FiMapPin className="duración-200 mx-auto mb-1 h-3 w-3 text-success transition-transform sm:h-4 sm:w-4" />
                             <div className="text-xs font-medium text-success">
                               {paquete.destinos.length}{" "}
@@ -1680,7 +1679,7 @@ const AdminPaquetes = () => {
 
                         {/* Moneda */}
                         <div
-                          className="cursor-pointer rounded-lg bg-warning/10 p-2 text-center transition-all duration-200 hover:scale-105 hover:bg-warning/10 hover:shadow-md sm:rounded-xl sm:p-3"
+                          className="cursor-pointer rounded-control bg-warning/10 p-2 text-center transition-all duration-200 hover:scale-105 hover:bg-warning/10 sm:rounded-card sm:p-3"
                           title={`Moneda: ${sanitizeMoneda(paquete?.moneda)}`}
                         >
                           <FiDollarSign className="duración-200 mx-auto mb-1 h-3 w-3 text-warning transition-transform sm:h-4 sm:w-4" />
@@ -1689,7 +1688,7 @@ const AdminPaquetes = () => {
                           </div>
                         </div>
                         {paquete.favorito && (
-                          <div className="ring-warning/30/60 relative col-span-1 cursor-pointer overflow-hidden rounded-lg bg-warning/10 p-2 text-center ring-1 transition-all duration-200 hover:scale-105 hover:bg-warning/10 hover:shadow-md sm:rounded-xl sm:p-3">
+                          <div className="ring-warning/30/60 relative col-span-1 cursor-pointer overflow-hidden rounded-control bg-warning/10 p-2 text-center ring-1 transition-all duration-200 hover:scale-105 hover:bg-warning/10 sm:rounded-card sm:p-3">
                             <FiStar className="mx-auto mb-1 h-3 w-3 text-warning sm:h-4 sm:w-4" />
                             <div className="text-[10px] font-medium tracking-wide text-warning uppercase">
                               Fav
@@ -1726,7 +1725,7 @@ const AdminPaquetes = () => {
                                   return (
                                     <span
                                       key={key}
-                                      className="inline-block rounded-lg bg-window px-2 py-1 text-xs font-medium text-fg"
+                                      className="inline-block rounded-control bg-window px-2 py-1 text-xs font-medium text-fg"
                                       title={String(clave)}
                                     >
                                       {displayClave}
@@ -1734,7 +1733,7 @@ const AdminPaquetes = () => {
                                   );
                                 })}
                               {paquete.mayoristas.length > 2 && (
-                                <span className="inline-block rounded-lg bg-accent/10 px-2 py-1 text-xs font-medium text-accent">
+                                <span className="inline-block rounded-control bg-accent/10 px-2 py-1 text-xs font-medium text-accent">
                                   +{paquete.mayoristas.length - 2}
                                 </span>
                               )}
@@ -1759,7 +1758,7 @@ const AdminPaquetes = () => {
                                 return (
                                   <span
                                     key={key}
-                                    className="inline-block rounded-xl bg-window px-3 py-1.5 text-sm font-medium text-fg shadow-sm transition-all duration-200 hover:from-purple-100 hover:to-indigo-100 hover:text-accent hover:shadow-md"
+                                    className="inline-block rounded-card border border-border-subtle bg-window px-3 py-1.5 text-sm font-medium text-fg transition-all duration-200 hover:from-purple-100 hover:to-indigo-100 hover:text-accent"
                                     title={title}
                                   >
                                     {clave}
@@ -1781,7 +1780,7 @@ const AdminPaquetes = () => {
                           to={toPackage(paquete.url)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="grupo/vista-previa flex transform items-center justify-center gap-1 rounded-lg bg-window px-2 py-2.5 text-xs font-semibold text-fg shadow-sm transition-all duration-300 hover:-translate-y-1 hover:scale-105 hover:from-blue-50 hover:to-indigo-100 hover:text-accent hover:shadow-lg sm:gap-2 sm:rounded-2xl sm:px-4 sm:py-3 sm:text-sm"
+                          className="grupo/vista-previa flex transform items-center justify-center gap-1 rounded-control border border-border-subtle bg-window px-2 py-2.5 text-xs font-semibold text-fg transition-all duration-300 hover:-translate-y-1 hover:scale-105 hover:from-blue-50 hover:to-indigo-100 hover:text-accent sm:gap-2 sm:rounded-card sm:px-4 sm:py-3 sm:text-sm"
                           title="Vista previa del paquete"
                         >
                           <FiEye className="grupo-hover/vista-previa:scale-125 grupo-hover/vista-previa:text-accent h-3 w-3 transition-all duration-300 sm:h-4 sm:w-4" />
@@ -1794,7 +1793,7 @@ const AdminPaquetes = () => {
                         {/* Editar */}
                         <Link
                           to={`/admin/paquetes/editar/${paquete.id}`}
-                          className="grupo/editar flex transform items-center justify-center gap-1 rounded-lg bg-accent-bg px-2 py-2.5 text-xs font-semibold text-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:scale-105 hover:from-indigo-600 hover:to-purple-700 hover:shadow-xl sm:gap-2 sm:rounded-2xl sm:px-4 sm:py-3 sm:text-sm"
+                          className="grupo/editar flex transform items-center justify-center gap-1 rounded-control bg-accent-bg px-2 py-2.5 text-xs font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:scale-105 hover:from-indigo-600 hover:to-purple-700 sm:gap-2 sm:rounded-card sm:px-4 sm:py-3 sm:text-sm"
                           title="Editar paquete"
                         >
                           <FiEdit2 className="grupo-hover/editar:scale-110 grupo-hover/editar:rotate-45 grupo-hover/editar:text-warning h-3 w-3 transition-all duration-300 sm:h-4 sm:w-4" />
@@ -1810,7 +1809,7 @@ const AdminPaquetes = () => {
                         {/* Exportar */}
                         <button
                           onClick={() => handleExport(paquete.id)}
-                          className="grupo/exportar flex transform items-center justify-center gap-1 rounded-lg bg-success-bg px-2 py-2.5 text-xs font-semibold text-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:scale-105 hover:from-green-600 hover:to-emerald-700 hover:shadow-xl sm:gap-2 sm:rounded-2xl sm:px-4 sm:py-3 sm:text-sm"
+                          className="grupo/exportar flex transform items-center justify-center gap-1 rounded-control bg-success-bg px-2 py-2.5 text-xs font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:scale-105 hover:from-green-600 hover:to-emerald-700 sm:gap-2 sm:rounded-card sm:px-4 sm:py-3 sm:text-sm"
                           title="Exportar a Excel"
                         >
                           <FiDownload className="grupo-hover/exportar:scale-125 grupo-hover/exportar:translate-y-2 grupo-hover/exportar:text-success h-3 w-3 transition-all duration-300 sm:h-4 sm:w-4" />
@@ -1825,7 +1824,7 @@ const AdminPaquetes = () => {
                           onClick={() =>
                             handleDelete(paquete.id, paquete.titulo)
                           }
-                          className="grupo/eliminar flex transform items-center justify-center gap-1 rounded-lg bg-warning-bg px-2 py-2.5 text-xs font-semibold text-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:scale-105 hover:from-orange-600 hover:to-red-700 hover:shadow-xl sm:gap-2 sm:rounded-2xl sm:px-4 sm:py-3 sm:text-sm"
+                          className="grupo/eliminar flex transform items-center justify-center gap-1 rounded-control bg-warning-bg px-2 py-2.5 text-xs font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:scale-105 hover:from-orange-600 hover:to-red-700 sm:gap-2 sm:rounded-card sm:px-4 sm:py-3 sm:text-sm"
                           title="Mover a papelera"
                         >
                           <FiTrash2 className="grupo-hover/eliminar:scale-125 grupo-hover/eliminar:-rotate-12 grupo-hover/eliminar:text-warning h-3 w-3 transition-all duration-300 sm:h-4 sm:w-4" />
@@ -1842,7 +1841,7 @@ const AdminPaquetes = () => {
             })}
           </div>
         ) : (
-          <div className="rounded-2xl border border-border-subtle bg-gradient-to-br from-white via-gray-50 to-white p-6 text-center shadow-xl sm:rounded-3xl sm:p-8 lg:p-12">
+          <div className="rounded-card border border-border-subtle bg-gradient-to-br from-white via-gray-50 to-white p-6 text-center sm:rounded-card sm:p-8 lg:p-12">
             <div className="mx-auto max-w-md">
               <div className="relative mb-4 inline-flex h-20 w-20 items-center justify-center rounded-full bg-accent/10 text-accent sm:mb-6 sm:h-24 sm:w-24">
                 <FiPackage className="h-10 w-10 sm:h-12 sm:w-12" />
@@ -1872,20 +1871,20 @@ const AdminPaquetes = () => {
                 statusFilter ||
                 tipoProductoFilter ||
                 favoritoFilter) && (
-                <div className="mb-6 rounded-xl border border-border-subtle bg-window p-4 sm:mb-8 sm:rounded-2xl sm:p-6">
+                <div className="mb-6 rounded-card border border-border-subtle bg-window p-4 sm:mb-8 sm:rounded-card sm:p-6">
                   <p className="mb-2 text-xs font-semibold text-fg sm:mb-3 sm:text-sm">
                     FILTROS APLICADOS
                   </p>
                   <div className="flex flex-wrap justify-center gap-1 sm:gap-2">
                     {searchTerm && (
-                      <span className="rounded-lg bg-accent-bg px-2 py-1 text-xs font-medium text-white shadow-md sm:rounded-xl sm:px-3 sm:py-2">
+                      <span className="rounded-control bg-accent-bg px-2 py-1 text-xs font-medium text-white sm:rounded-card sm:px-3 sm:py-2">
                         <span className="hidden sm:inline">Búsqueda: "</span>
                         {searchTerm}
                         <span className="hidden sm:inline">"</span>
                       </span>
                     )}
                     {mayoristaFilter && (
-                      <span className="rounded-lg bg-accent-bg px-2 py-1 text-xs font-medium text-white shadow-md sm:rounded-xl sm:px-3 sm:py-2">
+                      <span className="rounded-control bg-accent-bg px-2 py-1 text-xs font-medium text-white sm:rounded-card sm:px-3 sm:py-2">
                         <span className="hidden sm:inline">Mayorista: </span>
                         {
                           mayoristas?.find((m) => m.id === mayoristaFilter)
@@ -1894,25 +1893,25 @@ const AdminPaquetes = () => {
                       </span>
                     )}
                     {statusFilter && (
-                      <span className="rounded-lg bg-success-bg px-2 py-1 text-xs font-medium text-white shadow-md sm:rounded-xl sm:px-3 sm:py-2">
+                      <span className="rounded-control bg-success-bg px-2 py-1 text-xs font-medium text-white sm:rounded-card sm:px-3 sm:py-2">
                         <span className="hidden sm:inline">Estado: </span>
                         {statusFilter === "activo" ? "Activos" : "Inactivos"}
                       </span>
                     )}
                     {tipoProductoFilter && (
-                      <span className="sm:rounded-XL rounded-lg bg-success-bg px-2 py-1 text-xs font-medium text-white shadow-md sm:px-3 sm:py-2">
+                      <span className="sm:rounded-XL rounded-control bg-success-bg px-2 py-1 text-xs font-medium text-white sm:px-3 sm:py-2">
                         <span className="hidden sm:inline">Tipo: </span>
                         {tipoProductoFilter}
                       </span>
                     )}
                     {(priceFilter.min || priceFilter.max) && (
-                      <span className="sm:rounded-XL rounded-lg bg-warning-bg px-2 py-1 text-xs font-medium text-white shadow-md sm:px-3 sm:py-2">
+                      <span className="sm:rounded-XL rounded-control bg-warning-bg px-2 py-1 text-xs font-medium text-white sm:px-3 sm:py-2">
                         <span className="hidden sm:inline">Precio: </span>$
                         {priceFilter.min || "0"} - ${priceFilter.max || "∞"}
                       </span>
                     )}
                     {favoritoFilter && (
-                      <span className="sm:rounded-XL flex items-center gap-1 rounded-lg bg-warning-bg px-2 py-1 text-xs font-medium text-warning shadow-md sm:px-3 sm:py-2">
+                      <span className="sm:rounded-XL flex items-center gap-1 rounded-control bg-warning-bg px-2 py-1 text-xs font-medium text-warning sm:px-3 sm:py-2">
                         <FiStar className="h-3 w-3" /> Favoritos
                       </span>
                     )}
@@ -1924,7 +1923,7 @@ const AdminPaquetes = () => {
               <div className="flex flex-col justify-center gap-3 sm:flex-row sm:gap-4">
                 <button
                   onClick={clearFilters}
-                  className="group duración-300 transform rounded-xl bg-window px-4 py-2.5 text-sm font-semibold text-fg shadow-md transition-all hover:-translate-y-1 hover:from-gray-200 hover:to-gray-300 hover:shadow-lg sm:rounded-2xl sm:px-6 sm:py-3 sm:text-base"
+                  className="group duración-300 transform rounded-card border border-border-subtle bg-window px-4 py-2.5 text-sm font-semibold text-fg transition-all hover:-translate-y-1 hover:from-gray-200 hover:to-gray-300 sm:rounded-card sm:px-6 sm:py-3 sm:text-base"
                 >
                   <span className="flex items-center justify-center gap-2">
                     <FiX className="duración-200 h-4 w-4 transition-transform group-hover:rotate-90" />
@@ -1935,7 +1934,7 @@ const AdminPaquetes = () => {
 
                 <Link
                   to={ROUTES.adminPackageNew}
-                  className="group duración-300 transform rounded-xl bg-accent-bg px-4 py-2.5 text-sm font-semibold text-white shadow-lg transition-all hover:-translate-y-1 hover:from-blue-700 hover:to-indigo-800 hover:shadow-xl sm:rounded-2xl sm:px-6 sm:py-3 sm:text-base"
+                  className="group duración-300 transform rounded-card bg-accent-bg px-4 py-2.5 text-sm font-semibold text-white transition-all hover:-translate-y-1 hover:from-blue-700 hover:to-indigo-800 sm:rounded-card sm:px-6 sm:py-3 sm:text-base"
                 >
                   <span className="flex items-center justify-center gap-2">
                     <FiPlus className="duración-200 h-4 w-4 transition-transform group-hover:rotate-90" />
@@ -1986,11 +1985,11 @@ const AdminPaquetes = () => {
           }
         >
           <div
-            className="animate-scaleIn w-full max-w-md transform rounded-2xl bg-white shadow-2xl transition-all"
+            className="animate-scaleIn w-full max-w-md transform rounded-card bg-card transition-all"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
-            <div className="rounded-t-2xl bg-accent-bg px-6 py-4">
+            <div className="rounded-t-card bg-accent-bg px-6 py-4">
               <h3 className="flex items-center gap-2 text-xl font-bold text-white">
                 <FiDownload className="h-5 w-5" />
                 Exportar Paquete
@@ -2013,7 +2012,7 @@ const AdminPaquetes = () => {
                 {/* Botón PDF */}
                 <button
                   onClick={handleExportPDF}
-                  className="group flex transform flex-col items-center justify-center gap-2 rounded-xl bg-destructive-bg px-4 py-4 font-semibold text-white shadow-lg transition-all duration-300 hover:scale-105 hover:from-red-600 hover:to-pink-700 hover:shadow-xl"
+                  className="group flex transform flex-col items-center justify-center gap-2 rounded-card bg-destructive-bg px-4 py-4 font-semibold text-white transition-all duration-300 hover:scale-105 hover:from-red-600 hover:to-pink-700"
                 >
                   <FiFileText className="h-8 w-8 transition-transform group-hover:scale-110" />
                   <span className="text-sm">Cotización PDF</span>
@@ -2025,7 +2024,7 @@ const AdminPaquetes = () => {
                 {/* Botón Excel */}
                 <button
                   onClick={handleExportExcel}
-                  className="group flex transform flex-col items-center justify-center gap-2 rounded-xl bg-success-bg px-4 py-4 font-semibold text-white shadow-lg transition-all duration-300 hover:scale-105 hover:from-emerald-600 hover:to-green-700 hover:shadow-xl"
+                  className="group flex transform flex-col items-center justify-center gap-2 rounded-card bg-success-bg px-4 py-4 font-semibold text-white transition-all duration-300 hover:scale-105 hover:from-emerald-600 hover:to-green-700"
                 >
                   <FiDownload className="h-8 w-8 transition-all group-hover:translate-y-1 group-hover:scale-110" />
                   <span className="text-sm">Datos Excel</span>
@@ -2042,7 +2041,7 @@ const AdminPaquetes = () => {
                     packageName: "",
                   })
                 }
-                className="mt-4 w-full rounded-xl bg-divider px-4 py-3 font-medium text-fg transition-all duration-200 hover:bg-divider"
+                className="mt-4 w-full rounded-card bg-divider px-4 py-3 font-medium text-fg transition-all duration-200 hover:bg-divider"
               >
                 Cancelar
               </button>

@@ -17,7 +17,7 @@ import NavAuthButtons from "./NavAuthButtons";
  * registrarse si no hay sesión.
  *
  * El popover es una superficie plana de Adwaita (borde de 1px y
- * shadow-popover), no la tarjeta con shadow-2xl, barra de degradado superior
+ * shadow-popover), no la tarjeta con, barra de degradado superior
  * y un color de hover distinto por fila que tenía antes.
  */
 const NavUserMenu = ({

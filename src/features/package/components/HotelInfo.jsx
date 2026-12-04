@@ -44,7 +44,7 @@ const HotelInfo = ({ hotel }) => {
         )}
       </div>
       {/* Ajuste: se quita el redondeado superior para que no parezca una card independiente */}
-      <div className="mt-2 min-h-[16rem] flex-grow overflow-hidden rounded-b-xl shadow-md sm:mt-3 sm:min-h-[18rem] md:min-h-[22rem]">
+      <div className="mt-2 min-h-[16rem] flex-grow overflow-hidden rounded-b-card sm:mt-3 sm:min-h-[18rem] md:min-h-[22rem]">
         <ImageCarousel
           imagenes={hotel.imagenes || []}
           emptyStateTitle="Sin fotos del hotel"

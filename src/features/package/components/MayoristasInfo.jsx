@@ -24,10 +24,10 @@ const MayoristaCard = ({ mayorista }) => {
   };
 
   return (
-    <div className="rounded-xl border border-border-subtle bg-white p-4 transition-all duration-300 hover:border-border-subtle hover:shadow-md sm:p-6">
+    <div className="rounded-card border border-border-subtle bg-card p-4 transition-all duration-300 hover:border-border-subtle sm:p-6">
       <div className="mb-3 flex items-start justify-between">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-window">
+          <div className="flex h-10 w-10 items-center justify-center rounded-control bg-window">
             <FiUsers className="h-5 w-5 text-muted" />
           </div>
           <div>
@@ -71,7 +71,7 @@ const MayoristasInfo = ({ mayoristas = [] }) => {
         ))}
       </div>
 
-      <div className="rounded-xl border border-accent/25 bg-accent/10 p-4">
+      <div className="rounded-card border border-accent/25 bg-accent/10 p-4">
         <div className="flex items-start gap-3">
           <div className="mt-1 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-accent/10">
             <svg

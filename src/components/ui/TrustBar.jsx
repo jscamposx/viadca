@@ -53,10 +53,10 @@ export default function TrustBar({ className = "" }) {
           {items.map(({ icon: Icon, title, subtitle, gradient }, i) => (
             <div
               key={i}
-              className="group relative overflow-hidden rounded-2xl border border-white/60 bg-white/80 p-3 shadow-sm backdrop-blur-sm transition-all duration-300 sm:p-4 md:hover:shadow-lg"
+              className="group relative overflow-hidden rounded-card border border-white/60 bg-white/80 p-3 backdrop-blur-sm transition-all duration-300 sm:p-4"
             >
               <div
-                className={`h-10 w-10 rounded-xl bg-gradient-to-br sm:h-11 sm:w-11 ${gradient} mb-2 flex items-center justify-center text-white shadow-md sm:mb-3`}
+                className={`h-10 w-10 rounded-card bg-gradient-to-br sm:h-11 sm:w-11 ${gradient} mb-2 flex items-center justify-center text-white sm:mb-3`}
               >
                 <Icon className="h-5 w-5" aria-hidden="true" />
               </div>

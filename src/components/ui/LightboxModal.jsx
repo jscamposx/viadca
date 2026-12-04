@@ -187,7 +187,7 @@ export default function LightboxModal({
       <button
         aria-label="Cerrar"
         onClick={onClose}
-        className="absolute top-3 right-3 touch-manipulation rounded-full border border-white/20 bg-black/40 p-3 text-white shadow-lg backdrop-blur-sm hover:bg-black/50"
+        className="absolute top-3 right-3 touch-manipulation rounded-full border border-white/20 bg-black/40 p-3 text-white backdrop-blur-sm hover:bg-black/50"
       >
         <FiX className="h-6 w-6" />
       </button>
@@ -198,14 +198,14 @@ export default function LightboxModal({
           <button
             aria-label="Anterior"
             onClick={goPrev}
-            className="absolute top-1/2 left-3 hidden h-12 w-12 -translate-y-1/2 touch-manipulation items-center justify-center rounded-full border border-white/20 bg-black/40 text-white shadow-lg backdrop-blur-sm hover:bg-black/50 md:left-6 md:flex md:h-14 md:w-14"
+            className="absolute top-1/2 left-3 hidden h-12 w-12 -translate-y-1/2 touch-manipulation items-center justify-center rounded-full border border-white/20 bg-black/40 text-white backdrop-blur-sm hover:bg-black/50 md:left-6 md:flex md:h-14 md:w-14"
           >
             <FiChevronLeft className="h-7 w-7 md:h-8 md:w-8" />
           </button>
           <button
             aria-label="Siguiente"
             onClick={goNext}
-            className="absolute top-1/2 right-3 hidden h-12 w-12 -translate-y-1/2 touch-manipulation items-center justify-center rounded-full border border-white/20 bg-black/40 text-white shadow-lg backdrop-blur-sm hover:bg-black/50 md:right-6 md:flex md:h-14 md:w-14"
+            className="absolute top-1/2 right-3 hidden h-12 w-12 -translate-y-1/2 touch-manipulation items-center justify-center rounded-full border border-white/20 bg-black/40 text-white backdrop-blur-sm hover:bg-black/50 md:right-6 md:flex md:h-14 md:w-14"
           >
             <FiChevronRight className="h-7 w-7 md:h-8 md:w-8" />
           </button>
@@ -215,7 +215,7 @@ export default function LightboxModal({
             className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center md:hidden"
             style={{ paddingBottom: "max(8px, env(safe-area-inset-bottom))" }}
           >
-            <div className="pointer-events-auto mb-1 flex items-center gap-6 rounded-full border border-white/20 bg-black/50 px-3 py-2 shadow-lg backdrop-blur-sm">
+            <div className="pointer-events-auto mb-1 flex items-center gap-6 rounded-full border border-white/20 bg-black/50 px-3 py-2 backdrop-blur-sm">
               <button
                 aria-label="Anterior"
                 onClick={goPrev}
@@ -247,7 +247,7 @@ export default function LightboxModal({
           ref={imgRef}
           src={images[index]}
           alt={`Imagen ${index + 1}`}
-          className="max-h-none max-w-none rounded-lg object-contain shadow-2xl"
+          className="max-h-none max-w-none rounded-control object-contain"
           draggable={false}
           style={{
             transform: `translate(${translate.x}px, ${translate.y}px) scale(${scale})`,

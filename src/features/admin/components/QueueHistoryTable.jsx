@@ -147,7 +147,7 @@ const QueueHistoryTable = ({ onViewDetails }) => {
 
   if (error) {
     return (
-      <div className="glass-panel rounded-2xl border border-destructive/25 bg-destructive/10 p-6">
+      <div className="rounded-card border border-destructive/25 bg-destructive/10 p-6">
         <div className="flex items-center gap-3 text-destructive">
           <FiAlertCircle className="h-6 w-6" />
           <div>
@@ -162,7 +162,7 @@ const QueueHistoryTable = ({ onViewDetails }) => {
   return (
     <div className="space-y-4">
       {/* Barra de herramientas */}
-      <div className="glass-panel glass-border-gradient rounded-2xl border border-white/40 p-4">
+      <div className="rounded-card border border-white/40 bg-card p-4">
         <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
           <div>
             <h2 className="flex items-center gap-2 text-xl font-bold text-fg">
@@ -176,10 +176,10 @@ const QueueHistoryTable = ({ onViewDetails }) => {
           <div className="flex items-center gap-2">
             <button
               onClick={() => setShowFilters(!showFilters)}
-              className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-medium transition-all ${
+              className={`inline-flex items-center gap-2 rounded-card px-4 py-2 text-sm font-medium transition-all ${
                 showFilters
-                  ? "bg-accent-bg text-white shadow-md"
-                  : "border border-border-subtle bg-white text-fg hover:bg-window"
+                  ? "bg-accent-bg text-white"
+                  : "border border-border-subtle bg-card text-fg hover:bg-window"
               }`}
             >
               <FiFilter className="h-4 w-4" />
@@ -189,7 +189,7 @@ const QueueHistoryTable = ({ onViewDetails }) => {
             <button
               onClick={refetch}
               disabled={loading}
-              className="inline-flex items-center gap-2 rounded-xl border border-border-subtle bg-white px-4 py-2 text-sm font-medium text-fg transition-all hover:bg-window disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-card border border-border-subtle bg-card px-4 py-2 text-sm font-medium text-fg transition-all hover:bg-window disabled:opacity-50"
             >
               <FiRefreshCw
                 className={`h-4 w-4 ${loading ? "animate-spin" : ""}`}
@@ -215,7 +215,7 @@ const QueueHistoryTable = ({ onViewDetails }) => {
                       status: e.target.value || undefined,
                     })
                   }
-                  className="w-full rounded-lg border border-border-subtle px-3 py-2 text-sm focus:ring-2 focus:ring-accent/30 focus:outline-none"
+                  className="w-full rounded-control border border-border-subtle px-3 py-2 text-sm focus:ring-2 focus:ring-accent/30 focus:outline-none"
                 >
                   <option value="">Todos</option>
                   <option value="completed">Completadas</option>
@@ -238,7 +238,7 @@ const QueueHistoryTable = ({ onViewDetails }) => {
                       method: e.target.value || undefined,
                     })
                   }
-                  className="w-full rounded-lg border border-border-subtle px-3 py-2 text-sm focus:ring-2 focus:ring-accent/30 focus:outline-none"
+                  className="w-full rounded-control border border-border-subtle px-3 py-2 text-sm focus:ring-2 focus:ring-accent/30 focus:outline-none"
                 >
                   <option value="">Todos</option>
                   <option value="GET">GET</option>
@@ -258,7 +258,7 @@ const QueueHistoryTable = ({ onViewDetails }) => {
                   onChange={(e) =>
                     updateFilters({ limit: parseInt(e.target.value) })
                   }
-                  className="w-full rounded-lg border border-border-subtle px-3 py-2 text-sm focus:ring-2 focus:ring-accent/30 focus:outline-none"
+                  className="w-full rounded-control border border-border-subtle px-3 py-2 text-sm focus:ring-2 focus:ring-accent/30 focus:outline-none"
                 >
                   <option value={25}>25</option>
                   <option value={50}>50</option>
@@ -270,13 +270,13 @@ const QueueHistoryTable = ({ onViewDetails }) => {
             <div className="mt-4 flex items-center gap-2">
               <button
                 onClick={handleApplyFilters}
-                className="rounded-lg bg-accent-bg px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-bg"
+                className="rounded-control bg-accent-bg px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-accent-bg"
               >
                 Aplicar Filtros
               </button>
               <button
                 onClick={handleClearFilters}
-                className="rounded-lg border border-border-subtle bg-white px-4 py-2 text-sm font-medium text-fg transition-colors hover:bg-window"
+                className="rounded-control border border-border-subtle bg-card px-4 py-2 text-sm font-medium text-fg transition-colors hover:bg-window"
               >
                 Limpiar
               </button>
@@ -286,7 +286,7 @@ const QueueHistoryTable = ({ onViewDetails }) => {
       </div>
 
       {/* Tabla */}
-      <div className="glass-panel glass-border-gradient overflow-hidden rounded-2xl border border-white/40">
+      <div className="overflow-hidden rounded-card border border-white/40 bg-card">
         <div className="overflow-x-auto">
           <table className="w-full">
             <thead className="border-b border-border-subtle bg-window">
@@ -317,7 +317,7 @@ const QueueHistoryTable = ({ onViewDetails }) => {
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-divider bg-white">
+            <tbody className="divide-y divide-divider bg-card">
               {loading ? (
                 <tr>
                   <td colSpan={8} className="px-4 py-12 text-center">
@@ -397,7 +397,7 @@ const QueueHistoryTable = ({ onViewDetails }) => {
                       {onViewDetails && (
                         <button
                           onClick={() => onViewDetails(task)}
-                          className="inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-medium text-accent transition-colors hover:bg-accent/10 hover:text-accent"
+                          className="inline-flex items-center gap-1 rounded-control px-3 py-1.5 text-xs font-medium text-accent transition-colors hover:bg-accent/10 hover:text-accent"
                         >
                           <FiEye className="h-3.5 w-3.5" />
                           Ver
@@ -425,7 +425,7 @@ const QueueHistoryTable = ({ onViewDetails }) => {
                 <button
                   onClick={prevPage}
                   disabled={!hasPrevPage}
-                  className="inline-flex items-center gap-1 rounded-lg border border-border-subtle bg-white px-3 py-2 text-sm font-medium text-fg transition-colors hover:bg-window disabled:cursor-not-allowed disabled:opacity-50"
+                  className="inline-flex items-center gap-1 rounded-control border border-border-subtle bg-card px-3 py-2 text-sm font-medium text-fg transition-colors hover:bg-window disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   <FiChevronLeft className="h-4 w-4" />
                   Anterior
@@ -438,7 +438,7 @@ const QueueHistoryTable = ({ onViewDetails }) => {
                 <button
                   onClick={nextPage}
                   disabled={!hasNextPage}
-                  className="inline-flex items-center gap-1 rounded-lg border border-border-subtle bg-white px-3 py-2 text-sm font-medium text-fg transition-colors hover:bg-window disabled:cursor-not-allowed disabled:opacity-50"
+                  className="inline-flex items-center gap-1 rounded-control border border-border-subtle bg-card px-3 py-2 text-sm font-medium text-fg transition-colors hover:bg-window disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   Siguiente
                   <FiChevronRight className="h-4 w-4" />

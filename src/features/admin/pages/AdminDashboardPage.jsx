@@ -54,10 +54,10 @@ const StatCard = ({
   animate = true,
 }) => (
   <div
-    className={`group inner-glow stat-refresh-shimmer relative flex items-center gap-4 rounded-xl border border-white/60 bg-white/70 p-4 shadow-sm backdrop-blur-md transition-all duration-500 hover:-translate-y-0.5 hover:shadow-lg ${refreshing ? "stat-refreshing" : ""}`}
+    className={`group inner-glow stat-refresh-shimmer relative flex items-center gap-4 rounded-card border border-white/60 bg-white/70 p-4 backdrop-blur-md transition-all duration-500 hover:-translate-y-0.5 ${refreshing ? "stat-refreshing" : ""}`}
   >
     <div
-      className={`rounded-lg p-2.5 shadow-sm ${accent || "bg-accent/10 text-accent"} transition-transform duration-300 group-hover:scale-110`}
+      className={`rounded-control p-2.5 ${accent || "bg-accent/10 text-accent"} transition-transform duration-300 group-hover:scale-110`}
     >
       <Icon className="h-5 w-5" />
     </div>
@@ -69,17 +69,17 @@ const StatCard = ({
         {animate ? <AnimatedNumber value={value} /> : value}
       </p>
     </div>
-    <div className="pointer-events-none absolute inset-0 rounded-xl bg-gradient-to-r from-transparent via-white/25 to-transparent opacity-0 mix-blend-overlay transition-opacity duration-500 group-hover:opacity-100" />
+    <div className="pointer-events-none absolute inset-0 rounded-card bg-gradient-to-r from-transparent via-white/25 to-transparent opacity-0 mix-blend-overlay transition-opacity duration-500 group-hover:opacity-100" />
   </div>
 );
 
 const QuickLink = ({ to, icon: Icon, title, desc, color }) => (
   <Link
     to={to}
-    className="group focus-ring-custom relative flex items-center gap-3 rounded-xl border border-white/40 bg-white/60 px-4 py-3 shadow-sm backdrop-blur-md transition-all hover:bg-white/80 hover:shadow-lg focus:outline-none"
+    className="group focus-ring-custom relative flex items-center gap-3 rounded-card border border-white/40 bg-white/60 px-4 py-3 backdrop-blur-md transition-all hover:bg-white/80 focus:outline-none"
   >
     <div
-      className={`rounded-md p-2 text-white shadow ${color || "bg-accent-bg"} transition-transform duration-300 group-hover:scale-110`}
+      className={`rounded-control p-2 text-white shadow ${color || "bg-accent-bg"} transition-transform duration-300 group-hover:scale-110`}
     >
       <Icon className="h-4 w-4" />
     </div>
@@ -90,7 +90,7 @@ const QuickLink = ({ to, icon: Icon, title, desc, color }) => (
       <p className="line-clamp-1 text-[11px] text-muted/90">{desc}</p>
     </div>
     <FiArrowRight className="h-4 w-4 flex-shrink-0 text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-muted" />
-    <span className="pointer-events-none absolute inset-0 rounded-xl bg-gradient-to-r from-transparent via-white/30 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+    <span className="pointer-events-none absolute inset-0 rounded-card bg-gradient-to-r from-transparent via-white/30 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
   </Link>
 );
 
@@ -253,11 +253,11 @@ const AdminDashboard = () => {
 
   // Skeleton component inline
   const SkeletonCard = () => (
-    <div className="flex animate-pulse items-center gap-4 rounded-xl border border-border-subtle bg-white p-4 shadow-sm">
-      <div className="h-10 w-10 rounded-lg bg-divider" />
+    <div className="flex animate-pulse items-center gap-4 rounded-card border border-border-subtle bg-card p-4">
+      <div className="h-10 w-10 rounded-control bg-divider" />
       <div className="flex-1 space-y-2">
-        <div className="h-2 w-20 rounded bg-divider" />
-        <div className="h-4 w-12 rounded bg-divider" />
+        <div className="h-2 w-20 rounded-control bg-divider" />
+        <div className="h-4 w-12 rounded-control bg-divider" />
       </div>
     </div>
   );
@@ -275,10 +275,10 @@ const AdminDashboard = () => {
   }, []);
 
   return (
-    <div className="relative min-h-screen bg-white p-3 sm:p-4 lg:p-6">
+    <div className="relative min-h-screen bg-card p-3 sm:p-4 lg:p-6">
       <div className="relative mx-auto max-w-7xl space-y-6">
         {/* Header */}
-        <div className="glass-panel glass-border-gradient rounded-2xl p-4 shadow-lg sm:p-6">
+        <div className="rounded-card border border-border-subtle bg-card p-4 sm:p-6">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div className="min-w-0 flex-1 space-y-2">
               <h1 className="text-2xl leading-tight font-extrabold tracking-tight text-accent sm:text-3xl lg:text-4xl">
@@ -296,21 +296,21 @@ const AdminDashboard = () => {
                 disabled={effectiveLoading}
                 aria-label="Actualizar"
                 title="Actualizar"
-                className="group focus-ring-custom relative flex items-center justify-center gap-2 rounded-xl border border-white/60 bg-white/70 px-5 py-3 text-sm font-semibold whitespace-nowrap text-fg shadow-sm transition-all hover:bg-white/90 hover:shadow disabled:opacity-50 sm:text-base"
+                className="group focus-ring-custom relative flex items-center justify-center gap-2 rounded-card border border-white/60 bg-white/70 px-5 py-3 text-sm font-semibold whitespace-nowrap text-fg transition-all hover:bg-white/90 hover:shadow disabled:opacity-50 sm:text-base"
               >
                 <FiRefreshCw
                   className={`h-5 w-5 ${effectiveLoading ? "animate-spin" : "transition-transform duration-700 group-hover:rotate-180"}`}
                 />
                 <span>Actualizar</span>
-                <span className="pointer-events-none absolute inset-0 rounded-xl bg-gradient-to-r from-transparent via-white/40 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+                <span className="pointer-events-none absolute inset-0 rounded-card bg-gradient-to-r from-transparent via-white/40 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
               </button>
               <Link
                 to={ROUTES.adminPackageNew}
-                className="group focus-ring-custom relative flex transform items-center justify-center gap-2 rounded-xl bg-accent-bg px-6 py-3 text-sm font-semibold whitespace-nowrap text-white shadow-lg transition-all duration-400 ease-out hover:-translate-y-0.5 hover:from-blue-600 hover:via-indigo-500 hover:to-purple-600 hover:shadow-xl sm:text-base"
+                className="group focus-ring-custom relative flex transform items-center justify-center gap-2 rounded-card bg-accent-bg px-6 py-3 text-sm font-semibold whitespace-nowrap text-white transition-all duration-400 ease-out hover:-translate-y-0.5 hover:from-blue-600 hover:via-indigo-500 hover:to-purple-600 sm:text-base"
               >
                 <FiPlus className="h-5 w-5" />
                 <span>Nuevo Paquete</span>
-                <span className="absolute inset-0 rounded-xl bg-gradient-to-r from-transparent via-white/20 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+                <span className="absolute inset-0 rounded-card bg-gradient-to-r from-transparent via-white/20 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
               </Link>
             </div>
           </div>
@@ -369,7 +369,7 @@ const AdminDashboard = () => {
         </div>
 
         {/* Barra de acciones rápidas (sticky) */}
-        <div className="sticky-actions-bar glass-panel hide-scrollbar-x overflow-x-auto rounded-xl border border-white/40 px-3 py-2 shadow-md sm:px-4 sm:py-3">
+        <div className="sticky-actions-bar hide-scrollbar-x overflow-x-auto rounded-card border border-white/40 bg-card px-3 py-2 sm:px-4 sm:py-3">
           <div className="flex min-w-max items-stretch gap-3">
             <QuickLink
               to={ROUTES.adminPackages}
@@ -411,13 +411,13 @@ const AdminDashboard = () => {
               icon={FiHome}
               title="Página Pública"
               desc="Ver sitio"
-              color="bg-slate-600"
+              color="bg-fg"
             />
           </div>
         </div>
 
         {/* Cotizador */}
-        <div className="glass-panel glass-border-gradient overflow-hidden rounded-2xl shadow-lg">
+        <div className="overflow-hidden rounded-card border border-border-subtle bg-card">
           <PackageLookupPanel />
         </div>
       </div>

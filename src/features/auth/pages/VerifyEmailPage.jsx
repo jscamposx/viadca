@@ -60,7 +60,7 @@ const VerifyEmailPage = () => {
             />
           ),
           bg: "from-indigo-50 to-blue-50",
-          card: "border-accent/25 bg-white",
+          card: "border-accent/25 bg-card",
           text: "text-accent",
           title: "Verificando Email",
           button:
@@ -76,7 +76,7 @@ const VerifyEmailPage = () => {
             />
           ),
           bg: "from-green-50 to-emerald-50",
-          card: "border-success/25 bg-white",
+          card: "border-success/25 bg-card",
           text: "text-success",
           title: "¡Email Verificado!",
           button:
@@ -92,7 +92,7 @@ const VerifyEmailPage = () => {
             />
           ),
           bg: "from-red-50 to-rose-50",
-          card: "border-destructive/25 bg-white",
+          card: "border-destructive/25 bg-card",
           text: "text-destructive",
           title: "Error de Verificación",
           button:
@@ -103,7 +103,7 @@ const VerifyEmailPage = () => {
         return {
           icon: <FiMail className="h-16 w-16 text-muted" aria-hidden="true" />,
           bg: "from-gray-50 to-slate-50",
-          card: "border-border-subtle bg-white",
+          card: "border-border-subtle bg-card",
           text: "text-muted",
           title: "Verificación de Email",
           button:
@@ -126,9 +126,9 @@ const VerifyEmailPage = () => {
             <div className="absolute top-1/3 left-1/4 h-64 w-64 rounded-full bg-white/10 blur-2xl"></div>
 
             <div className="absolute inset-0 opacity-20" aria-hidden="true">
-              <div className="absolute top-10 left-10 h-16 w-16 rotate-45 rounded-lg border-2 border-white"></div>
-              <div className="absolute top-40 right-20 h-24 w-24 rotate-12 rounded-lg border-2 border-white"></div>
-              <div className="absolute bottom-20 left-1/3 h-20 w-20 rotate-30 rounded-lg border-2 border-white"></div>
+              <div className="absolute top-10 left-10 h-16 w-16 rotate-45 rounded-control border-2 border-white"></div>
+              <div className="absolute top-40 right-20 h-24 w-24 rotate-12 rounded-control border-2 border-white"></div>
+              <div className="absolute bottom-20 left-1/3 h-20 w-20 rotate-30 rounded-control border-2 border-white"></div>
             </div>
           </div>
 
@@ -186,7 +186,7 @@ const VerifyEmailPage = () => {
 
             {/* Tarjeta principal */}
             <div
-              className={`overflow-hidden rounded-2xl border border-border-subtle bg-white shadow-xl`}
+              className={`overflow-hidden rounded-card border border-border-subtle bg-card`}
             >
               {/* Cabecera con gradiente */}
               <div
@@ -233,7 +233,7 @@ const VerifyEmailPage = () => {
                   <div className="space-y-4">
                     <Link
                       to={ROUTES.login}
-                      className={`inline-block w-full bg-gradient-to-r ${statusConfig.button} transform rounded-xl px-6 py-3.5 text-center font-semibold text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg`}
+                      className={`inline-block w-full bg-gradient-to-r ${statusConfig.button} transform rounded-card px-6 py-3.5 text-center font-semibold text-white transition-all duration-300 hover:-translate-y-0.5`}
                     >
                       Iniciar Sesión
                     </Link>
@@ -253,13 +253,13 @@ const VerifyEmailPage = () => {
                     <div className="flex flex-col gap-4">
                       <Link
                         to={ROUTES.register}
-                        className={`bg-gradient-to-r text-center ${statusConfig.button} rounded-xl px-6 py-3.5 font-semibold text-white shadow-md transition-all duration-300 hover:shadow-lg`}
+                        className={`bg-gradient-to-r text-center ${statusConfig.button} rounded-card px-6 py-3.5 font-semibold text-white transition-all duration-300`}
                       >
                         Registrarse de Nuevo
                       </Link>
                       <Link
                         to={ROUTES.login}
-                        className="rounded-xl border border-accent bg-white px-6 py-3.5 text-center font-semibold text-accent shadow-sm transition-colors hover:bg-accent/10"
+                        className="rounded-card border border-accent bg-card px-6 py-3.5 text-center font-semibold text-accent transition-colors hover:bg-accent/10"
                       >
                         Intentar Iniciar Sesión
                       </Link>
@@ -280,7 +280,7 @@ const VerifyEmailPage = () => {
                     <p className="mb-4 text-sm text-muted">
                       Por favor espera mientras verificamos tu email...
                     </p>
-                    <div className="rounded-xl border border-accent/25 bg-accent/10 p-4">
+                    <div className="rounded-card border border-accent/25 bg-accent/10 p-4">
                       <p className="text-sm text-accent">
                         Este proceso puede tomar unos segundos. No cierres esta
                         página.
@@ -293,7 +293,7 @@ const VerifyEmailPage = () => {
 
             {/* Información adicional */}
             {status === "success" && (
-              <div className="mt-6 rounded-xl border border-success/25 bg-white p-4 shadow-sm">
+              <div className="mt-6 rounded-card border border-success/25 bg-card p-4">
                 <div className="flex items-start gap-3">
                   <div className="rounded-full bg-success/10 p-2">
                     <FiCheckCircle
@@ -317,7 +317,7 @@ const VerifyEmailPage = () => {
 
             {status === "error" && (
               <div
-                className="mt-6 rounded-xl border border-destructive/25 bg-white p-4 shadow-sm"
+                className="mt-6 rounded-card border border-destructive/25 bg-card p-4"
                 role="note"
               >
                 <div className="flex items-start gap-3">

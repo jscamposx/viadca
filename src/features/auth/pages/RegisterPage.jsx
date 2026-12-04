@@ -203,9 +203,9 @@ const RegisterPage = () => {
             <div className="absolute top-1/3 left-1/4 h-64 w-64 rounded-full bg-white/10 blur-2xl"></div>
 
             <div className="absolute inset-0 opacity-20">
-              <div className="absolute top-10 left-10 h-16 w-16 rotate-45 rounded-lg border-2 border-white"></div>
-              <div className="absolute top-40 right-20 h-24 w-24 rotate-12 rounded-lg border-2 border-white"></div>
-              <div className="absolute bottom-20 left-1/3 h-20 w-20 rotate-30 rounded-lg border-2 border-white"></div>
+              <div className="absolute top-10 left-10 h-16 w-16 rotate-45 rounded-control border-2 border-white"></div>
+              <div className="absolute top-40 right-20 h-24 w-24 rotate-12 rounded-control border-2 border-white"></div>
+              <div className="absolute bottom-20 left-1/3 h-20 w-20 rotate-30 rounded-control border-2 border-white"></div>
             </div>
           </div>
 
@@ -266,7 +266,7 @@ const RegisterPage = () => {
             </div>
 
             {/* Contenedor del formulario con diseño optimizado */}
-            <div className="overflow-hidden rounded-2xl border border-border-subtle bg-white shadow-xl">
+            <div className="overflow-hidden rounded-card border border-border-subtle bg-card">
               <div className="p-6 md:p-8">
                 {/* Título para escritorio */}
                 <div className="mb-6 hidden md:block">
@@ -283,7 +283,7 @@ const RegisterPage = () => {
                   <div
                     role="alert"
                     aria-live="polite"
-                    className={`animate-fade-in mb-6 flex items-start gap-3 rounded-xl p-4 ${
+                    className={`animate-fade-in mb-6 flex items-start gap-3 rounded-card p-4 ${
                       isSuccessMessage
                         ? "border border-success/25 bg-success/10 text-success"
                         : "border border-destructive/25 bg-destructive/10 text-destructive"
@@ -320,7 +320,7 @@ const RegisterPage = () => {
                           name="usuario"
                           value={formData.usuario}
                           onChange={handleInputChange}
-                          className={`w-full rounded-xl border px-4 py-3 transition-all duration-300 focus:border-accent focus:ring-2 focus:ring-accent/30 ${
+                          className={`w-full rounded-card border px-4 py-3 transition-all duration-300 focus:border-accent focus:ring-2 focus:ring-accent/30 ${
                             errors.usuario
                               ? "border-destructive/25 bg-destructive/10"
                               : "border-border-subtle hover:border-border-subtle"
@@ -360,7 +360,7 @@ const RegisterPage = () => {
                           name="correo"
                           value={formData.correo}
                           onChange={handleInputChange}
-                          className={`w-full rounded-xl border px-4 py-3 transition-all duration-300 focus:border-accent focus:ring-2 focus:ring-accent/30 ${
+                          className={`w-full rounded-card border px-4 py-3 transition-all duration-300 focus:border-accent focus:ring-2 focus:ring-accent/30 ${
                             errors.correo
                               ? "border-destructive/25 bg-destructive/10"
                               : "border-border-subtle hover:border-border-subtle"
@@ -404,7 +404,7 @@ const RegisterPage = () => {
                             name="contrasena"
                             value={formData.contrasena}
                             onChange={handleInputChange}
-                            className={`w-full rounded-xl border px-4 py-3 pr-12 transition-all duration-300 focus:border-accent focus:ring-2 focus:ring-accent/30 ${
+                            className={`w-full rounded-card border px-4 py-3 pr-12 transition-all duration-300 focus:border-accent focus:ring-2 focus:ring-accent/30 ${
                               errors.contrasena
                                 ? "border-destructive/25 bg-destructive/10"
                                 : "border-border-subtle hover:border-border-subtle"
@@ -485,7 +485,7 @@ const RegisterPage = () => {
                             name="confirmarContrasena"
                             value={formData.confirmarContrasena}
                             onChange={handleInputChange}
-                            className={`w-full rounded-xl border px-4 py-3 pr-12 transition-all duration-300 focus:border-accent focus:ring-2 focus:ring-accent/30 ${
+                            className={`w-full rounded-card border px-4 py-3 pr-12 transition-all duration-300 focus:border-accent focus:ring-2 focus:ring-accent/30 ${
                               errors.confirmarContrasena
                                 ? "border-destructive/25 bg-destructive/10"
                                 : "border-border-subtle hover:border-border-subtle"
@@ -549,7 +549,7 @@ const RegisterPage = () => {
                       name="nombre"
                       value={formData.nombre}
                       onChange={handleInputChange}
-                      className="w-full rounded-xl border border-border-subtle px-4 py-3 transition-all duration-300 hover:border-border-subtle focus:border-accent focus:ring-2 focus:ring-accent/30"
+                      className="w-full rounded-card border border-border-subtle px-4 py-3 transition-all duration-300 hover:border-border-subtle focus:border-accent focus:ring-2 focus:ring-accent/30"
                       placeholder="Ej: Juan Pérez"
                       disabled={isLoading}
                     />
@@ -564,7 +564,7 @@ const RegisterPage = () => {
                         type="checkbox"
                         checked={acceptedTerms}
                         onChange={(e) => setAcceptedTerms(e.target.checked)}
-                        className="h-4 w-4 rounded border-border-subtle text-accent focus:ring-accent/30"
+                        className="h-4 w-4 rounded-control border-border-subtle text-accent focus:ring-accent/30"
                         aria-invalid={Boolean(errors.terms)}
                         aria-describedby={
                           errors.terms ? "terms-error" : undefined
@@ -611,7 +611,7 @@ const RegisterPage = () => {
                     type="submit"
                     disabled={isLoading}
                     aria-busy={isLoading}
-                    className="group w-full transform rounded-xl bg-accent-bg px-6 py-3.5 font-medium text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:from-indigo-700 hover:to-purple-700 hover:shadow-lg disabled:transform-none disabled:cursor-not-allowed disabled:opacity-50"
+                    className="group w-full transform rounded-card bg-accent-bg px-6 py-3.5 font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:from-indigo-700 hover:to-purple-700 disabled:transform-none disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {isLoading ? (
                       <div className="flex items-center justify-center gap-2">
@@ -636,7 +636,7 @@ const RegisterPage = () => {
                     <div className="w-full border-t border-border-subtle"></div>
                   </div>
                   <div className="relative flex justify-center text-sm">
-                    <span className="bg-white px-3 text-muted">
+                    <span className="bg-card px-3 text-muted">
                       ¿Ya tienes cuenta?
                     </span>
                   </div>
@@ -646,7 +646,7 @@ const RegisterPage = () => {
                 <div>
                   <Link
                     to={ROUTES.login}
-                    className="group block w-full rounded-xl border border-border-subtle bg-white px-6 py-3.5 text-center font-medium text-fg shadow-sm transition-all duration-300 hover:border-border-subtle hover:bg-window"
+                    className="group block w-full rounded-card border border-border-subtle bg-card px-6 py-3.5 text-center font-medium text-fg transition-all duration-300 hover:border-border-subtle hover:bg-window"
                   >
                     <div className="flex items-center justify-center gap-2">
                       <span>Iniciar sesión</span>

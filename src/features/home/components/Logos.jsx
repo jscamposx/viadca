@@ -171,7 +171,7 @@ const Logos = ({ logos: logosProp }) => {
           animation="scaleInPremium"
           delay={200}
           forceVisible={sectionVisible}
-          className="relative overflow-hidden rounded-2xl border border-border-subtle/50 bg-white/70 backdrop-blur supports-[backdrop-filter]:bg-white/50"
+          className="relative overflow-hidden rounded-card border border-border-subtle/50 bg-white/70 backdrop-blur supports-[backdrop-filter]:bg-white/50"
           aria-live="polite"
           ref={containerRef}
           onMouseEnter={() => setPaused(true)}
@@ -215,7 +215,7 @@ const Logos = ({ logos: logosProp }) => {
                     <div
                       className={`${"flex items-center justify-center"} ${
                         logo.boxed
-                          ? "rounded-2xl border border-border-subtle bg-white/90 p-6 shadow-xl backdrop-blur"
+                          ? "rounded-card border border-border-subtle bg-white/90 p-6 backdrop-blur"
                           : ""
                       }`}
                       role="img"

@@ -87,7 +87,7 @@ const ProtectedRoute = ({ children, requiredRole = null }) => {
           </p>
           <button
             onClick={() => navigate(ROUTES.home)}
-            className="rounded-lg bg-accent-bg px-4 py-2 font-semibold text-white transition-colors hover:bg-accent-bg"
+            className="rounded-control bg-accent-bg px-4 py-2 font-semibold text-white transition-colors hover:bg-accent-bg"
           >
             Volver a Homepage
           </button>

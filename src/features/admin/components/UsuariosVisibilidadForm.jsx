@@ -135,21 +135,21 @@ const UsuariosVisibilidadForm = ({ formData, onFormChange }) => {
           <button
             type="button"
             onClick={() => handleTipoAccesoChange("publico")}
-            className={`relative rounded-xl border-2 p-4 text-left transition-all duration-300 sm:p-5 ${
+            className={`relative rounded-card border-2 p-4 text-left transition-all duration-300 sm:p-5 ${
               tipoAcceso === "publico"
-                ? "scale-[1.02] border-success bg-success/10 shadow-lg"
-                : "border-border-subtle bg-white hover:border-success/25 hover:shadow-md"
+                ? "scale-[1.02] border-success bg-success/10"
+                : "border-border-subtle bg-card hover:border-success/25"
             }`}
           >
             {tipoAcceso === "publico" && (
-              <div className="absolute -top-2 -right-2 rounded-full bg-success-bg p-1.5 text-white shadow-lg">
+              <div className="absolute -top-2 -right-2 rounded-full bg-success-bg p-1.5 text-white">
                 <FiCheck className="h-4 w-4" />
               </div>
             )}
 
             <div className="flex flex-col gap-3">
               <div
-                className={`w-fit rounded-xl p-3 ${tipoAcceso === "publico" ? "bg-success-bg" : "bg-success/10"}`}
+                className={`w-fit rounded-card p-3 ${tipoAcceso === "publico" ? "bg-success-bg" : "bg-success/10"}`}
               >
                 <FiGlobe
                   className={`h-6 w-6 ${tipoAcceso === "publico" ? "text-white" : "text-success"}`}
@@ -184,21 +184,21 @@ const UsuariosVisibilidadForm = ({ formData, onFormChange }) => {
           <button
             type="button"
             onClick={() => handleTipoAccesoChange("privado")}
-            className={`relative rounded-xl border-2 p-4 text-left transition-all duration-300 sm:p-5 ${
+            className={`relative rounded-card border-2 p-4 text-left transition-all duration-300 sm:p-5 ${
               tipoAcceso === "privado"
-                ? "scale-[1.02] border-accent bg-accent/10 shadow-lg"
-                : "border-border-subtle bg-white hover:border-accent/25 hover:shadow-md"
+                ? "scale-[1.02] border-accent bg-accent/10"
+                : "border-border-subtle bg-card hover:border-accent/25"
             }`}
           >
             {tipoAcceso === "privado" && (
-              <div className="absolute -top-2 -right-2 rounded-full bg-accent-bg p-1.5 text-white shadow-lg">
+              <div className="absolute -top-2 -right-2 rounded-full bg-accent-bg p-1.5 text-white">
                 <FiCheck className="h-4 w-4" />
               </div>
             )}
 
             <div className="flex flex-col gap-3">
               <div
-                className={`w-fit rounded-xl p-3 ${tipoAcceso === "privado" ? "bg-accent-bg" : "bg-accent/10"}`}
+                className={`w-fit rounded-card p-3 ${tipoAcceso === "privado" ? "bg-accent-bg" : "bg-accent/10"}`}
               >
                 <FiLock
                   className={`h-6 w-6 ${tipoAcceso === "privado" ? "text-white" : "text-accent"}`}
@@ -233,21 +233,21 @@ const UsuariosVisibilidadForm = ({ formData, onFormChange }) => {
           <button
             type="button"
             onClick={() => handleTipoAccesoChange("link-privado")}
-            className={`relative rounded-xl border-2 p-4 text-left transition-all duration-300 sm:p-5 ${
+            className={`relative rounded-card border-2 p-4 text-left transition-all duration-300 sm:p-5 ${
               tipoAcceso === "link-privado"
-                ? "scale-[1.02] border-accent bg-accent/10 shadow-lg"
-                : "border-border-subtle bg-white hover:border-accent/25 hover:shadow-md"
+                ? "scale-[1.02] border-accent bg-accent/10"
+                : "border-border-subtle bg-card hover:border-accent/25"
             }`}
           >
             {tipoAcceso === "link-privado" && (
-              <div className="absolute -top-2 -right-2 rounded-full bg-accent-bg p-1.5 text-white shadow-lg">
+              <div className="absolute -top-2 -right-2 rounded-full bg-accent-bg p-1.5 text-white">
                 <FiCheck className="h-4 w-4" />
               </div>
             )}
 
             <div className="flex flex-col gap-3">
               <div
-                className={`w-fit rounded-xl p-3 ${tipoAcceso === "link-privado" ? "bg-accent-bg" : "bg-accent/10"}`}
+                className={`w-fit rounded-card p-3 ${tipoAcceso === "link-privado" ? "bg-accent-bg" : "bg-accent/10"}`}
               >
                 <FiLink
                   className={`h-6 w-6 ${tipoAcceso === "link-privado" ? "text-white" : "text-accent"}`}
@@ -284,11 +284,11 @@ const UsuariosVisibilidadForm = ({ formData, onFormChange }) => {
 
       {/* Selector de usuarios autorizados - Solo visible si es PRIVADO */}
       {tipoAcceso === "privado" && (
-        <div className="rounded-xl border-2 border-accent/25 bg-gradient-to-br from-purple-50 via-white to-indigo-50 p-4 shadow-lg sm:rounded-2xl sm:p-6">
+        <div className="rounded-card border-2 border-accent/25 bg-gradient-to-br from-purple-50 via-white to-indigo-50 p-4 sm:rounded-card sm:p-6">
           {/* Header con contador */}
           <div className="mb-4 flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="rounded-lg bg-accent-bg p-2">
+              <div className="rounded-control bg-accent-bg p-2">
                 <FiUsers className="h-5 w-5 text-white" />
               </div>
               <div>
@@ -301,21 +301,21 @@ const UsuariosVisibilidadForm = ({ formData, onFormChange }) => {
               </div>
             </div>
             {usuariosSeleccionados.length > 0 && (
-              <div className="rounded-full bg-accent-bg px-4 py-2 text-sm font-bold text-white shadow-md">
+              <div className="rounded-full bg-accent-bg px-4 py-2 text-sm font-bold text-white">
                 {usuariosSeleccionados.length}
               </div>
             )}
           </div>
 
           {loading ? (
-            <div className="flex flex-col items-center justify-center rounded-xl bg-white py-12">
+            <div className="flex flex-col items-center justify-center rounded-card bg-card py-12">
               <div className="mb-3 h-10 w-10 animate-spin rounded-full border-b-3 border-accent"></div>
               <span className="text-sm font-medium text-muted">
                 Cargando usuarios...
               </span>
             </div>
           ) : error ? (
-            <div className="flex items-center gap-3 rounded-xl border border-destructive/25 bg-destructive/10 p-4 text-destructive">
+            <div className="flex items-center gap-3 rounded-card border border-destructive/25 bg-destructive/10 p-4 text-destructive">
               <FiAlertCircle className="h-5 w-5 flex-shrink-0" />
               <p className="text-sm font-medium">{error}</p>
             </div>
@@ -330,13 +330,13 @@ const UsuariosVisibilidadForm = ({ formData, onFormChange }) => {
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                     placeholder="Buscar usuarios..."
-                    className="w-full rounded-xl border-2 border-accent/25 bg-white py-3.5 pr-10 pl-12 text-sm font-medium transition-all duration-200 placeholder:text-muted focus:border-accent focus:ring-2 focus:ring-accent/30"
+                    className="w-full rounded-card border-2 border-accent/25 bg-card py-3.5 pr-10 pl-12 text-sm font-medium transition-all duration-200 placeholder:text-muted focus:border-accent focus:ring-2 focus:ring-accent/30"
                   />
                   {searchTerm && (
                     <button
                       type="button"
                       onClick={() => setSearchTerm("")}
-                      className="absolute top-1/2 right-3 -translate-y-1/2 transform rounded-lg p-1 text-muted transition-colors hover:bg-divider hover:text-muted"
+                      className="absolute top-1/2 right-3 -translate-y-1/2 transform rounded-control p-1 text-muted transition-colors hover:bg-divider hover:text-muted"
                     >
                       <FiX className="h-5 w-5" />
                     </button>
@@ -349,7 +349,7 @@ const UsuariosVisibilidadForm = ({ formData, onFormChange }) => {
                 <button
                   type="button"
                   onClick={handleSelectAll}
-                  className="flex items-center justify-center gap-2 rounded-lg bg-accent-bg px-4 py-2.5 text-sm font-semibold text-white shadow-md transition-all duration-200 hover:bg-accent-bg hover:shadow-lg"
+                  className="flex items-center justify-center gap-2 rounded-control bg-accent-bg px-4 py-2.5 text-sm font-semibold text-white transition-all duration-200 hover:bg-accent-bg"
                 >
                   <FiCheck className="h-4 w-4" />
                   Todos
@@ -357,7 +357,7 @@ const UsuariosVisibilidadForm = ({ formData, onFormChange }) => {
                 <button
                   type="button"
                   onClick={handleDeselectAll}
-                  className="flex items-center justify-center gap-2 rounded-lg border-2 border-border-subtle bg-white px-4 py-2.5 text-sm font-semibold text-fg transition-all duration-200 hover:border-border-subtle hover:bg-window"
+                  className="flex items-center justify-center gap-2 rounded-control border-2 border-border-subtle bg-card px-4 py-2.5 text-sm font-semibold text-fg transition-all duration-200 hover:border-border-subtle hover:bg-window"
                 >
                   <FiX className="h-4 w-4" />
                   Ninguno
@@ -365,7 +365,7 @@ const UsuariosVisibilidadForm = ({ formData, onFormChange }) => {
               </div>
 
               {/* Lista de usuarios mejorada */}
-              <div className="max-h-80 overflow-y-auto rounded-xl border-2 border-accent/25 bg-white shadow-inner">
+              <div className="max-h-80 overflow-y-auto rounded-card border-2 border-accent/25 bg-card">
                 {filteredUsuarios.length === 0 ? (
                   <div className="p-8 text-center">
                     <div className="mb-3 inline-flex h-16 w-16 items-center justify-center rounded-full bg-divider">
@@ -410,10 +410,10 @@ const UsuariosVisibilidadForm = ({ formData, onFormChange }) => {
                               className="sr-only"
                             />
                             <div
-                              className={`flex h-6 w-6 items-center justify-center rounded-lg border-2 transition-all duration-200 ${
+                              className={`flex h-6 w-6 items-center justify-center rounded-control border-2 transition-all duration-200 ${
                                 isSelected
                                   ? "scale-110 border-accent bg-accent-bg"
-                                  : "border-border-subtle bg-white hover:border-accent/25"
+                                  : "border-border-subtle bg-card hover:border-accent/25"
                               }`}
                             >
                               {isSelected && (
@@ -454,11 +454,11 @@ const UsuariosVisibilidadForm = ({ formData, onFormChange }) => {
       )}
 
       {/* Toggle para estado del paquete - Diseño mejorado */}
-      <div className="rounded-xl border border-border-subtle bg-gradient-to-br from-slate-50 to-white p-4 shadow-sm sm:rounded-2xl sm:p-6">
+      <div className="rounded-card border border-border-subtle bg-gradient-to-br from-slate-50 to-white p-4 sm:rounded-card sm:p-6">
         <div className="mb-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div
-              className={`rounded-xl p-2.5 transition-all duration-300 ${
+              className={`rounded-card p-2.5 transition-all duration-300 ${
                 formData.activo ? "bg-success-bg" : "bg-divider"
               }`}
             >
@@ -480,7 +480,7 @@ const UsuariosVisibilidadForm = ({ formData, onFormChange }) => {
           <button
             type="button"
             onClick={() => handleToggleChange("activo", !formData.activo)}
-            className={`relative inline-flex h-8 w-14 items-center rounded-full shadow-md transition-all duration-300 focus:ring-2 focus:ring-offset-2 focus:outline-none ${
+            className={`relative inline-flex h-8 w-14 items-center rounded-full transition-all duration-300 focus:ring-2 focus:ring-offset-2 focus:outline-none ${
               formData.activo
                 ? "bg-success-bg focus:ring-success/30"
                 : "bg-divider focus:ring-border-subtle"
@@ -489,7 +489,7 @@ const UsuariosVisibilidadForm = ({ formData, onFormChange }) => {
             aria-checked={formData.activo}
           >
             <span
-              className={`inline-block h-6 w-6 transform rounded-full bg-white shadow-lg transition-transform duration-300 ${
+              className={`inline-block h-6 w-6 transform rounded-full bg-card transition-transform duration-300 ${
                 formData.activo ? "translate-x-7" : "translate-x-1"
               }`}
             >
@@ -506,7 +506,7 @@ const UsuariosVisibilidadForm = ({ formData, onFormChange }) => {
 
         {/* Indicador visual del estado */}
         <div
-          className={`rounded-lg border-2 p-3 ${
+          className={`rounded-control border-2 p-3 ${
             formData.activo
               ? "border-success/25 bg-success/10"
               : "border-border-subtle bg-window"

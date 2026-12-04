@@ -68,7 +68,7 @@ const UserAvatar = ({
             className="h-full w-full object-cover"
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center bg-accent-bg font-semibold text-white shadow-md">
+          <div className="flex h-full w-full items-center justify-center bg-accent-bg font-semibold text-white">
             {displayName ? (
               getInitials(displayName)
             ) : (
@@ -78,7 +78,7 @@ const UserAvatar = ({
         )}
 
         {/* Indicator en línea */}
-        <div className="absolute -right-1 -bottom-1 h-3 w-3 rounded-full border-2 border-white bg-success-bg shadow-sm"></div>
+        <div className="absolute -right-1 -bottom-1 h-3 w-3 rounded-full border-2 border-white bg-success-bg"></div>
       </div>
 
       {showInfo && (

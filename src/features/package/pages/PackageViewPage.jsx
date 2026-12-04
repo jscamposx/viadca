@@ -65,8 +65,8 @@ function ErrorMessage({ message, onRetry }) {
         <div className="absolute -bottom-40 -left-40 h-80 w-80 rounded-full bg-accent-bg blur-3xl"></div>
       </div>
 
-      <div className="relative z-10 w-full max-w-lg rounded-2xl border border-white/20 bg-white/80 p-8 text-center shadow-xl backdrop-blur-xl">
-        <div className="relative mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-2xl bg-destructive/10 shadow-lg">
+      <div className="relative z-10 w-full max-w-lg rounded-card border border-white/20 bg-white/80 p-8 text-center backdrop-blur-xl">
+        <div className="relative mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-card bg-destructive/10">
           <svg
             aria-hidden="true"
             xmlns="http://www.w3.org/2000/svg"
@@ -92,7 +92,7 @@ function ErrorMessage({ message, onRetry }) {
 
         <button
           onClick={onRetry}
-          className="w-full rounded-xl bg-destructive-bg px-6 py-3 font-semibold text-white shadow-lg transition-all duration-300 hover:scale-[1.02] hover:shadow-xl"
+          className="w-full rounded-card bg-destructive-bg px-6 py-3 font-semibold text-white transition-all duration-300 hover:scale-[1.02]"
         >
           Intentar de nuevo
         </button>
@@ -112,8 +112,8 @@ function NotFoundMessage() {
         <div className="absolute -bottom-40 -left-40 h-80 w-80 rounded-full bg-accent-bg blur-3xl"></div>
       </div>
 
-      <div className="relative z-10 w-full max-w-lg rounded-2xl border border-white/20 bg-white/80 p-8 text-center shadow-xl backdrop-blur-xl">
-        <div className="relative mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-2xl bg-window shadow-lg">
+      <div className="relative z-10 w-full max-w-lg rounded-card border border-white/20 bg-white/80 p-8 text-center backdrop-blur-xl">
+        <div className="relative mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-card bg-window">
           <svg
             aria-hidden="true"
             xmlns="http://www.w3.org/2000/svg"
@@ -140,7 +140,7 @@ function NotFoundMessage() {
 
         <button
           onClick={() => window.history.back()}
-          className="w-full rounded-xl bg-fg px-6 py-3 font-semibold text-white shadow-lg transition-all duration-300 hover:scale-[1.02] hover:shadow-xl"
+          className="w-full rounded-card bg-fg px-6 py-3 font-semibold text-window transition-all duration-300 hover:scale-[1.02]"
         >
           Explorar otros viajes
         </button>
@@ -160,8 +160,8 @@ function InactivePackageMessage() {
         <div className="absolute -bottom-40 -left-40 h-80 w-80 rounded-full bg-warning-bg blur-3xl"></div>
       </div>
 
-      <div className="relative z-10 w-full max-w-lg rounded-2xl border border-white/30 bg-white/85 p-8 text-center shadow-xl backdrop-blur-xl">
-        <div className="relative mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-2xl bg-warning/10 shadow-lg">
+      <div className="relative z-10 w-full max-w-lg rounded-card border border-white/30 bg-white/85 p-8 text-center backdrop-blur-xl">
+        <div className="relative mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-card bg-warning/10">
           <FiInfo
             className="relative z-10 h-10 w-10 text-warning"
             aria-hidden="true"
@@ -179,7 +179,7 @@ function InactivePackageMessage() {
 
         <button
           onClick={() => (window.location.href = "/")}
-          className="w-full rounded-xl bg-accent-bg px-6 py-3 font-semibold text-white shadow-lg transition-all duration-300 hover:scale-[1.02] hover:shadow-xl"
+          className="w-full rounded-card bg-accent-bg px-6 py-3 font-semibold text-white transition-all duration-300 hover:scale-[1.02]"
           aria-label="Volver al inicio"
         >
           Volver al inicio
@@ -200,9 +200,9 @@ function AccessDeniedMessage() {
         <div className="absolute -bottom-40 -left-40 h-80 w-80 rounded-full bg-accent-bg blur-3xl"></div>
       </div>
 
-      <div className="border-destructive/25/50 relative z-10 w-full max-w-lg rounded-2xl border bg-white/90 p-8 text-center shadow-2xl backdrop-blur-xl">
+      <div className="border-destructive/25/50 relative z-10 w-full max-w-lg rounded-card border bg-white/90 p-8 text-center backdrop-blur-xl">
         {/* Icono de acceso denegado */}
-        <div className="relative mx-auto mb-6 flex h-24 w-24 items-center justify-center rounded-full bg-destructive/10 shadow-lg">
+        <div className="relative mx-auto mb-6 flex h-24 w-24 items-center justify-center rounded-full bg-destructive/10">
           <div className="absolute inset-0 animate-ping rounded-full bg-destructive-bg/10"></div>
           <FiShield
             className="relative z-10 h-12 w-12 text-destructive"
@@ -214,7 +214,7 @@ function AccessDeniedMessage() {
         <h3 className="mb-4 text-3xl font-bold text-fg">⛔ Acceso Denegado</h3>
 
         {/* Mensaje principal */}
-        <div className="mb-6 rounded-xl border border-destructive/25 bg-destructive/10 p-4">
+        <div className="mb-6 rounded-card border border-destructive/25 bg-destructive/10 p-4">
           <p className="mb-2 text-base font-semibold text-destructive">
             No tienes permiso para ver este viaje
           </p>
@@ -234,21 +234,21 @@ function AccessDeniedMessage() {
         <div className="flex flex-col gap-3">
           <button
             onClick={() => (window.location.href = "/")}
-            className="w-full rounded-xl bg-accent-bg px-6 py-3 font-semibold text-white shadow-lg transition-all duration-300 hover:scale-[1.02] hover:from-blue-700 hover:to-indigo-700 hover:shadow-xl"
+            className="w-full rounded-card bg-accent-bg px-6 py-3 font-semibold text-white transition-all duration-300 hover:scale-[1.02] hover:from-blue-700 hover:to-indigo-700"
           >
             🏠 Volver al Inicio
           </button>
 
           <button
             onClick={() => (window.location.href = "/paquetes")}
-            className="w-full rounded-xl bg-accent-bg px-6 py-3 font-semibold text-white shadow-lg transition-all duration-300 hover:scale-[1.02] hover:from-purple-700 hover:to-pink-700 hover:shadow-xl"
+            className="w-full rounded-card bg-accent-bg px-6 py-3 font-semibold text-white transition-all duration-300 hover:scale-[1.02] hover:from-purple-700 hover:to-pink-700"
           >
             ✈️ Ver Viajes Disponibles
           </button>
 
           <button
             onClick={() => window.history.back()}
-            className="w-full rounded-xl bg-divider px-6 py-3 font-medium text-fg transition-all duration-300 hover:bg-divider"
+            className="w-full rounded-card bg-divider px-6 py-3 font-medium text-fg transition-all duration-300 hover:bg-divider"
           >
             ← Regresar
           </button>
@@ -266,12 +266,12 @@ function Badge({ children, variant = "default", icon: Icon }) {
     info: "bg-accent/10/80 text-accent border-accent/25/50",
     gradient:
       // Fondo blanco para máxima legibilidad sobre el hero
-      "bg-white/90 text-fg border-border-subtle/60 shadow-md",
+      "bg-white/90 text-fg border-border-subtle/60",
   };
 
   return (
     <span
-      className={`inline-flex items-center rounded-full border px-4 py-2 text-sm font-medium backdrop-blur-sm transition-all duration-300 hover:scale-105 hover:shadow-md ${variants[variant]}`}
+      className={`inline-flex items-center rounded-full border px-4 py-2 text-sm font-medium backdrop-blur-sm transition-all duration-300 hover:scale-105 ${variants[variant]}`}
     >
       {Icon && (
         <Icon aria-hidden="true" className="mr-2 h-4 w-4 flex-shrink-0" />
@@ -505,7 +505,7 @@ function PackageViewPage() {
         <div
           className={`fixed top-0 right-0 left-0 z-50 transition-all duration-500 ${
             scrollY > 100
-              ? "border-b border-white/20 bg-white/80 shadow-lg backdrop-blur-xl"
+              ? "border-b border-white/20 bg-white/80 backdrop-blur-xl"
               : "bg-transparent"
           }`}
         >
@@ -513,10 +513,10 @@ function PackageViewPage() {
             <div className="flex items-center justify-between">
               <button
                 onClick={handleNavigateBack}
-                className={`group flex min-h-[44px] items-center gap-3 rounded-xl px-4 py-2 transition-all duration-300 ${
+                className={`group flex min-h-[44px] items-center gap-3 rounded-card px-4 py-2 transition-all duration-300 ${
                   scrollY > 100
                     ? "bg-divider/80 text-fg hover:bg-divider/80"
-                    : "bg-white/90 text-fg shadow-lg hover:bg-white"
+                    : "bg-white/90 text-fg hover:bg-card"
                 }`}
                 aria-label="Volver a la página anterior"
               >
@@ -529,11 +529,11 @@ function PackageViewPage() {
 
               <div className="flex items-center gap-3">
                 <div
-                  className={`flex min-h-[44px] items-center gap-2 rounded-xl px-3 py-2 transition-all duration-300 ${
+                  className={`flex min-h-[44px] items-center gap-2 rounded-card px-3 py-2 transition-all duration-300 ${
                     scrollY > 100
                       ? "bg-divider/80 text-fg"
-                      : "bg-white/90 text-fg shadow-lg"
-                  } hover:scale-105 hover:shadow-md`}
+                      : "bg-white/90 text-fg"
+                  } hover:scale-105`}
                   aria-label="Destino del paquete"
                 >
                   <FiMapPin aria-hidden="true" className="h-5 w-5 text-muted" />
@@ -550,12 +550,12 @@ function PackageViewPage() {
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => setIsLiked(!isLiked)}
-                    className={`group flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl p-3 transition-all duration-300 ${
+                    className={`group flex min-h-[44px] min-w-[44px] items-center justify-center rounded-card p-3 transition-all duration-300 ${
                       isLiked
                         ? "bg-destructive/10/80 scale-110 text-destructive"
                         : scrollY > 100
                           ? "hover:bg-destructive/10/80 bg-divider/80 text-muted hover:text-destructive"
-                          : "hover:bg-destructive/10/80 bg-white/90 text-muted shadow-lg hover:text-destructive"
+                          : "hover:bg-destructive/10/80 bg-white/90 text-muted hover:text-destructive"
                     }`}
                     aria-label={
                       isLiked ? "Quitar de favoritos" : "Agregar a favoritos"
@@ -574,10 +574,10 @@ function PackageViewPage() {
 
                   <button
                     onClick={handleShare}
-                    className={`group flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl p-3 transition-all duration-300 ${
+                    className={`group flex min-h-[44px] min-w-[44px] items-center justify-center rounded-card p-3 transition-all duration-300 ${
                       scrollY > 100
                         ? "hover:bg-accent/10/80 bg-divider/80 text-muted hover:text-accent"
-                        : "hover:bg-accent/10/80 bg-white/90 text-muted shadow-lg hover:text-accent"
+                        : "hover:bg-accent/10/80 bg-white/90 text-muted hover:text-accent"
                     }`}
                     aria-label="Compartir paquete"
                   >
@@ -622,20 +622,20 @@ function PackageViewPage() {
 
             <div className="relative z-10 mx-auto max-w-5xl px-4 text-center text-white">
               <div className="space-y-6 sm:space-y-7">
-                <h1 className="text-4xl leading-[1.1] font-extrabold tracking-tight drop-shadow-[0_4px_12px_rgba(0,0,0,0.35)] sm:text-5xl md:text-6xl lg:text-7xl">
+                <h1 className="drop- text-4xl leading-[1.1] font-extrabold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">
                   <span className="[text-wrap:balance] text-white">
                     {paquete.titulo}
                   </span>
                 </h1>
 
-                <p className="backdrop-blur-sm/30 mx-auto max-w-3xl text-base leading-relaxed font-medium text-blue-50/90 sm:text-xl md:text-2xl">
+                <p className="backdrop-blur-sm/30 mx-auto max-w-3xl text-base leading-relaxed font-medium text-accent/90 sm:text-xl md:text-2xl">
                   Descubre una experiencia única que combina aventura, cultura y
                   momentos inolvidables
                 </p>
 
                 <div className="flex justify-center pt-4 md:pt-6">
                   <button
-                    className="group focus-visible:ring-accent/30/60 relative overflow-hidden rounded-2xl bg-accent-bg px-9 py-4 text-lg font-semibold tracking-wide text-white shadow-[0_8px_30px_-6px_rgba(37,99,235,0.55)] transition-all duration-300 hover:shadow-[0_10px_38px_-4px_rgba(99,102,241,0.65)] focus:outline-none focus-visible:ring-4 active:scale-[0.97]"
+                    className="group focus-visible:ring-accent/30/60 relative overflow-hidden rounded-card bg-accent-bg px-9 py-4 text-lg font-semibold tracking-wide text-white transition-all duration-300 focus:outline-none focus-visible:ring-4 active:scale-[0.97]"
                     aria-label="Reservar aventura para este paquete turístico"
                     onClick={() => {
                       const codigo = paquete.codigo || url;
@@ -666,7 +666,7 @@ function PackageViewPage() {
               <div className="hidden animate-bounce flex-col items-center gap-2 sm:flex">
                 <span className="text-sm font-medium">Descubre más</span>
                 <div className="flex h-10 w-6 justify-center rounded-full border-2 border-white/50">
-                  <div className="mt-2 h-3 w-1 animate-pulse rounded-full bg-white"></div>
+                  <div className="mt-2 h-3 w-1 animate-pulse rounded-full bg-card"></div>
                 </div>
               </div>
 
@@ -714,9 +714,9 @@ function PackageViewPage() {
             <div className="grid grid-cols-1 gap-8 xl:grid-cols-4">
               <div className="space-y-8 xl:col-span-3">
                 <AnimatedSection animation="fadeInUp" stagger={100}>
-                  <section className="rounded-2xl border border-border-subtle/70 bg-white/90 p-6 shadow-xl backdrop-blur transition-all duration-300 focus-within:shadow-2xl hover:border-border-subtle/80 hover:shadow-2xl md:p-7">
+                  <section className="focus-within: rounded-card border border-border-subtle/70 bg-white/90 p-6 backdrop-blur transition-all duration-300 hover:border-border-subtle/80 md:p-7">
                     <div className="mb-4 flex items-start gap-5">
-                      <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-accent-bg shadow-md">
+                      <div className="flex h-14 w-14 items-center justify-center rounded-card bg-accent-bg">
                         <FiInfo className="h-7 w-7 text-white" />
                       </div>
                       <div className="flex-1">
@@ -737,9 +737,9 @@ function PackageViewPage() {
                   paquete.destinos[0]?.destino_lat &&
                   paquete.destinos[0]?.destino_lng && (
                     <AnimatedSection animation="fadeInUp" delay={150}>
-                      <section className="rounded-2xl border border-border-subtle/70 bg-white/90 p-6 shadow-xl backdrop-blur transition-all duration-300 hover:border-border-subtle/80 hover:shadow-2xl md:p-7">
+                      <section className="rounded-card border border-border-subtle/70 bg-white/90 p-6 backdrop-blur transition-all duration-300 hover:border-border-subtle/80 md:p-7">
                         <div className="mb-4 flex items-start gap-5">
-                          <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-warning-bg shadow-md">
+                          <div className="flex h-14 w-14 items-center justify-center rounded-card bg-warning-bg">
                             <FiSun className="h-7 w-7 text-white" />
                           </div>
                           <div className="flex-1">
@@ -767,9 +767,9 @@ function PackageViewPage() {
                   )}
 
                 <AnimatedSection animation="fadeInUp" delay={200}>
-                  <section className="rounded-2xl border border-border-subtle/70 bg-white/90 p-6 shadow-xl backdrop-blur transition-all duration-300 hover:border-border-subtle/80 hover:shadow-2xl md:p-7">
+                  <section className="rounded-card border border-border-subtle/70 bg-white/90 p-6 backdrop-blur transition-all duration-300 hover:border-border-subtle/80 md:p-7">
                     <div className="mb-5 flex items-start gap-5">
-                      <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-accent-bg shadow-md">
+                      <div className="flex h-14 w-14 items-center justify-center rounded-card bg-accent-bg">
                         <FiMapPin className="h-7 w-7 text-white" />
                       </div>
                       <div className="flex-1">
@@ -780,7 +780,7 @@ function PackageViewPage() {
                           Explora todos los destinos de tu aventura
                         </p>
                         {paquete?.destinos && paquete.destinos.length > 1 && (
-                          <div className="bg-accent/10/70 mt-3 rounded-lg border border-accent/25 px-3 py-2">
+                          <div className="bg-accent/10/70 mt-3 rounded-control border border-accent/25 px-3 py-2">
                             <span className="text-sm font-medium text-accent">
                               Ruta:{" "}
                               {paquete.destinos
@@ -792,7 +792,7 @@ function PackageViewPage() {
                       </div>
                     </div>
 
-                    <div className="h-64 overflow-hidden rounded-xl border border-border-subtle shadow-lg sm:h-80 md:h-96">
+                    <div className="h-64 overflow-hidden rounded-card border border-border-subtle sm:h-80 md:h-96">
                       <RouteMap paquete={paquete} />
                     </div>
                   </section>
@@ -800,9 +800,9 @@ function PackageViewPage() {
 
                 {paquete.itinerarios && paquete.itinerarios.length > 0 && (
                   <AnimatedSection animation="fadeInUp" delay={250}>
-                    <section className="rounded-2xl border border-border-subtle/70 bg-white/90 p-6 shadow-xl backdrop-blur transition-all duration-300 hover:border-border-subtle/80 hover:shadow-2xl md:p-7">
+                    <section className="rounded-card border border-border-subtle/70 bg-white/90 p-6 backdrop-blur transition-all duration-300 hover:border-border-subtle/80 md:p-7">
                       <div className="mb-4 flex items-start gap-5">
-                        <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-success-bg shadow-md">
+                        <div className="flex h-14 w-14 items-center justify-center rounded-card bg-success-bg">
                           <FiCalendar className="h-7 w-7 text-white" />
                         </div>
                         <div className="flex-1">
@@ -822,9 +822,9 @@ function PackageViewPage() {
 
                 {paquete.hotel && (
                   <AnimatedSection animation="fadeInUp" delay={300}>
-                    <section className="rounded-2xl border border-border-subtle/70 bg-white/90 p-6 shadow-xl backdrop-blur transition-all duration-300 hover:border-border-subtle/80 hover:shadow-2xl md:p-7">
+                    <section className="rounded-card border border-border-subtle/70 bg-white/90 p-6 backdrop-blur transition-all duration-300 hover:border-border-subtle/80 md:p-7">
                       <div className="mb-4 flex items-start gap-5">
-                        <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-warning-bg shadow-md">
+                        <div className="flex h-14 w-14 items-center justify-center rounded-card bg-warning-bg">
                           <FiHome className="h-7 w-7 text-white" />
                         </div>
                         <div className="flex-1">
@@ -848,9 +848,9 @@ function PackageViewPage() {
                 <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
                   {paquete.notas && (
                     <AnimatedSection animation="fadeInUp" delay={100}>
-                      <section className="group flex h-full flex-col rounded-3xl border border-white/20 bg-white/80 p-6 shadow-xl backdrop-blur-xl transition-all duration-500 hover:shadow-2xl">
+                      <section className="group flex h-full flex-col rounded-card border border-white/20 bg-white/80 p-6 backdrop-blur-xl transition-all duration-500">
                         <div className="mb-6 flex items-center gap-4">
-                          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-warning-bg shadow-lg transition-transform duration-300 md:group-hover:scale-110">
+                          <div className="flex h-12 w-12 items-center justify-center rounded-card bg-warning-bg transition-transform duration-300 md:group-hover:scale-110">
                             <FiInfo className="h-6 w-6 text-white" />
                           </div>
                           <div>
@@ -863,7 +863,7 @@ function PackageViewPage() {
                           </div>
                         </div>
 
-                        <div className="flex-1 rounded-xl bg-warning/10 p-0 backdrop-blur-sm">
+                        <div className="flex-1 rounded-card bg-warning/10 p-0 backdrop-blur-sm">
                           <ExpandableContent
                             collapsedHeight={192}
                             className="p-4"
@@ -879,9 +879,9 @@ function PackageViewPage() {
 
                   {paquete.requisitos && (
                     <AnimatedSection animation="fadeInUp" delay={150}>
-                      <section className="group flex h-full flex-col rounded-3xl border border-white/20 bg-white/80 p-6 shadow-xl backdrop-blur-xl transition-all duration-500 hover:shadow-2xl">
+                      <section className="group flex h-full flex-col rounded-card border border-white/20 bg-white/80 p-6 backdrop-blur-xl transition-all duration-500">
                         <div className="mb-6 flex items-center gap-4">
-                          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent-bg shadow-lg transition-transform duration-300 md:group-hover:scale-110">
+                          <div className="flex h-12 w-12 items-center justify-center rounded-card bg-accent-bg transition-transform duration-300 md:group-hover:scale-110">
                             <FiCheckSquare className="h-6 w-6 text-white" />
                           </div>
                           <div>
@@ -894,7 +894,7 @@ function PackageViewPage() {
                           </div>
                         </div>
 
-                        <div className="rounded-xl bg-accent/10 p-4 backdrop-blur-sm">
+                        <div className="rounded-card bg-accent/10 p-4 backdrop-blur-sm">
                           <Requirements requisitos={paquete.requisitos} />
                         </div>
                       </section>
@@ -903,9 +903,9 @@ function PackageViewPage() {
 
                   {paquete.incluye && (
                     <AnimatedSection animation="fadeInUp" delay={200}>
-                      <section className="group rounded-3xl border border-white/20 bg-white/80 p-6 shadow-xl backdrop-blur-xl transition-all duration-500 hover:shadow-2xl">
+                      <section className="group rounded-card border border-white/20 bg-white/80 p-6 backdrop-blur-xl transition-all duration-500">
                         <div className="mb-6 flex items-center gap-4">
-                          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-success-bg shadow-lg transition-transform duration-300 md:group-hover:scale-110">
+                          <div className="flex h-12 w-12 items-center justify-center rounded-card bg-success-bg transition-transform duration-300 md:group-hover:scale-110">
                             <FiCheckSquare className="h-6 w-6 text-white" />
                           </div>
                           <div>
@@ -918,7 +918,7 @@ function PackageViewPage() {
                           </div>
                         </div>
 
-                        <div className="flex-1 rounded-xl bg-success/10 p-0 backdrop-blur-sm">
+                        <div className="flex-1 rounded-card bg-success/10 p-0 backdrop-blur-sm">
                           <ExpandableContent
                             collapsedHeight={192}
                             className="p-4"
@@ -934,9 +934,9 @@ function PackageViewPage() {
 
                   {paquete.no_incluye && (
                     <AnimatedSection animation="fadeInUp" delay={250}>
-                      <section className="group flex h-full flex-col rounded-3xl border border-white/20 bg-white/80 p-6 shadow-xl backdrop-blur-xl transition-all duration-500 hover:shadow-2xl">
+                      <section className="group flex h-full flex-col rounded-card border border-white/20 bg-white/80 p-6 backdrop-blur-xl transition-all duration-500">
                         <div className="mb-6 flex items-center gap-4">
-                          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-fg shadow-lg transition-transform duration-300 md:group-hover:scale-110">
+                          <div className="flex h-12 w-12 items-center justify-center rounded-card bg-fg transition-transform duration-300 md:group-hover:scale-110">
                             <FiX className="h-6 w-6 text-white" />
                           </div>
                           <div>
@@ -949,7 +949,7 @@ function PackageViewPage() {
                           </div>
                         </div>
 
-                        <div className="flex-1 rounded-xl bg-window p-0 backdrop-blur-sm">
+                        <div className="flex-1 rounded-card bg-window p-0 backdrop-blur-sm">
                           <ExpandableContent
                             collapsedHeight={192}
                             className="p-4"
@@ -968,8 +968,8 @@ function PackageViewPage() {
               <aside className="xl:col-span-1">
                 <div className="sticky top-24 space-y-6 lg:space-y-7">
                   <AnimatedSection animation="fadeInUp" delay={150}>
-                    <div className="group relative rounded-2xl bg-accent/10 p-[2px] shadow-[0_8px_28px_-6px_rgba(59,130,246,0.25)] transition-all duration-500 hover:shadow-[0_10px_36px_-4px_rgba(99,102,241,0.32)]">
-                      <div className="h-full w-full rounded-2xl border border-white/40 bg-white/95 p-5 backdrop-blur lg:p-6 xl:p-7">
+                    <div className="group relative rounded-card bg-accent/10 p-[2px] transition-all duration-500">
+                      <div className="h-full w-full rounded-card border border-white/40 bg-white/95 p-5 backdrop-blur lg:p-6 xl:p-7">
                         <div className="mb-6 max-w-full space-y-4 overflow-x-hidden text-center">
                           {paquete.descuento &&
                           parseFloat(paquete.descuento) > 0 ? (
@@ -1006,7 +1006,7 @@ function PackageViewPage() {
                                   ? `${precioPorPersonaFormatted} por persona (para ${personasValue} ${personasValue > 1 ? "viajeros" : "viajero"})`
                                   : "Precio total del paquete"}
                               </span>
-                              <div className="inline-flex items-center rounded-full bg-destructive-bg px-3 py-1.5 text-[11px] font-semibold tracking-wide text-white shadow-md">
+                              <div className="inline-flex items-center rounded-full bg-destructive-bg px-3 py-1.5 text-[11px] font-semibold tracking-wide text-white">
                                 <FiAward className="mr-1.5 h-4 w-4 animate-pulse" />
                                 Ahorras{" "}
                                 {formatPrecio(paquete.descuento, moneda)}{" "}
@@ -1046,8 +1046,8 @@ function PackageViewPage() {
 
                         {paquete.anticipo &&
                           parseFloat(paquete.anticipo) > 0 && (
-                            <div className="border-accent/25/80 mb-6 flex flex-wrap items-center gap-4 rounded-xl border bg-accent/10 p-3.5 shadow-inner">
-                              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-accent-bg text-white shadow-md ring-4 ring-white/40">
+                            <div className="border-accent/25/80 mb-6 flex flex-wrap items-center gap-4 rounded-card border bg-accent/10 p-3.5">
+                              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-control bg-accent-bg text-white ring-4 ring-white/40">
                                 <FiDollarSign className="h-7 w-7 drop-shadow" />
                               </div>
                               <div className="flex-1">
@@ -1070,7 +1070,7 @@ function PackageViewPage() {
                           )}
 
                         {(hasPrecioVuelo || hasPrecioHospedaje) && (
-                          <div className="mb-6 rounded-xl border border-border-subtle bg-gradient-to-br from-gray-50/70 via-white/40 to-gray-100/60 p-4 shadow-inner">
+                          <div className="mb-6 rounded-card border border-border-subtle bg-gradient-to-br from-gray-50/70 via-white/40 to-gray-100/60 p-4">
                             <h4 className="mb-3 flex items-center gap-2 text-xs font-semibold tracking-wide text-fg uppercase">
                               <FiDollarSign className="h-4 w-4 text-muted" />
                               Desglose de precios
@@ -1120,7 +1120,7 @@ function PackageViewPage() {
                         )}
 
                         <button
-                          className="focus-visible:ring-accent/30/50 relative mb-5 w-full overflow-hidden rounded-xl bg-accent-bg px-5 py-3.5 font-semibold text-white shadow-[0_6px_20px_-4px_rgba(79,70,229,0.55)] transition-all duration-300 hover:scale-[1.015] hover:from-blue-700 hover:via-indigo-700 hover:to-violet-700 hover:shadow-[0_10px_28px_-4px_rgba(99,102,241,0.55)] focus:outline-none focus-visible:ring-4 active:scale-[0.98]"
+                          className="focus-visible:ring-accent/30/50 relative mb-5 w-full overflow-hidden rounded-card bg-accent-bg px-5 py-3.5 font-semibold text-white transition-all duration-300 hover:scale-[1.015] hover:from-blue-700 hover:via-indigo-700 hover:to-violet-700 focus:outline-none focus-visible:ring-4 active:scale-[0.98]"
                           aria-label="Reservar aventura para este paquete turístico"
                           onClick={() => {
                             const codigo = paquete.codigo || url;
@@ -1143,7 +1143,7 @@ function PackageViewPage() {
                           <a
                             href={getPhoneHref()}
                             onClick={onPhoneClick}
-                            className="flex h-11 min-h-[44px] items-center justify-center gap-2 rounded-lg border border-success/25 bg-success/10 text-success transition-all duration-200 hover:bg-success/10"
+                            className="flex h-11 min-h-[44px] items-center justify-center gap-2 rounded-control border border-success/25 bg-success/10 text-success transition-all duration-200 hover:bg-success/10"
                             aria-label="Llamar para más información"
                           >
                             <FiPhone className="h-5 w-5" aria-hidden="true" />
@@ -1156,7 +1156,7 @@ function PackageViewPage() {
                               const msg = `Hola, me interesa el viaje "${paquete.titulo}" (código ${codigo}).\n¿Podrían compartir más detalles sobre itinerario, disponibilidad y lo que incluye?\nURL: ${currentUrl}\nGracias.`;
                               openWhatsApp(msg);
                             }}
-                            className="flex h-11 min-h-[44px] items-center justify-center gap-2 rounded-lg border border-success/25 bg-success/10 text-success transition-all duration-200 hover:bg-success/10"
+                            className="flex h-11 min-h-[44px] items-center justify-center gap-2 rounded-control border border-success/25 bg-success/10 text-success transition-all duration-200 hover:bg-success/10"
                             aria-label="Contactar por WhatsApp"
                           >
                             <FaWhatsapp

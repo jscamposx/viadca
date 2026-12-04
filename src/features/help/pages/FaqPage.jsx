@@ -208,7 +208,7 @@ export default function FaqPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
-      <main className="min-h-screen bg-white px-4 pt-24 pb-12 sm:px-6 sm:pt-28 sm:pb-16 lg:px-8 lg:pt-28 lg:pb-20">
+      <main className="min-h-screen bg-card px-4 pt-24 pb-12 sm:px-6 sm:pt-28 sm:pb-16 lg:px-8 lg:pt-28 lg:pb-20">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-4">
           {/* Sidebar índice */}
           <aside className="hidden lg:col-span-1 lg:block">
@@ -221,7 +221,7 @@ export default function FaqPage() {
                   <li key={item.id}>
                     <a
                       href={`#${item.id}`}
-                      className="block rounded-md px-3 py-2 text-fg transition hover:bg-window hover:text-accent focus-visible:ring-2 focus-visible:ring-accent/30 focus-visible:outline-none"
+                      className="block rounded-control px-3 py-2 text-fg transition hover:bg-window hover:text-accent focus-visible:ring-2 focus-visible:ring-accent/30 focus-visible:outline-none"
                     >
                       {item.title}
                     </a>
@@ -311,7 +311,7 @@ export default function FaqPage() {
               <button
                 type="button"
                 onClick={() => openWhatsApp(whatsappMsg)}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-accent-bg px-6 py-3.5 font-medium text-white shadow-md shadow-blue-600/20 transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent-bg hover:shadow-lg hover:shadow-blue-600/30"
+                className="inline-flex items-center justify-center gap-2 rounded-card bg-accent-bg px-6 py-3.5 font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent-bg"
               >
                 <svg
                   className="h-5 w-5"
@@ -331,7 +331,7 @@ export default function FaqPage() {
               <a
                 href={getPhoneHref()}
                 onClick={onPhoneClick}
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-border-subtle bg-white px-6 py-3.5 font-medium text-fg transition-all duration-200 hover:border-border-subtle hover:bg-window"
+                className="inline-flex items-center justify-center gap-2 rounded-card border border-border-subtle bg-card px-6 py-3.5 font-medium text-fg transition-all duration-200 hover:border-border-subtle hover:bg-window"
               >
                 <svg
                   className="h-5 w-5 text-muted group-hover:text-muted"
@@ -398,7 +398,7 @@ function FaqCategorySection({ cat, onFaqClick }) {
             index={idx}
           >
             <details
-              className="group overflow-hidden rounded-xl border border-border-subtle bg-white shadow-sm transition-all duration-300 hover:border-accent/25 hover:shadow-md"
+              className="group overflow-hidden rounded-card border border-border-subtle bg-card transition-all duration-300 hover:border-accent/25"
               onToggle={(e) => e.target.open && onFaqClick(f.q)}
             >
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 select-none focus-visible:outline-none sm:px-6">

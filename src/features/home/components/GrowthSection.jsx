@@ -35,7 +35,7 @@ const GrowthSection = () => {
   const [activeId, setActiveId] = useState(1);
 
   return (
-    <section className="w-full bg-white px-6 py-16 font-sans md:px-12 md:py-24 lg:py-32">
+    <section className="w-full bg-card px-6 py-16 font-sans md:px-12 md:py-24 lg:py-32">
       <div className="mx-auto max-w-375">
         <div className="mb-12 max-w-4xl lg:mb-24">
           <h2 className="font-serif text-4xl leading-[1.05] font-medium tracking-tight text-fg md:text-[56px] lg:text-[64px]">
@@ -64,9 +64,9 @@ const GrowthSection = () => {
                     </h3>
 
                     <div className="relative mt-2 h-3.5 w-3.5 shrink-0 md:mt-1.5">
-                      <span className="absolute top-1/2 left-0 h-0.5 w-full -translate-y-1/2 bg-black" />
+                      <span className="absolute top-1/2 left-0 h-0.5 w-full -translate-y-1/2 bg-fg" />
                       <span
-                        className={`absolute top-0 left-1/2 h-full w-0.5 origin-center -translate-x-1/2 bg-black transition-transform duration-300 ease-out ${isOpen ? "scale-y-0" : "scale-y-100"}`}
+                        className={`absolute top-0 left-1/2 h-full w-0.5 origin-center -translate-x-1/2 bg-fg transition-transform duration-300 ease-out ${isOpen ? "scale-y-0" : "scale-y-100"}`}
                       />
                     </div>
                   </button>
@@ -80,11 +80,11 @@ const GrowthSection = () => {
                       </p>
 
                       <div className="block w-full lg:hidden">
-                        <div className="flex items-center justify-center rounded-2xl bg-[#EAF0F6] p-8">
+                        <div className="flex items-center justify-center rounded-card bg-[#EAF0F6] p-8">
                           <img
                             src={item.image}
                             alt={item.title}
-                            className="h-auto max-h-75 w-full object-cover drop-shadow-sm"
+                            className="drop- h-auto max-h-75 w-full object-cover"
                           />
                         </div>
                       </div>
@@ -97,7 +97,7 @@ const GrowthSection = () => {
 
           <div className="sticky top-12 hidden lg:col-span-7 lg:block">
             <div
-              className="max-w-216relative mx-auto flex w-full items-center justify-center overflow-hidden rounded-4xl bg-[#EAF0F6] p-12 lg:mx-0"
+              className="max-w-216relative mx-auto flex w-full items-center justify-center overflow-hidden rounded-card bg-[#EAF0F6] p-12 lg:mx-0"
               style={{ aspectRatio: "864 / 692" }}
             >
               {GROWTH_DATA.map((item) => (
@@ -108,7 +108,7 @@ const GrowthSection = () => {
                   <img
                     src={item.image}
                     alt={item.title}
-                    className="h-full w-full object-cover drop-shadow-sm"
+                    className="drop- h-full w-full object-cover"
                   />
                 </div>
               ))}

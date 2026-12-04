@@ -11,10 +11,10 @@ const PackageSkeleton = () => {
         {/* Centered title/subtitle/CTA placeholders */}
         <div className="relative z-10 flex h-full items-center justify-center px-4">
           <div className="mx-auto w-full max-w-4xl space-y-5 text-center sm:space-y-6">
-            <div className="skeleton-shimmer mx-auto h-8 w-3/4 rounded-xl bg-white/70 sm:h-10 md:h-12" />
-            <div className="skeleton-shimmer mx-auto h-4 w-2/3 rounded-lg bg-white/60 sm:h-5" />
+            <div className="skeleton-shimmer mx-auto h-8 w-3/4 rounded-card bg-white/70 sm:h-10 md:h-12" />
+            <div className="skeleton-shimmer mx-auto h-4 w-2/3 rounded-control bg-white/60 sm:h-5" />
             <div className="pt-4 md:pt-6">
-              <div className="skeleton-shimmer mx-auto h-12 w-44 rounded-2xl bg-white/80 shadow sm:h-14 sm:w-56" />
+              <div className="skeleton-shimmer mx-auto h-12 w-44 rounded-card bg-white/80 shadow sm:h-14 sm:w-56" />
             </div>
           </div>
         </div>
@@ -26,14 +26,14 @@ const PackageSkeleton = () => {
           {/* Left content (xl: 3 cols) */}
           <div className="space-y-6 sm:space-y-8 xl:col-span-3">
             {/* Info cards block */}
-            <section className="skeleton-shimmer rounded-2xl border border-border-subtle bg-white p-5 shadow sm:p-6 lg:p-8">
+            <section className="skeleton-shimmer rounded-card border border-border-subtle bg-card p-5 shadow sm:p-6 lg:p-8">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
                 {[...Array(6)].map((_, i) => (
                   <div key={i} className="flex items-center gap-3">
-                    <div className="h-10 w-10 rounded-xl bg-divider motion-safe:animate-pulse" />
+                    <div className="h-10 w-10 rounded-card bg-divider motion-safe:animate-pulse" />
                     <div className="flex-1 space-y-2">
-                      <div className="skeleton-shimmer h-4 w-24 rounded-md bg-divider" />
-                      <div className="skeleton-shimmer h-3 w-16 rounded bg-divider" />
+                      <div className="skeleton-shimmer h-4 w-24 rounded-control bg-divider" />
+                      <div className="skeleton-shimmer h-3 w-16 rounded-control bg-divider" />
                     </div>
                   </div>
                 ))}
@@ -41,15 +41,15 @@ const PackageSkeleton = () => {
             </section>
 
             {/* Itinerary / sections */}
-            <section className="rounded-2xl border border-border-subtle bg-white p-5 shadow sm:p-6 lg:p-8">
-              <div className="skeleton-shimmer mb-5 h-6 w-40 rounded-md bg-divider" />
+            <section className="rounded-card border border-border-subtle bg-card p-5 shadow sm:p-6 lg:p-8">
+              <div className="skeleton-shimmer mb-5 h-6 w-40 rounded-control bg-divider" />
               <div className="space-y-4">
                 {[...Array(4)].map((_, i) => (
                   <div key={i} className="grid grid-cols-[auto,1fr] gap-3">
                     <div className="mt-1 h-5 w-5 rounded-full bg-divider motion-safe:animate-pulse" />
                     <div className="space-y-2">
-                      <div className="skeleton-shimmer h-4 w-1/2 rounded bg-divider" />
-                      <div className="skeleton-shimmer h-3 w-3/4 rounded bg-divider" />
+                      <div className="skeleton-shimmer h-4 w-1/2 rounded-control bg-divider" />
+                      <div className="skeleton-shimmer h-3 w-3/4 rounded-control bg-divider" />
                     </div>
                   </div>
                 ))}
@@ -57,16 +57,16 @@ const PackageSkeleton = () => {
             </section>
 
             {/* Text blocks (incluye / no incluye) */}
-            <section className="rounded-2xl border border-border-subtle bg-white p-5 shadow sm:p-6 lg:p-8">
-              <div className="skeleton-shimmer mb-4 h-6 w-36 rounded-md bg-divider" />
+            <section className="rounded-card border border-border-subtle bg-card p-5 shadow sm:p-6 lg:p-8">
+              <div className="skeleton-shimmer mb-4 h-6 w-36 rounded-control bg-divider" />
               <div className="space-y-2">
                 {[...Array(5)].map((_, i) => (
                   <div
                     key={i}
-                    className="skeleton-shimmer h-3 w-full rounded bg-divider"
+                    className="skeleton-shimmer h-3 w-full rounded-control bg-divider"
                   />
                 ))}
-                <div className="skeleton-shimmer h-3 w-2/3 rounded bg-divider" />
+                <div className="skeleton-shimmer h-3 w-2/3 rounded-control bg-divider" />
               </div>
             </section>
           </div>
@@ -74,14 +74,14 @@ const PackageSkeleton = () => {
           {/* Right aside (price/contact card) */}
           <aside className="xl:col-span-1">
             <div className="sticky top-24 space-y-6">
-              <div className="rounded-2xl border border-border-subtle bg-white p-6 shadow-lg">
-                <div className="skeleton-shimmer mb-3 h-8 w-40 rounded-md bg-divider" />
-                <div className="skeleton-shimmer mb-1.5 h-6 w-28 rounded bg-divider" />
-                <div className="skeleton-shimmer h-4 w-20 rounded bg-divider" />
-                <div className="bg-accent/10/50 mt-6 h-12 w-full rounded-xl motion-safe:animate-pulse" />
+              <div className="rounded-card border border-border-subtle bg-card p-6">
+                <div className="skeleton-shimmer mb-3 h-8 w-40 rounded-control bg-divider" />
+                <div className="skeleton-shimmer mb-1.5 h-6 w-28 rounded-control bg-divider" />
+                <div className="skeleton-shimmer h-4 w-20 rounded-control bg-divider" />
+                <div className="bg-accent/10/50 mt-6 h-12 w-full rounded-card motion-safe:animate-pulse" />
                 <div className="mt-4 grid grid-cols-2 gap-3">
-                  <div className="skeleton-shimmer h-10 rounded-lg bg-divider" />
-                  <div className="skeleton-shimmer h-10 rounded-lg bg-divider" />
+                  <div className="skeleton-shimmer h-10 rounded-control bg-divider" />
+                  <div className="skeleton-shimmer h-10 rounded-control bg-divider" />
                 </div>
               </div>
             </div>

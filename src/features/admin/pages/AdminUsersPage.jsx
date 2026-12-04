@@ -188,20 +188,20 @@ const AdminUsersPage = () => {
       {Array.from({ length: count }).map((_, idx) => (
         <div
           key={idx}
-          className="min-h-[220px] animate-pulse rounded-2xl border border-border-subtle bg-white p-4 shadow-sm sm:p-5"
+          className="min-h-[220px] animate-pulse rounded-card border border-border-subtle bg-card p-4 sm:p-5"
         >
           <div className="mb-4 flex items-center gap-3">
             <div className="h-12 w-12 rounded-full bg-divider" />
             <div className="flex-1">
-              <div className="mb-2 h-4 w-2/3 rounded bg-divider" />
-              <div className="h-3 w-1/2 rounded bg-divider" />
+              <div className="mb-2 h-4 w-2/3 rounded-control bg-divider" />
+              <div className="h-3 w-1/2 rounded-control bg-divider" />
             </div>
           </div>
-          <div className="mb-2 h-3 w-full rounded bg-divider" />
-          <div className="mb-4 h-3 w-5/6 rounded bg-divider" />
+          <div className="mb-2 h-3 w-full rounded-control bg-divider" />
+          <div className="mb-4 h-3 w-5/6 rounded-control bg-divider" />
           <div className="mt-auto flex gap-2">
-            <div className="h-9 w-20 rounded-xl bg-divider" />
-            <div className="h-9 w-24 rounded-xl bg-divider" />
+            <div className="h-9 w-20 rounded-card bg-divider" />
+            <div className="h-9 w-24 rounded-card bg-divider" />
           </div>
         </div>
       ))}
@@ -376,16 +376,15 @@ const AdminUsersPage = () => {
           description={
             !isInitialLoading && "Administra todos los usuarios del sistema"
           }
-          persistentGlass
           actions={
             <button
               onClick={() => {
                 refresh();
               }}
-              className={`group relative flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold whitespace-nowrap transition-all sm:text-base ${
+              className={`group relative flex items-center justify-center gap-2 rounded-card px-4 py-3 text-sm font-semibold whitespace-nowrap transition-all sm:text-base ${
                 loading
                   ? "border border-border-subtle bg-divider text-muted"
-                  : "border border-white/60 bg-white/70 text-fg shadow-sm hover:bg-white/90 hover:shadow"
+                  : "border border-white/60 bg-white/70 text-fg hover:bg-white/90 hover:shadow"
               }`}
               disabled={loading}
             >
@@ -398,7 +397,7 @@ const AdminUsersPage = () => {
         />
 
         {/* Contenedor principal unificado */}
-        <div className="mb-4 rounded-xl border border-white/40 bg-gradient-to-br from-white/95 via-purple-50/30 to-blue-50/30 p-3 shadow-lg backdrop-blur-sm sm:mb-6 sm:rounded-2xl sm:p-4 lg:p-6">
+        <div className="mb-4 rounded-card border border-white/40 bg-gradient-to-br from-white/95 via-purple-50/30 to-blue-50/30 p-3 backdrop-blur-sm sm:mb-6 sm:rounded-card sm:p-4 lg:p-6">
           <div className="space-y-3 sm:space-y-4">
             {/* Búsqueda principal */}
             <div className="relative">
@@ -407,7 +406,7 @@ const AdminUsersPage = () => {
               </div>
               <input
                 placeholder="Buscar por usuario, email o rol..."
-                className="duración-200 bg-accent/10/50 w-full rounded-lg border border-accent/25 py-3 pr-3 pl-10 text-sm font-medium shadow-md transition-all focus:border-accent focus:shadow-lg focus:ring-2 focus:ring-accent/30 sm:rounded-xl sm:py-4 sm:pr-4 sm:pl-12"
+                className="duración-200 bg-accent/10/50 w-full rounded-control border border-accent/25 py-3 pr-3 pl-10 text-sm font-medium transition-all focus:border-accent focus:ring-2 focus:ring-accent/30 sm:rounded-card sm:py-4 sm:pr-4 sm:pl-12"
                 type="text"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
@@ -419,7 +418,7 @@ const AdminUsersPage = () => {
               <div className="grid grid-cols-2 gap-2 md:hidden">
                 <button
                   onClick={() => setIsFiltersOpen(!isFiltersOpen)}
-                  className={`flex items-center justify-center gap-2 rounded-lg px-3 py-3 text-xs font-medium transition ${
+                  className={`flex items-center justify-center gap-2 rounded-control px-3 py-3 text-xs font-medium transition ${
                     isFiltersOpen
                       ? "border border-accent/25 bg-accent/10 text-accent"
                       : "bg-divider text-fg hover:bg-divider"
@@ -430,7 +429,7 @@ const AdminUsersPage = () => {
                 </button>
                 <button
                   onClick={() => setIsSortMenuOpen(!isSortMenuOpen)}
-                  className={`flex items-center justify-center gap-2 rounded-lg px-3 py-3 text-xs font-medium transition ${
+                  className={`flex items-center justify-center gap-2 rounded-control px-3 py-3 text-xs font-medium transition ${
                     isSortMenuOpen
                       ? "border border-accent/25 bg-accent/10 text-accent"
                       : "bg-divider text-fg hover:bg-divider"
@@ -448,7 +447,7 @@ const AdminUsersPage = () => {
               {/* Estadísticas móviles (mejoradas) */}
               <div className="grid grid-cols-2 gap-3 md:hidden">
                 <div
-                  className="rounded-xl bg-destructive-bg p-3 text-white shadow-md"
+                  className="rounded-card bg-destructive-bg p-3 text-white"
                   aria-label="Administradores"
                 >
                   <div className="flex items-center gap-2">
@@ -457,7 +456,7 @@ const AdminUsersPage = () => {
                   </div>
                   <div className="mt-1 text-2xl leading-none font-extrabold tabular-nums">
                     {isInitialLoading ? (
-                      <div className="h-7 w-8 animate-pulse rounded bg-white/30" />
+                      <div className="h-7 w-8 animate-pulse rounded-control bg-white/30" />
                     ) : (
                       <span className="inline-block w-8 text-center">
                         {adminCount}
@@ -466,7 +465,7 @@ const AdminUsersPage = () => {
                   </div>
                 </div>
                 <div
-                  className="rounded-xl bg-warning-bg p-3 text-white shadow-md"
+                  className="rounded-card bg-warning-bg p-3 text-white"
                   aria-label="Pre-autorizados"
                 >
                   <div className="flex items-center gap-2">
@@ -475,7 +474,7 @@ const AdminUsersPage = () => {
                   </div>
                   <div className="mt-1 text-2xl leading-none font-extrabold tabular-nums">
                     {isInitialLoading ? (
-                      <div className="h-7 w-8 animate-pulse rounded bg-white/30" />
+                      <div className="h-7 w-8 animate-pulse rounded-control bg-white/30" />
                     ) : (
                       <span className="inline-block w-8 text-center">
                         {preAuthCount}
@@ -484,7 +483,7 @@ const AdminUsersPage = () => {
                   </div>
                 </div>
                 <div
-                  className="rounded-xl bg-accent-bg p-3 text-white shadow-md"
+                  className="rounded-card bg-accent-bg p-3 text-white"
                   aria-label="Usuarios"
                 >
                   <div className="flex items-center gap-2">
@@ -493,7 +492,7 @@ const AdminUsersPage = () => {
                   </div>
                   <div className="mt-1 text-2xl leading-none font-extrabold tabular-nums">
                     {isInitialLoading ? (
-                      <div className="h-7 w-8 animate-pulse rounded bg-white/30" />
+                      <div className="h-7 w-8 animate-pulse rounded-control bg-white/30" />
                     ) : (
                       <span className="inline-block w-8 text-center">
                         {userCount}
@@ -502,7 +501,7 @@ const AdminUsersPage = () => {
                   </div>
                 </div>
                 <div
-                  className="rounded-xl bg-success-bg p-3 text-white shadow-md"
+                  className="rounded-card bg-success-bg p-3 text-white"
                   aria-label="Verificados"
                 >
                   <div className="flex items-center gap-2">
@@ -511,7 +510,7 @@ const AdminUsersPage = () => {
                   </div>
                   <div className="mt-1 text-2xl leading-none font-extrabold tabular-nums">
                     {isInitialLoading ? (
-                      <div className="h-7 w-8 animate-pulse rounded bg-white/30" />
+                      <div className="h-7 w-8 animate-pulse rounded-control bg-white/30" />
                     ) : (
                       <span className="inline-block w-8 text-center">
                         {verifiedCount}
@@ -526,7 +525,7 @@ const AdminUsersPage = () => {
                 <div className="grid w-full grid-cols-2 gap-2 lg:w-auto">
                   <button
                     onClick={() => setIsFiltersOpen(!isFiltersOpen)}
-                    className={`flex items-center justify-center gap-2 rounded-xl px-3 py-3 text-xs font-medium transition lg:px-4 lg:text-sm ${
+                    className={`flex items-center justify-center gap-2 rounded-card px-3 py-3 text-xs font-medium transition lg:px-4 lg:text-sm ${
                       isFiltersOpen
                         ? "border border-accent/25 bg-accent/10 text-accent"
                         : "bg-divider text-fg hover:bg-divider"
@@ -538,7 +537,7 @@ const AdminUsersPage = () => {
                   </button>
                   <button
                     onClick={() => setIsSortMenuOpen(!isSortMenuOpen)}
-                    className={`flex items-center justify-center gap-2 rounded-xl px-3 py-3 text-xs font-medium transition lg:px-4 lg:text-sm ${
+                    className={`flex items-center justify-center gap-2 rounded-card px-3 py-3 text-xs font-medium transition lg:px-4 lg:text-sm ${
                       isSortMenuOpen
                         ? "border border-accent/25 bg-accent/10 text-accent"
                         : "bg-divider text-fg hover:bg-divider"
@@ -554,10 +553,10 @@ const AdminUsersPage = () => {
                 </div>
 
                 <div className="flex flex-wrap gap-2 lg:gap-3">
-                  <div className="flex items-center gap-2 rounded-xl bg-destructive-bg px-3 py-2.5 text-xs font-medium text-white shadow-md lg:px-4 lg:text-sm">
+                  <div className="flex items-center gap-2 rounded-card bg-destructive-bg px-3 py-2.5 text-xs font-medium text-white lg:px-4 lg:text-sm">
                     <FiShield className="h-3 w-3 lg:h-4 lg:w-4" />
                     {isInitialLoading ? (
-                      <div className="h-5 w-6 animate-pulse rounded bg-white/30" />
+                      <div className="h-5 w-6 animate-pulse rounded-control bg-white/30" />
                     ) : (
                       <span className="inline-block w-6 text-center font-bold tabular-nums">
                         {adminCount}
@@ -566,10 +565,10 @@ const AdminUsersPage = () => {
                     <span className="hidden sm:inline">administradores</span>
                     <span className="sm:hidden">admin</span>
                   </div>
-                  <div className="flex items-center gap-2 rounded-xl bg-warning-bg px-3 py-2.5 text-xs font-medium text-white shadow-md lg:px-4 lg:text-sm">
-                    <div className="h-2 w-2 animate-pulse rounded-full bg-white"></div>
+                  <div className="flex items-center gap-2 rounded-card bg-warning-bg px-3 py-2.5 text-xs font-medium text-white lg:px-4 lg:text-sm">
+                    <div className="h-2 w-2 animate-pulse rounded-full bg-card"></div>
                     {isInitialLoading ? (
-                      <div className="h-5 w-6 animate-pulse rounded bg-white/30" />
+                      <div className="h-5 w-6 animate-pulse rounded-control bg-white/30" />
                     ) : (
                       <span className="inline-block w-6 text-center font-bold tabular-nums">
                         {preAuthCount}
@@ -578,10 +577,10 @@ const AdminUsersPage = () => {
                     <span className="hidden sm:inline">pre-autorizados</span>
                     <span className="sm:hidden">pre-auth</span>
                   </div>
-                  <div className="flex items-center gap-2 rounded-xl bg-accent-bg px-3 py-2.5 text-xs font-medium text-white shadow-md lg:px-4 lg:text-sm">
+                  <div className="flex items-center gap-2 rounded-card bg-accent-bg px-3 py-2.5 text-xs font-medium text-white lg:px-4 lg:text-sm">
                     <FiCheckCircle className="h-3 w-3 lg:h-4 lg:w-4" />
                     {isInitialLoading ? (
-                      <div className="h-5 w-6 animate-pulse rounded bg-white/30" />
+                      <div className="h-5 w-6 animate-pulse rounded-control bg-white/30" />
                     ) : (
                       <span className="inline-block w-6 text-center font-bold tabular-nums">
                         {userCount}
@@ -590,10 +589,10 @@ const AdminUsersPage = () => {
                     <span className="hidden sm:inline">usuarios</span>
                     <span className="sm:hidden">users</span>
                   </div>
-                  <div className="flex items-center gap-2 rounded-xl bg-success-bg px-3 py-2.5 text-xs font-medium text-white shadow-md lg:px-4 lg:text-sm">
+                  <div className="flex items-center gap-2 rounded-card bg-success-bg px-3 py-2.5 text-xs font-medium text-white lg:px-4 lg:text-sm">
                     <FiCheckCircle className="h-3 w-3 lg:h-4 lg:w-4" />
                     {isInitialLoading ? (
-                      <div className="h-5 w-6 animate-pulse rounded bg-white/30" />
+                      <div className="h-5 w-6 animate-pulse rounded-control bg-white/30" />
                     ) : (
                       <span className="inline-block w-6 text-center font-bold tabular-nums">
                         {verifiedCount}
@@ -609,13 +608,13 @@ const AdminUsersPage = () => {
 
           {/* Menú de ordenamiento */}
           {isSortMenuOpen && (
-            <div className="mt-3 rounded-lg bg-window p-3 sm:mt-4 sm:rounded-xl sm:p-4">
+            <div className="mt-3 rounded-control bg-window p-3 sm:mt-4 sm:rounded-card sm:p-4">
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                 <button
-                  className={`flex items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium transition ${
+                  className={`flex items-center justify-center gap-2 rounded-control px-3 py-2.5 text-sm font-medium transition ${
                     sortConfig.key === "usuario"
                       ? "bg-accent/10 text-accent"
-                      : "bg-white text-fg hover:bg-divider"
+                      : "bg-card text-fg hover:bg-divider"
                   }`}
                   onClick={() => handleSort("usuario")}
                 >
@@ -628,10 +627,10 @@ const AdminUsersPage = () => {
                     ))}
                 </button>
                 <button
-                  className={`transición flex items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium ${
+                  className={`transición flex items-center justify-center gap-2 rounded-control px-3 py-2.5 text-sm font-medium ${
                     sortConfig.key === "correo"
                       ? "bg-accent/10 text-accent"
-                      : "bg-white text-fg hover:bg-divider"
+                      : "bg-card text-fg hover:bg-divider"
                   }`}
                   onClick={() => handleSort("correo")}
                 >
@@ -644,10 +643,10 @@ const AdminUsersPage = () => {
                     ))}
                 </button>
                 <button
-                  className={`transición flex items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium ${
+                  className={`transición flex items-center justify-center gap-2 rounded-control px-3 py-2.5 text-sm font-medium ${
                     sortConfig.key === "rol"
                       ? "bg-accent/10 text-accent"
-                      : "bg-white text-fg hover:bg-divider"
+                      : "bg-card text-fg hover:bg-divider"
                   }`}
                   onClick={() => handleSort("rol")}
                 >
@@ -665,7 +664,7 @@ const AdminUsersPage = () => {
 
           {/* Filtros avanzados */}
           {isFiltersOpen && (
-            <div className="mt-3 rounded-lg bg-gradient-to-br from-white via-purple-50/40 to-blue-50/40 p-3 sm:mt-4 sm:rounded-xl sm:p-4 lg:rounded-2xl lg:p-6">
+            <div className="mt-3 rounded-control bg-gradient-to-br from-white via-purple-50/40 to-blue-50/40 p-3 sm:mt-4 sm:rounded-card sm:p-4 lg:rounded-card lg:p-6">
               <div className="mb-3 flex items-center justify-between sm:mb-4 lg:mb-6">
                 <h3 className="text-sm font-semibold text-fg sm:text-base lg:text-xl">
                   Filtros avanzados
@@ -688,7 +687,7 @@ const AdminUsersPage = () => {
                   <select
                     value={roleFilter}
                     onChange={(e) => setRoleFilter(e.target.value)}
-                    className="w-full rounded-lg border border-border-subtle px-3 py-2.5 text-sm focus:border-transparent focus:ring-2 focus:ring-accent/30 lg:rounded-xl lg:py-3 lg:text-base"
+                    className="w-full rounded-control border border-border-subtle px-3 py-2.5 text-sm focus:border-transparent focus:ring-2 focus:ring-accent/30 lg:rounded-card lg:py-3 lg:text-base"
                   >
                     <option value="todos">Todos los roles</option>
                     <option value="admin">Administradores</option>
@@ -706,7 +705,7 @@ const AdminUsersPage = () => {
                   <select
                     value={verificationFilter}
                     onChange={(e) => setVerificationFilter(e.target.value)}
-                    className="w-full rounded-lg border border-border-subtle px-3 py-2.5 text-sm focus:border-transparent focus:ring-2 focus:ring-accent/30 lg:rounded-xl lg:py-3 lg:text-base"
+                    className="w-full rounded-control border border-border-subtle px-3 py-2.5 text-sm focus:border-transparent focus:ring-2 focus:ring-accent/30 lg:rounded-card lg:py-3 lg:text-base"
                   >
                     <option value="todos">Todos los estados</option>
                     <option value="verificado">Email verificado</option>
@@ -726,7 +725,7 @@ const AdminUsersPage = () => {
                       const [key, direction] = e.target.value.split("-");
                       setSortConfig({ key, direction });
                     }}
-                    className="w-full rounded-lg border border-border-subtle px-3 py-2.5 text-sm focus:border-transparent focus:ring-2 focus:ring-accent/30 lg:rounded-xl lg:py-3 lg:text-base"
+                    className="w-full rounded-control border border-border-subtle px-3 py-2.5 text-sm focus:border-transparent focus:ring-2 focus:ring-accent/30 lg:rounded-card lg:py-3 lg:text-base"
                   >
                     <option value="usuario-asc">Usuario (A-Z)</option>
                     <option value="usuario-desc">Usuario (Z-A)</option>
@@ -758,13 +757,13 @@ const AdminUsersPage = () => {
                 <div className="order-1 flex w-full gap-3 lg:order-2 lg:w-auto lg:gap-4">
                   <button
                     onClick={clearFilters}
-                    className="duración-200 flex-1 rounded-lg bg-window px-4 py-2.5 text-sm font-medium text-fg shadow-sm transition-all hover:from-gray-200 hover:to-gray-300 hover:shadow-md lg:flex-none lg:rounded-xl lg:px-6 lg:py-3 lg:text-base"
+                    className="duración-200 flex-1 rounded-control border border-border-subtle bg-window px-4 py-2.5 text-sm font-medium text-fg transition-all hover:from-gray-200 hover:to-gray-300 lg:flex-none lg:rounded-card lg:px-6 lg:py-3 lg:text-base"
                   >
                     Limpiar todo
                   </button>
                   <button
                     onClick={() => setIsFiltersOpen(false)}
-                    className="duración-200 flex flex-1 items-center justify-center gap-2 rounded-lg bg-accent-bg px-4 py-2.5 text-sm font-medium text-white shadow-lg transition-all hover:from-blue-700 hover:to-indigo-800 hover:shadow-xl lg:flex-none lg:rounded-xl lg:px-6 lg:py-3 lg:text-base"
+                    className="duración-200 flex flex-1 items-center justify-center gap-2 rounded-control bg-accent-bg px-4 py-2.5 text-sm font-medium text-white transition-all hover:from-blue-700 hover:to-indigo-800 lg:flex-none lg:rounded-card lg:px-6 lg:py-3 lg:text-base"
                   >
                     <FiFilter className="h-4 w-4" />
                     Aplicar filtros
@@ -777,7 +776,7 @@ const AdminUsersPage = () => {
 
         {/* Filtros Rápidos - Mejorado para móvil */}
         <section
-          className="mb-4 rounded-xl border border-border-subtle bg-gradient-to-r from-white via-gray-50 to-white p-3 shadow-lg sm:mb-6 sm:rounded-2xl sm:p-4 lg:p-5"
+          className="mb-4 rounded-card border border-border-subtle bg-gradient-to-r from-white via-gray-50 to-white p-3 sm:mb-6 sm:rounded-card sm:p-4 lg:p-5"
           aria-labelledby="filtros-rapidos-usuarios"
         >
           <div className="space-y-3 sm:space-y-4">
@@ -810,10 +809,10 @@ const AdminUsersPage = () => {
                   roleFilter === "todos" && verificationFilter === "todos"
                 }
                 aria-label="Mostrar todos los usuarios sin filtros"
-                className={`group duración-200 relative rounded-lg px-3 py-2 text-xs font-medium transition-all sm:rounded-xl sm:px-4 sm:py-2.5 sm:text-sm ${
+                className={`group duración-200 relative rounded-control px-3 py-2 text-xs font-medium transition-all sm:rounded-card sm:px-4 sm:py-2.5 sm:text-sm ${
                   roleFilter === "todos" && verificationFilter === "todos"
-                    ? "bg-accent-bg text-white shadow-lg"
-                    : "border border-border-subtle bg-white text-muted hover:border-accent/25 hover:bg-accent/10 hover:text-accent"
+                    ? "bg-accent-bg text-white"
+                    : "border border-border-subtle bg-card text-muted hover:border-accent/25 hover:bg-accent/10 hover:text-accent"
                 }`}
               >
                 <div className="flex items-center justify-center gap-2">
@@ -831,10 +830,10 @@ const AdminUsersPage = () => {
                 }}
                 aria-pressed={roleFilter === "admin"}
                 aria-label="Mostrar solo administradores"
-                className={`group duración-200 relative rounded-lg px-3 py-2 text-xs font-medium transition-all sm:rounded-xl sm:px-4 sm:py-2.5 sm:text-sm ${
+                className={`group duración-200 relative rounded-control px-3 py-2 text-xs font-medium transition-all sm:rounded-card sm:px-4 sm:py-2.5 sm:text-sm ${
                   roleFilter === "admin"
-                    ? "bg-destructive-bg text-white shadow-lg"
-                    : "border border-border-subtle bg-white text-muted hover:border-destructive/25 hover:bg-destructive/10 hover:text-destructive"
+                    ? "bg-destructive-bg text-white"
+                    : "border border-border-subtle bg-card text-muted hover:border-destructive/25 hover:bg-destructive/10 hover:text-destructive"
                 }`}
               >
                 <div className="flex items-center justify-center gap-2">
@@ -852,10 +851,10 @@ const AdminUsersPage = () => {
                 }}
                 aria-pressed={roleFilter === "pre-autorizado"}
                 aria-label="Mostrar solo usuarios pre-autorizados"
-                className={`group duración-200 relative rounded-lg px-3 py-2 text-xs font-medium transition-all sm:rounded-xl sm:px-4 sm:py-2.5 sm:text-sm ${
+                className={`group duración-200 relative rounded-control px-3 py-2 text-xs font-medium transition-all sm:rounded-card sm:px-4 sm:py-2.5 sm:text-sm ${
                   roleFilter === "pre-autorizado"
-                    ? "bg-warning-bg text-white shadow-lg"
-                    : "border border-border-subtle bg-white text-muted hover:border-warning/25 hover:bg-warning/10 hover:text-warning"
+                    ? "bg-warning-bg text-white"
+                    : "border border-border-subtle bg-card text-muted hover:border-warning/25 hover:bg-warning/10 hover:text-warning"
                 }`}
               >
                 <div className="flex items-center justify-center gap-2">
@@ -873,10 +872,10 @@ const AdminUsersPage = () => {
                 }}
                 aria-pressed={roleFilter === "usuario"}
                 aria-label="Mostrar solo usuarios regulares"
-                className={`group duración-200 relative rounded-lg px-3 py-2 text-xs font-medium transition-all sm:rounded-xl sm:px-4 sm:py-2.5 sm:text-sm ${
+                className={`group duración-200 relative rounded-control px-3 py-2 text-xs font-medium transition-all sm:rounded-card sm:px-4 sm:py-2.5 sm:text-sm ${
                   roleFilter === "usuario"
-                    ? "bg-accent-bg text-white shadow-lg"
-                    : "border border-border-subtle bg-white text-muted hover:border-accent/25 hover:bg-accent/10 hover:text-accent"
+                    ? "bg-accent-bg text-white"
+                    : "border border-border-subtle bg-card text-muted hover:border-accent/25 hover:bg-accent/10 hover:text-accent"
                 }`}
               >
                 <div className="flex items-center justify-center gap-2">
@@ -904,10 +903,10 @@ const AdminUsersPage = () => {
                   }}
                   aria-pressed={verificationFilter === "verificado"}
                   aria-label="Mostrar solo usuarios verificados"
-                  className={`duración-200 rounded-lg px-3 py-2 text-xs font-medium transition-all sm:rounded-xl sm:px-4 sm:py-2.5 sm:text-sm ${
+                  className={`duración-200 rounded-control px-3 py-2 text-xs font-medium transition-all sm:rounded-card sm:px-4 sm:py-2.5 sm:text-sm ${
                     verificationFilter === "verificado"
-                      ? "bg-success-bg text-white shadow-lg"
-                      : "border border-border-subtle bg-white text-muted hover:border-success/25 hover:bg-success/10 hover:text-success"
+                      ? "bg-success-bg text-white"
+                      : "border border-border-subtle bg-card text-muted hover:border-success/25 hover:bg-success/10 hover:text-success"
                   }`}
                 >
                   <div className="flex items-center justify-center gap-2">
@@ -923,10 +922,10 @@ const AdminUsersPage = () => {
                   }}
                   aria-pressed={verificationFilter === "pendiente"}
                   aria-label="Mostrar solo usuarios no verificados"
-                  className={`duración-200 rounded-lg px-3 py-2 text-xs font-medium transition-all sm:rounded-xl sm:px-4 sm:py-2.5 sm:text-sm ${
+                  className={`duración-200 rounded-control px-3 py-2 text-xs font-medium transition-all sm:rounded-card sm:px-4 sm:py-2.5 sm:text-sm ${
                     verificationFilter === "pendiente"
-                      ? "bg-warning-bg text-white shadow-lg"
-                      : "border border-border-subtle bg-white text-muted hover:border-warning/25 hover:bg-warning/10 hover:text-warning"
+                      ? "bg-warning-bg text-white"
+                      : "border border-border-subtle bg-card text-muted hover:border-warning/25 hover:bg-warning/10 hover:text-warning"
                   }`}
                 >
                   <div className="flex items-center justify-center gap-2">
@@ -945,7 +944,7 @@ const AdminUsersPage = () => {
                 <button
                   onClick={clearFilters}
                   aria-label="Limpiar todos los filtros aplicados"
-                  className="duración-200 flex w-full items-center justify-center gap-2 rounded-lg border border-destructive/25 bg-destructive/10 px-3 py-2 text-xs font-medium text-destructive transition-all hover:border-destructive/25 hover:from-red-100 hover:to-pink-100 sm:rounded-xl sm:px-4 sm:py-2.5 sm:text-sm"
+                  className="duración-200 flex w-full items-center justify-center gap-2 rounded-control border border-destructive/25 bg-destructive/10 px-3 py-2 text-xs font-medium text-destructive transition-all hover:border-destructive/25 hover:from-red-100 hover:to-pink-100 sm:rounded-card sm:px-4 sm:py-2.5 sm:text-sm"
                 >
                   <FiX className="h-3 w-3 sm:h-4 sm:w-4" />
                   <span className="hidden sm:inline">Limpiar filtros</span>
@@ -957,7 +956,7 @@ const AdminUsersPage = () => {
         </section>
 
         {/* Lista de usuarios */}
-        <div className="rounded-xl sm:rounded-2xl">
+        <div className="rounded-card sm:rounded-card">
           {!isInitialized || loading ? (
             // Mientras no se haya completado la primera carga o haya una petición activa: skeleton
             renderSkeletonCards(10)
@@ -993,7 +992,7 @@ const AdminUsersPage = () => {
             </>
           ) : (
             // Estado vacío (solo cuando ya se inicializó y no hay resultados)
-            <div className="rounded-2xl border border-border-subtle bg-gradient-to-br from-white via-gray-50 to-white p-6 text-center shadow-xl sm:rounded-3xl sm:p-8 lg:p-12">
+            <div className="rounded-card border border-border-subtle bg-gradient-to-br from-white via-gray-50 to-white p-6 text-center sm:rounded-card sm:p-8 lg:p-12">
               <div className="mx-auto max-w-md">
                 {/* Icono central con animación */}
                 <div className="relative mb-4 inline-flex h-20 w-20 items-center justify-center rounded-full bg-accent/10 text-accent sm:mb-6 sm:h-24 sm:w-24">
@@ -1021,27 +1020,27 @@ const AdminUsersPage = () => {
                 {(deferredSearch ||
                   roleFilter !== "todos" ||
                   verificationFilter !== "todos") && (
-                  <div className="mb-6 rounded-xl border border-border-subtle bg-window p-4 sm:mb-8 sm:rounded-2xl sm:p-6">
+                  <div className="mb-6 rounded-card border border-border-subtle bg-window p-4 sm:mb-8 sm:rounded-card sm:p-6">
                     <p className="mb-2 text-xs font-semibold text-fg sm:mb-3 sm:text-sm">
                       FILTROS APLICADOS
                     </p>
                     <div className="flex flex-wrap justify-center gap-1 sm:gap-2">
                       {deferredSearch && (
-                        <span className="rounded-lg bg-accent-bg px-2 py-1 text-xs font-medium text-white shadow-md sm:rounded-xl sm:px-3 sm:py-2">
+                        <span className="rounded-control bg-accent-bg px-2 py-1 text-xs font-medium text-white sm:rounded-card sm:px-3 sm:py-2">
                           <span className="hidden sm:inline">Búsqueda: "</span>
                           {deferredSearch}
                           <span className="hidden sm:inline">"</span>
                         </span>
                       )}
                       {roleFilter !== "todos" && (
-                        <span className="rounded-lg bg-warning-bg px-2 py-1 text-xs font-medium text-white shadow-md sm:rounded-xl sm:px-3 sm:py-2">
+                        <span className="rounded-control bg-warning-bg px-2 py-1 text-xs font-medium text-white sm:rounded-card sm:px-3 sm:py-2">
                           <span className="hidden sm:inline">Rol: </span>
                           {roleFilter}
                         </span>
                       )}
                       {verificationFilter !== "todos" && (
                         <span
-                          className={`bg-gradient-to-r px-2 py-1 sm:px-3 sm:py-2 ${verificationFilter === "pendiente" ? "from-yellow-500 to-orange-600" : "from-green-500 to-emerald-600"} rounded-lg text-xs font-medium text-white shadow-md sm:rounded-xl`}
+                          className={`bg-gradient-to-r px-2 py-1 sm:px-3 sm:py-2 ${verificationFilter === "pendiente" ? "from-yellow-500 to-orange-600" : "from-green-500 to-emerald-600"} rounded-control text-xs font-medium text-white sm:rounded-card`}
                         >
                           <span className="hidden sm:inline">Estado: </span>
                           {verificationFilter === "pendiente"
@@ -1061,7 +1060,7 @@ const AdminUsersPage = () => {
                       setRoleFilter("todos");
                       setVerificationFilter("todos");
                     }}
-                    className="group transición-all duración-300 transform rounded-xl bg-window px-4 py-2.5 text-sm font-semibold text-fg shadow-md hover:-translate-y-1 hover:from-gray-200 hover:to-gray-300 hover:shadow-lg sm:rounded-2xl sm:px-6 sm:py-3 sm:text-base"
+                    className="group transición-all duración-300 transform rounded-card border border-border-subtle bg-window px-4 py-2.5 text-sm font-semibold text-fg hover:-translate-y-1 hover:from-gray-200 hover:to-gray-300 sm:rounded-card sm:px-6 sm:py-3 sm:text-base"
                   >
                     <span className="flex items-center justify-center gap-2">
                       <FiX className="transición-transform duración-200 h-4 w-4 group-hover:rotate-90" />
@@ -1074,7 +1073,7 @@ const AdminUsersPage = () => {
                     onClick={() => {
                       refresh(); // Actualizar lista sin notificaciones
                     }}
-                    className="group transición-all duración-300 transform rounded-xl bg-accent-bg px-4 py-2.5 text-sm font-semibold text-white shadow-lg hover:-translate-y-1 hover:from-blue-700 hover:to-indigo-800 hover:shadow-xl sm:rounded-2xl sm:px-6 sm:py-3 sm:text-base"
+                    className="group transición-all duración-300 transform rounded-card bg-accent-bg px-4 py-2.5 text-sm font-semibold text-white hover:-translate-y-1 hover:from-blue-700 hover:to-indigo-800 sm:rounded-card sm:px-6 sm:py-3 sm:text-base"
                   >
                     <span className="flex items-center justify-center gap-2">
                       <FiRefreshCw className="transición-transform duración-300 h-4 w-4 group-hover:rotate-180" />

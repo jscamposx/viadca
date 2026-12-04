@@ -154,7 +154,7 @@ const Carousel = () => {
   return (
     <section
       ref={containerRef}
-      className="flex min-h-screen w-full items-center justify-center bg-white px-6 py-16 font-sans md:px-12"
+      className="flex min-h-screen w-full items-center justify-center bg-card px-6 py-16 font-sans md:px-12"
     >
       <div className="mx-auto w-full max-w-375">
         <div className="mb-8 flex flex-col items-center justify-between gap-4 sm:mb-12 sm:flex-row sm:gap-0">
@@ -166,14 +166,14 @@ const Carousel = () => {
           <div className="hidden gap-4 sm:flex">
             <button
               onClick={() => scroll("left")}
-              className="z-10 flex h-12 w-12 items-center justify-center rounded-full border border-border-subtle bg-white text-fg shadow-sm transition-all hover:border-border-subtle hover:bg-divider focus:outline-none active:scale-95"
+              className="z-10 flex h-12 w-12 items-center justify-center rounded-full border border-border-subtle bg-card text-fg transition-all hover:border-border-subtle hover:bg-divider focus:outline-none active:scale-95"
               aria-label="Scroll left"
             >
               <ArrowLeft className="h-5 w-5" />
             </button>
             <button
               onClick={() => scroll("right")}
-              className="z-10 flex h-12 w-12 items-center justify-center rounded-full border border-border-subtle bg-white text-fg shadow-sm transition-all hover:border-border-subtle hover:bg-divider focus:outline-none active:scale-95"
+              className="z-10 flex h-12 w-12 items-center justify-center rounded-full border border-border-subtle bg-card text-fg transition-all hover:border-border-subtle hover:bg-divider focus:outline-none active:scale-95"
               aria-label="Scroll right"
             >
               <ArrowRight className="h-5 w-5" />
@@ -199,7 +199,7 @@ const Carousel = () => {
                 }}
                 className="route-card group w-[85vw] flex-none cursor-pointer snap-center sm:w-[320px]"
               >
-                <div className="relative mb-5 aspect-3/4 overflow-hidden rounded-3xl bg-divider shadow-sm transition-shadow duration-300 hover:shadow-xl">
+                <div className="relative mb-5 aspect-3/4 overflow-hidden rounded-card bg-divider transition-shadow duration-300">
                   <img
                     src={route.image}
                     alt={route.alt}

@@ -585,7 +585,7 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
   };
 
   return (
-    <div className="overflow-hidden rounded-lg bg-white shadow-sm">
+    <div className="overflow-hidden rounded-control bg-card">
       <div className="p-6">
         {!destination?.lat ? (
           <div className="py-12 text-center">
@@ -622,7 +622,7 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
           <>
             {/* Tabs de fuente */}
             <div className="mb-4">
-              <div className="inline-flex rounded-lg border border-border-subtle bg-window p-1">
+              <div className="inline-flex rounded-control border border-border-subtle bg-window p-1">
                 {[
                   { key: "google", label: "Google" },
                   { key: "custom", label: "Personalizados" },
@@ -635,9 +635,9 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
                       setSourceTab(tab.key);
                       setCurrentPage(0);
                     }}
-                    className={`rounded-md px-3 py-1.5 text-sm transition-colors ${
+                    className={`rounded-control px-3 py-1.5 text-sm transition-colors ${
                       sourceTab === tab.key
-                        ? "bg-white text-accent shadow-sm"
+                        ? "bg-card text-accent"
                         : "text-muted hover:text-fg"
                     }`}
                   >
@@ -681,7 +681,7 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
                   value={searchTerm}
                   onChange={handleSearchChange}
                   onKeyDown={(e) => e.key === "Enter" && e.preventDefault()}
-                  className="w-full rounded-lg border border-border-subtle bg-white py-3 pr-12 pl-12 text-fg placeholder-muted shadow-sm transition-all duration-200 focus:border-accent focus:ring-2 focus:ring-accent/30"
+                  className="w-full rounded-control border border-border-subtle bg-card py-3 pr-12 pl-12 text-fg placeholder-muted transition-all duration-200 focus:border-accent focus:ring-2 focus:ring-accent/30"
                 />
                 {searchTerm && (
                   <button
@@ -689,7 +689,7 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
                     onClick={clearSearch}
                     className="group absolute inset-y-0 right-0 flex items-center pr-4 text-muted transition-colors hover:text-muted"
                   >
-                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-divider transition-colors group-hover:bg-divider">
+                    <div className="flex h-8 w-8 items-center justify-center rounded-control bg-divider transition-colors group-hover:bg-divider">
                       <svg
                         className="h-4 w-4"
                         fill="none"
@@ -712,7 +712,7 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
             {/* Estados de carga y error mejorados */}
             <div className="mb-6">
               {loading ? (
-                <div className="rounded-lg border border-accent/25 bg-accent/10 p-8 text-center">
+                <div className="rounded-control border border-accent/25 bg-accent/10 p-8 text-center">
                   <div className="relative mb-4">
                     <div className="mx-auto h-12 w-12">
                       <div className="absolute inset-0 animate-ping rounded-full border-4 border-accent/25"></div>
@@ -727,9 +727,9 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
                   </p>
                 </div>
               ) : error && !isManualFormVisible ? (
-                <div className="rounded-lg border border-destructive/25 bg-destructive/10 p-6">
+                <div className="rounded-control border border-destructive/25 bg-destructive/10 p-6">
                   <div className="flex items-start gap-3">
-                    <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-destructive/10">
+                    <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-control bg-destructive/10">
                       <svg
                         className="h-5 w-5 text-destructive"
                         fill="none"
@@ -755,7 +755,7 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
                           destination?.lat &&
                           fetchHotels(destination.lat, destination.lng)
                         }
-                        className="inline-flex items-center gap-2 rounded-md bg-destructive-bg px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-destructive-bg"
+                        className="inline-flex items-center gap-2 rounded-control bg-destructive-bg px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-destructive-bg"
                       >
                         <svg
                           className="h-4 w-4"
@@ -829,10 +829,10 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
                         <div
                           key={hotel.id}
                           onClick={() => handleSelectHotel(hotel)}
-                          className={`group relative transform cursor-pointer overflow-hidden rounded-lg bg-white transition-all duration-200 hover:-translate-y-1 hover:shadow-lg ${
+                          className={`group relative transform cursor-pointer overflow-hidden rounded-control bg-card transition-all duration-200 hover:-translate-y-1 ${
                             isSelected
-                              ? "border-2 border-success bg-success/10 shadow-xl ring-4 ring-success/30"
-                              : "border border-border-subtle shadow-sm hover:border-accent/25"
+                              ? "border-2 border-success bg-success/10 ring-4 ring-success/30"
+                              : "border border-border-subtle hover:border-accent/25"
                           }`}
                         >
                           {/* Imagen del hotel */}
@@ -847,7 +847,7 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
                               {/* Badge de tipo de hotel */}
                               <div className="absolute top-3 left-3">
                                 {hotel.isCustom ? (
-                                  <span className="flex items-center gap-1 rounded-full bg-accent-bg px-2 py-1 text-xs font-medium text-white shadow-sm">
+                                  <span className="flex items-center gap-1 rounded-full bg-accent-bg px-2 py-1 text-xs font-medium text-white">
                                     <svg
                                       className="h-3 w-3"
                                       fill="none"
@@ -864,7 +864,7 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
                                     Personalizado
                                   </span>
                                 ) : (
-                                  <span className="flex items-center gap-1 rounded-full bg-success-bg px-2 py-1 text-xs font-medium text-white shadow-sm">
+                                  <span className="flex items-center gap-1 rounded-full bg-success-bg px-2 py-1 text-xs font-medium text-white">
                                     <svg
                                       className="h-3 w-3"
                                       fill="none"
@@ -891,7 +891,7 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
 
                               {/* Badge de selección */}
                               {isSelected && (
-                                <div className="absolute top-3 right-3 flex items-center gap-1 rounded-full bg-success-bg px-2 py-1 text-xs font-medium text-white shadow-sm">
+                                <div className="absolute top-3 right-3 flex items-center gap-1 rounded-full bg-success-bg px-2 py-1 text-xs font-medium text-white">
                                   <svg
                                     className="h-3 w-3"
                                     fill="none"
@@ -911,7 +911,7 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
 
                               {/* Badge de fotos */}
                               {!hotel.isCustom && hotel.totalPhotos > 1 && (
-                                <div className="absolute bottom-3 left-3 flex items-center gap-1 rounded bg-black/70 px-2 py-1 text-xs text-white shadow-sm">
+                                <div className="absolute bottom-3 left-3 flex items-center gap-1 rounded-control bg-black/70 px-2 py-1 text-xs text-white">
                                   <svg
                                     className="h-3 w-3"
                                     fill="none"
@@ -931,7 +931,7 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
 
                               {/* Indicador de calidad */}
                               {hotel.estrellas >= 4.5 && (
-                                <div className="absolute right-3 bottom-3 flex items-center gap-1 rounded bg-warning-bg px-2 py-1 text-xs text-white shadow-sm">
+                                <div className="absolute right-3 bottom-3 flex items-center gap-1 rounded-control bg-warning-bg px-2 py-1 text-xs text-white">
                                   <svg
                                     className="h-3 w-3"
                                     fill="currentColor"
@@ -945,7 +945,7 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
                             </div>
                           ) : (
                             <div className="flex h-48 flex-col items-center justify-center bg-divider">
-                              <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-lg bg-divider">
+                              <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-control bg-divider">
                                 <svg
                                   className="h-6 w-6 text-muted"
                                   fill="none"
@@ -1015,15 +1015,15 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
 
                               {/* Indicador de calidad */}
                               {hotel.estrellas >= 4.5 ? (
-                                <div className="rounded bg-warning/10 px-2 py-1 text-xs font-medium text-warning">
+                                <div className="rounded-control bg-warning/10 px-2 py-1 text-xs font-medium text-warning">
                                   Excelente
                                 </div>
                               ) : hotel.estrellas >= 4.0 ? (
-                                <div className="rounded bg-success/10 px-2 py-1 text-xs font-medium text-success">
+                                <div className="rounded-control bg-success/10 px-2 py-1 text-xs font-medium text-success">
                                   Muy bueno
                                 </div>
                               ) : hotel.estrellas >= 3.0 ? (
-                                <div className="rounded bg-accent/10 px-2 py-1 text-xs font-medium text-accent">
+                                <div className="rounded-control bg-accent/10 px-2 py-1 text-xs font-medium text-accent">
                                   Bueno
                                 </div>
                               ) : null}
@@ -1032,7 +1032,7 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
                             {/* Botón de selección */}
                             <button
                               type="button"
-                              className={`flex w-full items-center justify-center gap-2 rounded-md px-3 py-2 font-medium text-white transition-all duration-200 ${
+                              className={`flex w-full items-center justify-center gap-2 rounded-control px-3 py-2 font-medium text-white transition-all duration-200 ${
                                 isSelected
                                   ? "bg-success-bg hover:bg-success-bg"
                                   : "bg-accent-bg hover:bg-accent-bg"
@@ -1097,10 +1097,10 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
                         type="button"
                         onClick={prevPage}
                         disabled={currentPage === 0}
-                        className={`flex items-center gap-2 rounded-lg px-4 py-2.5 transition-all ${
+                        className={`flex items-center gap-2 rounded-control px-4 py-2.5 transition-all ${
                           currentPage === 0
                             ? "cursor-not-allowed bg-divider text-muted"
-                            : "bg-accent-bg text-white shadow-md hover:bg-accent-bg"
+                            : "bg-accent-bg text-white hover:bg-accent-bg"
                         }`}
                       >
                         <svg
@@ -1124,9 +1124,9 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
                             type="button"
                             key={index}
                             onClick={() => setCurrentPage(index)}
-                            className={`flex h-9 w-9 items-center justify-center rounded-lg transition-all ${
+                            className={`flex h-9 w-9 items-center justify-center rounded-control transition-all ${
                               currentPage === index
-                                ? "bg-accent-bg text-white shadow-md"
+                                ? "bg-accent-bg text-white"
                                 : "bg-divider text-fg hover:bg-divider"
                             }`}
                           >
@@ -1139,10 +1139,10 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
                         type="button"
                         onClick={nextPage}
                         disabled={currentPage === totalPages - 1}
-                        className={`flex items-center gap-2 rounded-lg px-4 py-2.5 transition-all ${
+                        className={`flex items-center gap-2 rounded-control px-4 py-2.5 transition-all ${
                           currentPage === totalPages - 1
                             ? "cursor-not-allowed bg-divider text-muted"
-                            : "bg-accent-bg text-white shadow-md hover:bg-accent-bg"
+                            : "bg-accent-bg text-white hover:bg-accent-bg"
                         }`}
                       >
                         Siguiente
@@ -1163,10 +1163,10 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
                   )}
                 </div>
               ) : (
-                <div className="rounded-lg border border-border-subtle bg-window py-8 text-center">
+                <div className="rounded-control border border-border-subtle bg-window py-8 text-center">
                   {searchTerm ? (
                     <>
-                      <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-lg bg-accent/10">
+                      <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-control bg-accent/10">
                         <svg
                           className="h-6 w-6 text-accent"
                           fill="none"
@@ -1190,14 +1190,14 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
                       <button
                         type="button"
                         onClick={clearSearch}
-                        className="inline-flex items-center rounded-md border border-border-subtle bg-white px-3 py-2 text-sm font-medium text-fg shadow-sm hover:bg-window"
+                        className="inline-flex items-center rounded-control border border-border-subtle bg-card px-3 py-2 text-sm font-medium text-fg hover:bg-window"
                       >
                         Limpiar búsqueda
                       </button>
                     </>
                   ) : (
                     <>
-                      <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-lg bg-accent/10">
+                      <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-control bg-accent/10">
                         <svg
                           className="h-6 w-6 text-accent"
                           fill="none"
@@ -1231,7 +1231,7 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
                   <button
                     type="button"
                     onClick={handleShowManualForm}
-                    className="inline-flex items-center rounded-md border border-transparent bg-accent-bg px-4 py-2 text-sm font-medium text-white shadow-sm transition-all duration-200 hover:bg-accent-bg"
+                    className="inline-flex items-center rounded-control border border-transparent bg-accent-bg px-4 py-2 text-sm font-medium text-white transition-all duration-200 hover:bg-accent-bg"
                   >
                     <svg
                       className="mr-2 -ml-1 h-4 w-4"
@@ -1253,7 +1253,7 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
                   </p>
                 </div>
               ) : (
-                <div className="rounded-lg border border-accent/25 bg-accent/10 p-4">
+                <div className="rounded-control border border-accent/25 bg-accent/10 p-4">
                   <div className="mb-4 flex items-center justify-between">
                     <h4 className="text-lg font-semibold text-fg">
                       Agregar hotel manualmente
@@ -1281,7 +1281,7 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
                   </div>
 
                   {error && isManualFormVisible && (
-                    <div className="mb-5 flex items-start rounded-lg border-l-4 border-destructive bg-destructive/10 p-4">
+                    <div className="mb-5 flex items-start rounded-control border-l-4 border-destructive bg-destructive/10 p-4">
                       <svg
                         className="mt-0.5 mr-2 h-5 w-5 text-destructive"
                         fill="none"
@@ -1310,7 +1310,7 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
                         placeholder="Ej. Hotel Paradise"
                         value={customHotel.nombre}
                         onChange={handleCustomHotelChange}
-                        className="w-full rounded-lg border border-border-subtle p-3 shadow-sm transition duration-200 focus:border-accent focus:ring-2 focus:ring-accent/30"
+                        className="w-full rounded-control border border-border-subtle p-3 transition duration-200 focus:border-accent focus:ring-2 focus:ring-accent/30"
                       />
                     </div>
                     <div>
@@ -1329,7 +1329,7 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
                           interactive
                           size="md"
                         />
-                        <span className="rounded-full border border-border-subtle bg-white px-3 py-1 text-sm font-medium text-muted">
+                        <span className="rounded-full border border-border-subtle bg-card px-3 py-1 text-sm font-medium text-muted">
                           {customHotel.estrellas} estrellas
                         </span>
                       </div>
@@ -1339,7 +1339,7 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
                         Imágenes del Hotel
                       </label>
                       <div className="flex w-full items-center justify-center">
-                        <label className="flex h-32 w-full cursor-pointer flex-col rounded-lg border-2 border-dashed border-border-subtle transition-all duration-200 hover:border-accent/25 hover:bg-accent/10">
+                        <label className="flex h-32 w-full cursor-pointer flex-col rounded-control border-2 border-dashed border-border-subtle transition-all duration-200 hover:border-accent/25 hover:bg-accent/10">
                           <div className="flex flex-col items-center justify-center pt-7">
                             <svg
                               className="h-10 w-10 text-muted"
@@ -1373,7 +1373,7 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
                             <img
                               src={img.url}
                               alt={`preview ${index}`}
-                              className="h-24 w-24 rounded-lg object-cover shadow-sm transition-transform duration-200 group-hover:scale-105"
+                              className="h-24 w-24 rounded-control object-cover transition-transform duration-200 group-hover:scale-105"
                             />
                             <button
                               type="button"
@@ -1385,7 +1385,7 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
                                   ),
                                 }))
                               }
-                              className="absolute -top-2 -right-2 flex h-6 w-6 items-center justify-center rounded-full bg-destructive-bg text-xs text-white opacity-0 shadow-md transition-opacity duration-200 group-hover:opacity-100"
+                              className="absolute -top-2 -right-2 flex h-6 w-6 items-center justify-center rounded-full bg-destructive-bg text-xs text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100"
                             >
                               ×
                             </button>
@@ -1398,7 +1398,7 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
                     <button
                       type="button"
                       onClick={handleAddCustomHotel}
-                      className="inline-flex transform items-center rounded-xl border border-transparent bg-accent-bg px-6 py-3 text-base font-medium text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:from-blue-700 hover:to-blue-800 focus:ring-2 focus:ring-accent/30 focus:ring-offset-2 focus:outline-none"
+                      className="inline-flex transform items-center rounded-card border border-transparent bg-accent-bg px-6 py-3 text-base font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:from-blue-700 hover:to-blue-800 focus:ring-2 focus:ring-accent/30 focus:ring-offset-2 focus:outline-none"
                     >
                       <svg
                         className="mr-3 -ml-1 h-5 w-5"

@@ -230,7 +230,7 @@ const Hero = () => {
   const currentContent = contentData[activeTab];
 
   return (
-    <div className="w-full overflow-x-hidden bg-white pt-30">
+    <div className="w-full overflow-x-hidden bg-card pt-30">
       <section className="relative mx-auto flex w-full max-w-375 flex-col items-center justify-center px-6 pt-4 pb-12 md:pt-10 md:pb-20">
         <div className="`max-w-177 mb-4 flex w-full justify-center md:mb-0">
           <span className="block text-center text-[15px] font-bold tracking-wide text-fg uppercase md:text-[28px] md:-tracking-[0.14px]">
@@ -250,7 +250,7 @@ const Hero = () => {
                 "Hola, quiero cotizar mi viaje con Viadca. ¿Me ayudas con opciones?",
               )
             }
-            className="group inline-flex min-h-[46px] cursor-pointer items-center justify-center rounded-full border-2 border-black bg-white px-4 py-2 text-xs leading-tight font-semibold whitespace-nowrap text-black transition-colors duration-200 hover:bg-window sm:min-h-[48px] sm:px-5 sm:py-2.5 sm:text-sm md:px-6 md:py-3 md:text-base"
+            className="group inline-flex min-h-[46px] cursor-pointer items-center justify-center rounded-full border-2 border-fg bg-card px-4 py-2 text-xs leading-tight font-semibold whitespace-nowrap text-fg transition-colors duration-200 hover:bg-window sm:min-h-[48px] sm:px-5 sm:py-2.5 sm:text-sm md:px-6 md:py-3 md:text-base"
           >
             <span className="block transition-transform duration-300 group-hover:scale-[0.952]">
               Consultar en WhatsApp
@@ -259,7 +259,7 @@ const Hero = () => {
           <a
             href={getPhoneHref()}
             onClick={onPhoneClick}
-            className="group inline-flex min-h-[46px] cursor-pointer items-center justify-center rounded-full border-2 border-black bg-black px-4 py-2 text-xs leading-tight font-semibold whitespace-nowrap text-white transition-colors duration-200 hover:bg-fg sm:min-h-[48px] sm:px-5 sm:py-2.5 sm:text-sm md:px-6 md:py-3 md:text-base"
+            className="group inline-flex min-h-[46px] cursor-pointer items-center justify-center rounded-full border-2 border-fg bg-fg px-4 py-2 text-xs leading-tight font-semibold whitespace-nowrap text-window transition-colors duration-200 hover:bg-fg sm:min-h-[48px] sm:px-5 sm:py-2.5 sm:text-sm md:px-6 md:py-3 md:text-base"
           >
             <span className="block transition-transform duration-300 group-hover:scale-[0.952]">
               Llamar ahora
@@ -270,11 +270,11 @@ const Hero = () => {
 
       <div
         ref={containerRef}
-        className="relative flex h-screen w-full flex-col items-stretch overflow-hidden bg-white lg:flex-row"
+        className="relative flex h-screen w-full flex-col items-stretch overflow-hidden bg-card lg:flex-row"
       >
         <div
           ref={leftContentRef}
-          className="relative z-30 order-2 flex flex-col justify-start overflow-hidden border-r border-border-subtle bg-white lg:order-1 lg:justify-center"
+          className="relative z-30 order-2 flex flex-col justify-start overflow-hidden border-r border-border-subtle bg-card lg:order-1 lg:justify-center"
         >
           <div
             ref={leftContentInnerRef}
@@ -286,10 +286,10 @@ const Hero = () => {
                 <button
                   key={key}
                   onClick={() => setActiveTab(key)}
-                  className={`inline-flex h-10 cursor-pointer items-center justify-center rounded-full border px-3 text-[11px] leading-none font-semibold whitespace-nowrap transition-all duration-200 hover:shadow-md sm:px-4 sm:text-sm ${
+                  className={`inline-flex h-10 cursor-pointer items-center justify-center rounded-full border px-3 text-[11px] leading-none font-semibold whitespace-nowrap transition-all duration-200 sm:px-4 sm:text-sm ${
                     activeTab === key
-                      ? "border-black bg-black text-white"
-                      : "border-border-subtle bg-white text-fg hover:border-border-subtle"
+                      ? "border-fg bg-fg text-white"
+                      : "border-border-subtle bg-card text-fg hover:border-border-subtle"
                   }`}
                 >
                   {contentData[key].label}
@@ -317,7 +317,7 @@ const Hero = () => {
                       key={index}
                       className="flex items-start text-base font-medium text-fg"
                     >
-                      <div className="mt-1 mr-3 shrink-0 rounded-full bg-black p-0.5">
+                      <div className="mt-1 mr-3 shrink-0 rounded-full bg-fg p-0.5">
                         <Check className="h-3 w-3 text-white" />
                       </div>
                       {item}
@@ -329,7 +329,7 @@ const Hero = () => {
               <div className="pt-2">
                 <a
                   href={ROUTES.packages}
-                  className="group inline-flex items-center text-base font-bold text-black transition-all hover:underline lg:text-lg"
+                  className="group inline-flex items-center text-base font-bold text-fg transition-all hover:underline lg:text-lg"
                 >
                   Ver paquetes
                   <ArrowUpRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 lg:h-5 lg:w-5" />
@@ -345,7 +345,7 @@ const Hero = () => {
         >
           <div
             ref={videoInnerRef}
-            className="relative h-full w-full overflow-hidden rounded-3xl bg-black shadow-2xl lg:h-[80vh] lg:w-[85%]"
+            className="relative h-full w-full overflow-hidden rounded-card bg-fg lg:h-[80vh] lg:w-[85%]"
           >
             <video
               key={activeTab}
@@ -373,7 +373,7 @@ const Hero = () => {
               ref={textRef}
               className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center p-4 text-center opacity-0"
             >
-              <h2 className="font-serif text-3xl leading-tight font-bold text-white drop-shadow-lg lg:text-6xl">
+              <h2 className="drop- font-serif text-3xl leading-tight font-bold text-white lg:text-6xl">
                 Planea tu siguiente viaje <br /> con Viadca.
               </h2>
             </div>

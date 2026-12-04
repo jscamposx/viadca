@@ -9,7 +9,7 @@ const ImagesSummary = ({ images = [] }) => {
   const urlImages = images.filter((img) => !img.isUploaded);
 
   return (
-    <div className="rounded-xl border border-border-subtle bg-window p-4">
+    <div className="rounded-card border border-border-subtle bg-window p-4">
       <div className="mb-3 flex items-center gap-2">
         <FiImage className="h-4 w-4 text-muted" />
         <h4 className="font-medium text-fg">
@@ -19,7 +19,7 @@ const ImagesSummary = ({ images = [] }) => {
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {uploadedImages.length > 0 && (
-          <div className="flex items-center gap-3 rounded-lg border border-success/25 bg-success/10 p-3">
+          <div className="flex items-center gap-3 rounded-control border border-success/25 bg-success/10 p-3">
             <div className="rounded-full bg-success/10 p-2">
               <FiUpload className="h-4 w-4 text-success" />
             </div>
@@ -37,7 +37,7 @@ const ImagesSummary = ({ images = [] }) => {
         )}
 
         {urlImages.length > 0 && (
-          <div className="flex items-center gap-3 rounded-lg border border-accent/25 bg-accent/10 p-3">
+          <div className="flex items-center gap-3 rounded-control border border-accent/25 bg-accent/10 p-3">
             <div className="rounded-full bg-accent/10 p-2">
               <FiLink className="h-4 w-4 text-accent" />
             </div>
@@ -55,7 +55,7 @@ const ImagesSummary = ({ images = [] }) => {
       </div>
 
       {images.length > 0 && (
-        <div className="mt-3 rounded-lg border border-border-subtle bg-white p-2">
+        <div className="mt-3 rounded-control border border-border-subtle bg-card p-2">
           <div className="flex items-center gap-2 text-xs text-muted">
             <FiInfo className="h-3 w-3" />
             <span>La primera imagen será la imagen principal del paquete</span>

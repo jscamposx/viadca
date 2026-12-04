@@ -86,9 +86,9 @@ const IndicatorCard = ({
   tone = "bg-white/80 border border-white/70",
 }) => (
   <div
-    className={`flex items-center gap-3 rounded-xl p-4 shadow-sm backdrop-blur-sm ${tone}`}
+    className={`flex items-center gap-3 rounded-card p-4 backdrop-blur-sm ${tone}`}
   >
-    <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/70 shadow-inner">
+    <div className="flex h-10 w-10 items-center justify-center rounded-control bg-white/70">
       <Icon className="h-5 w-5 text-muted" />
     </div>
     <div className="min-w-0">
@@ -103,7 +103,7 @@ const IndicatorCard = ({
 );
 
 const EmptyState = ({ message }) => (
-  <div className="rounded-lg border border-dashed border-border-subtle px-4 py-8 text-center text-sm text-muted">
+  <div className="rounded-control border border-dashed border-border-subtle px-4 py-8 text-center text-sm text-muted">
     {message}
   </div>
 );
@@ -138,7 +138,7 @@ const QueueStatusPanel = ({
   const isLoadingInitial = loading && !status;
 
   return (
-    <section className="glass-panel glass-border-gradient space-y-6 rounded-2xl border border-white/40 p-4 shadow-lg sm:p-6">
+    <section className="space-y-6 rounded-card border border-white/40 bg-card p-4 sm:p-6">
       <header className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1">
           <h2 className="flex items-center gap-2 text-lg font-semibold text-fg sm:text-xl">
@@ -153,7 +153,7 @@ const QueueStatusPanel = ({
         </div>
         <div className="flex items-center gap-2">
           {error && (
-            <span className="inline-flex items-center gap-1 rounded-lg border border-destructive/25 bg-destructive/10 px-3 py-1 text-xs text-destructive">
+            <span className="inline-flex items-center gap-1 rounded-control border border-destructive/25 bg-destructive/10 px-3 py-1 text-xs text-destructive">
               <FiAlertTriangle className="h-4 w-4" />
               Error (reintentando)
             </span>
@@ -162,7 +162,7 @@ const QueueStatusPanel = ({
             type="button"
             onClick={onRefresh}
             disabled={loading}
-            className="inline-flex items-center gap-2 rounded-xl border border-white/60 bg-white/70 px-4 py-2 text-sm font-semibold text-accent shadow-sm transition hover:bg-white/90 disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-card border border-white/60 bg-white/70 px-4 py-2 text-sm font-semibold text-accent transition hover:bg-white/90 disabled:opacity-60"
           >
             <FiRefreshCw
               className={`h-4 w-4 ${loading ? "animate-spin" : ""}`}
@@ -177,11 +177,11 @@ const QueueStatusPanel = ({
           {Array.from({ length: 4 }).map((_, idx) => (
             <div
               key={idx}
-              className="animate-pulse space-y-3 rounded-xl border border-border-subtle bg-white/60 p-4"
+              className="animate-pulse space-y-3 rounded-card border border-border-subtle bg-white/60 p-4"
             >
-              <div className="h-10 w-10 rounded-lg bg-divider" />
-              <div className="h-3 w-1/2 rounded bg-divider" />
-              <div className="h-4 w-1/3 rounded bg-divider" />
+              <div className="h-10 w-10 rounded-control bg-divider" />
+              <div className="h-3 w-1/2 rounded-control bg-divider" />
+              <div className="h-4 w-1/3 rounded-control bg-divider" />
             </div>
           ))}
         </div>
@@ -227,7 +227,7 @@ const QueueStatusPanel = ({
           {pendingSample.length === 0 ? (
             <EmptyState message="No hay tareas en espera actualmente." />
           ) : (
-            <div className="overflow-hidden rounded-xl border border-border-subtle bg-white/70">
+            <div className="overflow-hidden rounded-card border border-border-subtle bg-white/70">
               <table className="min-w-full divide-y divide-divider text-sm">
                 <thead className="bg-window/80">
                   <tr className="text-left text-xs tracking-wide text-muted uppercase">
@@ -363,7 +363,7 @@ const QueueStatusPanel = ({
       </div>
 
       {error && (
-        <div className="flex items-start gap-2 rounded-xl border border-destructive/25 bg-destructive/10 px-4 py-3 text-sm text-destructive">
+        <div className="flex items-start gap-2 rounded-card border border-destructive/25 bg-destructive/10 px-4 py-3 text-sm text-destructive">
           <FiXCircle className="mt-0.5 h-5 w-5 flex-shrink-0" />
           <div>
             <p className="font-semibold">No se pudo actualizar la cola</p>

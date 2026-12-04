@@ -155,9 +155,9 @@ const LoginPage = () => {
 
             {/* Patrón geométrico */}
             <div className="absolute inset-0 opacity-20">
-              <div className="absolute top-10 left-10 h-16 w-16 rotate-45 rounded-lg border-2 border-white"></div>
-              <div className="absolute top-40 right-20 h-24 w-24 rotate-12 rounded-lg border-2 border-white"></div>
-              <div className="absolute bottom-20 left-1/3 h-20 w-20 rotate-30 rounded-lg border-2 border-white"></div>
+              <div className="absolute top-10 left-10 h-16 w-16 rotate-45 rounded-control border-2 border-white"></div>
+              <div className="absolute top-40 right-20 h-24 w-24 rotate-12 rounded-control border-2 border-white"></div>
+              <div className="absolute bottom-20 left-1/3 h-20 w-20 rotate-30 rounded-control border-2 border-white"></div>
             </div>
           </div>
 
@@ -216,7 +216,7 @@ const LoginPage = () => {
             </div>
 
             {/* Contenedor del formulario con altura adaptable */}
-            <div className="overflow-hidden rounded-2xl border border-border-subtle bg-white shadow-xl">
+            <div className="overflow-hidden rounded-card border border-border-subtle bg-card">
               <div className="p-6 md:p-8">
                 {/* Título para escritorio */}
                 <div className="mb-8 hidden md:block">
@@ -233,7 +233,7 @@ const LoginPage = () => {
                   <div
                     role="alert"
                     aria-live="polite"
-                    className={`animate-fade-in mb-6 flex items-start gap-3 rounded-xl p-4 ${
+                    className={`animate-fade-in mb-6 flex items-start gap-3 rounded-card p-4 ${
                       isSuccessMessage
                         ? "border border-success/25 bg-success/10 text-success"
                         : "border border-destructive/25 bg-destructive/10 text-destructive"
@@ -269,7 +269,7 @@ const LoginPage = () => {
                         name="usuario"
                         value={formData.usuario}
                         onChange={handleInputChange}
-                        className={`w-full rounded-xl border py-3.5 pr-4 pl-11 transition-all duration-300 focus:border-accent focus:ring-2 focus:ring-accent/30 ${
+                        className={`w-full rounded-card border py-3.5 pr-4 pl-11 transition-all duration-300 focus:border-accent focus:ring-2 focus:ring-accent/30 ${
                           errors.usuario
                             ? "border-destructive/25 bg-destructive/10"
                             : "border-border-subtle hover:border-border-subtle"
@@ -311,7 +311,7 @@ const LoginPage = () => {
                         name="contrasena"
                         value={formData.contrasena}
                         onChange={handleInputChange}
-                        className={`w-full rounded-xl border py-3.5 pr-11 pl-11 transition-all duration-300 focus:border-accent focus:ring-2 focus:ring-accent/30 ${
+                        className={`w-full rounded-card border py-3.5 pr-11 pl-11 transition-all duration-300 focus:border-accent focus:ring-2 focus:ring-accent/30 ${
                           errors.contrasena
                             ? "border-destructive/25 bg-destructive/10"
                             : "border-border-subtle hover:border-border-subtle"
@@ -359,7 +359,7 @@ const LoginPage = () => {
                         id="remember-me"
                         name="remember-me"
                         type="checkbox"
-                        className="h-4 w-4 rounded border-border-subtle text-accent focus:ring-accent/30"
+                        className="h-4 w-4 rounded-control border-border-subtle text-accent focus:ring-accent/30"
                       />
                       <label
                         htmlFor="remember-me"
@@ -381,7 +381,7 @@ const LoginPage = () => {
                     type="submit"
                     disabled={isDisabled}
                     aria-busy={isLoading}
-                    className="group w-full transform rounded-xl bg-accent-bg px-6 py-3.5 font-medium text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:from-indigo-700 hover:to-purple-700 hover:shadow-lg disabled:transform-none disabled:cursor-not-allowed disabled:opacity-70"
+                    className="group w-full transform rounded-card bg-accent-bg px-6 py-3.5 font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:from-indigo-700 hover:to-purple-700 disabled:transform-none disabled:cursor-not-allowed disabled:opacity-70"
                   >
                     <div className="flex items-center justify-center gap-3">
                       {isLoading ? (
@@ -413,7 +413,7 @@ const LoginPage = () => {
                     <div className="w-full border-t border-border-subtle"></div>
                   </div>
                   <div className="relative flex justify-center text-sm">
-                    <span className="bg-white px-3 text-muted">
+                    <span className="bg-card px-3 text-muted">
                       ¿Eres nuevo?
                     </span>
                   </div>
@@ -423,7 +423,7 @@ const LoginPage = () => {
                 <div>
                   <Link
                     to={ROUTES.register}
-                    className="group block w-full rounded-xl border border-border-subtle bg-white px-6 py-3.5 text-center font-medium text-fg shadow-sm transition-all duration-300 hover:border-border-subtle hover:bg-window"
+                    className="group block w-full rounded-card border border-border-subtle bg-card px-6 py-3.5 text-center font-medium text-fg transition-all duration-300 hover:border-border-subtle hover:bg-window"
                   >
                     <div className="flex items-center justify-center gap-2">
                       <span>Crear nueva cuenta</span>

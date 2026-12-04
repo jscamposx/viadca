@@ -206,10 +206,10 @@ const AdminConfigPage = () => {
     <div className="min-h-screen bg-window p-4 sm:p-6 lg:p-8">
       <div className="mx-auto max-w-5xl">
         {/* Header */}
-        <div className="mb-6 rounded-xl border border-border-subtle bg-white p-4 shadow-lg sm:p-6">
+        <div className="mb-6 rounded-card border border-border-subtle bg-card p-4 sm:p-6">
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center sm:gap-4">
             <div className="flex items-center gap-3 sm:gap-4">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-bg text-white shadow-lg ring-1 ring-white/70 sm:h-12 sm:w-12">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-card bg-accent-bg text-white ring-1 ring-white/70 sm:h-12 sm:w-12">
                 <FiSettings className="h-5 w-5 flex-none sm:h-6 sm:w-6" />
               </div>
               <div className="min-w-0">
@@ -227,7 +227,7 @@ const AdminConfigPage = () => {
               <button
                 onClick={() => fetchData(true)}
                 disabled={loading || saving}
-                className="col-span-1 flex w-full items-center justify-center gap-2 rounded-lg bg-divider px-3 py-2.5 text-sm text-fg transition-colors hover:bg-divider disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto sm:px-4 sm:text-base"
+                className="col-span-1 flex w-full items-center justify-center gap-2 rounded-control bg-divider px-3 py-2.5 text-sm text-fg transition-colors hover:bg-divider disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto sm:px-4 sm:text-base"
               >
                 <FiRefreshCw
                   className={`h-4 w-4 ${loading ? "animate-spin" : ""}`}
@@ -237,7 +237,7 @@ const AdminConfigPage = () => {
               <button
                 onClick={handlePreview}
                 disabled={saving || loading}
-                className="col-span-1 flex w-full items-center justify-center gap-2 rounded-lg border border-accent/25 bg-white px-3 py-2.5 text-sm text-accent transition-colors hover:bg-accent/10 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto sm:px-4 sm:text-base"
+                className="col-span-1 flex w-full items-center justify-center gap-2 rounded-control border border-accent/25 bg-card px-3 py-2.5 text-sm text-accent transition-colors hover:bg-accent/10 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto sm:px-4 sm:text-base"
                 title="Abrir vista previa del footer en una nueva pestaña"
               >
                 <FiEye className="h-4 w-4" />
@@ -246,7 +246,7 @@ const AdminConfigPage = () => {
               <button
                 onClick={handleSave}
                 disabled={!dirty || saving || loading}
-                className="col-span-2 flex w-full items-center justify-center gap-2 rounded-lg bg-accent-bg px-3 py-2.5 text-sm text-white shadow-sm transition-all hover:from-blue-600 hover:to-indigo-700 disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto sm:px-4 sm:text-base"
+                className="col-span-2 flex w-full items-center justify-center gap-2 rounded-control bg-accent-bg px-3 py-2.5 text-sm text-white transition-all hover:from-blue-600 hover:to-indigo-700 disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto sm:px-4 sm:text-base"
               >
                 <FiSave
                   className={`h-4 w-4 ${saving ? "animate-pulse" : ""}`}
@@ -279,7 +279,7 @@ const AdminConfigPage = () => {
 
             {message.text && (
               <div
-                className={`flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium ${
+                className={`flex items-center gap-2 rounded-control px-3 py-2 text-sm font-medium ${
                   message.type === "error"
                     ? "bg-destructive/10 text-destructive"
                     : "bg-success/10 text-success"
@@ -299,7 +299,7 @@ const AdminConfigPage = () => {
         {/* Form Sections */}
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           {/* Sección de Contacto */}
-          <div className="overflow-hidden rounded-xl border border-border-subtle bg-white shadow-lg">
+          <div className="overflow-hidden rounded-card border border-border-subtle bg-card">
             <div className="border-b border-border-subtle bg-accent/10 px-6 py-4">
               <h2 className="flex items-center gap-2 text-lg font-semibold text-fg">
                 <FiPhone className="text-accent" />
@@ -332,7 +332,7 @@ const AdminConfigPage = () => {
                         onChange={(e) => handleChange(key, e.target.value)}
                         placeholder={placeholder}
                         disabled={loading || saving}
-                        className="w-full rounded-lg border border-border-subtle bg-white py-3 pr-4 pl-10 transition-colors hover:bg-window focus:border-accent focus:ring-2 focus:ring-accent/30 disabled:cursor-not-allowed disabled:bg-divider"
+                        className="w-full rounded-control border border-border-subtle bg-card py-3 pr-4 pl-10 transition-colors hover:bg-window focus:border-accent focus:ring-2 focus:ring-accent/30 disabled:cursor-not-allowed disabled:bg-divider"
                       />
                     </div>
                   </div>
@@ -342,7 +342,7 @@ const AdminConfigPage = () => {
           </div>
 
           {/* Sección de Redes Sociales */}
-          <div className="overflow-hidden rounded-xl border border-border-subtle bg-white shadow-lg">
+          <div className="overflow-hidden rounded-card border border-border-subtle bg-card">
             <div className="border-b border-border-subtle bg-accent/10 px-6 py-4">
               <h2 className="flex items-center gap-2 text-lg font-semibold text-fg">
                 <FiInstagram className="text-accent" />
@@ -375,7 +375,7 @@ const AdminConfigPage = () => {
                         onChange={(e) => handleChange(key, e.target.value)}
                         placeholder={placeholder}
                         disabled={loading || saving}
-                        className="w-full rounded-lg border border-border-subtle bg-white py-3 pr-4 pl-10 transition-colors hover:bg-window focus:border-accent focus:ring-2 focus:ring-accent/30 disabled:cursor-not-allowed disabled:bg-divider"
+                        className="w-full rounded-control border border-border-subtle bg-card py-3 pr-4 pl-10 transition-colors hover:bg-window focus:border-accent focus:ring-2 focus:ring-accent/30 disabled:cursor-not-allowed disabled:bg-divider"
                       />
                     </div>
                   </div>
@@ -386,7 +386,7 @@ const AdminConfigPage = () => {
         </div>
 
         {/* Nota informativa */}
-        <div className="mt-6 flex items-start gap-3 rounded-xl border border-accent/25 bg-accent/10 p-4">
+        <div className="mt-6 flex items-start gap-3 rounded-card border border-accent/25 bg-accent/10 p-4">
           <div className="mt-1">
             <FiInfo className="h-5 w-5 text-accent" />
           </div>

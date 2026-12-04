@@ -113,7 +113,7 @@ const DestinationCard = React.memo(function DestinationCard({
 
   return (
     <article
-      className={`rounded-xl bg-white shadow-md ${compact ? "w-[250px] min-w-[250px] snap-start" : "shadow-lg"} group flex h-full transform-gpu flex-col overflow-hidden border border-border-subtle transition-all duration-500 md:hover:-translate-y-2 md:hover:scale-[1.02] md:hover:shadow-xl md:hover:shadow-blue-500/10`}
+      className={`rounded-card bg-card ${compact ? "w-[250px] min-w-[250px] snap-start" : ""} group flex h-full transform-gpu flex-col overflow-hidden border border-border-subtle transition-all duration-500 md:hover:-translate-y-2 md:hover:scale-[1.02]`}
     >
       <div className="relative overflow-hidden">
         <OptimizedImage
@@ -134,19 +134,19 @@ const DestinationCard = React.memo(function DestinationCard({
         <div className="absolute top-3 right-3 flex flex-col items-end gap-2">
           {badge ? (
             <span
-              className={`${badge.className} flex items-center gap-1 rounded-full border border-white/20 px-2.5 py-1 text-xs font-semibold shadow-lg backdrop-blur-sm`}
+              className={`${badge.className} flex items-center gap-1 rounded-full border border-white/20 px-2.5 py-1 text-xs font-semibold backdrop-blur-sm`}
             >
               {badge.icon}
               {badge.label}
             </span>
           ) : (
-            <span className="flex items-center gap-1 rounded-full border border-white/20 bg-success-bg px-2.5 py-1 text-xs font-semibold text-white shadow-lg backdrop-blur-sm">
+            <span className="flex items-center gap-1 rounded-full border border-white/20 bg-success-bg px-2.5 py-1 text-xs font-semibold text-white backdrop-blur-sm">
               Activo
             </span>
           )}
         </div>
         <div className="absolute bottom-2 left-2 translate-y-2 transform opacity-0 transition-all duration-500 md:group-hover:translate-y-0 md:group-hover:opacity-100">
-          <span className="flex items-center gap-1.5 rounded-lg border border-white/30 bg-white/90 px-2 py-1 text-[11px] font-medium text-fg shadow backdrop-blur-sm">
+          <span className="flex items-center gap-1.5 rounded-control border border-white/30 bg-white/90 px-2 py-1 text-[11px] font-medium text-fg shadow backdrop-blur-sm">
             <FiMapPin className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
             {destinoPrincipal}
           </span>
@@ -190,7 +190,7 @@ const DestinationCard = React.memo(function DestinationCard({
           </div>
           <Link
             to={url}
-            className="flex items-center gap-1 rounded text-xs font-medium text-accent transition-all group-hover:gap-1.5 hover:text-accent hover:underline focus-visible:ring-2 focus-visible:ring-accent/30 focus-visible:ring-offset-2 focus-visible:outline-none sm:text-sm"
+            className="flex items-center gap-1 rounded-control text-xs font-medium text-accent transition-all group-hover:gap-1.5 hover:text-accent hover:underline focus-visible:ring-2 focus-visible:ring-accent/30 focus-visible:ring-offset-2 focus-visible:outline-none sm:text-sm"
             aria-label={`Ver detalles de ${p?.titulo || "paquete"}`}
           >
             Ver más
@@ -204,7 +204,7 @@ const DestinationCard = React.memo(function DestinationCard({
 
 const DestinationCardSkeleton = ({ compact = false }) => (
   <article
-    className={`relative overflow-hidden rounded-xl border border-border-subtle bg-white ${compact ? "" : "shadow-md"} flex h-full flex-col motion-safe:animate-pulse ${compact ? "w-[250px] min-w-[250px] snap-start" : ""} skeleton-shimmer`}
+    className={`relative overflow-hidden rounded-card border border-border-subtle bg-card ${compact ? "" : ""} flex h-full flex-col motion-safe:animate-pulse ${compact ? "w-[250px] min-w-[250px] snap-start" : ""} skeleton-shimmer`}
     aria-hidden="true"
   >
     <div
@@ -212,13 +212,13 @@ const DestinationCardSkeleton = ({ compact = false }) => (
     />
     <div className="flex flex-1 flex-col p-4">
       <div className="mb-2 flex items-start justify-between">
-        <div className="h-4 w-32 rounded bg-divider" />
-        <div className="h-5 w-14 rounded bg-divider" />
+        <div className="h-4 w-32 rounded-control bg-divider" />
+        <div className="h-5 w-14 rounded-control bg-divider" />
       </div>
-      {!compact && <div className="mb-3 h-3 w-20 rounded bg-divider" />}
+      {!compact && <div className="mb-3 h-3 w-20 rounded-control bg-divider" />}
       <div className="mt-auto flex items-center justify-between">
-        <div className="h-3 w-24 rounded bg-divider" />
-        <div className="h-5 w-12 rounded bg-divider" />
+        <div className="h-3 w-24 rounded-control bg-divider" />
+        <div className="h-5 w-12 rounded-control bg-divider" />
       </div>
     </div>
   </article>
@@ -228,7 +228,7 @@ const MoreDestinationsCard = ({ compact = false }) => (
   <Link
     to={ROUTES.packages}
     aria-label="Ver todos los destinos"
-    className={`relative ${compact ? "flex w-[250px] min-w-[250px] snap-start" : "hidden lg:flex"} group border-accent/25/60 hover:border-accent/25/70 focus-visible:ring-accent/30/40 min-h-full flex-col items-center justify-center overflow-hidden rounded-2xl border bg-white/60 p-6 text-center shadow-[0_4px_18px_-4px_rgba(37,99,235,0.15)] backdrop-blur-sm transition-all duration-500 hover:shadow-[0_10px_32px_-6px_rgba(37,99,235,0.35)] focus-visible:ring-4 focus-visible:outline-none lg:p-8`}
+    className={`relative ${compact ? "flex w-[250px] min-w-[250px] snap-start" : "hidden lg:flex"} group border-accent/25/60 hover:border-accent/25/70 focus-visible:ring-accent/30/40 min-h-full flex-col items-center justify-center overflow-hidden rounded-card border bg-white/60 p-6 text-center backdrop-blur-sm transition-all duration-500 focus-visible:ring-4 focus-visible:outline-none lg:p-8`}
   >
     <div className="absolute inset-0 bg-accent/10 opacity-80 transition-opacity group-hover:opacity-90"></div>
     <div className="ring-accent/30/60 relative mb-4 rounded-full bg-accent/10 p-4 ring-1 transition-all duration-500 group-hover:from-blue-200 group-hover:to-indigo-200 lg:mb-6 lg:p-5">
@@ -240,7 +240,7 @@ const MoreDestinationsCard = ({ compact = false }) => (
     <p className="relative mb-4 max-w-[200px] text-xs leading-relaxed text-muted lg:mb-6 lg:max-w-[240px] lg:text-sm">
       Descubre experiencias únicas ahora.
     </p>
-    <span className="relative inline-flex items-center gap-2 rounded-xl bg-accent-bg px-4 py-2 text-xs font-semibold tracking-wide text-white shadow transition-all group-hover:from-blue-500 group-hover:to-indigo-500 hover:shadow-lg lg:px-5 lg:py-3 lg:text-sm">
+    <span className="relative inline-flex items-center gap-2 rounded-card bg-accent-bg px-4 py-2 text-xs font-semibold tracking-wide text-white shadow transition-all group-hover:from-blue-500 group-hover:to-indigo-500 lg:px-5 lg:py-3 lg:text-sm">
       Ver todos
       <FiArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
     </span>
@@ -333,7 +333,7 @@ export default function RecommendedPackages({ currentCodigoUrl, currentId }) {
         {error && (
           <div
             role="alert"
-            className="mb-8 rounded-xl border border-destructive/25 bg-destructive/10 p-4 text-center text-destructive"
+            className="mb-8 rounded-card border border-destructive/25 bg-destructive/10 p-4 text-center text-destructive"
           >
             {error}
           </div>
@@ -395,7 +395,7 @@ export default function RecommendedPackages({ currentCodigoUrl, currentId }) {
             <div className="mt-8 text-center">
               <Link
                 to={ROUTES.packages}
-                className="focus-visible:ring-accent/30/40 inline-flex items-center gap-2 rounded-xl bg-accent-bg px-6 py-3 text-sm font-semibold text-white shadow-md transition-all hover:shadow-lg focus-visible:ring-4 focus-visible:outline-none active:scale-[.98]"
+                className="focus-visible:ring-accent/30/40 inline-flex items-center gap-2 rounded-card bg-accent-bg px-6 py-3 text-sm font-semibold text-white transition-all focus-visible:ring-4 focus-visible:outline-none active:scale-[.98]"
                 aria-label="Ver todos los destinos disponibles"
               >
                 Ver todos los destinos <FiArrowRight className="h-4 w-4" />

@@ -60,7 +60,7 @@ const ConfirmDialog = ({
       onClick={handleBackdropClick}
     >
       <div
-        className={`rounded-2xl border bg-white shadow-2xl ${currentStyle.border} mx-4 w-full max-w-md scale-100 transform opacity-100 transition-all duration-300`}
+        className={`rounded-card border bg-card shadow-dialog ${currentStyle.border} mx-4 w-full max-w-md transition-all duration-300`}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
@@ -73,7 +73,7 @@ const ConfirmDialog = ({
           </div>
           <button
             onClick={onClose}
-            className="rounded-lg p-2 text-muted transition-all duration-200 hover:bg-divider hover:text-muted"
+            className="rounded-control p-2 text-muted transition-all duration-200 hover:bg-divider hover:text-muted"
             aria-label="Cerrar"
           >
             <FiX className="h-5 w-5" />
@@ -99,13 +99,13 @@ const ConfirmDialog = ({
         <div className="flex items-center justify-end gap-3 border-t border-border-subtle bg-window/50 p-6">
           <button
             onClick={onClose}
-            className="rounded-lg border border-border-subtle bg-white px-4 py-2.5 text-sm font-medium text-fg transition-all duration-200 hover:bg-window hover:text-fg focus:ring-2 focus:ring-border-subtle focus:ring-offset-2 focus:outline-none"
+            className="rounded-control border border-border-subtle bg-card px-4 py-2.5 text-sm font-medium text-fg transition-all duration-200 hover:bg-window hover:text-fg focus:ring-2 focus:ring-border-subtle focus:ring-offset-2 focus:outline-none"
           >
             {cancelText}
           </button>
           <button
             onClick={handleConfirm}
-            className={`rounded-lg px-4 py-2.5 text-sm font-medium text-white transition-all duration-200 focus:ring-2 focus:ring-offset-2 focus:outline-none ${currentStyle.confirmBtn}`}
+            className={`rounded-control px-4 py-2.5 text-sm font-medium text-white transition-all duration-200 focus:ring-2 focus:ring-offset-2 focus:outline-none ${currentStyle.confirmBtn}`}
           >
             {confirmText}
           </button>

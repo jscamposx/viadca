@@ -224,7 +224,7 @@ const CloudinaryImageUploader = ({
         onDrop={handleDrop}
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
-        className={`relative cursor-pointer rounded-2xl border-2 border-dashed p-6 text-center transition-all duration-300 sm:p-8 ${
+        className={`relative cursor-pointer rounded-card border-2 border-dashed p-6 text-center transition-all duration-300 sm:p-8 ${
           isDragging
             ? "scale-105 border-accent/25 bg-accent/10"
             : "border-border-subtle bg-window hover:border-accent/25 hover:bg-accent/10"
@@ -271,7 +271,7 @@ const CloudinaryImageUploader = ({
 
       {/* Errores */}
       {errors.length > 0 && (
-        <div className="mt-4 rounded-xl border border-destructive/25 bg-destructive/10 p-4">
+        <div className="mt-4 rounded-card border border-destructive/25 bg-destructive/10 p-4">
           <div className="flex items-start justify-between">
             <div className="flex">
               <FiAlertCircle className="mt-0.5 mr-3 h-5 w-5 flex-shrink-0 text-destructive" />
@@ -316,7 +316,7 @@ const CloudinaryImageUploader = ({
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">
             {uploadedFiles.map((upload, index) => (
               <div key={index} className="group relative">
-                <div className="relative overflow-hidden rounded-lg bg-divider">
+                <div className="relative overflow-hidden rounded-control bg-divider">
                   <OptimizedImage
                     src={upload.result.url}
                     alt={`Imagen subida ${index + 1}`}
@@ -326,7 +326,7 @@ const CloudinaryImageUploader = ({
                   />
 
                   {/* Overlay con acciones */}
-                  <div className="bg-opacity-0 group-hover:bg-opacity-50 absolute inset-0 flex items-center justify-center bg-black transition-all duration-300">
+                  <div className="bg-opacity-0 group-hover:bg-opacity-50 absolute inset-0 flex items-center justify-center bg-fg transition-all duration-300">
                     <div className="space-x-2 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                       <button
                         onClick={() => removeUploadedFile(index)}

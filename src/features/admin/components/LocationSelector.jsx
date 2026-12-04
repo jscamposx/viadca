@@ -369,10 +369,10 @@ const LocationSelector = ({
         <button
           type="button"
           onClick={() => setSelectionMode("origen")}
-          className={`flex items-center justify-center gap-2 rounded-xl px-2 py-3 text-sm font-medium transition-all sm:px-4 sm:py-4 sm:text-base ${
+          className={`flex items-center justify-center gap-2 rounded-card px-2 py-3 text-sm font-medium transition-all sm:px-4 sm:py-4 sm:text-base ${
             selectionMode === "origen"
-              ? "border-2 border-accent/25 bg-accent/10 text-accent shadow-sm"
-              : "border-2 border-border-subtle bg-white text-muted hover:border-border-subtle hover:bg-window"
+              ? "border-2 border-accent/25 bg-accent/10 text-accent"
+              : "border-2 border-border-subtle bg-card text-muted hover:border-border-subtle hover:bg-window"
           }`}
         >
           <FiMapPin className="h-4 w-4 sm:h-5 sm:w-5" />
@@ -383,10 +383,10 @@ const LocationSelector = ({
         <button
           type="button"
           onClick={() => setSelectionMode("destino")}
-          className={`flex items-center justify-center gap-2 rounded-xl px-2 py-3 text-sm font-medium transition-all sm:px-4 sm:py-4 sm:text-base ${
+          className={`flex items-center justify-center gap-2 rounded-card px-2 py-3 text-sm font-medium transition-all sm:px-4 sm:py-4 sm:text-base ${
             selectionMode === "destino"
-              ? "border-2 border-success/25 bg-success/10 text-success shadow-sm"
-              : "border-2 border-border-subtle bg-white text-muted hover:border-border-subtle hover:bg-window"
+              ? "border-2 border-success/25 bg-success/10 text-success"
+              : "border-2 border-border-subtle bg-card text-muted hover:border-border-subtle hover:bg-window"
           }`}
         >
           <FiTarget className="h-4 w-4 sm:h-5 sm:w-5" />
@@ -398,10 +398,10 @@ const LocationSelector = ({
           <button
             type="button"
             onClick={() => setSelectionMode("nuevo_destino")}
-            className={`col-span-2 flex items-center justify-center gap-2 rounded-xl px-2 py-3 text-sm font-medium transition-all sm:col-span-1 sm:px-4 sm:py-4 sm:text-base ${
+            className={`col-span-2 flex items-center justify-center gap-2 rounded-card px-2 py-3 text-sm font-medium transition-all sm:col-span-1 sm:px-4 sm:py-4 sm:text-base ${
               selectionMode === "nuevo_destino"
-                ? "border-2 border-warning/25 bg-warning/10 text-warning shadow-sm"
-                : "border-2 border-border-subtle bg-white text-muted hover:border-border-subtle hover:bg-window"
+                ? "border-2 border-warning/25 bg-warning/10 text-warning"
+                : "border-2 border-border-subtle bg-card text-muted hover:border-border-subtle hover:bg-window"
             }`}
           >
             <FiPlus className="h-4 w-4 sm:h-5 sm:w-5" />
@@ -413,7 +413,7 @@ const LocationSelector = ({
 
       {message && (
         <div
-          className={`rounded-xl border p-3 text-sm sm:p-4 sm:text-base ${
+          className={`rounded-card border p-3 text-sm sm:p-4 sm:text-base ${
             message.type === "success"
               ? "border-success/25 bg-success/10 text-success"
               : "border-destructive/25 bg-destructive/10 text-destructive"
@@ -424,7 +424,7 @@ const LocationSelector = ({
       )}
 
       <div className="grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-2">
-        <div className="rounded-xl border border-accent/25 bg-accent/10 p-3 sm:p-4">
+        <div className="rounded-card border border-accent/25 bg-accent/10 p-3 sm:p-4">
           <div className="mb-1 flex items-center gap-2 sm:mb-2">
             <FiMapPin className="h-4 w-4 text-accent" />
             <span className="text-sm font-semibold text-accent sm:text-base">
@@ -436,7 +436,7 @@ const LocationSelector = ({
           </p>
         </div>
 
-        <div className="rounded-xl border border-success/25 bg-success/10 p-3 sm:p-4">
+        <div className="rounded-card border border-success/25 bg-success/10 p-3 sm:p-4">
           <div className="mb-1 flex items-center gap-2 sm:mb-2">
             <FiTarget className="h-4 w-4 text-success" />
             <span className="text-sm font-semibold text-success sm:text-base">
@@ -450,7 +450,7 @@ const LocationSelector = ({
       </div>
 
       {isAddingDestination && tempDestination && (
-        <div className="rounded-xl border border-warning/25 bg-warning/10 p-3 sm:p-4">
+        <div className="rounded-card border border-warning/25 bg-warning/10 p-3 sm:p-4">
           <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
             <div className="min-w-0 flex-1">
               <div className="mb-1 flex items-center gap-2 sm:mb-2">
@@ -467,7 +467,7 @@ const LocationSelector = ({
               <button
                 type="button"
                 onClick={handleConfirmNewDestination}
-                className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-success-bg px-3 py-2 text-xs font-medium text-white transition-colors hover:bg-success-bg sm:flex-initial sm:px-4 sm:text-sm"
+                className="flex flex-1 items-center justify-center gap-2 rounded-control bg-success-bg px-3 py-2 text-xs font-medium text-white transition-colors hover:bg-success-bg sm:flex-initial sm:px-4 sm:text-sm"
               >
                 <FiCheck className="h-3 w-3 sm:h-4 sm:w-4" />
                 Confirmar
@@ -475,7 +475,7 @@ const LocationSelector = ({
               <button
                 type="button"
                 onClick={handleCancelNewDestination}
-                className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-destructive-bg px-3 py-2 text-xs font-medium text-white transition-colors hover:bg-destructive-bg sm:flex-initial sm:px-4 sm:text-sm"
+                className="flex flex-1 items-center justify-center gap-2 rounded-control bg-destructive-bg px-3 py-2 text-xs font-medium text-white transition-colors hover:bg-destructive-bg sm:flex-initial sm:px-4 sm:text-sm"
               >
                 <FiX className="h-3 w-3 sm:h-4 sm:w-4" />
                 Cancelar
@@ -495,9 +495,9 @@ const LocationSelector = ({
             {additionalDestinations.map((dest, index) => (
               <div
                 key={index}
-                className={`flex items-center justify-between gap-2 rounded-xl border p-2 transition-all sm:p-3 ${
+                className={`flex items-center justify-between gap-2 rounded-card border p-2 transition-all sm:p-3 ${
                   editingDestinationIndex === index
-                    ? "border-accent/25 bg-accent/10 shadow-md"
+                    ? "border-accent/25 bg-accent/10"
                     : "border-warning/25 bg-warning/10"
                 }`}
               >
@@ -512,7 +512,7 @@ const LocationSelector = ({
                         setEditingDestinationIndex(null);
                         setSelectionMode("destino");
                       }}
-                      className="flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-accent transition-colors hover:bg-accent/10 hover:text-accent sm:text-sm"
+                      className="flex items-center gap-1 rounded-control px-2 py-1 text-xs font-medium text-accent transition-colors hover:bg-accent/10 hover:text-accent sm:text-sm"
                     >
                       <FiX className="h-3 w-3 sm:h-4 sm:w-4" />
                       Cancelar
@@ -526,7 +526,7 @@ const LocationSelector = ({
                         if (onSearchValueChange)
                           onSearchValueChange(dest?.name || "");
                       }}
-                      className="flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-accent transition-colors hover:bg-accent/10 hover:text-accent sm:text-sm"
+                      className="flex items-center gap-1 rounded-control px-2 py-1 text-xs font-medium text-accent transition-colors hover:bg-accent/10 hover:text-accent sm:text-sm"
                     >
                       <FiMapPin className="h-3 w-3 sm:h-4 sm:w-4" />
                       Editar
@@ -537,7 +537,7 @@ const LocationSelector = ({
                     onClick={() =>
                       onRemoveDestination && onRemoveDestination(index)
                     }
-                    className="flex flex-shrink-0 items-center gap-1 rounded-lg p-1.5 text-destructive transition-colors hover:bg-destructive/10 hover:text-destructive"
+                    className="flex flex-shrink-0 items-center gap-1 rounded-control p-1.5 text-destructive transition-colors hover:bg-destructive/10 hover:text-destructive"
                   >
                     <FiTrash2 className="h-3 w-3 sm:h-4 sm:w-4" />
                   </button>
@@ -552,7 +552,7 @@ const LocationSelector = ({
         <button
           type="button"
           onClick={handleAddNewDestination}
-          className="flex w-full items-center justify-center gap-2 rounded-xl border-2 border-dashed border-warning px-3 py-3 text-sm font-semibold text-warning transition-all hover:border-warning hover:bg-warning/10 sm:px-4 sm:py-4 sm:text-base"
+          className="flex w-full items-center justify-center gap-2 rounded-card border-2 border-dashed border-warning px-3 py-3 text-sm font-semibold text-warning transition-all hover:border-warning hover:bg-warning/10 sm:px-4 sm:py-4 sm:text-base"
         >
           <FiPlus className="h-4 w-4 sm:h-5 sm:w-5" />
           <span className="hidden sm:inline">Agregar destino adicional</span>
@@ -562,7 +562,7 @@ const LocationSelector = ({
 
       {/* Instrucciones para nuevo destino */}
       {isAddingDestination && !tempDestination && (
-        <div className="rounded-xl border border-warning/25 bg-warning/10 p-3 sm:p-4">
+        <div className="rounded-card border border-warning/25 bg-warning/10 p-3 sm:p-4">
           <div className="mb-2 flex items-center gap-2">
             <FiTarget className="h-4 w-4 text-warning sm:h-5 sm:w-5" />
             <span className="text-sm font-semibold text-warning sm:text-base">
@@ -583,7 +583,7 @@ const LocationSelector = ({
         </div>
       )}
 
-      <div className="relative h-[400px] w-full overflow-hidden rounded-xl border border-border-subtle shadow-lg sm:h-[500px]">
+      <div className="relative h-[400px] w-full overflow-hidden rounded-card border border-border-subtle sm:h-[500px]">
         <div className="absolute top-2 left-1/2 z-[1000] w-[95%] -translate-x-1/2 px-2 sm:top-4 sm:w-11/12 sm:px-0 md:w-3/4 lg:w-1/2">
           <LocationSearch
             onPlaceSelected={handlePlaceSelected}

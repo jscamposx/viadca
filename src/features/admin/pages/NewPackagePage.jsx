@@ -223,7 +223,7 @@ const NuevoPaquete = () => {
                 <button
                   type="button"
                   onClick={() => navigate(ROUTES.adminPackages)}
-                  className="flex-shrink-0 rounded-lg p-1.5 hover:bg-divider sm:p-2"
+                  className="flex-shrink-0 rounded-control p-1.5 hover:bg-divider sm:p-2"
                 >
                   <FiArrowLeft className="h-4 w-4 text-muted sm:h-5 sm:w-5" />
                 </button>
@@ -276,7 +276,7 @@ const NuevoPaquete = () => {
                     const meaningfulCount = meaningfulEntries.length;
                     if (meaningfulCount === 0) return null;
                     return (
-                      <div className="hidden items-center gap-2 rounded-lg border border-warning/25 bg-warning/10 px-3 py-2 lg:flex">
+                      <div className="hidden items-center gap-2 rounded-control border border-warning/25 bg-warning/10 px-3 py-2 lg:flex">
                         <div className="h-2 w-2 animate-pulse rounded-full bg-warning-bg" />
                         <span className="text-sm font-medium whitespace-nowrap text-warning">
                           {meaningfulCount} cambio
@@ -306,9 +306,9 @@ const NuevoPaquete = () => {
 
         <div className="mx-auto max-w-7xl px-3 py-4 sm:px-4 sm:py-6 lg:px-6 lg:py-8 xl:px-8">
           {validationErrors.length > 0 && (
-            <div className="mb-4 rounded-xl border border-destructive/25 bg-destructive/10 p-4 sm:mb-6">
+            <div className="mb-4 rounded-card border border-destructive/25 bg-destructive/10 p-4 sm:mb-6">
               <div className="flex items-start gap-3">
-                <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-destructive/10">
+                <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-control bg-destructive/10">
                   <svg
                     className="h-5 w-5 text-destructive"
                     fill="none"
@@ -337,7 +337,7 @@ const NuevoPaquete = () => {
                   <button
                     type="button"
                     onClick={() => setActiveSection("basicos")}
-                    className="rounded-md border border-destructive/25 bg-white px-3 py-1.5 text-sm text-destructive hover:bg-destructive/10"
+                    className="rounded-control border border-destructive/25 bg-card px-3 py-1.5 text-sm text-destructive hover:bg-destructive/10"
                   >
                     Ir a Básicos
                   </button>
@@ -349,7 +349,7 @@ const NuevoPaquete = () => {
             {/* Sidebar para desktop */}
             <div className="hidden xl:col-span-3 xl:block">
               <div className="sticky top-28">
-                <div className="rounded-2xl border border-border-subtle bg-white p-4 shadow-sm">
+                <div className="rounded-card border border-border-subtle bg-card p-4">
                   <h3 className="mb-4 font-semibold text-fg">Secciones</h3>
                   <div className="space-y-2">
                     {sections.map((section, index) => {
@@ -361,16 +361,16 @@ const NuevoPaquete = () => {
                           key={section.id}
                           type="button"
                           onClick={() => setActiveSection(section.id)}
-                          className={`flex w-full items-center gap-3 rounded-xl border p-3 text-left transition-all ${
+                          className={`flex w-full items-center gap-3 rounded-card border p-3 text-left transition-all ${
                             isActive
-                              ? "border-accent/25 bg-accent/10 text-accent shadow-sm"
+                              ? "border-accent/25 bg-accent/10 text-accent"
                               : isCompleted
                                 ? "border-success/25 bg-success/10 text-success hover:bg-success/10"
                                 : "border-transparent text-muted hover:bg-window"
                           }`}
                         >
                           <div
-                            className={`flex h-8 w-8 items-center justify-center rounded-lg ${
+                            className={`flex h-8 w-8 items-center justify-center rounded-control ${
                               isActive
                                 ? "bg-accent/10"
                                 : isCompleted
@@ -409,7 +409,7 @@ const NuevoPaquete = () => {
 
             {/* Navegación horizontal para móviles y tablets */}
             <div className="mb-4 xl:hidden">
-              <div className="rounded-2xl border border-border-subtle bg-white p-3 shadow-sm sm:p-4">
+              <div className="rounded-card border border-border-subtle bg-card p-3 sm:p-4">
                 <div className="mb-3 flex items-center justify-between">
                   <h3 className="text-sm font-semibold text-fg sm:text-base">
                     {currentSection?.label}
@@ -431,9 +431,9 @@ const NuevoPaquete = () => {
                           key={section.id}
                           type="button"
                           onClick={() => setActiveSection(section.id)}
-                          className={`flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg text-xs font-medium transition-all sm:h-9 sm:w-9 sm:text-sm ${
+                          className={`flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-control text-xs font-medium transition-all sm:h-9 sm:w-9 sm:text-sm ${
                             isActive
-                              ? "border-2 border-accent/25 bg-accent/10 text-accent shadow-sm"
+                              ? "border-2 border-accent/25 bg-accent/10 text-accent"
                               : isCompleted
                                 ? "border border-success/25 bg-success/10 text-success"
                                 : "border border-transparent bg-divider text-muted hover:bg-divider"
@@ -455,9 +455,9 @@ const NuevoPaquete = () => {
 
             <div className="xl:col-span-9">
               <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
-                <div className="rounded-xl border border-border-subtle bg-white p-4 shadow-sm sm:rounded-2xl sm:p-6 lg:p-8">
+                <div className="rounded-card border border-border-subtle bg-card p-4 sm:rounded-card sm:p-6 lg:p-8">
                   <div className="mb-4 flex items-center gap-3 sm:mb-6 sm:gap-4">
-                    <div className="flex-shrink-0 rounded-lg bg-accent/10 p-2 sm:rounded-xl sm:p-3">
+                    <div className="flex-shrink-0 rounded-control bg-accent/10 p-2 sm:rounded-card sm:p-3">
                       <span className="text-accent">
                         {sectionIcons[activeSection]}
                       </span>
@@ -534,7 +534,7 @@ const NuevoPaquete = () => {
                       <div className="space-y-6 sm:space-y-8">
                         {/* Header con icono */}
                         <div className="text-center">
-                          <div className="group mb-3 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-destructive-bg shadow-lg sm:mb-4 sm:h-16 sm:w-16 sm:rounded-2xl">
+                          <div className="group mb-3 inline-flex h-12 w-12 items-center justify-center rounded-card bg-destructive-bg sm:mb-4 sm:h-16 sm:w-16 sm:rounded-card">
                             <FiFileText className="h-6 w-6 text-white transition-transform duration-300 group-hover:scale-110 sm:h-8 sm:w-8" />
                           </div>
                           <h3 className="mb-2 text-xl font-bold text-fg sm:text-2xl">
@@ -545,7 +545,7 @@ const NuevoPaquete = () => {
                           </p>
                         </div>
 
-                        <div className="rounded-xl border border-border-subtle bg-gradient-to-br from-slate-50 to-white p-4 shadow-sm sm:rounded-2xl sm:p-6">
+                        <div className="rounded-card border border-border-subtle bg-gradient-to-br from-slate-50 to-white p-4 sm:rounded-card sm:p-6">
                           <label className="mb-3 block text-sm font-medium text-fg">
                             Descripción del itinerario
                           </label>
@@ -554,7 +554,7 @@ const NuevoPaquete = () => {
                             value={formData.itinerario_texto || ""}
                             onChange={handleFormChange}
                             rows="8"
-                            className="w-full resize-none rounded-lg border border-border-subtle px-3 py-2 text-sm focus:border-transparent focus:ring-2 focus:ring-destructive/30 sm:rounded-xl sm:px-4 sm:py-3 sm:text-base"
+                            className="w-full resize-none rounded-control border border-border-subtle px-3 py-2 text-sm focus:border-transparent focus:ring-2 focus:ring-destructive/30 sm:rounded-card sm:px-4 sm:py-3 sm:text-base"
                             placeholder="DÍA 1: Salida de CDMX...&#10;DÍA 2: Llegada a Madrid...&#10;&#10;Describe el plan día por día con todos los detalles importantes."
                           />
                         </div>
@@ -577,13 +577,13 @@ const NuevoPaquete = () => {
                   </div>
                 </div>
 
-                <div className="sticky bottom-4 z-[500] rounded-xl border border-border-subtle bg-white p-3 shadow-lg sm:bottom-6 sm:rounded-2xl sm:p-4">
+                <div className="sticky bottom-4 z-[500] rounded-card border border-border-subtle bg-card p-3 sm:bottom-6 sm:rounded-card sm:p-4">
                   <div className="flex items-center justify-between">
                     <button
                       type="button"
                       onClick={() => navigateToSection("prev")}
                       disabled={getCurrentSectionIndex() === 0}
-                      className={`flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium transition-all sm:gap-2 sm:rounded-xl sm:px-4 sm:py-2.5 sm:text-base ${
+                      className={`flex items-center gap-1 rounded-control px-3 py-2 text-sm font-medium transition-all sm:gap-2 sm:rounded-card sm:px-4 sm:py-2.5 sm:text-base ${
                         getCurrentSectionIndex() === 0
                           ? "cursor-not-allowed text-muted"
                           : "text-muted hover:bg-divider"
@@ -613,7 +613,7 @@ const NuevoPaquete = () => {
                         <button
                           type="button"
                           onClick={() => navigateToSection("next")}
-                          className="flex items-center gap-1 rounded-lg bg-accent-bg px-3 py-2 text-sm font-medium text-white transition-all hover:bg-accent-bg sm:gap-2 sm:rounded-xl sm:px-4 sm:py-2.5 sm:text-base"
+                          className="flex items-center gap-1 rounded-control bg-accent-bg px-3 py-2 text-sm font-medium text-white transition-all hover:bg-accent-bg sm:gap-2 sm:rounded-card sm:px-4 sm:py-2.5 sm:text-base"
                         >
                           <span className="hidden sm:inline">Siguiente</span>
                           <span className="sm:hidden">Sig.</span>
@@ -625,7 +625,7 @@ const NuevoPaquete = () => {
                         <button
                           type="submit"
                           disabled={isSubmitting}
-                          className={`relative flex items-center gap-2 rounded-lg bg-accent-bg px-4 py-2 text-sm font-semibold text-white shadow-md transition-all hover:bg-accent-bg hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-50 sm:gap-3 sm:px-8 sm:py-3 sm:text-base`}
+                          className={`relative flex items-center gap-2 rounded-control bg-accent-bg px-4 py-2 text-sm font-semibold text-white transition-all hover:bg-accent-bg disabled:cursor-not-allowed disabled:opacity-50 sm:gap-3 sm:px-8 sm:py-3 sm:text-base`}
                         >
                           {isSubmitting ? (
                             <>

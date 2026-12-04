@@ -72,7 +72,7 @@ const PackageForm = ({ formData, onFormChange }) => {
             name="titulo"
             value={formData.titulo || ""}
             onChange={onFormChange}
-            className="w-full rounded-md border border-border-subtle p-3 focus:ring-2 focus:ring-accent/30"
+            className="w-full rounded-control border border-border-subtle p-3 focus:ring-2 focus:ring-accent/30"
             placeholder="Ej. Maravillas de Kioto, Japón"
             required
           />
@@ -87,7 +87,7 @@ const PackageForm = ({ formData, onFormChange }) => {
             name="fecha_inicio"
             value={formData.fecha_inicio || ""}
             onChange={onFormChange}
-            className="w-full rounded-md border border-border-subtle p-3 focus:ring-2 focus:ring-accent/30"
+            className="w-full rounded-control border border-border-subtle p-3 focus:ring-2 focus:ring-accent/30"
             required
           />
         </div>
@@ -100,7 +100,7 @@ const PackageForm = ({ formData, onFormChange }) => {
             name="fecha_fin"
             value={formData.fecha_fin || ""}
             onChange={onFormChange}
-            className="w-full rounded-md border border-border-subtle p-3 focus:ring-2 focus:ring-accent/30"
+            className="w-full rounded-control border border-border-subtle p-3 focus:ring-2 focus:ring-accent/30"
             required
           />
         </div>
@@ -114,7 +114,7 @@ const PackageForm = ({ formData, onFormChange }) => {
             name="moneda"
             value={moneda}
             onChange={handleMonedaChange}
-            className="w-full rounded-md border border-border-subtle p-3 focus:ring-2 focus:ring-accent/30"
+            className="w-full rounded-control border border-border-subtle p-3 focus:ring-2 focus:ring-accent/30"
           >
             {MONEDAS.map((m) => (
               <option key={m} value={m}>
@@ -137,7 +137,7 @@ const PackageForm = ({ formData, onFormChange }) => {
               name="precio_total"
               value={formatNumber(formData.precio_total)}
               onChange={handleNumericChange}
-              className="w-full rounded-md border border-border-subtle p-3 pl-8 focus:ring-2 focus:ring-accent/30"
+              className="w-full rounded-control border border-border-subtle p-3 pl-8 focus:ring-2 focus:ring-accent/30"
               placeholder="Ej. 4,800"
               required
             />
@@ -156,7 +156,7 @@ const PackageForm = ({ formData, onFormChange }) => {
               name="anticipo"
               value={formatNumber(formData.anticipo)}
               onChange={handleNumericChange}
-              className="w-full rounded-md border border-border-subtle p-3 pl-8 focus:ring-2 focus:ring-accent/30"
+              className="w-full rounded-control border border-border-subtle p-3 pl-8 focus:ring-2 focus:ring-accent/30"
               placeholder="Ej. 1,000"
             />
           </div>
@@ -167,7 +167,7 @@ const PackageForm = ({ formData, onFormChange }) => {
               <button
                 type="button"
                 onClick={() => setShowDiscount(true)}
-                className="flex w-full items-center justify-center rounded-lg border border-dashed px-4 py-3 hover:border-accent hover:bg-accent/10"
+                className="flex w-full items-center justify-center rounded-control border border-dashed px-4 py-3 hover:border-accent hover:bg-accent/10"
               >
                 <FiTag className="mr-2" /> Agregar descuento
               </button>
@@ -186,7 +186,7 @@ const PackageForm = ({ formData, onFormChange }) => {
                   name="descuento"
                   value={formatNumber(formData.descuento)}
                   onChange={handleNumericChange}
-                  className="w-full rounded-md border border-border-subtle p-3 pl-8 focus:ring-2 focus:ring-accent/30"
+                  className="w-full rounded-control border border-border-subtle p-3 pl-8 focus:ring-2 focus:ring-accent/30"
                   placeholder="Ej. 300"
                 />
               </div>
@@ -210,7 +210,7 @@ const PackageForm = ({ formData, onFormChange }) => {
             value={formData.incluye || ""}
             onChange={onFormChange}
             rows="4"
-            className="w-full rounded-md border border-border-subtle p-3 focus:ring-2 focus:ring-accent/30"
+            className="w-full rounded-control border border-border-subtle p-3 focus:ring-2 focus:ring-accent/30"
             placeholder="Detalla qué incluye el paquete..."
           ></textarea>
         </div>
@@ -223,7 +223,7 @@ const PackageForm = ({ formData, onFormChange }) => {
             value={formData.no_incluye || ""}
             onChange={onFormChange}
             rows="4"
-            className="w-full rounded-md border border-border-subtle p-3 focus:ring-2 focus:ring-accent/30"
+            className="w-full rounded-control border border-border-subtle p-3 focus:ring-2 focus:ring-accent/30"
             placeholder="Detalla qué NO incluye el paquete..."
           ></textarea>
         </div>
@@ -236,7 +236,7 @@ const PackageForm = ({ formData, onFormChange }) => {
             value={formData.requisitos || ""}
             onChange={onFormChange}
             rows="3"
-            className="w-full rounded-md border border-border-subtle p-3 focus:ring-2 focus:ring-accent/30"
+            className="w-full rounded-control border border-border-subtle p-3 focus:ring-2 focus:ring-accent/30"
             placeholder="Pasaporte, visas, etc."
           ></textarea>
         </div>
@@ -253,7 +253,7 @@ const PackageForm = ({ formData, onFormChange }) => {
               {mayoristas.map((mayorista) => (
                 <label
                   key={mayorista.id}
-                  className="flex cursor-pointer items-center rounded-lg border border-border-subtle p-3 hover:bg-window"
+                  className="flex cursor-pointer items-center rounded-control border border-border-subtle p-3 hover:bg-window"
                 >
                   <input
                     type="checkbox"
@@ -269,7 +269,7 @@ const PackageForm = ({ formData, onFormChange }) => {
                       });
                       handleMayoristaChange(mayorista.id);
                     }}
-                    className="mr-3 h-4 w-4 rounded border-border-subtle text-accent focus:ring-accent/30"
+                    className="mr-3 h-4 w-4 rounded-control border-border-subtle text-accent focus:ring-accent/30"
                   />
                   <div className="flex-1">
                     <div className="font-medium text-fg">
@@ -285,7 +285,7 @@ const PackageForm = ({ formData, onFormChange }) => {
               ))}
             </div>
           ) : (
-            <div className="rounded-lg border border-border-subtle p-4 text-muted">
+            <div className="rounded-control border border-border-subtle p-4 text-muted">
               No hay mayoristas disponibles.
               <br />
               <small>Verifica que existan mayoristas en el sistema.</small>
@@ -304,7 +304,7 @@ const PackageForm = ({ formData, onFormChange }) => {
                   target: { name: "activo", value: e.target.checked },
                 })
               }
-              className="h-4 w-4 rounded border-border-subtle text-accent focus:ring-accent/30"
+              className="h-4 w-4 rounded-control border-border-subtle text-accent focus:ring-accent/30"
             />
             <span className="text-sm font-medium text-fg">
               Paquete activo (visible para los usuarios)
@@ -321,7 +321,7 @@ const PackageForm = ({ formData, onFormChange }) => {
             value={formData.notas || ""}
             onChange={onFormChange}
             rows="3"
-            className="w-full rounded-md border border-border-subtle p-3 focus:ring-2 focus:ring-accent/30"
+            className="w-full rounded-control border border-border-subtle p-3 focus:ring-2 focus:ring-accent/30"
             placeholder="Notas importantes para el viajero..."
           ></textarea>
         </div>

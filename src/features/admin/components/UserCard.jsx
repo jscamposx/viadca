@@ -120,7 +120,7 @@ const UserCard = ({
 
   return (
     <div>
-      <div className="group flex h-full transform flex-col overflow-visible rounded-2xl border border-border-subtle bg-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl sm:rounded-3xl">
+      <div className="group flex h-full transform flex-col overflow-visible rounded-card border border-border-subtle bg-card transition-all duration-300 hover:-translate-y-1 sm:rounded-card">
         {/* Header gradiente */}
         <div className="relative bg-accent/10 p-4 pr-14 sm:p-5 sm:pr-16 lg:p-6 lg:pr-20">
           {/* Botón 3 puntos */}
@@ -128,7 +128,7 @@ const UserCard = ({
             <button
               ref={menuBtnRef}
               onClick={() => setRoleMenuOpen((o) => !o)}
-              className="absolute top-2 right-2 z-20 flex h-10 w-10 touch-manipulation items-center justify-center rounded-xl border border-white/60 text-muted shadow-sm backdrop-blur transition-colors hover:bg-white/80 hover:text-accent focus-visible:ring-2 focus-visible:ring-accent/30 focus-visible:outline-none sm:top-3 sm:right-3 sm:h-10 sm:w-10"
+              className="absolute top-2 right-2 z-20 flex h-10 w-10 touch-manipulation items-center justify-center rounded-card border border-white/60 text-muted backdrop-blur transition-colors hover:bg-white/80 hover:text-accent focus-visible:ring-2 focus-visible:ring-accent/30 focus-visible:outline-none sm:top-3 sm:right-3 sm:h-10 sm:w-10"
               aria-haspopup="true"
               aria-expanded={roleMenuOpen}
               aria-label="Abrir opciones de rol"
@@ -140,7 +140,7 @@ const UserCard = ({
           <div className="flex items-center gap-4">
             {/* Avatar / Ícono */}
             <div
-              className={`${getRoleIconBg(user.rol)} flex items-center justify-center rounded-xl p-3 shadow-md transition-all duration-300 sm:p-4`}
+              className={`${getRoleIconBg(user.rol)} flex items-center justify-center rounded-card p-3 transition-all duration-300 sm:p-4`}
             >
               <FiUser className="h-6 w-6 text-white sm:h-7 sm:w-7" />
             </div>
@@ -157,7 +157,7 @@ const UserCard = ({
                     )}
                   </span>
                   {user.id === currentUser?.id && (
-                    <span className="inline-flex shrink-0 items-center rounded-md border border-accent/25 bg-white/70 px-2 py-0.5 text-[10px] font-semibold text-accent shadow-sm backdrop-blur">
+                    <span className="inline-flex shrink-0 items-center rounded-control border border-accent/25 bg-white/70 px-2 py-0.5 text-[10px] font-semibold text-accent backdrop-blur">
                       Tú
                     </span>
                   )}
@@ -165,7 +165,7 @@ const UserCard = ({
               </h3>
               <div className="mt-1 flex flex-wrap items-center gap-2">
                 <span
-                  className={`inline-flex items-center gap-1 rounded-lg bg-white/80 px-2.5 py-1 text-[10px] font-medium shadow-sm sm:text-xs ${
+                  className={`inline-flex items-center gap-1 rounded-control bg-white/80 px-2.5 py-1 text-[10px] font-medium sm:text-xs ${
                     user.rol === "admin"
                       ? "text-destructive"
                       : user.rol === "pre-autorizado"
@@ -178,7 +178,7 @@ const UserCard = ({
                   {getRoleLabel(user.rol)}
                 </span>
                 <span
-                  className={`inline-flex items-center gap-1 rounded-lg bg-white/80 px-2.5 py-1 text-[10px] font-medium shadow-sm sm:text-xs ${isEmailVerified(user) ? "text-success" : "text-warning"}`}
+                  className={`inline-flex items-center gap-1 rounded-control bg-white/80 px-2.5 py-1 text-[10px] font-medium sm:text-xs ${isEmailVerified(user) ? "text-success" : "text-warning"}`}
                 >
                   {isEmailVerified(user) ? (
                     <FiCheckCircle className="h-3 w-3" />
@@ -195,15 +195,15 @@ const UserCard = ({
               ref={menuRef}
               className="absolute top-12 right-3 z-50 mt-2 w-60"
             >
-              <div className="rounded-2xl bg-accent-bg p-0.5 shadow-xl">
-                <div className="overflow-hidden rounded-2xl border border-white/50 bg-white/90 backdrop-blur-xl">
+              <div className="rounded-card bg-accent-bg p-0.5">
+                <div className="overflow-hidden rounded-card border border-white/50 bg-white/90 backdrop-blur-xl">
                   <div className="border-accent/25/60 flex items-center justify-between border-b px-3 py-2">
                     <span className="text-[11px] font-semibold tracking-wide text-accent">
                       Cambiar rol
                     </span>
                     <button
                       onClick={() => setRoleMenuOpen(false)}
-                      className="rounded-md p-1 text-accent hover:bg-accent/10"
+                      className="rounded-control p-1 text-accent hover:bg-accent/10"
                     >
                       <span className="sr-only">Cerrar</span>✕
                     </button>
@@ -268,7 +268,7 @@ const UserCard = ({
         <div className="flex flex-1 flex-col p-4 sm:p-5 lg:p-6">
           {/* Grid resumen */}
           <div className="mb-4 grid grid-cols-2 gap-2">
-            <div className="cursor-default rounded-lg bg-accent/10 p-3 text-center transition-all duration-200 hover:scale-105 hover:bg-accent/10 hover:shadow-md">
+            <div className="cursor-default rounded-control bg-accent/10 p-3 text-center transition-all duration-200 hover:scale-105 hover:bg-accent/10">
               <FiCalendar className="mx-auto mb-1 h-4 w-4 text-accent" />
               <div
                 className="truncate text-[11px] font-medium text-accent"
@@ -278,7 +278,7 @@ const UserCard = ({
               </div>
             </div>
             <div
-              className={`cursor-default rounded-lg p-3 text-center transition-all duration-200 hover:scale-105 hover:shadow-md ${isEmailVerified(user) ? "bg-success/10 hover:bg-success/10" : "bg-warning/10 hover:bg-warning/10"}`}
+              className={`cursor-default rounded-control p-3 text-center transition-all duration-200 hover:scale-105 ${isEmailVerified(user) ? "bg-success/10 hover:bg-success/10" : "bg-warning/10 hover:bg-warning/10"}`}
             >
               {isEmailVerified(user) ? (
                 <FiCheckCircle className="mx-auto mb-1 h-4 w-4 text-success" />
@@ -327,7 +327,7 @@ const UserCard = ({
                 onClick={() =>
                   setConfirmDialog({ isOpen: true, type: "delete", user })
                 }
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-warning-bg px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-300 hover:from-orange-600 hover:to-red-700 hover:shadow-xl focus:ring-2 focus:ring-destructive/30 focus:outline-none"
+                className="flex w-full items-center justify-center gap-2 rounded-card bg-warning-bg px-4 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:from-orange-600 hover:to-red-700 focus:ring-2 focus:ring-destructive/30 focus:outline-none"
                 title="Eliminar usuario"
               >
                 <FiTrash2 className="h-4 w-4" />

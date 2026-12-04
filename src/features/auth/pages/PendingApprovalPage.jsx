@@ -51,9 +51,9 @@ const PendingApprovalPage = () => {
             <div className="absolute top-1/3 left-1/4 h-64 w-64 rounded-full bg-white/10 blur-2xl"></div>
 
             <div className="absolute inset-0 opacity-20" aria-hidden="true">
-              <div className="absolute top-10 left-10 h-16 w-16 rotate-45 rounded-lg border-2 border-white"></div>
-              <div className="absolute top-40 right-20 h-24 w-24 rotate-12 rounded-lg border-2 border-white"></div>
-              <div className="absolute bottom-20 left-1/3 h-20 w-20 rotate-30 rounded-lg border-2 border-white"></div>
+              <div className="absolute top-10 left-10 h-16 w-16 rotate-45 rounded-control border-2 border-white"></div>
+              <div className="absolute top-40 right-20 h-24 w-24 rotate-12 rounded-control border-2 border-white"></div>
+              <div className="absolute bottom-20 left-1/3 h-20 w-20 rotate-30 rounded-control border-2 border-white"></div>
             </div>
           </div>
 
@@ -110,7 +110,7 @@ const PendingApprovalPage = () => {
             </div>
 
             {/* Tarjeta principal */}
-            <div className="overflow-hidden rounded-2xl border border-warning/25 bg-white shadow-xl">
+            <div className="overflow-hidden rounded-card border border-warning/25 bg-card">
               {/* Cabecera con gradiente */}
               <div className="bg-warning-bg px-6 py-6 text-center sm:px-8">
                 <div className="mb-4 flex items-center justify-center">
@@ -132,9 +132,9 @@ const PendingApprovalPage = () => {
               {/* Contenido */}
               <div className="p-6 md:p-8">
                 {/* Información del usuario */}
-                <div className="mb-6 rounded-xl border border-warning/25 bg-warning/10 p-5">
+                <div className="mb-6 rounded-card border border-warning/25 bg-warning/10 p-5">
                   <div className="mb-4 flex items-center gap-3">
-                    <div className="rounded-lg bg-warning-bg p-2">
+                    <div className="rounded-control bg-warning-bg p-2">
                       <FiUser
                         className="h-5 w-5 text-white"
                         aria-hidden="true"
@@ -151,7 +151,7 @@ const PendingApprovalPage = () => {
                   </div>
 
                   <div className="grid grid-cols-1 gap-3">
-                    <div className="rounded-lg border border-warning/25 bg-white p-3">
+                    <div className="rounded-control border border-warning/25 bg-card p-3">
                       <div className="mb-1 flex items-center gap-2">
                         <FiUser
                           className="h-4 w-4 text-warning"
@@ -164,7 +164,7 @@ const PendingApprovalPage = () => {
                       </p>
                     </div>
 
-                    <div className="rounded-lg border border-warning/25 bg-white p-3">
+                    <div className="rounded-control border border-warning/25 bg-card p-3">
                       <div className="mb-1 flex items-center gap-2">
                         <FiMail
                           className="h-4 w-4 text-warning"
@@ -178,7 +178,7 @@ const PendingApprovalPage = () => {
                     </div>
 
                     <div className="grid grid-cols-2 gap-3">
-                      <div className="rounded-lg border border-warning/25 bg-white p-3">
+                      <div className="rounded-control border border-warning/25 bg-card p-3">
                         <div className="mb-1 flex items-center gap-2">
                           <FiAlertTriangle
                             className="h-4 w-4 text-warning"
@@ -193,7 +193,7 @@ const PendingApprovalPage = () => {
                         </p>
                       </div>
 
-                      <div className="rounded-lg border border-warning/25 bg-white p-3">
+                      <div className="rounded-control border border-warning/25 bg-card p-3">
                         <div className="mb-1 flex items-center gap-2">
                           <FiCheckCircle
                             className="h-4 w-4 text-success"
@@ -208,7 +208,7 @@ const PendingApprovalPage = () => {
                 </div>
 
                 {/* Mensaje principal */}
-                <div className="mb-6 rounded-xl border border-accent/25 bg-accent/10 p-6">
+                <div className="mb-6 rounded-card border border-accent/25 bg-accent/10 p-6">
                   <div className="flex flex-col items-center text-center">
                     <div className="mb-4 rounded-full bg-accent/10 p-3">
                       <FiShield
@@ -226,7 +226,7 @@ const PendingApprovalPage = () => {
                     </p>
                   </div>
 
-                  <div className="mt-4 rounded-lg border border-accent/25 bg-white p-4">
+                  <div className="mt-4 rounded-control border border-accent/25 bg-card p-4">
                     <h3 className="mb-3 flex items-center gap-2 font-semibold text-accent">
                       <FiHelpCircle className="h-5 w-5" aria-hidden="true" />
                       ¿Qué sigue?
@@ -364,8 +364,8 @@ const PendingApprovalPage = () => {
                 </div>
 
                 {/* Tiempo estimado */}
-                <div className="mb-6 flex items-start gap-4 rounded-xl border border-border-subtle bg-window p-4">
-                  <div className="rounded-lg bg-accent/10 p-2">
+                <div className="mb-6 flex items-start gap-4 rounded-card border border-border-subtle bg-window p-4">
+                  <div className="rounded-control bg-accent/10 p-2">
                     <FiClock
                       className="h-6 w-6 text-accent"
                       aria-hidden="true"
@@ -388,7 +388,7 @@ const PendingApprovalPage = () => {
                 <div className="grid grid-cols-1 gap-4">
                   <button
                     onClick={handleRefresh}
-                    className="flex items-center justify-center gap-3 rounded-xl bg-accent-bg px-6 py-3.5 font-semibold text-white shadow-md transition-all duration-300 hover:from-blue-700 hover:to-indigo-800 hover:shadow-lg"
+                    className="flex items-center justify-center gap-3 rounded-card bg-accent-bg px-6 py-3.5 font-semibold text-white transition-all duration-300 hover:from-blue-700 hover:to-indigo-800"
                     aria-label="Verificar estado"
                   >
                     <FiRefreshCw className="h-5 w-5" aria-hidden="true" />
@@ -398,7 +398,7 @@ const PendingApprovalPage = () => {
                   <div className="grid grid-cols-2 gap-4">
                     <Link
                       to={ROUTES.home}
-                      className="flex items-center justify-center gap-3 rounded-xl bg-fg px-6 py-3.5 font-semibold text-white shadow-md transition-all duration-300 hover:from-gray-700 hover:to-gray-800 hover:shadow-lg"
+                      className="flex items-center justify-center gap-3 rounded-card bg-fg px-6 py-3.5 font-semibold text-window transition-all duration-300 hover:from-gray-700 hover:to-gray-800"
                     >
                       <FiHome className="h-5 w-5" aria-hidden="true" />
                       <span>Ir al Inicio</span>
@@ -406,7 +406,7 @@ const PendingApprovalPage = () => {
 
                     <button
                       onClick={handleLogout}
-                      className="flex items-center justify-center gap-3 rounded-xl bg-destructive-bg px-6 py-3.5 font-semibold text-white shadow-md transition-all duration-300 hover:from-red-700 hover:to-rose-800 hover:shadow-lg"
+                      className="flex items-center justify-center gap-3 rounded-card bg-destructive-bg px-6 py-3.5 font-semibold text-white transition-all duration-300 hover:from-red-700 hover:to-rose-800"
                       aria-label="Cerrar sesión"
                     >
                       <FiLogOut className="h-5 w-5" aria-hidden="true" />
@@ -418,7 +418,7 @@ const PendingApprovalPage = () => {
             </div>
 
             {/* Información de contacto */}
-            <div className="mt-6 rounded-xl border border-warning/25 bg-white p-4 shadow-sm">
+            <div className="mt-6 rounded-card border border-warning/25 bg-card p-4">
               <div className="flex items-start gap-3">
                 <div className="rounded-full bg-warning/10 p-2">
                   <FiMail className="h-5 w-5 text-warning" aria-hidden="true" />

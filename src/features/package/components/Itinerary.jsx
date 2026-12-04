@@ -49,7 +49,7 @@ const Itinerary = ({ itinerario = [] }) => {
 
   if (!itinerario || itinerario.length === 0) {
     return (
-      <div className="rounded-xl border border-border-subtle bg-gradient-to-br from-gray-50 to-white p-6 shadow-sm sm:p-8">
+      <div className="rounded-card border border-border-subtle bg-gradient-to-br from-gray-50 to-white p-6 sm:p-8">
         <div className="py-8 text-center">
           <div className="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-full bg-divider">
             <FiCalendar className="h-8 w-8 text-muted" />
@@ -92,19 +92,19 @@ const Itinerary = ({ itinerario = [] }) => {
                 style={{ animationDelay: `${index * 100}ms` }}
               >
                 {/* Badge del número de día */}
-                <div className="absolute left-0 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-accent-bg text-sm font-bold text-white transition-all duration-300 group-hover:scale-110 group-hover:shadow-lg sm:h-10 sm:w-10 sm:text-base">
+                <div className="absolute left-0 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-accent-bg text-sm font-bold text-white transition-all duration-300 group-hover:scale-110 sm:h-10 sm:w-10 sm:text-base">
                   {item.dia_numero}
                 </div>
 
                 {/* Card del día */}
-                <div className="ml-10 overflow-hidden rounded-lg border border-border-subtle bg-white shadow-sm transition-all duration-300 hover:border-accent/25 hover:shadow-md sm:ml-14 sm:rounded-xl">
+                <div className="ml-10 overflow-hidden rounded-control border border-border-subtle bg-card transition-all duration-300 hover:border-accent/25 sm:ml-14 sm:rounded-card">
                   <div
                     className="cursor-pointer p-4 transition-colors duration-200 hover:bg-window sm:p-5"
                     onClick={() => toggleExpanded(item.id)}
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex min-w-0 flex-1 items-start gap-3">
-                        <div className="hidden flex-shrink-0 rounded-lg bg-accent/10 p-2 transition-colors duration-200 group-hover:bg-accent/10 sm:block">
+                        <div className="hidden flex-shrink-0 rounded-control bg-accent/10 p-2 transition-colors duration-200 group-hover:bg-accent/10 sm:block">
                           <FiCalendar className="h-5 w-5 text-accent" />
                         </div>
                         <div className="min-w-0 flex-1">
@@ -148,7 +148,7 @@ const Itinerary = ({ itinerario = [] }) => {
 
       <div className="mt-6 space-y-4 border-t border-border-subtle pt-4 sm:mt-8 sm:pt-6">
         {/* Progreso visual */}
-        <div className="rounded-lg bg-window p-3 sm:p-4">
+        <div className="rounded-control bg-window p-3 sm:p-4">
           <div className="mb-2 flex items-center justify-between text-xs text-muted sm:text-sm">
             <span>Días mostrados</span>
             <span className="font-semibold text-accent">
@@ -172,7 +172,7 @@ const Itinerary = ({ itinerario = [] }) => {
           {hasMoreItems && (
             <button
               onClick={showMoreItems}
-              className="inline-flex transform items-center justify-center rounded-lg bg-accent-bg px-4 py-2.5 text-sm font-medium text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent-bg hover:shadow-md sm:px-6 sm:py-3 sm:text-base"
+              className="inline-flex transform items-center justify-center rounded-control bg-accent-bg px-4 py-2.5 text-sm font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent-bg sm:px-6 sm:py-3 sm:text-base"
             >
               <span>
                 Ver {Math.min(itemsPerPage, totalItems - visibleItems)} días más
@@ -196,7 +196,7 @@ const Itinerary = ({ itinerario = [] }) => {
           {visibleItems > itemsPerPage && (
             <button
               onClick={showLessItems}
-              className="inline-flex transform items-center justify-center rounded-lg bg-gray-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-gray-700 hover:shadow-md sm:px-6 sm:py-3 sm:text-base"
+              className="inline-flex transform items-center justify-center rounded-control bg-fg px-4 py-2.5 text-sm font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-fg sm:px-6 sm:py-3 sm:text-base"
             >
               <svg
                 className="mr-2 h-4 w-4"

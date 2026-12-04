@@ -34,7 +34,7 @@ const InfoRow = ({ label, value, icon: Icon, mono = false }) => {
   return (
     <div className="flex items-start gap-3 border-b border-border-subtle py-3 last:border-0">
       {Icon && (
-        <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg border border-accent/25 bg-accent/10">
+        <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-control border border-accent/25 bg-accent/10">
           <Icon className="h-5 w-5 text-accent" />
         </div>
       )}
@@ -109,7 +109,7 @@ const TaskDetailModal = ({ task, isOpen, onClose }) => {
       {/* Modal */}
       <div className="flex min-h-full items-center justify-center p-4">
         <div
-          className="glass-panel glass-border-gradient relative w-full max-w-3xl rounded-2xl border border-white/40 bg-white/95 shadow-2xl backdrop-blur-lg"
+          className="relative w-full max-w-3xl rounded-card border border-border-subtle bg-card shadow-dialog"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Header */}
@@ -117,7 +117,7 @@ const TaskDetailModal = ({ task, isOpen, onClose }) => {
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div
-                  className={`h-12 w-12 rounded-xl ${config.bg} border ${config.border} flex items-center justify-center`}
+                  className={`h-12 w-12 rounded-card ${config.bg} border ${config.border} flex items-center justify-center`}
                 >
                   <StatusIcon className={`h-6 w-6 ${config.color}`} />
                 </div>
@@ -137,7 +137,7 @@ const TaskDetailModal = ({ task, isOpen, onClose }) => {
               </div>
               <button
                 onClick={onClose}
-                className="flex h-10 w-10 items-center justify-center rounded-lg text-muted transition-colors hover:bg-divider hover:text-fg"
+                className="flex h-10 w-10 items-center justify-center rounded-control text-muted transition-colors hover:bg-divider hover:text-fg"
               >
                 <FiX className="h-5 w-5" />
               </button>
@@ -153,7 +153,7 @@ const TaskDetailModal = ({ task, isOpen, onClose }) => {
                   <FiUser className="h-4 w-4 text-accent" />
                   Usuario
                 </h3>
-                <div className="glass-panel space-y-3 rounded-xl border border-border-subtle p-4">
+                <div className="space-y-3 rounded-card border border-border-subtle bg-card p-4">
                   <InfoRow
                     label="Nombre"
                     value={task.usuarioNombre}
@@ -180,7 +180,7 @@ const TaskDetailModal = ({ task, isOpen, onClose }) => {
                   <FiActivity className="h-4 w-4 text-accent" />
                   Request
                 </h3>
-                <div className="glass-panel space-y-3 rounded-xl border border-border-subtle p-4">
+                <div className="space-y-3 rounded-card border border-border-subtle bg-card p-4">
                   <InfoRow label="Método HTTP" value={task.method} mono />
                   <InfoRow label="Endpoint" value={task.endpoint} mono />
                   <InfoRow
@@ -205,7 +205,7 @@ const TaskDetailModal = ({ task, isOpen, onClose }) => {
                   Métricas de Tiempo
                 </h3>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <div className="rounded-xl border border-accent/25 bg-accent/10 p-4">
+                  <div className="rounded-card border border-accent/25 bg-accent/10 p-4">
                     <p className="mb-1 text-xs font-medium text-muted">
                       Tiempo en Cola
                     </p>
@@ -215,7 +215,7 @@ const TaskDetailModal = ({ task, isOpen, onClose }) => {
                     <p className="mt-1 text-xs text-muted">Antes de iniciar</p>
                   </div>
 
-                  <div className="rounded-xl border border-accent/25 bg-accent/10 p-4">
+                  <div className="rounded-card border border-accent/25 bg-accent/10 p-4">
                     <p className="mb-1 text-xs font-medium text-muted">
                       Tiempo de Ejecución
                     </p>
@@ -225,7 +225,7 @@ const TaskDetailModal = ({ task, isOpen, onClose }) => {
                     <p className="mt-1 text-xs text-muted">Procesamiento</p>
                   </div>
 
-                  <div className="rounded-xl border border-success/25 bg-success/10 p-4">
+                  <div className="rounded-card border border-success/25 bg-success/10 p-4">
                     <p className="mb-1 text-xs font-medium text-muted">
                       Tiempo Total
                     </p>
@@ -235,7 +235,7 @@ const TaskDetailModal = ({ task, isOpen, onClose }) => {
                     <p className="mt-1 text-xs text-muted">De inicio a fin</p>
                   </div>
 
-                  <div className="rounded-xl border border-border-subtle bg-window p-4">
+                  <div className="rounded-card border border-border-subtle bg-window p-4">
                     <p className="mb-1 text-xs font-medium text-muted">
                       Cola al Encolar
                     </p>
@@ -253,7 +253,7 @@ const TaskDetailModal = ({ task, isOpen, onClose }) => {
                   <FiClock className="h-4 w-4 text-accent" />
                   Timeline
                 </h3>
-                <div className="glass-panel space-y-3 rounded-xl border border-border-subtle p-4">
+                <div className="space-y-3 rounded-card border border-border-subtle bg-card p-4">
                   <InfoRow
                     label="Encolada"
                     value={formatDate(task.enqueuedAt)}
@@ -287,7 +287,7 @@ const TaskDetailModal = ({ task, isOpen, onClose }) => {
                     <FiAlertCircle className="h-4 w-4 text-destructive" />
                     Error
                   </h3>
-                  <div className="rounded-xl border border-destructive/25 bg-destructive/10 p-4">
+                  <div className="rounded-card border border-destructive/25 bg-destructive/10 p-4">
                     <p className="mb-2 text-sm font-medium text-destructive">
                       {task.errorMessage}
                     </p>
@@ -296,7 +296,7 @@ const TaskDetailModal = ({ task, isOpen, onClose }) => {
                         <summary className="cursor-pointer text-xs font-medium text-destructive hover:text-destructive">
                           Ver stack trace completo
                         </summary>
-                        <pre className="mt-2 overflow-x-auto rounded-lg bg-destructive/10 p-3 text-xs text-destructive">
+                        <pre className="mt-2 overflow-x-auto rounded-control bg-destructive/10 p-3 text-xs text-destructive">
                           {task.errorStack}
                         </pre>
                       </details>
@@ -312,7 +312,7 @@ const TaskDetailModal = ({ task, isOpen, onClose }) => {
                     <FiHash className="h-4 w-4 text-accent" />
                     Metadata
                   </h3>
-                  <div className="glass-panel rounded-xl border border-border-subtle p-4">
+                  <div className="rounded-card border border-border-subtle bg-card p-4">
                     <pre className="overflow-x-auto text-xs text-fg">
                       {JSON.stringify(task.metadata, null, 2)}
                     </pre>
@@ -327,7 +327,7 @@ const TaskDetailModal = ({ task, isOpen, onClose }) => {
             <div className="flex justify-end">
               <button
                 onClick={onClose}
-                className="rounded-xl bg-slate-700 px-6 py-2.5 text-sm font-medium text-white shadow-md transition-colors hover:bg-fg"
+                className="rounded-card bg-fg px-6 py-2.5 text-sm font-medium text-window transition-colors hover:bg-fg"
               >
                 Cerrar
               </button>

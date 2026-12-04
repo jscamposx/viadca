@@ -199,8 +199,8 @@ curl -A facebookexternalhit https://www.viadca.app/paquetes/<codigo> | grep "og:
 
 ## 10. Estado actual
 
-**Fases 1, 2 y 3 completadas.** Siguiente: fase 4, el barrido de paleta,
-superficies y radios.
+**Fases 1 a 4 completadas.** Siguiente: fase 5, accesibilidad (primitivas
+Radix, los 19 `<div onClick>`, jerarquía de encabezados).
 
 Deuda conocida, con dueño asignado por fase:
 
@@ -260,15 +260,15 @@ Deuda conocida, con dueño asignado por fase:
   cascada que tenían `index.css` y `App.css` por separado. Se resuelve en la
   fase 4, cuando esa capa pasa a tokens.
 
-### Siguiente paso (fase 4)
+### Nota sobre el barrido de la fase 4
 
-El barrido de paleta. Lo que queda por convertir es el **contenido** de las
-páginas: ~2.000 usos de `slate`/`gray`, 676 de `blue`, y los de `indigo` y
-`purple`, más las 651 utilidades de sombra y los seis radios.
+El barrido fue scriptado y verificado con build, lint y revisión visual en
+los dos temas, pero hay un residuo que conviene mirar con ojo humano: el
+naranja original se mapeó a **aviso**, y en algún sitio eso puede quedar
+semánticamente raro (ya se corrigió el CTA de WhatsApp de la página de
+términos, que había quedado en ámbar). `bg-warning-bg` aparece en 21
+archivos y la mayoría son avisos legítimos.
 
-**Hasta que eso pase, el modo oscuro sigue siendo opt-in**
-(`<html data-theme="dark">`). La navegación y `ContactPage` ya responden a
-los tokens, pero el resto de las páginas sigue con `bg-white` y slate a
-pelo: activar `prefers-color-scheme` ahora dejaría cabecera oscura sobre
-contenido claro. La fase 4 lo activa al terminar, y ahí `theme.css` pasa a
-`color-scheme: light dark`.
+Pendiente de decisión: el `<h1>` del héroe sigue en `font-serif`, que sí
+renderiza. Pasarlo a Inter es lo que pide el idioma de una sola tipografía,
+pero es un cambio visible en la página principal.

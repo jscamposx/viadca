@@ -213,7 +213,7 @@ const PricingForm = ({ formData, onFormChange, errors = {} }) => {
   return (
     <div className="space-y-6">
       {/* Header con selector de moneda mejorado */}
-      <div className="rounded-2xl border border-accent/25 bg-accent/10 p-6">
+      <div className="rounded-card border border-accent/25 bg-accent/10 p-6">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
             <label className="mb-2 flex items-center gap-2 text-sm font-semibold text-fg">
@@ -224,7 +224,7 @@ const PricingForm = ({ formData, onFormChange, errors = {} }) => {
               name="moneda"
               value={moneda}
               onChange={handleMonedaChange}
-              className="w-full rounded-xl border-2 border-accent/25 bg-white p-3 text-base font-medium shadow-sm transition-colors hover:border-accent/25 focus:border-accent focus:ring-2 focus:ring-accent/30"
+              className="w-full rounded-card border-2 border-accent/25 bg-card p-3 text-base font-medium transition-colors hover:border-accent/25 focus:border-accent focus:ring-2 focus:ring-accent/30"
             >
               {MONEDAS.map((m) => (
                 <option key={m} value={m}>
@@ -239,7 +239,7 @@ const PricingForm = ({ formData, onFormChange, errors = {} }) => {
       </div>
 
       {/* Sección principal: Precios */}
-      <div className="overflow-hidden rounded-2xl border-2 border-border-subtle bg-white shadow-sm">
+      <div className="overflow-hidden rounded-card border-2 border-border-subtle bg-card">
         <div className="border-b border-border-subtle bg-window px-6 py-4">
           <h4 className="flex items-center gap-2 font-bold text-fg">
             <FiDollarSign className="h-5 w-5 text-accent" />
@@ -256,7 +256,7 @@ const PricingForm = ({ formData, onFormChange, errors = {} }) => {
             {/* Precio Base */}
             <div className="group">
               <label className="mb-2 flex items-center gap-2 text-sm font-semibold text-fg">
-                <div className="rounded-lg bg-accent/10 p-1.5">
+                <div className="rounded-control bg-accent/10 p-1.5">
                   <FiDollarSign className="h-4 w-4 text-accent" />
                 </div>
                 <div>
@@ -274,7 +274,7 @@ const PricingForm = ({ formData, onFormChange, errors = {} }) => {
                   type="text"
                   value={formatNumber(precioBase)}
                   onChange={handlePrecioBaseChange}
-                  className={`w-full rounded-xl border-2 py-3 pr-3 pl-8 text-base font-semibold transition-all placeholder:font-normal placeholder:text-muted focus:ring-2 ${
+                  className={`w-full rounded-card border-2 py-3 pr-3 pl-8 text-base font-semibold transition-all placeholder:font-normal placeholder:text-muted focus:ring-2 ${
                     errors.precio_total
                       ? "border-destructive focus:border-destructive focus:ring-destructive/30"
                       : "border-border-subtle hover:border-border-subtle focus:border-accent focus:ring-accent/30"
@@ -294,7 +294,7 @@ const PricingForm = ({ formData, onFormChange, errors = {} }) => {
             {/* Descuento */}
             <div className="group">
               <label className="mb-2 flex items-center gap-2 text-sm font-semibold text-fg">
-                <div className="rounded-lg bg-success/10 p-1.5">
+                <div className="rounded-control bg-success/10 p-1.5">
                   <FiTrendingDown className="h-4 w-4 text-success" />
                 </div>
                 <div>
@@ -312,7 +312,7 @@ const PricingForm = ({ formData, onFormChange, errors = {} }) => {
                   type="text"
                   value={formatNumber(descuento)}
                   onChange={handleDescuentoChange}
-                  className={`w-full rounded-xl border-2 py-3 pr-3 pl-8 text-base font-semibold transition-all placeholder:font-normal placeholder:text-muted focus:ring-2 ${
+                  className={`w-full rounded-card border-2 py-3 pr-3 pl-8 text-base font-semibold transition-all placeholder:font-normal placeholder:text-muted focus:ring-2 ${
                     parseFloat(descuento || 0) > parseFloat(precioBase || 0)
                       ? "border-destructive focus:border-destructive focus:ring-destructive/30"
                       : "border-border-subtle hover:border-border-subtle focus:border-success focus:ring-success/30"
@@ -337,7 +337,7 @@ const PricingForm = ({ formData, onFormChange, errors = {} }) => {
             {/* Anticipo */}
             <div className="group">
               <label className="mb-2 flex items-center gap-2 text-sm font-semibold text-fg">
-                <div className="rounded-lg bg-success/10 p-1.5">
+                <div className="rounded-control bg-success/10 p-1.5">
                   <FiCreditCard className="h-4 w-4 text-success" />
                 </div>
                 <div>
@@ -356,7 +356,7 @@ const PricingForm = ({ formData, onFormChange, errors = {} }) => {
                   name="anticipo"
                   value={formatNumber(formData.anticipo)}
                   onChange={handleNumericChange}
-                  className={`w-full rounded-xl border-2 py-3 pr-3 pl-8 text-base font-semibold transition-all placeholder:font-normal placeholder:text-muted focus:ring-2 ${
+                  className={`w-full rounded-card border-2 py-3 pr-3 pl-8 text-base font-semibold transition-all placeholder:font-normal placeholder:text-muted focus:ring-2 ${
                     formData.anticipo &&
                     parseFloat(formData.anticipo) > calculations.precioFinal
                       ? "border-destructive focus:border-destructive focus:ring-destructive/30"
@@ -384,7 +384,7 @@ const PricingForm = ({ formData, onFormChange, errors = {} }) => {
             {/* Personas */}
             <div className="group">
               <label className="mb-2 flex items-center gap-2 text-sm font-semibold text-fg">
-                <div className="rounded-lg bg-accent/10 p-1.5">
+                <div className="rounded-control bg-accent/10 p-1.5">
                   <FiUsers className="h-4 w-4 text-accent" />
                 </div>
                 <div>
@@ -405,7 +405,7 @@ const PricingForm = ({ formData, onFormChange, errors = {} }) => {
                     target: { name: "personas", value: e.target.value },
                   })
                 }
-                className={`w-full rounded-xl border-2 px-3 py-3 text-center text-base font-semibold transition-all focus:ring-2 ${
+                className={`w-full rounded-card border-2 px-3 py-3 text-center text-base font-semibold transition-all focus:ring-2 ${
                   errors.personas
                     ? "border-destructive focus:border-destructive focus:ring-destructive/30"
                     : "border-border-subtle hover:border-border-subtle focus:border-accent focus:ring-accent/30"
@@ -425,7 +425,7 @@ const PricingForm = ({ formData, onFormChange, errors = {} }) => {
           {/* Tarjetas de resumen visual mejorado */}
           {calculations.precioBase > 0 && (
             <div className="grid grid-cols-1 gap-3 pt-4 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 xl:grid-cols-5">
-              <div className="rounded-xl border-2 border-accent/25 bg-accent/10 p-3 sm:p-4">
+              <div className="rounded-card border-2 border-accent/25 bg-accent/10 p-3 sm:p-4">
                 <p className="mb-1 text-xs font-semibold tracking-wide text-accent uppercase">
                   Precio Base
                 </p>
@@ -434,7 +434,7 @@ const PricingForm = ({ formData, onFormChange, errors = {} }) => {
                 </p>
               </div>
 
-              <div className="rounded-xl border-2 border-success/25 bg-success/10 p-3 sm:p-4">
+              <div className="rounded-card border-2 border-success/25 bg-success/10 p-3 sm:p-4">
                 <p className="mb-1 text-xs font-semibold tracking-wide text-success uppercase">
                   Descuento
                 </p>
@@ -447,7 +447,7 @@ const PricingForm = ({ formData, onFormChange, errors = {} }) => {
                 </p>
               </div>
 
-              <div className="rounded-xl border-2 border-accent/25 bg-accent/10 p-3 sm:p-4">
+              <div className="rounded-card border-2 border-accent/25 bg-accent/10 p-3 sm:p-4">
                 <p className="mb-1 text-xs font-semibold tracking-wide text-accent uppercase">
                   Precio Final
                 </p>
@@ -456,7 +456,7 @@ const PricingForm = ({ formData, onFormChange, errors = {} }) => {
                 </p>
               </div>
 
-              <div className="rounded-xl border-2 border-warning/25 bg-warning/10 p-3 sm:p-4">
+              <div className="rounded-card border-2 border-warning/25 bg-warning/10 p-3 sm:p-4">
                 <p className="mb-1 text-xs font-semibold tracking-wide text-warning uppercase">
                   Saldo
                 </p>
@@ -470,7 +470,7 @@ const PricingForm = ({ formData, onFormChange, errors = {} }) => {
               </div>
 
               {calculations.personas && (
-                <div className="rounded-xl border-2 border-accent/25 bg-accent/10 p-3 sm:p-4">
+                <div className="rounded-card border-2 border-accent/25 bg-accent/10 p-3 sm:p-4">
                   <p className="mb-1 flex items-center gap-1 text-xs font-semibold tracking-wide text-accent uppercase">
                     <FiUsers className="h-3 w-3" />
                     Por Persona ({calculations.personas})
@@ -486,7 +486,7 @@ const PricingForm = ({ formData, onFormChange, errors = {} }) => {
       </div>
 
       {/* Sección desglose: Vuelo y Hospedaje */}
-      <div className="overflow-hidden rounded-2xl border-2 border-border-subtle bg-white shadow-sm">
+      <div className="overflow-hidden rounded-card border-2 border-border-subtle bg-card">
         <div className="border-b border-border-subtle bg-window px-6 py-4">
           <h4 className="flex items-center gap-2 font-bold text-fg">
             <FiPackage className="h-5 w-5 text-accent" />
@@ -503,7 +503,7 @@ const PricingForm = ({ formData, onFormChange, errors = {} }) => {
             <label className="group flex cursor-pointer items-center gap-3">
               <input
                 type="checkbox"
-                className="h-5 w-5 rounded-lg border-2 border-border-subtle text-accent transition-all focus:ring-2 focus:ring-accent/30"
+                className="h-5 w-5 rounded-control border-2 border-border-subtle text-accent transition-all focus:ring-2 focus:ring-accent/30"
                 checked={enableVuelo}
                 onChange={(e) => {
                   setEnableVuelo(e.target.checked);
@@ -515,7 +515,7 @@ const PricingForm = ({ formData, onFormChange, errors = {} }) => {
                 }}
               />
               <div className="flex flex-1 items-center gap-2">
-                <div className="rounded-lg bg-accent/10 p-2 transition-colors group-hover:bg-accent/10">
+                <div className="rounded-control bg-accent/10 p-2 transition-colors group-hover:bg-accent/10">
                   <FiPackage className="h-4 w-4 text-accent" />
                 </div>
                 <div>
@@ -546,7 +546,7 @@ const PricingForm = ({ formData, onFormChange, errors = {} }) => {
                         });
                       }
                     }}
-                    className="w-full rounded-xl border-2 border-accent/25 bg-white py-3 pr-3 pl-8 text-base font-semibold transition-colors placeholder:font-normal placeholder:text-muted hover:border-accent/25 focus:border-accent focus:ring-2 focus:ring-accent/30"
+                    className="w-full rounded-card border-2 border-accent/25 bg-card py-3 pr-3 pl-8 text-base font-semibold transition-colors placeholder:font-normal placeholder:text-muted hover:border-accent/25 focus:border-accent focus:ring-2 focus:ring-accent/30"
                     placeholder="2,500"
                   />
                 </div>
@@ -562,7 +562,7 @@ const PricingForm = ({ formData, onFormChange, errors = {} }) => {
             <label className="group flex cursor-pointer items-center gap-3">
               <input
                 type="checkbox"
-                className="h-5 w-5 rounded-lg border-2 border-border-subtle text-success transition-all focus:ring-2 focus:ring-success/30"
+                className="h-5 w-5 rounded-control border-2 border-border-subtle text-success transition-all focus:ring-2 focus:ring-success/30"
                 checked={enableHospedaje}
                 onChange={(e) => {
                   setEnableHospedaje(e.target.checked);
@@ -574,7 +574,7 @@ const PricingForm = ({ formData, onFormChange, errors = {} }) => {
                 }}
               />
               <div className="flex flex-1 items-center gap-2">
-                <div className="rounded-lg bg-success/10 p-2 transition-colors group-hover:bg-success/10">
+                <div className="rounded-control bg-success/10 p-2 transition-colors group-hover:bg-success/10">
                   <FiMapPin className="h-4 w-4 text-success" />
                 </div>
                 <div>
@@ -605,7 +605,7 @@ const PricingForm = ({ formData, onFormChange, errors = {} }) => {
                         });
                       }
                     }}
-                    className="w-full rounded-xl border-2 border-success/25 bg-white py-3 pr-3 pl-8 text-base font-semibold transition-colors placeholder:font-normal placeholder:text-muted hover:border-success/25 focus:border-success focus:ring-2 focus:ring-success/30"
+                    className="w-full rounded-card border-2 border-success/25 bg-card py-3 pr-3 pl-8 text-base font-semibold transition-colors placeholder:font-normal placeholder:text-muted hover:border-success/25 focus:border-success focus:ring-2 focus:ring-success/30"
                     placeholder="3,800"
                   />
                 </div>
@@ -619,7 +619,7 @@ const PricingForm = ({ formData, onFormChange, errors = {} }) => {
           {/* Advertencia si excede */}
           {(enableVuelo || enableHospedaje) && (
             <div className="border-t border-border-subtle pt-4">
-              <div className="rounded-xl border border-warning/25 bg-warning/10 p-4">
+              <div className="rounded-card border border-warning/25 bg-warning/10 p-4">
                 <p className="flex items-center gap-2 text-xs text-muted">
                   <FiAlertTriangle className="h-4 w-4 flex-shrink-0 text-warning" />
                   <span>
@@ -641,7 +641,7 @@ const PricingForm = ({ formData, onFormChange, errors = {} }) => {
 
       {/* Banner inferior de resumen final */}
       {calculations.precioFinal > 0 && (
-        <div className="rounded-2xl border-2 border-accent/25 bg-accent-bg p-4 shadow-lg sm:p-6">
+        <div className="rounded-card border-2 border-accent/25 bg-accent-bg p-4 sm:p-6">
           <div className="flex flex-col gap-4 sm:gap-6">
             {/* Sección de métricas - mejor responsive */}
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
@@ -689,8 +689,8 @@ const PricingForm = ({ formData, onFormChange, errors = {} }) => {
             {/* Sección de desglose */}
             <div className="space-y-3">
               {calculations.personas && calculations.precioPorPersona && (
-                <div className="border-accent/25/30 rounded-xl border bg-accent-bg/20 p-4 backdrop-blur-sm">
-                  <p className="flex items-start gap-2 text-xs leading-relaxed text-purple-50">
+                <div className="border-accent/25/30 rounded-card border bg-accent-bg/20 p-4 backdrop-blur-sm">
+                  <p className="flex items-start gap-2 text-xs leading-relaxed text-accent">
                     <FiUsers className="mt-0.5 h-4 w-4 flex-shrink-0" />
                     <span>
                       Equivale a{" "}
@@ -709,14 +709,14 @@ const PricingForm = ({ formData, onFormChange, errors = {} }) => {
 
               {(calculations.precioVuelo > 0 ||
                 calculations.precioHospedaje > 0) && (
-                <div className="rounded-xl border border-white/20 bg-white/10 p-4 backdrop-blur-sm">
+                <div className="rounded-card border border-white/20 bg-white/10 p-4 backdrop-blur-sm">
                   <p className="mb-2 text-xs font-semibold tracking-wide text-accent uppercase">
                     Desglose de Servicios
                   </p>
                   <div className="space-y-1.5">
                     {calculations.precioVuelo > 0 && (
                       <div className="flex items-center justify-between text-xs">
-                        <span className="flex items-center gap-1.5 text-blue-50">
+                        <span className="flex items-center gap-1.5 text-accent">
                           <FiPackage className="h-3.5 w-3.5" />
                           Vuelo
                         </span>
@@ -727,7 +727,7 @@ const PricingForm = ({ formData, onFormChange, errors = {} }) => {
                     )}
                     {calculations.precioHospedaje > 0 && (
                       <div className="flex items-center justify-between text-xs">
-                        <span className="flex items-center gap-1.5 text-blue-50">
+                        <span className="flex items-center gap-1.5 text-accent">
                           <svg
                             className="h-3.5 w-3.5"
                             fill="none"

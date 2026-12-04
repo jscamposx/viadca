@@ -24,7 +24,7 @@ const Requirements = ({ requisitos }) => {
 
   if (requisitosArray.length === 0) {
     return (
-      <div className="rounded-r-lg border-l-4 border-border-subtle p-6">
+      <div className="rounded-r-control border-l-4 border-border-subtle p-6">
         <p className="text-muted italic">No hay requisitos especificados.</p>
       </div>
     );
@@ -32,7 +32,7 @@ const Requirements = ({ requisitos }) => {
 
   return (
     <ExpandableContent collapsedHeight={192}>
-      <div className="space-y-4 rounded-r-lg border-l-4 border-accent p-6">
+      <div className="space-y-4 rounded-r-control border-l-4 border-accent p-6">
         {requisitosArray.map((requisito, index) => (
           <div key={index} className="flex items-start">
             <FiCheckSquare className="mt-1 mr-4 h-6 w-6 flex-shrink-0 text-accent" />

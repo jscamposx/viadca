@@ -53,10 +53,10 @@ const DestinationsHero = () => {
         <AnimatedSection animation="fadeUpPremium" delay={200}>
           {/* Título principal */}
           <h1 className="mb-5 text-[2.25rem] leading-[1.1] font-bold sm:mb-6 sm:text-5xl sm:leading-tight md:text-6xl lg:mb-8 lg:text-7xl xl:text-8xl">
-            <span className="mb-2 block text-white drop-shadow-2xl sm:mb-3">
+            <span className="drop- mb-2 block text-white sm:mb-3">
               Descubre tu próximo
             </span>
-            <span className="block text-accent-on-image drop-shadow-2xl">
+            <span className="drop- block text-accent-on-image">
               destino soñado
             </span>
           </h1>
@@ -72,7 +72,7 @@ const DestinationsHero = () => {
       {/* Mensaje de error del video */}
       {videoError && (
         <div className="absolute top-4 right-4 z-20 sm:top-6 sm:right-6">
-          <span className="rounded-lg bg-destructive-bg/90 px-3 py-2 text-xs font-medium text-white shadow-lg backdrop-blur-sm sm:px-4 sm:text-sm">
+          <span className="rounded-control bg-destructive-bg/90 px-3 py-2 text-xs font-medium text-white backdrop-blur-sm sm:px-4 sm:text-sm">
             Video no disponible
           </span>
         </div>

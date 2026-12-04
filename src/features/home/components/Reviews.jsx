@@ -74,12 +74,12 @@ const Reviews = () => {
   );
 
   const renderStars = (score) => {
-    const rounded = Math.round(score);
+    const redondeado = Math.round(score);
 
     return Array.from({ length: 5 }, (_, i) => (
       <Star
         key={`star-${i}`}
-        className={`h-4 w-4 ${i < rounded ? "fill-black text-black" : "text-muted"}`}
+        className={`h-4 w-4 ${i < redondeado ? "fill-black text-fg" : "text-muted"}`}
         aria-hidden="true"
       />
     ));
@@ -104,7 +104,7 @@ const Reviews = () => {
   return (
     <section
       ref={containerRef}
-      className="w-full bg-white px-6 py-24 md:px-12"
+      className="w-full bg-card px-6 py-24 md:px-12"
       aria-labelledby="reviews-heading"
     >
       <style>{`
@@ -114,7 +114,7 @@ const Reviews = () => {
       <div className="mx-auto grid max-w-375 grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="flex flex-col gap-8 lg:col-span-4">
           <div className="space-y-3">
-            <p className="text-sm font-semibold tracking-[0.22em] text-black uppercase">
+            <p className="text-sm font-semibold tracking-[0.22em] text-fg uppercase">
               Testimonios
             </p>
             <h2
@@ -137,7 +137,7 @@ const Reviews = () => {
               <button
                 type="button"
                 onClick={() => scroll("left")}
-                className="h-10 w-10 rounded-full border border-black bg-white text-black transition hover:bg-black hover:text-white hover:shadow-sm"
+                className="h-10 w-10 rounded-full border border-fg bg-card text-fg transition hover:bg-fg hover:text-window"
                 aria-label="Ver anteriores"
               >
                 ←
@@ -145,7 +145,7 @@ const Reviews = () => {
               <button
                 type="button"
                 onClick={() => scroll("right")}
-                className="h-10 w-10 rounded-full border border-black bg-white text-black transition hover:bg-black hover:text-white hover:shadow-sm"
+                className="h-10 w-10 rounded-full border border-fg bg-card text-fg transition hover:bg-fg hover:text-window"
                 aria-label="Ver siguientes"
               >
                 →
@@ -160,10 +160,10 @@ const Reviews = () => {
             {reviews.map((review) => (
               <article
                 key={review.id}
-                className="review-card relative flex w-[88vw] flex-none snap-start flex-col gap-6 rounded-3xl border border-black/10 bg-white p-7 shadow-[0_25px_80px_-40px_rgba(0,0,0,0.2)] sm:w-90 md:p-8 lg:w-105"
+                className="review-card relative flex w-[88vw] flex-none snap-start flex-col gap-6 rounded-card border border-black/10 bg-card p-7 sm:w-90 md:p-8 lg:w-105"
               >
                 <Quote
-                  className="absolute top-6 right-6 h-6 w-6 fill-black text-black"
+                  className="absolute top-6 right-6 h-6 w-6 fill-black text-fg"
                   aria-hidden="true"
                 />
 
@@ -176,7 +176,7 @@ const Reviews = () => {
                       loading="lazy"
                     />
                   ) : (
-                    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-black/5 text-sm font-semibold text-black">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-black/5 text-sm font-semibold text-fg">
                       {initials(review.name)}
                     </div>
                   )}

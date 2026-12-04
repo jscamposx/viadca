@@ -252,7 +252,7 @@ export default function PackageLookupPanel() {
       {/* Eliminado overlay decorativo para carga inicial */}
       <div className="relative mb-6 space-y-1">
         <h2 className="flex items-center gap-2 text-lg font-extrabold tracking-tight text-accent sm:text-xl">
-          <span className="rounded-lg bg-accent/10 p-2 text-accent shadow-sm">
+          <span className="rounded-control bg-accent/10 p-2 text-accent">
             <FiFileText className="h-5 w-5" />
           </span>
           Cotizador de Paquetes
@@ -276,30 +276,30 @@ export default function PackageLookupPanel() {
             value={codigo}
             onChange={(e) => setCodigo(e.target.value)}
             placeholder="ej: WMYv0 o aventura-en-costa-rica"
-            className="w-full rounded-xl border border-white/60 bg-white/70 py-3 pr-3 pl-9 text-sm backdrop-blur-md placeholder:text-muted focus:border-accent focus:ring-2 focus:ring-accent/30"
+            className="w-full rounded-card border border-white/60 bg-white/70 py-3 pr-3 pl-9 text-sm backdrop-blur-md placeholder:text-muted focus:border-accent focus:ring-2 focus:ring-accent/30"
           />
         </div>
         <button
           type="submit"
           disabled={isFetching || !codigo.trim()}
-          className="focus-ring-custom relative inline-flex items-center justify-center gap-2 rounded-xl bg-accent-bg px-5 py-3 text-sm font-semibold text-white shadow-lg transition-all hover:-translate-y-0.5 hover:from-blue-600 hover:via-indigo-500 hover:to-purple-600 hover:shadow-xl disabled:opacity-50"
+          className="focus-ring-custom relative inline-flex items-center justify-center gap-2 rounded-card bg-accent-bg px-5 py-3 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:from-blue-600 hover:via-indigo-500 hover:to-purple-600 disabled:opacity-50"
         >
           <FiSearch className={`h-4 w-4 ${isFetching ? "animate-spin" : ""}`} />
           Añadir
-          <span className="absolute inset-0 rounded-xl opacity-0 transition-opacity group-hover:opacity-100" />
+          <span className="absolute inset-0 rounded-card opacity-0 transition-opacity group-hover:opacity-100" />
         </button>
         {items.length > 0 && (
           <button
             type="button"
             onClick={handleClearAll}
-            className="focus-ring-custom inline-flex items-center justify-center gap-2 rounded-xl border border-white/50 bg-divider/60 px-5 py-3 text-sm font-medium text-fg shadow-sm backdrop-blur-md transition hover:bg-divider/70 hover:shadow"
+            className="focus-ring-custom inline-flex items-center justify-center gap-2 rounded-card border border-white/50 bg-divider/60 px-5 py-3 text-sm font-medium text-fg backdrop-blur-md transition hover:bg-divider/70 hover:shadow"
           >
             Limpiar
           </button>
         )}
       </form>
       {error && (
-        <div className="mb-4 rounded-lg border border-destructive/25 bg-destructive/10 px-3 py-2 text-sm font-medium text-destructive">
+        <div className="mb-4 rounded-control border border-destructive/25 bg-destructive/10 px-3 py-2 text-sm font-medium text-destructive">
           {error}
         </div>
       )}
@@ -309,7 +309,7 @@ export default function PackageLookupPanel() {
         </div>
       )}
       {items.length > 0 && (
-        <div className="-mx-4 overflow-x-auto rounded-xl border border-white/50 bg-white/60 shadow-inner backdrop-blur-md sm:mx-0">
+        <div className="-mx-4 overflow-x-auto rounded-card border border-white/50 bg-white/60 backdrop-blur-md sm:mx-0">
           <table className="min-w-full text-sm">
             <thead className="text-fg">
               <tr className="border-b border-white/60 bg-gradient-to-r from-white/80 to-white/50">
@@ -345,7 +345,7 @@ export default function PackageLookupPanel() {
                             to={toPackage(showCodigo)}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="focus-ring-custom rounded font-medium text-accent hover:underline"
+                            className="focus-ring-custom rounded-control font-medium text-accent hover:underline"
                             title="Abrir paquete en nueva pestaña"
                           >
                             {showCodigo}
@@ -353,7 +353,7 @@ export default function PackageLookupPanel() {
                           <button
                             onClick={() => handleCopyField(showCodigo)}
                             title="Copiar código"
-                            className="focus-ring-custom rounded-md border border-accent/20 bg-accent-bg/10 p-1.5 text-accent hover:bg-accent-bg/20"
+                            className="focus-ring-custom rounded-control border border-accent/20 bg-accent-bg/10 p-1.5 text-accent hover:bg-accent-bg/20"
                           >
                             <FiLink className="h-4 w-4" />
                           </button>
@@ -378,12 +378,12 @@ export default function PackageLookupPanel() {
                             quality="auto"
                             format="webp"
                             crop="fill"
-                            className="h-9 w-10 rounded-md border border-border-subtle object-cover"
+                            className="h-9 w-10 rounded-control border border-border-subtle object-cover"
                           />
                         )}
                         <button
                           onClick={() => handleCopyField(p.titulo)}
-                          className="focus-ring-custom line-clamp-2 rounded text-left hover:underline"
+                          className="focus-ring-custom line-clamp-2 rounded-control text-left hover:underline"
                           title="Copiar título"
                         >
                           {p.titulo}
@@ -415,7 +415,7 @@ export default function PackageLookupPanel() {
                           onClick={() =>
                             handleExportSingle(showId, showCodigo, item.id)
                           }
-                          className="focus-ring-custom inline-flex items-center gap-1.5 rounded-lg border border-accent/20 bg-accent-bg/10 px-3 py-2 text-xs font-medium text-accent shadow-sm backdrop-blur-sm transition hover:bg-accent-bg/20"
+                          className="focus-ring-custom inline-flex items-center gap-1.5 rounded-control border border-accent/20 bg-accent-bg/10 px-3 py-2 text-xs font-medium text-accent backdrop-blur-sm transition hover:bg-accent-bg/20"
                           title="Cotizar (Excel)"
                         >
                           <FiDownload className="h-4 w-4" />
@@ -423,7 +423,7 @@ export default function PackageLookupPanel() {
                         </button>
                         <button
                           onClick={() => handleRemove(item.id)}
-                          className="focus-ring-custom rounded-lg border border-destructive/20 bg-destructive-bg/10 p-2 text-destructive backdrop-blur-sm transition hover:bg-destructive-bg/20"
+                          className="focus-ring-custom rounded-control border border-destructive/20 bg-destructive-bg/10 p-2 text-destructive backdrop-blur-sm transition hover:bg-destructive-bg/20"
                           title="Quitar"
                         >
                           <FiTrash2 className="h-4 w-4" />

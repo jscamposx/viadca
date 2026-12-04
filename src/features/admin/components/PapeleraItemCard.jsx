@@ -55,7 +55,7 @@ const PapeleraItemCard = ({
 
   return (
     <div
-      className={`group flex h-auto flex-col overflow-hidden rounded-2xl border bg-white shadow-lg transition-all duration-300 hover:shadow-xl ${
+      className={`group flex h-auto flex-col overflow-hidden rounded-card border bg-card transition-all duration-300 ${
         isCritical
           ? "bg-destructive/10/80 border-destructive/25"
           : isUrgent
@@ -68,7 +68,7 @@ const PapeleraItemCard = ({
         {/* Badge de urgencia */}
         {isUrgent && (
           <div
-            className={`absolute top-3 left-3 z-10 flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-bold text-white shadow-md ${isCritical ? "animate-pulse bg-destructive-bg" : "bg-warning-bg"} `}
+            className={`absolute top-3 left-3 z-10 flex items-center gap-1 rounded-control px-3 py-1.5 text-xs font-bold text-white ${isCritical ? "animate-pulse bg-destructive-bg" : "bg-warning-bg"} `}
           >
             <FiAlertTriangle className="h-4 w-4" />
             <span>
@@ -111,7 +111,7 @@ const PapeleraItemCard = ({
           {/* Badge de tipo */}
           <div className="absolute top-3 right-3">
             <span
-              className={`rounded-lg px-3 py-1.5 text-xs font-semibold text-white shadow-md ${colors.badge} `}
+              className={`rounded-control px-3 py-1.5 text-xs font-semibold text-white ${colors.badge} `}
             >
               {item.type === "paquete"
                 ? "Paquete"
@@ -193,7 +193,7 @@ const PapeleraItemCard = ({
                       Rol:
                     </span>
                     <span
-                      className={`ml-2 rounded-lg px-2.5 py-1 text-xs font-medium ${
+                      className={`ml-2 rounded-control px-2.5 py-1 text-xs font-medium ${
                         item.rol === "admin"
                           ? "bg-destructive/10 text-destructive"
                           : item.rol === "pre-autorizado"
@@ -228,7 +228,7 @@ const PapeleraItemCard = ({
 
           {daysLeft !== null && (
             <div
-              className={`flex items-center rounded-lg p-2.5 text-sm ${
+              className={`flex items-center rounded-control p-2.5 text-sm ${
                 isCritical
                   ? "border border-destructive/25 bg-destructive/10 text-destructive"
                   : isUrgent
@@ -253,7 +253,7 @@ const PapeleraItemCard = ({
               to={toPackage(item.url)}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 rounded-xl border border-border-subtle bg-window px-4 py-2.5 text-sm font-medium text-fg transition-all hover:border-border-subtle hover:bg-divider focus-visible:ring-2 focus-visible:ring-border-subtle focus-visible:outline-none"
+              className="flex items-center justify-center gap-2 rounded-card border border-border-subtle bg-window px-4 py-2.5 text-sm font-medium text-fg transition-all hover:border-border-subtle hover:bg-divider focus-visible:ring-2 focus-visible:ring-border-subtle focus-visible:outline-none"
             >
               <FiEye className="h-4 w-4" />
               Vista previa
@@ -265,7 +265,7 @@ const PapeleraItemCard = ({
               type="button"
               aria-label={`Restaurar ${item.name}`}
               onClick={() => onRestore(item)}
-              className="flex items-center justify-center gap-2 rounded-xl bg-success-bg px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-success-bg hover:shadow-md focus-visible:ring-2 focus-visible:ring-success/30 focus-visible:outline-none sm:py-3"
+              className="flex items-center justify-center gap-2 rounded-card bg-success-bg px-4 py-2.5 text-sm font-semibold text-white transition-all hover:bg-success-bg focus-visible:ring-2 focus-visible:ring-success/30 focus-visible:outline-none sm:py-3"
             >
               <FiRotateCcw className="h-4 w-4" />
               Restaurar
@@ -275,7 +275,7 @@ const PapeleraItemCard = ({
               type="button"
               aria-label={`Eliminar permanentemente ${item.name}`}
               onClick={() => onHardDelete(item)}
-              className="flex items-center justify-center gap-2 rounded-xl bg-destructive-bg px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-destructive-bg hover:shadow-md focus-visible:ring-2 focus-visible:ring-destructive/30 focus-visible:outline-none sm:py-3"
+              className="flex items-center justify-center gap-2 rounded-card bg-destructive-bg px-4 py-2.5 text-sm font-semibold text-white transition-all hover:bg-destructive-bg focus-visible:ring-2 focus-visible:ring-destructive/30 focus-visible:outline-none sm:py-3"
             >
               <FiTrash2 className="h-4 w-4" />
               Eliminar

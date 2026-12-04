@@ -364,7 +364,7 @@ const RouteMap = ({ paquete }) => {
         {destinosConCoordenadas.length > 0 && (
           <button
             onClick={openInGoogleMaps}
-            className="group flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg bg-white/90 p-3 shadow-lg backdrop-blur transition-colors hover:bg-white"
+            className="group flex min-h-[44px] min-w-[44px] items-center justify-center rounded-control bg-white/90 p-3 backdrop-blur transition-colors hover:bg-card"
             aria-label="Abrir en Google Maps"
             title="Abrir en Google Maps"
           >
@@ -378,7 +378,7 @@ const RouteMap = ({ paquete }) => {
         {/* Botón refrescar mapa */}
         <button
           onClick={() => setMapKey((prev) => prev + 1)}
-          className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg bg-white/90 p-3 shadow-lg backdrop-blur transition-colors hover:bg-white"
+          className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-control bg-white/90 p-3 backdrop-blur transition-colors hover:bg-card"
           aria-label="Actualizar mapa"
           title="Actualizar mapa"
         >
