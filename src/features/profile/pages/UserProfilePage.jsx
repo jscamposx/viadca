@@ -18,6 +18,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useAuth } from "../../../contexts/AuthContext";
 import authService from "../../../api/authService";
 import PageTransition from "../../../components/ui/PageTransition";
+import { ROUTES } from "../../../app/routes";
 
 const UserProfilePage = () => {
   const { user, updateProfile } = useAuth();
@@ -59,7 +60,7 @@ const UserProfilePage = () => {
       navigate(-1);
       return;
     }
-    navigate("/", { replace: true });
+    navigate(ROUTES.home, { replace: true });
   };
 
   const handleChange = (e) => {

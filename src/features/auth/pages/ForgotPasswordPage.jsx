@@ -11,6 +11,7 @@ import {
   FiLock,
   FiHelpCircle,
 } from "react-icons/fi";
+import { ROUTES } from "../../../app/routes";
 
 const ForgotPasswordPage = () => {
   const { forgotPassword } = useAuth();
@@ -127,7 +128,7 @@ const ForgotPasswordPage = () => {
             {/* Volver al inicio */}
             <div className="mb-6">
               <Link
-                to="/"
+                to={ROUTES.home}
                 className="group inline-flex items-center gap-2 font-medium text-gray-600 transition-colors hover:text-gray-900"
               >
                 <FiArrowLeft className="h-5 w-5 transition-transform group-hover:-translate-x-1" />
@@ -158,7 +159,7 @@ const ForgotPasswordPage = () => {
 
                 <div className="space-y-6">
                   <Link
-                    to="/iniciar-sesion"
+                    to={ROUTES.login}
                     className="inline-block w-full transform rounded-xl bg-gradient-to-r from-green-600 to-emerald-600 px-6 py-3.5 text-center font-semibold text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:from-green-700 hover:to-emerald-700 hover:shadow-lg"
                   >
                     Volver al Login
@@ -276,7 +277,7 @@ const ForgotPasswordPage = () => {
             {/* Volver al inicio */}
             <div className="mb-6">
               <Link
-                to="/"
+                to={ROUTES.home}
                 className="group inline-flex items-center gap-2 font-medium text-gray-600 transition-colors hover:text-gray-900"
               >
                 <FiArrowLeft className="h-5 w-5 transition-transform group-hover:-translate-x-1" />
@@ -380,14 +381,14 @@ const ForgotPasswordPage = () => {
                 <div className="mt-8 border-t border-gray-200 pt-5">
                   <div className="flex flex-col justify-between gap-4 text-sm sm:flex-row">
                     <Link
-                      to="/iniciar-sesion"
+                      to={ROUTES.login}
                       className="inline-flex items-center gap-2 font-medium text-indigo-600 transition-colors hover:text-indigo-800"
                     >
                       <FiArrowLeft className="h-4 w-4" />
                       <span>Volver al Login</span>
                     </Link>
                     <Link
-                      to="/registro"
+                      to={ROUTES.register}
                       className="text-gray-600 transition-colors hover:text-gray-800"
                     >
                       ¿No tienes cuenta? Regístrate

@@ -9,6 +9,7 @@ const heroVideo1 = "/videos/video1.1.mp4";
 const heroVideo2 = "/videos/video2.webm";
 const heroVideo3 = "/videos/video3.webm";
 import { useContactActions } from "../../../hooks/useContactActions";
+import { ROUTES } from "../../../app/routes";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -327,7 +328,7 @@ const Hero = () => {
 
               <div className="pt-2">
                 <a
-                  href="/paquetes"
+                  href={ROUTES.packages}
                   className="group inline-flex items-center text-base font-bold text-black transition-all hover:underline lg:text-lg"
                 >
                   Ver paquetes

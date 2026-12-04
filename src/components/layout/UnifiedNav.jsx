@@ -2,6 +2,7 @@ import React, { useEffect, useState, useRef, useMemo } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useAuth } from "../../contexts/AuthContext";
 import OptimizedImage from "../ui/OptimizedImage";
+import { ROUTES } from "../../app/routes";
 
 /*
  * Navbar unificada (para /paquetes y futuras páginas) con el mismo look & feel de la homepage.
@@ -214,7 +215,7 @@ const UnifiedNav = ({
         >
           {/* Logo */}
           <Link
-            to="/"
+            to={ROUTES.home}
             className="flex shrink-0 items-center focus:outline-none"
           >
             <OptimizedImage
@@ -353,7 +354,7 @@ const UnifiedNav = ({
                     <div className="space-y-1 px-2">
                       {isAdmin() && (
                         <Link
-                          to="/admin"
+                          to={ROUTES.admin}
                           onClick={() => setUserMenuOpen(false)}
                           className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-slate-700 transition hover:bg-blue-50/70 hover:text-blue-700"
                         >
@@ -374,7 +375,7 @@ const UnifiedNav = ({
                         </Link>
                       )}
                       <Link
-                        to="/mis-paquetes"
+                        to={ROUTES.myPackages}
                         onClick={() => setUserMenuOpen(false)}
                         className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-slate-700 transition hover:bg-purple-50/70 hover:text-purple-700"
                       >
@@ -395,7 +396,7 @@ const UnifiedNav = ({
                       </Link>
                       {location.pathname === "/mis-paquetes" && (
                         <Link
-                          to="/"
+                          to={ROUTES.home}
                           onClick={() => setUserMenuOpen(false)}
                           className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-slate-700 transition hover:bg-green-50/70 hover:text-green-700"
                         >
@@ -416,7 +417,7 @@ const UnifiedNav = ({
                         </Link>
                       )}
                       <Link
-                        to="/perfil"
+                        to={ROUTES.profile}
                         state={{
                           from: `${location.pathname}${location.search}${location.hash}`,
                         }}
@@ -459,13 +460,13 @@ const UnifiedNav = ({
             ) : (
               <>
                 <Link
-                  to="/iniciar-sesion"
+                  to={ROUTES.login}
                   className={`relative font-medium after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-0 after:transition-all ${transparentOnTop && !isScrolled ? "text-white/90 after:bg-white hover:text-white hover:after:w-full" : "text-slate-700 after:bg-blue-600 hover:text-blue-600 hover:after:w-full"}`}
                 >
                   Iniciar sesión
                 </Link>
                 <Link
-                  to="/registro"
+                  to={ROUTES.register}
                   className={`group hidden items-center justify-center rounded-xl border px-6 py-3 font-medium shadow-sm transition-all lg:inline-flex ${transparentOnTop && !isScrolled ? "border-white/40 bg-white/10 text-white hover:border-white/60 hover:bg-white/20" : "border-blue-600/70 bg-white text-slate-700 hover:border-blue-600 hover:bg-blue-600 hover:text-white"}`}
                 >
                   Registrarse
@@ -661,7 +662,7 @@ const UnifiedNav = ({
                     <div className="mt-3 space-y-2">
                       {isAdmin() && (
                         <Link
-                          to="/admin"
+                          to={ROUTES.admin}
                           onClick={() => setMobileOpen(false)}
                           className="flex transform items-center gap-3 rounded-xl px-4 py-3 font-medium text-slate-700 transition-all duration-300 hover:scale-[1.02] hover:bg-blue-50 hover:text-blue-600"
                         >
@@ -689,7 +690,7 @@ const UnifiedNav = ({
                         </Link>
                       )}
                       <Link
-                        to="/mis-paquetes"
+                        to={ROUTES.myPackages}
                         onClick={() => setMobileOpen(false)}
                         className="flex transform items-center gap-3 rounded-xl px-4 py-3 font-medium text-slate-700 transition-all duration-300 hover:scale-[1.02] hover:bg-purple-50 hover:text-purple-600"
                       >
@@ -711,7 +712,7 @@ const UnifiedNav = ({
                       </Link>
                       {location.pathname === "/mis-paquetes" && (
                         <Link
-                          to="/"
+                          to={ROUTES.home}
                           onClick={() => setMobileOpen(false)}
                           className="flex transform items-center gap-3 rounded-xl px-4 py-3 font-medium text-slate-700 transition-all duration-300 hover:scale-[1.02] hover:bg-green-50 hover:text-green-600"
                         >
@@ -733,7 +734,7 @@ const UnifiedNav = ({
                         </Link>
                       )}
                       <Link
-                        to="/perfil"
+                        to={ROUTES.profile}
                         state={{
                           from: `${location.pathname}${location.search}${location.hash}`,
                         }}
@@ -785,7 +786,7 @@ const UnifiedNav = ({
                 ) : (
                   <div className="space-y-3">
                     <Link
-                      to="/iniciar-sesion"
+                      to={ROUTES.login}
                       onClick={() => setMobileOpen(false)}
                       className="flex transform items-center justify-center gap-3 rounded-xl border border-slate-200 px-4 py-3 font-medium text-slate-700 transition-all duration-300 hover:scale-[1.02] hover:border-blue-300 hover:bg-blue-50 hover:text-blue-600"
                     >
@@ -806,7 +807,7 @@ const UnifiedNav = ({
                       <span>Iniciar sesión</span>
                     </Link>
                     <Link
-                      to="/registro"
+                      to={ROUTES.register}
                       onClick={() => setMobileOpen(false)}
                       className="flex w-full transform items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-6 py-4 font-semibold text-white transition-all duration-300 hover:scale-[1.02] hover:from-blue-700 hover:to-indigo-700 hover:shadow-lg"
                     >

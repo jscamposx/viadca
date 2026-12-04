@@ -14,6 +14,7 @@ import {
 import OptimizedImage from "../../../components/ui/OptimizedImage";
 import { getImageUrl } from "../../../utils/imageUtils";
 import { formatPrecio, sanitizeMoneda } from "../../../utils/priceUtils";
+import { toPackage } from "../../../app/routes";
 
 const PapeleraItemCard = ({
   item,
@@ -249,7 +250,7 @@ const PapeleraItemCard = ({
         <div className="mt-4 space-y-2">
           {item.type === "paquete" && item.url && (
             <Link
-              to={`/paquetes/${item.url}`}
+              to={toPackage(item.url)}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-center gap-2 rounded-xl border border-gray-200 bg-gray-50 px-4 py-2.5 text-sm font-medium text-gray-700 transition-all hover:border-gray-300 hover:bg-gray-100 focus-visible:ring-2 focus-visible:ring-gray-300 focus-visible:outline-none"

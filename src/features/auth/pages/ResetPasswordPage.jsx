@@ -12,6 +12,7 @@ import {
   FiShield,
   FiArrowLeft,
 } from "react-icons/fi";
+import { ROUTES } from "../../../app/routes";
 
 const ResetPasswordPage = () => {
   const [searchParams] = useSearchParams();
@@ -97,7 +98,7 @@ const ResetPasswordPage = () => {
 
       // Redirigir después de un momento
       setTimeout(() => {
-        navigate("/iniciar-sesion", {
+        navigate(ROUTES.login, {
           state: {
             message:
               "Contraseña restablecida. Puedes iniciar sesión con tu nueva contraseña.",
@@ -125,7 +126,7 @@ const ResetPasswordPage = () => {
           {/* Volver al inicio - Mobile */}
           <div className="mb-6 sm:hidden">
             <Link
-              to="/"
+              to={ROUTES.home}
               className="inline-flex items-center gap-2 text-indigo-600 transition-colors hover:text-indigo-800"
             >
               <FiArrowLeft className="h-5 w-5" aria-hidden="true" />
@@ -167,14 +168,14 @@ const ResetPasswordPage = () => {
 
                 <div className="space-y-4">
                   <Link
-                    to="/recuperar-contraseña"
+                    to={ROUTES.forgotPassword}
                     className="inline-block w-full transform rounded-lg bg-gradient-to-r from-red-600 to-rose-700 px-6 py-3 font-semibold text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:from-red-700 hover:to-rose-800 hover:shadow-lg"
                   >
                     Solicitar Nuevo Enlace
                   </Link>
 
                   <Link
-                    to="/iniciar-sesion"
+                    to={ROUTES.login}
                     className="inline-block font-medium text-indigo-600 transition-colors hover:text-indigo-800"
                   >
                     Volver al inicio de sesión
@@ -187,7 +188,7 @@ const ResetPasswordPage = () => {
           {/* Link al home - Desktop */}
           <div className="mt-6 hidden text-center sm:block">
             <Link
-              to="/"
+              to={ROUTES.home}
               className="inline-flex items-center gap-1 font-medium text-gray-600 transition-colors hover:text-gray-800"
             >
               <FiArrowLeft className="h-4 w-4" aria-hidden="true" />
@@ -207,7 +208,7 @@ const ResetPasswordPage = () => {
           {/* Volver al inicio - Mobile */}
           <div className="mb-6 sm:hidden">
             <Link
-              to="/"
+              to={ROUTES.home}
               className="inline-flex items-center gap-2 text-indigo-600 transition-colors hover:text-indigo-800"
             >
               <FiArrowLeft className="h-5 w-5" aria-hidden="true" />
@@ -247,7 +248,7 @@ const ResetPasswordPage = () => {
                 </p>
 
                 <Link
-                  to="/iniciar-sesion"
+                  to={ROUTES.login}
                   className="inline-block w-full transform rounded-lg bg-gradient-to-r from-green-600 to-emerald-700 px-6 py-3 font-semibold text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:from-green-700 hover:to-emerald-800 hover:shadow-lg"
                 >
                   Iniciar Sesión
@@ -259,7 +260,7 @@ const ResetPasswordPage = () => {
           {/* Link al home - Desktop */}
           <div className="mt-6 hidden text-center sm:block">
             <Link
-              to="/"
+              to={ROUTES.home}
               className="inline-flex items-center gap-1 font-medium text-gray-600 transition-colors hover:text-gray-800"
             >
               <FiArrowLeft className="h-4 w-4" aria-hidden="true" />
@@ -279,7 +280,7 @@ const ResetPasswordPage = () => {
           {/* Volver al inicio - Mobile */}
           <div className="mb-6 sm:hidden">
             <Link
-              to="/"
+              to={ROUTES.home}
               className="inline-flex items-center gap-2 text-indigo-600 transition-colors hover:text-indigo-800"
             >
               <FiArrowLeft className="h-5 w-5" aria-hidden="true" />
@@ -507,7 +508,7 @@ const ResetPasswordPage = () => {
               {/* Enlace para volver al login */}
               <div className="mt-6 text-center">
                 <Link
-                  to="/iniciar-sesion"
+                  to={ROUTES.login}
                   className="font-medium text-indigo-600 transition-colors hover:text-indigo-800"
                 >
                   Volver al inicio de sesión
@@ -519,7 +520,7 @@ const ResetPasswordPage = () => {
           {/* Link al home - Desktop */}
           <div className="mt-6 hidden text-center sm:block">
             <Link
-              to="/"
+              to={ROUTES.home}
               className="inline-flex items-center gap-1 font-medium text-gray-600 transition-colors hover:text-gray-800"
             >
               <FiArrowLeft className="h-4 w-4" aria-hidden="true" />

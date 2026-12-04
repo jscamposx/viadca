@@ -16,6 +16,7 @@ import {
   FiAlertTriangle,
   FiChevronRight,
 } from "react-icons/fi";
+import { ROUTES } from "../../../app/routes";
 
 const PendingApprovalPage = () => {
   const { user, logout, updateProfile } = useAuth();
@@ -23,7 +24,7 @@ const PendingApprovalPage = () => {
 
   useEffect(() => {
     if (user && user.rol === "admin") {
-      navigate("/admin", { replace: true });
+      navigate(ROUTES.admin, { replace: true });
     }
   }, [user, navigate]);
 
@@ -97,7 +98,7 @@ const PendingApprovalPage = () => {
             {/* Volver al inicio - Mobile */}
             <div className="mb-6 md:hidden">
               <Link
-                to="/"
+                to={ROUTES.home}
                 className="group inline-flex items-center gap-2 font-medium text-amber-600 transition-colors hover:text-amber-800"
               >
                 <FiArrowLeft
@@ -402,7 +403,7 @@ const PendingApprovalPage = () => {
 
                   <div className="grid grid-cols-2 gap-4">
                     <Link
-                      to="/"
+                      to={ROUTES.home}
                       className="flex items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-gray-600 to-gray-700 px-6 py-3.5 font-semibold text-white shadow-md transition-all duration-300 hover:from-gray-700 hover:to-gray-800 hover:shadow-lg"
                     >
                       <FiHome className="h-5 w-5" aria-hidden="true" />

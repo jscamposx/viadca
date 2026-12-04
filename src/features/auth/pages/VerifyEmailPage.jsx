@@ -12,6 +12,7 @@ import {
   FiHelpCircle,
   FiShield,
 } from "react-icons/fi";
+import { ROUTES } from "../../../app/routes";
 
 const VerifyEmailPage = () => {
   const [searchParams] = useSearchParams();
@@ -174,7 +175,7 @@ const VerifyEmailPage = () => {
             {/* Volver al inicio - Mobile */}
             <div className="mb-6 md:hidden">
               <Link
-                to="/"
+                to={ROUTES.home}
                 className="group inline-flex items-center gap-2 font-medium text-indigo-600 transition-colors hover:text-indigo-800"
               >
                 <FiArrowLeft
@@ -233,14 +234,14 @@ const VerifyEmailPage = () => {
                 {status === "success" && (
                   <div className="space-y-4">
                     <Link
-                      to="/iniciar-sesion"
+                      to={ROUTES.login}
                       className={`inline-block w-full bg-gradient-to-r ${statusConfig.button} transform rounded-xl px-6 py-3.5 text-center font-semibold text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg`}
                     >
                       Iniciar Sesión
                     </Link>
                     <div className="text-center">
                       <Link
-                        to="/"
+                        to={ROUTES.home}
                         className="font-medium text-indigo-600 transition-colors hover:text-indigo-800"
                       >
                         Volver al inicio
@@ -253,13 +254,13 @@ const VerifyEmailPage = () => {
                   <div className="space-y-4">
                     <div className="flex flex-col gap-4">
                       <Link
-                        to="/registro"
+                        to={ROUTES.register}
                         className={`bg-gradient-to-r text-center ${statusConfig.button} rounded-xl px-6 py-3.5 font-semibold text-white shadow-md transition-all duration-300 hover:shadow-lg`}
                       >
                         Registrarse de Nuevo
                       </Link>
                       <Link
-                        to="/iniciar-sesion"
+                        to={ROUTES.login}
                         className="rounded-xl border border-indigo-600 bg-white px-6 py-3.5 text-center font-semibold text-indigo-600 shadow-sm transition-colors hover:bg-indigo-50"
                       >
                         Intentar Iniciar Sesión
@@ -267,7 +268,7 @@ const VerifyEmailPage = () => {
                     </div>
                     <div className="text-center">
                       <Link
-                        to="/"
+                        to={ROUTES.home}
                         className="text-gray-600 transition-colors hover:text-gray-800"
                       >
                         Volver al inicio

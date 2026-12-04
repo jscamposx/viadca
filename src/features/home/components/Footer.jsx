@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { useContactActions } from "../../../hooks/useContactActions"; // nuevo hook para unificar lógica
 import OptimizedImage from "../../../components/ui/OptimizedImage.jsx";
+import { ROUTES } from "../../../app/routes";
 
 const Footer = ({ contactInfo, contactLoading }) => {
   const { openWhatsApp, getPhoneHref, onPhoneClick, ToastPortal } =
@@ -488,7 +489,7 @@ const Footer = ({ contactInfo, contactLoading }) => {
               aria-label="Enlaces legales"
             >
               <Link
-                to="/contacto"
+                to={ROUTES.contact}
                 className="text-slate-700 transition-colors duration-300 hover:text-blue-700 hover:underline focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 focus-visible:outline-none"
               >
                 Contacto
@@ -497,7 +498,7 @@ const Footer = ({ contactInfo, contactLoading }) => {
                 •
               </span>
               <Link
-                to="/preguntas-frecuentes"
+                to={ROUTES.faq}
                 className="text-slate-700 transition-colors duration-300 hover:text-blue-700 hover:underline focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 focus-visible:outline-none"
               >
                 Ayuda / FAQ
@@ -506,7 +507,7 @@ const Footer = ({ contactInfo, contactLoading }) => {
                 •
               </span>
               <Link
-                to="/privacidad"
+                to={ROUTES.privacy}
                 className="text-slate-700 transition-colors duration-300 hover:text-blue-700 hover:underline focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 focus-visible:outline-none"
               >
                 Privacidad
@@ -515,7 +516,7 @@ const Footer = ({ contactInfo, contactLoading }) => {
                 •
               </span>
               <Link
-                to="/terminos"
+                to={ROUTES.terms}
                 className="text-slate-700 transition-colors duration-300 hover:text-blue-700 hover:underline focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 focus-visible:outline-none"
               >
                 Términos
@@ -524,7 +525,7 @@ const Footer = ({ contactInfo, contactLoading }) => {
                 •
               </span>
               <Link
-                to="/cookies"
+                to={ROUTES.cookies}
                 className="text-slate-700 transition-colors duration-300 hover:text-blue-700 hover:underline focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 focus-visible:outline-none"
               >
                 Cookies

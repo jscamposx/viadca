@@ -16,6 +16,7 @@ import {
   FiShield,
 } from "react-icons/fi";
 import { FaCookieBite, FaWhatsapp } from "react-icons/fa";
+import { ROUTES } from "../../../app/routes";
 
 const CookiesPage = () => {
   const lastUpdate = "Agosto 2025";
@@ -261,7 +262,7 @@ const CookiesPage = () => {
 
               <div className="pt-8 pb-4 text-center">
                 <Link
-                  to="/"
+                  to={ROUTES.home}
                   className="text-sm font-semibold text-slate-400 transition-colors hover:text-purple-600"
                 >
                   &larr; Volver al inicio

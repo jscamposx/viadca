@@ -14,6 +14,7 @@ import {
   FiArrowLeft,
   FiShield,
 } from "react-icons/fi";
+import { ROUTES } from "../../../app/routes";
 
 const RegisterPage = () => {
   const navigate = useNavigate();
@@ -142,15 +143,15 @@ const RegisterPage = () => {
         });
         const rol = resp?.usuario?.rol;
         if (rol === "admin") {
-          navigate("/admin", { replace: true });
+          navigate(ROUTES.admin, { replace: true });
         } else {
-          navigate("/", {
+          navigate(ROUTES.home, {
             replace: true,
             state: { message: "¡Bienvenido! Tu cuenta fue creada." },
           });
         }
       } catch (loginErr) {
-        navigate("/", {
+        navigate(ROUTES.home, {
           replace: true,
           state: {
             message:
@@ -258,7 +259,7 @@ const RegisterPage = () => {
             {/* Volver al inicio */}
             <div className="mb-6 flex flex-wrap items-center gap-4">
               <Link
-                to="/"
+                to={ROUTES.home}
                 className="group inline-flex items-center gap-2 font-medium text-gray-600 transition-colors hover:text-gray-900"
               >
                 <FiArrowLeft className="h-5 w-5 transition-transform group-hover:-translate-x-1" />
@@ -576,8 +577,8 @@ const RegisterPage = () => {
                       <label htmlFor="terms" className="text-gray-600">
                         Acepto los{" "}
                         <Link
-                          to={{ pathname: "/terminos" }}
-                          state={{ from: "/registro" }}
+                          to={{ pathname: ROUTES.terms }}
+                          state={{ from: ROUTES.register }}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="font-medium text-indigo-600 hover:text-indigo-800"
@@ -586,8 +587,8 @@ const RegisterPage = () => {
                         </Link>{" "}
                         y la{" "}
                         <Link
-                          to={{ pathname: "/privacidad" }}
-                          state={{ from: "/registro" }}
+                          to={{ pathname: ROUTES.privacy }}
+                          state={{ from: ROUTES.register }}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="font-medium text-indigo-600 hover:text-indigo-800"
@@ -646,7 +647,7 @@ const RegisterPage = () => {
                 {/* Iniciar sesión */}
                 <div>
                   <Link
-                    to="/iniciar-sesion"
+                    to={ROUTES.login}
                     className="group block w-full rounded-xl border border-gray-300 bg-white px-6 py-3.5 text-center font-medium text-gray-700 shadow-sm transition-all duration-300 hover:border-gray-400 hover:bg-gray-50"
                   >
                     <div className="flex items-center justify-center gap-2">

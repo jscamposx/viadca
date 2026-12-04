@@ -1,6 +1,7 @@
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../../contexts/AuthContext";
 import { useEffect, useRef, useState } from "react";
+import { ROUTES } from "../../app/routes";
 
 const ProtectedRoute = ({ children, requiredRole = null }) => {
   const { user, loading, isAuthenticated, updateProfile } = useAuth();
@@ -49,7 +50,7 @@ const ProtectedRoute = ({ children, requiredRole = null }) => {
 
   if (!isAuthenticated()) {
     // Redirigir al login guardando la ubicación actual
-    return <Navigate to="/iniciar-sesion" state={{ from: location }} replace />;
+    return <Navigate to={ROUTES.login} state={{ from: location }} replace />;
   }
 
   // Verificar si el usuario está pre-autorizado - redirigir a página de espera
@@ -57,7 +58,7 @@ const ProtectedRoute = ({ children, requiredRole = null }) => {
     user?.rol === "pre-autorizado" &&
     location.pathname !== "/aprobacion-pendiente"
   ) {
-    return <Navigate to="/aprobacion-pendiente" replace />;
+    return <Navigate to={ROUTES.pendingApproval} replace />;
   }
 
   // Verificar rol si es requerido
@@ -87,7 +88,7 @@ const ProtectedRoute = ({ children, requiredRole = null }) => {
             No tienes permisos para acceder a esta página.
           </p>
           <button
-            onClick={() => navigate("/")}
+            onClick={() => navigate(ROUTES.home)}
             className="rounded-lg bg-blue-600 px-4 py-2 font-semibold text-white transition-colors hover:bg-blue-700"
           >
             Volver a Homepage

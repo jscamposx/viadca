@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { ROUTES } from "../../../app/routes";
 
 const LEGAL_CONTENT = {
   column1: [
@@ -32,7 +33,7 @@ const LEGAL_CONTENT = {
           Privacidad: no vendemos tus datos y los usamos solo para gestionar tus
           viajes. Puedes ejercer tus derechos ARCO según nuestra{" "}
           <Link
-            to="/privacidad"
+            to={ROUTES.privacy}
             className="text-gray-700 underline transition-colors hover:text-black"
           >
             Política de Privacidad
@@ -49,7 +50,7 @@ const LEGAL_CONTENT = {
           para mejorar la experiencia. Puedes gestionarlas en tu navegador o
           revisar la{" "}
           <Link
-            to="/cookies"
+            to={ROUTES.cookies}
             className="text-gray-700 underline transition-colors hover:text-black"
           >
             Política de Cookies
@@ -65,7 +66,7 @@ const LEGAL_CONTENT = {
           Actualizaciones: podemos modificar términos y avisos legales. Consulta
           la versión vigente en{" "}
           <Link
-            to="/terminos"
+            to={ROUTES.terms}
             className="text-gray-700 underline transition-colors hover:text-black"
           >
             Términos y Condiciones

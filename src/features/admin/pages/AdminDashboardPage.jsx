@@ -16,6 +16,7 @@ import {
   FiClipboard,
 } from "react-icons/fi";
 import PackageLookupPanel from "../components/PackageLookupPanel";
+import { ROUTES } from "../../../app/routes";
 
 const AnimatedNumber = ({ value, duration = 600 }) => {
   const [display, setDisplay] = useState(value);
@@ -304,7 +305,7 @@ const AdminDashboard = () => {
                 <span className="pointer-events-none absolute inset-0 rounded-xl bg-gradient-to-r from-transparent via-white/40 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
               </button>
               <Link
-                to="/admin/paquetes/nuevo"
+                to={ROUTES.adminPackageNew}
                 className="group focus-ring-custom relative flex transform items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-700 px-6 py-3 text-sm font-semibold whitespace-nowrap text-white shadow-lg transition-all duration-400 ease-out hover:-translate-y-0.5 hover:from-blue-600 hover:via-indigo-500 hover:to-purple-600 hover:shadow-xl sm:text-base"
               >
                 <FiPlus className="h-5 w-5" />
@@ -371,42 +372,42 @@ const AdminDashboard = () => {
         <div className="sticky-actions-bar glass-panel hide-scrollbar-x overflow-x-auto rounded-xl border border-white/40 px-3 py-2 shadow-md sm:px-4 sm:py-3">
           <div className="flex min-w-max items-stretch gap-3">
             <QuickLink
-              to="/admin/paquetes"
+              to={ROUTES.adminPackages}
               icon={FiPackage}
               title="Paquetes"
               desc="Listado y gestión"
               color="bg-gray-800"
             />
             <QuickLink
-              to="/admin/paquetes/nuevo"
+              to={ROUTES.adminPackageNew}
               icon={FiPlus}
               title="Nuevo Paquete"
               desc="Crear oferta"
               color="bg-blue-600"
             />
             <QuickLink
-              to="/admin/mayoristas"
+              to={ROUTES.adminWholesalers}
               icon={FiUsers}
               title="Mayoristas"
               desc="Proveedores"
               color="bg-green-600"
             />
             <QuickLink
-              to="/admin/mayoristas/nuevo"
+              to={ROUTES.adminWholesalerNew}
               icon={FiUserPlus}
               title="Nuevo Mayorista"
               desc="Registrar"
               color="bg-emerald-600"
             />
             <QuickLink
-              to="/admin/usuarios"
+              to={ROUTES.adminUsers}
               icon={FiUsers}
               title="Usuarios"
               desc="Cuentas y roles"
               color="bg-indigo-600"
             />
             <QuickLink
-              to="/"
+              to={ROUTES.home}
               icon={FiHome}
               title="Página Pública"
               desc="Ver sitio"

@@ -1,40 +1,84 @@
+import { lazy, Suspense } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
-import PaqueteDetalle from "./features/package/pages/PackageViewPage";
-import AdminDashboard from "./features/admin/pages/AdminDashboardPage";
-import AdminPaquetes from "./features/admin/pages/AdminPackagesPage";
-import Home from "./features/home/pages/HomePage";
-import NuevoPaquete from "./features/admin/pages/NewPackagePage";
-import AdminLayout from "./features/admin/pages/AdminLayout";
-import AdminMayoristasPage from "./features/admin/pages/AdminMayoristasPage";
-import NewMayoristaPage from "./features/admin/pages/NewMayoristaPage";
-import PapeleraPage from "./features/admin/pages/PapeleraPage";
-import AdminUsersPage from "./features/admin/pages/AdminUsersPage";
-import AdminProfilePage from "./features/admin/pages/AdminProfilePage";
-import AdminConfigPage from "./features/admin/pages/AdminConfigPage";
-import DestinationsPage from "./features/destinations/pages/DestinationsPage";
-import QueueMonitorPage from "./features/admin/pages/QueueMonitorPage";
-import MyPackagesPage from "./features/my-packages/pages/MyPackagesPage";
 
 import { AuthProvider } from "./contexts/AuthContext";
 import ProtectedRoute from "./components/auth/ProtectedRoute";
-import LoginPage from "./features/auth/pages/LoginPage";
-import RegisterPage from "./features/auth/pages/RegisterPage";
-import VerifyEmailPage from "./features/auth/pages/VerifyEmailPage";
-import ForgotPasswordPage from "./features/auth/pages/ForgotPasswordPage";
-import ResetPasswordPage from "./features/auth/pages/ResetPasswordPage";
-import PendingApprovalPage from "./features/auth/pages/PendingApprovalPage";
-import ProtectedUserProfilePage from "./features/profile/pages/UserProfilePage";
-
-import PrivacyPage from "./features/legal/pages/PrivacyPage";
-import TermsPage from "./features/legal/pages/TermsPage";
-import CookiesPage from "./features/legal/pages/CookiesPage";
-import ContactPage from "./features/contact/pages/ContactPage";
-import React, { Suspense } from "react";
-const FaqPage = React.lazy(() => import("./features/help/pages/FaqPage"));
-import FaqPageSkeleton from "./features/help/components/FaqPageSkeleton";
 import ScrollToTop from "./components/ui/ScrollToTop";
-import DesignSystemPage from "./shared/components/dev/DesignSystemPage";
+import { ASCII_ALIASES, ROUTES, adminChildPath } from "./app/routes";
+import NotFoundPage from "./app/NotFoundPage";
+import RouteFallback from "./app/RouteFallback";
+
+// Todas las rutas van en lazy: antes solo FaqPage lo estaba y el bundle
+// inicial del sitio público arrastraba el panel de administración entero.
+const HomePage = lazy(() => import("./features/home/pages/HomePage"));
+const DestinationsPage = lazy(
+  () => import("./features/destinations/pages/DestinationsPage"),
+);
+const PackageViewPage = lazy(
+  () => import("./features/package/pages/PackageViewPage"),
+);
+const MyPackagesPage = lazy(
+  () => import("./features/my-packages/pages/MyPackagesPage"),
+);
+const ContactPage = lazy(() => import("./features/contact/pages/ContactPage"));
+const FaqPage = lazy(() => import("./features/help/pages/FaqPage"));
+
+const PrivacyPage = lazy(() => import("./features/legal/pages/PrivacyPage"));
+const TermsPage = lazy(() => import("./features/legal/pages/TermsPage"));
+const CookiesPage = lazy(() => import("./features/legal/pages/CookiesPage"));
+
+const LoginPage = lazy(() => import("./features/auth/pages/LoginPage"));
+const RegisterPage = lazy(() => import("./features/auth/pages/RegisterPage"));
+const VerifyEmailPage = lazy(
+  () => import("./features/auth/pages/VerifyEmailPage"),
+);
+const ForgotPasswordPage = lazy(
+  () => import("./features/auth/pages/ForgotPasswordPage"),
+);
+const ResetPasswordPage = lazy(
+  () => import("./features/auth/pages/ResetPasswordPage"),
+);
+const PendingApprovalPage = lazy(
+  () => import("./features/auth/pages/PendingApprovalPage"),
+);
+const UserProfilePage = lazy(
+  () => import("./features/profile/pages/UserProfilePage"),
+);
+
+const AdminLayout = lazy(() => import("./features/admin/pages/AdminLayout"));
+const AdminDashboardPage = lazy(
+  () => import("./features/admin/pages/AdminDashboardPage"),
+);
+const AdminPackagesPage = lazy(
+  () => import("./features/admin/pages/AdminPackagesPage"),
+);
+const NewPackagePage = lazy(
+  () => import("./features/admin/pages/NewPackagePage"),
+);
+const AdminMayoristasPage = lazy(
+  () => import("./features/admin/pages/AdminMayoristasPage"),
+);
+const NewMayoristaPage = lazy(
+  () => import("./features/admin/pages/NewMayoristaPage"),
+);
+const AdminUsersPage = lazy(
+  () => import("./features/admin/pages/AdminUsersPage"),
+);
+const QueueMonitorPage = lazy(
+  () => import("./features/admin/pages/QueueMonitorPage"),
+);
+const PapeleraPage = lazy(() => import("./features/admin/pages/PapeleraPage"));
+const AdminProfilePage = lazy(
+  () => import("./features/admin/pages/AdminProfilePage"),
+);
+const AdminConfigPage = lazy(
+  () => import("./features/admin/pages/AdminConfigPage"),
+);
+
+const DesignSystemPage = lazy(
+  () => import("./shared/components/dev/DesignSystemPage"),
+);
 
 function AppRoutes() {
   const location = useLocation();
@@ -42,75 +86,121 @@ function AppRoutes() {
   return (
     <>
       <ScrollToTop />
-      <AnimatePresence mode="wait" initial={false}>
-        <Routes location={location} key={location.pathname}>
-          <Route path="/" element={<Home />} />
+      {/*
+        El Suspense va FUERA de AnimatePresence a propósito. Dentro, el
+        fallback desmonta el hijo saliente a mitad de la animación de salida
+        de `mode="wait"`, y la transición parpadea o se queda colgada.
+      */}
+      <Suspense fallback={<RouteFallback />}>
+        <AnimatePresence mode="wait" initial={false}>
+          <Routes location={location} key={location.pathname}>
+            <Route path={ROUTES.home} element={<HomePage />} />
+            <Route path={ROUTES.packages} element={<DestinationsPage />} />
+            <Route path={ROUTES.packageDetail} element={<PackageViewPage />} />
+            <Route path={ROUTES.myPackages} element={<MyPackagesPage />} />
+            <Route path={ROUTES.contact} element={<ContactPage />} />
+            <Route path={ROUTES.faq} element={<FaqPage />} />
 
-          {/* Escaparate del sistema de diseño: solo en desarrollo. */}
-          {import.meta.env.DEV && (
-            <Route path="/__design" element={<DesignSystemPage />} />
-          )}
-          <Route path="/paquetes" element={<DestinationsPage />} />
-          <Route path="/paquetes/:url" element={<PaqueteDetalle />} />
-          <Route path="/mis-paquetes" element={<MyPackagesPage />} />
+            <Route path={ROUTES.privacy} element={<PrivacyPage />} />
+            <Route path={ROUTES.terms} element={<TermsPage />} />
+            <Route path={ROUTES.cookies} element={<CookiesPage />} />
 
-          <Route path="/privacidad" element={<PrivacyPage />} />
-          <Route path="/terminos" element={<TermsPage />} />
-          <Route path="/cookies" element={<CookiesPage />} />
-          <Route path="/contacto" element={<ContactPage />} />
-          {/* FAQ / Centro de ayuda */}
-          <Route
-            path="/preguntas-frecuentes"
-            element={
-              <Suspense fallback={<FaqPageSkeleton />}>
-                <FaqPage />
-              </Suspense>
-            }
-          />
-
-          <Route path="/iniciar-sesion" element={<LoginPage />} />
-          <Route path="/registro" element={<RegisterPage />} />
-          <Route path="/verificar-correo" element={<VerifyEmailPage />} />
-          <Route
-            path="/recuperar-contraseña"
-            element={<ForgotPasswordPage />}
-          />
-          <Route
-            path="/restablecer-contraseña"
-            element={<ResetPasswordPage />}
-          />
-          <Route
-            path="/aprobacion-pendiente"
-            element={<PendingApprovalPage />}
-          />
-          <Route path="/perfil" element={<ProtectedUserProfilePage />} />
-
-          <Route
-            path="/admin"
-            element={
-              <ProtectedRoute requiredRole="admin">
-                <AdminLayout />
-              </ProtectedRoute>
-            }
-          >
-            <Route index element={<AdminDashboard />} />
-            <Route path="paquetes" element={<AdminPaquetes />} />
-            <Route path="paquetes/nuevo" element={<NuevoPaquete />} />
-            <Route path="paquetes/editar/:id" element={<NuevoPaquete />} />
-            <Route path="mayoristas" element={<AdminMayoristasPage />} />
-            <Route path="mayoristas/nuevo" element={<NewMayoristaPage />} />
+            <Route path={ROUTES.login} element={<LoginPage />} />
+            <Route path={ROUTES.register} element={<RegisterPage />} />
+            <Route path={ROUTES.verifyEmail} element={<VerifyEmailPage />} />
             <Route
-              path="mayoristas/editar/:id"
-              element={<NewMayoristaPage />}
+              path={ROUTES.forgotPassword}
+              element={<ForgotPasswordPage />}
             />
-            <Route path="usuarios" element={<AdminUsersPage />} />
-            <Route path="cola" element={<QueueMonitorPage />} />
-            <Route path="papelera" element={<PapeleraPage />} />
-            <Route path="perfil" element={<AdminProfilePage />} />
-            <Route path="configuracion" element={<AdminConfigPage />} />
-          </Route>
-        </Routes>
-      </AnimatePresence>
+            <Route
+              path={ROUTES.resetPassword}
+              element={<ResetPasswordPage />}
+            />
+            <Route
+              path={ROUTES.pendingApproval}
+              element={<PendingApprovalPage />}
+            />
+            <Route path={ROUTES.profile} element={<UserProfilePage />} />
+
+            {/* Alias ASCII de las rutas con tilde: los clientes de correo
+                codifican la ñ de forma inconsistente. */}
+            {Object.entries(ASCII_ALIASES).map(([alias, destino]) => (
+              <Route
+                key={alias}
+                path={alias}
+                element={
+                  destino === ROUTES.forgotPassword ? (
+                    <ForgotPasswordPage />
+                  ) : (
+                    <ResetPasswordPage />
+                  )
+                }
+              />
+            ))}
+
+            <Route
+              path={ROUTES.admin}
+              element={
+                <ProtectedRoute requiredRole="admin">
+                  <AdminLayout />
+                </ProtectedRoute>
+              }
+            >
+              <Route index element={<AdminDashboardPage />} />
+              <Route
+                path={adminChildPath(ROUTES.adminPackages)}
+                element={<AdminPackagesPage />}
+              />
+              <Route
+                path={adminChildPath(ROUTES.adminPackageNew)}
+                element={<NewPackagePage />}
+              />
+              <Route
+                path={adminChildPath(ROUTES.adminPackageEdit)}
+                element={<NewPackagePage />}
+              />
+              <Route
+                path={adminChildPath(ROUTES.adminWholesalers)}
+                element={<AdminMayoristasPage />}
+              />
+              <Route
+                path={adminChildPath(ROUTES.adminWholesalerNew)}
+                element={<NewMayoristaPage />}
+              />
+              <Route
+                path={adminChildPath(ROUTES.adminWholesalerEdit)}
+                element={<NewMayoristaPage />}
+              />
+              <Route
+                path={adminChildPath(ROUTES.adminUsers)}
+                element={<AdminUsersPage />}
+              />
+              <Route
+                path={adminChildPath(ROUTES.adminQueue)}
+                element={<QueueMonitorPage />}
+              />
+              <Route
+                path={adminChildPath(ROUTES.adminTrash)}
+                element={<PapeleraPage />}
+              />
+              <Route
+                path={adminChildPath(ROUTES.adminProfile)}
+                element={<AdminProfilePage />}
+              />
+              <Route
+                path={adminChildPath(ROUTES.adminSettings)}
+                element={<AdminConfigPage />}
+              />
+            </Route>
+
+            {import.meta.env.DEV && (
+              <Route path="/__design" element={<DesignSystemPage />} />
+            )}
+
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </AnimatePresence>
+      </Suspense>
     </>
   );
 }

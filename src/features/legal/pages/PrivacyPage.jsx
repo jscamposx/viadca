@@ -17,6 +17,7 @@ import {
   FiCheck,
 } from "react-icons/fi";
 import { FaWhatsapp, FaCookieBite } from "react-icons/fa";
+import { ROUTES } from "../../../app/routes";
 
 const PrivacyPage = () => {
   const lastUpdate = "Agosto 2025";
@@ -133,7 +134,7 @@ const PrivacyPage = () => {
                         <span className="mt-1 block text-sm text-slate-500">
                           Datos técnicos para mejorar la web.{" "}
                           <Link
-                            to="/cookies"
+                            to={ROUTES.cookies}
                             className="text-indigo-600 hover:underline"
                           >
                             Ver política
@@ -294,7 +295,7 @@ const PrivacyPage = () => {
 
               <div className="pt-8 pb-4 text-center">
                 <Link
-                  to="/"
+                  to={ROUTES.home}
                   className="text-sm font-semibold text-slate-400 transition-colors hover:text-blue-600"
                 >
                   &larr; Volver al inicio

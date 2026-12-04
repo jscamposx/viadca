@@ -12,6 +12,8 @@ import apiClient from "../../../api/axiosConfig";
 import { formatPrecio, sanitizeMoneda } from "../../../utils/priceUtils";
 import { getImageUrl } from "../../../utils/imageUtils";
 import OptimizedImage from "../../../components/ui/OptimizedImage";
+import { toPackage } from "../../../app/routes";
+import { Link } from "react-router-dom";
 
 /**
  * Panel para buscar paquetes por su código URL y generar una lista temporal
@@ -339,15 +341,15 @@ export default function PackageLookupPanel() {
                     <td className="px-4 py-2">
                       {showCodigo ? (
                         <div className="flex items-center gap-2">
-                          <a
-                            href={`/paquetes/${showCodigo}`}
+                          <Link
+                            to={toPackage(showCodigo)}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="focus-ring-custom rounded font-medium text-blue-600 hover:underline"
                             title="Abrir paquete en nueva pestaña"
                           >
                             {showCodigo}
-                          </a>
+                          </Link>
                           <button
                             onClick={() => handleCopyField(showCodigo)}
                             title="Copiar código"

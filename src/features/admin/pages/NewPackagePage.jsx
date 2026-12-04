@@ -29,6 +29,7 @@ import Loading from "../../package/components/Loading";
 import Error from "../../package/components/Error";
 import PatchPreview from "../components/PatchPreview";
 import { setOperation } from "../utils/operationBus";
+import { ROUTES } from "../../../app/routes";
 
 // Página de creación y edición de paquetes
 const NuevoPaquete = () => {
@@ -88,7 +89,7 @@ const NuevoPaquete = () => {
         const opKey = `package:${result.isEdit ? "update" : "create"}:${Date.now()}`;
         setOperation(opKey, result.operation);
 
-        navigate("/admin/paquetes", {
+        navigate(ROUTES.adminPackages, {
           state: {
             pendingOperation: true,
             operationType: result.isEdit ? "update" : "create",
@@ -221,7 +222,7 @@ const NuevoPaquete = () => {
               <div className="flex min-w-0 items-center gap-2 sm:gap-4">
                 <button
                   type="button"
-                  onClick={() => navigate("/admin/paquetes")}
+                  onClick={() => navigate(ROUTES.adminPackages)}
                   className="flex-shrink-0 rounded-lg p-1.5 hover:bg-slate-100 sm:p-2"
                 >
                   <FiArrowLeft className="h-4 w-4 text-slate-600 sm:h-5 sm:w-5" />

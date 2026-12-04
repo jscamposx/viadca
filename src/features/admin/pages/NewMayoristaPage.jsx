@@ -12,6 +12,7 @@ import {
   FiCheckCircle,
   FiX,
 } from "react-icons/fi";
+import { ROUTES } from "../../../app/routes";
 
 const NewMayoristaPage = () => {
   const navigate = useNavigate();
@@ -56,7 +57,7 @@ const NewMayoristaPage = () => {
             console.error("Error al cargar mayorista:", error);
           }
           // Notificaciones deshabilitadas en esta página
-          navigate("/admin/mayoristas");
+          navigate(ROUTES.adminWholesalers);
         } finally {
           setIsLoadingData(false);
         }
@@ -123,7 +124,7 @@ const NewMayoristaPage = () => {
       const opKey = `mayorista:${isEditing ? "update" : "create"}:${Date.now()}`;
       setOperation(opKey, opPromise);
 
-      navigate("/admin/mayoristas", {
+      navigate(ROUTES.adminWholesalers, {
         state: {
           pendingOperation: true,
           operationType: isEditing ? "update" : "create",
@@ -141,7 +142,7 @@ const NewMayoristaPage = () => {
   };
 
   const handleCancel = () => {
-    navigate("/admin/mayoristas");
+    navigate(ROUTES.adminWholesalers);
   };
 
   if (isLoadingData) {

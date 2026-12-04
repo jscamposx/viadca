@@ -26,6 +26,7 @@ import { useNotifications } from "../hooks/useNotifications";
 import Pagination from "../../../components/ui/Pagination";
 import api from "../../../api";
 import { getOperation, clearOperation } from "../utils/operationBus";
+import { ROUTES } from "../../../app/routes";
 
 const AdminMayoristasPage = () => {
   const location = useLocation();
@@ -370,7 +371,7 @@ const AdminMayoristasPage = () => {
                 <span>Actualizar</span>
               </button>
               <Link
-                to="/admin/mayoristas/nuevo"
+                to={ROUTES.adminWholesalerNew}
                 className="group relative flex transform items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-700 px-5 py-3 text-sm font-semibold whitespace-nowrap text-white shadow-lg transition-all duration-400 ease-out hover:-translate-y-0.5 hover:from-blue-600 hover:via-indigo-500 hover:to-purple-600 hover:shadow-xl sm:text-base"
               >
                 <FiPlus className="h-4 w-4 sm:h-5 sm:w-5" />
@@ -985,7 +986,7 @@ const AdminMayoristasPage = () => {
                 </button>
 
                 <Link
-                  to="/admin/mayoristas/nuevo"
+                  to={ROUTES.adminWholesalerNew}
                   className="group transform rounded-xl bg-gradient-to-r from-purple-600 to-indigo-700 px-4 py-2.5 text-sm font-semibold text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:from-purple-700 hover:to-indigo-800 hover:shadow-xl sm:rounded-2xl sm:px-6 sm:py-3 sm:text-base"
                 >
                   <span className="flex items-center justify-center gap-2">

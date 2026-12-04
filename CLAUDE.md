@@ -236,6 +236,20 @@ Deuda conocida, con dueño asignado por fase:
   `package.json`. `@swc/core`, `@tailwindcss/oxide` y `esbuild` compilan
   binarios nativos y los necesitan; `core-js` solo imprime un mensaje de
   donaciones, así que queda desaprobado.
+- **`PackageViewPage.jsx` todavía navega con recarga completa** (regla 5.1):
+  `window.location.href = "/"` en `:185` y `:242`, `= "/paquetes"` en `:249`,
+  y `window.location.assign("/")` en `:424`, `:434` y `:437`. Funciona, pero
+  recarga la app entera en vez de usar el router. Se arregla en el barrido de
+  la fase 4 o en la descomposición de la fase 9, que ya tocan ese archivo de
+  1.178 líneas; no se tocó en la fase 3 para no abrir ese frente a medias.
+- **`target="_blank"` interno: excepción razonada.** La regla 5.1 lo prohíbe,
+  pero se conserva en cuatro sitios donde quitarlo empeora las cosas: los
+  enlaces a términos y privacidad del registro (`RegisterPage.jsx:580,590`),
+  porque abrirlos en la misma pestaña tira un formulario a medio llenar; y la
+  vista previa de un paquete desde el admin (`PapeleraItemCard.jsx:253`,
+  `AdminPackagesPage.jsx:1781`, `PackageLookupPanel.jsx:344`), porque el
+  administrador perdería su lista filtrada. Los cuatro llevan
+  `rel="noopener noreferrer"` y usan `<Link>`, no `<a href>`.
 - **Duplicados en `styles/animations.css`**: `.animate-fade-in` y
   `.hover-lift:hover` están definidos dos veces. Es intencional — preserva la
   cascada que tenían `index.css` y `App.css` por separado. Se resuelve en la

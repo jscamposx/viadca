@@ -17,6 +17,7 @@ import {
   FiAlertTriangle,
 } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
+import { ROUTES } from "../../../app/routes";
 
 const TermsPage = () => {
   const lastUpdate = "Agosto 2025";
@@ -287,7 +288,7 @@ const TermsPage = () => {
 
               <div className="pt-8 pb-4 text-center">
                 <Link
-                  to="/"
+                  to={ROUTES.home}
                   className="text-sm font-semibold text-slate-400 transition-colors hover:text-orange-600"
                 >
                   &larr; Volver al inicio

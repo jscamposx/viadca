@@ -12,6 +12,7 @@ import {
   FiAlertCircle,
   FiCheckCircle,
 } from "react-icons/fi";
+import { ROUTES } from "../../../app/routes";
 
 const LoginPage = () => {
   const navigate = useNavigate();
@@ -48,9 +49,12 @@ const LoginPage = () => {
   useEffect(() => {
     if (loginSuccess && user) {
       if (user.rol === "admin") {
-        navigate("/admin", { replace: true });
+        navigate(ROUTES.admin, { replace: true });
       } else {
-        navigate("/", { replace: true, state: { message: "¡Bienvenido!" } });
+        navigate(ROUTES.home, {
+          replace: true,
+          state: { message: "¡Bienvenido!" },
+        });
       }
     }
   }, [user, loginSuccess, navigate]);
@@ -203,7 +207,7 @@ const LoginPage = () => {
             {/* Volver al inicio */}
             <div className="mb-6">
               <Link
-                to="/"
+                to={ROUTES.home}
                 className="group inline-flex items-center gap-2 font-medium text-gray-600 transition-colors hover:text-gray-900"
               >
                 <FiArrowLeft className="h-5 w-5 transition-transform group-hover:-translate-x-1" />
@@ -365,7 +369,7 @@ const LoginPage = () => {
                       </label>
                     </div>
                     <Link
-                      to="/recuperar-contraseña"
+                      to={ROUTES.forgotPassword}
                       className="text-sm font-medium text-indigo-600 transition-colors hover:text-indigo-800"
                     >
                       ¿Olvidaste contraseña?
@@ -418,7 +422,7 @@ const LoginPage = () => {
                 {/* Crear cuenta */}
                 <div>
                   <Link
-                    to="/registro"
+                    to={ROUTES.register}
                     className="group block w-full rounded-xl border border-gray-300 bg-white px-6 py-3.5 text-center font-medium text-gray-700 shadow-sm transition-all duration-300 hover:border-gray-400 hover:bg-gray-50"
                   >
                     <div className="flex items-center justify-center gap-2">

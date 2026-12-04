@@ -17,6 +17,7 @@ import {
   FiAlertCircle,
   FiRefreshCw,
 } from "react-icons/fi";
+import { ROUTES } from "../../../app/routes";
 
 const MyPackagesPage = () => {
   const { user, isAuthenticated } = useAuth();
@@ -168,7 +169,7 @@ const MyPackagesPage = () => {
                   {/* Botones de acción */}
                   <div className="space-y-3">
                     <Link
-                      to="/iniciar-sesion"
+                      to={ROUTES.login}
                       className="flex w-full transform items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-purple-600 to-blue-600 px-6 py-4 font-bold text-white shadow-lg transition-all duration-300 hover:scale-[1.02] hover:from-purple-700 hover:to-blue-700 hover:shadow-xl"
                     >
                       <FiLock className="h-5 w-5" />
@@ -176,7 +177,7 @@ const MyPackagesPage = () => {
                     </Link>
 
                     <Link
-                      to="/paquetes"
+                      to={ROUTES.packages}
                       className="flex w-full items-center justify-center gap-2 rounded-xl bg-slate-100 px-6 py-3 font-semibold text-slate-700 transition-all duration-300 hover:bg-slate-200"
                     >
                       <FiGlobe className="h-5 w-5" />
@@ -184,7 +185,7 @@ const MyPackagesPage = () => {
                     </Link>
 
                     <Link
-                      to="/"
+                      to={ROUTES.home}
                       className="mt-4 block text-center text-sm font-medium text-slate-500 transition-colors hover:text-slate-700"
                     >
                       ← Volver al Inicio
@@ -196,7 +197,7 @@ const MyPackagesPage = () => {
                     <p className="text-sm text-slate-600">
                       ¿No tienes una cuenta?{" "}
                       <Link
-                        to="/registro"
+                        to={ROUTES.register}
                         className="font-semibold text-purple-600 underline hover:text-purple-700"
                       >
                         Regístrate aquí
@@ -410,7 +411,7 @@ const MyPackagesPage = () => {
 
                   {/* Action Button */}
                   <Link
-                    to="/paquetes"
+                    to={ROUTES.packages}
                     className="inline-flex transform items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-8 py-4 font-bold text-white shadow-lg transition-all hover:scale-[1.02] hover:from-blue-700 hover:to-indigo-700 hover:shadow-xl"
                   >
                     <FiGlobe className="h-5 w-5" />

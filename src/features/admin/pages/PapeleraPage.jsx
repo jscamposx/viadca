@@ -6,6 +6,7 @@ import { useNotifications } from "../hooks/useNotifications";
 import Pagination from "../../../components/ui/Pagination";
 import usePapelera from "../hooks/usePapelera";
 import AdminHeaderCard from "../components/AdminHeaderCard";
+import { ROUTES } from "../../../app/routes";
 
 const PapeleraItemCard = lazy(() => import("../components/PapeleraItemCard"));
 const ConfirmDialog = lazy(() => import("../components/ConfirmDialog"));
@@ -299,7 +300,7 @@ const PapeleraPage = () => {
                 No hay elementos en la papelera.
               </p>
               <Link
-                to="/admin"
+                to={ROUTES.admin}
                 className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-700 px-6 py-3 font-semibold text-white shadow-lg transition-transform hover:-translate-y-0.5 hover:from-blue-700 hover:to-indigo-800"
               >
                 <FiHome className="h-4 w-4" /> Dashboard

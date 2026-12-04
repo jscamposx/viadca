@@ -18,6 +18,7 @@ import UnifiedNav from "../../../components/layout/UnifiedNav";
 import Footer from "../../home/components/Footer";
 import { useContactInfo } from "../../../hooks/useContactInfo";
 import { useAuth } from "../../../contexts/AuthContext";
+import { ROUTES } from "../../../app/routes";
 
 const PackageCard = ({ paquete }) => {
   const img =
@@ -678,7 +679,7 @@ const DestinationsPage = () => {
                     </button>
 
                     <Link
-                      to="/"
+                      to={ROUTES.home}
                       className="inline-flex w-full items-center justify-center gap-2 rounded-lg border-2 border-gray-300 bg-white px-6 py-3 font-medium text-gray-700 shadow-sm transition-all duration-200 hover:border-blue-600 hover:text-blue-600 hover:shadow-md sm:w-auto"
                     >
                       <svg

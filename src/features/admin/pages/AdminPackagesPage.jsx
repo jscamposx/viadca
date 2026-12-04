@@ -39,6 +39,7 @@ import { getImageUrl } from "../../../utils/imageUtils";
 import ConfirmDialog from "../components/ConfirmDialog";
 import { formatPrecio, sanitizeMoneda } from "../../../utils/priceUtils";
 import { getOperation, clearOperation } from "../utils/operationBus";
+import { ROUTES, toPackage } from "../../../app/routes";
 
 const AdminPaquetes = () => {
   const location = useLocation();
@@ -702,7 +703,7 @@ const AdminPaquetes = () => {
                 <span>Actualizar</span>
               </button>
               <Link
-                to="/admin/paquetes/nuevo"
+                to={ROUTES.adminPackageNew}
                 className="group relative flex transform items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-700 px-5 py-3 text-sm font-semibold whitespace-nowrap text-white shadow-lg transition-all duration-400 ease-out hover:-translate-y-0.5 hover:from-blue-600 hover:via-indigo-500 hover:to-purple-600 hover:shadow-xl sm:text-base"
               >
                 <FiPlus className="h-4 w-4 sm:h-5 sm:w-5" />
@@ -1777,7 +1778,7 @@ const AdminPaquetes = () => {
                       <div className="grid grid-cols-2 gap-2 sm:gap-3">
                         {/* Vista Previa */}
                         <Link
-                          to={`/paquetes/${paquete.url}`}
+                          to={toPackage(paquete.url)}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="grupo/vista-previa flex transform items-center justify-center gap-1 rounded-lg bg-gradient-to-r from-gray-100 to-gray-200 px-2 py-2.5 text-xs font-semibold text-gray-700 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:scale-105 hover:from-blue-50 hover:to-indigo-100 hover:text-blue-700 hover:shadow-lg sm:gap-2 sm:rounded-2xl sm:px-4 sm:py-3 sm:text-sm"
@@ -1933,7 +1934,7 @@ const AdminPaquetes = () => {
                 </button>
 
                 <Link
-                  to="/admin/paquetes/nuevo"
+                  to={ROUTES.adminPackageNew}
                   className="group duración-300 transform rounded-xl bg-gradient-to-r from-blue-600 to-indigo-700 px-4 py-2.5 text-sm font-semibold text-white shadow-lg transition-all hover:-translate-y-1 hover:from-blue-700 hover:to-indigo-800 hover:shadow-xl sm:rounded-2xl sm:px-6 sm:py-3 sm:text-base"
                 >
                   <span className="flex items-center justify-center gap-2">

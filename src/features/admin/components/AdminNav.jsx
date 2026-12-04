@@ -18,6 +18,7 @@ import {
 } from "react-icons/fi";
 import UserAvatar from "./UserAvatar";
 import { useAuth } from "../../../contexts/AuthContext";
+import { ROUTES } from "../../../app/routes";
 
 const NavItem = ({
   to,
@@ -131,7 +132,7 @@ const AdminNav = ({ isOpen, setIsOpen }) => {
 
   const handleLogout = () => {
     logout();
-    navigate("/iniciar-sesion");
+    navigate(ROUTES.login);
   };
 
   const userLinks = [

@@ -16,6 +16,7 @@ import {
   FiPlus,
 } from "react-icons/fi";
 import { FaShip, FaRoute } from "react-icons/fa";
+import { ROUTES } from "../../../app/routes";
 
 // Badge config (copiado del Home para mantener consistencia visual)
 const getBadgeConfig = (rawType) => {
@@ -228,7 +229,7 @@ const DestinationCardSkeleton = ({ compact = false }) => (
 
 const MoreDestinationsCard = ({ compact = false }) => (
   <Link
-    to="/paquetes"
+    to={ROUTES.packages}
     aria-label="Ver todos los destinos"
     className={`relative ${compact ? "flex w-[250px] min-w-[250px] snap-start" : "hidden lg:flex"} group min-h-full flex-col items-center justify-center overflow-hidden rounded-2xl border border-blue-200/60 bg-white/60 p-6 text-center shadow-[0_4px_18px_-4px_rgba(37,99,235,0.15)] backdrop-blur-sm transition-all duration-500 hover:border-blue-400/70 hover:shadow-[0_10px_32px_-6px_rgba(37,99,235,0.35)] focus-visible:ring-4 focus-visible:ring-blue-300/40 focus-visible:outline-none lg:p-8`}
   >
@@ -396,7 +397,7 @@ export default function RecommendedPackages({ currentCodigoUrl, currentId }) {
           {!loading && hasMore && (
             <div className="mt-8 text-center">
               <Link
-                to="/paquetes"
+                to={ROUTES.packages}
                 className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-md transition-all hover:shadow-lg focus-visible:ring-4 focus-visible:ring-blue-300/40 focus-visible:outline-none active:scale-[.98]"
                 aria-label="Ver todos los destinos disponibles"
               >

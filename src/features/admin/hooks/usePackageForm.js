@@ -26,6 +26,7 @@ import {
 import cloudinaryDefault, {
   cloudinaryService as cloudinaryNamed,
 } from "../../../services/cloudinaryService.js";
+import { ROUTES } from "../../../app/routes";
 
 const isUUID = (str) =>
   /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-5][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$/i.test(
@@ -737,7 +738,7 @@ export const usePackageForm = (initialPackageData = null) => {
           ? "Paquete actualizado exitosamente"
           : "Paquete creado exitosamente";
 
-        navigate("/admin/paquetes", {
+        navigate(ROUTES.adminPackages, {
           state: {
             showNotification: true,
             notificationType: "success",
