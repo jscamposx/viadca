@@ -1,0 +1,9 @@
+# pnpm 12 usa esta clave para aprobar scripts de build (pnpm 10 usa
+# pnpm.onlyBuiltDependencies en package.json; se mantienen las dos).
+# Los tres primeros compilan binarios nativos y los necesitan.
+# core-js solo imprime un mensaje de donaciones en su postinstall.
+allowBuilds:
+  '@swc/core': true
+  '@tailwindcss/oxide': true
+  esbuild: true
+  core-js: false

@@ -223,11 +223,12 @@ Deuda conocida, con dueño asignado por fase:
   de `useContactInfo` (`whatsapp: "5216181098565"`): **+52 618 109 8565** —
   confirmar antes de ponerlo, y ojo que el `telefono` de ese mismo fallback es
   `999 242 3321`, con lada de Mérida, no de Durango.
-- **`pnpm` local es 12.23.0** e ignora `pnpm.onlyBuiltDependencies` de
-  `package.json` (avisa `Ignored build scripts` para `@swc/core`,
-  `@tailwindcss/oxide`, `esbuild`). El build funciona con los binarios
-  precompilados. El campo se deja porque es el correcto para pnpm 10.x, que es
-  lo que usaría un CI.
+- **Aprobación de scripts de build de pnpm**: se declara en los dos sitios a
+  propósito. `pnpm` 12 (el local) lee `allowBuilds` de `pnpm-workspace.yaml`;
+  `pnpm` 10 (lo que usaría un CI) lee `pnpm.onlyBuiltDependencies` de
+  `package.json`. `@swc/core`, `@tailwindcss/oxide` y `esbuild` compilan
+  binarios nativos y los necesitan; `core-js` solo imprime un mensaje de
+  donaciones, así que queda desaprobado.
 - **Duplicados en `styles/animations.css`**: `.animate-fade-in` y
   `.hover-lift:hover` están definidos dos veces. Es intencional — preserva la
   cascada que tenían `index.css` y `App.css` por separado. Se resuelve en la
