@@ -80,9 +80,12 @@ const FiltersPanel = ({ open, onClose, onApply, initial }) => {
       style={{ isolation: "isolate" }}
     >
       {/* Overlay oscuro */}
-      <div
-        className={`absolute inset-0 bg-fg/80 backdrop-blur-md transition-opacity duration-300 ${open ? "opacity-100" : "pointer-events-none opacity-0"}`}
+      <button
+        type="button"
+        aria-label="Cerrar filtros"
         onClick={onClose}
+        tabIndex={open ? 0 : -1}
+        className={`absolute inset-0 bg-fg/80 backdrop-blur-md transition-opacity duration-300 ${open ? "opacity-100" : "pointer-events-none opacity-0"}`}
       />
 
       {/* Panel de filtros */}

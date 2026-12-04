@@ -255,8 +255,10 @@ const DayForecast = ({ day, isToday }) => {
   const [isExpanded, setIsExpanded] = useState(false);
 
   return (
-    <div
-      className={`relative cursor-pointer overflow-hidden rounded-control border transition-all duration-300 ${
+    <button
+      type="button"
+      aria-expanded={isExpanded}
+      className={`relative w-full cursor-pointer overflow-hidden rounded-control border text-left transition-all duration-300 ${
         isToday
           ? "border-accent/25 bg-accent-bg text-white"
           : "border-border-subtle bg-window hover:bg-divider"
@@ -335,7 +337,7 @@ const DayForecast = ({ day, isToday }) => {
           </div>
         )}
       </div>
-    </div>
+    </button>
   );
 };
 

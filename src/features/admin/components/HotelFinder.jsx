@@ -828,7 +828,6 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
                       return (
                         <div
                           key={hotel.id}
-                          onClick={() => handleSelectHotel(hotel)}
                           className={`group relative transform cursor-pointer overflow-hidden rounded-control bg-card transition-all duration-200 hover:-translate-y-1 ${
                             isSelected
                               ? "border-2 border-success bg-success/10 ring-4 ring-success/30"
@@ -1032,6 +1031,8 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
                             {/* Botón de selección */}
                             <button
                               type="button"
+                              aria-pressed={isSelected}
+                              onClick={() => handleSelectHotel(hotel)}
                               className={`flex w-full items-center justify-center gap-2 rounded-control px-3 py-2 font-medium text-white transition-all duration-200 ${
                                 isSelected
                                   ? "bg-success-bg hover:bg-success-bg"

@@ -1,5 +1,48 @@
-import { FiAlertTriangle, FiX, FiTrash2, FiCheck } from "react-icons/fi";
+import { FiAlertTriangle, FiCheck, FiTrash2 } from "react-icons/fi";
+import {
+  Button,
+  Dialog,
+  DialogClose,
+  DialogContent,
+} from "../../../shared/components/ui";
+import { cn } from "../../../shared/utils/cn";
 
+const ESTILOS = {
+  danger: {
+    Icon: FiTrash2,
+    tono: "text-destructive",
+    fondo: "bg-destructive/10",
+    borde: "border-destructive/25",
+    variante: "destructive",
+  },
+  warning: {
+    Icon: FiAlertTriangle,
+    tono: "text-warning",
+    fondo: "bg-warning/10",
+    borde: "border-warning/25",
+    variante: "suggested",
+  },
+  info: {
+    Icon: FiCheck,
+    tono: "text-accent",
+    fondo: "bg-accent/10",
+    borde: "border-accent/25",
+    variante: "suggested",
+  },
+  success: {
+    Icon: FiCheck,
+    tono: "text-success",
+    fondo: "bg-success/10",
+    borde: "border-success/25",
+    variante: "suggested",
+  },
+};
+
+/**
+ * Diálogo de confirmación. Sobre Radix: antes el fondo era un <div onClick>
+ * que cerraba al pulsar fuera, sin atrapar el foco ni responder a Escape, y
+ * el contenido tenía otro <div onClick> solo para frenar la propagación.
+ */
 const ConfirmDialog = ({
   isOpen,
   onClose,
@@ -8,85 +51,40 @@ const ConfirmDialog = ({
   message = "¿Estás seguro de que quieres eliminar este elemento?",
   confirmText = "Eliminar",
   cancelText = "Cancelar",
-  type = "danger", // danger, warning, info, success
+  type = "danger",
   itemName = "",
 }) => {
-  if (!isOpen) return null;
+  const estilo = ESTILOS[type] ?? ESTILOS.danger;
 
-  const handleBackdropClick = (e) => {
-    if (e.target === e.currentTarget) {
-      onClose();
-    }
-  };
-
-  const handleConfirm = () => {
+  const confirmar = () => {
     onConfirm();
     onClose();
   };
 
-  const typeStyles = {
-    danger: {
-      icon: <FiTrash2 className="h-6 w-6 text-destructive" />,
-      iconBg: "bg-destructive/10",
-      confirmBtn:
-        "bg-destructive-bg hover:bg-destructive-bg focus:ring-destructive/30",
-      border: "border-destructive/25",
-    },
-    warning: {
-      icon: <FiAlertTriangle className="h-6 w-6 text-warning" />,
-      iconBg: "bg-warning/10",
-      confirmBtn: "bg-warning-bg hover:bg-warning-bg focus:ring-warning/30",
-      border: "border-warning/25",
-    },
-    info: {
-      icon: <FiCheck className="h-6 w-6 text-accent" />,
-      iconBg: "bg-accent/10",
-      confirmBtn: "bg-accent-bg hover:bg-accent-bg focus:ring-accent/30",
-      border: "border-accent/25",
-    },
-    success: {
-      icon: <FiCheck className="h-6 w-6 text-success" />,
-      iconBg: "bg-success/10",
-      confirmBtn: "bg-success-bg hover:bg-success-bg focus:ring-success/30",
-      border: "border-success/25",
-    },
-  };
-
-  const currentStyle = typeStyles[type] || typeStyles.danger; // Fallback a danger si el tipo no existe
-
   return (
-    <div
-      className="fixed inset-0 z-[2000] flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm"
-      onClick={handleBackdropClick}
-    >
-      <div
-        className={`rounded-card border bg-card shadow-dialog ${currentStyle.border} mx-4 w-full max-w-md transition-all duration-300`}
-        onClick={(e) => e.stopPropagation()}
+    <Dialog open={isOpen} onOpenChange={(abierto) => !abierto && onClose()}>
+      <DialogContent
+        title={title}
+        description={message}
+        showClose={false}
+        className={cn("p-0", estilo.borde)}
       >
-        {/* Header */}
-        <div className="flex items-center justify-between border-b border-border-subtle p-6">
-          <div className="flex items-center gap-4">
-            <div className={`rounded-full p-3 ${currentStyle.iconBg}`}>
-              {currentStyle.icon}
-            </div>
-            <h3 className="text-lg font-semibold text-fg">{title}</h3>
-          </div>
-          <button
-            onClick={onClose}
-            className="rounded-control p-2 text-muted transition-all duration-200 hover:bg-divider hover:text-muted"
-            aria-label="Cerrar"
+        <div className="flex items-center gap-4 border-b border-border-subtle p-6">
+          <span
+            className={cn("rounded-full p-3", estilo.fondo)}
+            aria-hidden="true"
           >
-            <FiX className="h-5 w-5" />
-          </button>
+            <estilo.Icon className={cn("h-6 w-6", estilo.tono)} />
+          </span>
+          <h2 className="text-lg font-semibold text-fg">{title}</h2>
         </div>
 
-        {/* Content */}
         <div className="p-6">
           <p className="leading-relaxed text-muted">
             {message}
             {itemName && (
               <span className="mt-2 block font-medium text-fg">
-                "{itemName}"
+                «{itemName}»
               </span>
             )}
           </p>
@@ -95,23 +93,16 @@ const ConfirmDialog = ({
           </p>
         </div>
 
-        {/* Actions */}
-        <div className="flex items-center justify-end gap-3 border-t border-border-subtle bg-window/50 p-6">
-          <button
-            onClick={onClose}
-            className="rounded-control border border-border-subtle bg-card px-4 py-2.5 text-sm font-medium text-fg transition-all duration-200 hover:bg-window hover:text-fg focus:ring-2 focus:ring-border-subtle focus:ring-offset-2 focus:outline-none"
-          >
-            {cancelText}
-          </button>
-          <button
-            onClick={handleConfirm}
-            className={`rounded-control px-4 py-2.5 text-sm font-medium text-white transition-all duration-200 focus:ring-2 focus:ring-offset-2 focus:outline-none ${currentStyle.confirmBtn}`}
-          >
+        <div className="flex items-center justify-end gap-3 border-t border-border-subtle bg-window p-6">
+          <DialogClose asChild>
+            <Button>{cancelText}</Button>
+          </DialogClose>
+          <Button variant={estilo.variante} onClick={confirmar}>
             {confirmText}
-          </button>
+          </Button>
         </div>
-      </div>
-    </div>
+      </DialogContent>
+    </Dialog>
   );
 };
 

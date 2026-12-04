@@ -1974,20 +1974,20 @@ const AdminPaquetes = () => {
 
       {/* Modal de exportación */}
       {exportDialog.isOpen && (
-        <div
-          className="animate-fadeIn fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm"
-          onClick={() =>
-            setExportDialog({
-              isOpen: false,
-              packageId: null,
-              packageName: "",
-            })
-          }
-        >
-          <div
-            className="animate-scaleIn w-full max-w-md transform rounded-card bg-card transition-all"
-            onClick={(e) => e.stopPropagation()}
-          >
+        <div className="animate-fadeIn fixed inset-0 z-50 flex items-center justify-center p-4">
+          <button
+            type="button"
+            aria-label="Cerrar"
+            onClick={() =>
+              setExportDialog({
+                isOpen: false,
+                packageId: null,
+                packageName: "",
+              })
+            }
+            className="absolute inset-0 bg-black/50 backdrop-blur-sm"
+          />
+          <div className="animate-scaleIn relative w-full max-w-md rounded-card bg-card shadow-dialog transition-all">
             {/* Header */}
             <div className="rounded-t-card bg-accent-bg px-6 py-4">
               <h3 className="flex items-center gap-2 text-xl font-bold text-white">

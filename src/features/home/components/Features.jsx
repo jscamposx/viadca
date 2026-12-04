@@ -141,11 +141,13 @@ const FeatureModal = ({ feature, onClose }) => {
       ref={containerRef}
       className="fixed inset-0 z-100 flex items-end justify-center md:items-center"
     >
-      <div
+      <button
+        type="button"
         ref={backdropRef}
+        aria-label="Cerrar"
         onClick={handleClose}
         className="absolute inset-0 cursor-pointer bg-black/60 backdrop-blur-[2px]"
-      ></div>
+      />
       <div
         ref={modalRef}
         className="relative flex h-full w-full flex-col overflow-hidden bg-card will-change-transform md:h-[92vh] md:w-[96%] md:max-w-375 md:rounded-card"
@@ -237,16 +239,18 @@ const Features = () => {
                   }`}
                 >
                   <div className="col-span-1 w-full md:col-span-5">
-                    <div
-                      className="aspect-video w-full max-w-130 cursor-pointer overflow-hidden rounded-card bg-window"
+                    <button
+                      type="button"
+                      aria-label={`Ver detalle: ${feature.title}`}
                       onClick={() => setSelectedFeature(feature)}
+                      className="aspect-video w-full max-w-130 cursor-pointer overflow-hidden rounded-card bg-window focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                     >
                       <img
                         src={feature.image}
                         alt={feature.alt}
                         className="h-full w-full transform object-cover transition-transform duration-700 hover:scale-105"
                       />
-                    </div>
+                    </button>
                   </div>
 
                   <div className="col-span-1 flex flex-col justify-start md:col-span-7">

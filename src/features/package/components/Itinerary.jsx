@@ -98,9 +98,11 @@ const Itinerary = ({ itinerario = [] }) => {
 
                 {/* Card del día */}
                 <div className="ml-10 overflow-hidden rounded-control border border-border-subtle bg-card transition-all duration-300 hover:border-accent/25 sm:ml-14 sm:rounded-card">
-                  <div
-                    className="cursor-pointer p-4 transition-colors duration-200 hover:bg-window sm:p-5"
+                  <button
+                    type="button"
+                    aria-expanded={isExpanded}
                     onClick={() => toggleExpanded(item.id)}
+                    className="w-full cursor-pointer p-4 text-left transition-colors duration-200 hover:bg-window focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent sm:p-5"
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex min-w-0 flex-1 items-start gap-3">
@@ -128,7 +130,7 @@ const Itinerary = ({ itinerario = [] }) => {
                         )}
                       </div>
                     </div>
-                  </div>
+                  </button>
 
                   {isExpanded && (
                     <div className="animate-in slide-in-from-top-2 border-t border-border-subtle px-4 pb-4 duration-300 sm:px-5 sm:pb-5">

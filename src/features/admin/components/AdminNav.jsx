@@ -46,15 +46,25 @@ const AdminNav = ({ isOpen, setIsOpen }) => {
 
   const Enlaces = ({ collapsed, onNavigate }) => (
     <>
-      <ul className="space-y-1" onClick={onNavigate}>
+      <ul className="space-y-1">
         {ADMIN_NAV_LINKS.map((l) => (
-          <AdminNavItem key={l.to} {...l} collapsed={collapsed} />
+          <AdminNavItem
+            key={l.to}
+            {...l}
+            collapsed={collapsed}
+            onNavigate={onNavigate}
+          />
         ))}
       </ul>
       <Divider className="my-3" />
-      <ul className="space-y-1" onClick={onNavigate}>
+      <ul className="space-y-1">
         {ADMIN_USER_LINKS.map((l) => (
-          <AdminNavItem key={l.to} {...l} collapsed={collapsed} />
+          <AdminNavItem
+            key={l.to}
+            {...l}
+            collapsed={collapsed}
+            onNavigate={onNavigate}
+          />
         ))}
         <AdminNavItem
           Icon={LOGOUT_ICON}

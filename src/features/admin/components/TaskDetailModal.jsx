@@ -1,4 +1,5 @@
 import React from "react";
+import { Dialog, DialogContent } from "../../../shared/components/ui";
 import {
   FiX,
   FiUser,
@@ -99,19 +100,13 @@ const TaskDetailModal = ({ task, isOpen, onClose }) => {
   const StatusIcon = config.icon;
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto">
-      {/* Backdrop */}
-      <div
-        className="fixed inset-0 bg-black/50 backdrop-blur-sm transition-opacity"
-        onClick={onClose}
-      />
-
-      {/* Modal */}
-      <div className="flex min-h-full items-center justify-center p-4">
-        <div
-          className="relative w-full max-w-3xl rounded-card border border-border-subtle bg-card shadow-dialog"
-          onClick={(e) => e.stopPropagation()}
-        >
+    <Dialog open onOpenChange={(abierto) => !abierto && onClose()}>
+      <DialogContent
+        title={`Detalles de tarea ${task.taskId}`}
+        showClose={false}
+        className="max-w-3xl p-0"
+      >
+        <div className="max-h-[85vh] overflow-y-auto">
           {/* Header */}
           <div className="relative border-b border-border-subtle bg-accent/10 px-6 py-5">
             <div className="flex items-center justify-between">
@@ -334,8 +329,8 @@ const TaskDetailModal = ({ task, isOpen, onClose }) => {
             </div>
           </div>
         </div>
-      </div>
-    </div>
+      </DialogContent>
+    </Dialog>
   );
 };
 

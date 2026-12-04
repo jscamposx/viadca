@@ -118,14 +118,16 @@ const MayoristasForm = ({ formData, onFormChange }) => {
             (m) => m.id === mayorista.id,
           );
           return (
-            <div
+            <button
+              type="button"
               key={mayorista.id}
-              className={`relative cursor-pointer rounded-card border-2 p-5 transition-all duration-200 ${
-                isSelected
-                  ? "scale-[1.02] transform border-accent/25 bg-accent/10"
-                  : "border-border-subtle bg-card hover:border-border-subtle hover:bg-window"
-              }`}
+              aria-pressed={isSelected}
               onClick={() => handleMayoristaToggle(mayorista)}
+              className={`relative w-full cursor-pointer rounded-card border-2 p-5 text-left transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+                isSelected
+                  ? "border-accent/25 bg-accent/10"
+                  : "border-border-subtle bg-card hover:bg-window"
+              }`}
             >
               <div className="flex items-start gap-4">
                 <div
@@ -188,7 +190,7 @@ const MayoristasForm = ({ formData, onFormChange }) => {
                 checked={isSelected}
                 onChange={() => handleMayoristaToggle(mayorista)}
               />
-            </div>
+            </button>
           );
         })}
       </div>

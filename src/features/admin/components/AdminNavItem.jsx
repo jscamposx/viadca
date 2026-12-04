@@ -33,7 +33,16 @@ const navItem = cva(
   },
 );
 
-const AdminNavItem = ({ to, end, Icon, label, collapsed, onClick, danger }) => {
+const AdminNavItem = ({
+  to,
+  end,
+  Icon,
+  label,
+  collapsed,
+  onClick,
+  onNavigate,
+  danger,
+}) => {
   const contenido = (activo) => (
     <>
       <Icon className="h-5 w-5 shrink-0" aria-hidden="true" />
@@ -64,6 +73,7 @@ const AdminNavItem = ({ to, end, Icon, label, collapsed, onClick, danger }) => {
       <NavLink
         to={to}
         end={end}
+        onClick={onNavigate}
         title={collapsed ? label : undefined}
         className={({ isActive }) => navItem({ active: isActive, collapsed })}
       >
