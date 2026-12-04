@@ -471,7 +471,10 @@ const DestinationsPage = () => {
       />
 
       <PageTransition>
-        <div className="flex min-h-screen flex-col bg-gradient-to-br from-slate-50 via-white to-blue-50/20">
+        <main
+          id="main-content"
+          className="flex min-h-screen flex-col bg-gradient-to-br from-slate-50 via-white to-blue-50/20"
+        >
           {/* Hero Section */}
           <DestinationsHero />
 
@@ -757,7 +760,7 @@ const DestinationsPage = () => {
           />
           {/* Botón flotante volver arriba */}
           <ScrollTopButton />
-        </div>
+        </main>
       </PageTransition>
     </>
   );

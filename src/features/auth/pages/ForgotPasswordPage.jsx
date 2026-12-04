@@ -215,7 +215,10 @@ const ForgotPasswordPage = () => {
 
   return (
     <PageTransition>
-      <div className="flex min-h-screen flex-col overflow-hidden bg-accent/10 md:flex-row">
+      <main
+        id="main-content"
+        className="flex min-h-screen flex-col overflow-hidden bg-accent/10 md:flex-row"
+      >
         {/* Panel visual para escritorio */}
         <div className="relative hidden min-h-screen overflow-hidden bg-accent-bg md:flex md:w-1/2">
           <div className="absolute inset-0">
@@ -444,7 +447,7 @@ const ForgotPasswordPage = () => {
           © {new Date().getFullYear()} VIADCA by Zafiro Tours. Todos los
           derechos reservados.
         </div>
-      </div>
+      </main>
     </PageTransition>
   );
 };

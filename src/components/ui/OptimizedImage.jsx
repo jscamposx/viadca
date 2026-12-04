@@ -15,7 +15,9 @@ import { cn } from "../../shared/utils/cn";
  */
 const OptimizedImage = ({
   src,
-  alt = "",
+  // `alt` es obligatorio: con un valor por defecto, ESLint no puede ver que
+  // falta y una omision produce en silencio una imagen decorativa.
+  alt,
   className = "",
   width,
   height,

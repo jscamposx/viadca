@@ -42,7 +42,10 @@ const PendingApprovalPage = () => {
 
   return (
     <PageTransition>
-      <div className="flex min-h-screen flex-col overflow-hidden bg-window md:flex-row">
+      <main
+        id="main-content"
+        className="flex min-h-screen flex-col overflow-hidden bg-window md:flex-row"
+      >
         {/* Panel izquierdo */}
         <div className="relative hidden min-h-screen overflow-hidden bg-warning-bg md:flex md:w-1/2">
           <div className="absolute inset-0">
@@ -453,7 +456,7 @@ const PendingApprovalPage = () => {
           © {new Date().getFullYear()} VIADCA by Zafiro Tours. Todos los
           derechos reservados.
         </div>
-      </div>
+      </main>
     </PageTransition>
   );
 };

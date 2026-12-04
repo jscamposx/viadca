@@ -158,9 +158,9 @@ const Carousel = () => {
     >
       <div className="mx-auto w-full max-w-375">
         <div className="mb-8 flex flex-col items-center justify-between gap-4 sm:mb-12 sm:flex-row sm:gap-0">
-          <h1 className="text-center text-4xl font-extrabold tracking-tighter text-fg uppercase sm:text-left sm:text-6xl">
+          <h2 className="text-center text-4xl font-extrabold tracking-tighter text-fg uppercase sm:text-left sm:text-6xl">
             Viajes
-          </h1>
+          </h2>
 
           {/* Botones ocultos en móvil (hidden) y visibles en tablet/desktop (sm:flex) */}
           <div className="hidden gap-4 sm:flex">

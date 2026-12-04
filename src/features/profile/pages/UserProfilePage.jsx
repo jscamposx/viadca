@@ -170,7 +170,10 @@ const UserProfilePage = () => {
 
   return (
     <PageTransition>
-      <div className="relative min-h-screen bg-[#f8fafc] pb-12 font-sans">
+      <main
+        id="main-content"
+        className="relative min-h-screen bg-[#f8fafc] pb-12 font-sans"
+      >
         {/* --- BANNER SUPERIOR (Diseño Solicitado) --- */}
         <div className="absolute top-0 left-0 z-0 h-72 w-full bg-accent-bg">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,#ffffff_1px,transparent_0)] bg-[length:20px_20px] opacity-10"></div>
@@ -432,7 +435,7 @@ const UserProfilePage = () => {
             </div>
           </div>
         </div>
-      </div>
+      </main>
     </PageTransition>
   );
 };

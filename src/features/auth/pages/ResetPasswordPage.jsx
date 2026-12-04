@@ -275,7 +275,10 @@ const ResetPasswordPage = () => {
   // Vista del formulario
   return (
     <PageTransition>
-      <div className="flex min-h-screen items-center justify-center bg-accent/10 p-4">
+      <main
+        id="main-content"
+        className="flex min-h-screen items-center justify-center bg-accent/10 p-4"
+      >
         <div className="w-full max-w-[28rem] sm:max-w-md md:max-w-lg">
           {/* Volver al inicio - Mobile */}
           <div className="mb-6 sm:hidden">
@@ -528,7 +531,7 @@ const ResetPasswordPage = () => {
             </Link>
           </div>
         </div>
-      </div>
+      </main>
     </PageTransition>
   );
 };

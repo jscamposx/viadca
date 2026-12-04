@@ -8,6 +8,7 @@ import ScrollToTop from "./components/ui/ScrollToTop";
 import { ASCII_ALIASES, ROUTES, adminChildPath } from "./app/routes";
 import NotFoundPage from "./app/NotFoundPage";
 import RouteFallback from "./app/RouteFallback";
+import SkipLink from "./app/SkipLink";
 
 // Todas las rutas van en lazy: antes solo FaqPage lo estaba y el bundle
 // inicial del sitio público arrastraba el panel de administración entero.
@@ -85,6 +86,7 @@ function AppRoutes() {
 
   return (
     <>
+      <SkipLink />
       <ScrollToTop />
       {/*
         El Suspense va FUERA de AnimatePresence a propósito. Dentro, el

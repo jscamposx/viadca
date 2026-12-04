@@ -1,5 +1,6 @@
 import js from "@eslint/js";
 import globals from "globals";
+import jsxA11y from "eslint-plugin-jsx-a11y";
 import react from "eslint-plugin-react";
 import reactHooks from "eslint-plugin-react-hooks";
 import reactRefresh from "eslint-plugin-react-refresh";
@@ -25,13 +26,34 @@ export default defineConfig([
         sourceType: "module",
       },
     },
-    plugins: { react },
+    plugins: { react, "jsx-a11y": jsxA11y },
     rules: {
       // Sin esta regla, ESLint no sabe que <Foo /> usa la variable Foo, y
       // marca como no usado cualquier componente que solo aparezca en JSX.
       // El varsIgnorePattern de abajo era el apaño: cubre los imports en
       // mayúscula, pero no los props desestructurados.
       "react/jsx-uses-vars": "error",
+
+      // Accesibilidad. El nivel refleja lo que ya esta limpio: lo que no
+      // tiene violaciones entra como error para que no vuelva a entrar
+      // ninguna; lo que todavia tiene deuda entra como warning y sube
+      // cuando se cierre.
+      "jsx-a11y/alt-text": [
+        "error",
+        { elements: ["img"], img: ["OptimizedImage"] },
+      ],
+      "jsx-a11y/anchor-is-valid": "error",
+      "jsx-a11y/heading-has-content": "error",
+      "jsx-a11y/interactive-supports-focus": "error",
+      "jsx-a11y/aria-props": "error",
+      "jsx-a11y/aria-role": "error",
+      "jsx-a11y/role-has-required-aria-props": "error",
+      // 8 sitios pendientes, todos clics sobre imagenes dentro de visores
+      "jsx-a11y/click-events-have-key-events": "warn",
+      "jsx-a11y/no-static-element-interactions": "warn",
+      "jsx-a11y/no-noninteractive-element-interactions": "warn",
+      // 53 pendientes: <label> sin htmlFor junto a <input> sin id
+      "jsx-a11y/label-has-associated-control": "warn",
       "no-unused-vars": ["error", { varsIgnorePattern: "^[A-Z_]" }],
     },
   },
