@@ -199,8 +199,8 @@ curl -A facebookexternalhit https://www.viadca.app/paquetes/<codigo> | grep "og:
 
 ## 10. Estado actual
 
-**Fases 1 a 4 completadas.** Siguiente: fase 5, accesibilidad (primitivas
-Radix, los 19 `<div onClick>`, jerarquía de encabezados).
+**Fases 1 a 5 completadas.** Siguiente: fase 6, SEO (llamar a `useSEO`
+desde las 24 páginas que no lo hacen).
 
 Deuda conocida, con dueño asignado por fase:
 
@@ -259,6 +259,22 @@ Deuda conocida, con dueño asignado por fase:
   `.hover-lift:hover` están definidos dos veces. Es intencional — preserva la
   cascada que tenían `index.css` y `App.css` por separado. Se resuelve en la
   fase 4, cuando esa capa pasa a tokens.
+
+### Deuda de accesibilidad que queda (14 avisos)
+
+- **11 clics sobre imágenes dentro de visores** (`LightboxModal`,
+  `ImageCarousel`, `OptimizedImage`, `DestinationImageManager`) y la zona de
+  arrastre de `CloudinaryImageUploader`. En todos hay otra vía por teclado,
+  pero la imagen en sí no es alcanzable.
+- **3 `<label>` lejos de su control** en `HotelFinder` y `PackageForm`.
+
+Las reglas de `jsx-a11y` están en `eslint.config.js` con el nivel que
+refleja el estado real: **error** para las siete que ya pasan limpias,
+**warning** para las dos familias con deuda. Cuando se cierren, suben.
+
+Ojo con `label-has-associated-control`: lleva `depth: 4` a propósito. Con
+el 2 por defecto marca como "sin texto accesible" etiquetas que sí lo
+tienen, solo que dentro de un `<div><span>`.
 
 ### Nota sobre el barrido de la fase 4
 
