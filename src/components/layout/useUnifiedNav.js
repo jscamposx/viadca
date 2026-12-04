@@ -126,3 +126,27 @@ export function useDisplayUser(user) {
     userInitial: displayName.charAt(0).toUpperCase(),
   };
 }
+
+/**
+ * Desplaza hasta una sección delegando el offset en su scroll-margin-top, y
+ * si la sección no lo define, lo calcula a partir del alto de la cabecera.
+ */
+export function useScrollToSection(headerHeight) {
+  return (id) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    try {
+      const smt = parseFloat(getComputedStyle(el).scrollMarginTop || "0");
+      if (Number.isNaN(smt) || smt === 0) {
+        const y =
+          window.scrollY + el.getBoundingClientRect().top - (headerHeight + 24);
+        window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+      } else {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    } catch {
+      const y = window.scrollY + el.getBoundingClientRect().top;
+      window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+    }
+  };
+}
