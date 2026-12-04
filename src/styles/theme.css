@@ -1,0 +1,135 @@
+/* ============================================================================
+   Sistema de diseño Viadca — GNOME / Adwaita
+   ----------------------------------------------------------------------------
+   Una rampa de neutro, UN acento (azul de marca) y color semántico solo para
+   destructivo / alerta / éxito. Superficies planas: borde de 1px y divisores,
+   con elevación reservada a diálogos y popovers.
+
+   MODO OSCURO: los valores están definidos en pares desde el primer día, pero
+   durante las fases 2-4 el oscuro es OPT-IN con <html data-theme="dark">.
+   Todavía no se engancha a prefers-color-scheme porque la mayoría de la app
+   sigue con bg-white y slate/gray a pelo: activarlo ahora dejaría media
+   interfaz clara sobre tokens oscuros. La fase 4, al terminar el barrido de
+   paleta, añade el @media y pasa color-scheme a "light dark".
+   ============================================================================ */
+
+:root {
+  color-scheme: light;
+
+  /* -- Superficies (valores de libadwaita) -- */
+  --vd-window: #fafafa;
+  --vd-view: #ffffff;
+  --vd-headerbar: #ebebeb;
+  --vd-card: #ffffff;
+  --vd-border: rgb(0 0 0 / 0.15);
+  --vd-divider: rgb(0 0 0 / 0.08);
+
+  /* -- Texto -- */
+  --vd-fg: #1d1d20;
+  --vd-muted: rgb(0 0 0 / 0.55);
+
+  /* -- Acento: dos tokens, como libadwaita --
+     `accent` es para texto, iconos y enlaces SOBRE una superficie, así que
+     tiene que contrastar contra ella.
+     `accent-bg` es el relleno de un botón, y lleva texto blanco encima.
+     En claro coinciden; en oscuro no pueden. */
+  --vd-accent: #0b4fa3;
+  --vd-accent-bg: #0b4fa3;
+  --vd-accent-bg-hover: #094386;
+  --vd-accent-fg: #ffffff;
+
+  /* -- Semánticos -- */
+  --vd-destructive: #c01c28;
+  --vd-destructive-bg: #c01c28;
+  --vd-destructive-fg: #ffffff;
+  --vd-warning: #a66800;
+  --vd-warning-bg: #e5a50a;
+  --vd-warning-fg: #1d1d20;
+  --vd-success: #1b7f52;
+  --vd-success-bg: #2ec27e;
+  --vd-success-fg: #1d1d20;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --vd-window: #242424;
+  --vd-view: #1e1e1e;
+  --vd-headerbar: #303030;
+  --vd-card: rgb(255 255 255 / 0.08);
+  --vd-border: rgb(255 255 255 / 0.15);
+  --vd-divider: rgb(255 255 255 / 0.1);
+
+  --vd-fg: #ffffff;
+  --vd-muted: rgb(255 255 255 / 0.7);
+
+  /* El azul de marca #0b4fa3 sobre #1e1e1e es azul oscuro sobre casi-negro:
+     ni el texto se lee ni el botón se separa del fondo. En oscuro el acento
+     de texto se aclara y el relleno sube a un azul más saturado, los dos
+     derivados de la marca y los dos por encima de 4.5:1. */
+  --vd-accent: #7ab4ea;
+  --vd-accent-bg: #1a6fd4;
+  --vd-accent-bg-hover: #2a7fe4;
+  --vd-accent-fg: #ffffff;
+
+  --vd-destructive: #ff938c;
+  --vd-destructive-bg: #c01c28;
+  --vd-destructive-fg: #ffffff;
+  --vd-warning: #f8e45c;
+  --vd-warning-bg: #e5a50a;
+  --vd-warning-fg: #1d1d20;
+  --vd-success: #8ff0a4;
+  --vd-success-bg: #2ec27e;
+  --vd-success-fg: #1d1d20;
+}
+
+/* ----------------------------------------------------------------------------
+   Mapeo a utilidades de Tailwind.
+   `inline` hace que Tailwind use la var() tal cual en vez de crear otra
+   indirección, que es lo que permite que el tema cambie en runtime.
+
+   Los radios van con nombres propios (rounded-control / -popover / -card) en
+   vez de pisar rounded-sm/md/lg: la app tiene 1.400+ usos de los radios por
+   defecto y pisarlos cambiaría el render de toda la interfaz antes del
+   barrido de la fase 4.
+   -------------------------------------------------------------------------- */
+@theme inline {
+  /* Inter: la tipografía de Zorin. Una sola familia, sin serif de
+     display. Se carga por <link> en index.html. */
+  --font-sans:
+    "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --default-font-family: var(--font-sans);
+
+  --color-window: var(--vd-window);
+  --color-view: var(--vd-view);
+  --color-headerbar: var(--vd-headerbar);
+  --color-card: var(--vd-card);
+  --color-border-subtle: var(--vd-border);
+  --color-divider: var(--vd-divider);
+
+  --color-fg: var(--vd-fg);
+  --color-muted: var(--vd-muted);
+
+  --color-accent: var(--vd-accent);
+  --color-accent-bg: var(--vd-accent-bg);
+  --color-accent-bg-hover: var(--vd-accent-bg-hover);
+  --color-accent-fg: var(--vd-accent-fg);
+
+  --color-destructive: var(--vd-destructive);
+  --color-destructive-bg: var(--vd-destructive-bg);
+  --color-destructive-fg: var(--vd-destructive-fg);
+  --color-warning: var(--vd-warning);
+  --color-warning-bg: var(--vd-warning-bg);
+  --color-warning-fg: var(--vd-warning-fg);
+  --color-success: var(--vd-success);
+  --color-success-bg: var(--vd-success-bg);
+  --color-success-fg: var(--vd-success-fg);
+
+  --radius-control: 6px;
+  --radius-popover: 9px;
+  --radius-card: 12px;
+
+  --shadow-dialog: 0 8px 24px rgb(0 0 0 / 0.2);
+  --shadow-popover: 0 4px 12px rgb(0 0 0 / 0.14);
+}

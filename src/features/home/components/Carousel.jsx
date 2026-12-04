@@ -156,14 +156,7 @@ const Carousel = () => {
       ref={containerRef}
       className="flex min-h-screen w-full items-center justify-center bg-white px-6 py-16 font-sans md:px-12"
     >
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-        .font-inter { font-family: 'Inter', sans-serif; }
-        .scrollbar-hide::-webkit-scrollbar { display: none; }
-        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
-      `}</style>
-
-      <div className="font-inter mx-auto w-full max-w-375">
+      <div className="mx-auto w-full max-w-375">
         <div className="mb-8 flex flex-col items-center justify-between gap-4 sm:mb-12 sm:flex-row sm:gap-0">
           <h1 className="text-center text-4xl font-extrabold tracking-tighter text-gray-900 uppercase sm:text-left sm:text-6xl">
             Viajes

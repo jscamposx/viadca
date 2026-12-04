@@ -631,7 +631,7 @@ function PackageViewPage() {
 
             <div className="relative z-10 mx-auto max-w-5xl px-4 text-center text-white">
               <div className="space-y-6 sm:space-y-7">
-                <h1 className="font-volkhov text-4xl leading-[1.1] font-extrabold tracking-tight drop-shadow-[0_4px_12px_rgba(0,0,0,0.35)] sm:text-5xl md:text-6xl lg:text-7xl">
+                <h1 className="text-4xl leading-[1.1] font-extrabold tracking-tight drop-shadow-[0_4px_12px_rgba(0,0,0,0.35)] sm:text-5xl md:text-6xl lg:text-7xl">
                   <span className="[text-wrap:balance] text-white">
                     {paquete.titulo}
                   </span>
@@ -729,7 +729,7 @@ function PackageViewPage() {
                         <FiInfo className="h-7 w-7 text-white" />
                       </div>
                       <div className="flex-1">
-                        <h2 className="font-volkhov text-2xl leading-tight font-bold text-gray-900 sm:text-3xl">
+                        <h2 className="text-2xl leading-tight font-bold text-gray-900 sm:text-3xl">
                           Información del Paquete
                         </h2>
                         <p className="text-sm text-gray-600 sm:text-base">
@@ -752,7 +752,7 @@ function PackageViewPage() {
                             <FiSun className="h-7 w-7 text-white" />
                           </div>
                           <div className="flex-1">
-                            <h2 className="font-volkhov text-2xl leading-tight font-bold text-gray-900 sm:text-3xl">
+                            <h2 className="text-2xl leading-tight font-bold text-gray-900 sm:text-3xl">
                               Pronóstico del Clima
                             </h2>
                             <p className="text-sm text-gray-600 sm:text-base">
@@ -782,7 +782,7 @@ function PackageViewPage() {
                         <FiMapPin className="h-7 w-7 text-white" />
                       </div>
                       <div className="flex-1">
-                        <h2 className="font-volkhov text-2xl leading-tight font-bold text-gray-900 sm:text-3xl">
+                        <h2 className="text-2xl leading-tight font-bold text-gray-900 sm:text-3xl">
                           Ruta del Viaje
                         </h2>
                         <p className="text-sm text-gray-600 sm:text-base">
@@ -815,7 +815,7 @@ function PackageViewPage() {
                           <FiCalendar className="h-7 w-7 text-white" />
                         </div>
                         <div className="flex-1">
-                          <h2 className="font-volkhov text-2xl leading-tight font-bold text-gray-900 sm:text-3xl">
+                          <h2 className="text-2xl leading-tight font-bold text-gray-900 sm:text-3xl">
                             Itinerario Detallado
                           </h2>
                           <p className="text-sm text-gray-600 sm:text-base">
@@ -837,7 +837,7 @@ function PackageViewPage() {
                           <FiHome className="h-7 w-7 text-white" />
                         </div>
                         <div className="flex-1">
-                          <h2 className="font-volkhov text-2xl leading-tight font-bold text-gray-900 sm:text-3xl">
+                          <h2 className="text-2xl leading-tight font-bold text-gray-900 sm:text-3xl">
                             Tu Alojamiento
                           </h2>
                           <p className="text-sm text-gray-600 sm:text-base">
@@ -863,7 +863,7 @@ function PackageViewPage() {
                             <FiInfo className="h-6 w-6 text-white" />
                           </div>
                           <div>
-                            <h3 className="font-volkhov text-xl font-bold text-gray-900 sm:text-2xl">
+                            <h3 className="text-xl font-bold text-gray-900 sm:text-2xl">
                               Notas Importantes
                             </h3>
                             <p className="text-sm text-gray-600">
@@ -894,7 +894,7 @@ function PackageViewPage() {
                             <FiCheckSquare className="h-6 w-6 text-white" />
                           </div>
                           <div>
-                            <h3 className="font-volkhov text-xl font-bold text-gray-900 sm:text-2xl">
+                            <h3 className="text-xl font-bold text-gray-900 sm:text-2xl">
                               Requisitos
                             </h3>
                             <p className="text-sm text-gray-600">
@@ -918,7 +918,7 @@ function PackageViewPage() {
                             <FiCheckSquare className="h-6 w-6 text-white" />
                           </div>
                           <div>
-                            <h3 className="font-volkhov text-xl font-bold text-gray-900 sm:text-2xl">
+                            <h3 className="text-xl font-bold text-gray-900 sm:text-2xl">
                               ¿Qué Incluye?
                             </h3>
                             <p className="text-sm text-gray-600">
@@ -949,7 +949,7 @@ function PackageViewPage() {
                             <FiX className="h-6 w-6 text-white" />
                           </div>
                           <div>
-                            <h3 className="font-volkhov text-xl font-bold text-gray-900 sm:text-2xl">
+                            <h3 className="text-xl font-bold text-gray-900 sm:text-2xl">
                               No Incluye
                             </h3>
                             <p className="text-sm text-gray-600">

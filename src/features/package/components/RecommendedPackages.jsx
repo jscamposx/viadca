@@ -327,7 +327,7 @@ export default function RecommendedPackages({ currentCodigoUrl, currentId }) {
           <p className="mb-2 text-xs font-semibold tracking-wide text-slate-600 uppercase sm:text-sm lg:mb-3 lg:text-base">
             También te puede interesar
           </p>
-          <h2 className="font-volkhov text-2xl leading-tight font-bold text-slate-800 sm:text-3xl lg:text-4xl">
+          <h2 className="text-2xl leading-tight font-bold text-slate-800 sm:text-3xl lg:text-4xl">
             Más paquetes recomendados
           </h2>
         </AnimatedSection>

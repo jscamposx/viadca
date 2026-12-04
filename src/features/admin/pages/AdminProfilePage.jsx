@@ -180,7 +180,7 @@ const AdminProfilePage = () => {
       <div className="relative z-10 mx-auto max-w-6xl px-4 pt-28 sm:px-6 md:pt-36">
         {/* Título de la página en blanco sobre el banner */}
         <div className="mb-8 md:mb-12">
-          <h1 className="font-volkhov text-3xl font-bold text-white drop-shadow-lg md:text-4xl">
+          <h1 className="text-3xl font-bold text-white drop-shadow-lg md:text-4xl">
             Configuración de Cuenta
           </h1>
           <p className="mt-2 text-lg text-white/90 drop-shadow">

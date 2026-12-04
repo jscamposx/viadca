@@ -51,7 +51,7 @@ const PrivacyPage = () => {
                 Legal & Transparencia
               </div>
 
-              <h1 className="font-volkhov mb-4 text-3xl font-extrabold tracking-tight text-slate-900 md:text-5xl">
+              <h1 className="mb-4 text-3xl font-extrabold tracking-tight text-slate-900 md:text-5xl">
                 Política de Privacidad
               </h1>
 
@@ -263,7 +263,7 @@ const PrivacyPage = () => {
               <div className="mt-12 border-t border-slate-100 px-6 pt-10 md:border-transparent md:px-0">
                 <div className="flex flex-col items-center justify-between gap-8 rounded-2xl border border-slate-100 bg-white p-6 shadow-sm md:border-none md:bg-transparent md:p-0 md:shadow-none lg:flex-row">
                   <div className="max-w-lg text-center lg:text-left">
-                    <h3 className="font-volkhov mb-2 text-2xl font-bold text-slate-900">
+                    <h3 className="mb-2 text-2xl font-bold text-slate-900">
                       ¿Dudas sobre tus derechos ARCO?
                     </h3>
                     <p className="text-slate-500">

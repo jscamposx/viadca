@@ -388,7 +388,7 @@ const ContactPage = () => {
                 <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center lg:gap-12">
                   {/* Texto Izquierda */}
                   <div className="max-w-2xl space-y-5">
-                    <h2 className="font-volkhov text-3xl leading-tight font-bold text-slate-900">
+                    <h2 className="text-3xl leading-tight font-bold text-slate-900">
                       ¿Aún necesitas ayuda?
                     </h2>
                     <p className="text-base leading-relaxed text-slate-600 sm:text-lg">

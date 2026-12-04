@@ -641,7 +641,7 @@ const DestinationsPage = () => {
                   </div>
 
                   {/* Contenido */}
-                  <h2 className="font-volkhov mb-4 text-2xl font-bold text-gray-900 sm:text-3xl md:text-4xl">
+                  <h2 className="mb-4 text-2xl font-bold text-gray-900 sm:text-3xl md:text-4xl">
                     No hay viajes disponibles
                   </h2>
                   <p className="mb-8 text-base leading-relaxed text-gray-600 sm:text-lg">

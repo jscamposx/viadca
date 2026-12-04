@@ -189,7 +189,7 @@ const UserProfilePage = () => {
                 </div>
                 Volver
               </button>
-              <h1 className="font-volkhov text-3xl font-bold text-white md:text-4xl">
+              <h1 className="text-3xl font-bold text-white md:text-4xl">
                 Mi Perfil
               </h1>
               <p className="mt-2 text-sm text-blue-100">

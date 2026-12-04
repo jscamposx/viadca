@@ -102,7 +102,7 @@ const PackagesSection = ({
         <AnimatedSection animation="fadeUpPremium" className="mb-8">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <h2 className="font-volkhov mb-2 text-2xl font-bold text-slate-900 sm:text-3xl lg:text-4xl">
+              <h2 className="mb-2 text-2xl font-bold text-slate-900 sm:text-3xl lg:text-4xl">
                 {title}
               </h2>
               {description && (

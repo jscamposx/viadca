@@ -238,7 +238,7 @@ export default function FaqPage() {
                 <p className="text-sm font-semibold tracking-wide text-blue-600 uppercase">
                   Centro de Ayuda
                 </p>
-                <h1 className="font-volkhov text-4xl leading-tight font-bold text-slate-800 sm:text-5xl">
+                <h1 className="text-4xl leading-tight font-bold text-slate-800 sm:text-5xl">
                   Preguntas Frecuentes
                 </h1>
                 <p className="text-lg text-slate-600">
@@ -281,7 +281,7 @@ export default function FaqPage() {
         <section className="mx-auto mt-24 max-w-7xl border-t border-slate-100 pt-12">
           <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center lg:gap-12">
             <div className="max-w-2xl space-y-5">
-              <h2 className="font-volkhov text-3xl leading-tight font-bold text-slate-900">
+              <h2 className="text-3xl leading-tight font-bold text-slate-900">
                 ¿Aún necesitas ayuda?
               </h2>
               <p className="text-base leading-relaxed text-slate-600 sm:text-lg">

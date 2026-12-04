@@ -52,7 +52,7 @@ const DestinationsHero = () => {
       <div className="relative z-10 mx-auto max-w-7xl px-6 text-center text-white sm:px-6 lg:px-8">
         <AnimatedSection animation="fadeUpPremium" delay={200}>
           {/* Título principal */}
-          <h1 className="font-volkhov mb-5 text-[2.25rem] leading-[1.1] font-bold sm:mb-6 sm:text-5xl sm:leading-tight md:text-6xl lg:mb-8 lg:text-7xl xl:text-8xl">
+          <h1 className="mb-5 text-[2.25rem] leading-[1.1] font-bold sm:mb-6 sm:text-5xl sm:leading-tight md:text-6xl lg:mb-8 lg:text-7xl xl:text-8xl">
             <span className="mb-2 block text-white drop-shadow-2xl sm:mb-3">
               Descubre tu próximo
             </span>
