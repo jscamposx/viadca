@@ -65,31 +65,31 @@ const ForgotPasswordPage = () => {
 
   if (isSuccess) {
     return (
-      <div className="min-h-screen flex flex-col md:flex-row bg-gradient-to-br from-green-50 via-emerald-50 to-teal-50 overflow-hidden">
+      <div className="flex min-h-screen flex-col overflow-hidden bg-gradient-to-br from-green-50 via-emerald-50 to-teal-50 md:flex-row">
         {/* Panel visual para escritorio */}
-        <div className="hidden md:flex md:w-1/2 min-h-screen relative bg-gradient-to-br from-green-600 to-emerald-700 overflow-hidden">
+        <div className="relative hidden min-h-screen overflow-hidden bg-gradient-to-br from-green-600 to-emerald-700 md:flex md:w-1/2">
           <div className="absolute inset-0">
-            <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl"></div>
-            <div className="absolute bottom-20 left-20 w-80 h-80 bg-green-500/20 rounded-full blur-3xl"></div>
-            <div className="absolute top-1/3 left-1/4 w-64 h-64 bg-white/10 rounded-full blur-2xl"></div>
+            <div className="absolute top-0 right-0 h-96 w-96 rounded-full bg-emerald-500/10 blur-3xl"></div>
+            <div className="absolute bottom-20 left-20 h-80 w-80 rounded-full bg-green-500/20 blur-3xl"></div>
+            <div className="absolute top-1/3 left-1/4 h-64 w-64 rounded-full bg-white/10 blur-2xl"></div>
 
             {/* Patrón geométrico */}
             <div className="absolute inset-0 opacity-20">
-              <div className="absolute top-10 left-10 w-16 h-16 rounded-lg border-2 border-white rotate-45"></div>
-              <div className="absolute top-40 right-20 w-24 h-24 rounded-lg border-2 border-white rotate-12"></div>
-              <div className="absolute bottom-20 left-1/3 w-20 h-20 rounded-lg border-2 border-white rotate-30"></div>
+              <div className="absolute top-10 left-10 h-16 w-16 rotate-45 rounded-lg border-2 border-white"></div>
+              <div className="absolute top-40 right-20 h-24 w-24 rotate-12 rounded-lg border-2 border-white"></div>
+              <div className="absolute bottom-20 left-1/3 h-20 w-20 rotate-30 rounded-lg border-2 border-white"></div>
             </div>
           </div>
 
-          <div className="relative z-10 h-full flex flex-col justify-between p-12 text-white">
+          <div className="relative z-10 flex h-full flex-col justify-between p-12 text-white">
             <div>
               <div className="mb-6">
                 <div className="text-3xl font-bold">VIADCA</div>
-                <div className="text-green-200 text-sm">by Zafiro Tours</div>
+                <div className="text-sm text-green-200">by Zafiro Tours</div>
               </div>
 
               <div className="mt-16 max-w-md">
-                <h2 className="text-3xl md:text-4xl font-bold mb-4">
+                <h2 className="mb-4 text-3xl font-bold md:text-4xl">
                   Seguridad ante todo
                 </h2>
                 <p className="text-green-100 opacity-90">
@@ -100,8 +100,8 @@ const ForgotPasswordPage = () => {
             </div>
 
             <div>
-              <div className="flex items-center gap-2 text-green-200 text-sm">
-                <div className="w-3 h-3 bg-white rounded-full animate-pulse"></div>
+              <div className="flex items-center gap-2 text-sm text-green-200">
+                <div className="h-3 w-3 animate-pulse rounded-full bg-white"></div>
                 <span>+50,000 viajeros protegidos</span>
               </div>
             </div>
@@ -109,16 +109,16 @@ const ForgotPasswordPage = () => {
         </div>
 
         {/* Contenido principal */}
-        <div className="flex-1 flex items-center justify-center min-h-[calc(100vh-80px)] md:min-h-0">
-          <div className="w-full max-w-md sm:max-w-lg md:max-w-xl p-4 md:p-6 lg:p-8">
+        <div className="flex min-h-[calc(100vh-80px)] flex-1 items-center justify-center md:min-h-0">
+          <div className="w-full max-w-md p-4 sm:max-w-lg md:max-w-xl md:p-6 lg:p-8">
             {/* Cabecera para móvil */}
-            <div className="md:hidden mb-6 text-center">
-              <div className="flex justify-center mb-4">
-                <div className="bg-gradient-to-r from-green-600 to-emerald-600 p-3 rounded-full inline-flex">
-                  <FiCheckCircle className="w-8 h-8 text-white" />
+            <div className="mb-6 text-center md:hidden">
+              <div className="mb-4 flex justify-center">
+                <div className="inline-flex rounded-full bg-gradient-to-r from-green-600 to-emerald-600 p-3">
+                  <FiCheckCircle className="h-8 w-8 text-white" />
                 </div>
               </div>
-              <h1 className="text-2xl font-bold text-gray-800 mb-1">
+              <h1 className="mb-1 text-2xl font-bold text-gray-800">
                 ¡Email Enviado!
               </h1>
               <p className="text-gray-600">Revisa tu bandeja de entrada</p>
@@ -128,19 +128,19 @@ const ForgotPasswordPage = () => {
             <div className="mb-6">
               <Link
                 to="/"
-                className="inline-flex items-center gap-2 text-gray-600 hover:text-gray-900 transition-colors font-medium group"
+                className="group inline-flex items-center gap-2 font-medium text-gray-600 transition-colors hover:text-gray-900"
               >
-                <FiArrowLeft className="w-5 h-5 transition-transform group-hover:-translate-x-1" />
+                <FiArrowLeft className="h-5 w-5 transition-transform group-hover:-translate-x-1" />
                 <span>Volver al inicio</span>
               </Link>
             </div>
 
             {/* Contenedor del formulario con altura adaptable */}
-            <div className="bg-white rounded-2xl shadow-xl overflow-hidden border border-green-200">
+            <div className="overflow-hidden rounded-2xl border border-green-200 bg-white shadow-xl">
               <div className="p-6 md:p-8">
                 {/* Título para escritorio */}
-                <div className="hidden md:block mb-8">
-                  <h1 className="text-3xl font-bold text-gray-800 mb-2">
+                <div className="mb-8 hidden md:block">
+                  <h1 className="mb-2 text-3xl font-bold text-gray-800">
                     ¡Email Enviado!
                   </h1>
                   <p className="text-gray-500">Revisa tu bandeja de entrada</p>
@@ -148,18 +148,18 @@ const ForgotPasswordPage = () => {
 
                 {/* Mensaje */}
                 <div
-                  className="p-4 rounded-xl mb-6 flex items-start gap-3 bg-green-50 border border-green-200 text-green-700"
+                  className="mb-6 flex items-start gap-3 rounded-xl border border-green-200 bg-green-50 p-4 text-green-700"
                   role="alert"
                   aria-live="polite"
                 >
-                  <FiCheckCircle className="w-5 h-5 flex-shrink-0 mt-0.5" />
+                  <FiCheckCircle className="mt-0.5 h-5 w-5 flex-shrink-0" />
                   <span className="text-sm font-medium">{message}</span>
                 </div>
 
                 <div className="space-y-6">
                   <Link
                     to="/iniciar-sesion"
-                    className="w-full inline-block text-center bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white font-semibold py-3.5 px-6 rounded-xl shadow-md hover:shadow-lg transition-all duration-300 transform hover:-translate-y-0.5"
+                    className="inline-block w-full transform rounded-xl bg-gradient-to-r from-green-600 to-emerald-600 px-6 py-3.5 text-center font-semibold text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:from-green-700 hover:to-emerald-700 hover:shadow-lg"
                   >
                     Volver al Login
                   </Link>
@@ -170,7 +170,7 @@ const ForgotPasswordPage = () => {
                       setEmail("");
                       setMessage("");
                     }}
-                    className="w-full text-center text-green-600 hover:text-green-700 font-medium transition-colors"
+                    className="w-full text-center font-medium text-green-600 transition-colors hover:text-green-700"
                   >
                     Enviar otro email
                   </button>
@@ -179,13 +179,13 @@ const ForgotPasswordPage = () => {
             </div>
 
             {/* Información adicional */}
-            <div className="mt-6 p-4 bg-white rounded-xl border border-green-200 shadow-sm">
+            <div className="mt-6 rounded-xl border border-green-200 bg-white p-4 shadow-sm">
               <div className="flex items-start gap-3">
-                <div className="bg-green-100 p-2 rounded-full">
-                  <FiHelpCircle className="w-5 h-5 text-green-600" />
+                <div className="rounded-full bg-green-100 p-2">
+                  <FiHelpCircle className="h-5 w-5 text-green-600" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-gray-800 mb-1">
+                  <h3 className="mb-1 font-semibold text-gray-800">
                     ¿No recibiste el email?
                   </h3>
                   <p className="text-sm text-gray-600">
@@ -197,14 +197,14 @@ const ForgotPasswordPage = () => {
             </div>
 
             {/* Pie de página móvil */}
-            <div className="mt-4 text-center text-gray-500 text-sm md:hidden">
+            <div className="mt-4 text-center text-sm text-gray-500 md:hidden">
               © {new Date().getFullYear()} VIADCA by Zafiro Tours
             </div>
           </div>
         </div>
 
         {/* Pie de página desktop */}
-        <div className="hidden md:block absolute bottom-0 right-0 p-6 text-gray-500 text-sm">
+        <div className="absolute right-0 bottom-0 hidden p-6 text-sm text-gray-500 md:block">
           © {new Date().getFullYear()} VIADCA by Zafiro Tours. Todos los
           derechos reservados.
         </div>
@@ -214,31 +214,31 @@ const ForgotPasswordPage = () => {
 
   return (
     <PageTransition>
-      <div className="min-h-screen flex flex-col md:flex-row bg-gradient-to-br from-indigo-50 via-blue-50 to-purple-50 overflow-hidden">
+      <div className="flex min-h-screen flex-col overflow-hidden bg-gradient-to-br from-indigo-50 via-blue-50 to-purple-50 md:flex-row">
         {/* Panel visual para escritorio */}
-        <div className="hidden md:flex md:w-1/2 min-h-screen relative bg-gradient-to-br from-indigo-600 to-purple-700 overflow-hidden">
+        <div className="relative hidden min-h-screen overflow-hidden bg-gradient-to-br from-indigo-600 to-purple-700 md:flex md:w-1/2">
           <div className="absolute inset-0">
-            <div className="absolute top-0 right-0 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl"></div>
-            <div className="absolute bottom-20 left-20 w-80 h-80 bg-indigo-500/20 rounded-full blur-3xl"></div>
-            <div className="absolute top-1/3 left-1/4 w-64 h-64 bg-white/10 rounded-full blur-2xl"></div>
+            <div className="absolute top-0 right-0 h-96 w-96 rounded-full bg-purple-500/10 blur-3xl"></div>
+            <div className="absolute bottom-20 left-20 h-80 w-80 rounded-full bg-indigo-500/20 blur-3xl"></div>
+            <div className="absolute top-1/3 left-1/4 h-64 w-64 rounded-full bg-white/10 blur-2xl"></div>
 
             {/* Patrón geométrico */}
             <div className="absolute inset-0 opacity-20">
-              <div className="absolute top-10 left-10 w-16 h-16 rounded-lg border-2 border-white rotate-45"></div>
-              <div className="absolute top-40 right-20 w-24 h-24 rounded-lg border-2 border-white rotate-12"></div>
-              <div className="absolute bottom-20 left-1/3 w-20 h-20 rounded-lg border-2 border-white rotate-30"></div>
+              <div className="absolute top-10 left-10 h-16 w-16 rotate-45 rounded-lg border-2 border-white"></div>
+              <div className="absolute top-40 right-20 h-24 w-24 rotate-12 rounded-lg border-2 border-white"></div>
+              <div className="absolute bottom-20 left-1/3 h-20 w-20 rotate-30 rounded-lg border-2 border-white"></div>
             </div>
           </div>
 
-          <div className="relative z-10 h-full flex flex-col justify-between p-12 text-white">
+          <div className="relative z-10 flex h-full flex-col justify-between p-12 text-white">
             <div>
               <div className="mb-6">
                 <div className="text-3xl font-bold">VIADCA</div>
-                <div className="text-indigo-200 text-sm">by Zafiro Tours</div>
+                <div className="text-sm text-indigo-200">by Zafiro Tours</div>
               </div>
 
               <div className="mt-16 max-w-md">
-                <h2 className="text-3xl md:text-4xl font-bold mb-4">
+                <h2 className="mb-4 text-3xl font-bold md:text-4xl">
                   Recupera tu acceso
                 </h2>
                 <p className="text-indigo-100 opacity-90">
@@ -249,8 +249,8 @@ const ForgotPasswordPage = () => {
             </div>
 
             <div>
-              <div className="flex items-center gap-2 text-indigo-200 text-sm">
-                <div className="w-3 h-3 bg-green-400 rounded-full animate-pulse"></div>
+              <div className="flex items-center gap-2 text-sm text-indigo-200">
+                <div className="h-3 w-3 animate-pulse rounded-full bg-green-400"></div>
                 <span>Sistema de seguridad certificado</span>
               </div>
             </div>
@@ -258,16 +258,16 @@ const ForgotPasswordPage = () => {
         </div>
 
         {/* Contenido principal */}
-        <div className="flex-1 flex items-center justify-center min-h-[calc(100vh-80px)] md:min-h-0">
-          <div className="w-full max-w-md sm:max-w-lg md:max-w-xl p-4 md:p-6 lg:p-8">
+        <div className="flex min-h-[calc(100vh-80px)] flex-1 items-center justify-center md:min-h-0">
+          <div className="w-full max-w-md p-4 sm:max-w-lg md:max-w-xl md:p-6 lg:p-8">
             {/* Cabecera para móvil */}
-            <div className="md:hidden mb-6 text-center">
-              <div className="flex justify-center mb-4">
-                <div className="bg-gradient-to-r from-indigo-600 to-purple-600 p-3 rounded-full inline-flex">
-                  <FiLock className="w-8 h-8 text-white" />
+            <div className="mb-6 text-center md:hidden">
+              <div className="mb-4 flex justify-center">
+                <div className="inline-flex rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 p-3">
+                  <FiLock className="h-8 w-8 text-white" />
                 </div>
               </div>
-              <h1 className="text-2xl font-bold text-gray-800 mb-1">
+              <h1 className="mb-1 text-2xl font-bold text-gray-800">
                 Recuperar Contraseña
               </h1>
               <p className="text-gray-600">Te enviaremos un enlace seguro</p>
@@ -277,19 +277,19 @@ const ForgotPasswordPage = () => {
             <div className="mb-6">
               <Link
                 to="/"
-                className="inline-flex items-center gap-2 text-gray-600 hover:text-gray-900 transition-colors font-medium group"
+                className="group inline-flex items-center gap-2 font-medium text-gray-600 transition-colors hover:text-gray-900"
               >
-                <FiArrowLeft className="w-5 h-5 transition-transform group-hover:-translate-x-1" />
+                <FiArrowLeft className="h-5 w-5 transition-transform group-hover:-translate-x-1" />
                 <span>Volver al inicio</span>
               </Link>
             </div>
 
             {/* Contenedor del formulario con altura adaptable */}
-            <div className="bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100">
+            <div className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-xl">
               <div className="p-6 md:p-8">
                 {/* Título para escritorio */}
-                <div className="hidden md:block mb-8">
-                  <h1 className="text-3xl font-bold text-gray-800 mb-2">
+                <div className="mb-8 hidden md:block">
+                  <h1 className="mb-2 text-3xl font-bold text-gray-800">
                     Recuperar Contraseña
                   </h1>
                   <p className="text-gray-500">
@@ -300,11 +300,11 @@ const ForgotPasswordPage = () => {
                 {/* Mensaje de error */}
                 {error && (
                   <div
-                    className="p-4 rounded-xl mb-6 flex items-start gap-3 bg-red-50 border border-red-200 text-red-700"
+                    className="mb-6 flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-red-700"
                     role="alert"
                     aria-live="assertive"
                   >
-                    <FiAlertCircle className="w-5 h-5 flex-shrink-0 mt-0.5" />
+                    <FiAlertCircle className="mt-0.5 h-5 w-5 flex-shrink-0" />
                     <span className="text-sm font-medium">{error}</span>
                   </div>
                 )}
@@ -314,20 +314,20 @@ const ForgotPasswordPage = () => {
                   <div>
                     <label
                       htmlFor="email"
-                      className="block text-sm font-medium text-gray-700 mb-2"
+                      className="mb-2 block text-sm font-medium text-gray-700"
                     >
                       Email
                     </label>
                     <div className="relative">
-                      <div className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400">
-                        <FiMail className="w-5 h-5" />
+                      <div className="absolute top-1/2 left-3 -translate-y-1/2 transform text-gray-400">
+                        <FiMail className="h-5 w-5" />
                       </div>
                       <input
                         id="email"
                         type="email"
                         value={email}
                         onChange={handleEmailChange}
-                        className={`w-full pl-11 pr-4 py-3.5 border rounded-xl focus:ring-2 focus:ring-indigo-300 focus:border-indigo-500 transition-all duration-300 ${
+                        className={`w-full rounded-xl border py-3.5 pr-4 pl-11 transition-all duration-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-300 ${
                           error
                             ? "border-red-300 bg-red-50"
                             : "border-gray-300 hover:border-gray-400"
@@ -342,9 +342,9 @@ const ForgotPasswordPage = () => {
                     {error && (
                       <p
                         id="email-error"
-                        className="text-red-600 text-sm mt-2 flex items-center gap-2"
+                        className="mt-2 flex items-center gap-2 text-sm text-red-600"
                       >
-                        <FiAlertCircle className="w-4 h-4" />
+                        <FiAlertCircle className="h-4 w-4" />
                         {error}
                       </p>
                     )}
@@ -355,13 +355,13 @@ const ForgotPasswordPage = () => {
                     type="submit"
                     disabled={isLoading}
                     aria-busy={isLoading}
-                    className="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-medium py-3.5 px-6 rounded-xl shadow-md hover:shadow-lg transition-all duration-300 transform hover:-translate-y-0.5 disabled:opacity-70 disabled:cursor-not-allowed disabled:transform-none group"
+                    className="group w-full transform rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 px-6 py-3.5 font-medium text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:from-indigo-700 hover:to-purple-700 hover:shadow-lg disabled:transform-none disabled:cursor-not-allowed disabled:opacity-70"
                   >
                     <div className="flex items-center justify-center gap-3">
                       {isLoading ? (
                         <>
                           <div
-                            className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"
+                            className="h-5 w-5 animate-spin rounded-full border-2 border-white border-t-transparent"
                             aria-hidden="true"
                           ></div>
                           <span>Enviando...</span>
@@ -369,7 +369,7 @@ const ForgotPasswordPage = () => {
                       ) : (
                         <>
                           <span>Enviar Enlace</span>
-                          <FiSend className="w-5 h-5 transition-transform group-hover:translate-x-1" />
+                          <FiSend className="h-5 w-5 transition-transform group-hover:translate-x-1" />
                         </>
                       )}
                     </div>
@@ -377,18 +377,18 @@ const ForgotPasswordPage = () => {
                 </form>
 
                 {/* Enlaces adicionales */}
-                <div className="mt-8 pt-5 border-t border-gray-200">
-                  <div className="flex flex-col sm:flex-row justify-between gap-4 text-sm">
+                <div className="mt-8 border-t border-gray-200 pt-5">
+                  <div className="flex flex-col justify-between gap-4 text-sm sm:flex-row">
                     <Link
                       to="/iniciar-sesion"
-                      className="text-indigo-600 hover:text-indigo-800 font-medium transition-colors inline-flex items-center gap-2"
+                      className="inline-flex items-center gap-2 font-medium text-indigo-600 transition-colors hover:text-indigo-800"
                     >
-                      <FiArrowLeft className="w-4 h-4" />
+                      <FiArrowLeft className="h-4 w-4" />
                       <span>Volver al Login</span>
                     </Link>
                     <Link
                       to="/registro"
-                      className="text-gray-600 hover:text-gray-800 transition-colors"
+                      className="text-gray-600 transition-colors hover:text-gray-800"
                     >
                       ¿No tienes cuenta? Regístrate
                     </Link>
@@ -398,31 +398,31 @@ const ForgotPasswordPage = () => {
             </div>
 
             {/* Información adicional */}
-            <div className="mt-6 p-4 bg-white rounded-xl border border-indigo-200 shadow-sm">
+            <div className="mt-6 rounded-xl border border-indigo-200 bg-white p-4 shadow-sm">
               <div className="flex items-start gap-3">
-                <div className="bg-indigo-100 p-2 rounded-full">
-                  <FiHelpCircle className="w-5 h-5 text-indigo-600" />
+                <div className="rounded-full bg-indigo-100 p-2">
+                  <FiHelpCircle className="h-5 w-5 text-indigo-600" />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-gray-800 mb-1">
+                  <h3 className="mb-1 font-semibold text-gray-800">
                     ¿Cómo funciona?
                   </h3>
-                  <ul className="text-sm text-gray-600 space-y-1">
+                  <ul className="space-y-1 text-sm text-gray-600">
                     <li className="flex items-start gap-2">
-                      <span className="inline-flex w-5 h-5 bg-indigo-100 rounded-full items-center justify-center flex-shrink-0">
-                        <span className="w-1.5 h-1.5 bg-indigo-600 rounded-full"></span>
+                      <span className="inline-flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-indigo-100">
+                        <span className="h-1.5 w-1.5 rounded-full bg-indigo-600"></span>
                       </span>
                       <span>Recibirás un email con un enlace seguro</span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <span className="inline-flex w-5 h-5 bg-indigo-100 rounded-full items-center justify-center flex-shrink-0">
-                        <span className="w-1.5 h-1.5 bg-indigo-600 rounded-full"></span>
+                      <span className="inline-flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-indigo-100">
+                        <span className="h-1.5 w-1.5 rounded-full bg-indigo-600"></span>
                       </span>
                       <span>El enlace es válido por 1 hora</span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <span className="inline-flex w-5 h-5 bg-indigo-100 rounded-full items-center justify-center flex-shrink-0">
-                        <span className="w-1.5 h-1.5 bg-indigo-600 rounded-full"></span>
+                      <span className="inline-flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-indigo-100">
+                        <span className="h-1.5 w-1.5 rounded-full bg-indigo-600"></span>
                       </span>
                       <span>Podrás crear una nueva contraseña</span>
                     </li>
@@ -432,14 +432,14 @@ const ForgotPasswordPage = () => {
             </div>
 
             {/* Pie de página móvil */}
-            <div className="mt-4 text-center text-gray-500 text-sm md:hidden">
+            <div className="mt-4 text-center text-sm text-gray-500 md:hidden">
               © {new Date().getFullYear()} VIADCA by Zafiro Tours
             </div>
           </div>
         </div>
 
         {/* Pie de página desktop */}
-        <div className="hidden md:block absolute bottom-0 right-0 p-6 text-gray-500 text-sm">
+        <div className="absolute right-0 bottom-0 hidden p-6 text-sm text-gray-500 md:block">
           © {new Date().getFullYear()} VIADCA by Zafiro Tours. Todos los
           derechos reservados.
         </div>

@@ -77,7 +77,7 @@ export const useContactActions = () => {
       const raw = contactInfo?.telefono || "";
       const phoneTel = raw.replace(/[^0-9+]/g, "");
       const mobile = isMobileDevice();
-      
+
       if (mobile) {
         // En móvil: abrir marcador directamente
         if (!phoneTel) {
@@ -107,17 +107,17 @@ export const useContactActions = () => {
     if (!toast.visible) return null;
     return createPortal(
       <div
-        className="fixed inset-x-0 bottom-4 sm:bottom-6 lg:bottom-8 z-[9999] flex justify-center px-4 pointer-events-none"
+        className="pointer-events-none fixed inset-x-0 bottom-4 z-[9999] flex justify-center px-4 sm:bottom-6 lg:bottom-8"
         role="status"
         aria-live="polite"
       >
         <div className="pointer-events-auto w-full max-w-md">
-          <div className="flex items-center gap-3 px-5 py-4 rounded-2xl bg-white text-slate-800 shadow-2xl border border-slate-200">
+          <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white px-5 py-4 text-slate-800 shadow-2xl">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 24 24"
               fill="currentColor"
-              className="w-5 h-5 text-green-500 flex-shrink-0"
+              className="h-5 w-5 flex-shrink-0 text-green-500"
               aria-hidden="true"
             >
               <path
@@ -126,12 +126,12 @@ export const useContactActions = () => {
                 clipRule="evenodd"
               />
             </svg>
-            <span className="text-sm sm:text-base font-medium">
+            <span className="text-sm font-medium sm:text-base">
               {toast.message}
             </span>
             <button
               onClick={() => setToast((t) => ({ ...t, visible: false }))}
-              className="ml-auto rounded-md px-2 py-1 text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition"
+              className="ml-auto rounded-md px-2 py-1 text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
               aria-label="Cerrar notificación"
             >
               ✕

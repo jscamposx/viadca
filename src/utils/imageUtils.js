@@ -21,7 +21,10 @@ export const getImageUrl = (urlOrImage, options = {}) => {
   const url = urlOrImage;
 
   // Mantener esquemas especiales tal cual (blob:, data:)
-  if (typeof url === "string" && (url.startsWith("blob:") || url.startsWith("data:"))) {
+  if (
+    typeof url === "string" &&
+    (url.startsWith("blob:") || url.startsWith("data:"))
+  ) {
     return url;
   }
 
@@ -134,11 +137,41 @@ export const getResponsiveImageUrls = (urlOrImage) => {
       } catch (_) {}
       // Generar variantes manualmente para pasar version/ext en cada getOptimizedImageUrl
       return {
-        thumbnail: cloudinaryService.getOptimizedImageUrl(publicId, { width: 150, height: 150, crop: "thumb", quality: 80, version, originalExtension }),
-        small: cloudinaryService.getOptimizedImageUrl(publicId, { width: 400, height: 300, quality: 85, version, originalExtension }),
-        medium: cloudinaryService.getOptimizedImageUrl(publicId, { width: 800, height: 600, quality: 90, version, originalExtension }),
-        large: cloudinaryService.getOptimizedImageUrl(publicId, { width: 1200, height: 900, quality: 90, version, originalExtension }),
-        original: cloudinaryService.getOptimizedImageUrl(publicId, { quality: "auto", format: "auto", version, originalExtension }),
+        thumbnail: cloudinaryService.getOptimizedImageUrl(publicId, {
+          width: 150,
+          height: 150,
+          crop: "thumb",
+          quality: 80,
+          version,
+          originalExtension,
+        }),
+        small: cloudinaryService.getOptimizedImageUrl(publicId, {
+          width: 400,
+          height: 300,
+          quality: 85,
+          version,
+          originalExtension,
+        }),
+        medium: cloudinaryService.getOptimizedImageUrl(publicId, {
+          width: 800,
+          height: 600,
+          quality: 90,
+          version,
+          originalExtension,
+        }),
+        large: cloudinaryService.getOptimizedImageUrl(publicId, {
+          width: 1200,
+          height: 900,
+          quality: 90,
+          version,
+          originalExtension,
+        }),
+        original: cloudinaryService.getOptimizedImageUrl(publicId, {
+          quality: "auto",
+          format: "auto",
+          version,
+          originalExtension,
+        }),
       };
     }
   }

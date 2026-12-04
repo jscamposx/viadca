@@ -108,15 +108,15 @@ const FeatureModal = ({ feature, onClose }) => {
       gsap.fromTo(
         backdropRef.current,
         { opacity: 0 },
-        { opacity: 1, duration: 0.3 }
+        { opacity: 1, duration: 0.3 },
       );
       gsap.fromTo(
         modalRef.current,
         { y: "100%" },
-        { y: "0%", duration: 0.5, ease: "power3.out" }
+        { y: "0%", duration: 0.5, ease: "power3.out" },
       );
     },
-    { scope: containerRef }
+    { scope: containerRef },
   );
 
   const handleClose = () => {
@@ -139,40 +139,40 @@ const FeatureModal = ({ feature, onClose }) => {
   return (
     <div
       ref={containerRef}
-      className="fixed inset-0 z-100 flex items-end md:items-center justify-center"
+      className="fixed inset-0 z-100 flex items-end justify-center md:items-center"
     >
       <div
         ref={backdropRef}
         onClick={handleClose}
-        className="absolute inset-0 bg-black/60 backdrop-blur-[2px] cursor-pointer"
+        className="absolute inset-0 cursor-pointer bg-black/60 backdrop-blur-[2px]"
       ></div>
       <div
         ref={modalRef}
-        className="relative bg-white w-full h-full md:w-[96%] md:max-w-375 md:h-[92vh] md:rounded-xl shadow-2xl flex flex-col overflow-hidden will-change-transform"
+        className="relative flex h-full w-full flex-col overflow-hidden bg-white shadow-2xl will-change-transform md:h-[92vh] md:w-[96%] md:max-w-375 md:rounded-xl"
       >
-        <div className="flex justify-between items-start pt-10 px-8 md:pt-14 md:px-16 pb-8 bg-white shrink-0">
-          <h2 className="text-3xl md:text-5xl font-bold text-gray-900 tracking-tight max-w-4xl">
+        <div className="flex shrink-0 items-start justify-between bg-white px-8 pt-10 pb-8 md:px-16 md:pt-14">
+          <h2 className="max-w-4xl text-3xl font-bold tracking-tight text-gray-900 md:text-5xl">
             {feature.title}
           </h2>
           <button
             onClick={handleClose}
-            className="p-3 hover:bg-gray-100 rounded-full transition-colors -mr-2 -mt-2"
+            className="-mt-2 -mr-2 rounded-full p-3 transition-colors hover:bg-gray-100"
           >
-            <X className="w-8 h-8 text-gray-900" />
+            <X className="h-8 w-8 text-gray-900" />
           </button>
         </div>
-        <div className="flex-1 overflow-y-auto px-8 md:px-16 pb-16 custom-scrollbar">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-24 gap-y-12 mt-8">
+        <div className="custom-scrollbar flex-1 overflow-y-auto px-8 pb-16 md:px-16">
+          <div className="mt-8 grid grid-cols-1 gap-x-24 gap-y-12 md:grid-cols-2">
             {feature.modalDetails &&
               feature.modalDetails.map((item, idx) => (
                 <div
                   key={idx}
-                  className="flex flex-col gap-4 pt-8 border-t border-gray-300"
+                  className="flex flex-col gap-4 border-t border-gray-300 pt-8"
                 >
-                  <h4 className="text-lg font-bold text-gray-900 leading-snug">
+                  <h4 className="text-lg leading-snug font-bold text-gray-900">
                     {item.headline}
                   </h4>
-                  <p className="text-[17px] text-gray-600 leading-relaxed font-light">
+                  <p className="text-[17px] leading-relaxed font-light text-gray-600">
                     {item.text}
                   </p>
                 </div>
@@ -206,22 +206,22 @@ const Features = () => {
               start: "top 85%",
               toggleActions: "play none none reverse",
             },
-          }
+          },
         );
       });
     },
-    { scope: containerRef }
+    { scope: containerRef },
   );
 
   return (
     <>
       <section
         ref={containerRef}
-        className="bg-white w-full px-6 md:px-12 py-24"
+        className="w-full bg-white px-6 py-24 md:px-12"
       >
-        <div className="max-w-375 mx-auto">
+        <div className="mx-auto max-w-375">
           <div className="mb-16">
-            <h2 className="mx-automax-w-375 text-center text-4xl md:text-[64px] leading-[1.05] tracking-[-0.02em]  text-gray-900">
+            <h2 className="mx-automax-w-375 text-center text-4xl leading-[1.05] tracking-[-0.02em] text-gray-900 md:text-[64px]">
               Viaja con respaldo total en cada etapa
             </h2>
           </div>
@@ -232,39 +232,39 @@ const Features = () => {
             {FEATURES_DATA.map((feature, index) => (
               <div key={feature.id || index} className="feature-card group">
                 <div
-                  className={`grid grid-cols-1 md:grid-cols-12 items-start gap-y-8 md:gap-x-20 py-14 ${
+                  className={`grid grid-cols-1 items-start gap-y-8 py-14 md:grid-cols-12 md:gap-x-20 ${
                     index !== 0 ? "border-t border-gray-200" : ""
                   }`}
                 >
-                  <div className="col-span-1 md:col-span-5 w-full">
+                  <div className="col-span-1 w-full md:col-span-5">
                     <div
-                      className="overflow-hidden rounded-2xl cursor-pointer bg-gray-50 aspect-video w-full max-w-130"
+                      className="aspect-video w-full max-w-130 cursor-pointer overflow-hidden rounded-2xl bg-gray-50"
                       onClick={() => setSelectedFeature(feature)}
                     >
                       <img
                         src={feature.image}
                         alt={feature.alt}
-                        className="w-full h-full object-cover transform transition-transform duration-700 hover:scale-105"
+                        className="h-full w-full transform object-cover transition-transform duration-700 hover:scale-105"
                       />
                     </div>
                   </div>
 
-                  <div className="col-span-1 md:col-span-7 flex flex-col justify-start">
-                    <h3 className="text-2xl font-semibold text-gray-900 mb-0 leading-tight">
+                  <div className="col-span-1 flex flex-col justify-start md:col-span-7">
+                    <h3 className="mb-0 text-2xl leading-tight font-semibold text-gray-900">
                       {feature.title}
                     </h3>
 
-                    <p className="mt-4 max-w-130 text-base text-gray-600 leading-relaxed">
+                    <p className="mt-4 max-w-130 text-base leading-relaxed text-gray-600">
                       {feature.description}
                     </p>
 
                     <div className="mt-6">
                       <button
                         onClick={() => setSelectedFeature(feature)}
-                        className="inline-flex items-center text-base font-bold text-black hover:text-black hover:underline decoration-2 underline-offset-4 transition-all"
+                        className="inline-flex items-center text-base font-bold text-black decoration-2 underline-offset-4 transition-all hover:text-black hover:underline"
                       >
                         Más información{" "}
-                        <Plus className="w-4 h-4 ml-1 stroke-3" />
+                        <Plus className="ml-1 h-4 w-4 stroke-3" />
                       </button>
                     </div>
                   </div>

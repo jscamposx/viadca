@@ -10,9 +10,9 @@
   display: none;
 }
 
-.carousel-scroll { 
-  -ms-overflow-style: none;  /* IE and Edge */
-  scrollbar-width: none;  /* Firefox */
+.carousel-scroll {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
 }
 
 .category-tabs-scroll::-webkit-scrollbar {
@@ -87,7 +87,6 @@
 
 /* Solo aplicar efectos hover en dispositivos con mouse */
 @media (hover: hover) and (pointer: fine) {
-  
   /* Escala de imagen en hover del grupo (Link) */
   .group:hover .package-card-image {
     transform: scale(1.08);
@@ -118,7 +117,6 @@
 
 /* En dispositivos táctiles, evitar transformaciones que pueden causar bugs */
 @media (hover: none) and (pointer: coarse) {
-  
   .package-card {
     transform: none !important;
   }
@@ -151,7 +149,8 @@
 
 /* Animación de pulse mejorada para badges de oferta */
 @keyframes pulse-subtle {
-  0%, 100% {
+  0%,
+  100% {
     opacity: 1;
     transform: scale(1);
   }

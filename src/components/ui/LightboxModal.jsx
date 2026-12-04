@@ -180,16 +180,16 @@ export default function LightboxModal({
       role="dialog"
       aria-modal="true"
       aria-label="Visor de imágenes"
-      className="fixed inset-0 z-[100] bg-black/90 backdrop-blur-sm flex items-center justify-center"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 backdrop-blur-sm"
       onClick={onBackdropClick}
     >
       {/* Controles */}
       <button
         aria-label="Cerrar"
         onClick={onClose}
-        className="absolute top-3 right-3 p-3 rounded-full bg-black/40 hover:bg-black/50 text-white border border-white/20 shadow-lg backdrop-blur-sm touch-manipulation"
+        className="absolute top-3 right-3 touch-manipulation rounded-full border border-white/20 bg-black/40 p-3 text-white shadow-lg backdrop-blur-sm hover:bg-black/50"
       >
-        <FiX className="w-6 h-6" />
+        <FiX className="h-6 w-6" />
       </button>
 
       {images.length > 1 && (
@@ -198,40 +198,40 @@ export default function LightboxModal({
           <button
             aria-label="Anterior"
             onClick={goPrev}
-            className="hidden md:flex absolute top-1/2 -translate-y-1/2 left-3 md:left-6 w-12 h-12 md:w-14 md:h-14 rounded-full bg-black/40 hover:bg-black/50 text-white border border-white/20 shadow-lg backdrop-blur-sm items-center justify-center touch-manipulation"
+            className="absolute top-1/2 left-3 hidden h-12 w-12 -translate-y-1/2 touch-manipulation items-center justify-center rounded-full border border-white/20 bg-black/40 text-white shadow-lg backdrop-blur-sm hover:bg-black/50 md:left-6 md:flex md:h-14 md:w-14"
           >
-            <FiChevronLeft className="w-7 h-7 md:w-8 md:h-8" />
+            <FiChevronLeft className="h-7 w-7 md:h-8 md:w-8" />
           </button>
           <button
             aria-label="Siguiente"
             onClick={goNext}
-            className="hidden md:flex absolute top-1/2 -translate-y-1/2 right-3 md:right-6 w-12 h-12 md:w-14 md:h-14 rounded-full bg-black/40 hover:bg-black/50 text-white border border-white/20 shadow-lg backdrop-blur-sm items-center justify-center touch-manipulation"
+            className="absolute top-1/2 right-3 hidden h-12 w-12 -translate-y-1/2 touch-manipulation items-center justify-center rounded-full border border-white/20 bg-black/40 text-white shadow-lg backdrop-blur-sm hover:bg-black/50 md:right-6 md:flex md:h-14 md:w-14"
           >
-            <FiChevronRight className="w-7 h-7 md:w-8 md:h-8" />
+            <FiChevronRight className="h-7 w-7 md:h-8 md:w-8" />
           </button>
 
           {/* Barra inferior en móvil con controles e indicador */}
           <div
-            className="md:hidden absolute inset-x-0 bottom-0 flex justify-center pointer-events-none"
+            className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center md:hidden"
             style={{ paddingBottom: "max(8px, env(safe-area-inset-bottom))" }}
           >
-            <div className="pointer-events-auto mb-1 bg-black/50 backdrop-blur-sm rounded-full border border-white/20 shadow-lg flex items-center gap-6 px-3 py-2">
+            <div className="pointer-events-auto mb-1 flex items-center gap-6 rounded-full border border-white/20 bg-black/50 px-3 py-2 shadow-lg backdrop-blur-sm">
               <button
                 aria-label="Anterior"
                 onClick={goPrev}
-                className="w-11 h-11 rounded-full bg-white/5 hover:bg-white/10 text-white flex items-center justify-center"
+                className="flex h-11 w-11 items-center justify-center rounded-full bg-white/5 text-white hover:bg-white/10"
               >
-                <FiChevronLeft className="w-7 h-7" />
+                <FiChevronLeft className="h-7 w-7" />
               </button>
-              <span className="text-white/90 text-sm min-w-[64px] text-center">
+              <span className="min-w-[64px] text-center text-sm text-white/90">
                 {index + 1} / {images.length}
               </span>
               <button
                 aria-label="Siguiente"
                 onClick={goNext}
-                className="w-11 h-11 rounded-full bg-white/5 hover:bg-white/10 text-white flex items-center justify-center"
+                className="flex h-11 w-11 items-center justify-center rounded-full bg-white/5 text-white hover:bg-white/10"
               >
-                <FiChevronRight className="w-7 h-7" />
+                <FiChevronRight className="h-7 w-7" />
               </button>
             </div>
           </div>
@@ -241,13 +241,13 @@ export default function LightboxModal({
       {/* Contenido */}
       <div
         ref={imgWrapperRef}
-        className="max-w-[95vw] max-h-[85vh] w-full h-full flex items-center justify-center px-4 select-none overflow-hidden"
+        className="flex h-full max-h-[85vh] w-full max-w-[95vw] items-center justify-center overflow-hidden px-4 select-none"
       >
         <img
           ref={imgRef}
           src={images[index]}
           alt={`Imagen ${index + 1}`}
-          className="max-w-none max-h-none object-contain shadow-2xl rounded-lg"
+          className="max-h-none max-w-none rounded-lg object-contain shadow-2xl"
           draggable={false}
           style={{
             transform: `translate(${translate.x}px, ${translate.y}px) scale(${scale})`,
@@ -266,7 +266,7 @@ export default function LightboxModal({
       </div>
 
       {/* Indicador: solo en desktop/tablet (en móvil está en la barra inferior) */}
-      <div className="hidden md:block absolute bottom-3 left-1/2 -translate-x-1/2 text-white/90 text-sm bg-black/30 px-3 py-1 rounded-full border border-white/20 backdrop-blur-sm">
+      <div className="absolute bottom-3 left-1/2 hidden -translate-x-1/2 rounded-full border border-white/20 bg-black/30 px-3 py-1 text-sm text-white/90 backdrop-blur-sm md:block">
         {index + 1} / {images.length}
       </div>
     </div>,

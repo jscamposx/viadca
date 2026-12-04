@@ -4,7 +4,8 @@ import { resolveApiBase } from "./baseUrl";
 
 const baseURL = resolveApiBase();
 
-if (import.meta.env.DEV) console.log("🌐 URL base de API configurada:", baseURL);
+if (import.meta.env.DEV)
+  console.log("🌐 URL base de API configurada:", baseURL);
 
 const apiClient = axios.create({
   baseURL: baseURL,

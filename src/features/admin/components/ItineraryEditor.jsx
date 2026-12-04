@@ -5,11 +5,11 @@ const ItineraryEditor = ({
   onRemoveItinerario,
 }) => (
   <div className="space-y-4">
-    <div className="flex justify-end items-center">
+    <div className="flex items-center justify-end">
       <button
         type="button"
         onClick={onAddItinerario}
-        className="flex items-center gap-1 bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded-lg transition-colors duration-200"
+        className="flex items-center gap-1 rounded-lg bg-blue-600 px-4 py-2 text-white transition-colors duration-200 hover:bg-blue-700"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -31,42 +31,42 @@ const ItineraryEditor = ({
       {itinerario.map((item, index) => (
         <div
           key={index}
-          className="bg-white p-4 rounded-lg shadow-sm border border-gray-200 hover:shadow-md transition-shadow"
+          className="rounded-lg border border-gray-200 bg-white p-4 shadow-sm transition-shadow hover:shadow-md"
         >
-          <div className="flex flex-col sm:flex-row gap-3">
+          <div className="flex flex-col gap-3 sm:flex-row">
             <div className="flex items-center gap-2">
-              <span className="text-gray-600 font-medium">Día:</span>
+              <span className="font-medium text-gray-600">Día:</span>
               <input
                 type="number"
                 name="dia"
                 min="1"
                 value={item.dia}
                 onChange={(e) => onItinerarioChange(index, e)}
-                className="p-2 border border-gray-300 rounded-md w-16 text-center focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                className="w-16 rounded-md border border-gray-300 p-2 text-center focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
                 required
               />
             </div>
 
             <div className="flex-grow">
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="mb-1 block text-sm font-medium text-gray-700">
                 Descripción
               </label>
               <textarea
                 name="descripcion"
                 value={item.descripcion}
                 onChange={(e) => onItinerarioChange(index, e)}
-                className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                className="w-full rounded-md border border-gray-300 p-2 focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
                 placeholder={`Actividades y detalles del día ${item.dia}`}
                 rows="3"
                 required
               />
             </div>
 
-            <div className="flex items-end sm:items-center justify-end">
+            <div className="flex items-end justify-end sm:items-center">
               <button
                 type="button"
                 onClick={() => onRemoveItinerario(index)}
-                className="w-full sm:w-auto flex items-center justify-center gap-1 bg-red-500 hover:bg-red-600 text-white py-2 px-3 rounded-md transition-colors duration-200"
+                className="flex w-full items-center justify-center gap-1 rounded-md bg-red-500 px-3 py-2 text-white transition-colors duration-200 hover:bg-red-600 sm:w-auto"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"

@@ -1,4 +1,3 @@
-
 import { sanitizeMoneda, formatPrecio } from "./priceUtils";
 
 const SITE_ORIGIN = "https://www.viadca.app";
@@ -8,7 +7,6 @@ const API_BASE = (import.meta?.env?.VITE_API_BASE_URL || SITE_ORIGIN).replace(
 );
 const FALLBACK_OG_IMAGE = `${SITE_ORIGIN}/HomePage/Hero-Image.avif`;
 const FALLBACK_HERO_IMAGE = `${SITE_ORIGIN}/HomePage/Hero-Image.avif`;
-
 
 const resolveImageUrlForSEO = (img) => {
   if (!img) {
@@ -21,7 +19,6 @@ const resolveImageUrlForSEO = (img) => {
     }
   }
 
- 
   if (img.url) {
     if (/^https?:\/\//i.test(img.url)) {
       return img.url;
@@ -39,7 +36,6 @@ const resolveImageUrlForSEO = (img) => {
       return img.contenido;
     }
 
-
     if (img.contenido.startsWith("data:") || img.contenido.length > 500) {
       return FALLBACK_OG_IMAGE;
     }
@@ -56,10 +52,8 @@ const resolveImageUrlForSEO = (img) => {
     return `${API_BASE}/uploads/images/${nm}`;
   }
 
-
   return FALLBACK_OG_IMAGE;
 };
-
 
 export const generatePackageKeywords = (paquete) => {
   if (!paquete) return [];
@@ -67,7 +61,7 @@ export const generatePackageKeywords = (paquete) => {
   const keywords = [
     // Título del paquete
     paquete.titulo,
-    
+
     // Keywords generales de viaje
     "viajes",
     "viaje a medida",
@@ -90,7 +84,7 @@ export const generatePackageKeywords = (paquete) => {
     "viajes baratos Durango",
     "tours organizados Durango",
     "agencia viajes confiable Durango",
-    
+
     // Long-tail transaccionales (alta intención de compra)
     "cotizar viaje Durango",
     "reservar viaje Durango",
@@ -103,15 +97,18 @@ export const generatePackageKeywords = (paquete) => {
     `tour ${paquete.duracion_dias} días`,
 
     // Destinos con combinaciones locales
-    ...(paquete.destinos?.map((d) => {
-      const ciudad = d.ciudad || d.destino;
-      return [
-        ciudad,
-        `viaje a ${ciudad}`,
-        `viaje a ${ciudad} desde Durango`,
-        `tour ${ciudad} desde Durango`
-      ];
-    }).flat().filter(Boolean) || []),
+    ...(paquete.destinos
+      ?.map((d) => {
+        const ciudad = d.ciudad || d.destino;
+        return [
+          ciudad,
+          `viaje a ${ciudad}`,
+          `viaje a ${ciudad} desde Durango`,
+          `tour ${ciudad} desde Durango`,
+        ];
+      })
+      .flat()
+      .filter(Boolean) || []),
     ...(paquete.destinos?.map((d) => d.estado).filter(Boolean) || []),
     ...(paquete.destinos?.map((d) => d.pais).filter(Boolean) || []),
 
@@ -151,7 +148,6 @@ export const generatePackageKeywords = (paquete) => {
     .filter((k) => k.length > 2 && k.length < 80) // Evitar keywords demasiado largas
     .slice(0, 30);
 };
-
 
 const extractActivityKeywords = (text) => {
   if (!text || typeof text !== "string") return [];
@@ -206,7 +202,8 @@ const extractActivityKeywords = (text) => {
 };
 
 export const generateSEOTitle = (paquete) => {
-  if (!paquete) return "🌎 Agencia de Viajes en Durango | Tours Nacionales e Internacionales ✈️ Viadca";
+  if (!paquete)
+    return "🌎 Agencia de Viajes en Durango | Tours Nacionales e Internacionales ✈️ Viadca";
 
   const destinos =
     paquete.destinos
@@ -216,7 +213,7 @@ export const generateSEOTitle = (paquete) => {
   const destinoStr = destinos.length ? ` a ${destinos.join(" y ")}` : "";
 
   const precioStr = paquete.precio_total
-    ? ` desde $${Math.floor(paquete.precio_total).toLocaleString('es-MX')}`
+    ? ` desde $${Math.floor(paquete.precio_total).toLocaleString("es-MX")}`
     : "";
 
   // Título con nombre del paquete + destinos + días + ubicación
@@ -227,7 +224,6 @@ export const generateSEOTitle = (paquete) => {
     ? `${paquete.titulo} ${paquete.duracion_dias}d | Viadca Durango`
     : title;
 };
-
 
 export const generateSEODescription = (paquete) => {
   if (!paquete)
@@ -248,14 +244,15 @@ export const generateSEODescription = (paquete) => {
     ? `. Incluye: ${paquete.incluye.substring(0, 50)}...`
     : "";
   const hotel = paquete.hotel ? ` Hotel ${paquete.hotel.estrellas}★` : "";
-  const precio = paquete.precio_total ? ` desde $${Math.floor(paquete.precio_total).toLocaleString('es-MX')}` : "";
+  const precio = paquete.precio_total
+    ? ` desde $${Math.floor(paquete.precio_total).toLocaleString("es-MX")}`
+    : "";
 
   // Descripción optimizada con emojis y call-to-action
   const baseDesc = `✈️ ${destinoStr} · ${paquete.duracion_dias} días${hotel}${precio}${incluye} 📞 Cotiza gratis | Viadca Durango`;
 
   return baseDesc.length > 158 ? baseDesc.substring(0, 155) + "..." : baseDesc;
 };
-
 
 export const generatePackageJsonLd = (paquete, url) => {
   if (!paquete) return [];
@@ -270,7 +267,6 @@ export const generatePackageJsonLd = (paquete, url) => {
     .slice(0, 6);
 
   return [
-
     // Organización principal con LocalBusiness para SEO local
     {
       "@context": "https://schema.org",
@@ -280,32 +276,33 @@ export const generatePackageJsonLd = (paquete, url) => {
       url: "https://www.viadca.app",
       logo: "https://www.viadca.app/seo%20image.png",
       image: "https://www.viadca.app/seo%20image.png",
-      description: "Agencia de viajes en Durango especializada en tours, viajes vacacionales nacionales e internacionales con más de 10 años de experiencia",
+      description:
+        "Agencia de viajes en Durango especializada en tours, viajes vacacionales nacionales e internacionales con más de 10 años de experiencia",
       address: {
         "@type": "PostalAddress",
         addressLocality: "Durango",
         addressRegion: "Durango",
         postalCode: "34000",
-        addressCountry: "MX"
+        addressCountry: "MX",
       },
       geo: {
         "@type": "GeoCoordinates",
         latitude: "24.0277",
-        longitude: "-104.6532"
+        longitude: "-104.6532",
       },
       areaServed: [
         {
           "@type": "City",
-          name: "Durango"
+          name: "Durango",
         },
         {
           "@type": "State",
-          name: "Durango"
+          name: "Durango",
         },
         {
           "@type": "Country",
-          name: "México"
-        }
+          name: "México",
+        },
       ],
       priceRange: "$$",
       telephone: "+52-618-XXX-XXXX",
@@ -322,25 +319,25 @@ export const generatePackageJsonLd = (paquete, url) => {
             "@type": "Offer",
             itemOffered: {
               "@type": "Service",
-              name: "Viajes nacionales desde Durango"
-            }
+              name: "Viajes nacionales desde Durango",
+            },
           },
           {
             "@type": "Offer",
             itemOffered: {
               "@type": "Service",
-              name: "Viajes internacionales desde Durango"
-            }
+              name: "Viajes internacionales desde Durango",
+            },
           },
           {
             "@type": "Offer",
             itemOffered: {
               "@type": "Service",
-              name: "Tours organizados"
-            }
-          }
-        ]
-      }
+              name: "Tours organizados",
+            },
+          },
+        ],
+      },
     },
 
     // WebSite (para búsquedas de sitio)
@@ -664,7 +661,7 @@ export const generateHomepageJsonLd = () => {
       logo: "https://www.viadca.app/seo%20image.png",
       image: [
         FALLBACK_OG_IMAGE,
-        "https://www.viadca.app/HomePage/Hero-Image.avif"
+        "https://www.viadca.app/HomePage/Hero-Image.avif",
       ],
       description:
         "Agencia de viajes en Durango con más de 10 años de experiencia. Tours nacionales e internacionales, viajes todo incluido, cruceros, circuitos y viajes a medida.",
@@ -674,12 +671,12 @@ export const generateHomepageJsonLd = () => {
         addressLocality: "Durango",
         addressRegion: "Durango",
         postalCode: "34000",
-        addressCountry: "MX"
+        addressCountry: "MX",
       },
       geo: {
         "@type": "GeoCoordinates",
         latitude: "24.0277",
-        longitude: "-104.6532"
+        longitude: "-104.6532",
       },
       telephone: "+52-618-XXX-XXXX",
       priceRange: "$$",
@@ -689,7 +686,7 @@ export const generateHomepageJsonLd = () => {
         contactType: "customer service",
         telephone: "+52-618-XXX-XXXX",
         availableLanguage: ["Spanish"],
-        areaServed: "MX"
+        areaServed: "MX",
       },
       sameAs: [
         "https://www.facebook.com/viadcaviajes",
@@ -699,16 +696,16 @@ export const generateHomepageJsonLd = () => {
         {
           "@type": "City",
           name: "Durango",
-          "@id": "https://www.wikidata.org/wiki/Q46422"
+          "@id": "https://www.wikidata.org/wiki/Q46422",
         },
         {
           "@type": "State",
-          name: "Durango"
+          name: "Durango",
         },
         {
           "@type": "Country",
-          name: "México"
-        }
+          name: "México",
+        },
       ],
       hasOfferCatalog: {
         "@type": "OfferCatalog",
@@ -719,34 +716,34 @@ export const generateHomepageJsonLd = () => {
             itemOffered: {
               "@type": "TouristTrip",
               name: "Viajes nacionales desde Durango",
-              description: "Tours y viajes a destinos nacionales de México"
-            }
+              description: "Tours y viajes a destinos nacionales de México",
+            },
           },
           {
             "@type": "Offer",
             itemOffered: {
               "@type": "TouristTrip",
               name: "Viajes internacionales desde Durango",
-              description: "Viajes a Europa, Asia, América y más"
-            }
+              description: "Viajes a Europa, Asia, América y más",
+            },
           },
           {
             "@type": "Offer",
             itemOffered: {
               "@type": "Service",
               name: "Cruceros",
-              description: "Cruceros por el Caribe, Mediterráneo y más"
-            }
+              description: "Cruceros por el Caribe, Mediterráneo y más",
+            },
           },
           {
             "@type": "Offer",
             itemOffered: {
               "@type": "Service",
               name: "Tours organizados",
-              description: "Circuitos guiados nacionales e internacionales"
-            }
-          }
-        ]
+              description: "Circuitos guiados nacionales e internacionales",
+            },
+          },
+        ],
       },
       serviceType: [
         "Viajes organizados",
@@ -754,15 +751,15 @@ export const generateHomepageJsonLd = () => {
         "Viajes a medida",
         "Viajes vacacionales",
         "Cruceros",
-        "Circuitos turísticos"
+        "Circuitos turísticos",
       ],
       knowsAbout: [
         "Viajes a Europa",
         "Tours por México",
         "Viajes a playa",
         "Circuitos culturales",
-        "Viajes todo incluido"
-      ]
+        "Viajes todo incluido",
+      ],
     },
     // WebSite para búsquedas
     {

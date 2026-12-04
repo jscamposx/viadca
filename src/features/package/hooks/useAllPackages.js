@@ -26,8 +26,9 @@ export const useAllPackages = () => {
     setError(null);
     try {
       if (!__inFlightPromise) {
-        __inFlightPromise = api.packages.getAllPaquetes()
-          .then(response => {
+        __inFlightPromise = api.packages
+          .getAllPaquetes()
+          .then((response) => {
             let data = [];
             if (response?.data) {
               if (response.data.data) data = response.data.data || [];
@@ -58,8 +59,16 @@ export const useAllPackages = () => {
 
   useEffect(() => {
     fetchPaquetes();
-    return () => { mountedRef.current = false; };
+    return () => {
+      mountedRef.current = false;
+    };
   }, []);
 
-  return { paquetes, setPaquetes, loading, error, refetchAllPaquetes: fetchPaquetes };
+  return {
+    paquetes,
+    setPaquetes,
+    loading,
+    error,
+    refetchAllPaquetes: fetchPaquetes,
+  };
 };

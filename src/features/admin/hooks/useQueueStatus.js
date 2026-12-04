@@ -96,7 +96,10 @@ export const useQueueStatus = ({
     };
   }, [clearPollTimer, enabled, schedulePoll]);
 
-  const refresh = useCallback(() => fetchStatus({ force: true }), [fetchStatus]);
+  const refresh = useCallback(
+    () => fetchStatus({ force: true }),
+    [fetchStatus],
+  );
 
   const isStale = useMemo(() => {
     if (!lastUpdatedAt) return false;

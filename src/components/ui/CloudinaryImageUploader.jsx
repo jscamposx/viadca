@@ -223,46 +223,41 @@ const CloudinaryImageUploader = ({
         onDrop={handleDrop}
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
-        className={`
-          relative border-2 border-dashed rounded-2xl p-6 sm:p-8 cursor-pointer
-          transition-all duration-300 text-center
-          ${
-            isDragging
-              ? "border-blue-400 bg-blue-50 scale-105"
-              : "border-gray-300 bg-gray-50 hover:border-blue-300 hover:bg-blue-50"
-          }
-          ${isUploading ? "pointer-events-none opacity-50" : ""}
-        `}
+        className={`relative cursor-pointer rounded-2xl border-2 border-dashed p-6 text-center transition-all duration-300 sm:p-8 ${
+          isDragging
+            ? "scale-105 border-blue-400 bg-blue-50"
+            : "border-gray-300 bg-gray-50 hover:border-blue-300 hover:bg-blue-50"
+        } ${isUploading ? "pointer-events-none opacity-50" : ""} `}
       >
         {/* Contenido del área de drop */}
         {children || (
           <div className="space-y-4">
             {isUploading ? (
               <div className="flex flex-col items-center">
-                <FiLoader className="w-12 h-12 text-blue-500 animate-spin mb-4" />
+                <FiLoader className="mb-4 h-12 w-12 animate-spin text-blue-500" />
                 <p className="text-lg font-medium text-blue-600">
                   Subiendo {multiple ? "imágenes" : "imagen"}...
                 </p>
-                <div className="w-full max-w-xs bg-gray-200 rounded-full h-2 mt-4">
+                <div className="mt-4 h-2 w-full max-w-xs rounded-full bg-gray-200">
                   <div
-                    className="bg-blue-500 h-2 rounded-full transition-all duration-300"
+                    className="h-2 rounded-full bg-blue-500 transition-all duration-300"
                     style={{ width: `${uploadProgress}%` }}
                   />
                 </div>
-                <p className="text-sm text-gray-500 mt-2">{uploadProgress}%</p>
+                <p className="mt-2 text-sm text-gray-500">{uploadProgress}%</p>
               </div>
             ) : (
               <>
-                <FiUpload className="w-12 h-12 text-gray-400 mx-auto" />
+                <FiUpload className="mx-auto h-12 w-12 text-gray-400" />
                 <div>
                   <p className="text-lg font-medium text-gray-700">
                     Arrastra {multiple ? "las imágenes" : "la imagen"} aquí
                   </p>
-                  <p className="text-sm text-gray-500 mt-1">
+                  <p className="mt-1 text-sm text-gray-500">
                     o haz clic para seleccionar{" "}
                     {multiple ? "archivos" : "un archivo"}
                   </p>
-                  <p className="text-xs text-gray-400 mt-2">
+                  <p className="mt-2 text-xs text-gray-400">
                     JPG, PNG, WebP, GIF • Máximo 10MB{" "}
                     {multiple && `• Máximo ${maxFiles} archivos`}
                   </p>
@@ -275,17 +270,17 @@ const CloudinaryImageUploader = ({
 
       {/* Errores */}
       {errors.length > 0 && (
-        <div className="mt-4 bg-red-50 border border-red-200 rounded-xl p-4">
+        <div className="mt-4 rounded-xl border border-red-200 bg-red-50 p-4">
           <div className="flex items-start justify-between">
             <div className="flex">
-              <FiAlertCircle className="w-5 h-5 text-red-500 mt-0.5 mr-3 flex-shrink-0" />
+              <FiAlertCircle className="mt-0.5 mr-3 h-5 w-5 flex-shrink-0 text-red-500" />
               <div>
-                <h4 className="text-sm font-medium text-red-800 mb-2">
+                <h4 className="mb-2 text-sm font-medium text-red-800">
                   Errores durante la subida:
                 </h4>
-                <ul className="text-sm text-red-700 space-y-1">
+                <ul className="space-y-1 text-sm text-red-700">
                   {errors.map((error, index) => (
-                    <li key={index} className="list-disc list-inside">
+                    <li key={index} className="list-inside list-disc">
                       {error}
                     </li>
                   ))}
@@ -294,9 +289,9 @@ const CloudinaryImageUploader = ({
             </div>
             <button
               onClick={clearErrors}
-              className="text-red-500 hover:text-red-700 transition-colors"
+              className="text-red-500 transition-colors hover:text-red-700"
             >
-              <FiX className="w-4 h-4" />
+              <FiX className="h-4 w-4" />
             </button>
           </div>
         </div>
@@ -305,50 +300,50 @@ const CloudinaryImageUploader = ({
       {/* Preview de archivos subidos */}
       {showPreviews && uploadedFiles.length > 0 && (
         <div className="mt-6">
-          <div className="flex items-center justify-between mb-4">
+          <div className="mb-4 flex items-center justify-between">
             <h4 className="text-lg font-medium text-gray-800">
               Imágenes subidas ({uploadedFiles.length})
             </h4>
             <button
               onClick={clearAll}
-              className="text-sm text-red-600 hover:text-red-800 transition-colors"
+              className="text-sm text-red-600 transition-colors hover:text-red-800"
             >
               Limpiar todo
             </button>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4">
             {uploadedFiles.map((upload, index) => (
-              <div key={index} className="relative group">
+              <div key={index} className="group relative">
                 <div className="relative overflow-hidden rounded-lg bg-gray-100">
                   <OptimizedImage
                     src={upload.result.url}
                     alt={`Imagen subida ${index + 1}`}
                     width={200}
                     height={200}
-                    className="w-full h-32 object-cover"
+                    className="h-32 w-full object-cover"
                   />
 
                   {/* Overlay con acciones */}
-                  <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-50 transition-all duration-300 flex items-center justify-center">
-                    <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 space-x-2">
+                  <div className="bg-opacity-0 group-hover:bg-opacity-50 absolute inset-0 flex items-center justify-center bg-black transition-all duration-300">
+                    <div className="space-x-2 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                       <button
                         onClick={() => removeUploadedFile(index)}
-                        className="bg-red-500 text-white p-2 rounded-full hover:bg-red-600 transition-colors"
+                        className="rounded-full bg-red-500 p-2 text-white transition-colors hover:bg-red-600"
                         title="Eliminar"
                       >
-                        <FiX className="w-4 h-4" />
+                        <FiX className="h-4 w-4" />
                       </button>
                     </div>
                   </div>
 
                   {/* Indicador de éxito */}
-                  <div className="absolute top-2 right-2 bg-green-500 text-white rounded-full p-1">
-                    <FiCheckCircle className="w-3 h-3" />
+                  <div className="absolute top-2 right-2 rounded-full bg-green-500 p-1 text-white">
+                    <FiCheckCircle className="h-3 w-3" />
                   </div>
                 </div>
 
-                <div className="mt-2 text-xs text-gray-600 truncate">
+                <div className="mt-2 truncate text-xs text-gray-600">
                   {upload.result.public_id}
                 </div>
               </div>
@@ -358,7 +353,7 @@ const CloudinaryImageUploader = ({
       )}
 
       {/* Información adicional */}
-      <div className="mt-4 text-xs text-gray-500 text-center">
+      <div className="mt-4 text-center text-xs text-gray-500">
         <p>
           Las imágenes se subirán automáticamente a Cloudinary y se optimizarán
           para web.

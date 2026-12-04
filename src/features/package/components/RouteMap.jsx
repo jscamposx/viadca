@@ -64,15 +64,12 @@ const RouteMap = ({ paquete }) => {
   const isValidCoordinate = (lat, lng) => {
     const latitude = parseFloat(lat);
     const longitude = parseFloat(lng);
-    
+
     if (isNaN(latitude) || isNaN(longitude)) return false;
-    
+
     // Verificar que estén dentro de los rangos válidos globales
     return (
-      latitude >= -90 && 
-      latitude <= 90 &&
-      longitude >= -180 && 
-      longitude <= 180
+      latitude >= -90 && latitude <= 90 && longitude >= -180 && longitude <= 180
     );
   };
 
@@ -92,7 +89,7 @@ const RouteMap = ({ paquete }) => {
       '<a href="https://www.maptiler.com/copyright/" target="_blank" rel="noopener">&copy; MapTiler</a> & <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>';
     tileMaxZoom = 20;
   }
-  
+
   const destinos = (paquete?.destinos || []).map((d) => {
     const label = d.ciudad || d.destino || d.nombre || "";
     const composed = [d.ciudad, d.estado, d.pais].filter(Boolean).join(", ");
@@ -155,28 +152,33 @@ const RouteMap = ({ paquete }) => {
     (dest) =>
       dest.destino_lat &&
       dest.destino_lng &&
-      isValidCoordinate(dest.destino_lat, dest.destino_lng)
+      isValidCoordinate(dest.destino_lat, dest.destino_lng),
   );
 
   // Si no hay coordenadas válidas, intentar obtener del primer destino del paquete
   if (destinosConCoordenadas.length === 0 && paquete?.destinos?.length > 0) {
     const primerDestino = paquete.destinos[0];
-    
+
     // Intentar diferentes campos de coordenadas
-    const lat = primerDestino.destino_lat || 
-                primerDestino.lat || 
-                primerDestino.latitude ||
-                paquete.destino_lat;
-    const lng = primerDestino.destino_lng || 
-                primerDestino.lng || 
-                primerDestino.longitude ||
-                paquete.destino_lng;
-    
+    const lat =
+      primerDestino.destino_lat ||
+      primerDestino.lat ||
+      primerDestino.latitude ||
+      paquete.destino_lat;
+    const lng =
+      primerDestino.destino_lng ||
+      primerDestino.lng ||
+      primerDestino.longitude ||
+      paquete.destino_lng;
+
     if (lat && lng && isValidCoordinate(lat, lng)) {
-      const label = [primerDestino.ciudad, primerDestino.estado, primerDestino.pais]
-        .filter(Boolean)
-        .join(", ") || primerDestino.destino || "Destino principal";
-      
+      const label =
+        [primerDestino.ciudad, primerDestino.estado, primerDestino.pais]
+          .filter(Boolean)
+          .join(", ") ||
+        primerDestino.destino ||
+        "Destino principal";
+
       destinosConCoordenadas.push({
         label,
         destino_lat: lat,
@@ -188,10 +190,10 @@ const RouteMap = ({ paquete }) => {
 
   if (destinosConCoordenadas.length === 0) {
     return (
-      <div className="h-full flex items-center justify-center">
-        <div className="text-center p-6">
-          <FiMapPin className="w-12 h-12 text-gray-400 mx-auto mb-4" />
-          <h4 className="text-lg font-medium text-gray-700 mb-2">
+      <div className="flex h-full items-center justify-center">
+        <div className="p-6 text-center">
+          <FiMapPin className="mx-auto mb-4 h-12 w-12 text-gray-400" />
+          <h4 className="mb-2 text-lg font-medium text-gray-700">
             Mapa no disponible
           </h4>
           <p className="text-gray-500">
@@ -206,7 +208,7 @@ const RouteMap = ({ paquete }) => {
     if (destinosConCoordenadas.length === 0) {
       return MEXICO_CENTER; // Siempre mostrar México si no hay coordenadas válidas
     }
-    
+
     if (destinosConCoordenadas.length === 1) {
       return [
         parseFloat(destinosConCoordenadas[0].destino_lat),
@@ -233,7 +235,7 @@ const RouteMap = ({ paquete }) => {
     if (destinosConCoordenadas.length === 0) {
       return 5; // Zoom para ver todo México
     }
-    
+
     if (destinosConCoordenadas.length === 1) {
       return 10;
     }
@@ -261,30 +263,31 @@ const RouteMap = ({ paquete }) => {
   // Función para abrir en Google Maps
   const openInGoogleMaps = () => {
     if (destinosConCoordenadas.length === 0) return;
-    
+
     if (destinosConCoordenadas.length === 1) {
       // Un solo destino: abrir ubicación directa
       const dest = destinosConCoordenadas[0];
       const lat = parseFloat(dest.destino_lat);
       const lng = parseFloat(dest.destino_lng);
       const url = `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
-      window.open(url, '_blank', 'noopener,noreferrer');
+      window.open(url, "_blank", "noopener,noreferrer");
     } else {
       // Múltiples destinos: crear ruta
       const origin = destinosConCoordenadas[0];
-      const destination = destinosConCoordenadas[destinosConCoordenadas.length - 1];
+      const destination =
+        destinosConCoordenadas[destinosConCoordenadas.length - 1];
       const waypoints = destinosConCoordenadas
         .slice(1, -1)
-        .map(d => `${parseFloat(d.destino_lat)},${parseFloat(d.destino_lng)}`)
-        .join('|');
-      
+        .map((d) => `${parseFloat(d.destino_lat)},${parseFloat(d.destino_lng)}`)
+        .join("|");
+
       let url = `https://www.google.com/maps/dir/?api=1&origin=${parseFloat(origin.destino_lat)},${parseFloat(origin.destino_lng)}&destination=${parseFloat(destination.destino_lat)},${parseFloat(destination.destino_lng)}`;
-      
+
       if (waypoints) {
         url += `&waypoints=${waypoints}`;
       }
-      
-      window.open(url, '_blank', 'noopener,noreferrer');
+
+      window.open(url, "_blank", "noopener,noreferrer");
     }
   };
 
@@ -320,10 +323,10 @@ const RouteMap = ({ paquete }) => {
           return (
             <Marker key={index} position={[lat, lng]} icon={customIcon}>
               <Popup>
-                <div className="text-center p-2">
-                  <div className="flex items-center gap-2 mb-3">
-                    <div className="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full flex items-center justify-center">
-                      <span className="text-white font-bold text-sm">
+                <div className="p-2 text-center">
+                  <div className="mb-3 flex items-center gap-2">
+                    <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-r from-blue-500 to-purple-500">
+                      <span className="text-sm font-bold text-white">
                         {index + 1}
                       </span>
                     </div>
@@ -332,12 +335,12 @@ const RouteMap = ({ paquete }) => {
                     </h3>
                   </div>
 
-                  <p className="text-base text-blue-600 font-medium mb-2">
+                  <p className="mb-2 text-base font-medium text-blue-600">
                     {dest.label}
                   </p>
 
                   {dest.descripcion && (
-                    <p className="text-sm text-gray-600 leading-relaxed">
+                    <p className="text-sm leading-relaxed text-gray-600">
                       {dest.descripcion}
                     </p>
                   )}
@@ -363,22 +366,25 @@ const RouteMap = ({ paquete }) => {
         {destinosConCoordenadas.length > 0 && (
           <button
             onClick={openInGoogleMaps}
-            className="bg-white/90 backdrop-blur p-3 rounded-lg shadow-lg hover:bg-white transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center group"
+            className="group flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg bg-white/90 p-3 shadow-lg backdrop-blur transition-colors hover:bg-white"
             aria-label="Abrir en Google Maps"
             title="Abrir en Google Maps"
           >
-            <FiExternalLink className="w-5 h-5 text-green-600 group-hover:text-green-700" aria-hidden="true" />
+            <FiExternalLink
+              className="h-5 w-5 text-green-600 group-hover:text-green-700"
+              aria-hidden="true"
+            />
           </button>
         )}
-        
+
         {/* Botón refrescar mapa */}
         <button
           onClick={() => setMapKey((prev) => prev + 1)}
-          className="bg-white/90 backdrop-blur p-3 rounded-lg shadow-lg hover:bg-white transition-colors min-w-[44px] min-h-[44px] flex items-center justify-center"
+          className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg bg-white/90 p-3 shadow-lg backdrop-blur transition-colors hover:bg-white"
           aria-label="Actualizar mapa"
           title="Actualizar mapa"
         >
-          <FiRefreshCw className="w-5 h-5 text-blue-600" aria-hidden="true" />
+          <FiRefreshCw className="h-5 w-5 text-blue-600" aria-hidden="true" />
         </button>
       </div>
     </div>

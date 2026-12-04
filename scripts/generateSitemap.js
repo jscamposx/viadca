@@ -7,7 +7,11 @@ import path from "path";
  */
 
 const DOMAIN = "https://www.viadca.app";
-const API_URL = (process.env.VITE_API_URL || process.env.VITE_API_BASE_URL || "http://localhost:3000").replace(/\/$/, "");
+const API_URL = (
+  process.env.VITE_API_URL ||
+  process.env.VITE_API_BASE_URL ||
+  "http://localhost:3000"
+).replace(/\/$/, "");
 
 async function fetchPackages() {
   try {

@@ -21,20 +21,20 @@ const CustomArrow = ({ direction, onClick, isVisible }) => {
     <button
       type="button"
       onClick={onClick}
-      className={`absolute top-1/2 z-20 -translate-y-1/2 group ${
+      className={`group absolute top-1/2 z-20 -translate-y-1/2 ${
         isPrev ? "left-2 sm:left-4 lg:left-6" : "right-2 sm:right-4 lg:right-6"
       }`}
       aria-label={isPrev ? "Imagen anterior" : "Imagen siguiente"}
     >
-      <div className="w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12 bg-white/20 hover:bg-white/30 backdrop-blur-md rounded-full shadow-lg transition-all duration-300 hover:scale-110 flex items-center justify-center border border-white/30">
+      <div className="flex h-8 w-8 items-center justify-center rounded-full border border-white/30 bg-white/20 shadow-lg backdrop-blur-md transition-all duration-300 hover:scale-110 hover:bg-white/30 sm:h-10 sm:w-10 lg:h-12 lg:w-12">
         {isPrev ? (
           <FiChevronLeft
-            className="w-4 h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6 text-white group-hover:text-white"
+            className="h-4 w-4 text-white group-hover:text-white sm:h-5 sm:w-5 lg:h-6 lg:w-6"
             aria-hidden="true"
           />
         ) : (
           <FiChevronRight
-            className="w-4 h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6 text-white group-hover:text-white"
+            className="h-4 w-4 text-white group-hover:text-white sm:h-5 sm:w-5 lg:h-6 lg:w-6"
             aria-hidden="true"
           />
         )}
@@ -50,10 +50,10 @@ const ImageOverlay = () => {
 const CustomIndicator = ({ isSelected, index, onClick }) => (
   <button
     onClick={onClick}
-    className={`mx-1 transition-all duration-300 rounded-full border-2 ${
+    className={`mx-1 rounded-full border-2 transition-all duration-300 ${
       isSelected
-        ? "w-8 h-3 bg-white border-white"
-        : "w-3 h-3 bg-white/50 border-white/50 hover:bg-white/70"
+        ? "h-3 w-8 border-white bg-white"
+        : "h-3 w-3 border-white/50 bg-white/50 hover:bg-white/70"
     }`}
     aria-label={`Ir a imagen ${index + 1}`}
   />
@@ -63,21 +63,21 @@ const EmptyState = ({
   title = "Sin imágenes",
   description = "Las imágenes de este destino se cargarán próximamente",
 }) => (
-  <div className="w-full h-full bg-gradient-to-br from-slate-100 via-slate-200 to-slate-300 flex items-center justify-center relative overflow-hidden">
+  <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-gradient-to-br from-slate-100 via-slate-200 to-slate-300">
     <div className="absolute inset-0 opacity-10">
-      <div className="absolute top-4 sm:top-10 left-4 sm:left-10 w-16 h-16 sm:w-32 sm:h-32 bg-white rounded-full"></div>
-      <div className="absolute bottom-4 sm:bottom-10 right-4 sm:right-10 w-12 h-12 sm:w-24 sm:h-24 bg-white rounded-full"></div>
-      <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-20 h-20 sm:w-40 sm:h-40 bg-white rounded-full"></div>
+      <div className="absolute top-4 left-4 h-16 w-16 rounded-full bg-white sm:top-10 sm:left-10 sm:h-32 sm:w-32"></div>
+      <div className="absolute right-4 bottom-4 h-12 w-12 rounded-full bg-white sm:right-10 sm:bottom-10 sm:h-24 sm:w-24"></div>
+      <div className="absolute top-1/2 left-1/2 h-20 w-20 -translate-x-1/2 -translate-y-1/2 transform rounded-full bg-white sm:h-40 sm:w-40"></div>
     </div>
 
-    <div className="text-center z-10 px-4">
-      <div className="w-16 h-16 sm:w-20 sm:h-20 bg-slate-300 rounded-2xl flex items-center justify-center mx-auto mb-3 sm:mb-4">
-        <FiCamera className="w-8 h-8 sm:w-10 sm:h-10 text-slate-500" />
+    <div className="z-10 px-4 text-center">
+      <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-2xl bg-slate-300 sm:mb-4 sm:h-20 sm:w-20">
+        <FiCamera className="h-8 w-8 text-slate-500 sm:h-10 sm:w-10" />
       </div>
-      <h3 className="text-lg sm:text-xl lg:text-2xl font-bold text-slate-600 mb-2">
+      <h3 className="mb-2 text-lg font-bold text-slate-600 sm:text-xl lg:text-2xl">
         {title}
       </h3>
-      <p className="text-sm sm:text-base text-slate-500 max-w-xs mx-auto">
+      <p className="mx-auto max-w-xs text-sm text-slate-500 sm:text-base">
         {description}
       </p>
     </div>
@@ -192,12 +192,12 @@ const ImageCarousel = ({
   const resolvedUrls = validImages.map((img) => getOptimizedImageUrl(img));
 
   return (
-    <div className={`w-full h-full relative group ${snapWrapper}`}>
+    <div className={`group relative h-full w-full ${snapWrapper}`}>
       {showLoadingOverlay && isLoading && (
-        <div className="absolute inset-0 z-30 bg-slate-200 flex items-center justify-center">
-          <div className="flex flex-col sm:flex-row items-center space-y-2 sm:space-y-0 sm:space-x-3 px-4">
-            <div className="w-6 h-6 sm:w-8 sm:h-8 border-2 sm:border-3 border-blue-500 border-t-transparent rounded-full animate-spin"></div>
-            <span className="text-slate-600 font-medium text-sm sm:text-base text-center">
+        <div className="absolute inset-0 z-30 flex items-center justify-center bg-slate-200">
+          <div className="flex flex-col items-center space-y-2 px-4 sm:flex-row sm:space-y-0 sm:space-x-3">
+            <div className="h-6 w-6 animate-spin rounded-full border-2 border-blue-500 border-t-transparent sm:h-8 sm:w-8 sm:border-3"></div>
+            <span className="text-center text-sm font-medium text-slate-600 sm:text-base">
               Cargando imágenes...
             </span>
           </div>
@@ -239,7 +239,7 @@ const ImageCarousel = ({
             />
           )
         }
-        className={`h-full [&_.carousel]:h-full [&_.carousel_.slider-wrapper]:h-full [&_.carousel_.slider]:h-full [&_.carousel_.slide]:h-full [&_.carousel-slider]:overflow-visible ${snapEnabled ? "[&_.carousel_.slide]:snap-center" : ""}`}
+        className={`h-full [&_.carousel]:h-full [&_.carousel_.slide]:h-full [&_.carousel_.slider]:h-full [&_.carousel_.slider-wrapper]:h-full [&_.carousel-slider]:overflow-visible ${snapEnabled ? "[&_.carousel_.slide]:snap-center" : ""}`}
       >
         {validImages.map((imagen, index) => {
           const imageUrl = getOptimizedImageUrl(imagen);
@@ -249,10 +249,10 @@ const ImageCarousel = ({
           return (
             <div
               key={imageId}
-              className={`w-full h-full relative ${snapSlide}`}
+              className={`relative h-full w-full ${snapSlide}`}
             >
               <img
-                className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+                className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
                 src={imageUrl}
                 alt={
                   imagen.alt ||
@@ -275,7 +275,7 @@ const ImageCarousel = ({
 
       {/* Botón global de pantalla completa (oscuro, no por imagen) */}
       {onRequestFullscreen && (
-        <div className="absolute bottom-3 right-3 z-20 pointer-events-auto">
+        <div className="pointer-events-auto absolute right-3 bottom-3 z-20">
           <button
             type="button"
             aria-label="Ver a pantalla completa"
@@ -283,16 +283,16 @@ const ImageCarousel = ({
               e.stopPropagation();
               onRequestFullscreen?.(resolvedUrls, currentSlide);
             }}
-            className="flex items-center justify-center p-3 sm:p-2 rounded-full bg-black/60 hover:bg-black/70 text-white border border-white/20 shadow-md"
+            className="flex items-center justify-center rounded-full border border-white/20 bg-black/60 p-3 text-white shadow-md hover:bg-black/70 sm:p-2"
           >
-            <FiMaximize className="w-5 h-5" />
+            <FiMaximize className="h-5 w-5" />
           </button>
         </div>
       )}
 
-      <div className="absolute bottom-2 sm:bottom-4 left-2 sm:left-4 bg-black/50 backdrop-blur-sm rounded-full px-2 sm:px-3 py-1 z-20">
-        <div className="flex items-center space-x-1 sm:space-x-2 text-white text-xs sm:text-sm">
-          <FiEye className="w-3 h-3 sm:w-4 sm:h-4" />
+      <div className="absolute bottom-2 left-2 z-20 rounded-full bg-black/50 px-2 py-1 backdrop-blur-sm sm:bottom-4 sm:left-4 sm:px-3">
+        <div className="flex items-center space-x-1 text-xs text-white sm:space-x-2 sm:text-sm">
+          <FiEye className="h-3 w-3 sm:h-4 sm:w-4" />
           <span>
             {currentSlide + 1} de {validImages.length}
           </span>

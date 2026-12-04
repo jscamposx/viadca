@@ -4,7 +4,6 @@
 
 🔗 **Producción:** [https://www.viadca.app](https://www.viadca.app)
 
-
 <img width="1701" height="918" alt="image" src="https://github.com/user-attachments/assets/73740be3-f368-4920-acdb-eb464fe69d9c" />
 <img width="1721" height="868" alt="image" src="https://github.com/user-attachments/assets/4d8dd9ed-3734-4e6b-8a55-48da848dd3d3" />
 
@@ -12,14 +11,14 @@
 
 # 🚀 Tech Stack Principal
 
-* **Vite 7** – compilación ultrarrápida
-* **React 19 + React Router 7** – SPA optimizada y escalable
-* **Tailwind CSS 4** – estilos modernos y consistentes
-* **Axios** con `withCredentials` – soporte de cookies para autenticación segura
-* **Framer Motion** – animaciones fluidas y de nivel profesional
-* **React‑Leaflet / MapTiler / OSM** – mapas dinámicos y personalizables
-* **Cloudinary (vía backend)** – carga, optimización y transformaciones de imágenes
-* **ESLint + Prettier** – calidad y consistencia de código
+- **Vite 7** – compilación ultrarrápida
+- **React 19 + React Router 7** – SPA optimizada y escalable
+- **Tailwind CSS 4** – estilos modernos y consistentes
+- **Axios** con `withCredentials` – soporte de cookies para autenticación segura
+- **Framer Motion** – animaciones fluidas y de nivel profesional
+- **React‑Leaflet / MapTiler / OSM** – mapas dinámicos y personalizables
+- **Cloudinary (vía backend)** – carga, optimización y transformaciones de imágenes
+- **ESLint + Prettier** – calidad y consistencia de código
 
 ---
 
@@ -112,19 +111,18 @@ viadca-main/
 
 ## Públicas
 
-* `/` Inicio
-* `/paquetes` Listado
-* `/paquetes/:url` Detalle
-* `/preguntas-frecuentes`
-* `/privacidad`, `/terminos`, `/cookies`
-* Autenticación completa: login, registro, verificación, recuperación
+- `/` Inicio
+- `/paquetes` Listado
+- `/paquetes/:url` Detalle
+- `/preguntas-frecuentes`
+- `/privacidad`, `/terminos`, `/cookies`
+- Autenticación completa: login, registro, verificación, recuperación
 
 ## Protegidas (Roles y Sesiones)
 
-* `/perfil`
-* `/admin`
-
-  * Dashboard, Paquetes CRUD, Mayoristas CRUD, Usuarios, Papelera, Configuración
+- `/perfil`
+- `/admin`
+  - Dashboard, Paquetes CRUD, Mayoristas CRUD, Usuarios, Papelera, Configuración
 
 Autenticación híbrida: cookies + fallback de token para iOS/Safari.
 
@@ -132,36 +130,36 @@ Autenticación híbrida: cookies + fallback de token para iOS/Safari.
 
 # 🔗 Integración con APIs
 
-* Axios configurado con `interceptors`
-* Logs solo en desarrollo
-* Endpoints principales: paquetes, mayoristas, contacto, auth
-* CRUD completo en panel administrador
+- Axios configurado con `interceptors`
+- Logs solo en desarrollo
+- Endpoints principales: paquetes, mayoristas, contacto, auth
+- CRUD completo en panel administrador
 
 ---
 
 # 🖼️ Imágenes – Optimización Profesional (Cloudinary)
 
-* URLs transformadas automáticamente para dispositivos y resoluciones
-* Generación de `srcset` y formatos (`avif/webp`)
-* Subidas vía backend → mayor seguridad
+- URLs transformadas automáticamente para dispositivos y resoluciones
+- Generación de `srcset` y formatos (`avif/webp`)
+- Subidas vía backend → mayor seguridad
 
 ---
 
 # 🗺️ Mapas
 
-* `react‑leaflet` con carga diferida del CSS → mejor LCP
-* Soporte para español vía `VITE_ES_TILE_URL` o MapTiler
-* Fallback automático a OpenStreetMap
+- `react‑leaflet` con carga diferida del CSS → mejor LCP
+- Soporte para español vía `VITE_ES_TILE_URL` o MapTiler
+- Fallback automático a OpenStreetMap
 
 ---
 
 # 🔎 SEO & Performance
 
-* Metadatos + JSON‑LD dinámico
-* Sitemap y robots generados desde API
-* Estrategias de `manualChunks` para dividir vendor/map/ui
-* Compresión Brotli + Gzip
-* Eliminación de `console` y `debugger` en producción
+- Metadatos + JSON‑LD dinámico
+- Sitemap y robots generados desde API
+- Estrategias de `manualChunks` para dividir vendor/map/ui
+- Compresión Brotli + Gzip
+- Eliminación de `console` y `debugger` en producción
 
 ---
 
@@ -190,8 +188,8 @@ Con Nginx, CDN, Render, etc.
 
 ### 3️⃣ Backend
 
-* CORS con cookies (`SameSite=None; Secure`)
-* Endpoints públicos y privados configurados
+- CORS con cookies (`SameSite=None; Secure`)
+- Endpoints públicos y privados configurados
 
 ---
 
@@ -226,8 +224,8 @@ Cargados desde `public/data/testimonials.json` sin modificar React.
 
 # 🤝 Contribuir
 
-* Commits con AI opcional mediante `pnpm commit`
-* PRs con capturas y descripción
+- Commits con AI opcional mediante `pnpm commit`
+- PRs con capturas y descripción
 
 ---
 

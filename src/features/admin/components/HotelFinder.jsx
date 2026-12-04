@@ -254,7 +254,9 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
         const key =
           h.placeId ||
           h.place_id ||
-          (h.nombre ? `name:${slugifyName(h.nombre)}` : h.id || `custom-${idx}`);
+          (h.nombre
+            ? `name:${slugifyName(h.nombre)}`
+            : h.id || `custom-${idx}`);
         const normalizedHotel = {
           id: h.id || `custom-${idx}`,
           place_id: h.placeId || h.place_id || null,
@@ -583,13 +585,13 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
   };
 
   return (
-    <div className="bg-white rounded-lg shadow-sm overflow-hidden">
+    <div className="overflow-hidden rounded-lg bg-white shadow-sm">
       <div className="p-6">
         {!destination?.lat ? (
-          <div className="text-center py-12">
-            <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+          <div className="py-12 text-center">
+            <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-blue-100">
               <svg
-                className="w-8 h-8 text-blue-500"
+                className="h-8 w-8 text-blue-500"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"
@@ -608,10 +610,10 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
                 />
               </svg>
             </div>
-            <h4 className="text-lg font-semibold text-gray-700 mb-2">
+            <h4 className="mb-2 text-lg font-semibold text-gray-700">
               Destino requerido
             </h4>
-            <p className="text-gray-500 max-w-sm mx-auto">
+            <p className="mx-auto max-w-sm text-gray-500">
               Selecciona un destino en el mapa para buscar hoteles cercanos y
               completar tu paquete de viaje.
             </p>
@@ -633,7 +635,7 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
                       setSourceTab(tab.key);
                       setCurrentPage(0);
                     }}
-                    className={`px-3 py-1.5 text-sm rounded-md transition-colors ${
+                    className={`rounded-md px-3 py-1.5 text-sm transition-colors ${
                       sourceTab === tab.key
                         ? "bg-white text-blue-600 shadow-sm"
                         : "text-gray-600 hover:text-gray-800"
@@ -652,14 +654,14 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
             <div className="mb-6">
               <label
                 htmlFor="hotelSearch"
-                className="block text-sm font-medium text-gray-700 mb-2"
+                className="mb-2 block text-sm font-medium text-gray-700"
               >
                 Buscar hotel por nombre
               </label>
-              <div className="relative group">
-                <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+              <div className="group relative">
+                <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4">
                   <svg
-                    className="h-5 w-5 text-slate-400 group-focus-within:text-blue-500 transition-colors"
+                    className="h-5 w-5 text-slate-400 transition-colors group-focus-within:text-blue-500"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -679,15 +681,15 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
                   value={searchTerm}
                   onChange={handleSearchChange}
                   onKeyDown={(e) => e.key === "Enter" && e.preventDefault()}
-                  className="w-full pl-12 pr-12 py-3 bg-white border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-gray-700 placeholder-gray-400 shadow-sm transition-all duration-200"
+                  className="w-full rounded-lg border border-gray-300 bg-white py-3 pr-12 pl-12 text-gray-700 placeholder-gray-400 shadow-sm transition-all duration-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
                 />
                 {searchTerm && (
                   <button
                     type="button"
                     onClick={clearSearch}
-                    className="absolute inset-y-0 right-0 pr-4 flex items-center text-gray-400 hover:text-gray-600 transition-colors group"
+                    className="group absolute inset-y-0 right-0 flex items-center pr-4 text-gray-400 transition-colors hover:text-gray-600"
                   >
-                    <div className="w-8 h-8 bg-gray-100 rounded-lg flex items-center justify-center group-hover:bg-gray-200 transition-colors">
+                    <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gray-100 transition-colors group-hover:bg-gray-200">
                       <svg
                         className="h-4 w-4"
                         fill="none"
@@ -710,26 +712,26 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
             {/* Estados de carga y error mejorados */}
             <div className="mb-6">
               {loading ? (
-                <div className="bg-blue-50 rounded-lg p-8 text-center border border-blue-100">
+                <div className="rounded-lg border border-blue-100 bg-blue-50 p-8 text-center">
                   <div className="relative mb-4">
-                    <div className="w-12 h-12 mx-auto">
-                      <div className="absolute inset-0 border-4 border-blue-200 rounded-full animate-ping"></div>
-                      <div className="relative w-12 h-12 border-4 border-blue-500 border-t-transparent rounded-full animate-spin"></div>
+                    <div className="mx-auto h-12 w-12">
+                      <div className="absolute inset-0 animate-ping rounded-full border-4 border-blue-200"></div>
+                      <div className="relative h-12 w-12 animate-spin rounded-full border-4 border-blue-500 border-t-transparent"></div>
                     </div>
                   </div>
-                  <h4 className="text-md font-medium text-blue-900 mb-1">
+                  <h4 className="text-md mb-1 font-medium text-blue-900">
                     Buscando hoteles
                   </h4>
-                  <p className="text-blue-700 text-sm">
+                  <p className="text-sm text-blue-700">
                     Encontrando opciones cerca de {destination?.name}...
                   </p>
                 </div>
               ) : error && !isManualFormVisible ? (
-                <div className="bg-red-50 border border-red-200 rounded-lg p-6">
+                <div className="rounded-lg border border-red-200 bg-red-50 p-6">
                   <div className="flex items-start gap-3">
-                    <div className="flex-shrink-0 w-10 h-10 bg-red-100 rounded-lg flex items-center justify-center">
+                    <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg bg-red-100">
                       <svg
-                        className="w-5 h-5 text-red-600"
+                        className="h-5 w-5 text-red-600"
                         fill="none"
                         viewBox="0 0 24 24"
                         stroke="currentColor"
@@ -743,20 +745,20 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
                       </svg>
                     </div>
                     <div className="flex-1">
-                      <h4 className="text-md font-medium text-red-900 mb-2">
+                      <h4 className="text-md mb-2 font-medium text-red-900">
                         Error al cargar hoteles
                       </h4>
-                      <p className="text-red-700 text-sm mb-3">{error}</p>
+                      <p className="mb-3 text-sm text-red-700">{error}</p>
                       <button
                         type="button"
                         onClick={() =>
                           destination?.lat &&
                           fetchHotels(destination.lat, destination.lng)
                         }
-                        className="inline-flex items-center gap-2 px-3 py-2 bg-red-600 text-white rounded-md hover:bg-red-700 transition-colors text-sm font-medium"
+                        className="inline-flex items-center gap-2 rounded-md bg-red-600 px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-red-700"
                       >
                         <svg
-                          className="w-4 h-4"
+                          className="h-4 w-4"
                           fill="none"
                           viewBox="0 0 24 24"
                           stroke="currentColor"
@@ -776,7 +778,7 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
               ) : filteredHotels.length > 0 ? (
                 <div className="relative">
                   {/* Grid de hoteles mejorado */}
-                  <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-4">
+                  <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 xl:grid-cols-3">
                     {getCurrentHotels().map((hotel) => {
                       // Determinar si el hotel está seleccionado usando la función utilitaria
                       const isSelected = (() => {
@@ -796,14 +798,22 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
                       let imageUrl = null;
                       if (hotel.isCustom) {
                         // Para hoteles personalizados, usar la primera imagen (preferir cloudinary/url
-                        const firstImage = hotel.imagenes?.[0] || hotel.images?.[0];
+                        const firstImage =
+                          hotel.imagenes?.[0] || hotel.images?.[0];
                         if (firstImage) {
                           if (firstImage.file) {
                             imageUrl = URL.createObjectURL(firstImage.file);
-                          } else if (firstImage.cloudinary_url || firstImage.cloudinary_public_id) {
-                            imageUrl = getImageUrl(firstImage.cloudinary_url || firstImage);
+                          } else if (
+                            firstImage.cloudinary_url ||
+                            firstImage.cloudinary_public_id
+                          ) {
+                            imageUrl = getImageUrl(
+                              firstImage.cloudinary_url || firstImage,
+                            );
                           } else {
-                            imageUrl = getImageUrl(firstImage.contenido || firstImage.url);
+                            imageUrl = getImageUrl(
+                              firstImage.contenido || firstImage.url,
+                            );
                           }
                         }
                       } else {
@@ -819,10 +829,10 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
                         <div
                           key={hotel.id}
                           onClick={() => handleSelectHotel(hotel)}
-                          className={`group relative bg-white rounded-lg overflow-hidden cursor-pointer transition-all duration-200 hover:shadow-lg transform hover:-translate-y-1 ${
+                          className={`group relative transform cursor-pointer overflow-hidden rounded-lg bg-white transition-all duration-200 hover:-translate-y-1 hover:shadow-lg ${
                             isSelected
-                              ? "ring-4 ring-green-500 shadow-xl border-2 border-green-500 bg-green-50"
-                              : "border border-gray-200 hover:border-blue-300 shadow-sm"
+                              ? "border-2 border-green-500 bg-green-50 shadow-xl ring-4 ring-green-500"
+                              : "border border-gray-200 shadow-sm hover:border-blue-300"
                           }`}
                         >
                           {/* Imagen del hotel */}
@@ -831,15 +841,15 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
                               <img
                                 src={imageUrl}
                                 alt={hotel.nombre}
-                                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                               />
 
                               {/* Badge de tipo de hotel */}
                               <div className="absolute top-3 left-3">
                                 {hotel.isCustom ? (
-                                  <span className="bg-purple-500 text-white text-xs font-medium px-2 py-1 rounded-full shadow-sm flex items-center gap-1">
+                                  <span className="flex items-center gap-1 rounded-full bg-purple-500 px-2 py-1 text-xs font-medium text-white shadow-sm">
                                     <svg
-                                      className="w-3 h-3"
+                                      className="h-3 w-3"
                                       fill="none"
                                       viewBox="0 0 24 24"
                                       stroke="currentColor"
@@ -854,9 +864,9 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
                                     Personalizado
                                   </span>
                                 ) : (
-                                  <span className="bg-green-500 text-white text-xs font-medium px-2 py-1 rounded-full shadow-sm flex items-center gap-1">
+                                  <span className="flex items-center gap-1 rounded-full bg-green-500 px-2 py-1 text-xs font-medium text-white shadow-sm">
                                     <svg
-                                      className="w-3 h-3"
+                                      className="h-3 w-3"
                                       fill="none"
                                       viewBox="0 0 24 24"
                                       stroke="currentColor"
@@ -881,9 +891,9 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
 
                               {/* Badge de selección */}
                               {isSelected && (
-                                <div className="absolute top-3 right-3 bg-green-500 text-white text-xs font-medium px-2 py-1 rounded-full flex items-center gap-1 shadow-sm">
+                                <div className="absolute top-3 right-3 flex items-center gap-1 rounded-full bg-green-500 px-2 py-1 text-xs font-medium text-white shadow-sm">
                                   <svg
-                                    className="w-3 h-3"
+                                    className="h-3 w-3"
                                     fill="none"
                                     stroke="currentColor"
                                     viewBox="0 0 24 24"
@@ -901,9 +911,9 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
 
                               {/* Badge de fotos */}
                               {!hotel.isCustom && hotel.totalPhotos > 1 && (
-                                <div className="absolute bottom-3 left-3 bg-black/70 text-white text-xs px-2 py-1 rounded flex items-center gap-1 shadow-sm">
+                                <div className="absolute bottom-3 left-3 flex items-center gap-1 rounded bg-black/70 px-2 py-1 text-xs text-white shadow-sm">
                                   <svg
-                                    className="w-3 h-3"
+                                    className="h-3 w-3"
                                     fill="none"
                                     viewBox="0 0 24 24"
                                     stroke="currentColor"
@@ -921,9 +931,9 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
 
                               {/* Indicador de calidad */}
                               {hotel.estrellas >= 4.5 && (
-                                <div className="absolute bottom-3 right-3 bg-yellow-500 text-white text-xs px-2 py-1 rounded flex items-center gap-1 shadow-sm">
+                                <div className="absolute right-3 bottom-3 flex items-center gap-1 rounded bg-yellow-500 px-2 py-1 text-xs text-white shadow-sm">
                                   <svg
-                                    className="w-3 h-3"
+                                    className="h-3 w-3"
                                     fill="currentColor"
                                     viewBox="0 0 24 24"
                                   >
@@ -934,10 +944,10 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
                               )}
                             </div>
                           ) : (
-                            <div className="h-48 bg-gray-100 flex flex-col items-center justify-center">
-                              <div className="w-12 h-12 bg-gray-200 rounded-lg flex items-center justify-center mb-2">
+                            <div className="flex h-48 flex-col items-center justify-center bg-gray-100">
+                              <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-lg bg-gray-200">
                                 <svg
-                                  className="w-6 h-6 text-gray-400"
+                                  className="h-6 w-6 text-gray-400"
                                   fill="none"
                                   stroke="currentColor"
                                   viewBox="0 0 24 24"
@@ -950,7 +960,7 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
                                   />
                                 </svg>
                               </div>
-                              <p className="text-gray-500 text-sm">
+                              <p className="text-sm text-gray-500">
                                 Sin imagen
                               </p>
                             </div>
@@ -959,27 +969,34 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
                           {/* Contenido de la tarjeta */}
                           <div className="p-4">
                             <div className="mb-2">
-                              <h4 className="font-semibold text-lg text-gray-800 truncate">
+                              <h4 className="truncate text-lg font-semibold text-gray-800">
                                 {hotel.nombre}
                               </h4>
                               {hotel.isCustom && (
-                                <p className="text-purple-600 text-xs">
+                                <p className="text-xs text-purple-600">
                                   Hotel personalizado
                                 </p>
                               )}
-                              {Array.isArray(hotel.paquetes) && hotel.paquetes.length > 0 && (
-                                <p className="text-[11px] text-gray-500">
-                                  {hotel.paquetes.length === 1 ? (
-                                    <>Paquete: {hotel.paquetes[0].titulo} ({hotel.paquetes[0].codigoUrl})</>
-                                  ) : (
-                                    <>Usado en {hotel.paquetes.length} paquetes</>
-                                  )}
-                                </p>
-                              )}
+                              {Array.isArray(hotel.paquetes) &&
+                                hotel.paquetes.length > 0 && (
+                                  <p className="text-[11px] text-gray-500">
+                                    {hotel.paquetes.length === 1 ? (
+                                      <>
+                                        Paquete: {hotel.paquetes[0].titulo} (
+                                        {hotel.paquetes[0].codigoUrl})
+                                      </>
+                                    ) : (
+                                      <>
+                                        Usado en {hotel.paquetes.length}{" "}
+                                        paquetes
+                                      </>
+                                    )}
+                                  </p>
+                                )}
                             </div>
 
                             {/* Rating y reseñas */}
-                            <div className="flex items-center justify-between mb-3">
+                            <div className="mb-3 flex items-center justify-between">
                               <div className="flex items-center gap-2">
                                 <StarRating
                                   rating={hotel.estrellas}
@@ -1000,15 +1017,15 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
 
                               {/* Indicador de calidad */}
                               {hotel.estrellas >= 4.5 ? (
-                                <div className="bg-yellow-50 text-yellow-700 px-2 py-1 rounded text-xs font-medium">
+                                <div className="rounded bg-yellow-50 px-2 py-1 text-xs font-medium text-yellow-700">
                                   Excelente
                                 </div>
                               ) : hotel.estrellas >= 4.0 ? (
-                                <div className="bg-green-50 text-green-700 px-2 py-1 rounded text-xs font-medium">
+                                <div className="rounded bg-green-50 px-2 py-1 text-xs font-medium text-green-700">
                                   Muy bueno
                                 </div>
                               ) : hotel.estrellas >= 3.0 ? (
-                                <div className="bg-blue-50 text-blue-700 px-2 py-1 rounded text-xs font-medium">
+                                <div className="rounded bg-blue-50 px-2 py-1 text-xs font-medium text-blue-700">
                                   Bueno
                                 </div>
                               ) : null}
@@ -1017,17 +1034,17 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
                             {/* Botón de selección */}
                             <button
                               type="button"
-                              className={`w-full text-white py-2 px-3 rounded-md font-medium transition-all duration-200 flex items-center justify-center gap-2 ${
+                              className={`flex w-full items-center justify-center gap-2 rounded-md px-3 py-2 font-medium text-white transition-all duration-200 ${
                                 isSelected
                                   ? "bg-green-500 hover:bg-green-600"
                                   : "bg-blue-500 hover:bg-blue-600"
-                              } ${isLoadingHotelImages ? "opacity-75 cursor-wait" : ""}`}
+                              } ${isLoadingHotelImages ? "cursor-wait opacity-75" : ""}`}
                               disabled={isLoadingHotelImages}
                             >
                               {isLoadingHotelImages ? (
                                 <>
                                   <svg
-                                    className="animate-spin h-4 w-4 text-white"
+                                    className="h-4 w-4 animate-spin text-white"
                                     xmlns="http://www.w3.org/2000/svg"
                                     fill="none"
                                     viewBox="0 0 24 24"
@@ -1051,7 +1068,7 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
                               ) : isSelected ? (
                                 <>
                                   <svg
-                                    className="w-4 h-4"
+                                    className="h-4 w-4"
                                     fill="none"
                                     stroke="currentColor"
                                     viewBox="0 0 24 24"
@@ -1077,15 +1094,15 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
 
                   {/* Paginación mejorada */}
                   {totalPages > 1 && (
-                    <div className="flex flex-col sm:flex-row justify-between items-center mt-8 gap-4">
+                    <div className="mt-8 flex flex-col items-center justify-between gap-4 sm:flex-row">
                       <button
                         type="button"
                         onClick={prevPage}
                         disabled={currentPage === 0}
-                        className={`flex items-center gap-2 px-4 py-2.5 rounded-lg transition-all ${
+                        className={`flex items-center gap-2 rounded-lg px-4 py-2.5 transition-all ${
                           currentPage === 0
-                            ? "bg-gray-100 text-gray-400 cursor-not-allowed"
-                            : "bg-blue-500 text-white hover:bg-blue-600 shadow-md"
+                            ? "cursor-not-allowed bg-gray-100 text-gray-400"
+                            : "bg-blue-500 text-white shadow-md hover:bg-blue-600"
                         }`}
                       >
                         <svg
@@ -1109,7 +1126,7 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
                             type="button"
                             key={index}
                             onClick={() => setCurrentPage(index)}
-                            className={`w-9 h-9 rounded-lg flex items-center justify-center transition-all ${
+                            className={`flex h-9 w-9 items-center justify-center rounded-lg transition-all ${
                               currentPage === index
                                 ? "bg-blue-500 text-white shadow-md"
                                 : "bg-gray-100 text-gray-700 hover:bg-gray-200"
@@ -1124,10 +1141,10 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
                         type="button"
                         onClick={nextPage}
                         disabled={currentPage === totalPages - 1}
-                        className={`flex items-center gap-2 px-4 py-2.5 rounded-lg transition-all ${
+                        className={`flex items-center gap-2 rounded-lg px-4 py-2.5 transition-all ${
                           currentPage === totalPages - 1
-                            ? "bg-gray-100 text-gray-400 cursor-not-allowed"
-                            : "bg-blue-500 text-white hover:bg-blue-600 shadow-md"
+                            ? "cursor-not-allowed bg-gray-100 text-gray-400"
+                            : "bg-blue-500 text-white shadow-md hover:bg-blue-600"
                         }`}
                       >
                         Siguiente
@@ -1148,12 +1165,12 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
                   )}
                 </div>
               ) : (
-                <div className="text-center py-8 bg-gray-50 rounded-lg border border-gray-200">
+                <div className="rounded-lg border border-gray-200 bg-gray-50 py-8 text-center">
                   {searchTerm ? (
                     <>
-                      <div className="mx-auto w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-3">
+                      <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-lg bg-blue-100">
                         <svg
-                          className="w-6 h-6 text-blue-500"
+                          className="h-6 w-6 text-blue-500"
                           fill="none"
                           stroke="currentColor"
                           viewBox="0 0 24 24"
@@ -1166,25 +1183,25 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
                           />
                         </svg>
                       </div>
-                      <h4 className="text-md font-medium text-gray-700 mb-2">
+                      <h4 className="text-md mb-2 font-medium text-gray-700">
                         No encontramos hoteles con ese nombre
                       </h4>
-                      <p className="text-gray-500 mb-3 text-sm">
+                      <p className="mb-3 text-sm text-gray-500">
                         No hay resultados para "{searchTerm}"
                       </p>
                       <button
                         type="button"
                         onClick={clearSearch}
-                        className="inline-flex items-center px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-50"
+                        className="inline-flex items-center rounded-md border border-gray-300 bg-white px-3 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50"
                       >
                         Limpiar búsqueda
                       </button>
                     </>
                   ) : (
                     <>
-                      <div className="mx-auto w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-3">
+                      <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-lg bg-blue-100">
                         <svg
-                          className="w-6 h-6 text-blue-500"
+                          className="h-6 w-6 text-blue-500"
                           fill="none"
                           stroke="currentColor"
                           viewBox="0 0 24 24"
@@ -1197,10 +1214,10 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
                           />
                         </svg>
                       </div>
-                      <h4 className="text-md font-medium text-gray-700 mb-2">
+                      <h4 className="text-md mb-2 font-medium text-gray-700">
                         No hay hoteles disponibles
                       </h4>
-                      <p className="text-gray-500 text-sm">
+                      <p className="text-sm text-gray-500">
                         No encontramos hoteles cercanos en esta ubicación
                       </p>
                     </>
@@ -1216,10 +1233,10 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
                   <button
                     type="button"
                     onClick={handleShowManualForm}
-                    className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 transition-all duration-200"
+                    className="inline-flex items-center rounded-md border border-transparent bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm transition-all duration-200 hover:bg-blue-700"
                   >
                     <svg
-                      className="-ml-1 mr-2 h-4 w-4"
+                      className="mr-2 -ml-1 h-4 w-4"
                       xmlns="http://www.w3.org/2000/svg"
                       viewBox="0 0 20 20"
                       fill="currentColor"
@@ -1238,15 +1255,15 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
                   </p>
                 </div>
               ) : (
-                <div className="bg-blue-50 p-4 rounded-lg border border-blue-100">
-                  <div className="flex justify-between items-center mb-4">
-                    <h4 className="font-semibold text-lg text-gray-800">
+                <div className="rounded-lg border border-blue-100 bg-blue-50 p-4">
+                  <div className="mb-4 flex items-center justify-between">
+                    <h4 className="text-lg font-semibold text-gray-800">
                       Agregar hotel manualmente
                     </h4>
                     <button
                       type="button"
                       onClick={() => setIsManualFormVisible(false)}
-                      className="p-1 rounded-full hover:bg-blue-100 text-gray-500 hover:text-gray-700 transition-colors"
+                      className="rounded-full p-1 text-gray-500 transition-colors hover:bg-blue-100 hover:text-gray-700"
                     >
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
@@ -1266,9 +1283,9 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
                   </div>
 
                   {error && isManualFormVisible && (
-                    <div className="bg-red-50 border-l-4 border-red-500 p-4 mb-5 rounded-lg flex items-start">
+                    <div className="mb-5 flex items-start rounded-lg border-l-4 border-red-500 bg-red-50 p-4">
                       <svg
-                        className="h-5 w-5 text-red-500 mr-2 mt-0.5"
+                        className="mt-0.5 mr-2 h-5 w-5 text-red-500"
                         fill="none"
                         viewBox="0 0 24 24"
                         stroke="currentColor"
@@ -1284,9 +1301,9 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
                     </div>
                   )}
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                  <div className="mb-6 grid grid-cols-1 gap-6 md:grid-cols-2">
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                      <label className="mb-2 block text-sm font-medium text-gray-700">
                         Nombre del Hotel *
                       </label>
                       <input
@@ -1295,11 +1312,11 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
                         placeholder="Ej. Hotel Paradise"
                         value={customHotel.nombre}
                         onChange={handleCustomHotelChange}
-                        className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 shadow-sm transition duration-200"
+                        className="w-full rounded-lg border border-gray-300 p-3 shadow-sm transition duration-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                      <label className="mb-2 block text-sm font-medium text-gray-700">
                         Calificación
                       </label>
                       <div className="flex items-center gap-3">
@@ -1314,20 +1331,20 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
                           interactive
                           size="md"
                         />
-                        <span className="text-sm font-medium text-gray-600 bg-white px-3 py-1 rounded-full border border-gray-200">
+                        <span className="rounded-full border border-gray-200 bg-white px-3 py-1 text-sm font-medium text-gray-600">
                           {customHotel.estrellas} estrellas
                         </span>
                       </div>
                     </div>
                     <div className="md:col-span-2">
-                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                      <label className="mb-2 block text-sm font-medium text-gray-700">
                         Imágenes del Hotel
                       </label>
-                      <div className="flex items-center justify-center w-full">
-                        <label className="flex flex-col w-full h-32 border-2 border-dashed border-gray-300 hover:border-blue-400 hover:bg-blue-50 rounded-lg cursor-pointer transition-all duration-200">
+                      <div className="flex w-full items-center justify-center">
+                        <label className="flex h-32 w-full cursor-pointer flex-col rounded-lg border-2 border-dashed border-gray-300 transition-all duration-200 hover:border-blue-400 hover:bg-blue-50">
                           <div className="flex flex-col items-center justify-center pt-7">
                             <svg
-                              className="w-10 h-10 text-gray-400"
+                              className="h-10 w-10 text-gray-400"
                               fill="none"
                               stroke="currentColor"
                               viewBox="0 0 24 24"
@@ -1354,11 +1371,11 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
                       </div>
                       <div className="mt-4 flex flex-wrap gap-3">
                         {customHotel.images.map((img, index) => (
-                          <div key={index} className="relative group">
+                          <div key={index} className="group relative">
                             <img
                               src={img.url}
                               alt={`preview ${index}`}
-                              className="h-24 w-24 object-cover rounded-lg shadow-sm transition-transform duration-200 group-hover:scale-105"
+                              className="h-24 w-24 rounded-lg object-cover shadow-sm transition-transform duration-200 group-hover:scale-105"
                             />
                             <button
                               type="button"
@@ -1370,7 +1387,7 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
                                   ),
                                 }))
                               }
-                              className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs opacity-0 group-hover:opacity-100 transition-opacity duration-200 shadow-md"
+                              className="absolute -top-2 -right-2 flex h-6 w-6 items-center justify-center rounded-full bg-red-500 text-xs text-white opacity-0 shadow-md transition-opacity duration-200 group-hover:opacity-100"
                             >
                               ×
                             </button>
@@ -1383,10 +1400,10 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
                     <button
                       type="button"
                       onClick={handleAddCustomHotel}
-                      className="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-xl shadow-sm text-white bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all duration-200 transform hover:-translate-y-0.5"
+                      className="inline-flex transform items-center rounded-xl border border-transparent bg-gradient-to-r from-blue-600 to-blue-700 px-6 py-3 text-base font-medium text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:from-blue-700 hover:to-blue-800 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:outline-none"
                     >
                       <svg
-                        className="-ml-1 mr-3 h-5 w-5"
+                        className="mr-3 -ml-1 h-5 w-5"
                         xmlns="http://www.w3.org/2000/svg"
                         viewBox="0 0 20 20"
                         fill="currentColor"

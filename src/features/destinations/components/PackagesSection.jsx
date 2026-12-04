@@ -58,10 +58,10 @@ const PackagesSection = ({
     const resizeObserver = new ResizeObserver(handleScroll);
     resizeObserver.observe(el);
 
-    el.addEventListener('scroll', handleScroll, { passive: true });
+    el.addEventListener("scroll", handleScroll, { passive: true });
 
     return () => {
-      el.removeEventListener('scroll', handleScroll);
+      el.removeEventListener("scroll", handleScroll);
       resizeObserver.disconnect();
     };
   }, [carousel, handleScroll, children]);
@@ -97,16 +97,16 @@ const PackagesSection = ({
   }, [progressive, childArray.length, step]);
 
   return (
-    <section id={id} className="py-10 sm:py-12 lg:py-16 scroll-mt-32">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id={id} className="scroll-mt-32 py-10 sm:py-12 lg:py-16">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <AnimatedSection animation="fadeUpPremium" className="mb-8">
-          <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <h2 className="font-volkhov text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 mb-2">
+              <h2 className="font-volkhov mb-2 text-2xl font-bold text-slate-900 sm:text-3xl lg:text-4xl">
                 {title}
               </h2>
               {description && (
-                <p className="text-slate-600 max-w-2xl text-sm sm:text-base leading-relaxed">
+                <p className="max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
                   {description}
                 </p>
               )}
@@ -115,7 +115,7 @@ const PackagesSection = ({
         </AnimatedSection>
 
         {!showCarousel && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 lg:gap-6 py-2">
+          <div className="grid grid-cols-1 gap-5 py-2 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6 xl:grid-cols-4">
             {progressive ? childArray.slice(0, visibleCount) : childArray}
           </div>
         )}
@@ -124,20 +124,20 @@ const PackagesSection = ({
           <div className="relative pt-4 pb-2">
             <div
               ref={scrollRef}
-              className="carousel-scroll flex gap-4 sm:gap-5 overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0 py-8"
+              className="carousel-scroll -mx-4 flex gap-4 overflow-x-auto px-4 py-8 sm:mx-0 sm:gap-5 sm:px-0"
               style={{
-                scrollSnapType: 'x mandatory',
-                scrollPadding: '0 1rem',
-                WebkitOverflowScrolling: 'touch',
-                scrollbarWidth: 'none',
-                msOverflowStyle: 'none',
+                scrollSnapType: "x mandatory",
+                scrollPadding: "0 1rem",
+                WebkitOverflowScrolling: "touch",
+                scrollbarWidth: "none",
+                msOverflowStyle: "none",
               }}
             >
               {childArray.map((ch, i) => (
                 <div
                   key={i}
-                  className="flex-shrink-0 w-[280px] sm:w-[300px] md:w-[320px] lg:w-[340px]"
-                  style={{ scrollSnapAlign: 'start' }}
+                  className="w-[280px] flex-shrink-0 sm:w-[300px] md:w-[320px] lg:w-[340px]"
+                  style={{ scrollSnapAlign: "start" }}
                 >
                   {ch}
                 </div>
@@ -150,9 +150,9 @@ const PackagesSection = ({
                 type="button"
                 onClick={() => scrollBy(-1)}
                 aria-label="Desplazar a la izquierda"
-                className="hidden sm:flex absolute top-1/2 -translate-y-1/2 -left-5 lg:-left-6 w-11 h-11 lg:w-12 lg:h-12 rounded-full bg-white shadow-xl border border-slate-200 items-center justify-center text-slate-700 hover:bg-blue-600 hover:text-white hover:border-blue-600 hover:shadow-2xl transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2 z-20 hover:scale-110 active:scale-95"
+                className="absolute top-1/2 -left-5 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-xl transition-all duration-200 hover:scale-110 hover:border-blue-600 hover:bg-blue-600 hover:text-white hover:shadow-2xl focus:ring-2 focus:ring-blue-600 focus:ring-offset-2 focus:outline-none active:scale-95 sm:flex lg:-left-6 lg:h-12 lg:w-12"
               >
-                <FiChevronLeft className="w-6 h-6" />
+                <FiChevronLeft className="h-6 w-6" />
               </button>
             )}
             {showRightArrow && (
@@ -160,26 +160,35 @@ const PackagesSection = ({
                 type="button"
                 onClick={() => scrollBy(1)}
                 aria-label="Desplazar a la derecha"
-                className="hidden sm:flex absolute top-1/2 -translate-y-1/2 -right-5 lg:-right-6 w-11 h-11 lg:w-12 lg:h-12 rounded-full bg-white shadow-xl border border-slate-200 items-center justify-center text-slate-700 hover:bg-blue-600 hover:text-white hover:border-blue-600 hover:shadow-2xl transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2 z-20 hover:scale-110 active:scale-95"
+                className="absolute top-1/2 -right-5 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-xl transition-all duration-200 hover:scale-110 hover:border-blue-600 hover:bg-blue-600 hover:text-white hover:shadow-2xl focus:ring-2 focus:ring-blue-600 focus:ring-offset-2 focus:outline-none active:scale-95 sm:flex lg:-right-6 lg:h-12 lg:w-12"
               >
-                <FiChevronRight className="w-6 h-6" />
+                <FiChevronRight className="h-6 w-6" />
               </button>
             )}
 
             {/* Indicador de posición para mobile - Simplificado */}
             {canScroll && (
-              <div className="sm:hidden flex justify-center gap-2 mt-6">
+              <div className="mt-6 flex justify-center gap-2 sm:hidden">
                 <div
-                  className={`h-2 w-2 rounded-full transition-all duration-300 ${scrollPosition === 0 ? 'bg-blue-600 scale-125' : 'bg-slate-300'
-                    }`}
+                  className={`h-2 w-2 rounded-full transition-all duration-300 ${
+                    scrollPosition === 0
+                      ? "scale-125 bg-blue-600"
+                      : "bg-slate-300"
+                  }`}
                 />
                 <div
-                  className={`h-2 w-2 rounded-full transition-all duration-300 ${scrollPosition === 1 ? 'bg-blue-600 scale-125' : 'bg-slate-300'
-                    }`}
+                  className={`h-2 w-2 rounded-full transition-all duration-300 ${
+                    scrollPosition === 1
+                      ? "scale-125 bg-blue-600"
+                      : "bg-slate-300"
+                  }`}
                 />
                 <div
-                  className={`h-2 w-2 rounded-full transition-all duration-300 ${scrollPosition === 2 ? 'bg-blue-600 scale-125' : 'bg-slate-300'
-                    }`}
+                  className={`h-2 w-2 rounded-full transition-all duration-300 ${
+                    scrollPosition === 2
+                      ? "scale-125 bg-blue-600"
+                      : "bg-slate-300"
+                  }`}
                 />
               </div>
             )}
@@ -190,13 +199,13 @@ const PackagesSection = ({
         {progressive && !showCarousel && (
           <div ref={sentinelRef} className="mt-6 py-2">
             {visibleCount < childArray.length && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 lg:gap-6">
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6 xl:grid-cols-4">
                 {Array.from({
                   length: Math.min(step, childArray.length - visibleCount),
                 }).map((_, i) => (
                   <div
                     key={i}
-                    className="h-96 bg-slate-100 rounded-2xl animate-pulse border border-slate-200"
+                    className="h-96 animate-pulse rounded-2xl border border-slate-200 bg-slate-100"
                   />
                 ))}
               </div>

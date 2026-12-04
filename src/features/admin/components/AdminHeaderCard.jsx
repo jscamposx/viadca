@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 
 /**
  * Cabecera reutilizable para páginas de administración.
@@ -19,40 +19,44 @@ export default function AdminHeaderCard({
   loading = false,
   actions = null,
   icon: Icon = null,
-  className = '',
+  className = "",
   persistentGlass = false,
 }) {
   return (
     <div
       className={[
-        'rounded-2xl mb-4 sm:mb-6 transition-colors',
-        'glass-panel glass-border-gradient shadow-lg p-4 sm:p-5',
-        !persistentGlass ? 'lg:bg-white lg:shadow-md lg:border lg:border-gray-100' : '',
-        className || ''
-      ].filter(Boolean).join(' ')}
+        "mb-4 rounded-2xl transition-colors sm:mb-6",
+        "glass-panel glass-border-gradient p-4 shadow-lg sm:p-5",
+        !persistentGlass
+          ? "lg:border lg:border-gray-100 lg:bg-white lg:shadow-md"
+          : "",
+        className || "",
+      ]
+        .filter(Boolean)
+        .join(" ")}
     >
-      <div className="flex flex-col lg:flex-row lg:justify-between lg:items-center gap-5">
-        <div className="flex-1 min-w-0 space-y-2 text-center sm:text-left">
-          <div className="flex items-center gap-3 justify-center sm:justify-start">
+      <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+        <div className="min-w-0 flex-1 space-y-2 text-center sm:text-left">
+          <div className="flex items-center justify-center gap-3 sm:justify-start">
             {Icon && (
-              <span className="p-2 rounded-xl bg-blue-50 text-blue-600 shadow-sm">
-                <Icon className="w-5 h-5" />
+              <span className="rounded-xl bg-blue-50 p-2 text-blue-600 shadow-sm">
+                <Icon className="h-5 w-5" />
               </span>
             )}
-            <h1 className="text-2xl sm:text-3xl lg:text-3xl font-extrabold text-indigo-700 tracking-tight leading-tight">
+            <h1 className="text-2xl leading-tight font-extrabold tracking-tight text-indigo-700 sm:text-3xl lg:text-3xl">
               {title}
             </h1>
           </div>
           {loading ? (
-            <div className="mt-1 h-4 w-60 max-w-full mx-auto sm:mx-0 bg-white/50 rounded animate-pulse" />
+            <div className="mx-auto mt-1 h-4 w-60 max-w-full animate-pulse rounded bg-white/50 sm:mx-0" />
           ) : description ? (
-            <p className="text-gray-600/90 text-sm sm:text-base max-w-2xl mx-auto sm:mx-0">
+            <p className="mx-auto max-w-2xl text-sm text-gray-600/90 sm:mx-0 sm:text-base">
               {description}
             </p>
           ) : null}
         </div>
         {actions && (
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full sm:w-auto">
+          <div className="flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center">
             {actions}
           </div>
         )}

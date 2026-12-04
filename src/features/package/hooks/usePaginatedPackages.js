@@ -15,7 +15,7 @@ export const usePaginatedPackages = (initialPage = 1, initialLimit = 6) => {
     const filtersStr = JSON.stringify(f || {});
     return `${p}|${l}|${s || ""}|${filtersStr}`;
   };
-  
+
   const keyRef = useRef(getKey(initialPage, initialLimit, "", {}));
 
   // Inicializar desde caché si existe
@@ -54,7 +54,12 @@ export const usePaginatedPackages = (initialPage = 1, initialLimit = 6) => {
       currentFilters = filters,
       force = false,
     ) => {
-      const reqKey = getKey(currentPage, currentLimit, currentSearch, currentFilters);
+      const reqKey = getKey(
+        currentPage,
+        currentLimit,
+        currentSearch,
+        currentFilters,
+      );
       keyRef.current = reqKey;
 
       try {
@@ -86,11 +91,11 @@ export const usePaginatedPackages = (initialPage = 1, initialLimit = 6) => {
 
         // Lanzar nueva petición y deduplicar concurrentes
         setLoading(true);
-        
+
         // Construir filtros para el API
         // Los filtros se aplicarán con la paginación normal del backend
         const apiFilters = { ...currentFilters };
-        
+
         const promise = api.packages
           .getPaquetes(currentPage, currentLimit, currentSearch, apiFilters)
           .then(normalizeResponse)
@@ -118,7 +123,8 @@ export const usePaginatedPackages = (initialPage = 1, initialLimit = 6) => {
         throw err;
       } finally {
         if (
-          keyRef.current === getKey(currentPage, currentLimit, currentSearch, currentFilters)
+          keyRef.current ===
+          getKey(currentPage, currentLimit, currentSearch, currentFilters)
         ) {
           setLoading(false);
         }
@@ -158,13 +164,14 @@ export const usePaginatedPackages = (initialPage = 1, initialLimit = 6) => {
     setSearch(newSearch || "");
     setPage(1); // Reiniciar a la primera página al cambiar búsqueda
   }, []);
-  
+
   const updateFilters = useCallback((newFilters) => {
     setFilters(newFilters || {});
     setPage(1); // Reiniciar a la primera página al cambiar filtros
   }, []);
 
-  const refetch = (force = false) => fetchPaquetes(page, limit, search, filters, force);
+  const refetch = (force = false) =>
+    fetchPaquetes(page, limit, search, filters, force);
 
   return {
     paquetes,

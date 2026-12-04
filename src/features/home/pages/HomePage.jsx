@@ -21,7 +21,8 @@ const Home = () => {
   const canonical = `https://www.viadca.app${location.pathname}`;
 
   useSEO({
-    title: "Agencia de viajes en Durango | Viadca: paquetes nacionales e internacionales",
+    title:
+      "Agencia de viajes en Durango | Viadca: paquetes nacionales e internacionales",
     description:
       "Agencia de viajes en Durango. Paquetes nacionales e internacionales, tours, bloqueos anticipados y pagos en meses con costo financiero. Asesoría personalizada y soporte 24/7.",
     keywords: [
@@ -103,13 +104,22 @@ const Home = () => {
 
   return (
     <>
-      <UnifiedNav contactInfo={contactInfo} transparentOnTop={false} hideNavLinks />
+      <UnifiedNav
+        contactInfo={contactInfo}
+        transparentOnTop={false}
+        hideNavLinks
+      />
       <PageTransition disableAnimations>
-        <main id="main-content" role="main" aria-label="Contenido principal" className="min-h-screen bg-white overflow-x-hidden">
+        <main
+          id="main-content"
+          role="main"
+          aria-label="Contenido principal"
+          className="min-h-screen overflow-x-hidden bg-white"
+        >
           <Hero />
-           <Carousel />
+          <Carousel />
           <Features />
-         
+
           <GrowthSection />
           <Reviews />
           <GetStartedSection />

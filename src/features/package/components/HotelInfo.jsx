@@ -5,7 +5,7 @@ import { FiStar } from "react-icons/fi";
 
 const Star = ({ filled }) => (
   <FiStar
-    className={`w-5 h-5 ${filled ? "text-yellow-400 fill-current" : "text-gray-300"}`}
+    className={`h-5 w-5 ${filled ? "fill-current text-yellow-400" : "text-gray-300"}`}
   />
 );
 
@@ -28,12 +28,12 @@ const HotelInfo = ({ hotel }) => {
   const [index, setIndex] = useState(0);
 
   return (
-    <div className="flex flex-col h-full">
+    <div className="flex h-full flex-col">
       <div>
         <h3 className="text-lg font-semibold text-gray-700">{hotel.nombre}</h3>
-        <div className="flex items-center my-2">
+        <div className="my-2 flex items-center">
           <StarRatingDisplay rating={hotel.estrellas} />
-          <span className="text-sm text-gray-600 ml-2">
+          <span className="ml-2 text-sm text-gray-600">
             {hotel.estrellas} estrellas
           </span>
         </div>
@@ -44,7 +44,7 @@ const HotelInfo = ({ hotel }) => {
         )}
       </div>
       {/* Ajuste: se quita el redondeado superior para que no parezca una card independiente */}
-      <div className="mt-2 sm:mt-3 rounded-b-xl overflow-hidden shadow-md flex-grow min-h-[16rem] sm:min-h-[18rem] md:min-h-[22rem]">
+      <div className="mt-2 min-h-[16rem] flex-grow overflow-hidden rounded-b-xl shadow-md sm:mt-3 sm:min-h-[18rem] md:min-h-[22rem]">
         <ImageCarousel
           imagenes={hotel.imagenes || []}
           emptyStateTitle="Sin fotos del hotel"

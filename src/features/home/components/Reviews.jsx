@@ -70,7 +70,7 @@ const Reviews = () => {
 
       return () => ctx.revert();
     },
-    { scope: containerRef }
+    { scope: containerRef },
   );
 
   const renderStars = (score) => {
@@ -79,7 +79,7 @@ const Reviews = () => {
     return Array.from({ length: 5 }, (_, i) => (
       <Star
         key={`star-${i}`}
-        className={`w-4 h-4 ${i < rounded ? "fill-black text-black" : "text-gray-300"}`}
+        className={`h-4 w-4 ${i < rounded ? "fill-black text-black" : "text-gray-300"}`}
         aria-hidden="true"
       />
     ));
@@ -104,40 +104,40 @@ const Reviews = () => {
   return (
     <section
       ref={containerRef}
-      className="bg-white w-full px-6 md:px-12 py-24"
+      className="w-full bg-white px-6 py-24 md:px-12"
       aria-labelledby="reviews-heading"
     >
       <style>{`
         .review-track::-webkit-scrollbar { display: none; }
         .review-track { scrollbar-width: none; -ms-overflow-style: none; }
       `}</style>
-      <div className="max-w-375 mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-        <div className="lg:col-span-4 flex flex-col gap-8">
+      <div className="mx-auto grid max-w-375 grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="flex flex-col gap-8 lg:col-span-4">
           <div className="space-y-3">
-            <p className="text-sm font-semibold uppercase tracking-[0.22em] text-black">
+            <p className="text-sm font-semibold tracking-[0.22em] text-black uppercase">
               Testimonios
             </p>
             <h2
               id="reviews-heading"
-              className="text-4xl md:text-[56px] leading-[1.05] tracking-tight font-serif font-medium text-gray-900"
+              className="font-serif text-4xl leading-[1.05] font-medium tracking-tight text-gray-900 md:text-[56px]"
             >
               Lo que dicen nuestros clientes.
             </h2>
-            <p className="text-base md:text-lg text-gray-800 leading-relaxed max-w-xl">
-              Experiencias reales de viajeros que eligieron Viadca para planear sus
-              vacaciones y viajes de trabajo.
+            <p className="max-w-xl text-base leading-relaxed text-gray-800 md:text-lg">
+              Experiencias reales de viajeros que eligieron Viadca para planear
+              sus vacaciones y viajes de trabajo.
             </p>
           </div>
         </div>
 
-        <div className="lg:col-span-8 relative">
-          <div className="flex justify-between items-center mb-4 md:mb-6">
+        <div className="relative lg:col-span-8">
+          <div className="mb-4 flex items-center justify-between md:mb-6">
             <p className="text-sm text-gray-800">Historias recientes</p>
-            <div className="hidden md:flex gap-3">
+            <div className="hidden gap-3 md:flex">
               <button
                 type="button"
                 onClick={() => scroll("left")}
-                className="w-10 h-10 rounded-full border border-black bg-white text-black hover:bg-black hover:text-white hover:shadow-sm transition"
+                className="h-10 w-10 rounded-full border border-black bg-white text-black transition hover:bg-black hover:text-white hover:shadow-sm"
                 aria-label="Ver anteriores"
               >
                 ←
@@ -145,7 +145,7 @@ const Reviews = () => {
               <button
                 type="button"
                 onClick={() => scroll("right")}
-                className="w-10 h-10 rounded-full border border-black bg-white text-black hover:bg-black hover:text-white hover:shadow-sm transition"
+                className="h-10 w-10 rounded-full border border-black bg-white text-black transition hover:bg-black hover:text-white hover:shadow-sm"
                 aria-label="Ver siguientes"
               >
                 →
@@ -155,15 +155,15 @@ const Reviews = () => {
 
           <div
             ref={trackRef}
-            className="review-track flex gap-6 lg:gap-8 overflow-x-auto pb-4 md:pb-6 snap-x snap-mandatory scroll-smooth"
+            className="review-track flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth pb-4 md:pb-6 lg:gap-8"
           >
             {reviews.map((review) => (
               <article
                 key={review.id}
-                className="review-card flex-none w-[88vw] sm:w-90 lg:w-105 snap-start relative rounded-3xl border border-black/10 bg-white shadow-[0_25px_80px_-40px_rgba(0,0,0,0.2)] p-7 md:p-8 flex flex-col gap-6"
+                className="review-card relative flex w-[88vw] flex-none snap-start flex-col gap-6 rounded-3xl border border-black/10 bg-white p-7 shadow-[0_25px_80px_-40px_rgba(0,0,0,0.2)] sm:w-90 md:p-8 lg:w-105"
               >
                 <Quote
-                  className="w-6 h-6 fill-black text-black absolute top-6 right-6"
+                  className="absolute top-6 right-6 h-6 w-6 fill-black text-black"
                   aria-hidden="true"
                 />
 
@@ -172,27 +172,27 @@ const Reviews = () => {
                     <img
                       src={review.avatar}
                       alt={review.name}
-                      className="w-12 h-12 rounded-full object-cover"
+                      className="h-12 w-12 rounded-full object-cover"
                       loading="lazy"
                     />
                   ) : (
-                    <div className="w-12 h-12 rounded-full bg-black/5 text-black flex items-center justify-center text-sm font-semibold">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-black/5 text-sm font-semibold text-black">
                       {initials(review.name)}
                     </div>
                   )}
                   <div className="flex-1">
-                    <p className="text-base font-semibold text-gray-900 leading-tight">
+                    <p className="text-base leading-tight font-semibold text-gray-900">
                       {review.name}
                     </p>
                     {review.role && (
-                      <p className="text-sm text-gray-800 leading-snug mt-0.5">
+                      <p className="mt-0.5 text-sm leading-snug text-gray-800">
                         {review.role}
                       </p>
                     )}
                   </div>
                 </div>
 
-                <p className="text-[17px] text-gray-900 leading-relaxed flex-1">
+                <p className="flex-1 text-[17px] leading-relaxed text-gray-900">
                   {review.quote}
                 </p>
 

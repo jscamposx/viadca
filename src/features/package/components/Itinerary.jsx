@@ -17,10 +17,12 @@ const Itinerary = ({ itinerario = [] }) => {
 
   const itemsPerPage = 3;
   const totalItems = normalizedItinerario.length;
-  
+
   // Inicializar visibleItems con el mínimo entre itemsPerPage y el total de días
   const [expandedItems, setExpandedItems] = useState(new Set());
-  const [visibleItems, setVisibleItems] = useState(Math.min(itemsPerPage, totalItems));
+  const [visibleItems, setVisibleItems] = useState(
+    Math.min(itemsPerPage, totalItems),
+  );
 
   const toggleExpanded = (id) => {
     setExpandedItems((prev) => {
@@ -47,15 +49,15 @@ const Itinerary = ({ itinerario = [] }) => {
 
   if (!itinerario || itinerario.length === 0) {
     return (
-      <div className="bg-gradient-to-br from-gray-50 to-white rounded-xl shadow-sm p-6 sm:p-8 border border-gray-200">
-        <div className="text-center py-8">
-          <div className="inline-flex items-center justify-center w-16 h-16 bg-gray-100 rounded-full mb-4">
-            <FiCalendar className="w-8 h-8 text-gray-400" />
+      <div className="rounded-xl border border-gray-200 bg-gradient-to-br from-gray-50 to-white p-6 shadow-sm sm:p-8">
+        <div className="py-8 text-center">
+          <div className="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-full bg-gray-100">
+            <FiCalendar className="h-8 w-8 text-gray-400" />
           </div>
-          <p className="text-gray-600 text-base sm:text-lg font-medium">
+          <p className="text-base font-medium text-gray-600 sm:text-lg">
             No hay actividades programadas
           </p>
-          <p className="text-gray-500 text-sm mt-2">
+          <p className="mt-2 text-sm text-gray-500">
             El itinerario se actualizará pronto
           </p>
         </div>
@@ -65,18 +67,19 @@ const Itinerary = ({ itinerario = [] }) => {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between mb-2 pb-3 border-b border-gray-200">
-        <div className="flex items-center gap-2 text-sm sm:text-base text-gray-600">
-          <FiCalendar className="w-4 h-4 sm:w-5 sm:h-5 text-blue-500" />
+      <div className="mb-2 flex items-center justify-between border-b border-gray-200 pb-3">
+        <div className="flex items-center gap-2 text-sm text-gray-600 sm:text-base">
+          <FiCalendar className="h-4 w-4 text-blue-500 sm:h-5 sm:w-5" />
           <span className="font-medium">
-            {normalizedItinerario.length} {normalizedItinerario.length === 1 ? "día" : "días"} de viaje
+            {normalizedItinerario.length}{" "}
+            {normalizedItinerario.length === 1 ? "día" : "días"} de viaje
           </span>
         </div>
       </div>
 
       <div className="relative">
         {/* Línea de tiempo vertical - oculta en móvil */}
-        <div className="hidden sm:block absolute left-4 top-0 bottom-0 w-0.5 bg-gradient-to-b from-blue-500 via-blue-400 to-blue-300"></div>
+        <div className="absolute top-0 bottom-0 left-4 hidden w-0.5 bg-gradient-to-b from-blue-500 via-blue-400 to-blue-300 sm:block"></div>
 
         <div className="space-y-4 sm:space-y-6">
           {currentItems.map((item, index) => {
@@ -85,31 +88,31 @@ const Itinerary = ({ itinerario = [] }) => {
             return (
               <div
                 key={item.id}
-                className="group relative animate-in fade-in-0 slide-in-from-left-2"
+                className="group animate-in fade-in-0 slide-in-from-left-2 relative"
                 style={{ animationDelay: `${index * 100}ms` }}
               >
                 {/* Badge del número de día */}
-                <div className="absolute left-0 flex items-center justify-center bg-gradient-to-r from-blue-500 to-blue-600 rounded-full w-8 h-8 sm:w-10 sm:h-10 text-white font-bold text-sm sm:text-base z-10 transition-all duration-300 group-hover:scale-110 group-hover:shadow-lg">
+                <div className="absolute left-0 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-r from-blue-500 to-blue-600 text-sm font-bold text-white transition-all duration-300 group-hover:scale-110 group-hover:shadow-lg sm:h-10 sm:w-10 sm:text-base">
                   {item.dia_numero}
                 </div>
 
                 {/* Card del día */}
-                <div className="ml-10 sm:ml-14 bg-white border border-gray-200 rounded-lg sm:rounded-xl shadow-sm hover:shadow-md transition-all duration-300 hover:border-blue-200 overflow-hidden">
+                <div className="ml-10 overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm transition-all duration-300 hover:border-blue-200 hover:shadow-md sm:ml-14 sm:rounded-xl">
                   <div
-                    className="p-4 sm:p-5 cursor-pointer hover:bg-gray-50 transition-colors duration-200"
+                    className="cursor-pointer p-4 transition-colors duration-200 hover:bg-gray-50 sm:p-5"
                     onClick={() => toggleExpanded(item.id)}
                   >
                     <div className="flex items-start justify-between gap-3">
-                      <div className="flex items-start gap-3 flex-1 min-w-0">
-                        <div className="hidden sm:block bg-blue-50 p-2 rounded-lg transition-colors duration-200 group-hover:bg-blue-100 flex-shrink-0">
-                          <FiCalendar className="text-blue-500 w-5 h-5" />
+                      <div className="flex min-w-0 flex-1 items-start gap-3">
+                        <div className="hidden flex-shrink-0 rounded-lg bg-blue-50 p-2 transition-colors duration-200 group-hover:bg-blue-100 sm:block">
+                          <FiCalendar className="h-5 w-5 text-blue-500" />
                         </div>
-                        <div className="flex-1 min-w-0">
-                          <h3 className="font-bold text-base sm:text-lg text-gray-800 mb-1 sm:mb-2 group-hover:text-blue-600 transition-colors duration-200">
+                        <div className="min-w-0 flex-1">
+                          <h3 className="mb-1 text-base font-bold text-gray-800 transition-colors duration-200 group-hover:text-blue-600 sm:mb-2 sm:text-lg">
                             Día {item.dia_numero}
                           </h3>
 
-                          <div className="text-xs sm:text-sm text-gray-600">
+                          <div className="text-xs text-gray-600 sm:text-sm">
                             <p className="line-clamp-2 leading-relaxed">
                               {item.descripcion}
                             </p>
@@ -117,20 +120,20 @@ const Itinerary = ({ itinerario = [] }) => {
                         </div>
                       </div>
 
-                      <div className="ml-2 p-1 rounded-full hover:bg-gray-100 transition-colors duration-200 flex-shrink-0">
+                      <div className="ml-2 flex-shrink-0 rounded-full p-1 transition-colors duration-200 hover:bg-gray-100">
                         {isExpanded ? (
-                          <FiChevronUp className="w-4 h-4 sm:w-5 sm:h-5 text-gray-400" />
+                          <FiChevronUp className="h-4 w-4 text-gray-400 sm:h-5 sm:w-5" />
                         ) : (
-                          <FiChevronDown className="w-4 h-4 sm:w-5 sm:h-5 text-gray-400" />
+                          <FiChevronDown className="h-4 w-4 text-gray-400 sm:h-5 sm:w-5" />
                         )}
                       </div>
                     </div>
                   </div>
 
                   {isExpanded && (
-                    <div className="px-4 sm:px-5 pb-4 sm:pb-5 border-t border-gray-50 animate-in slide-in-from-top-2 duration-300">
+                    <div className="animate-in slide-in-from-top-2 border-t border-gray-50 px-4 pb-4 duration-300 sm:px-5 sm:pb-5">
                       <div className="pt-3 sm:pt-4">
-                        <p className="text-gray-700 text-sm sm:text-base leading-relaxed whitespace-pre-line">
+                        <p className="text-sm leading-relaxed whitespace-pre-line text-gray-700 sm:text-base">
                           {item.descripcion}
                         </p>
                       </div>
@@ -143,10 +146,10 @@ const Itinerary = ({ itinerario = [] }) => {
         </div>
       </div>
 
-      <div className="mt-6 sm:mt-8 pt-4 sm:pt-6 border-t border-gray-100 space-y-4">
+      <div className="mt-6 space-y-4 border-t border-gray-100 pt-4 sm:mt-8 sm:pt-6">
         {/* Progreso visual */}
-        <div className="bg-gradient-to-r from-gray-50 to-blue-50 rounded-lg p-3 sm:p-4">
-          <div className="flex items-center justify-between text-xs sm:text-sm text-gray-600 mb-2">
+        <div className="rounded-lg bg-gradient-to-r from-gray-50 to-blue-50 p-3 sm:p-4">
+          <div className="mb-2 flex items-center justify-between text-xs text-gray-600 sm:text-sm">
             <span>Días mostrados</span>
             <span className="font-semibold text-blue-600">
               {visibleItems} de {totalItems}
@@ -154,9 +157,9 @@ const Itinerary = ({ itinerario = [] }) => {
           </div>
 
           {/* Barra de progreso */}
-          <div className="w-full bg-gray-200 rounded-full h-2 overflow-hidden">
+          <div className="h-2 w-full overflow-hidden rounded-full bg-gray-200">
             <div
-              className="bg-gradient-to-r from-blue-500 to-indigo-600 h-2 rounded-full transition-all duration-500 ease-out"
+              className="h-2 rounded-full bg-gradient-to-r from-blue-500 to-indigo-600 transition-all duration-500 ease-out"
               style={{
                 width: `${Math.min(Math.max((visibleItems / totalItems) * 100, 0), 100)}%`,
               }}
@@ -165,18 +168,17 @@ const Itinerary = ({ itinerario = [] }) => {
         </div>
 
         {/* Botones de navegación */}
-        <div className="flex flex-col sm:flex-row gap-2 sm:gap-3 justify-center">
+        <div className="flex flex-col justify-center gap-2 sm:flex-row sm:gap-3">
           {hasMoreItems && (
             <button
               onClick={showMoreItems}
-              className="inline-flex items-center justify-center px-4 sm:px-6 py-2.5 sm:py-3 bg-blue-600 text-white font-medium text-sm sm:text-base rounded-lg hover:bg-blue-700 transition-all duration-200 shadow-sm hover:shadow-md transform hover:-translate-y-0.5"
+              className="inline-flex transform items-center justify-center rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-md sm:px-6 sm:py-3 sm:text-base"
             >
               <span>
-                Ver {Math.min(itemsPerPage, totalItems - visibleItems)}{" "}
-                días más
+                Ver {Math.min(itemsPerPage, totalItems - visibleItems)} días más
               </span>
               <svg
-                className="ml-2 w-4 h-4"
+                className="ml-2 h-4 w-4"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -194,10 +196,10 @@ const Itinerary = ({ itinerario = [] }) => {
           {visibleItems > itemsPerPage && (
             <button
               onClick={showLessItems}
-              className="inline-flex items-center justify-center px-4 sm:px-6 py-2.5 sm:py-3 bg-gray-600 text-white font-medium text-sm sm:text-base rounded-lg hover:bg-gray-700 transition-all duration-200 shadow-sm hover:shadow-md transform hover:-translate-y-0.5"
+              className="inline-flex transform items-center justify-center rounded-lg bg-gray-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-gray-700 hover:shadow-md sm:px-6 sm:py-3 sm:text-base"
             >
               <svg
-                className="mr-2 w-4 h-4"
+                className="mr-2 h-4 w-4"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -217,9 +219,9 @@ const Itinerary = ({ itinerario = [] }) => {
         {/* Mensaje informativo */}
         {!hasMoreItems && totalItems > itemsPerPage && (
           <div className="text-center">
-            <div className="inline-flex items-center px-3 sm:px-4 py-2 bg-green-50 text-green-700 rounded-full text-xs sm:text-sm font-medium border border-green-200">
+            <div className="inline-flex items-center rounded-full border border-green-200 bg-green-50 px-3 py-2 text-xs font-medium text-green-700 sm:px-4 sm:text-sm">
               <svg
-                className="mr-2 w-4 h-4"
+                className="mr-2 h-4 w-4"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"

@@ -62,9 +62,9 @@ const PackageForm = ({ formData, onFormChange }) => {
 
   return (
     <div className="space-y-6">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
         <div className="md:col-span-2">
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+          <label className="mb-1 block text-sm font-medium text-gray-700">
             Título del Paquete *
           </label>
           <input
@@ -72,14 +72,14 @@ const PackageForm = ({ formData, onFormChange }) => {
             name="titulo"
             value={formData.titulo || ""}
             onChange={onFormChange}
-            className="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500"
+            className="w-full rounded-md border border-gray-300 p-3 focus:ring-2 focus:ring-blue-500"
             placeholder="Ej. Maravillas de Kioto, Japón"
             required
           />
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+          <label className="mb-1 block text-sm font-medium text-gray-700">
             Fecha de Inicio *
           </label>
           <input
@@ -87,12 +87,12 @@ const PackageForm = ({ formData, onFormChange }) => {
             name="fecha_inicio"
             value={formData.fecha_inicio || ""}
             onChange={onFormChange}
-            className="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500"
+            className="w-full rounded-md border border-gray-300 p-3 focus:ring-2 focus:ring-blue-500"
             required
           />
         </div>
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+          <label className="mb-1 block text-sm font-medium text-gray-700">
             Fecha de Fin *
           </label>
           <input
@@ -100,21 +100,21 @@ const PackageForm = ({ formData, onFormChange }) => {
             name="fecha_fin"
             value={formData.fecha_fin || ""}
             onChange={onFormChange}
-            className="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500"
+            className="w-full rounded-md border border-gray-300 p-3 focus:ring-2 focus:ring-blue-500"
             required
           />
         </div>
 
         {/* Selector de moneda */}
         <div className="md:col-span-2">
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+          <label className="mb-1 block text-sm font-medium text-gray-700">
             Moneda
           </label>
           <select
             name="moneda"
             value={moneda}
             onChange={handleMonedaChange}
-            className="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500"
+            className="w-full rounded-md border border-gray-300 p-3 focus:ring-2 focus:ring-blue-500"
           >
             {MONEDAS.map((m) => (
               <option key={m} value={m}>
@@ -125,7 +125,7 @@ const PackageForm = ({ formData, onFormChange }) => {
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+          <label className="mb-1 block text-sm font-medium text-gray-700">
             Precio Total *
           </label>
           <div className="relative">
@@ -137,14 +137,14 @@ const PackageForm = ({ formData, onFormChange }) => {
               name="precio_total"
               value={formatNumber(formData.precio_total)}
               onChange={handleNumericChange}
-              className="w-full pl-8 p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500"
+              className="w-full rounded-md border border-gray-300 p-3 pl-8 focus:ring-2 focus:ring-blue-500"
               placeholder="Ej. 4,800"
               required
             />
           </div>
         </div>
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+          <label className="mb-1 block text-sm font-medium text-gray-700">
             Anticipo
           </label>
           <div className="relative">
@@ -156,25 +156,25 @@ const PackageForm = ({ formData, onFormChange }) => {
               name="anticipo"
               value={formatNumber(formData.anticipo)}
               onChange={handleNumericChange}
-              className="w-full pl-8 p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500"
+              className="w-full rounded-md border border-gray-300 p-3 pl-8 focus:ring-2 focus:ring-blue-500"
               placeholder="Ej. 1,000"
             />
           </div>
         </div>
         <div>
           {!showDiscount ? (
-            <div className="flex flex-col justify-end h-full">
+            <div className="flex h-full flex-col justify-end">
               <button
                 type="button"
                 onClick={() => setShowDiscount(true)}
-                className="flex items-center justify-center w-full py-3 px-4 border border-dashed rounded-lg hover:border-blue-500 hover:bg-blue-50"
+                className="flex w-full items-center justify-center rounded-lg border border-dashed px-4 py-3 hover:border-blue-500 hover:bg-blue-50"
               >
                 <FiTag className="mr-2" /> Agregar descuento
               </button>
             </div>
           ) : (
             <div className="relative">
-              <label className="block text-sm font-medium text-gray-700 mb-1">
+              <label className="mb-1 block text-sm font-medium text-gray-700">
                 Precio con Descuento
               </label>
               <div className="relative">
@@ -186,7 +186,7 @@ const PackageForm = ({ formData, onFormChange }) => {
                   name="descuento"
                   value={formatNumber(formData.descuento)}
                   onChange={handleNumericChange}
-                  className="w-full pl-8 p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500"
+                  className="w-full rounded-md border border-gray-300 p-3 pl-8 focus:ring-2 focus:ring-blue-500"
                   placeholder="Ej. 300"
                 />
               </div>
@@ -202,7 +202,7 @@ const PackageForm = ({ formData, onFormChange }) => {
         </div>
 
         <div className="md:col-span-2">
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+          <label className="mb-1 block text-sm font-medium text-gray-700">
             Incluye
           </label>
           <textarea
@@ -210,12 +210,12 @@ const PackageForm = ({ formData, onFormChange }) => {
             value={formData.incluye || ""}
             onChange={onFormChange}
             rows="4"
-            className="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500"
+            className="w-full rounded-md border border-gray-300 p-3 focus:ring-2 focus:ring-blue-500"
             placeholder="Detalla qué incluye el paquete..."
           ></textarea>
         </div>
         <div className="md:col-span-2">
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+          <label className="mb-1 block text-sm font-medium text-gray-700">
             No Incluye
           </label>
           <textarea
@@ -223,12 +223,12 @@ const PackageForm = ({ formData, onFormChange }) => {
             value={formData.no_incluye || ""}
             onChange={onFormChange}
             rows="4"
-            className="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500"
+            className="w-full rounded-md border border-gray-300 p-3 focus:ring-2 focus:ring-blue-500"
             placeholder="Detalla qué NO incluye el paquete..."
           ></textarea>
         </div>
         <div className="md:col-span-2">
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+          <label className="mb-1 block text-sm font-medium text-gray-700">
             Requisitos
           </label>
           <textarea
@@ -236,24 +236,24 @@ const PackageForm = ({ formData, onFormChange }) => {
             value={formData.requisitos || ""}
             onChange={onFormChange}
             rows="3"
-            className="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500"
+            className="w-full rounded-md border border-gray-300 p-3 focus:ring-2 focus:ring-blue-500"
             placeholder="Pasaporte, visas, etc."
           ></textarea>
         </div>
 
         <div className="md:col-span-2">
-          <label className="block text-sm font-medium text-gray-700 mb-3">
-            <FiUsers className="inline w-4 h-4 mr-2" />
+          <label className="mb-3 block text-sm font-medium text-gray-700">
+            <FiUsers className="mr-2 inline h-4 w-4" />
             Mayoristas Asociados
           </label>
           {mayoristasLoading ? (
             <div className="text-gray-500">Cargando mayoristas...</div>
           ) : mayoristas && mayoristas.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
               {mayoristas.map((mayorista) => (
                 <label
                   key={mayorista.id}
-                  className="flex items-center p-3 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer"
+                  className="flex cursor-pointer items-center rounded-lg border border-gray-200 p-3 hover:bg-gray-50"
                 >
                   <input
                     type="checkbox"
@@ -269,7 +269,7 @@ const PackageForm = ({ formData, onFormChange }) => {
                       });
                       handleMayoristaChange(mayorista.id);
                     }}
-                    className="mr-3 h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+                    className="mr-3 h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
                   />
                   <div className="flex-1">
                     <div className="font-medium text-gray-900">
@@ -285,7 +285,7 @@ const PackageForm = ({ formData, onFormChange }) => {
               ))}
             </div>
           ) : (
-            <div className="text-gray-500 p-4 border border-gray-200 rounded-lg">
+            <div className="rounded-lg border border-gray-200 p-4 text-gray-500">
               No hay mayoristas disponibles.
               <br />
               <small>Verifica que existan mayoristas en el sistema.</small>
@@ -304,7 +304,7 @@ const PackageForm = ({ formData, onFormChange }) => {
                   target: { name: "activo", value: e.target.checked },
                 })
               }
-              className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+              className="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
             />
             <span className="text-sm font-medium text-gray-700">
               Paquete activo (visible para los usuarios)
@@ -313,7 +313,7 @@ const PackageForm = ({ formData, onFormChange }) => {
         </div>
 
         <div className="md:col-span-2">
-          <label className="block text-sm font-medium text-gray-700 mb-1">
+          <label className="mb-1 block text-sm font-medium text-gray-700">
             Notas Adicionales
           </label>
           <textarea
@@ -321,7 +321,7 @@ const PackageForm = ({ formData, onFormChange }) => {
             value={formData.notas || ""}
             onChange={onFormChange}
             rows="3"
-            className="w-full p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500"
+            className="w-full rounded-md border border-gray-300 p-3 focus:ring-2 focus:ring-blue-500"
             placeholder="Notas importantes para el viajero..."
           ></textarea>
         </div>

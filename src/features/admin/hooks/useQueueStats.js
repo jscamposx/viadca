@@ -7,7 +7,11 @@ import queueService from "../../../api/queueService";
  * @param {Object} options - Opciones del hook
  */
 export const useQueueStats = (initialFilters = {}, options = {}) => {
-  const { enabled = true, autoRefresh = false, refreshInterval = 60000 } = options;
+  const {
+    enabled = true,
+    autoRefresh = false,
+    refreshInterval = 60000,
+  } = options;
 
   const [stats, setStats] = useState(null);
   const [loading, setLoading] = useState(enabled);
@@ -25,7 +29,7 @@ export const useQueueStats = (initialFilters = {}, options = {}) => {
 
     try {
       const result = await queueService.getQueueStats(filters);
-      
+
       if (isMountedRef.current) {
         setStats(result);
       }
@@ -43,7 +47,7 @@ export const useQueueStats = (initialFilters = {}, options = {}) => {
 
   useEffect(() => {
     isMountedRef.current = true;
-    
+
     if (enabled) {
       fetchStats();
     }
@@ -60,7 +64,7 @@ export const useQueueStats = (initialFilters = {}, options = {}) => {
   useEffect(() => {
     if (autoRefresh && enabled) {
       refreshTimerRef.current = setInterval(fetchStats, refreshInterval);
-      
+
       return () => {
         if (refreshTimerRef.current) {
           clearInterval(refreshTimerRef.current);
@@ -88,7 +92,11 @@ export const useQueueStats = (initialFilters = {}, options = {}) => {
  * Hook para obtener estadísticas de almacenamiento
  */
 export const useQueueStorage = (options = {}) => {
-  const { enabled = true, autoRefresh = false, refreshInterval = 120000 } = options;
+  const {
+    enabled = true,
+    autoRefresh = false,
+    refreshInterval = 120000,
+  } = options;
 
   const [storage, setStorage] = useState(null);
   const [loading, setLoading] = useState(enabled);
@@ -105,13 +113,15 @@ export const useQueueStorage = (options = {}) => {
 
     try {
       const result = await queueService.getQueueStorage();
-      
+
       if (isMountedRef.current) {
         setStorage(result);
       }
     } catch (err) {
       if (isMountedRef.current) {
-        setError(err.message || "Error al obtener estadísticas de almacenamiento");
+        setError(
+          err.message || "Error al obtener estadísticas de almacenamiento",
+        );
         console.error("Error fetching storage stats:", err);
       }
     } finally {
@@ -123,7 +133,7 @@ export const useQueueStorage = (options = {}) => {
 
   useEffect(() => {
     isMountedRef.current = true;
-    
+
     if (enabled) {
       fetchStorage();
     }
@@ -140,7 +150,7 @@ export const useQueueStorage = (options = {}) => {
   useEffect(() => {
     if (autoRefresh && enabled) {
       refreshTimerRef.current = setInterval(fetchStorage, refreshInterval);
-      
+
       return () => {
         if (refreshTimerRef.current) {
           clearInterval(refreshTimerRef.current);

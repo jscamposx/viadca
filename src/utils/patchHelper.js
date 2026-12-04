@@ -76,15 +76,22 @@ export const preparePatchPayload = (originalPackage, currentFormData) => {
   const payload = { ...basicDifferences };
 
   // Sincronizar tipoAcceso con esPublico si hay cambios
-  if (payload.hasOwnProperty('tipoAcceso') || payload.hasOwnProperty('esPublico')) {
+  if (
+    payload.hasOwnProperty("tipoAcceso") ||
+    payload.hasOwnProperty("esPublico")
+  ) {
     // Si cambió tipoAcceso, asegurar que esPublico esté sincronizado
     if (payload.tipoAcceso) {
-      payload.esPublico = payload.tipoAcceso === 'publico';
+      payload.esPublico = payload.tipoAcceso === "publico";
     }
     // Si cambió esPublico pero no tipoAcceso, actualizar tipoAcceso
-    else if (payload.hasOwnProperty('esPublico') && !payload.tipoAcceso) {
-      const originalTipoAcceso = originalPackage?.tipoAcceso || (originalPackage?.esPublico ? 'publico' : 'privado');
-      const currentTipoAcceso = currentFormData.tipoAcceso || (currentFormData.esPublico ? 'publico' : 'privado');
+    else if (payload.hasOwnProperty("esPublico") && !payload.tipoAcceso) {
+      const originalTipoAcceso =
+        originalPackage?.tipoAcceso ||
+        (originalPackage?.esPublico ? "publico" : "privado");
+      const currentTipoAcceso =
+        currentFormData.tipoAcceso ||
+        (currentFormData.esPublico ? "publico" : "privado");
       if (originalTipoAcceso !== currentTipoAcceso) {
         payload.tipoAcceso = currentTipoAcceso;
       }
@@ -92,17 +99,27 @@ export const preparePatchPayload = (originalPackage, currentFormData) => {
   }
 
   // Manejar usuariosAutorizadosIds: solo enviar si realmente cambió o si el tipo cambió
-  if (payload.tipoAcceso === 'privado' || currentFormData.tipoAcceso === 'privado') {
-    const originalUsuariosIds = (originalPackage?.usuariosAutorizados || []).map(u => u.id).sort();
-    const currentUsuariosIds = (currentFormData.usuariosAutorizadosIds || []).sort();
-    
+  if (
+    payload.tipoAcceso === "privado" ||
+    currentFormData.tipoAcceso === "privado"
+  ) {
+    const originalUsuariosIds = (originalPackage?.usuariosAutorizados || [])
+      .map((u) => u.id)
+      .sort();
+    const currentUsuariosIds = (
+      currentFormData.usuariosAutorizadosIds || []
+    ).sort();
+
     // Comparar arrays
-    const idsChanged = JSON.stringify(originalUsuariosIds) !== JSON.stringify(currentUsuariosIds);
-    
+    const idsChanged =
+      JSON.stringify(originalUsuariosIds) !==
+      JSON.stringify(currentUsuariosIds);
+
     if (idsChanged) {
-      payload.usuariosAutorizadosIds = currentFormData.usuariosAutorizadosIds || [];
+      payload.usuariosAutorizadosIds =
+        currentFormData.usuariosAutorizadosIds || [];
     }
-  } else if (payload.tipoAcceso && payload.tipoAcceso !== 'privado') {
+  } else if (payload.tipoAcceso && payload.tipoAcceso !== "privado") {
     // Si cambió a público o link-privado, limpiar usuarios autorizados
     if ((originalPackage?.usuariosAutorizados || []).length > 0) {
       payload.usuariosAutorizadosIds = [];
@@ -119,17 +136,19 @@ export const preparePatchPayload = (originalPackage, currentFormData) => {
   }
 
   // Manejo de fechas: si cambia cualquier fecha, enviar AMBAS (requerimiento del backend)
-  const fechaInicioChanged = normalizedOriginal.fecha_inicio !== normalizedCurrent.fecha_inicio;
-  const fechaFinChanged = normalizedOriginal.fecha_fin !== normalizedCurrent.fecha_fin;
-  
+  const fechaInicioChanged =
+    normalizedOriginal.fecha_inicio !== normalizedCurrent.fecha_inicio;
+  const fechaFinChanged =
+    normalizedOriginal.fecha_fin !== normalizedCurrent.fecha_fin;
+
   if (fechaInicioChanged || fechaFinChanged) {
     // Enviar ambas fechas tal cual están en el formulario
     payload.fecha_inicio = normalizedCurrent.fecha_inicio;
     payload.fecha_fin = normalizedCurrent.fecha_fin;
-    
+
     console.log("📅 Actualizando fechas:", {
       fecha_inicio: normalizedCurrent.fecha_inicio,
-      fecha_fin: normalizedCurrent.fecha_fin
+      fecha_fin: normalizedCurrent.fecha_fin,
     });
   }
 
@@ -154,12 +173,14 @@ export const preparePatchPayload = (originalPackage, currentFormData) => {
   // Solo enviar null si realmente cambió de tener valor a estar vacío
   const originalPrecioVuelo = originalPackage?.precio_vuelo;
   const currentPrecioVuelo = currentFormData.precio_vuelo;
-  
+
   if (
     originalPrecioVuelo !== null &&
     originalPrecioVuelo !== undefined &&
     originalPrecioVuelo !== "" &&
-    (currentPrecioVuelo === "" || currentPrecioVuelo === null || currentPrecioVuelo === undefined)
+    (currentPrecioVuelo === "" ||
+      currentPrecioVuelo === null ||
+      currentPrecioVuelo === undefined)
   ) {
     // Cambió de tener valor a estar vacío -> enviar null explícitamente
     payload.precio_vuelo = null;
@@ -167,12 +188,14 @@ export const preparePatchPayload = (originalPackage, currentFormData) => {
 
   const originalPrecioHospedaje = originalPackage?.precio_hospedaje;
   const currentPrecioHospedaje = currentFormData.precio_hospedaje;
-  
+
   if (
     originalPrecioHospedaje !== null &&
     originalPrecioHospedaje !== undefined &&
     originalPrecioHospedaje !== "" &&
-    (currentPrecioHospedaje === "" || currentPrecioHospedaje === null || currentPrecioHospedaje === undefined)
+    (currentPrecioHospedaje === "" ||
+      currentPrecioHospedaje === null ||
+      currentPrecioHospedaje === undefined)
   ) {
     // Cambió de tener valor a estar vacío -> enviar null explícitamente
     payload.precio_hospedaje = null;
@@ -180,12 +203,14 @@ export const preparePatchPayload = (originalPackage, currentFormData) => {
 
   const originalPersonas = originalPackage?.personas;
   const currentPersonas = currentFormData.personas;
-  
+
   if (
     originalPersonas !== null &&
     originalPersonas !== undefined &&
     originalPersonas !== "" &&
-    (currentPersonas === "" || currentPersonas === null || currentPersonas === undefined)
+    (currentPersonas === "" ||
+      currentPersonas === null ||
+      currentPersonas === undefined)
   ) {
     // Cambió de tener valor a estar vacío -> enviar null explícitamente
     payload.personas = null;
@@ -223,7 +248,9 @@ const normalizePackageData = (data) => {
     requisitos: data.requisitos || null,
     precio_total: parseFloat(data.precio_total) || 0,
     personas:
-      data.personas === null || data.personas === undefined || data.personas === ""
+      data.personas === null ||
+      data.personas === undefined ||
+      data.personas === ""
         ? null
         : (() => {
             const parsed = parseInt(data.personas, 10);
@@ -237,10 +264,12 @@ const normalizePackageData = (data) => {
     notas: data.notas || null,
     activo: Boolean(data.activo),
     esPublico: data.esPublico !== undefined ? Boolean(data.esPublico) : true,
-    tipoAcceso: data.tipoAcceso || (data.esPublico ? 'publico' : 'privado'),
-    usuariosAutorizadosIds: data.usuariosAutorizados 
-      ? data.usuariosAutorizados.map(u => u.id)
-      : (Array.isArray(data.usuariosAutorizadosIds) ? data.usuariosAutorizadosIds : []),
+    tipoAcceso: data.tipoAcceso || (data.esPublico ? "publico" : "privado"),
+    usuariosAutorizadosIds: data.usuariosAutorizados
+      ? data.usuariosAutorizados.map((u) => u.id)
+      : Array.isArray(data.usuariosAutorizadosIds)
+        ? data.usuariosAutorizadosIds
+        : [],
     itinerario_texto: itinerarioTexto,
     // Nuevo: normalizar moneda
     moneda: sanitizeMoneda(data.moneda),
@@ -349,7 +378,11 @@ const buildDestinosPayload = (formData) => {
   ).map((d, idx) => ({
     ciudad: d.ciudad || d.name || "",
     estado: d.estado || null,
-    pais: d.pais || formData.destino_pais || parseDisplay(formData.destino).pais || null,
+    pais:
+      d.pais ||
+      formData.destino_pais ||
+      parseDisplay(formData.destino).pais ||
+      null,
     destino_lat: parseFloat(d.lat) || null,
     destino_lng: parseFloat(d.lng) || null,
     orden: idx + 2,
@@ -584,12 +617,20 @@ const hasHotelChanges = (original, current) => {
   if (origImgs.length !== currImgs.length) return true;
   // Detectar cualquier imagen nueva que no existía antes (por contenido o por presence de file)
   const originalKeys = new Set(
-    origImgs.map((img) =>
-      img.cloudinary_public_id || img.contenido || img.url || `idx-${img.orden}`,
+    origImgs.map(
+      (img) =>
+        img.cloudinary_public_id ||
+        img.contenido ||
+        img.url ||
+        `idx-${img.orden}`,
     ),
   );
   for (const img of currImgs) {
-    const key = img.cloudinary_public_id || img.contenido || img.url || `idx-${img.orden}`;
+    const key =
+      img.cloudinary_public_id ||
+      img.contenido ||
+      img.url ||
+      `idx-${img.orden}`;
     const hasFilePending = !!img.file && !img.cloudinary_public_id;
     if (hasFilePending) return true; // archivo nuevo a subir
     if (!originalKeys.has(key)) return true; // contenido distinto

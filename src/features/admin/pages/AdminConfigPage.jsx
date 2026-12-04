@@ -204,52 +204,52 @@ const AdminConfigPage = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-gray-50 to-gray-100 p-4 sm:p-6 lg:p-8">
-      <div className="max-w-5xl mx-auto">
+      <div className="mx-auto max-w-5xl">
         {/* Header */}
-        <div className="bg-white rounded-xl shadow-lg border border-gray-200 p-4 sm:p-6 mb-6">
-          <div className="flex flex-col sm:flex-row justify-between gap-3 sm:gap-4 sm:items-center">
+        <div className="mb-6 rounded-xl border border-gray-200 bg-white p-4 shadow-lg sm:p-6">
+          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center sm:gap-4">
             <div className="flex items-center gap-3 sm:gap-4">
-              <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 text-white flex items-center justify-center shadow-lg ring-1 ring-white/70 shrink-0">
-                <FiSettings className="w-5 h-5 sm:w-6 sm:h-6 flex-none" />
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 text-white shadow-lg ring-1 ring-white/70 sm:h-12 sm:w-12">
+                <FiSettings className="h-5 w-5 flex-none sm:h-6 sm:w-6" />
               </div>
               <div className="min-w-0">
-                <h1 className="text-lg sm:text-2xl font-bold text-gray-800 leading-tight">
+                <h1 className="text-lg leading-tight font-bold text-gray-800 sm:text-2xl">
                   Configuración de Contacto
                 </h1>
-                <p className="text-gray-600 text-sm sm:text-base">
+                <p className="text-sm text-gray-600 sm:text-base">
                   Administra la información de contacto pública
                 </p>
               </div>
             </div>
 
             {/* Botones: mejor responsive en móvil */}
-            <div className="grid grid-cols-2 w-full gap-2 sm:w-auto sm:flex sm:flex-wrap sm:justify-center sm:gap-3">
+            <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:justify-center sm:gap-3">
               <button
                 onClick={() => fetchData(true)}
                 disabled={loading || saving}
-                className="col-span-1 w-full sm:w-auto flex items-center justify-center gap-2 px-3 sm:px-4 py-2.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed text-sm sm:text-base"
+                className="col-span-1 flex w-full items-center justify-center gap-2 rounded-lg bg-gray-100 px-3 py-2.5 text-sm text-gray-700 transition-colors hover:bg-gray-200 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto sm:px-4 sm:text-base"
               >
                 <FiRefreshCw
-                  className={`w-4 h-4 ${loading ? "animate-spin" : ""}`}
+                  className={`h-4 w-4 ${loading ? "animate-spin" : ""}`}
                 />
                 <span>Recargar</span>
               </button>
               <button
                 onClick={handlePreview}
                 disabled={saving || loading}
-                className="col-span-1 w-full sm:w-auto flex items-center justify-center gap-2 px-3 sm:px-4 py-2.5 rounded-lg bg-white hover:bg-blue-50 text-blue-600 border border-blue-200 transition-colors disabled:opacity-50 disabled:cursor-not-allowed text-sm sm:text-base"
+                className="col-span-1 flex w-full items-center justify-center gap-2 rounded-lg border border-blue-200 bg-white px-3 py-2.5 text-sm text-blue-600 transition-colors hover:bg-blue-50 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto sm:px-4 sm:text-base"
                 title="Abrir vista previa del footer en una nueva pestaña"
               >
-                <FiEye className="w-4 h-4" />
+                <FiEye className="h-4 w-4" />
                 <span>Vista previa</span>
               </button>
               <button
                 onClick={handleSave}
                 disabled={!dirty || saving || loading}
-                className="col-span-2 w-full sm:w-auto flex items-center justify-center gap-2 px-3 sm:px-4 py-2.5 rounded-lg bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white shadow-sm transition-all disabled:opacity-70 disabled:cursor-not-allowed text-sm sm:text-base"
+                className="col-span-2 flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-blue-500 to-indigo-600 px-3 py-2.5 text-sm text-white shadow-sm transition-all hover:from-blue-600 hover:to-indigo-700 disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto sm:px-4 sm:text-base"
               >
                 <FiSave
-                  className={`w-4 h-4 ${saving ? "animate-pulse" : ""}`}
+                  className={`h-4 w-4 ${saving ? "animate-pulse" : ""}`}
                 />
                 <span>Guardar</span>
               </button>
@@ -257,12 +257,12 @@ const AdminConfigPage = () => {
           </div>
 
           {/* Status Bar */}
-          <div className="mt-5 pt-4 border-t border-gray-100 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+          <div className="mt-5 flex flex-col items-start justify-between gap-3 border-t border-gray-100 pt-4 sm:flex-row sm:items-center">
             <div className="flex items-center gap-2">
               <div
-                className={`w-3 h-3 rounded-full ${
+                className={`h-3 w-3 rounded-full ${
                   loading || saving
-                    ? "bg-blue-500 animate-pulse"
+                    ? "animate-pulse bg-blue-500"
                     : dirty
                       ? "bg-yellow-500"
                       : "bg-green-500"
@@ -279,16 +279,16 @@ const AdminConfigPage = () => {
 
             {message.text && (
               <div
-                className={`px-3 py-2 rounded-lg text-sm font-medium flex items-center gap-2 ${
+                className={`flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium ${
                   message.type === "error"
                     ? "bg-red-100 text-red-700"
                     : "bg-green-100 text-green-700"
                 }`}
               >
                 {message.type === "error" ? (
-                  <FiAlertCircle className="w-5 h-5" />
+                  <FiAlertCircle className="h-5 w-5" />
                 ) : (
-                  <FiCheckCircle className="w-5 h-5" />
+                  <FiCheckCircle className="h-5 w-5" />
                 )}
                 {message.text}
               </div>
@@ -297,20 +297,20 @@ const AdminConfigPage = () => {
         </div>
 
         {/* Form Sections */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
           {/* Sección de Contacto */}
-          <div className="bg-white rounded-xl shadow-lg border border-gray-200 overflow-hidden">
-            <div className="bg-gradient-to-r from-blue-50 to-indigo-50 px-6 py-4 border-b border-gray-200">
-              <h2 className="text-lg font-semibold text-gray-800 flex items-center gap-2">
+          <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-lg">
+            <div className="border-b border-gray-200 bg-gradient-to-r from-blue-50 to-indigo-50 px-6 py-4">
+              <h2 className="flex items-center gap-2 text-lg font-semibold text-gray-800">
                 <FiPhone className="text-blue-500" />
                 Información de Contacto
               </h2>
-              <p className="text-sm text-gray-600 mt-1">
+              <p className="mt-1 text-sm text-gray-600">
                 Detalles para que los clientes puedan contactarte
               </p>
             </div>
 
-            <div className="p-6 grid grid-cols-1 gap-5">
+            <div className="grid grid-cols-1 gap-5 p-6">
               {groupedFields.contacto.map(
                 ({ key, label, icon: Icon, type, placeholder }) => (
                   <div key={key} className="space-y-2">
@@ -321,8 +321,8 @@ const AdminConfigPage = () => {
                       {label}
                     </label>
                     <div className="relative">
-                      <div className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
-                        <Icon className="w-4 h-4" />
+                      <div className="absolute top-1/2 left-3 -translate-y-1/2 text-gray-400">
+                        <Icon className="h-4 w-4" />
                       </div>
                       <input
                         id={key}
@@ -332,7 +332,7 @@ const AdminConfigPage = () => {
                         onChange={(e) => handleChange(key, e.target.value)}
                         placeholder={placeholder}
                         disabled={loading || saving}
-                        className="w-full pl-10 pr-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white hover:bg-gray-50 transition-colors disabled:bg-gray-100 disabled:cursor-not-allowed"
+                        className="w-full rounded-lg border border-gray-300 bg-white py-3 pr-4 pl-10 transition-colors hover:bg-gray-50 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 disabled:cursor-not-allowed disabled:bg-gray-100"
                       />
                     </div>
                   </div>
@@ -342,18 +342,18 @@ const AdminConfigPage = () => {
           </div>
 
           {/* Sección de Redes Sociales */}
-          <div className="bg-white rounded-xl shadow-lg border border-gray-200 overflow-hidden">
-            <div className="bg-gradient-to-r from-purple-50 to-pink-50 px-6 py-4 border-b border-gray-200">
-              <h2 className="text-lg font-semibold text-gray-800 flex items-center gap-2">
+          <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-lg">
+            <div className="border-b border-gray-200 bg-gradient-to-r from-purple-50 to-pink-50 px-6 py-4">
+              <h2 className="flex items-center gap-2 text-lg font-semibold text-gray-800">
                 <FiInstagram className="text-purple-500" />
                 Redes Sociales
               </h2>
-              <p className="text-sm text-gray-600 mt-1">
+              <p className="mt-1 text-sm text-gray-600">
                 Enlaces a tus perfiles en redes sociales
               </p>
             </div>
 
-            <div className="p-6 grid grid-cols-1 gap-5">
+            <div className="grid grid-cols-1 gap-5 p-6">
               {groupedFields.redes.map(
                 ({ key, label, icon: Icon, type, placeholder }) => (
                   <div key={key} className="space-y-2">
@@ -364,8 +364,8 @@ const AdminConfigPage = () => {
                       {label}
                     </label>
                     <div className="relative">
-                      <div className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
-                        <Icon className="w-4 h-4" />
+                      <div className="absolute top-1/2 left-3 -translate-y-1/2 text-gray-400">
+                        <Icon className="h-4 w-4" />
                       </div>
                       <input
                         id={key}
@@ -375,7 +375,7 @@ const AdminConfigPage = () => {
                         onChange={(e) => handleChange(key, e.target.value)}
                         placeholder={placeholder}
                         disabled={loading || saving}
-                        className="w-full pl-10 pr-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-purple-500 focus:border-purple-500 bg-white hover:bg-gray-50 transition-colors disabled:bg-gray-100 disabled:cursor-not-allowed"
+                        className="w-full rounded-lg border border-gray-300 bg-white py-3 pr-4 pl-10 transition-colors hover:bg-gray-50 focus:border-purple-500 focus:ring-2 focus:ring-purple-500 disabled:cursor-not-allowed disabled:bg-gray-100"
                       />
                     </div>
                   </div>
@@ -386,9 +386,9 @@ const AdminConfigPage = () => {
         </div>
 
         {/* Nota informativa */}
-        <div className="mt-6 bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-100 rounded-xl p-4 flex items-start gap-3">
+        <div className="mt-6 flex items-start gap-3 rounded-xl border border-blue-100 bg-gradient-to-r from-blue-50 to-indigo-50 p-4">
           <div className="mt-1">
-            <FiInfo className="w-5 h-5 text-blue-500" />
+            <FiInfo className="h-5 w-5 text-blue-500" />
           </div>
           <p className="text-sm text-blue-700">
             Todos los campos son opcionales. Los cambios se aplicarán

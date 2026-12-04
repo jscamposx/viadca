@@ -74,8 +74,8 @@ const NuevoPaquete = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
-  setValidationErrors([]);
-  setValidationMap({});
+    setValidationErrors([]);
+    setValidationMap({});
 
     try {
       const result = await formSubmitHandler(
@@ -118,15 +118,15 @@ const NuevoPaquete = () => {
   };
 
   const sectionIcons = {
-    basicos: <FiInfo className="w-5 h-5" />,
-    precios: <FiDollarSign className="w-5 h-5" />,
-    ubicaciones: <FiMapPin className="w-5 h-5" />,
-    imagenes: <FiImage className="w-5 h-5" />,
-    hotel: <FiCalendar className="w-5 h-5" />,
-    mayoristas: <FiUsers className="w-5 h-5" />,
-    itinerario: <FiFileText className="w-5 h-5" />,
-    usuarios: <FiUsers className="w-5 h-5" />,
-    configuracion: <FiSettings className="w-5 h-5" />,
+    basicos: <FiInfo className="h-5 w-5" />,
+    precios: <FiDollarSign className="h-5 w-5" />,
+    ubicaciones: <FiMapPin className="h-5 w-5" />,
+    imagenes: <FiImage className="h-5 w-5" />,
+    hotel: <FiCalendar className="h-5 w-5" />,
+    mayoristas: <FiUsers className="h-5 w-5" />,
+    itinerario: <FiFileText className="h-5 w-5" />,
+    usuarios: <FiUsers className="h-5 w-5" />,
+    configuracion: <FiSettings className="h-5 w-5" />,
   };
 
   const sections = [
@@ -214,23 +214,23 @@ const NuevoPaquete = () => {
   return (
     <>
       <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-50">
-      <div className="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-slate-200/60">
-        <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-6 xl:px-8">
-          <div className="grid grid-cols-3 items-center h-14 sm:h-16 lg:h-20">
-            {/* Sección izquierda - Botón atrás y título */}
-            <div className="flex items-center gap-2 sm:gap-4 min-w-0">
+        <div className="sticky top-0 z-50 border-b border-slate-200/60 bg-white/80 backdrop-blur-xl">
+          <div className="mx-auto max-w-7xl px-3 sm:px-4 lg:px-6 xl:px-8">
+            <div className="grid h-14 grid-cols-3 items-center sm:h-16 lg:h-20">
+              {/* Sección izquierda - Botón atrás y título */}
+              <div className="flex min-w-0 items-center gap-2 sm:gap-4">
                 <button
                   type="button"
                   onClick={() => navigate("/admin/paquetes")}
-                  className="p-1.5 sm:p-2 hover:bg-slate-100 rounded-lg flex-shrink-0"
+                  className="flex-shrink-0 rounded-lg p-1.5 hover:bg-slate-100 sm:p-2"
                 >
-                  <FiArrowLeft className="w-4 h-4 sm:w-5 sm:h-5 text-slate-600" />
+                  <FiArrowLeft className="h-4 w-4 text-slate-600 sm:h-5 sm:w-5" />
                 </button>
                 <div className="min-w-0 flex-1">
-                  <h1 className="text-lg sm:text-xl lg:text-2xl font-bold text-slate-900 truncate">
+                  <h1 className="truncate text-lg font-bold text-slate-900 sm:text-xl lg:text-2xl">
                     {id ? "Editar Paquete" : "Nuevo Paquete"}
                   </h1>
-                  <p className="text-xs sm:text-sm text-slate-500 hidden md:block truncate">
+                  <p className="hidden truncate text-xs text-slate-500 sm:text-sm md:block">
                     {currentSection?.description}
                   </p>
                 </div>
@@ -238,43 +238,61 @@ const NuevoPaquete = () => {
 
               {/* Sección central - Indicador de cambios pendientes */}
               <div className="flex justify-center">
-                {id && paquete && currentPatchPayload && (() => {
-                  // Replicar la lógica de PatchPreview: filtrar campos sin valor significativo
-                  const monedaTmp = currentPatchPayload?.moneda || currentPatchPayload?.currency || "MXN";
-                  const isMeaningfulPrice = (value) => {
-                    if (value === null || value === undefined || value === "") return false;
-                    if (typeof value === "number" && isNaN(value)) return false;
-                    return true;
-                  };
-                  const isSkippable = (field, value) => {
-                    // Campos de precio / monetarios vacíos
-                    if ((field.includes("precio") || ["anticipo", "descuento"].includes(field)) && !isMeaningfulPrice(value)) return true;
-                    // Null / undefined genéricos
-                    if (value === null || value === undefined) return true;
-                    // Strings vacíos o whitespace
-                    if (typeof value === "string" && value.trim() === "") return true;
-                    return false;
-                  };
-                  const meaningfulEntries = Object.entries(currentPatchPayload).filter(([field, value]) => !isSkippable(field, value));
-                  const meaningfulCount = meaningfulEntries.length;
-                  if (meaningfulCount === 0) return null;
-                  return (
-                    <div className="hidden lg:flex items-center gap-2 px-3 py-2 bg-orange-50 border border-orange-200 rounded-lg">
-                      <div className="w-2 h-2 bg-orange-500 rounded-full animate-pulse" />
-                      <span className="text-sm font-medium text-orange-700 whitespace-nowrap">
-                        {meaningfulCount} cambio{meaningfulCount !== 1 ? "s" : ""} pendiente{meaningfulCount !== 1 ? "s" : ""}
-                      </span>
-                    </div>
-                  );
-                })()}
+                {id &&
+                  paquete &&
+                  currentPatchPayload &&
+                  (() => {
+                    // Replicar la lógica de PatchPreview: filtrar campos sin valor significativo
+                    const monedaTmp =
+                      currentPatchPayload?.moneda ||
+                      currentPatchPayload?.currency ||
+                      "MXN";
+                    const isMeaningfulPrice = (value) => {
+                      if (value === null || value === undefined || value === "")
+                        return false;
+                      if (typeof value === "number" && isNaN(value))
+                        return false;
+                      return true;
+                    };
+                    const isSkippable = (field, value) => {
+                      // Campos de precio / monetarios vacíos
+                      if (
+                        (field.includes("precio") ||
+                          ["anticipo", "descuento"].includes(field)) &&
+                        !isMeaningfulPrice(value)
+                      )
+                        return true;
+                      // Null / undefined genéricos
+                      if (value === null || value === undefined) return true;
+                      // Strings vacíos o whitespace
+                      if (typeof value === "string" && value.trim() === "")
+                        return true;
+                      return false;
+                    };
+                    const meaningfulEntries = Object.entries(
+                      currentPatchPayload,
+                    ).filter(([field, value]) => !isSkippable(field, value));
+                    const meaningfulCount = meaningfulEntries.length;
+                    if (meaningfulCount === 0) return null;
+                    return (
+                      <div className="hidden items-center gap-2 rounded-lg border border-orange-200 bg-orange-50 px-3 py-2 lg:flex">
+                        <div className="h-2 w-2 animate-pulse rounded-full bg-orange-500" />
+                        <span className="text-sm font-medium whitespace-nowrap text-orange-700">
+                          {meaningfulCount} cambio
+                          {meaningfulCount !== 1 ? "s" : ""} pendiente
+                          {meaningfulCount !== 1 ? "s" : ""}
+                        </span>
+                      </div>
+                    );
+                  })()}
               </div>
 
               {/* Sección derecha - Progreso y contador */}
               <div className="flex items-center justify-end gap-2 sm:gap-3">
-                <div className="hidden lg:flex text-xs sm:text-sm text-slate-500 whitespace-nowrap">
+                <div className="hidden text-xs whitespace-nowrap text-slate-500 sm:text-sm lg:flex">
                   {getCurrentSectionIndex() + 1} de {sections.length}
                 </div>
-                <div className="w-16 sm:w-20 lg:w-24 h-1.5 sm:h-2 bg-slate-200 rounded-full overflow-hidden">
+                <div className="h-1.5 w-16 overflow-hidden rounded-full bg-slate-200 sm:h-2 sm:w-20 lg:w-24">
                   <div
                     className="h-full bg-gradient-to-r from-blue-500 to-purple-500"
                     style={{ width: `${progress}%` }}
@@ -285,18 +303,30 @@ const NuevoPaquete = () => {
           </div>
         </div>
 
-        <div className="max-w-7xl mx-auto px-3 sm:px-4 lg:px-6 xl:px-8 py-4 sm:py-6 lg:py-8">
+        <div className="mx-auto max-w-7xl px-3 py-4 sm:px-4 sm:py-6 lg:px-6 lg:py-8 xl:px-8">
           {validationErrors.length > 0 && (
-            <div className="mb-4 sm:mb-6 rounded-xl border border-red-200 bg-red-50 p-4">
+            <div className="mb-4 rounded-xl border border-red-200 bg-red-50 p-4 sm:mb-6">
               <div className="flex items-start gap-3">
-                <div className="flex-shrink-0 w-9 h-9 rounded-lg bg-red-100 flex items-center justify-center">
-                  <svg className="w-5 h-5 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01M4.93 4.93l14.14 14.14M12 2a10 10 0 100 20 10 10 0 000-20z" />
+                <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-red-100">
+                  <svg
+                    className="h-5 w-5 text-red-600"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M12 9v2m0 4h.01M4.93 4.93l14.14 14.14M12 2a10 10 0 100 20 10 10 0 000-20z"
+                    />
                   </svg>
                 </div>
                 <div className="flex-1">
-                  <h4 className="text-sm sm:text-base font-semibold text-red-800">Por favor corrige los siguientes campos:</h4>
-                  <ul className="mt-2 list-disc pl-5 space-y-1 text-red-700 text-sm">
+                  <h4 className="text-sm font-semibold text-red-800 sm:text-base">
+                    Por favor corrige los siguientes campos:
+                  </h4>
+                  <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-red-700">
                     {validationErrors.map((err, idx) => (
                       <li key={idx}>{err}</li>
                     ))}
@@ -306,7 +336,7 @@ const NuevoPaquete = () => {
                   <button
                     type="button"
                     onClick={() => setActiveSection("basicos")}
-                    className="px-3 py-1.5 rounded-md bg-white text-red-700 border border-red-200 hover:bg-red-100 text-sm"
+                    className="rounded-md border border-red-200 bg-white px-3 py-1.5 text-sm text-red-700 hover:bg-red-100"
                   >
                     Ir a Básicos
                   </button>
@@ -314,12 +344,12 @@ const NuevoPaquete = () => {
               </div>
             </div>
           )}
-          <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 sm:gap-6 lg:gap-8">
+          <div className="grid grid-cols-1 gap-4 sm:gap-6 lg:gap-8 xl:grid-cols-12">
             {/* Sidebar para desktop */}
-            <div className="hidden xl:block xl:col-span-3">
+            <div className="hidden xl:col-span-3 xl:block">
               <div className="sticky top-28">
-                <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
-                  <h3 className="font-semibold text-slate-900 mb-4">
+                <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+                  <h3 className="mb-4 font-semibold text-slate-900">
                     Secciones
                   </h3>
                   <div className="space-y-2">
@@ -332,16 +362,16 @@ const NuevoPaquete = () => {
                           key={section.id}
                           type="button"
                           onClick={() => setActiveSection(section.id)}
-                          className={`w-full flex items-center gap-3 p-3 rounded-xl text-left transition-all border ${
+                          className={`flex w-full items-center gap-3 rounded-xl border p-3 text-left transition-all ${
                             isActive
-                              ? "bg-purple-50 text-purple-700 border-purple-200 shadow-sm"
+                              ? "border-purple-200 bg-purple-50 text-purple-700 shadow-sm"
                               : isCompleted
-                                ? "bg-green-50 text-green-700 hover:bg-green-100 border-green-100"
-                                : "text-slate-600 hover:bg-slate-50 border-transparent"
+                                ? "border-green-100 bg-green-50 text-green-700 hover:bg-green-100"
+                                : "border-transparent text-slate-600 hover:bg-slate-50"
                           }`}
                         >
                           <div
-                            className={`flex items-center justify-center w-8 h-8 rounded-lg ${
+                            className={`flex h-8 w-8 items-center justify-center rounded-lg ${
                               isActive
                                 ? "bg-purple-100"
                                 : isCompleted
@@ -350,7 +380,7 @@ const NuevoPaquete = () => {
                             }`}
                           >
                             {isCompleted ? (
-                              <FiCheck className="w-4 h-4 text-green-600" />
+                              <FiCheck className="h-4 w-4 text-green-600" />
                             ) : (
                               <span
                                 className={
@@ -363,15 +393,15 @@ const NuevoPaquete = () => {
                               </span>
                             )}
                           </div>
-                          <div className="flex-1 min-w-0">
-                            <p className="font-medium truncate">
+                          <div className="min-w-0 flex-1">
+                            <p className="truncate font-medium">
                               {section.label}
                             </p>
-                            <p className="text-xs opacity-75 truncate">
+                            <p className="truncate text-xs opacity-75">
                               {section.description}
                             </p>
                           </div>
-                          {isActive && <FiChevronRight className="w-4 h-4" />}
+                          {isActive && <FiChevronRight className="h-4 w-4" />}
                         </button>
                       );
                     })}
@@ -381,20 +411,20 @@ const NuevoPaquete = () => {
             </div>
 
             {/* Navegación horizontal para móviles y tablets */}
-            <div className="xl:hidden mb-4">
-              <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-3 sm:p-4">
-                <div className="flex items-center justify-between mb-3">
-                  <h3 className="font-semibold text-slate-900 text-sm sm:text-base">
+            <div className="mb-4 xl:hidden">
+              <div className="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
+                <div className="mb-3 flex items-center justify-between">
+                  <h3 className="text-sm font-semibold text-slate-900 sm:text-base">
                     {currentSection?.label}
                   </h3>
-                  <span className="text-xs sm:text-sm text-slate-500">
+                  <span className="text-xs text-slate-500 sm:text-sm">
                     {getCurrentSectionIndex() + 1} de {sections.length}
                   </span>
                 </div>
 
                 {/* Progreso con puntos - Con scroll mejorado */}
                 <div className="relative -mx-3 sm:-mx-4">
-                  <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto px-3 sm:px-4 py-2 scrollbar-hide">
+                  <div className="scrollbar-hide flex items-center gap-1.5 overflow-x-auto px-3 py-2 sm:gap-2 sm:px-4">
                     {sections.map((section, index) => {
                       const isCompleted = index < getCurrentSectionIndex();
                       const isActive = activeSection === section.id;
@@ -404,17 +434,17 @@ const NuevoPaquete = () => {
                           key={section.id}
                           type="button"
                           onClick={() => setActiveSection(section.id)}
-                          className={`flex-shrink-0 w-8 h-8 sm:w-9 sm:h-9 rounded-lg flex items-center justify-center text-xs sm:text-sm font-medium transition-all ${
+                          className={`flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg text-xs font-medium transition-all sm:h-9 sm:w-9 sm:text-sm ${
                             isActive
-                              ? "bg-purple-100 text-purple-700 border-2 border-purple-300 shadow-sm"
+                              ? "border-2 border-purple-300 bg-purple-100 text-purple-700 shadow-sm"
                               : isCompleted
-                                ? "bg-green-100 text-green-700 border border-green-200"
-                                : "bg-slate-100 text-slate-500 hover:bg-slate-200 border border-transparent"
+                                ? "border border-green-200 bg-green-100 text-green-700"
+                                : "border border-transparent bg-slate-100 text-slate-500 hover:bg-slate-200"
                           }`}
                           aria-label={`${section.label} - Paso ${index + 1}`}
                         >
                           {isCompleted ? (
-                            <FiCheck className="w-3 h-3 sm:w-4 sm:h-4" />
+                            <FiCheck className="h-3 w-3 sm:h-4 sm:w-4" />
                           ) : (
                             <span className="font-semibold">{index + 1}</span>
                           )}
@@ -428,18 +458,18 @@ const NuevoPaquete = () => {
 
             <div className="xl:col-span-9">
               <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
-                <div className="bg-white rounded-xl sm:rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6 lg:p-8">
-                  <div className="flex items-center gap-3 sm:gap-4 mb-4 sm:mb-6">
-                    <div className="p-2 sm:p-3 rounded-lg sm:rounded-xl bg-purple-50 flex-shrink-0">
+                <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:rounded-2xl sm:p-6 lg:p-8">
+                  <div className="mb-4 flex items-center gap-3 sm:mb-6 sm:gap-4">
+                    <div className="flex-shrink-0 rounded-lg bg-purple-50 p-2 sm:rounded-xl sm:p-3">
                       <span className="text-purple-600">
                         {sectionIcons[activeSection]}
                       </span>
                     </div>
                     <div className="min-w-0 flex-1">
-                      <h2 className="text-lg sm:text-xl lg:text-2xl font-bold text-slate-900">
+                      <h2 className="text-lg font-bold text-slate-900 sm:text-xl lg:text-2xl">
                         {currentSection?.label}
                       </h2>
-                      <p className="text-sm sm:text-base text-slate-600 mt-1 hidden sm:block">
+                      <p className="mt-1 hidden text-sm text-slate-600 sm:block sm:text-base">
                         {currentSection?.description}
                       </p>
                     </div>
@@ -507,19 +537,19 @@ const NuevoPaquete = () => {
                       <div className="space-y-6 sm:space-y-8">
                         {/* Header con icono */}
                         <div className="text-center">
-                          <div className="inline-flex items-center justify-center w-12 h-12 sm:w-16 sm:h-16 bg-gradient-to-br from-rose-600 via-pink-600 to-red-700 rounded-xl sm:rounded-2xl shadow-lg mb-3 sm:mb-4 group">
-                            <FiFileText className="w-6 h-6 sm:w-8 sm:h-8 text-white transition-transform duration-300 group-hover:scale-110" />
+                          <div className="group mb-3 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-rose-600 via-pink-600 to-red-700 shadow-lg sm:mb-4 sm:h-16 sm:w-16 sm:rounded-2xl">
+                            <FiFileText className="h-6 w-6 text-white transition-transform duration-300 group-hover:scale-110 sm:h-8 sm:w-8" />
                           </div>
-                          <h3 className="text-xl sm:text-2xl font-bold text-slate-900 mb-2">
+                          <h3 className="mb-2 text-xl font-bold text-slate-900 sm:text-2xl">
                             Itinerario del Viaje
                           </h3>
-                          <p className="text-sm sm:text-base text-slate-600 px-4">
+                          <p className="px-4 text-sm text-slate-600 sm:text-base">
                             Describe el plan día por día con todos los detalles
                           </p>
                         </div>
 
-                        <div className="bg-gradient-to-br from-slate-50 to-white rounded-xl sm:rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm">
-                          <label className="block text-sm font-medium text-slate-700 mb-3">
+                        <div className="rounded-xl border border-slate-200 bg-gradient-to-br from-slate-50 to-white p-4 shadow-sm sm:rounded-2xl sm:p-6">
+                          <label className="mb-3 block text-sm font-medium text-slate-700">
                             Descripción del itinerario
                           </label>
                           <textarea
@@ -527,7 +557,7 @@ const NuevoPaquete = () => {
                             value={formData.itinerario_texto || ""}
                             onChange={handleFormChange}
                             rows="8"
-                            className="w-full px-3 sm:px-4 py-2 sm:py-3 border border-slate-300 rounded-lg sm:rounded-xl focus:ring-2 focus:ring-rose-500 focus:border-transparent resize-none text-sm sm:text-base"
+                            className="w-full resize-none rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-transparent focus:ring-2 focus:ring-rose-500 sm:rounded-xl sm:px-4 sm:py-3 sm:text-base"
                             placeholder="DÍA 1: Salida de CDMX...&#10;DÍA 2: Llegada a Madrid...&#10;&#10;Describe el plan día por día con todos los detalles importantes."
                           />
                         </div>
@@ -550,19 +580,19 @@ const NuevoPaquete = () => {
                   </div>
                 </div>
 
-                <div className="sticky bottom-4 sm:bottom-6 z-[500] bg-white rounded-xl sm:rounded-2xl shadow-lg border border-slate-200 p-3 sm:p-4">
+                <div className="sticky bottom-4 z-[500] rounded-xl border border-slate-200 bg-white p-3 shadow-lg sm:bottom-6 sm:rounded-2xl sm:p-4">
                   <div className="flex items-center justify-between">
                     <button
                       type="button"
                       onClick={() => navigateToSection("prev")}
                       disabled={getCurrentSectionIndex() === 0}
-                      className={`flex items-center gap-1 sm:gap-2 px-3 sm:px-4 py-2 sm:py-2.5 rounded-lg sm:rounded-xl font-medium text-sm sm:text-base transition-all ${
+                      className={`flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium transition-all sm:gap-2 sm:rounded-xl sm:px-4 sm:py-2.5 sm:text-base ${
                         getCurrentSectionIndex() === 0
-                          ? "text-slate-400 cursor-not-allowed"
+                          ? "cursor-not-allowed text-slate-400"
                           : "text-slate-600 hover:bg-slate-100"
                       }`}
                     >
-                      <FiArrowLeft className="w-4 h-4" />
+                      <FiArrowLeft className="h-4 w-4" />
                       <span className="hidden sm:inline">Anterior</span>
                     </button>
 
@@ -570,9 +600,9 @@ const NuevoPaquete = () => {
                       {sections.map((_, index) => (
                         <div
                           key={index}
-                          className={`w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full transition-all ${
+                          className={`h-1.5 w-1.5 rounded-full transition-all sm:h-2 sm:w-2 ${
                             index === getCurrentSectionIndex()
-                              ? "bg-blue-500 w-4 sm:w-6"
+                              ? "w-4 bg-blue-500 sm:w-6"
                               : index < getCurrentSectionIndex()
                                 ? "bg-green-400"
                                 : "bg-slate-300"
@@ -586,11 +616,11 @@ const NuevoPaquete = () => {
                         <button
                           type="button"
                           onClick={() => navigateToSection("next")}
-                          className="flex items-center gap-1 sm:gap-2 px-3 sm:px-4 py-2 sm:py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg sm:rounded-xl text-sm sm:text-base transition-all"
+                          className="flex items-center gap-1 rounded-lg bg-blue-600 px-3 py-2 text-sm font-medium text-white transition-all hover:bg-blue-700 sm:gap-2 sm:rounded-xl sm:px-4 sm:py-2.5 sm:text-base"
                         >
                           <span className="hidden sm:inline">Siguiente</span>
                           <span className="sm:hidden">Sig.</span>
-                          <FiChevronRight className="w-4 h-4" />
+                          <FiChevronRight className="h-4 w-4" />
                         </button>
                       )}
 
@@ -598,14 +628,11 @@ const NuevoPaquete = () => {
                         <button
                           type="submit"
                           disabled={isSubmitting}
-                          className={`relative bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 sm:py-3 px-4 sm:px-8 rounded-lg 
-                                   shadow-md hover:shadow-lg 
-                                   disabled:opacity-50 disabled:cursor-not-allowed
-                                   flex items-center gap-2 sm:gap-3 text-sm sm:text-base transition-all`}
+                          className={`relative flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-md transition-all hover:bg-blue-700 hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-50 sm:gap-3 sm:px-8 sm:py-3 sm:text-base`}
                         >
                           {isSubmitting ? (
                             <>
-                              <div className="w-4 h-4 sm:w-5 sm:h-5 border-2 border-white/30 border-t-white rounded-full" />
+                              <div className="h-4 w-4 rounded-full border-2 border-white/30 border-t-white sm:h-5 sm:w-5" />
                               <span className="hidden sm:inline">
                                 {id ? "Actualizando..." : "Creando..."}
                               </span>
@@ -615,7 +642,7 @@ const NuevoPaquete = () => {
                             </>
                           ) : (
                             <>
-                              <FiCheckCircle className="w-4 h-4 sm:w-5 sm:h-5" />
+                              <FiCheckCircle className="h-4 w-4 sm:h-5 sm:w-5" />
                               <span className="hidden sm:inline">
                                 {id ? "Actualizar Paquete" : "Crear Paquete"}
                               </span>

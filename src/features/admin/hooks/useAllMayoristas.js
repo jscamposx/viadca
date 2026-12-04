@@ -12,11 +12,11 @@ export const useAllMayoristas = () => {
       try {
         setLoading(true);
         setError(null);
-        
-        console.log('📥 Cargando TODOS los mayoristas para filtros...');
-        
+
+        console.log("📥 Cargando TODOS los mayoristas para filtros...");
+
         const response = await api.mayoristas.getAllMayoristas();
-        
+
         // Normalizar respuesta
         let data = [];
         if (response?.data?.data && Array.isArray(response.data.data)) {
@@ -24,12 +24,12 @@ export const useAllMayoristas = () => {
         } else if (Array.isArray(response?.data)) {
           data = response.data;
         }
-        
-        console.log('✅ Mayoristas cargados para filtros:', data.length);
+
+        console.log("✅ Mayoristas cargados para filtros:", data.length);
         setMayoristas(data);
       } catch (err) {
-        console.error('❌ Error al cargar mayoristas para filtros:', err);
-        setError(err.message || 'Error al cargar mayoristas');
+        console.error("❌ Error al cargar mayoristas para filtros:", err);
+        setError(err.message || "Error al cargar mayoristas");
         setMayoristas([]);
       } finally {
         setLoading(false);

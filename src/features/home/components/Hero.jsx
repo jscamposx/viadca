@@ -17,7 +17,11 @@ const contentData = {
     label: "México",
     title: "Explora México con Viadca",
     desc: "Vuelos y hoteles en los destinos más queridos: playas, pueblos mágicos y escapadas urbanas.",
-    features: ["Paquetes con vuelo + hotel", "Traslados y seguros opcionales", "Pagos en meses con costo financiero"],
+    features: [
+      "Paquetes con vuelo + hotel",
+      "Traslados y seguros opcionales",
+      "Pagos en meses con costo financiero",
+    ],
     videoMp4: defaultVideo,
     videoWebm: heroVideo1,
   },
@@ -25,7 +29,11 @@ const contentData = {
     label: "Internacionales",
     title: "Aventura fuera de México",
     desc: "Circuitos y escapadas internacionales con operadores confiables y soporte en ruta.",
-    features: ["Guías y traslados incluidos", "Reprogramaciones con el equipo Viadca", "Contacto 24/7"],
+    features: [
+      "Guías y traslados incluidos",
+      "Reprogramaciones con el equipo Viadca",
+      "Contacto 24/7",
+    ],
     videoMp4: defaultVideo,
     videoWebm: heroVideo2,
   },
@@ -33,7 +41,11 @@ const contentData = {
     label: "Destacados",
     title: "Selección destacada por Viadca",
     desc: "Rutas favoritas de nuestra comunidad con tarifas negociadas y extras incluidos.",
-    features: ["Tarifas especiales", "Bloqueos anticipados", "Bonos y upgrades sujetos a disponibilidad"],
+    features: [
+      "Tarifas especiales",
+      "Bloqueos anticipados",
+      "Bonos y upgrades sujetos a disponibilidad",
+    ],
     videoMp4: defaultVideo,
     videoWebm: heroVideo3,
   },
@@ -41,7 +53,11 @@ const contentData = {
     label: "Todos",
     title: "Explora todos los paquetes",
     desc: "Consulta el catálogo completo y encuentra tu próximo viaje en minutos.",
-    features: ["Filtros por destino y fecha", "Opciones familiares y corporativas", "Asesoría de nuestro equipo"],
+    features: [
+      "Filtros por destino y fecha",
+      "Opciones familiares y corporativas",
+      "Asesoría de nuestro equipo",
+    ],
     videoMp4: defaultVideo,
     videoWebm: null,
   },
@@ -92,31 +108,31 @@ const Hero = () => {
             backgroundColor: "rgba(0,0,0,0.4)",
             duration: 1,
           },
-          ">-0.5"
+          ">-0.5",
         );
         tl.fromTo(
           textRef.current,
           { y: 50, opacity: 0 },
           { y: 0, opacity: 1, duration: 1 },
-          "<"
+          "<",
         );
         tl.to(textRef.current, { y: -50, opacity: 0, duration: 0.5 }, "+=0.2");
         tl.addLabel("splitMove");
         tl.to(
           leftContentRef.current,
           { width: "50%", opacity: 1, duration: 2 },
-          "splitMove"
+          "splitMove",
         );
         tl.fromTo(
           leftContentInnerRef.current,
           { y: 50, opacity: 0 },
           { y: 0, opacity: 1, duration: 1.5 },
-          "splitMove+=0.5"
+          "splitMove+=0.5",
         );
         tl.to(
           rightSideWrapperRef.current,
           { width: "50%", padding: "2rem", duration: 2 },
-          "splitMove"
+          "splitMove",
         );
         tl.to(
           videoInnerRef.current,
@@ -127,7 +143,7 @@ const Hero = () => {
             boxShadow: "0 25px 50px -12px rgba(0,0,0,0.25)",
             duration: 2,
           },
-          "splitMove"
+          "splitMove",
         );
         tl.to(overlayRef.current, { opacity: 0, duration: 1 }, "splitMove+=1");
       });
@@ -157,7 +173,7 @@ const Hero = () => {
         tl.to(
           rightSideWrapperRef.current,
           { padding: "0px", duration: 1 },
-          "<"
+          "<",
         );
         tl.to(
           overlayRef.current,
@@ -167,13 +183,13 @@ const Hero = () => {
             backgroundColor: "rgba(0,0,0,0.4)",
             duration: 1,
           },
-          ">-0.5"
+          ">-0.5",
         );
         tl.fromTo(
           textRef.current,
           { y: 30, opacity: 0 },
           { y: 0, opacity: 1, duration: 1 },
-          "<"
+          "<",
         );
         tl.to(textRef.current, { opacity: 0, duration: 0.5 }, "+=0.2");
 
@@ -182,50 +198,50 @@ const Hero = () => {
         tl.to(
           rightSideWrapperRef.current,
           { height: "35%", width: "100%", padding: "1rem", duration: 2 },
-          "mobileSplit"
+          "mobileSplit",
         );
         tl.to(
           videoInnerRef.current,
           { width: "100%", height: "100%", borderRadius: "20px", duration: 2 },
-          "mobileSplit"
+          "mobileSplit",
         );
         tl.to(
           leftContentRef.current,
           { height: "65%", width: "100%", opacity: 1, duration: 2 },
-          "mobileSplit"
+          "mobileSplit",
         );
         tl.fromTo(
           leftContentInnerRef.current,
           { y: 30, opacity: 0 },
           { y: 0, opacity: 1, duration: 1.5 },
-          "mobileSplit+=0.5"
+          "mobileSplit+=0.5",
         );
         tl.to(
           overlayRef.current,
           { opacity: 0, duration: 1 },
-          "mobileSplit+=1"
+          "mobileSplit+=1",
         );
       });
     },
-    { scope: containerRef }
+    { scope: containerRef },
   );
 
   const currentContent = contentData[activeTab];
 
   return (
-    <div className="bg-white w-full overflow-x-hidden pt-30">
-      <section className="flex flex-col items-center justify-center w-full max-w-375 mx-auto px-6 relative pt-4 pb-12 md:pt-10 md:pb-20">
-        <div className="w-full `max-w-177 flex justify-center mb-4 md:mb-0">
-          <span className="text-[15px] md:text-[28px] font-bold uppercase text-gray-900 tracking-wide md:-tracking-[0.14px] text-center block">
+    <div className="w-full overflow-x-hidden bg-white pt-30">
+      <section className="relative mx-auto flex w-full max-w-375 flex-col items-center justify-center px-6 pt-4 pb-12 md:pt-10 md:pb-20">
+        <div className="`max-w-177 mb-4 flex w-full justify-center md:mb-0">
+          <span className="block text-center text-[15px] font-bold tracking-wide text-gray-900 uppercase md:text-[28px] md:-tracking-[0.14px]">
             Agencia de viajes
           </span>
         </div>
-        <div className="w-full max-w-307.5mt-2 md:mt-4 mb-8 md:mb-12">
-          <h1 className="text-[42px] leading-[1.05] md:text-[90px] md:leading-none font-serif text-center text-gray-900 font-medium tracking-tight md:-tracking-[2.7px]">
+        <div className="max-w-307.5mt-2 mb-8 w-full md:mt-4 md:mb-12">
+          <h1 className="text-center font-serif text-[42px] leading-[1.05] font-medium tracking-tight text-gray-900 md:text-[90px] md:leading-none md:-tracking-[2.7px]">
             Vive experiencias únicas <br /> y viaja tranquilo con Viadca
           </h1>
         </div>
-        <div className="flex flex-row flex-wrap items-center gap-2 justify-center px-2 sm:px-0 w-full max-w-full">
+        <div className="flex w-full max-w-full flex-row flex-wrap items-center justify-center gap-2 px-2 sm:px-0">
           <button
             type="button"
             onClick={() =>
@@ -233,7 +249,7 @@ const Hero = () => {
                 "Hola, quiero cotizar mi viaje con Viadca. ¿Me ayudas con opciones?",
               )
             }
-            className="group inline-flex items-center justify-center min-h-[46px] sm:min-h-[48px] px-4 py-2 sm:px-5 sm:py-2.5 md:px-6 md:py-3 rounded-full border-2 border-black bg-white text-black font-semibold text-xs sm:text-sm md:text-base leading-tight cursor-pointer transition-colors duration-200 hover:bg-gray-50 whitespace-nowrap"
+            className="group inline-flex min-h-[46px] cursor-pointer items-center justify-center rounded-full border-2 border-black bg-white px-4 py-2 text-xs leading-tight font-semibold whitespace-nowrap text-black transition-colors duration-200 hover:bg-gray-50 sm:min-h-[48px] sm:px-5 sm:py-2.5 sm:text-sm md:px-6 md:py-3 md:text-base"
           >
             <span className="block transition-transform duration-300 group-hover:scale-[0.952]">
               Consultar en WhatsApp
@@ -242,7 +258,7 @@ const Hero = () => {
           <a
             href={getPhoneHref()}
             onClick={onPhoneClick}
-            className="group inline-flex items-center justify-center min-h-[46px] sm:min-h-[48px] px-4 py-2 sm:px-5 sm:py-2.5 md:px-6 md:py-3 rounded-full border-2 border-black bg-black text-white font-semibold text-xs sm:text-sm md:text-base leading-tight cursor-pointer transition-colors duration-200 hover:bg-gray-800 whitespace-nowrap"
+            className="group inline-flex min-h-[46px] cursor-pointer items-center justify-center rounded-full border-2 border-black bg-black px-4 py-2 text-xs leading-tight font-semibold whitespace-nowrap text-white transition-colors duration-200 hover:bg-gray-800 sm:min-h-[48px] sm:px-5 sm:py-2.5 sm:text-sm md:px-6 md:py-3 md:text-base"
           >
             <span className="block transition-transform duration-300 group-hover:scale-[0.952]">
               Llamar ahora
@@ -253,56 +269,55 @@ const Hero = () => {
 
       <div
         ref={containerRef}
-        className="w-full h-screen flex flex-col lg:flex-row items-stretch overflow-hidden relative bg-white"
+        className="relative flex h-screen w-full flex-col items-stretch overflow-hidden bg-white lg:flex-row"
       >
         <div
           ref={leftContentRef}
-          className="bg-white z-30 flex flex-col justify-start lg:justify-center relative border-r border-gray-100 order-2 lg:order-1 overflow-hidden"
+          className="relative z-30 order-2 flex flex-col justify-start overflow-hidden border-r border-gray-100 bg-white lg:order-1 lg:justify-center"
         >
           <div
             ref={leftContentInnerRef}
-            className="w-full max-w-xl mx-auto px-6 lg:px-12 flex flex-col justify-start lg:justify-center h-full py-8 lg:py-0"
+            className="mx-auto flex h-full w-full max-w-xl flex-col justify-start px-6 py-8 lg:justify-center lg:px-12 lg:py-0"
           >
             {/* TABS */}
-            <div className="flex overflow-x-auto pb-3 lg:pb-0 lg:flex-wrap gap-2 mb-4 lg:mb-8 no-scrollbar mask-gradient -mx-2 px-2 items-center min-h-[56px]">
+            <div className="no-scrollbar mask-gradient -mx-2 mb-4 flex min-h-[56px] items-center gap-2 overflow-x-auto px-2 pb-3 lg:mb-8 lg:flex-wrap lg:pb-0">
               {Object.keys(contentData).map((key) => (
                 <button
                   key={key}
                   onClick={() => setActiveTab(key)}
-                    className={`inline-flex items-center justify-center h-10 px-3 sm:px-4 rounded-full border text-[11px] sm:text-sm font-semibold leading-none transition-all duration-200 cursor-pointer hover:shadow-md whitespace-nowrap
-                                ${
-                                  activeTab === key
-                                    ? "bg-black text-white border-black"
-                                    : "bg-white text-gray-700 border-gray-200 hover:border-gray-400"
-                                }`}
+                  className={`inline-flex h-10 cursor-pointer items-center justify-center rounded-full border px-3 text-[11px] leading-none font-semibold whitespace-nowrap transition-all duration-200 hover:shadow-md sm:px-4 sm:text-sm ${
+                    activeTab === key
+                      ? "border-black bg-black text-white"
+                      : "border-gray-200 bg-white text-gray-700 hover:border-gray-400"
+                  }`}
                 >
                   {contentData[key].label}
                 </button>
               ))}
             </div>
 
-            <div className="w-full h-px bg-gray-200 mb-4 lg:mb-8 hidden lg:block"></div>
+            <div className="mb-4 hidden h-px w-full bg-gray-200 lg:mb-8 lg:block"></div>
 
             <div className="space-y-4 lg:space-y-6">
-              <h2 className="text-3xl lg:text-5xl font-bold text-gray-900 font-serif leading-tight">
+              <h2 className="font-serif text-3xl leading-tight font-bold text-gray-900 lg:text-5xl">
                 {currentContent.title}
               </h2>
-              <p className="text-base lg:text-lg text-gray-600 leading-relaxed">
+              <p className="text-base leading-relaxed text-gray-600 lg:text-lg">
                 {currentContent.desc}
               </p>
 
               <div>
-                <p className="text-sm font-bold text-gray-900 uppercase tracking-wide pt-2 mb-2">
+                <p className="mb-2 pt-2 text-sm font-bold tracking-wide text-gray-900 uppercase">
                   Te ayudamos con:
                 </p>
                 <ul className="space-y-2">
                   {currentContent.features.map((item, index) => (
                     <li
                       key={index}
-                      className="flex items-start text-base text-gray-700 font-medium"
+                      className="flex items-start text-base font-medium text-gray-700"
                     >
-                      <div className="mt-1 mr-3 p-0.5 bg-black rounded-full shrink-0">
-                        <Check className="w-3 h-3 text-white" />
+                      <div className="mt-1 mr-3 shrink-0 rounded-full bg-black p-0.5">
+                        <Check className="h-3 w-3 text-white" />
                       </div>
                       {item}
                     </li>
@@ -313,10 +328,10 @@ const Hero = () => {
               <div className="pt-2">
                 <a
                   href="/paquetes"
-                  className="inline-flex items-center text-base lg:text-lg font-bold text-black hover:underline group transition-all"
+                  className="group inline-flex items-center text-base font-bold text-black transition-all hover:underline lg:text-lg"
                 >
                   Ver paquetes
-                  <ArrowUpRight className="ml-2 w-4 h-4 lg:w-5 lg:h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+                  <ArrowUpRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 lg:h-5 lg:w-5" />
                 </a>
               </div>
             </div>
@@ -325,11 +340,11 @@ const Hero = () => {
 
         <div
           ref={rightSideWrapperRef}
-          className="grow h-full flex items-center justify-center relative z-20 order-1 lg:order-2 p-4 lg:p-0"
+          className="relative z-20 order-1 flex h-full grow items-center justify-center p-4 lg:order-2 lg:p-0"
         >
           <div
             ref={videoInnerRef}
-            className="relative overflow-hidden shadow-2xl bg-black w-full h-full lg:w-[85%] lg:h-[80vh] rounded-3xl"
+            className="relative h-full w-full overflow-hidden rounded-3xl bg-black shadow-2xl lg:h-[80vh] lg:w-[85%]"
           >
             <video
               key={activeTab}
@@ -337,7 +352,7 @@ const Hero = () => {
               muted
               loop
               playsInline
-              className="w-full h-full object-cover absolute inset-0 z-0 transition-opacity duration-500"
+              className="absolute inset-0 z-0 h-full w-full object-cover transition-opacity duration-500"
             >
               {currentContent.videoWebm ? (
                 <source src={currentContent.videoWebm} type="video/webm" />
@@ -349,15 +364,15 @@ const Hero = () => {
 
             <div
               ref={overlayRef}
-              className="absolute inset-0 z-10 pointer-events-none opacity-0"
+              className="pointer-events-none absolute inset-0 z-10 opacity-0"
               style={{ backdropFilter: "blur(0px)" }}
             ></div>
 
             <div
               ref={textRef}
-              className="absolute inset-0 z-20 flex flex-col items-center justify-center p-4 text-center pointer-events-none opacity-0"
+              className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center p-4 text-center opacity-0"
             >
-              <h2 className="text-white text-3xl lg:text-6xl font-bold leading-tight drop-shadow-lg font-serif">
+              <h2 className="font-serif text-3xl leading-tight font-bold text-white drop-shadow-lg lg:text-6xl">
                 Planea tu siguiente viaje <br /> con Viadca.
               </h2>
             </div>

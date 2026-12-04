@@ -2,10 +2,10 @@ import React, { useState, useEffect } from "react";
 import { FiUsers, FiSearch, FiX, FiCheck, FiAlertCircle } from "react-icons/fi";
 import api from "../../../api";
 
-const UsuariosAutorizadosSelector = ({ 
-  usuariosAutorizadosIds = [], 
+const UsuariosAutorizadosSelector = ({
+  usuariosAutorizadosIds = [],
   onUsuariosChange,
-  esPublico = true 
+  esPublico = true,
 }) => {
   const [usuarios, setUsuarios] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -19,8 +19,11 @@ const UsuariosAutorizadosSelector = ({
         setError(null);
         const response = await api.users.getAllUsers({ page: 1, limit: 1000 });
         // Filtrar solo usuarios no-admin para la lista
-        const usuariosNoAdmin = (response?.usuarios || response?.data || [])
-          .filter(u => u.rol !== 'admin');
+        const usuariosNoAdmin = (
+          response?.usuarios ||
+          response?.data ||
+          []
+        ).filter((u) => u.rol !== "admin");
         setUsuarios(usuariosNoAdmin);
       } catch (err) {
         console.error("Error cargando usuarios:", err);
@@ -29,21 +32,21 @@ const UsuariosAutorizadosSelector = ({
         setLoading(false);
       }
     }
-    
+
     fetchUsuarios();
   }, []);
 
   const handleToggleUsuario = (usuarioId) => {
     const isSelected = usuariosAutorizadosIds.includes(usuarioId);
     const newIds = isSelected
-      ? usuariosAutorizadosIds.filter(id => id !== usuarioId)
+      ? usuariosAutorizadosIds.filter((id) => id !== usuarioId)
       : [...usuariosAutorizadosIds, usuarioId];
-    
+
     onUsuariosChange(newIds);
   };
 
   const handleSelectAll = () => {
-    const allIds = filteredUsuarios.map(u => u.id);
+    const allIds = filteredUsuarios.map((u) => u.id);
     onUsuariosChange(allIds);
   };
 
@@ -51,13 +54,13 @@ const UsuariosAutorizadosSelector = ({
     onUsuariosChange([]);
   };
 
-  const filteredUsuarios = usuarios.filter(usuario => {
+  const filteredUsuarios = usuarios.filter((usuario) => {
     if (!searchTerm) return true;
     const search = searchTerm.toLowerCase();
     return (
-      (usuario.nombre_completo?.toLowerCase().includes(search)) ||
-      (usuario.usuario?.toLowerCase().includes(search)) ||
-      (usuario.correo?.toLowerCase().includes(search))
+      usuario.nombre_completo?.toLowerCase().includes(search) ||
+      usuario.usuario?.toLowerCase().includes(search) ||
+      usuario.correo?.toLowerCase().includes(search)
     );
   });
 
@@ -67,9 +70,9 @@ const UsuariosAutorizadosSelector = ({
 
   if (loading) {
     return (
-      <div className="bg-gradient-to-br from-slate-50 to-white rounded-xl sm:rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm">
+      <div className="rounded-xl border border-slate-200 bg-gradient-to-br from-slate-50 to-white p-4 shadow-sm sm:rounded-2xl sm:p-6">
         <div className="flex items-center justify-center py-8">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-purple-600"></div>
+          <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-purple-600"></div>
           <span className="ml-3 text-slate-600">Cargando usuarios...</span>
         </div>
       </div>
@@ -78,9 +81,9 @@ const UsuariosAutorizadosSelector = ({
 
   if (error) {
     return (
-      <div className="bg-gradient-to-br from-slate-50 to-white rounded-xl sm:rounded-2xl border border-red-200 p-4 sm:p-6 shadow-sm">
+      <div className="rounded-xl border border-red-200 bg-gradient-to-br from-slate-50 to-white p-4 shadow-sm sm:rounded-2xl sm:p-6">
         <div className="flex items-center gap-3 text-red-600">
-          <FiAlertCircle className="w-5 h-5 flex-shrink-0" />
+          <FiAlertCircle className="h-5 w-5 flex-shrink-0" />
           <p className="text-sm">{error}</p>
         </div>
       </div>
@@ -88,33 +91,35 @@ const UsuariosAutorizadosSelector = ({
   }
 
   return (
-    <div className="bg-gradient-to-br from-slate-50 to-white rounded-xl sm:rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm">
-      <h4 className="text-base sm:text-lg font-semibold text-slate-900 mb-4 sm:mb-6 flex items-center gap-2 sm:gap-3">
-        <div className="p-1.5 sm:p-2 bg-purple-100 rounded-lg">
-          <FiUsers className="w-4 h-4 sm:w-5 sm:h-5 text-purple-600" />
+    <div className="rounded-xl border border-slate-200 bg-gradient-to-br from-slate-50 to-white p-4 shadow-sm sm:rounded-2xl sm:p-6">
+      <h4 className="mb-4 flex items-center gap-2 text-base font-semibold text-slate-900 sm:mb-6 sm:gap-3 sm:text-lg">
+        <div className="rounded-lg bg-purple-100 p-1.5 sm:p-2">
+          <FiUsers className="h-4 w-4 text-purple-600 sm:h-5 sm:w-5" />
         </div>
         <span className="flex-1">Usuarios Autorizados</span>
-        <span className="text-xs font-normal text-slate-500 bg-slate-100 px-3 py-1 rounded-full">
+        <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-normal text-slate-500">
           Paso 3
         </span>
         {usuariosAutorizadosIds.length > 0 && (
-          <span className="text-sm font-normal bg-purple-100 text-purple-700 px-3 py-1 rounded-full">
-            {usuariosAutorizadosIds.length} seleccionado{usuariosAutorizadosIds.length !== 1 ? 's' : ''}
+          <span className="rounded-full bg-purple-100 px-3 py-1 text-sm font-normal text-purple-700">
+            {usuariosAutorizadosIds.length} seleccionado
+            {usuariosAutorizadosIds.length !== 1 ? "s" : ""}
           </span>
         )}
       </h4>
 
       {/* Banner de información */}
-      <div className="mb-4 p-3 sm:p-4 bg-blue-50 border border-blue-200 rounded-lg sm:rounded-xl">
+      <div className="mb-4 rounded-lg border border-blue-200 bg-blue-50 p-3 sm:rounded-xl sm:p-4">
         <div className="flex gap-3">
-          <FiUsers className="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" />
+          <FiUsers className="mt-0.5 h-5 w-5 flex-shrink-0 text-blue-600" />
           <div>
-            <p className="text-sm font-semibold text-blue-900 mb-1">
+            <p className="mb-1 text-sm font-semibold text-blue-900">
               Selecciona los Usuarios con Acceso
             </p>
-            <p className="text-xs sm:text-sm text-blue-700">
-              Solo los usuarios seleccionados podrán ver este paquete privado en la sección "Mis Paquetes". 
-              Los administradores siempre tienen acceso completo.
+            <p className="text-xs text-blue-700 sm:text-sm">
+              Solo los usuarios seleccionados podrán ver este paquete privado en
+              la sección "Mis Paquetes". Los administradores siempre tienen
+              acceso completo.
             </p>
           </div>
         </div>
@@ -123,65 +128,67 @@ const UsuariosAutorizadosSelector = ({
       {/* Barra de búsqueda */}
       <div className="mb-4">
         <div className="relative">
-          <FiSearch className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-5 h-5" />
+          <FiSearch className="absolute top-1/2 left-3 h-5 w-5 -translate-y-1/2 transform text-slate-400" />
           <input
             type="text"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Buscar por nombre, usuario o correo..."
-            className="w-full pl-10 pr-10 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all duration-200 bg-white text-sm"
+            className="w-full rounded-lg border border-slate-300 bg-white py-3 pr-10 pl-10 text-sm transition-all duration-200 focus:border-transparent focus:ring-2 focus:ring-purple-500"
           />
           {searchTerm && (
             <button
               onClick={() => setSearchTerm("")}
-              className="absolute right-3 top-1/2 transform -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors"
+              className="absolute top-1/2 right-3 -translate-y-1/2 transform text-slate-400 transition-colors hover:text-slate-600"
             >
-              <FiX className="w-5 h-5" />
+              <FiX className="h-5 w-5" />
             </button>
           )}
         </div>
       </div>
 
       {/* Botones de selección masiva */}
-      <div className="flex gap-2 mb-4">
+      <div className="mb-4 flex gap-2">
         <button
           type="button"
           onClick={handleSelectAll}
-          className="flex-1 px-3 py-2 text-sm bg-purple-100 text-purple-700 rounded-lg hover:bg-purple-200 transition-colors duration-200 font-medium"
+          className="flex-1 rounded-lg bg-purple-100 px-3 py-2 text-sm font-medium text-purple-700 transition-colors duration-200 hover:bg-purple-200"
         >
           Seleccionar todos
         </button>
         <button
           type="button"
           onClick={handleDeselectAll}
-          className="flex-1 px-3 py-2 text-sm bg-slate-100 text-slate-700 rounded-lg hover:bg-slate-200 transition-colors duration-200 font-medium"
+          className="flex-1 rounded-lg bg-slate-100 px-3 py-2 text-sm font-medium text-slate-700 transition-colors duration-200 hover:bg-slate-200"
         >
           Limpiar selección
         </button>
       </div>
 
       {/* Lista de usuarios */}
-      <div className="bg-white rounded-lg border border-slate-200 max-h-80 overflow-y-auto">
+      <div className="max-h-80 overflow-y-auto rounded-lg border border-slate-200 bg-white">
         {filteredUsuarios.length === 0 ? (
           <div className="p-8 text-center text-slate-500">
-            <FiUsers className="w-12 h-12 mx-auto mb-3 text-slate-300" />
+            <FiUsers className="mx-auto mb-3 h-12 w-12 text-slate-300" />
             <p className="text-sm">
-              {searchTerm ? "No se encontraron usuarios" : "No hay usuarios disponibles"}
+              {searchTerm
+                ? "No se encontraron usuarios"
+                : "No hay usuarios disponibles"}
             </p>
           </div>
         ) : (
           <div className="divide-y divide-slate-100">
             {filteredUsuarios.map((usuario) => {
               const isSelected = usuariosAutorizadosIds.includes(usuario.id);
-              
+
               return (
                 <label
                   key={usuario.id}
-                  className={`flex items-center gap-3 p-3 cursor-pointer hover:bg-slate-50 transition-colors duration-150 ${
+                  className={`flex cursor-pointer items-center gap-3 p-3 transition-colors duration-150 hover:bg-slate-50 ${
                     isSelected ? "bg-purple-50 hover:bg-purple-100" : ""
                   }`}
                 >
-                  <div className="relative flex items-center justify-center flex-shrink-0">
+                  <div className="relative flex flex-shrink-0 items-center justify-center">
                     <input
                       type="checkbox"
                       checked={isSelected}
@@ -189,27 +196,29 @@ const UsuariosAutorizadosSelector = ({
                       className="sr-only"
                     />
                     <div
-                      className={`w-5 h-5 rounded border-2 flex items-center justify-center transition-all duration-200 ${
+                      className={`flex h-5 w-5 items-center justify-center rounded border-2 transition-all duration-200 ${
                         isSelected
-                          ? "bg-purple-600 border-purple-600"
+                          ? "border-purple-600 bg-purple-600"
                           : "border-slate-300 bg-white"
                       }`}
                     >
-                      {isSelected && <FiCheck className="w-3 h-3 text-white" />}
+                      {isSelected && <FiCheck className="h-3 w-3 text-white" />}
                     </div>
                   </div>
 
-                  <div className="flex-1 min-w-0">
-                    <p className="text-sm font-medium text-slate-900 truncate">
-                      {usuario.nombre_completo || usuario.usuario || "Sin nombre"}
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-medium text-slate-900">
+                      {usuario.nombre_completo ||
+                        usuario.usuario ||
+                        "Sin nombre"}
                     </p>
-                    <p className="text-xs text-slate-500 truncate">
+                    <p className="truncate text-xs text-slate-500">
                       {usuario.correo}
                     </p>
                   </div>
 
-                  {usuario.rol && usuario.rol !== 'usuario' && (
-                    <span className="text-xs px-2 py-1 rounded-full bg-blue-100 text-blue-700 font-medium">
+                  {usuario.rol && usuario.rol !== "usuario" && (
+                    <span className="rounded-full bg-blue-100 px-2 py-1 text-xs font-medium text-blue-700">
                       {usuario.rol}
                     </span>
                   )}
@@ -222,12 +231,12 @@ const UsuariosAutorizadosSelector = ({
 
       {/* Información adicional */}
       {usuariosAutorizadosIds.length === 0 && !esPublico && (
-        <div className="mt-4 p-3 bg-amber-50 border border-amber-200 rounded-lg">
-          <p className="text-xs text-amber-800 flex items-start gap-2">
-            <FiAlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5" />
+        <div className="mt-4 rounded-lg border border-amber-200 bg-amber-50 p-3">
+          <p className="flex items-start gap-2 text-xs text-amber-800">
+            <FiAlertCircle className="mt-0.5 h-4 w-4 flex-shrink-0" />
             <span>
-              <strong>Atención:</strong> No has seleccionado ningún usuario autorizado. 
-              El paquete solo será visible para administradores.
+              <strong>Atención:</strong> No has seleccionado ningún usuario
+              autorizado. El paquete solo será visible para administradores.
             </span>
           </p>
         </div>

@@ -27,7 +27,10 @@ const PapeleraPage = () => {
   // UI state
   const [searchTerm, setSearchTerm] = useState("");
   const [typeFilter, setTypeFilter] = useState("todos");
-  const [sortConfig, setSortConfig] = useState({ key: "eliminadoEn", direction: "desc" });
+  const [sortConfig, setSortConfig] = useState({
+    key: "eliminadoEn",
+    direction: "desc",
+  });
   const [currentPage, setCurrentPage] = useState(1);
   const [confirmDialog, setConfirmDialog] = useState({
     isOpen: false,
@@ -45,7 +48,8 @@ const PapeleraPage = () => {
 
   const filteredItems = useMemo(() => {
     let items = allItems;
-    if (typeFilter !== "todos") items = items.filter((i) => i.type === typeFilter.slice(0, -1)); // 'paquetes' -> 'paquete'
+    if (typeFilter !== "todos")
+      items = items.filter((i) => i.type === typeFilter.slice(0, -1)); // 'paquetes' -> 'paquete'
     if (searchTerm.trim()) {
       const t = searchTerm.toLowerCase();
       items = items.filter((i) => i.name?.toLowerCase().includes(t));
@@ -86,7 +90,8 @@ const PapeleraPage = () => {
       itemType: item?.type ?? "",
     });
   };
-  const closeConfirmDialog = () => setConfirmDialog((d) => ({ ...d, isOpen: false }));
+  const closeConfirmDialog = () =>
+    setConfirmDialog((d) => ({ ...d, isOpen: false }));
 
   const handleRestore = async (item) => {
     await notify.operation(
@@ -171,48 +176,55 @@ const PapeleraPage = () => {
 
   return (
     <div className="min-h-screen bg-gray-50 p-2 sm:p-4 lg:p-6">
-      <div className="max-w-7xl mx-auto">
+      <div className="mx-auto max-w-7xl">
         <AdminHeaderCard
           title="Papelera de Reciclaje"
-            loading={isLoading}
-          description={!isLoading && "Restaura o elimina permanentemente elementos"}
+          loading={isLoading}
+          description={
+            !isLoading && "Restaura o elimina permanentemente elementos"
+          }
           persistentGlass
-          actions={(
+          actions={
             <>
               <button
                 onClick={() => loadDeletedData(true)}
                 disabled={isLoading}
-                className={`group relative flex items-center justify-center gap-2 font-semibold py-3 px-4 rounded-xl transition-all text-sm sm:text-base whitespace-nowrap ${isLoading ? "bg-gray-100 text-gray-400 border border-gray-200" : "bg-white/70 hover:bg-white/90 text-gray-700 border border-white/60 shadow-sm hover:shadow"}`}
+                className={`group relative flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold whitespace-nowrap transition-all sm:text-base ${isLoading ? "border border-gray-200 bg-gray-100 text-gray-400" : "border border-white/60 bg-white/70 text-gray-700 shadow-sm hover:bg-white/90 hover:shadow"}`}
               >
-                <FiRefreshCw className={`w-4 h-4 sm:w-5 sm:h-5 ${isLoading ? "animate-spin" : "group-hover:rotate-180 transition-transform duration-700"}`} />
+                <FiRefreshCw
+                  className={`h-4 w-4 sm:h-5 sm:w-5 ${isLoading ? "animate-spin" : "transition-transform duration-700 group-hover:rotate-180"}`}
+                />
                 <span>Actualizar</span>
               </button>
               {!safeStats.isEmpty && (
                 <button
                   onClick={() => openConfirmDialog("emptyTrash")}
-                  className="group relative flex items-center justify-center gap-2 bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700 text-white font-semibold py-3 px-5 rounded-xl shadow-md transition-all duration-300 ease-in-out transform hover:-translate-y-0.5 hover:shadow-lg text-sm sm:text-base whitespace-nowrap"
+                  className="group relative flex transform items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 to-red-600 px-5 py-3 text-sm font-semibold whitespace-nowrap text-white shadow-md transition-all duration-300 ease-in-out hover:-translate-y-0.5 hover:from-orange-600 hover:to-red-700 hover:shadow-lg sm:text-base"
                 >
-                  <FiTrash2 className="w-4 h-4 sm:w-5 sm:h-5" />
+                  <FiTrash2 className="h-4 w-4 sm:h-5 sm:w-5" />
                   <span>Vaciar papelera</span>
                 </button>
               )}
             </>
-          )}
+          }
         />
 
         {/* Controles básicos */}
         {(!safeStats.isEmpty || isLoading) && (
-          <div className="bg-white/80 backdrop-blur-sm border border-white/60 rounded-xl sm:rounded-2xl shadow-lg p-4 mb-6">
+          <div className="mb-6 rounded-xl border border-white/60 bg-white/80 p-4 shadow-lg backdrop-blur-sm sm:rounded-2xl">
             <div className="flex flex-col gap-4">
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4">
                   <FiSearch className="text-purple-400" />
                 </div>
                 <input
                   placeholder="Buscar por nombre..."
-                  className="w-full pl-10 pr-4 py-3 rounded-xl border border-purple-200 focus:ring-2 focus:ring-purple-500 focus:border-purple-500 text-sm bg-purple-50/50 font-medium"
+                  className="w-full rounded-xl border border-purple-200 bg-purple-50/50 py-3 pr-4 pl-10 text-sm font-medium focus:border-purple-500 focus:ring-2 focus:ring-purple-500"
                   value={searchTerm}
-                  onChange={(e) => { setSearchTerm(e.target.value); setCurrentPage(1); }}
+                  onChange={(e) => {
+                    setSearchTerm(e.target.value);
+                    setCurrentPage(1);
+                  }}
                   disabled={isLoading}
                 />
               </div>
@@ -225,24 +237,37 @@ const PapeleraPage = () => {
                 ].map((btn) => (
                   <button
                     key={btn.key}
-                    onClick={() => { setTypeFilter(btn.key); setCurrentPage(1); }}
-                    className={`px-3 py-2 rounded-lg text-xs font-medium transition ${typeFilter === btn.key ? "bg-gradient-to-r from-purple-500 to-indigo-600 text-white shadow" : "bg-white border border-gray-200 text-gray-600 hover:bg-gray-50"}`}
+                    onClick={() => {
+                      setTypeFilter(btn.key);
+                      setCurrentPage(1);
+                    }}
+                    className={`rounded-lg px-3 py-2 text-xs font-medium transition ${typeFilter === btn.key ? "bg-gradient-to-r from-purple-500 to-indigo-600 text-white shadow" : "border border-gray-200 bg-white text-gray-600 hover:bg-gray-50"}`}
                   >
                     {btn.label}
                   </button>
                 ))}
-                <div className="flex gap-2 ml-auto">
+                <div className="ml-auto flex gap-2">
                   <button
                     onClick={() => toggleSort("eliminadoEn")}
-                    className={`px-3 py-2 rounded-lg text-xs font-medium border ${sortConfig.key === "eliminadoEn" ? "bg-purple-600 text-white border-purple-600" : "bg-white text-gray-600 border-gray-200 hover:bg-gray-50"}`}
+                    className={`rounded-lg border px-3 py-2 text-xs font-medium ${sortConfig.key === "eliminadoEn" ? "border-purple-600 bg-purple-600 text-white" : "border-gray-200 bg-white text-gray-600 hover:bg-gray-50"}`}
                   >
-                    Fecha {sortConfig.key === "eliminadoEn" ? (sortConfig.direction === "asc" ? "↑" : "↓") : ""}
+                    Fecha{" "}
+                    {sortConfig.key === "eliminadoEn"
+                      ? sortConfig.direction === "asc"
+                        ? "↑"
+                        : "↓"
+                      : ""}
                   </button>
                   <button
                     onClick={() => toggleSort("name")}
-                    className={`px-3 py-2 rounded-lg text-xs font-medium border ${sortConfig.key === "name" ? "bg-purple-600 text-white border-purple-600" : "bg-white text-gray-600 border-gray-200 hover:bg-gray-50"}`}
+                    className={`rounded-lg border px-3 py-2 text-xs font-medium ${sortConfig.key === "name" ? "border-purple-600 bg-purple-600 text-white" : "border-gray-200 bg-white text-gray-600 hover:bg-gray-50"}`}
                   >
-                    Nombre {sortConfig.key === "name" ? (sortConfig.direction === "asc" ? "↑" : "↓") : ""}
+                    Nombre{" "}
+                    {sortConfig.key === "name"
+                      ? sortConfig.direction === "asc"
+                        ? "↑"
+                        : "↓"
+                      : ""}
                   </button>
                 </div>
               </div>
@@ -252,22 +277,32 @@ const PapeleraPage = () => {
 
         {/* Lista / Estados */}
         {isLoading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
             {Array.from({ length: ITEMS_PER_PAGE }).map((_, i) => (
-              <div key={i} className="rounded-2xl border border-gray-200 bg-white shadow-sm p-4 sm:p-5 animate-pulse min-h-[220px]" />
+              <div
+                key={i}
+                className="min-h-[220px] animate-pulse rounded-2xl border border-gray-200 bg-white p-4 shadow-sm sm:p-5"
+              />
             ))}
           </div>
         ) : totalItems === 0 ? (
-          <div className="bg-gradient-to-br from-white via-gray-50 to-white rounded-2xl shadow-xl p-8 text-center border border-gray-200">
-            <div className="max-w-md mx-auto">
-              <div className="relative inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-br from-blue-100 to-indigo-100 text-blue-500 mb-5">
-                <FiTrash2 className="w-10 h-10" />
-                <div className="absolute inset-0 rounded-full bg-gradient-to-br from-blue-500/20 to-indigo-500/20 animate-ping" />
+          <div className="rounded-2xl border border-gray-200 bg-gradient-to-br from-white via-gray-50 to-white p-8 text-center shadow-xl">
+            <div className="mx-auto max-w-md">
+              <div className="relative mb-5 inline-flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-blue-100 to-indigo-100 text-blue-500">
+                <FiTrash2 className="h-10 w-10" />
+                <div className="absolute inset-0 animate-ping rounded-full bg-gradient-to-br from-blue-500/20 to-indigo-500/20" />
               </div>
-              <h3 className="text-2xl font-bold mb-3 text-indigo-700">¡Papelera vacía!</h3>
-              <p className="text-gray-600 mb-6 text-sm sm:text-base">No hay elementos en la papelera.</p>
-              <Link to="/admin" className="inline-flex items-center gap-2 bg-gradient-to-r from-blue-600 to-indigo-700 hover:from-blue-700 hover:to-indigo-800 text-white font-semibold py-3 px-6 rounded-xl shadow-lg transition-transform hover:-translate-y-0.5">
-                <FiHome className="w-4 h-4" /> Dashboard
+              <h3 className="mb-3 text-2xl font-bold text-indigo-700">
+                ¡Papelera vacía!
+              </h3>
+              <p className="mb-6 text-sm text-gray-600 sm:text-base">
+                No hay elementos en la papelera.
+              </p>
+              <Link
+                to="/admin"
+                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-700 px-6 py-3 font-semibold text-white shadow-lg transition-transform hover:-translate-y-0.5 hover:from-blue-700 hover:to-indigo-800"
+              >
+                <FiHome className="h-4 w-4" /> Dashboard
               </Link>
             </div>
           </div>
@@ -275,14 +310,17 @@ const PapeleraPage = () => {
           <>
             <Suspense
               fallback={
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
                   {Array.from({ length: ITEMS_PER_PAGE }).map((_, i) => (
-                    <div key={i} className="rounded-2xl border border-gray-200 bg-white shadow-sm p-4 sm:p-5 animate-pulse min-h-[220px]" />
+                    <div
+                      key={i}
+                      className="min-h-[220px] animate-pulse rounded-2xl border border-gray-200 bg-white p-4 shadow-sm sm:p-5"
+                    />
                   ))}
                 </div>
               }
             >
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
                 {currentItems.map((item) => (
                   <PapeleraItemCard
                     key={`${item.type}-${item.id}`}
@@ -328,7 +366,11 @@ const PapeleraPage = () => {
                   ? `¿Vaciar la papelera? Se eliminarán ${safeStats.total} elementos definitivamente.`
                   : `¿Eliminar permanentemente ${confirmDialog.itemType} "${confirmDialog.itemName}"? Esta acción no se puede deshacer.`
             }
-            itemName={confirmDialog.type === "emptyTrash" ? "Papelera completa" : confirmDialog.itemName}
+            itemName={
+              confirmDialog.type === "emptyTrash"
+                ? "Papelera completa"
+                : confirmDialog.itemName
+            }
             confirmText={
               confirmDialog.type === "restore"
                 ? "Restaurar"

@@ -193,30 +193,30 @@ const RegisterPage = () => {
 
   return (
     <PageTransition animationType="zoom">
-      <div className="min-h-screen flex flex-col md:flex-row bg-gradient-to-br from-gray-50 to-gray-100 overflow-hidden">
+      <div className="flex min-h-screen flex-col overflow-hidden bg-gradient-to-br from-gray-50 to-gray-100 md:flex-row">
         {/* Panel izquierdo */}
-        <div className="hidden md:flex md:w-1/2 min-h-screen relative bg-gradient-to-br from-indigo-600 to-purple-700 overflow-hidden">
+        <div className="relative hidden min-h-screen overflow-hidden bg-gradient-to-br from-indigo-600 to-purple-700 md:flex md:w-1/2">
           <div className="absolute inset-0">
-            <div className="absolute top-0 right-0 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl"></div>
-            <div className="absolute bottom-20 left-20 w-80 h-80 bg-indigo-500/20 rounded-full blur-3xl"></div>
-            <div className="absolute top-1/3 left-1/4 w-64 h-64 bg-white/10 rounded-full blur-2xl"></div>
+            <div className="absolute top-0 right-0 h-96 w-96 rounded-full bg-purple-500/10 blur-3xl"></div>
+            <div className="absolute bottom-20 left-20 h-80 w-80 rounded-full bg-indigo-500/20 blur-3xl"></div>
+            <div className="absolute top-1/3 left-1/4 h-64 w-64 rounded-full bg-white/10 blur-2xl"></div>
 
             <div className="absolute inset-0 opacity-20">
-              <div className="absolute top-10 left-10 w-16 h-16 rounded-lg border-2 border-white rotate-45"></div>
-              <div className="absolute top-40 right-20 w-24 h-24 rounded-lg border-2 border-white rotate-12"></div>
-              <div className="absolute bottom-20 left-1/3 w-20 h-20 rounded-lg border-2 border-white rotate-30"></div>
+              <div className="absolute top-10 left-10 h-16 w-16 rotate-45 rounded-lg border-2 border-white"></div>
+              <div className="absolute top-40 right-20 h-24 w-24 rotate-12 rounded-lg border-2 border-white"></div>
+              <div className="absolute bottom-20 left-1/3 h-20 w-20 rotate-30 rounded-lg border-2 border-white"></div>
             </div>
           </div>
 
-          <div className="relative z-10 h-full flex flex-col justify-between p-12 text-white">
+          <div className="relative z-10 flex h-full flex-col justify-between p-12 text-white">
             <div>
               <div className="mb-6">
                 <div className="text-3xl font-bold">VIADCA</div>
-                <div className="text-indigo-200 text-sm">by Zafiro Tours</div>
+                <div className="text-sm text-indigo-200">by Zafiro Tours</div>
               </div>
 
               <div className="mt-16 max-w-md">
-                <h2 className="text-3xl md:text-4xl font-bold mb-4">
+                <h2 className="mb-4 text-3xl font-bold md:text-4xl">
                   Únete a nuestra comunidad
                 </h2>
                 <p className="text-indigo-100 opacity-90">
@@ -228,11 +228,11 @@ const RegisterPage = () => {
 
             <div className="flex flex-col gap-3">
               <div className="flex items-center gap-2 text-indigo-200">
-                <FiShield className="w-5 h-5" />
+                <FiShield className="h-5 w-5" />
                 <span>Protección de datos garantizada</span>
               </div>
               <div className="flex items-center gap-2 text-indigo-200">
-                <div className="w-3 h-3 bg-green-400 rounded-full animate-pulse"></div>
+                <div className="h-3 w-3 animate-pulse rounded-full bg-green-400"></div>
                 <span>+50,000 viajeros satisfechos</span>
               </div>
             </div>
@@ -240,38 +240,38 @@ const RegisterPage = () => {
         </div>
 
         {/* Contenido principal - Optimizado para desktop */}
-        <div className="flex-1 flex items-center justify-center min-h-[calc(100vh-80px)] md:min-h-0">
-          <div className="w-full max-w-3xl sm:max-w-2xl md:max-w-3xl lg:max-w-4xl p-4 md:p-6 lg:p-8">
+        <div className="flex min-h-[calc(100vh-80px)] flex-1 items-center justify-center md:min-h-0">
+          <div className="w-full max-w-3xl p-4 sm:max-w-2xl md:max-w-3xl md:p-6 lg:max-w-4xl lg:p-8">
             {/* Cabecera para móvil */}
-            <div className="md:hidden mb-6 text-center">
-              <div className="flex justify-center mb-4">
-                <div className="bg-gradient-to-r from-indigo-600 to-purple-600 p-3 rounded-full inline-flex">
-                  <FiUserPlus className="w-8 h-8 text-white" />
+            <div className="mb-6 text-center md:hidden">
+              <div className="mb-4 flex justify-center">
+                <div className="inline-flex rounded-full bg-gradient-to-r from-indigo-600 to-purple-600 p-3">
+                  <FiUserPlus className="h-8 w-8 text-white" />
                 </div>
               </div>
-              <h1 className="text-2xl font-bold text-gray-800 mb-1">
+              <h1 className="mb-1 text-2xl font-bold text-gray-800">
                 Crear Cuenta
               </h1>
               <p className="text-gray-600">Únete a nuestra comunidad</p>
             </div>
 
             {/* Volver al inicio */}
-            <div className="mb-6 flex items-center gap-4 flex-wrap">
+            <div className="mb-6 flex flex-wrap items-center gap-4">
               <Link
                 to="/"
-                className="inline-flex items-center gap-2 text-gray-600 hover:text-gray-900 transition-colors font-medium group"
+                className="group inline-flex items-center gap-2 font-medium text-gray-600 transition-colors hover:text-gray-900"
               >
-                <FiArrowLeft className="w-5 h-5 transition-transform group-hover:-translate-x-1" />
+                <FiArrowLeft className="h-5 w-5 transition-transform group-hover:-translate-x-1" />
                 <span>Volver al inicio</span>
               </Link>
             </div>
 
             {/* Contenedor del formulario con diseño optimizado */}
-            <div className="bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100">
+            <div className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-xl">
               <div className="p-6 md:p-8">
                 {/* Título para escritorio */}
-                <div className="hidden md:block mb-6">
-                  <h1 className="text-3xl font-bold text-gray-800 mb-2">
+                <div className="mb-6 hidden md:block">
+                  <h1 className="mb-2 text-3xl font-bold text-gray-800">
                     Crear Cuenta
                   </h1>
                   <p className="text-gray-500">
@@ -284,16 +284,16 @@ const RegisterPage = () => {
                   <div
                     role="alert"
                     aria-live="polite"
-                    className={`p-4 rounded-xl mb-6 flex items-start gap-3 animate-fade-in ${
+                    className={`animate-fade-in mb-6 flex items-start gap-3 rounded-xl p-4 ${
                       isSuccessMessage
-                        ? "bg-green-50 border border-green-200 text-green-700"
-                        : "bg-red-50 border border-red-200 text-red-700"
+                        ? "border border-green-200 bg-green-50 text-green-700"
+                        : "border border-red-200 bg-red-50 text-red-700"
                     }`}
                   >
                     {isSuccessMessage ? (
-                      <FiCheckCircle className="w-5 h-5 flex-shrink-0 mt-0.5" />
+                      <FiCheckCircle className="mt-0.5 h-5 w-5 flex-shrink-0" />
                     ) : (
-                      <FiAlertCircle className="w-5 h-5 flex-shrink-0 mt-0.5" />
+                      <FiAlertCircle className="mt-0.5 h-5 w-5 flex-shrink-0" />
                     )}
                     <span className="text-sm font-medium">{message}</span>
                   </div>
@@ -301,17 +301,17 @@ const RegisterPage = () => {
 
                 <form onSubmit={handleSubmit} className="space-y-5">
                   {/* Campos en grid de 2 columnas para desktop */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     {/* Columna izquierda */}
                     <div className="space-y-5">
                       {/* Campo Usuario */}
                       <div>
                         <label
                           htmlFor="usuario"
-                          className="block text-sm font-medium text-gray-700 mb-2"
+                          className="mb-2 block text-sm font-medium text-gray-700"
                         >
                           <div className="flex items-center gap-2">
-                            <FiUser className="w-4 h-4 text-indigo-600" />
+                            <FiUser className="h-4 w-4 text-indigo-600" />
                             <span>Usuario</span>
                           </div>
                         </label>
@@ -321,7 +321,7 @@ const RegisterPage = () => {
                           name="usuario"
                           value={formData.usuario}
                           onChange={handleInputChange}
-                          className={`w-full px-4 py-3 border rounded-xl focus:ring-2 focus:ring-indigo-300 focus:border-indigo-500 transition-all duration-300 ${
+                          className={`w-full rounded-xl border px-4 py-3 transition-all duration-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-300 ${
                             errors.usuario
                               ? "border-red-300 bg-red-50"
                               : "border-gray-300 hover:border-gray-400"
@@ -336,9 +336,9 @@ const RegisterPage = () => {
                         {errors.usuario && (
                           <p
                             id="usuario-error"
-                            className="text-red-600 text-sm mt-2 flex items-center gap-2"
+                            className="mt-2 flex items-center gap-2 text-sm text-red-600"
                           >
-                            <FiAlertCircle className="w-4 h-4" />
+                            <FiAlertCircle className="h-4 w-4" />
                             {errors.usuario}
                           </p>
                         )}
@@ -348,10 +348,10 @@ const RegisterPage = () => {
                       <div>
                         <label
                           htmlFor="correo"
-                          className="block text-sm font-medium text-gray-700 mb-2"
+                          className="mb-2 block text-sm font-medium text-gray-700"
                         >
                           <div className="flex items-center gap-2">
-                            <FiMail className="w-4 h-4 text-indigo-600" />
+                            <FiMail className="h-4 w-4 text-indigo-600" />
                             <span>Email</span>
                           </div>
                         </label>
@@ -361,7 +361,7 @@ const RegisterPage = () => {
                           name="correo"
                           value={formData.correo}
                           onChange={handleInputChange}
-                          className={`w-full px-4 py-3 border rounded-xl focus:ring-2 focus:ring-indigo-300 focus:border-indigo-500 transition-all duration-300 ${
+                          className={`w-full rounded-xl border px-4 py-3 transition-all duration-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-300 ${
                             errors.correo
                               ? "border-red-300 bg-red-50"
                               : "border-gray-300 hover:border-gray-400"
@@ -376,9 +376,9 @@ const RegisterPage = () => {
                         {errors.correo && (
                           <p
                             id="correo-error"
-                            className="text-red-600 text-sm mt-2 flex items-center gap-2"
+                            className="mt-2 flex items-center gap-2 text-sm text-red-600"
                           >
-                            <FiAlertCircle className="w-4 h-4" />
+                            <FiAlertCircle className="h-4 w-4" />
                             {errors.correo}
                           </p>
                         )}
@@ -391,10 +391,10 @@ const RegisterPage = () => {
                       <div>
                         <label
                           htmlFor="contrasena"
-                          className="block text-sm font-medium text-gray-700 mb-2"
+                          className="mb-2 block text-sm font-medium text-gray-700"
                         >
                           <div className="flex items-center gap-2">
-                            <FiLock className="w-4 h-4 text-indigo-600" />
+                            <FiLock className="h-4 w-4 text-indigo-600" />
                             <span>Contraseña</span>
                           </div>
                         </label>
@@ -405,7 +405,7 @@ const RegisterPage = () => {
                             name="contrasena"
                             value={formData.contrasena}
                             onChange={handleInputChange}
-                            className={`w-full px-4 py-3 pr-12 border rounded-xl focus:ring-2 focus:ring-indigo-300 focus:border-indigo-500 transition-all duration-300 ${
+                            className={`w-full rounded-xl border px-4 py-3 pr-12 transition-all duration-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-300 ${
                               errors.contrasena
                                 ? "border-red-300 bg-red-50"
                                 : "border-gray-300 hover:border-gray-400"
@@ -420,7 +420,7 @@ const RegisterPage = () => {
                           <button
                             type="button"
                             onClick={() => setShowPassword(!showPassword)}
-                            className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"
+                            className="absolute top-1/2 right-3 -translate-y-1/2 transform text-gray-400 transition-colors hover:text-gray-600"
                             disabled={isLoading}
                             aria-label={
                               showPassword
@@ -429,9 +429,9 @@ const RegisterPage = () => {
                             }
                           >
                             {showPassword ? (
-                              <FiEyeOff className="w-5 h-5" />
+                              <FiEyeOff className="h-5 w-5" />
                             ) : (
-                              <FiEye className="w-5 h-5" />
+                              <FiEye className="h-5 w-5" />
                             )}
                           </button>
                         </div>
@@ -440,7 +440,7 @@ const RegisterPage = () => {
                         {formData.contrasena && (
                           <div className="mt-2" aria-live="polite">
                             <div
-                              className="w-full bg-gray-200 rounded-full h-1.5 mb-1"
+                              className="mb-1 h-1.5 w-full rounded-full bg-gray-200"
                               aria-hidden="true"
                             >
                               <div
@@ -460,9 +460,9 @@ const RegisterPage = () => {
                         {errors.contrasena && (
                           <p
                             id="contrasena-error"
-                            className="text-red-600 text-sm mt-2 flex items-center gap-2"
+                            className="mt-2 flex items-center gap-2 text-sm text-red-600"
                           >
-                            <FiAlertCircle className="w-4 h-4" />
+                            <FiAlertCircle className="h-4 w-4" />
                             {errors.contrasena}
                           </p>
                         )}
@@ -472,10 +472,10 @@ const RegisterPage = () => {
                       <div>
                         <label
                           htmlFor="confirmarContrasena"
-                          className="block text-sm font-medium text-gray-700 mb-2"
+                          className="mb-2 block text-sm font-medium text-gray-700"
                         >
                           <div className="flex items-center gap-2">
-                            <FiLock className="w-4 h-4 text-indigo-600" />
+                            <FiLock className="h-4 w-4 text-indigo-600" />
                             <span>Confirmar Contraseña</span>
                           </div>
                         </label>
@@ -486,7 +486,7 @@ const RegisterPage = () => {
                             name="confirmarContrasena"
                             value={formData.confirmarContrasena}
                             onChange={handleInputChange}
-                            className={`w-full px-4 py-3 pr-12 border rounded-xl focus:ring-2 focus:ring-indigo-300 focus:border-indigo-500 transition-all duration-300 ${
+                            className={`w-full rounded-xl border px-4 py-3 pr-12 transition-all duration-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-300 ${
                               errors.confirmarContrasena
                                 ? "border-red-300 bg-red-50"
                                 : "border-gray-300 hover:border-gray-400"
@@ -505,7 +505,7 @@ const RegisterPage = () => {
                             onClick={() =>
                               setShowConfirmPassword(!showConfirmPassword)
                             }
-                            className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600 transition-colors"
+                            className="absolute top-1/2 right-3 -translate-y-1/2 transform text-gray-400 transition-colors hover:text-gray-600"
                             disabled={isLoading}
                             aria-label={
                               showConfirmPassword
@@ -514,18 +514,18 @@ const RegisterPage = () => {
                             }
                           >
                             {showConfirmPassword ? (
-                              <FiEyeOff className="w-5 h-5" />
+                              <FiEyeOff className="h-5 w-5" />
                             ) : (
-                              <FiEye className="w-5 h-5" />
+                              <FiEye className="h-5 w-5" />
                             )}
                           </button>
                         </div>
                         {errors.confirmarContrasena && (
                           <p
                             id="confirmar-error"
-                            className="text-red-600 text-sm mt-2 flex items-center gap-2"
+                            className="mt-2 flex items-center gap-2 text-sm text-red-600"
                           >
-                            <FiAlertCircle className="w-4 h-4" />
+                            <FiAlertCircle className="h-4 w-4" />
                             {errors.confirmarContrasena}
                           </p>
                         )}
@@ -537,10 +537,10 @@ const RegisterPage = () => {
                   <div>
                     <label
                       htmlFor="nombre"
-                      className="block text-sm font-medium text-gray-700 mb-2"
+                      className="mb-2 block text-sm font-medium text-gray-700"
                     >
                       <div className="flex items-center gap-2">
-                        <FiUser className="w-4 h-4 text-indigo-600" />
+                        <FiUser className="h-4 w-4 text-indigo-600" />
                         <span>Nombre completo (opcional)</span>
                       </div>
                     </label>
@@ -550,7 +550,7 @@ const RegisterPage = () => {
                       name="nombre"
                       value={formData.nombre}
                       onChange={handleInputChange}
-                      className="w-full px-4 py-3 border rounded-xl focus:ring-2 focus:ring-indigo-300 focus:border-indigo-500 transition-all duration-300 border-gray-300 hover:border-gray-400"
+                      className="w-full rounded-xl border border-gray-300 px-4 py-3 transition-all duration-300 hover:border-gray-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-300"
                       placeholder="Ej: Juan Pérez"
                       disabled={isLoading}
                     />
@@ -558,14 +558,14 @@ const RegisterPage = () => {
 
                   {/* Términos y Condiciones */}
                   <div className="flex items-start">
-                    <div className="flex items-center h-5">
+                    <div className="flex h-5 items-center">
                       <input
                         id="terms"
                         name="terms"
                         type="checkbox"
                         checked={acceptedTerms}
                         onChange={(e) => setAcceptedTerms(e.target.checked)}
-                        className="focus:ring-indigo-500 h-4 w-4 text-indigo-600 border-gray-300 rounded"
+                        className="h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
                         aria-invalid={Boolean(errors.terms)}
                         aria-describedby={
                           errors.terms ? "terms-error" : undefined
@@ -580,7 +580,7 @@ const RegisterPage = () => {
                           state={{ from: "/registro" }}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-indigo-600 hover:text-indigo-800 font-medium"
+                          className="font-medium text-indigo-600 hover:text-indigo-800"
                         >
                           Términos y Condiciones
                         </Link>{" "}
@@ -590,7 +590,7 @@ const RegisterPage = () => {
                           state={{ from: "/registro" }}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-indigo-600 hover:text-indigo-800 font-medium"
+                          className="font-medium text-indigo-600 hover:text-indigo-800"
                         >
                           Política de Privacidad
                         </Link>
@@ -598,9 +598,9 @@ const RegisterPage = () => {
                       {errors.terms && (
                         <p
                           id="terms-error"
-                          className="text-red-600 text-sm mt-1 flex items-center gap-2"
+                          className="mt-1 flex items-center gap-2 text-sm text-red-600"
                         >
-                          <FiAlertCircle className="w-4 h-4" />
+                          <FiAlertCircle className="h-4 w-4" />
                           {errors.terms}
                         </p>
                       )}
@@ -612,19 +612,19 @@ const RegisterPage = () => {
                     type="submit"
                     disabled={isLoading}
                     aria-busy={isLoading}
-                    className="w-full bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white font-medium py-3.5 px-6 rounded-xl shadow-md hover:shadow-lg transition-all duration-300 transform hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none group"
+                    className="group w-full transform rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 px-6 py-3.5 font-medium text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:from-indigo-700 hover:to-purple-700 hover:shadow-lg disabled:transform-none disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     {isLoading ? (
                       <div className="flex items-center justify-center gap-2">
                         <div
-                          className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"
+                          className="h-5 w-5 animate-spin rounded-full border-2 border-white border-t-transparent"
                           aria-hidden="true"
                         ></div>
                         <span>Creando cuenta...</span>
                       </div>
                     ) : (
                       <div className="flex items-center justify-center gap-2">
-                        <FiUserPlus className="w-5 h-5" />
+                        <FiUserPlus className="h-5 w-5" />
                         <span>Crear Cuenta</span>
                       </div>
                     )}
@@ -637,7 +637,7 @@ const RegisterPage = () => {
                     <div className="w-full border-t border-gray-200"></div>
                   </div>
                   <div className="relative flex justify-center text-sm">
-                    <span className="px-3 bg-white text-gray-500">
+                    <span className="bg-white px-3 text-gray-500">
                       ¿Ya tienes cuenta?
                     </span>
                   </div>
@@ -647,12 +647,12 @@ const RegisterPage = () => {
                 <div>
                   <Link
                     to="/iniciar-sesion"
-                    className="w-full block text-center bg-white border border-gray-300 text-gray-700 hover:bg-gray-50 hover:border-gray-400 font-medium py-3.5 px-6 rounded-xl shadow-sm transition-all duration-300 group"
+                    className="group block w-full rounded-xl border border-gray-300 bg-white px-6 py-3.5 text-center font-medium text-gray-700 shadow-sm transition-all duration-300 hover:border-gray-400 hover:bg-gray-50"
                   >
                     <div className="flex items-center justify-center gap-2">
                       <span>Iniciar sesión</span>
                       <svg
-                        className="w-4 h-4 transition-transform group-hover:translate-x-1"
+                        className="h-4 w-4 transition-transform group-hover:translate-x-1"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -671,14 +671,14 @@ const RegisterPage = () => {
             </div>
 
             {/* Pie de página móvil */}
-            <div className="mt-4 text-center text-gray-500 text-sm md:hidden">
+            <div className="mt-4 text-center text-sm text-gray-500 md:hidden">
               © {new Date().getFullYear()} VIADCA by Zafiro Tours
             </div>
           </div>
         </div>
 
         {/* Pie de página desktop */}
-        <div className="hidden md:block absolute bottom-0 right-0 p-6 text-gray-500 text-sm">
+        <div className="absolute right-0 bottom-0 hidden p-6 text-sm text-gray-500 md:block">
           © {new Date().getFullYear()} VIADCA by Zafiro Tours. Todos los
           derechos reservados.
         </div>

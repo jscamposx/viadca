@@ -60,42 +60,42 @@ const UserAvatar = ({
   return (
     <div className="flex items-center gap-3">
       <div
-        className={`relative ${sizeClasses[size]} rounded-full overflow-hidden`}
+        className={`relative ${sizeClasses[size]} overflow-hidden rounded-full`}
       >
         {avatarUrl ? (
           <img
             src={avatarUrl}
             alt={displayName}
-            className="w-full h-full object-cover"
+            className="h-full w-full object-cover"
           />
         ) : (
-          <div className="w-full h-full bg-gradient-to-br from-blue-500 via-indigo-600 to-purple-700 flex items-center justify-center text-white font-semibold shadow-md">
+          <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-blue-500 via-indigo-600 to-purple-700 font-semibold text-white shadow-md">
             {displayName ? (
               getInitials(displayName)
             ) : (
-              <FiUser className="w-1/2 h-1/2" />
+              <FiUser className="h-1/2 w-1/2" />
             )}
           </div>
         )}
 
         {/* Indicator en línea */}
-        <div className="absolute -bottom-1 -right-1 w-3 h-3 bg-green-500 rounded-full border-2 border-white shadow-sm"></div>
+        <div className="absolute -right-1 -bottom-1 h-3 w-3 rounded-full border-2 border-white bg-green-500 shadow-sm"></div>
       </div>
 
       {showInfo && (
-        <div className="min-w-0 flex-1 max-w-[10.5rem] sm:max-w-[12rem] md:max-w-[13rem] xl:max-w-[14rem]">
+        <div className="max-w-[10.5rem] min-w-0 flex-1 sm:max-w-[12rem] md:max-w-[13rem] xl:max-w-[14rem]">
           <p
-            className="font-semibold text-gray-800 truncate leading-snug"
+            className="truncate leading-snug font-semibold text-gray-800"
             title={normalizedName}
           >
             {displayName}
           </p>
-            <p
-              className="text-xs text-gray-500 truncate leading-tight"
-              title={normalizedEmail}
-            >
-              {displayEmail}
-            </p>
+          <p
+            className="truncate text-xs leading-tight text-gray-500"
+            title={normalizedEmail}
+          >
+            {displayEmail}
+          </p>
         </div>
       )}
     </div>

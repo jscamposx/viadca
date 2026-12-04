@@ -1,29 +1,29 @@
-import express from 'express';
-import fetch from 'node-fetch';
-import path from 'path';
-import { fileURLToPath } from 'url';
+import express from "express";
+import fetch from "node-fetch";
+import path from "path";
+import { fileURLToPath } from "url";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
 const PORT = process.env.PORT || 3001;
-const API_URL = process.env.VITE_API_URL || 'https://api.viadca.app';
-const DIST_DIR = path.join(__dirname, 'dist');
+const API_URL = process.env.VITE_API_URL || "https://api.viadca.app";
+const DIST_DIR = path.join(__dirname, "dist");
 
 // Lista de User-Agents de bots de redes sociales
 const SOCIAL_BOTS = [
-  'facebookexternalhit',
-  'Facebot',
-  'WhatsApp',
-  'LinkedInBot',
-  'TwitterBot',
-  'Twitterbot',
-  'Slackbot',
-  'TelegramBot',
-  'Discordbot',
-  'Pinterest',
-  'redditbot'
+  "facebookexternalhit",
+  "Facebot",
+  "WhatsApp",
+  "LinkedInBot",
+  "TwitterBot",
+  "Twitterbot",
+  "Slackbot",
+  "TelegramBot",
+  "Discordbot",
+  "Pinterest",
+  "redditbot",
 ];
 
 // Middleware para servir archivos estáticos
@@ -33,7 +33,7 @@ app.use(express.static(DIST_DIR));
 const isSocialBot = (userAgent) => {
   if (!userAgent) return false;
   const lowerUA = userAgent.toLowerCase();
-  return SOCIAL_BOTS.some(bot => lowerUA.includes(bot.toLowerCase()));
+  return SOCIAL_BOTS.some((bot) => lowerUA.includes(bot.toLowerCase()));
 };
 
 // Función para generar HTML con Open Graph tags
@@ -63,18 +63,27 @@ const generateOGHtml = (paquete, codigoUrl) => {
 </html>`;
   }
 
-  const titulo = paquete.titulo || 'Viaje';
-  const descripcion = paquete.descripcion || `Descubre este increíble viaje de ${paquete.duracion_dias} días`;
-  const imagen = paquete.imagenes?.[0]?.cloudinary_url || 
-                 paquete.imagenes?.[0]?.url || 
-                 paquete.primera_imagen || 
-                 'https://www.viadca.app/seo%20image.png';
-  
-  const destinos = paquete.destinos?.map(d => d.ciudad || d.destino).filter(Boolean).join(', ') || '';
-  const precio = paquete.precio_total ? `desde $${paquete.precio_total.toLocaleString('es-MX')} ${paquete.moneda || 'MXN'}` : '';
-  const dias = paquete.duracion_dias ? `${paquete.duracion_dias} días` : '';
+  const titulo = paquete.titulo || "Viaje";
+  const descripcion =
+    paquete.descripcion ||
+    `Descubre este increíble viaje de ${paquete.duracion_dias} días`;
+  const imagen =
+    paquete.imagenes?.[0]?.cloudinary_url ||
+    paquete.imagenes?.[0]?.url ||
+    paquete.primera_imagen ||
+    "https://www.viadca.app/seo%20image.png";
 
-  const fullDescription = `${descripcion.substring(0, 150)}... ${dias}${destinos ? ' · ' + destinos : ''}${precio ? ' · ' + precio : ''}`;
+  const destinos =
+    paquete.destinos
+      ?.map((d) => d.ciudad || d.destino)
+      .filter(Boolean)
+      .join(", ") || "";
+  const precio = paquete.precio_total
+    ? `desde $${paquete.precio_total.toLocaleString("es-MX")} ${paquete.moneda || "MXN"}`
+    : "";
+  const dias = paquete.duracion_dias ? `${paquete.duracion_dias} días` : "";
+
+  const fullDescription = `${descripcion.substring(0, 150)}... ${dias}${destinos ? " · " + destinos : ""}${precio ? " · " + precio : ""}`;
 
   return `
 <!DOCTYPE html>
@@ -103,10 +112,14 @@ const generateOGHtml = (paquete, codigoUrl) => {
   <meta name="twitter:image:alt" content="${titulo}">
   
   <!-- Product Schema -->
-  ${precio ? `
+  ${
+    precio
+      ? `
   <meta property="product:price:amount" content="${paquete.precio_total}">
-  <meta property="product:price:currency" content="${paquete.moneda || 'MXN'}">
-  ` : ''}
+  <meta property="product:price:currency" content="${paquete.moneda || "MXN"}">
+  `
+      : ""
+  }
   
   <!-- Redirect para navegadores (no para bots) -->
   <script>
@@ -148,25 +161,25 @@ const generateOGHtml = (paquete, codigoUrl) => {
   <img src="${imagen}" alt="${titulo}">
   <h1>${titulo}</h1>
   <p>${descripcion}</p>
-  ${precio ? `<div class="price">${precio}</div>` : ''}
-  <p>⏰ ${dias}${destinos ? ' · 📍 ' + destinos : ''}</p>
+  ${precio ? `<div class="price">${precio}</div>` : ""}
+  <p>⏰ ${dias}${destinos ? " · 📍 " + destinos : ""}</p>
   <p><em>Redirigiendo a la aplicación...</em></p>
 </body>
 </html>`;
 };
 
 // Ruta para manejar paquetes individuales
-app.get('/paquetes/:codigoUrl', async (req, res) => {
+app.get("/paquetes/:codigoUrl", async (req, res) => {
   const { codigoUrl } = req.params;
-  const userAgent = req.headers['user-agent'] || '';
-  
+  const userAgent = req.headers["user-agent"] || "";
+
   console.log(`🔍 Solicitud a /paquetes/${codigoUrl}`);
   console.log(`👤 User-Agent: ${userAgent.substring(0, 100)}...`);
 
   // Si NO es un bot, servir el index.html de React
   if (!isSocialBot(userAgent)) {
     console.log(`👨‍💻 Usuario regular - sirviendo React app`);
-    return res.sendFile(path.join(DIST_DIR, 'index.html'));
+    return res.sendFile(path.join(DIST_DIR, "index.html"));
   }
 
   console.log(`🤖 Bot detectado: ${userAgent.substring(0, 50)}...`);
@@ -175,41 +188,43 @@ app.get('/paquetes/:codigoUrl', async (req, res) => {
   try {
     // Fetch del paquete desde la API
     const response = await fetch(`${API_URL}/paquetes/publicos`);
-    
+
     if (!response.ok) {
       throw new Error(`API respondió con status ${response.status}`);
     }
 
     const paquetes = await response.json();
-    const paquete = paquetes.find(p => p.codigoUrl === codigoUrl);
+    const paquete = paquetes.find((p) => p.codigoUrl === codigoUrl);
 
     if (!paquete) {
       console.log(`❌ Viaje no encontrado: ${codigoUrl}`);
       // Servir React app para que maneje el 404
-      return res.sendFile(path.join(DIST_DIR, 'index.html'));
+      return res.sendFile(path.join(DIST_DIR, "index.html"));
     }
 
     console.log(`✅ HTML generado para: ${paquete.titulo}`);
     const html = generateOGHtml(paquete, codigoUrl);
-    
+
     // Headers para caché (1 hora)
     res.set({
-      'Content-Type': 'text/html; charset=utf-8',
-      'Cache-Control': 'public, max-age=3600',
+      "Content-Type": "text/html; charset=utf-8",
+      "Cache-Control": "public, max-age=3600",
     });
 
     return res.send(html);
-
   } catch (error) {
-    console.error(`❌ Error generando meta tags para ${codigoUrl}:`, error.message);
+    console.error(
+      `❌ Error generando meta tags para ${codigoUrl}:`,
+      error.message,
+    );
     // En caso de error, servir la app React normal
-    return res.sendFile(path.join(DIST_DIR, 'index.html'));
+    return res.sendFile(path.join(DIST_DIR, "index.html"));
   }
 });
 
 // Todas las demás rutas sirven la SPA de React
-app.get('*', (req, res) => {
-  res.sendFile(path.join(DIST_DIR, 'index.html'));
+app.get("*", (req, res) => {
+  res.sendFile(path.join(DIST_DIR, "index.html"));
 });
 
 app.listen(PORT, () => {

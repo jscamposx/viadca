@@ -1,4 +1,10 @@
-import React, { useState, useCallback, useMemo, useRef, useEffect } from "react";
+import React, {
+  useState,
+  useCallback,
+  useMemo,
+  useRef,
+  useEffect,
+} from "react";
 import { getImageUrl, getResponsiveImageUrls } from "../../utils/imageUtils.js";
 import { cloudinaryService } from "../../services/cloudinaryService.js";
 
@@ -76,7 +82,10 @@ const OptimizedImage = ({
           : originalSrcRef.current.cloudinary_url || null;
       }
       // Si es blob: o data: (previsualización local) devolver tal cual
-      if (typeof effectiveSrc === "string" && (effectiveSrc.startsWith("blob:") || effectiveSrc.startsWith("data:"))) {
+      if (
+        typeof effectiveSrc === "string" &&
+        (effectiveSrc.startsWith("blob:") || effectiveSrc.startsWith("data:"))
+      ) {
         return effectiveSrc; // no optimizar
       }
 
@@ -131,17 +140,22 @@ const OptimizedImage = ({
     }
 
     // Si es URL de Cloudinary, extraer public_id y generar srcSet
-    if (typeof effectiveSrc === "string" && effectiveSrc.includes("cloudinary.com")) {
+    if (
+      typeof effectiveSrc === "string" &&
+      effectiveSrc.includes("cloudinary.com")
+    ) {
       const publicId = cloudinaryService.extractPublicId(effectiveSrc);
       if (publicId) {
         // Extraer versión y extensión para evitar 404 cuando el derivado necesita esos datos
         let version = null;
         let originalExtension = null;
         try {
-          const versionMatch = effectiveSrc.match(/\/image\/upload\/[^]*?(v\d+)\//);
-            version = versionMatch ? versionMatch[1] : null;
+          const versionMatch = effectiveSrc.match(
+            /\/image\/upload\/[^]*?(v\d+)\//,
+          );
+          version = versionMatch ? versionMatch[1] : null;
           const extMatch = effectiveSrc.match(/\.([a-zA-Z0-9]{3,4})(?:$|[?#])/);
-            originalExtension = extMatch ? `.${extMatch[1]}` : null;
+          originalExtension = extMatch ? `.${extMatch[1]}` : null;
         } catch (e) {
           // Silencioso; fallback sin versión
         }
@@ -196,21 +210,34 @@ const OptimizedImage = ({
       if (e?.target?.src) {
         const url = e.target.src;
         if (url.includes("/image/upload") && !triedOriginal) {
-          console.warn("⚠️ Falla de carga Cloudinary (primera fase). Intentando original:", url);
+          console.warn(
+            "⚠️ Falla de carga Cloudinary (primera fase). Intentando original:",
+            url,
+          );
         } else if (url.includes("/image/upload") && triedOriginal) {
-          console.error("❌ Falla de carga Cloudinary incluso con original:", url);
+          console.error(
+            "❌ Falla de carga Cloudinary incluso con original:",
+            url,
+          );
         }
       }
 
       // Primer intento: si la URL trae versión y todavía no la omitimos, reintentar sin v###
-      if (!skipVersion && typeof src === "string" && src.includes("cloudinary.com")) {
+      if (
+        !skipVersion &&
+        typeof src === "string" &&
+        src.includes("cloudinary.com")
+      ) {
         const versionRegex = /\/v\d+\//;
         if (versionRegex.test(src)) {
           const versionless = src.replace(versionRegex, "/");
-          console.warn("↩️ Reintentando imagen Cloudinary sin versión explícita:", {
-            original: src,
-            fallback: versionless,
-          });
+          console.warn(
+            "↩️ Reintentando imagen Cloudinary sin versión explícita:",
+            {
+              original: src,
+              fallback: versionless,
+            },
+          );
           originalSrcRef.current = versionless;
           setSkipVersion(true);
           setIsLoaded(false);
@@ -227,9 +254,17 @@ const OptimizedImage = ({
         setTriedOriginal(true);
       } else if (hasError && triedOriginal) {
         // Tercer intento: si la URL parece un publicId sin extensión y no contiene un punto final, probar con .jpg
-        if (typeof src === "string" && !src.includes(".") && !src.startsWith("http") && !src.startsWith("/")) {
+        if (
+          typeof src === "string" &&
+          !src.includes(".") &&
+          !src.startsWith("http") &&
+          !src.startsWith("/")
+        ) {
           const fallbackPublicId = `${src}.jpg`;
-          console.warn("🔁 Intentando fallback agregando extensión .jpg:", fallbackPublicId);
+          console.warn(
+            "🔁 Intentando fallback agregando extensión .jpg:",
+            fallbackPublicId,
+          );
           originalSrcRef.current = fallbackPublicId;
           setHasError(false);
           setTriedOriginal(false);
@@ -297,7 +332,7 @@ const OptimizedImage = ({
     return (
       <div
         ref={imgRef}
-        className={`bg-gray-200 skeleton-shimmer rounded ${className}`}
+        className={`skeleton-shimmer rounded bg-gray-200 ${className}`}
         style={{
           // Evitar romper el layout con tamaños fijos; sólo sugerimos aspect-ratio si existe
           aspectRatio: width && height ? `${width}/${height}` : undefined,
@@ -308,7 +343,7 @@ const OptimizedImage = ({
       >
         {/* Skeleton puro, sin texto visible */}
         {placeholder && (
-          <div className="w-full h-full bg-gray-200" aria-hidden="true" />
+          <div className="h-full w-full bg-gray-200" aria-hidden="true" />
         )}
       </div>
     );
@@ -318,7 +353,7 @@ const OptimizedImage = ({
   if (hasError && triedOriginal) {
     return (
       <div
-        className={`bg-gray-100 border-2 border-dashed border-gray-300 flex items-center justify-center ${className}`}
+        className={`flex items-center justify-center border-2 border-dashed border-gray-300 bg-gray-100 ${className}`}
         style={{
           aspectRatio: width && height ? `${width}/${height}` : undefined,
         }}
@@ -326,7 +361,7 @@ const OptimizedImage = ({
       >
         <div className="text-center text-gray-500">
           <svg
-            className="w-8 h-8 mx-auto mb-2"
+            className="mx-auto mb-2 h-8 w-8"
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
@@ -340,7 +375,9 @@ const OptimizedImage = ({
           </svg>
           <span className="text-sm">Error al cargar imagen</span>
           {process.env.NODE_ENV === "development" && (
-            <span className="block mt-1 text-[10px] text-gray-400 break-all max-w-[180px]">{typeof src === "string" ? src : JSON.stringify(src)}</span>
+            <span className="mt-1 block max-w-[180px] text-[10px] break-all text-gray-400">
+              {typeof src === "string" ? src : JSON.stringify(src)}
+            </span>
           )}
         </div>
       </div>
@@ -358,7 +395,7 @@ const OptimizedImage = ({
       >
         {/* Capa skeleton con shimmer mientras la imagen carga */}
         <div
-          className="absolute inset-0 bg-gray-200 skeleton-shimmer rounded"
+          className="skeleton-shimmer absolute inset-0 rounded bg-gray-200"
           aria-hidden="true"
         />
         <img
@@ -447,7 +484,7 @@ export const HeroImage = ({
     quality="auto"
     format="auto"
     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 70vw"
-    className={`w-full h-64 md:h-96 object-cover ${props.className || ""}`}
+    className={`h-64 w-full object-cover md:h-96 ${props.className || ""}`}
     priority
     placeholder={false}
     fadeIn={fadeIn}
@@ -466,7 +503,7 @@ export const GalleryImage = ({ src, alt = "Gallery image", ...props }) => (
     quality={85}
     format="auto"
     responsive
-    className={`rounded-lg object-cover hover:scale-105 transition-transform duration-300 ${props.className || ""}`}
+    className={`rounded-lg object-cover transition-transform duration-300 hover:scale-105 ${props.className || ""}`}
     {...props}
   />
 );

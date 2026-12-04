@@ -65,7 +65,7 @@ export default function ExpandableContent({
         {!expanded && canExpand && (
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-white/90 to-transparent rounded-b-xl"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-16 rounded-b-xl bg-gradient-to-t from-white/90 to-transparent"
           />
         )}
       </div>
@@ -75,14 +75,14 @@ export default function ExpandableContent({
           <button
             type="button"
             onClick={() => setExpanded((v) => !v)}
-            className="inline-flex items-center gap-2 text-blue-700 font-semibold text-sm hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 rounded px-2 py-1"
+            className="inline-flex items-center gap-2 rounded px-2 py-1 text-sm font-semibold text-blue-700 hover:underline focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 focus-visible:outline-none"
             aria-expanded={expanded}
             aria-controls={contentId}
           >
             {expanded ? labels.less : labels.more}
             <svg
               xmlns="http://www.w3.org/2000/svg"
-              className={`w-4 h-4 transition-transform ${expanded ? "rotate-180" : "rotate-0"}`}
+              className={`h-4 w-4 transition-transform ${expanded ? "rotate-180" : "rotate-0"}`}
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"

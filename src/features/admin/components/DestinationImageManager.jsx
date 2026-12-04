@@ -118,12 +118,12 @@ const geocodeLatLngToComponents = async (lat, lng) => {
 };
 
 const Spinner = () => (
-  <div className="flex flex-col items-center justify-center py-12 px-4">
+  <div className="flex flex-col items-center justify-center px-4 py-12">
     <div className="relative">
-      <div className="w-12 h-12 border-4 border-slate-200 border-t-blue-600 rounded-full animate-spin"></div>
-      <div className="absolute inset-0 w-12 h-12 border-4 border-transparent border-r-blue-400 rounded-full animate-ping"></div>
+      <div className="h-12 w-12 animate-spin rounded-full border-4 border-slate-200 border-t-blue-600"></div>
+      <div className="absolute inset-0 h-12 w-12 animate-ping rounded-full border-4 border-transparent border-r-blue-400"></div>
     </div>
-    <p className="mt-4 text-slate-600 font-medium">Generando imágenes...</p>
+    <p className="mt-4 font-medium text-slate-600">Generando imágenes...</p>
     <p className="text-sm text-slate-400">Esto puede tomar unos segundos</p>
   </div>
 );
@@ -146,52 +146,54 @@ const ImageTile = ({
     onDragEnd={onDragEnd}
     onDragOver={(e) => onDragOver(e, index)}
     onDrop={(e) => onDrop(e, index)}
-    className={`relative group bg-white rounded-xl overflow-hidden shadow-md transition-all duration-300 aspect-square border-2 border-gray-100 ${
+    className={`group relative aspect-square overflow-hidden rounded-xl border-2 border-gray-100 bg-white shadow-md transition-all duration-300 ${
       isDragOver && draggedIndex !== index
         ? "drop-target-active ring-4 ring-blue-400"
         : ""
-    } ${isDragging && draggedIndex === index ? "image-tile-dragging opacity-70" : "cursor-grab hover:cursor-grab"} hover:shadow-xl hover:border-gray-200 active:cursor-grabbing hover:scale-105`}
+    } ${isDragging && draggedIndex === index ? "image-tile-dragging opacity-70" : "cursor-grab hover:cursor-grab"} hover:scale-105 hover:border-gray-200 hover:shadow-xl active:cursor-grabbing`}
     style={{
       transformStyle: "preserve-3d",
       zIndex: isDragging && draggedIndex === index ? 1000 : "auto",
     }}
   >
     <div
-      className={`absolute ${index === 0 ? "bottom-3 left-3" : "top-3 left-3"} z-20 text-white text-xs font-bold px-2.5 py-1 rounded-full shadow-lg transition-all duration-200 flex items-center gap-1 ${
+      className={`absolute ${index === 0 ? "bottom-3 left-3" : "top-3 left-3"} z-20 flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold text-white shadow-lg transition-all duration-200 ${
         index === 0
-          ? "bg-gradient-to-r from-amber-500 to-orange-600 glow-effect"
+          ? "glow-effect bg-gradient-to-r from-amber-500 to-orange-600"
           : "bg-slate-600"
       }`}
     >
-      {index === 0 && <FiStar className="w-3 h-3" />}#{index + 1}
+      {index === 0 && <FiStar className="h-3 w-3" />}#{index + 1}
     </div>
 
     {isDragOver && draggedIndex !== index && (
-      <div className="absolute inset-0 bg-blue-50 border-4 border-dashed border-blue-400 flex items-center justify-center z-30 backdrop-blur-sm rounded-xl">
-        <div className="bg-blue-600 text-white px-4 py-2 rounded-xl text-sm font-semibold shadow-lg flex items-center gap-2 animate-bounce">
-          <FiMove className="w-4 h-4" />
+      <div className="absolute inset-0 z-30 flex items-center justify-center rounded-xl border-4 border-dashed border-blue-400 bg-blue-50 backdrop-blur-sm">
+        <div className="flex animate-bounce items-center gap-2 rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-lg">
+          <FiMove className="h-4 w-4" />
           Soltar en posición #{index + 1}
         </div>
       </div>
     )}
 
-    <div className="h-full w-full overflow-hidden relative">
+    <div className="relative h-full w-full overflow-hidden">
       {image.status === "uploading" && (
-        <div className="absolute inset-0 animate-pulse bg-gradient-to-br from-slate-200 via-slate-100 to-slate-200 flex items-center justify-center z-10">
-          <div className="flex flex-col items-center gap-2 text-slate-500 text-[11px] font-medium">
-            <div className="w-8 h-8 border-4 border-slate-300 border-t-blue-500 rounded-full animate-spin"></div>
+        <div className="absolute inset-0 z-10 flex animate-pulse items-center justify-center bg-gradient-to-br from-slate-200 via-slate-100 to-slate-200">
+          <div className="flex flex-col items-center gap-2 text-[11px] font-medium text-slate-500">
+            <div className="h-8 w-8 animate-spin rounded-full border-4 border-slate-300 border-t-blue-500"></div>
             <span>Subiendo...</span>
             {image.uploadProgress != null && (
-              <span className="text-[10px] text-slate-400">{Math.round(image.uploadProgress)}%</span>
+              <span className="text-[10px] text-slate-400">
+                {Math.round(image.uploadProgress)}%
+              </span>
             )}
           </div>
         </div>
       )}
       {image.status === "error" && (
-        <div className="absolute inset-0 bg-red-50 flex flex-col items-center justify-center gap-2 text-red-600 z-10 px-2 text-center">
-          <FiInfo className="w-6 h-6" />
+        <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-red-50 px-2 text-center text-red-600">
+          <FiInfo className="h-6 w-6" />
           <span className="text-[11px] font-semibold">Fallo</span>
-          <span className="text-[10px] line-clamp-2">
+          <span className="line-clamp-2 text-[10px]">
             {image.errorReason || "Error"}
           </span>
         </div>
@@ -199,12 +201,13 @@ const ImageTile = ({
       {(image.status === "success" ||
         (image.tipo === "url" && image.url) ||
         (!image.status && image.isUploaded && image.url) ||
-        (image.status === "uploading" && image.url && image.url.startsWith("blob:"))
-        ) && (
+        (image.status === "uploading" &&
+          image.url &&
+          image.url.startsWith("blob:"))) && (
         <OptimizedImage
           src={image.url || image}
           alt={`Imagen del destino - Posición ${index + 1}`}
-          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
           width={400}
           height={400}
           quality="auto"
@@ -214,57 +217,72 @@ const ImageTile = ({
       )}
     </div>
 
-    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-all duration-300" />
+    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 transition-all duration-300 group-hover:opacity-100" />
 
-    <div className="absolute top-3 right-3 z-20 opacity-0 group-hover:opacity-100 transition-all duration-200 transform scale-75 group-hover:scale-100">
+    <div className="absolute top-3 right-3 z-20 scale-75 transform opacity-0 transition-all duration-200 group-hover:scale-100 group-hover:opacity-100">
       <button
         type="button" // Evita submit accidental del formulario
         onClick={(e) => {
           e.stopPropagation();
           onRemove(image.id);
         }}
-        className="p-2 bg-red-600 text-white rounded-full hover:bg-red-700 hover:scale-110 transition-all duration-200 shadow-lg nav-hover-lift"
+        className="nav-hover-lift rounded-full bg-red-600 p-2 text-white shadow-lg transition-all duration-200 hover:scale-110 hover:bg-red-700"
         aria-label="Eliminar imagen"
       >
-        <FiTrash2 className="w-4 h-4" />
+        <FiTrash2 className="h-4 w-4" />
       </button>
     </div>
 
-    <div className="absolute bottom-3 left-3 right-3 z-20 opacity-0 group-hover:opacity-100 transition-all duration-200 transform translate-y-2 group-hover:translate-y-0">
-      <div className="bg-white/90 backdrop-blur-sm text-slate-700 px-3 py-1.5 rounded-lg text-xs font-medium flex items-center justify-between gap-2 shadow-md">
+    <div className="absolute right-3 bottom-3 left-3 z-20 translate-y-2 transform opacity-0 transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100">
+      <div className="flex items-center justify-between gap-2 rounded-lg bg-white/90 px-3 py-1.5 text-xs font-medium text-slate-700 shadow-md backdrop-blur-sm">
         <div className="flex items-center gap-2">
-          <FiMove className="w-3 h-3" />
+          <FiMove className="h-3 w-3" />
           Arrastra para reordenar
         </div>
         <div className="flex items-center gap-1">
           {image.status === "uploading" && (
-            <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-blue-100 text-blue-700 animate-pulse">Cargando</span>
+            <span className="animate-pulse rounded-full bg-blue-100 px-2 py-0.5 text-xs font-bold text-blue-700">
+              Cargando
+            </span>
           )}
           {image.status === "success" && (
-            <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-green-100 text-green-700">Subida</span>
+            <span className="rounded-full bg-green-100 px-2 py-0.5 text-xs font-bold text-green-700">
+              Subida
+            </span>
           )}
           {image.status === "error" && (
-            <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-red-100 text-red-700">Error</span>
+            <span className="rounded-full bg-red-100 px-2 py-0.5 text-xs font-bold text-red-700">
+              Error
+            </span>
           )}
           {!image.status && (
-            <span className={`px-2 py-0.5 rounded-full text-xs font-bold ${image.isUploaded ? "bg-green-100 text-green-700" : "bg-blue-100 text-blue-700"}`}>{image.isUploaded ? "Subida" : "URL"}</span>
+            <span
+              className={`rounded-full px-2 py-0.5 text-xs font-bold ${image.isUploaded ? "bg-green-100 text-green-700" : "bg-blue-100 text-blue-700"}`}
+            >
+              {image.isUploaded ? "Subida" : "URL"}
+            </span>
           )}
         </div>
       </div>
     </div>
 
-    <div className="absolute bottom-3 right-3 z-20 opacity-0 group-hover:opacity-100 transition-all duration-200">
+    <div className="absolute right-3 bottom-3 z-20 opacity-0 transition-all duration-200 group-hover:opacity-100">
       <div
-        className={`text-white p-1.5 rounded-full ${
+        className={`rounded-full p-1.5 text-white ${
           image.isUploaded ? "bg-green-600/80" : "bg-blue-600/80"
         }`}
       >
         {image.status === "uploading" && (
-          <div className="w-3 h-3 border-2 border-white border-t-transparent rounded-full animate-spin" />
+          <div className="h-3 w-3 animate-spin rounded-full border-2 border-white border-t-transparent" />
         )}
-        {image.status === "success" && <FiUpload className="w-3 h-3" />}
-        {image.status === "error" && <FiInfo className="w-3 h-3" />}
-        {!image.status && (image.isUploaded ? <FiUpload className="w-3 h-3" /> : <FiSearch className="w-3 h-3" />)}
+        {image.status === "success" && <FiUpload className="h-3 w-3" />}
+        {image.status === "error" && <FiInfo className="h-3 w-3" />}
+        {!image.status &&
+          (image.isUploaded ? (
+            <FiUpload className="h-3 w-3" />
+          ) : (
+            <FiSearch className="h-3 w-3" />
+          ))}
       </div>
     </div>
   </div>
@@ -277,47 +295,46 @@ const AddMoreTile = ({ batchCount, remainingCount, onClick }) => {
       type="button"
       onClick={onClick}
       aria-label={`Cargar ${batchCount} imágenes adicionales. ${remainingCount} restantes.`}
-      className="relative group bg-white rounded-xl overflow-hidden shadow-md transition-all duration-300 aspect-square border-2 border-gray-100 cursor-pointer hover:shadow-xl hover:border-gray-200 hover:scale-105 focus:outline-none focus-visible:ring-4 focus-visible:ring-blue-400/50"
-      style={{ transformStyle: 'preserve-3d' }}
+      className="group relative aspect-square cursor-pointer overflow-hidden rounded-xl border-2 border-gray-100 bg-white shadow-md transition-all duration-300 hover:scale-105 hover:border-gray-200 hover:shadow-xl focus:outline-none focus-visible:ring-4 focus-visible:ring-blue-400/50"
+      style={{ transformStyle: "preserve-3d" }}
     >
       {/* Badge superior izquierdo similar a numeración */}
-      <div className="absolute top-3 left-3 z-20 text-white text-xs font-bold px-2.5 py-1 rounded-full shadow-lg flex items-center gap-1 bg-blue-600 group-hover:bg-blue-700 transition-colors">
-        <FiPlus className="w-3 h-3" />
-        +{batchCount}
+      <div className="absolute top-3 left-3 z-20 flex items-center gap-1 rounded-full bg-blue-600 px-2.5 py-1 text-xs font-bold text-white shadow-lg transition-colors group-hover:bg-blue-700">
+        <FiPlus className="h-3 w-3" />+{batchCount}
       </div>
       {/* Contenido central */}
-      <div className="h-full w-full flex flex-col items-center justify-center select-none">
-        <div className="relative flex items-center justify-center mb-1">
-          <div className="absolute inset-0 bg-blue-200 blur-xl opacity-40 group-hover:opacity-60 transition-opacity" />
-          <div className="text-6xl sm:text-7xl font-black text-slate-300 group-hover:text-slate-200 transition-colors tracking-tight">
+      <div className="flex h-full w-full flex-col items-center justify-center select-none">
+        <div className="relative mb-1 flex items-center justify-center">
+          <div className="absolute inset-0 bg-blue-200 opacity-40 blur-xl transition-opacity group-hover:opacity-60" />
+          <div className="text-6xl font-black tracking-tight text-slate-300 transition-colors group-hover:text-slate-200 sm:text-7xl">
             +{batchCount}
           </div>
         </div>
-        <div className="text-[10px] sm:text-xs font-semibold text-slate-500 group-hover:text-slate-600 uppercase tracking-wide">
+        <div className="text-[10px] font-semibold tracking-wide text-slate-500 uppercase group-hover:text-slate-600 sm:text-xs">
           Agregar imágenes
         </div>
         {remainingCount > batchCount && (
-          <div className="mt-1 text-[10px] text-slate-400 group-hover:text-slate-500 font-medium">
+          <div className="mt-1 text-[10px] font-medium text-slate-400 group-hover:text-slate-500">
             {remainingCount - batchCount} más luego
           </div>
         )}
       </div>
       {/* Overlay mejorado: capas múltiples (gradientes, brillo, líneas y shimmer) */}
-      <div className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+      <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100">
         {/* Capa base oscurecedora con gradiente sutil */}
         <div className="absolute inset-0 bg-gradient-to-br from-slate-900/70 via-slate-800/30 to-transparent mix-blend-multiply" />
         {/* Gradiente superior para profundidad */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
         {/* Brillo radial central suave */}
-  <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[160%] h-[160%] bg-[radial-gradient(circle_at_center,rgba(96,165,250,0.15),transparent_70%)] blur-2xl" />
+        <div className="absolute top-1/2 left-1/2 h-[160%] w-[160%] -translate-x-1/2 -translate-y-1/2 bg-[radial-gradient(circle_at_center,rgba(96,165,250,0.15),transparent_70%)] blur-2xl" />
         {/* Líneas diagonales muy sutiles */}
-        <div className="absolute inset-0 opacity-[0.07] bg-[linear-gradient(115deg,rgba(255,255,255,0.15)_0%,rgba(255,255,255,0)_35%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(115deg,rgba(255,255,255,0.15)_0%,rgba(255,255,255,0)_35%)] opacity-[0.07]" />
         {/* Shimmer animado */}
         <div className="absolute inset-0 overflow-hidden rounded-xl">
-          <div className="absolute -inset-[40%] bg-[conic-gradient(from_90deg_at_50%_50%,transparent_0deg,rgba(255,255,255,0.18)_90deg,transparent_180deg)] animate-[spin_9s_linear_infinite]" />
+          <div className="absolute -inset-[40%] animate-[spin_9s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,transparent_0deg,rgba(255,255,255,0.18)_90deg,transparent_180deg)]" />
         </div>
         {/* Borde glow al hacer hover */}
-        <div className="absolute inset-0 rounded-xl ring-1 ring-inset ring-white/10 group-hover:ring-white/25 shadow-[0_0_0_1px_rgba(255,255,255,0.06),0_4px_30px_-4px_rgba(0,0,0,0.6)]" />
+        <div className="absolute inset-0 rounded-xl shadow-[0_0_0_1px_rgba(255,255,255,0.06),0_4px_30px_-4px_rgba(0,0,0,0.6)] ring-1 ring-white/10 ring-inset group-hover:ring-white/25" />
       </div>
     </button>
   );
@@ -341,7 +358,7 @@ const DestinationImageManager = ({
 
   // Recalcular bandera global de subida cuando cambia la lista
   useEffect(() => {
-    const anyUploading = images.some(img => img.status === 'uploading');
+    const anyUploading = images.some((img) => img.status === "uploading");
     setGlobalUploading(anyUploading);
   }, [images]);
 
@@ -375,8 +392,17 @@ const DestinationImageManager = ({
         console.log("⏳ Ignorando fetch Pexels duplicado (en progreso)");
         return;
       }
-      const destKey = destinationInput?.name || JSON.stringify({ lat: destinationInput?.lat, lng: destinationInput?.lng });
-      if (lastDestinationKeyRef.current && lastDestinationKeyRef.current === destKey && isInitialized) {
+      const destKey =
+        destinationInput?.name ||
+        JSON.stringify({
+          lat: destinationInput?.lat,
+          lng: destinationInput?.lng,
+        });
+      if (
+        lastDestinationKeyRef.current &&
+        lastDestinationKeyRef.current === destKey &&
+        isInitialized
+      ) {
         // Evitar regenerar para mismo destino ya inicializado
         console.log("♻️ Evitando refetch Pexels mismo destino ya inicializado");
         return;
@@ -435,18 +461,21 @@ const DestinationImageManager = ({
         // 3) Construir solo 2 queries simples para obtener 10 imágenes totales
         // SIMPLIFICADO: Solo hacer 2 requests en lugar de 50-70
         const simpleQueries = [];
-        
+
         if (destinationName) {
           simpleQueries.push(`${destinationName} turismo`);
           // Solo agregar segunda query si realmente necesitamos más variedad
           if (components?.city && components?.state) {
-            simpleQueries.push(`${components.city} ${components.state} paisajes`);
+            simpleQueries.push(
+              `${components.city} ${components.state} paisajes`,
+            );
           }
         }
 
-        const allQueries = simpleQueries.length > 0 
-          ? simpleQueries 
-          : [`${components?.city || destinationName} lugares turísticos`];
+        const allQueries =
+          simpleQueries.length > 0
+            ? simpleQueries
+            : [`${components?.city || destinationName} lugares turísticos`];
 
         // 4) Ejecutar solo 1-2 llamadas a Pexels con 15 imágenes por request
         const axiosCalls = allQueries.map((query) =>
@@ -461,7 +490,10 @@ const DestinationImageManager = ({
           }),
         );
 
-        console.log(`🔍 Haciendo ${axiosCalls.length} request${axiosCalls.length !== 1 ? 's' : ''} a Pexels API:`, allQueries);
+        console.log(
+          `🔍 Haciendo ${axiosCalls.length} request${axiosCalls.length !== 1 ? "s" : ""} a Pexels API:`,
+          allQueries,
+        );
 
         const responses = await Promise.allSettled(axiosCalls);
 
@@ -492,11 +524,15 @@ const DestinationImageManager = ({
                 !images.some((existingImg) => existingImg.url === newPhoto.url),
             );
 
-            console.log(`📸 Agregando ${newUniquePhotos.length} imágenes de Pexels a galería existente`);
+            console.log(
+              `📸 Agregando ${newUniquePhotos.length} imágenes de Pexels a galería existente`,
+            );
             setAllAvailableImages((prev) => [...prev, ...newUniquePhotos]);
             setImages((prev) => [...prev, ...newUniquePhotos.slice(0, 5)]);
           } else {
-            console.log(`📸 Generando ${photoData.length} imágenes de Pexels (${photoData.slice(0, 10).length} visibles inicialmente)`);
+            console.log(
+              `📸 Generando ${photoData.length} imágenes de Pexels (${photoData.slice(0, 10).length} visibles inicialmente)`,
+            );
             setAllAvailableImages(photoData);
             setImages(photoData.slice(0, 10));
             lastDestinationKeyRef.current = destKey;
@@ -592,7 +628,11 @@ const DestinationImageManager = ({
           size: file.size,
           type: file.type,
         });
-        failures.push({ file, reason: "Archivo inválido (tipo/tamaño)", retriable: false });
+        failures.push({
+          file,
+          reason: "Archivo inválido (tipo/tamaño)",
+          retriable: false,
+        });
         continue;
       }
 
@@ -618,7 +658,10 @@ const DestinationImageManager = ({
         console.log(
           `�📤 (${index + 1}/${fileArray.length}) Subiendo a Cloudinary directo: ${workingFile.name}`,
         );
-        const cloudinaryResult = await cloudinaryService.uploadImage(workingFile, "paquetes");
+        const cloudinaryResult = await cloudinaryService.uploadImage(
+          workingFile,
+          "paquetes",
+        );
         // El servicio retorna response.data directamente => usar propiedades raíz
         const { url, secure_url, public_id } = cloudinaryResult || {};
         if (!url && !secure_url) {
@@ -628,7 +671,7 @@ const DestinationImageManager = ({
           id: `cloudinary-${Date.now()}-${index}`,
           url: url || secure_url,
           cloudinary_public_id: public_id,
-            cloudinary_url: url || secure_url,
+          cloudinary_url: url || secure_url,
           isUploaded: true,
           file: file,
           tipo: "cloudinary",
@@ -639,8 +682,8 @@ const DestinationImageManager = ({
         // Liberar objectURL temporal
         try {
           const ph = placeholderEntries[index];
-          if (ph?.url?.startsWith('blob:')) URL.revokeObjectURL(ph.url);
-        } catch(_) {}
+          if (ph?.url?.startsWith("blob:")) URL.revokeObjectURL(ph.url);
+        } catch (_) {}
         successes.push(finalEntry);
         console.log("🧩 Reemplazando placeholder por imagen final", {
           tempId: placeholderEntries[index]?.id,
@@ -651,16 +694,12 @@ const DestinationImageManager = ({
         // Reemplazar placeholder correspondiente
         setImages((prev) =>
           prev.map((img) =>
-            img.file === file && img.status === "uploading"
-              ? finalEntry
-              : img,
+            img.file === file && img.status === "uploading" ? finalEntry : img,
           ),
         );
         setAllAvailableImages((prev) =>
           prev.map((img) =>
-            img.file === file && img.status === "uploading"
-              ? finalEntry
-              : img,
+            img.file === file && img.status === "uploading" ? finalEntry : img,
           ),
         );
       } catch (err) {
@@ -695,12 +734,12 @@ const DestinationImageManager = ({
 
     // Usar setTimeout 0 para asegurar que React haya aplicado los últimos setImages antes de loguear
     setTimeout(() => {
-      setImages(prev => {
+      setImages((prev) => {
         const logData = {
           total: prev.length,
-          uploading: prev.filter(i => i.status === 'uploading').length,
-            success: prev.filter(i => i.status === 'success').length,
-          error: prev.filter(i => i.status === 'error').length,
+          uploading: prev.filter((i) => i.status === "uploading").length,
+          success: prev.filter((i) => i.status === "success").length,
+          error: prev.filter((i) => i.status === "error").length,
         };
         console.log("🖼️ Estado imágenes tras loop subida:", logData);
         return prev;
@@ -710,11 +749,17 @@ const DestinationImageManager = ({
 
     if (failures.length && successes.length === 0) {
       setStatus("error");
-      const hasConfig = failures.some(f => /upload direct.*400|Invalid extension/i.test(f.reason));
+      const hasConfig = failures.some((f) =>
+        /upload direct.*400|Invalid extension/i.test(f.reason),
+      );
       if (hasConfig) {
-        setError("Configuración Cloudinary inválida (preset). Revisa consola para pasos de corrección.");
+        setError(
+          "Configuración Cloudinary inválida (preset). Revisa consola para pasos de corrección.",
+        );
       } else {
-        setError(`Error al procesar las imágenes (0 subidas, ${failures.length} fallidas)`);
+        setError(
+          `Error al procesar las imágenes (0 subidas, ${failures.length} fallidas)`,
+        );
       }
     } else if (failures.length && successes.length > 0) {
       setStatus("partial");
@@ -727,9 +772,7 @@ const DestinationImageManager = ({
     }
 
     if (failures.length) {
-      console.groupCollapsed(
-        `📋 Resumen fallos subida (${failures.length}):`,
-      );
+      console.groupCollapsed(`📋 Resumen fallos subida (${failures.length}):`);
       failures.forEach((f) => console.log(f.file.name, f.reason, f.status));
       console.groupEnd();
       setFailedUploads(failures);
@@ -808,7 +851,9 @@ const DestinationImageManager = ({
         newFailures.push({ file, reason, status, retriable: status !== 413 });
         setImages((prev) =>
           prev.map((img) =>
-            img.file === file ? { ...img, status: "error", errorReason: reason } : img,
+            img.file === file
+              ? { ...img, status: "error", errorReason: reason }
+              : img,
           ),
         );
       }
@@ -850,28 +895,37 @@ const DestinationImageManager = ({
     setAllAvailableImages(newAll);
 
     if (newImages.length === 0) {
-      console.log('🧹 Galería vacía tras eliminar última imagen.');
+      console.log("🧹 Galería vacía tras eliminar última imagen.");
       // No regenerar automáticamente, dejar que el usuario decida
-      setStatus('idle');
+      setStatus("idle");
     }
   };
 
   // Función para vaciar todas las imágenes de Pexels
   const handleClearPexelsImages = () => {
-    const pexelsCount = images.filter((img) => img.source === 'pexels' || (img.tipo === 'url' && !img.isUploaded)).length;
+    const pexelsCount = images.filter(
+      (img) =>
+        img.source === "pexels" || (img.tipo === "url" && !img.isUploaded),
+    ).length;
     console.log(`🗑️ Vaciando ${pexelsCount} imágenes de Pexels...`);
-    
-    const userUploadedImages = images.filter((img) => img.source === 'user_upload' && img.isUploaded);
-    const userUploadedAll = allAvailableImages.filter((img) => img.source === 'user_upload' && img.isUploaded);
-    
+
+    const userUploadedImages = images.filter(
+      (img) => img.source === "user_upload" && img.isUploaded,
+    );
+    const userUploadedAll = allAvailableImages.filter(
+      (img) => img.source === "user_upload" && img.isUploaded,
+    );
+
     setImages(userUploadedImages);
     setAllAvailableImages(userUploadedAll);
-    
+
     if (userUploadedImages.length === 0) {
-      setStatus('idle');
-      console.log('✅ Todas las imágenes eliminadas. Galería vacía.');
+      setStatus("idle");
+      console.log("✅ Todas las imágenes eliminadas. Galería vacía.");
     } else {
-      console.log(`✅ ${pexelsCount} imágenes de Pexels eliminadas. ${userUploadedImages.length} imágenes de usuario permanecen.`);
+      console.log(
+        `✅ ${pexelsCount} imágenes de Pexels eliminadas. ${userUploadedImages.length} imágenes de usuario permanecen.`,
+      );
     }
   };
 
@@ -971,7 +1025,7 @@ const DestinationImageManager = ({
 
   return (
     <div
-      className={`transition-all duration-300 rounded-xl ${
+      className={`rounded-xl transition-all duration-300 ${
         isDragging
           ? "border-4 border-dashed border-blue-500 bg-blue-50/50 backdrop-blur-sm"
           : "border-2 border-transparent"
@@ -982,15 +1036,15 @@ const DestinationImageManager = ({
       onDrop={handleContainerDrop}
     >
       {globalUploading && (
-        <div className="mb-4 flex items-center gap-3 text-sm text-slate-600 bg-slate-50 border border-slate-200 px-4 py-2 rounded-lg">
-          <div className="w-4 h-4 border-2 border-slate-300 border-t-blue-600 rounded-full animate-spin" />
+        <div className="mb-4 flex items-center gap-3 rounded-lg border border-slate-200 bg-slate-50 px-4 py-2 text-sm text-slate-600">
+          <div className="h-4 w-4 animate-spin rounded-full border-2 border-slate-300 border-t-blue-600" />
           <span>Subiendo imágenes a Cloudinary…</span>
         </div>
       )}
       {isDragging && (
-        <div className="absolute inset-0 z-50 flex items-center justify-center bg-blue-50/80 backdrop-blur-sm rounded-xl">
-          <div className="bg-blue-600 text-white px-6 py-4 rounded-xl shadow-xl flex items-center gap-3">
-            <FiUpload className="w-6 h-6" />
+        <div className="absolute inset-0 z-50 flex items-center justify-center rounded-xl bg-blue-50/80 backdrop-blur-sm">
+          <div className="flex items-center gap-3 rounded-xl bg-blue-600 px-6 py-4 text-white shadow-xl">
+            <FiUpload className="h-6 w-6" />
             <div>
               <p className="font-semibold">Suelta las imágenes aquí</p>
               <p className="text-sm opacity-90">
@@ -1000,10 +1054,10 @@ const DestinationImageManager = ({
           </div>
         </div>
       )}
-      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-2 sm:mb-4">
-        <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
-          <label className="group relative bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-xl shadow-lg cursor-pointer transition-all duration-200 hover:shadow-xl hover:scale-105 flex items-center justify-center gap-2 w-full sm:w-auto">
-            <FiUpload className="w-4 h-4" />
+      <div className="mb-2 flex flex-col gap-4 sm:mb-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
+          <label className="group relative flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3 font-semibold text-white shadow-lg transition-all duration-200 hover:scale-105 hover:bg-blue-700 hover:shadow-xl sm:w-auto">
+            <FiUpload className="h-4 w-4" />
             <span>Subir Imágenes</span>
             <input
               type="file"
@@ -1015,53 +1069,58 @@ const DestinationImageManager = ({
           </label>
 
           {/* Botón que alterna entre Generar y Vaciar imágenes de Pexels */}
-          {destination?.name && (() => {
-            const hasPexelsImages = images.some(img => img.source === 'pexels' || (img.tipo === 'url' && !img.isUploaded));
-            
-            if (hasPexelsImages) {
-              // Mostrar botón "Vaciar imágenes" si hay imágenes de Pexels
-              return (
-                <button
-                  type="button"
-                  onClick={handleClearPexelsImages}
-                  className="bg-red-600 hover:bg-red-700 text-white font-semibold py-3 px-6 rounded-xl shadow-lg transition-all duration-200 hover:shadow-xl hover:scale-105 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 w-full sm:w-auto"
-                  disabled={status === "loading"}
-                >
-                  <FiTrash2 className="w-4 h-4" />
-                  Vaciar imágenes
-                </button>
+          {destination?.name &&
+            (() => {
+              const hasPexelsImages = images.some(
+                (img) =>
+                  img.source === "pexels" ||
+                  (img.tipo === "url" && !img.isUploaded),
               );
-            } else {
-              // Mostrar botón "Generar imágenes" si no hay imágenes de Pexels
-              return (
-                <button
-                  type="button"
-                  onClick={() => fetchImagesFromPexels(destination)}
-                  className="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 px-6 rounded-xl shadow-lg transition-all duration-200 hover:shadow-xl hover:scale-105 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 w-full sm:w-auto"
-                  disabled={status === "loading"}
-                >
-                  <FiSearch className="w-4 h-4" />
-                  {status === "loading" ? "Generando..." : "Generar imágenes"}
-                </button>
-              );
-            }
-          })()}
+
+              if (hasPexelsImages) {
+                // Mostrar botón "Vaciar imágenes" si hay imágenes de Pexels
+                return (
+                  <button
+                    type="button"
+                    onClick={handleClearPexelsImages}
+                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-red-600 px-6 py-3 font-semibold text-white shadow-lg transition-all duration-200 hover:scale-105 hover:bg-red-700 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100 sm:w-auto"
+                    disabled={status === "loading"}
+                  >
+                    <FiTrash2 className="h-4 w-4" />
+                    Vaciar imágenes
+                  </button>
+                );
+              } else {
+                // Mostrar botón "Generar imágenes" si no hay imágenes de Pexels
+                return (
+                  <button
+                    type="button"
+                    onClick={() => fetchImagesFromPexels(destination)}
+                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-6 py-3 font-semibold text-white shadow-lg transition-all duration-200 hover:scale-105 hover:bg-emerald-700 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100 sm:w-auto"
+                    disabled={status === "loading"}
+                  >
+                    <FiSearch className="h-4 w-4" />
+                    {status === "loading" ? "Generando..." : "Generar imágenes"}
+                  </button>
+                );
+              }
+            })()}
         </div>
 
         {/* Estadísticas - Solo visible en desktop */}
         {images.length > 0 && (
-          <div className="hidden sm:flex items-center gap-4 text-sm text-slate-600">
+          <div className="hidden items-center gap-4 text-sm text-slate-600 sm:flex">
             <div className="flex items-center gap-2">
-              <FiImage className="w-4 h-4" />
+              <FiImage className="h-4 w-4" />
               <span className="font-medium">
                 {images.length} imagen{images.length !== 1 ? "es" : ""}
               </span>
             </div>
             {/* Indicadores de tipos de imagen */}
-            <div className="flex items-center gap-3 flex-wrap">
+            <div className="flex flex-wrap items-center gap-3">
               {images.filter((img) => img.isUploaded).length > 0 && (
-                <div className="flex items-center gap-1 px-2 py-1 bg-green-100 text-green-700 rounded-lg text-xs font-medium">
-                  <FiUpload className="w-3 h-3" />
+                <div className="flex items-center gap-1 rounded-lg bg-green-100 px-2 py-1 text-xs font-medium text-green-700">
+                  <FiUpload className="h-3 w-3" />
                   <span className="whitespace-nowrap">
                     {images.filter((img) => img.isUploaded).length} Subida
                     {images.filter((img) => img.isUploaded).length !== 1
@@ -1071,8 +1130,8 @@ const DestinationImageManager = ({
                 </div>
               )}
               {images.filter((img) => !img.isUploaded).length > 0 && (
-                <div className="flex items-center gap-1 px-2 py-1 bg-blue-100 text-blue-700 rounded-lg text-xs font-medium">
-                  <FiSearch className="w-3 h-3" />
+                <div className="flex items-center gap-1 rounded-lg bg-blue-100 px-2 py-1 text-xs font-medium text-blue-700">
+                  <FiSearch className="h-3 w-3" />
                   <span className="whitespace-nowrap">
                     {images.filter((img) => !img.isUploaded).length} URL
                   </span>
@@ -1083,24 +1142,24 @@ const DestinationImageManager = ({
         )}
       </div>
 
-  {status === "loading" && images.length === 0 && <Spinner />}
+      {status === "loading" && images.length === 0 && <Spinner />}
 
       {status === "error" && (
-        <div className="bg-red-50 border border-red-200 rounded-xl p-6 text-center">
-          <div className="flex justify-center mb-3">
-            <div className="bg-red-100 p-3 rounded-full">
-              <FiImage className="w-6 h-6 text-red-600" />
+        <div className="rounded-xl border border-red-200 bg-red-50 p-6 text-center">
+          <div className="mb-3 flex justify-center">
+            <div className="rounded-full bg-red-100 p-3">
+              <FiImage className="h-6 w-6 text-red-600" />
             </div>
           </div>
-          <h3 className="text-red-800 font-semibold mb-2">
+          <h3 className="mb-2 font-semibold text-red-800">
             Error al cargar imágenes
           </h3>
-          <p className="text-red-600 text-sm">{error}</p>
+          <p className="text-sm text-red-600">{error}</p>
           {failedUploads.length > 0 && (
             <button
               type="button"
               onClick={retryFailedUploads}
-              className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white text-sm font-medium shadow focus:outline-none focus:ring-2 focus:ring-red-400 focus:ring-offset-1 transition"
+              className="mt-4 inline-flex items-center gap-2 rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white shadow transition hover:bg-red-700 focus:ring-2 focus:ring-red-400 focus:ring-offset-1 focus:outline-none"
             >
               Reintentar fallidas ({failedUploads.length})
             </button>
@@ -1109,26 +1168,26 @@ const DestinationImageManager = ({
       )}
 
       {status === "partial" && (
-        <div className="bg-amber-50 border border-amber-200 rounded-xl p-6 text-center">
-          <div className="flex justify-center mb-3">
-            <div className="bg-amber-100 p-3 rounded-full">
-              <FiImage className="w-6 h-6 text-amber-600" />
+        <div className="rounded-xl border border-amber-200 bg-amber-50 p-6 text-center">
+          <div className="mb-3 flex justify-center">
+            <div className="rounded-full bg-amber-100 p-3">
+              <FiImage className="h-6 w-6 text-amber-600" />
             </div>
           </div>
-          <h3 className="text-amber-800 font-semibold mb-2">
+          <h3 className="mb-2 font-semibold text-amber-800">
             Subida parcial de imágenes
           </h3>
-          <p className="text-amber-700 text-sm">
+          <p className="text-sm text-amber-700">
             {error || "Algunas imágenes no pudieron subirse"}
           </p>
-          <p className="text-amber-600 text-xs mt-2">
+          <p className="mt-2 text-xs text-amber-600">
             Revisa la consola para detalles y vuelve a intentar las fallidas.
           </p>
           {failedUploads.length > 0 && (
             <button
               type="button"
               onClick={retryFailedUploads}
-              className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-sm font-medium shadow focus:outline-none focus:ring-2 focus:ring-amber-400 focus:ring-offset-1 transition"
+              className="mt-4 inline-flex items-center gap-2 rounded-lg bg-amber-600 px-4 py-2 text-sm font-medium text-white shadow transition hover:bg-amber-700 focus:ring-2 focus:ring-amber-400 focus:ring-offset-1 focus:outline-none"
             >
               Reintentar fallidas ({failedUploads.length})
             </button>
@@ -1138,40 +1197,40 @@ const DestinationImageManager = ({
 
       {status === "idle" && (
         <div
-          className={`text-center p-8 border-2 border-dashed rounded-xl transition-all duration-300 ${
+          className={`rounded-xl border-2 border-dashed p-8 text-center transition-all duration-300 ${
             isDragging
               ? "border-blue-500 bg-blue-50"
               : "border-slate-300 bg-slate-50 hover:border-slate-400"
           }`}
         >
-          <div className="flex justify-center mb-4">
-            <div className="bg-slate-100 p-4 rounded-full">
-              <FiImage className="w-8 h-8 text-slate-400" />
+          <div className="mb-4 flex justify-center">
+            <div className="rounded-full bg-slate-100 p-4">
+              <FiImage className="h-8 w-8 text-slate-400" />
             </div>
           </div>
-          <h3 className="text-slate-700 font-semibold mb-2">
+          <h3 className="mb-2 font-semibold text-slate-700">
             Selecciona un destino en el mapa
           </h3>
-          <p className="text-slate-500 text-sm">
+          <p className="text-sm text-slate-500">
             Arrastra y suelta imágenes aquí o haz clic en el botón para subirlas
           </p>
         </div>
       )}
 
       {status === "no_photos" && (
-        <div className="bg-amber-50 border border-amber-200 rounded-xl p-6 text-center">
-          <div className="flex justify-center mb-3">
-            <div className="bg-amber-100 p-3 rounded-full">
-              <FiSearch className="w-6 h-6 text-amber-600" />
+        <div className="rounded-xl border border-amber-200 bg-amber-50 p-6 text-center">
+          <div className="mb-3 flex justify-center">
+            <div className="rounded-full bg-amber-100 p-3">
+              <FiSearch className="h-6 w-6 text-amber-600" />
             </div>
           </div>
-          <h3 className="text-amber-800 font-semibold mb-2">
+          <h3 className="mb-2 font-semibold text-amber-800">
             No se encontraron imágenes
           </h3>
-          <p className="text-amber-600 text-sm mb-3">
+          <p className="mb-3 text-sm text-amber-600">
             No se encontraron imágenes para este destino en Pexels
           </p>
-          <p className="text-amber-500 text-xs">
+          <p className="text-xs text-amber-500">
             ¡No te preocupes! Puedes subir las tuyas usando el botón de arriba
           </p>
         </div>
@@ -1185,9 +1244,13 @@ const DestinationImageManager = ({
             ).length;
             const hasMore = remainingCount > 0;
             const batchCount = remainingCount >= 10 ? 10 : remainingCount;
-            const hasVisiblePexels = images.some(img => img.source === 'pexels' || (img.tipo === 'url' && !img.isUploaded));
+            const hasVisiblePexels = images.some(
+              (img) =>
+                img.source === "pexels" ||
+                (img.tipo === "url" && !img.isUploaded),
+            );
             return (
-              <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4 lg:gap-6">
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 sm:gap-4 md:grid-cols-3 lg:grid-cols-4 lg:gap-6 xl:grid-cols-5">
                 {images.map((image, index) => (
                   <ImageTile
                     key={image.id}
@@ -1219,8 +1282,8 @@ const DestinationImageManager = ({
 
       {/* Mensaje informativo en modo edición */}
       {isEdit && (
-        <div className="mb-4 -mt-1 text-xs sm:text-sm flex items-start gap-2 bg-amber-50 border border-amber-200 text-amber-700 px-3 py-2 rounded-lg">
-          <FiInfo className="w-4 h-4 mt-0.5 flex-shrink-0" />
+        <div className="-mt-1 mb-4 flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-700 sm:text-sm">
+          <FiInfo className="mt-0.5 h-4 w-4 flex-shrink-0" />
           <span>
             Puedes generar o subir más imágenes. Los cambios solo se guardarán
             al pulsar <strong>Actualizar Paquete</strong>.

@@ -1,7 +1,7 @@
 const PackageHeader = ({ nombre_paquete, origen, destino }) => (
-  <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent text-white p-6">
+  <div className="absolute right-0 bottom-0 left-0 bg-gradient-to-t from-black/80 to-transparent p-6 text-white">
     <div className="container mx-auto">
-      <h1 className="text-4xl font-bold mb-2">{nombre_paquete}</h1>
+      <h1 className="mb-2 text-4xl font-bold">{nombre_paquete}</h1>
       <div className="flex items-center">
         <p className="text-lg">
           {origen} <span className="mx-2">→</span> {destino}

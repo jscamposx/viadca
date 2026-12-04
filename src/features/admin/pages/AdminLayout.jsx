@@ -67,7 +67,7 @@ const NotificationProvider = ({ children }) => {
     >
       {children}
 
-      <div className="fixed top-0 right-0 left-0 sm:left-auto w-full sm:max-w-sm p-2 sm:p-4 pointer-events-none z-[1000]">
+      <div className="pointer-events-none fixed top-0 right-0 left-0 z-[1000] w-full p-2 sm:left-auto sm:max-w-sm sm:p-4">
         <div className="space-y-2">
           {notifications.map((notif, index) => (
             <div key={notif.id} className="pointer-events-auto">
@@ -86,11 +86,10 @@ const NotificationProvider = ({ children }) => {
         </div>
 
         {notifications.length > 1 && (
-          <div className="mt-4 flex justify-end pointer-events-auto">
+          <div className="pointer-events-auto mt-4 flex justify-end">
             <button
               onClick={clearAll}
-              className="text-xs px-3 py-1.5 bg-gray-600 hover:bg-gray-700 text-white rounded-lg
-                         transition-all duration-200 shadow-lg hover:scale-105 active:scale-95"
+              className="rounded-lg bg-gray-600 px-3 py-1.5 text-xs text-white shadow-lg transition-all duration-200 hover:scale-105 hover:bg-gray-700 active:scale-95"
             >
               Limpiar todas ({notifications.length})
             </button>
@@ -139,7 +138,7 @@ const AdminLayout = () => {
 
   return (
     <NotificationProvider>
-      <div className="bg-gray-100 min-h-screen">
+      <div className="min-h-screen bg-gray-100">
         {/* Solo ocultar AdminNav en móviles cuando estemos en páginas de formulario */}
         {!shouldHideNav && (
           <AdminNav isOpen={isSidebarOpen} setIsOpen={setSidebarOpen} />
@@ -155,7 +154,7 @@ const AdminLayout = () => {
                   : "ml-20"
           }`}
         >
-          <div className=" bg-white">
+          <div className="bg-white">
             <Outlet />
           </div>
         </main>

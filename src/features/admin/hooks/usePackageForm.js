@@ -17,9 +17,15 @@ import {
   createPatchSummary,
 } from "../../../utils/patchLogger";
 import { sanitizeMoneda } from "../../../utils/priceUtils";
-import { formatDateForBackend, formatDateForInput, isValidISODate } from "../../../utils/dateHelpers";
+import {
+  formatDateForBackend,
+  formatDateForInput,
+  isValidISODate,
+} from "../../../utils/dateHelpers";
 // Import Cloudinary (named + default fallback al final para robustez en dev hot reload)
-import cloudinaryDefault, { cloudinaryService as cloudinaryNamed } from "../../../services/cloudinaryService.js";
+import cloudinaryDefault, {
+  cloudinaryService as cloudinaryNamed,
+} from "../../../services/cloudinaryService.js";
 
 const isUUID = (str) =>
   /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-5][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$/i.test(
@@ -31,7 +37,9 @@ export const usePackageForm = (initialPackageData = null) => {
   const cloudinarySvc = cloudinaryNamed || cloudinaryDefault || null;
   if (!cloudinarySvc) {
     // eslint-disable-next-line no-console
-    console.error("[usePackageForm] cloudinarySvc inexistente: subida de imágenes de hotel fallará");
+    console.error(
+      "[usePackageForm] cloudinarySvc inexistente: subida de imágenes de hotel fallará",
+    );
   }
 
   const originalDataRef = useRef(null);
@@ -46,7 +54,7 @@ export const usePackageForm = (initialPackageData = null) => {
     descuento: "",
     anticipo: null,
     precio_total: "",
-  personas: "",
+    personas: "",
     // Nuevos campos desglosados opcionales
     precio_vuelo: "",
     precio_hospedaje: "",
@@ -79,7 +87,14 @@ export const usePackageForm = (initialPackageData = null) => {
     favorito: false,
   });
   // Progreso imágenes hotel (A-D)
-  const [hotelImagesProgress, setHotelImagesProgress] = useState({ total: 0, processed: 0, dropped: 0, errors: 0, inProgress: false, lastMessage: null });
+  const [hotelImagesProgress, setHotelImagesProgress] = useState({
+    total: 0,
+    processed: 0,
+    dropped: 0,
+    errors: 0,
+    inProgress: false,
+    lastMessage: null,
+  });
   // Cache de resultados de subida/descarga para hoteles (evita repetir Cloudinary/descargas)
   const hotelImageCacheRef = useRef({});
   // Estructura: {
@@ -144,7 +159,9 @@ export const usePackageForm = (initialPackageData = null) => {
             file: null,
             // Añadir metadatos Cloudinary para que el flujo reconozca imágenes existentes correctamente
             cloudinary_public_id: img.cloudinary_public_id || null,
-            cloudinary_url: img.cloudinary_url || (img.tipo === "cloudinary" ? imageUrl : null),
+            cloudinary_url:
+              img.cloudinary_url ||
+              (img.tipo === "cloudinary" ? imageUrl : null),
             // Preservar el contenido original para comparaciones
             originalContent: img.contenido,
           };
@@ -186,11 +203,13 @@ export const usePackageForm = (initialPackageData = null) => {
             : String(parseInt(initialPackageData.personas, 10)),
         // Mapear nuevos campos (pueden venir como string o número o null)
         precio_vuelo:
-          initialPackageData.precio_vuelo === null || initialPackageData.precio_vuelo === undefined
+          initialPackageData.precio_vuelo === null ||
+          initialPackageData.precio_vuelo === undefined
             ? ""
             : String(initialPackageData.precio_vuelo),
         precio_hospedaje:
-          initialPackageData.precio_hospedaje === null || initialPackageData.precio_hospedaje === undefined
+          initialPackageData.precio_hospedaje === null ||
+          initialPackageData.precio_hospedaje === undefined
             ? ""
             : String(initialPackageData.precio_hospedaje),
         precio_original:
@@ -211,11 +230,12 @@ export const usePackageForm = (initialPackageData = null) => {
           initialPackageData.esPublico !== undefined
             ? initialPackageData.esPublico
             : true,
-        tipoAcceso: initialPackageData.tipoAcceso || 
-          (initialPackageData.esPublico ? 'publico' : 'privado'),
-        usuariosAutorizadosIds: initialPackageData.usuariosAutorizados 
-          ? initialPackageData.usuariosAutorizados.map(u => u.id)
-          : (initialPackageData.usuariosAutorizadosIds || []),
+        tipoAcceso:
+          initialPackageData.tipoAcceso ||
+          (initialPackageData.esPublico ? "publico" : "privado"),
+        usuariosAutorizadosIds: initialPackageData.usuariosAutorizados
+          ? initialPackageData.usuariosAutorizados.map((u) => u.id)
+          : initialPackageData.usuariosAutorizadosIds || [],
         origen: initialPackageData.origen || "Durango, México",
         origen_lat: initialPackageData.origen_lat || 24.0277,
         origen_lng: initialPackageData.origen_lng || -104.6532,
@@ -229,15 +249,19 @@ export const usePackageForm = (initialPackageData = null) => {
         destino_pais: initialDestino.pais || "",
         additionalDestinations: (initialPackageData.destinos || [])
           .slice(1)
-          .filter(dest => dest.destino_lat && dest.destino_lng)
+          .filter((dest) => dest.destino_lat && dest.destino_lng)
           .map((dest) => ({
-            name: dest.destino || dest.ciudad || [dest.ciudad, dest.estado].filter(Boolean).join(", ") || "Destino",
+            name:
+              dest.destino ||
+              dest.ciudad ||
+              [dest.ciudad, dest.estado].filter(Boolean).join(", ") ||
+              "Destino",
             lat: parseFloat(dest.destino_lat),
             lng: parseFloat(dest.destino_lng),
           })),
         additionalDestinationsDetailed: (initialPackageData.destinos || [])
           .slice(1)
-          .filter(dest => dest.destino_lat && dest.destino_lng)
+          .filter((dest) => dest.destino_lat && dest.destino_lng)
           .map((dest) => ({
             ciudad: dest.ciudad || dest.destino || "",
             estado: dest.estado || "",
@@ -292,13 +316,19 @@ export const usePackageForm = (initialPackageData = null) => {
     (place) => {
       // Soportar dos formatos: Google Maps (geometry.location) y OSM (lat/lng directos)
       let lat, lng, ciudad, estado, pais, display;
-      
+
       if (place.geometry && place.geometry.location) {
         // Formato Google Maps (legacy)
         const { geometry, formatted_address } = place;
-        lat = typeof geometry.location.lat === 'function' ? geometry.location.lat() : geometry.location.lat;
-        lng = typeof geometry.location.lng === 'function' ? geometry.location.lng() : geometry.location.lng;
-        
+        lat =
+          typeof geometry.location.lat === "function"
+            ? geometry.location.lat()
+            : geometry.location.lat;
+        lng =
+          typeof geometry.location.lng === "function"
+            ? geometry.location.lng()
+            : geometry.location.lng;
+
         const comps = place.address_components || [];
         const getComp = (type) => {
           const c = comps.find((ac) => ac.types.includes(type));
@@ -322,9 +352,9 @@ export const usePackageForm = (initialPackageData = null) => {
         pais = place.country || "";
         display = place.address || place.name || place.displayName || "";
       }
-      
+
       if (!lat || !lng) return;
-      
+
       setFormData((prev) => ({
         ...prev,
         ...(selectionMode === "destino"
@@ -406,9 +436,10 @@ export const usePackageForm = (initialPackageData = null) => {
     }
 
     if (name === "personas") {
-      const cleaned = value === "" || value === null || value === undefined
-        ? ""
-        : String(value).replace(/[^0-9]/g, "");
+      const cleaned =
+        value === "" || value === null || value === undefined
+          ? ""
+          : String(value).replace(/[^0-9]/g, "");
       const normalized = cleaned === "" ? "" : cleaned.replace(/^0+/, "");
       const limited = normalized === "" ? "" : normalized.slice(0, 3);
       setFormData((prev) => ({ ...prev, personas: limited }));
@@ -466,9 +497,9 @@ export const usePackageForm = (initialPackageData = null) => {
       additionalDestinations: prev.additionalDestinations.filter(
         (_, i) => i !== index,
       ),
-      additionalDestinationsDetailed: (prev.additionalDestinationsDetailed || []).filter(
-        (_, i) => i !== index,
-      ),
+      additionalDestinationsDetailed: (
+        prev.additionalDestinationsDetailed || []
+      ).filter((_, i) => i !== index),
     }));
   }, []);
 
@@ -476,7 +507,7 @@ export const usePackageForm = (initialPackageData = null) => {
     setFormData((prev) => {
       const newDestinations = [...(prev.additionalDestinations || [])];
       newDestinations[index] = updatedDestination;
-      
+
       // También actualizar additionalDestinationsDetailed para mantener consistencia
       const newDetailed = [...(prev.additionalDestinationsDetailed || [])];
 
@@ -508,7 +539,7 @@ export const usePackageForm = (initialPackageData = null) => {
         lat: updatedDestination.lat,
         lng: updatedDestination.lng,
       };
-      
+
       return {
         ...prev,
         additionalDestinations: newDestinations,
@@ -591,7 +622,8 @@ export const usePackageForm = (initialPackageData = null) => {
         errors.push(msg);
         errorMap.fecha_inicio = msg;
       } else if (!isValidISODate(formData.fecha_inicio)) {
-        const msg = "La fecha de inicio no tiene un formato válido (YYYY-MM-DD)";
+        const msg =
+          "La fecha de inicio no tiene un formato válido (YYYY-MM-DD)";
         errors.push(msg);
         errorMap.fecha_inicio = msg;
       }
@@ -606,7 +638,11 @@ export const usePackageForm = (initialPackageData = null) => {
       }
 
       const precio = parseFloat(formData.precio_total);
-      if (formData.precio_total === null || formData.precio_total === undefined || formData.precio_total === "") {
+      if (
+        formData.precio_total === null ||
+        formData.precio_total === undefined ||
+        formData.precio_total === ""
+      ) {
         const msg = "El precio total es obligatorio";
         errors.push(msg);
         errorMap.precio_total = msg;
@@ -769,7 +805,15 @@ export const usePackageForm = (initialPackageData = null) => {
       orden: idx + 1,
     }));
     if (normalizedImages.length) {
-      console.log("🔢 Orden normalizado previo a envío:", normalizedImages.map(i => ({ id: i.id, orden: i.orden, tipo: i.tipo, cloudinary_public_id: i.cloudinary_public_id })));
+      console.log(
+        "🔢 Orden normalizado previo a envío:",
+        normalizedImages.map((i) => ({
+          id: i.id,
+          orden: i.orden,
+          tipo: i.tipo,
+          cloudinary_public_id: i.cloudinary_public_id,
+        })),
+      );
     }
 
     if (processingFlags.images) {
@@ -797,12 +841,18 @@ export const usePackageForm = (initialPackageData = null) => {
       keys: Object.keys(finalPayload),
       mayoristasIds: finalPayload.mayoristasIds,
       usuariosAutorizadosIds: finalPayload.usuariosAutorizadosIds,
-      fechas: finalPayload.fecha_inicio || finalPayload.fecha_fin ? {
-        fecha_inicio: finalPayload.fecha_inicio,
-        fecha_fin: finalPayload.fecha_fin,
-        formatoCorrecto: (!finalPayload.fecha_inicio || /^\d{4}-\d{2}-\d{2}$/.test(finalPayload.fecha_inicio)) && 
-                        (!finalPayload.fecha_fin || /^\d{4}-\d{2}-\d{2}$/.test(finalPayload.fecha_fin))
-      } : 'sin cambios en fechas',
+      fechas:
+        finalPayload.fecha_inicio || finalPayload.fecha_fin
+          ? {
+              fecha_inicio: finalPayload.fecha_inicio,
+              fecha_fin: finalPayload.fecha_fin,
+              formatoCorrecto:
+                (!finalPayload.fecha_inicio ||
+                  /^\d{4}-\d{2}-\d{2}$/.test(finalPayload.fecha_inicio)) &&
+                (!finalPayload.fecha_fin ||
+                  /^\d{4}-\d{2}-\d{2}$/.test(finalPayload.fecha_fin)),
+            }
+          : "sin cambios en fechas",
       payload: finalPayload,
     });
 
@@ -823,7 +873,8 @@ export const usePackageForm = (initialPackageData = null) => {
         updatedOriginalData.mayoristasIds = formData.mayoristasIds || [];
       } else if (key === "usuariosAutorizadosIds") {
         // Para usuarios autorizados, actualizar usuariosAutorizadosIds en el estado
-        updatedOriginalData.usuariosAutorizadosIds = formData.usuariosAutorizadosIds || [];
+        updatedOriginalData.usuariosAutorizadosIds =
+          formData.usuariosAutorizadosIds || [];
       } else if (key !== "hotel" || typeof finalPayload[key] !== "string") {
         // Para otros campos (excepto hotel con string), aplicar directamente
         updatedOriginalData[key] = finalPayload[key];
@@ -869,7 +920,15 @@ export const usePackageForm = (initialPackageData = null) => {
       orden: idx + 1,
     }));
     if (normalizedImages.length) {
-      console.log("🔢 Orden normalizado (CREACIÓN):", normalizedImages.map(i => ({ id: i.id, orden: i.orden, tipo: i.tipo, cloudinary_public_id: i.cloudinary_public_id })));
+      console.log(
+        "🔢 Orden normalizado (CREACIÓN):",
+        normalizedImages.map((i) => ({
+          id: i.id,
+          orden: i.orden,
+          tipo: i.tipo,
+          cloudinary_public_id: i.cloudinary_public_id,
+        })),
+      );
     }
     const packageImages = await processImages(normalizedImages);
     const hotelPayload = await processHotel(formData.hotel);
@@ -891,9 +950,15 @@ export const usePackageForm = (initialPackageData = null) => {
         .map((p) => p.trim())
         .filter(Boolean);
 
-      if (parts.length === 1) return { ciudad: parts[0], estado: null, pais: null };
-      if (parts.length === 2) return { ciudad: parts[0], estado: null, pais: parts[1] };
-      return { ciudad: parts[0], estado: parts[1] || null, pais: parts[parts.length - 1] || null };
+      if (parts.length === 1)
+        return { ciudad: parts[0], estado: null, pais: null };
+      if (parts.length === 2)
+        return { ciudad: parts[0], estado: null, pais: parts[1] };
+      return {
+        ciudad: parts[0],
+        estado: parts[1] || null,
+        pais: parts[parts.length - 1] || null,
+      };
     };
 
     const defaultPais =
@@ -907,15 +972,13 @@ export const usePackageForm = (initialPackageData = null) => {
       const lngNum = parseOptionalFloat(lng);
       if (latNum === null || lngNum === null) return null;
 
-      const display =
-        displayName ||
-        detailed?.name ||
-        detailed?.ciudad ||
-        "";
+      const display = displayName || detailed?.name || detailed?.ciudad || "";
       const parsed = parseDisplay(display);
 
       // Permitir que detailed.ciudad sea un display completo tipo "Guadalajara, Región, País"
-      const detailedCiudadParsed = detailed?.ciudad ? parseDisplay(detailed.ciudad) : null;
+      const detailedCiudadParsed = detailed?.ciudad
+        ? parseDisplay(detailed.ciudad)
+        : null;
 
       const ciudad =
         detailed?.ciudad ||
@@ -1031,7 +1094,8 @@ export const usePackageForm = (initialPackageData = null) => {
       ...(formData.precio_hospedaje !== undefined
         ? {
             precio_hospedaje:
-              formData.precio_hospedaje === "" || formData.precio_hospedaje === null
+              formData.precio_hospedaje === "" ||
+              formData.precio_hospedaje === null
                 ? null
                 : parseFloat(formData.precio_hospedaje),
           }
@@ -1049,7 +1113,8 @@ export const usePackageForm = (initialPackageData = null) => {
         formData.notas && formData.notas.trim() !== "" ? formData.notas : null,
       activo: formData.activo,
       esPublico: formData.esPublico !== undefined ? formData.esPublico : true,
-      tipoAcceso: formData.tipoAcceso || (formData.esPublico ? 'publico' : 'privado'),
+      tipoAcceso:
+        formData.tipoAcceso || (formData.esPublico ? "publico" : "privado"),
       usuariosAutorizadosIds: formData.usuariosAutorizadosIds || [],
       mayoristasIds: formData.mayoristasIds,
       itinerario_texto: formData.itinerario_texto || "",
@@ -1063,12 +1128,18 @@ export const usePackageForm = (initialPackageData = null) => {
       fechas: {
         fecha_inicio: payload.fecha_inicio,
         fecha_fin: payload.fecha_fin,
-        formatoCorrecto: /^\d{4}-\d{2}-\d{2}$/.test(payload.fecha_inicio) && /^\d{4}-\d{2}-\d{2}$/.test(payload.fecha_fin)
+        formatoCorrecto:
+          /^\d{4}-\d{2}-\d{2}$/.test(payload.fecha_inicio) &&
+          /^\d{4}-\d{2}-\d{2}$/.test(payload.fecha_fin),
       },
       mayoristasIncluded: "mayoristasIds" in payload,
       mayoristasCount: (payload.mayoristasIds || []).length,
       usuariosAutorizadosIds: payload.usuariosAutorizadosIds || [],
-      imagenesResumen: payload.imagenes.map(i => ({ orden: i.orden, tipo: i.tipo, tienePublicId: !!i.cloudinary_public_id })),
+      imagenesResumen: payload.imagenes.map((i) => ({
+        orden: i.orden,
+        tipo: i.tipo,
+        tienePublicId: !!i.cloudinary_public_id,
+      })),
     });
     const response = await api.packages.createPaquete(payload);
     logPatchOperation("create-success");
@@ -1154,26 +1225,31 @@ export const usePackageForm = (initialPackageData = null) => {
         // PRIORIDAD 4: Imágenes subidas por el usuario - ENVIAR A CLOUDINARY
         if (img.file || img.isUploaded) {
           // En este punto la imagen debió subir ya (DestinationImageManager) y tener url/public_id
-          console.log(`☁️ ✅ IMAGEN DE USUARIO (ya subida) - Usar metadata Cloudinary`);
+          console.log(
+            `☁️ ✅ IMAGEN DE USUARIO (ya subida) - Usar metadata Cloudinary`,
+          );
           const secureUrl = img.cloudinary_url || img.url;
-          const publicId = img.cloudinary_public_id || (() => {
-            // Intento de extracción simple si faltó public_id
-            try {
-              const parts = (secureUrl || "").split("/upload/")[1];
-              if (parts) {
-                const afterVersion = parts.replace(/^v\d+\//, "");
-                return afterVersion.split(".").slice(0, -1).join(".");
-              }
-            } catch (_) {}
-            return null;
-          })();
+          const publicId =
+            img.cloudinary_public_id ||
+            (() => {
+              // Intento de extracción simple si faltó public_id
+              try {
+                const parts = (secureUrl || "").split("/upload/")[1];
+                if (parts) {
+                  const afterVersion = parts.replace(/^v\d+\//, "");
+                  return afterVersion.split(".").slice(0, -1).join(".");
+                }
+              } catch (_) {}
+              return null;
+            })();
 
           return {
             orden: index + 1,
             tipo: "cloudinary",
             contenido: secureUrl, // Siempre URL final, no dataURL
             mime_type: img.file?.type || "image/jpeg",
-            nombre: img.file?.name || img.nombre || `imagen-usuario-${index + 1}.jpg`,
+            nombre:
+              img.file?.name || img.nombre || `imagen-usuario-${index + 1}.jpg`,
             ...(publicId ? { cloudinary_public_id: publicId } : {}),
             ...(secureUrl ? { cloudinary_url: secureUrl } : {}),
           };
@@ -1206,7 +1282,16 @@ export const usePackageForm = (initialPackageData = null) => {
       "✅ RESUMEN FINAL - Usuario→Cloudinary, Pexels/Google→Backend directo:",
       resumen,
     );
-    console.log("🧾 IMÁGENES PROCESADAS DETALLE:", processedImages.map(p => ({ orden: p.orden, tipo: p.tipo, public_id: p.cloudinary_public_id, urlPreview: (p.contenido || p.cloudinary_url || "").substring(0,60)+"..." })));
+    console.log(
+      "🧾 IMÁGENES PROCESADAS DETALLE:",
+      processedImages.map((p) => ({
+        orden: p.orden,
+        tipo: p.tipo,
+        public_id: p.cloudinary_public_id,
+        urlPreview:
+          (p.contenido || p.cloudinary_url || "").substring(0, 60) + "...",
+      })),
+    );
 
     return processedImages;
   };
@@ -1307,7 +1392,14 @@ export const usePackageForm = (initialPackageData = null) => {
     const isGoogleHotel = !hotel.isCustom && !!hotel.place_id;
     const originalList = hotel.imagenes || hotel.images || [];
     const imageList = originalList.slice(0, 10);
-    setHotelImagesProgress({ total: imageList.length, processed: 0, dropped: 0, errors: 0, inProgress: imageList.length > 0, lastMessage: 'Iniciando procesamiento hotel' });
+    setHotelImagesProgress({
+      total: imageList.length,
+      processed: 0,
+      dropped: 0,
+      errors: 0,
+      inProgress: imageList.length > 0,
+      lastMessage: "Iniciando procesamiento hotel",
+    });
 
     // Subir archivo de hotel a Cloudinary si no se ha subido aún.
     const ensureHotelImageInCloudinary = async (img) => {
@@ -1319,188 +1411,280 @@ export const usePackageForm = (initialPackageData = null) => {
         };
       }
       // Convertir dataURL a File si llega así (caso manual que no generó file)
-      if (!img.file && img.contenido && typeof img.contenido === 'string' && img.contenido.startsWith('data:image')) {
+      if (
+        !img.file &&
+        img.contenido &&
+        typeof img.contenido === "string" &&
+        img.contenido.startsWith("data:image")
+      ) {
         try {
-          const commaIdx = img.contenido.indexOf(',');
+          const commaIdx = img.contenido.indexOf(",");
           const meta = img.contenido.substring(0, commaIdx);
-            const mimeMatch = /data:(.*?);base64/.exec(meta);
-            const mime = mimeMatch ? mimeMatch[1] : 'image/jpeg';
-            const b64 = img.contenido.substring(commaIdx + 1);
-            const bin = atob(b64);
-            const len = bin.length;
-            const arr = new Uint8Array(len);
-            for (let i=0;i<len;i++) arr[i] = bin.charCodeAt(i);
-            const file = new File([arr], img.nombre || 'hotel-inline.jpg', { type: mime });
-            img.file = file; // mutación controlada para pipeline
-            console.log('🧪 Convertida dataURL->File para subida hotel');
+          const mimeMatch = /data:(.*?);base64/.exec(meta);
+          const mime = mimeMatch ? mimeMatch[1] : "image/jpeg";
+          const b64 = img.contenido.substring(commaIdx + 1);
+          const bin = atob(b64);
+          const len = bin.length;
+          const arr = new Uint8Array(len);
+          for (let i = 0; i < len; i++) arr[i] = bin.charCodeAt(i);
+          const file = new File([arr], img.nombre || "hotel-inline.jpg", {
+            type: mime,
+          });
+          img.file = file; // mutación controlada para pipeline
+          console.log("🧪 Convertida dataURL->File para subida hotel");
         } catch (convErr) {
-          console.warn('⚠️ Falló conversión dataURL->File, descartando imagen');
+          console.warn("⚠️ Falló conversión dataURL->File, descartando imagen");
           return null;
         }
       }
       if (!img.file) return null; // No hay archivo que subir después de intento de conversión
       try {
         if (!cloudinarySvc?.uploadImage) {
-          console.error('❌ cloudinaryService.uploadImage no disponible');
+          console.error("❌ cloudinaryService.uploadImage no disponible");
           return null;
         }
-        console.log('☁️ [ensureHotelImageInCloudinary] Subiendo a Cloudinary', img.file.name, img.file.size);
-        const result = await cloudinarySvc.uploadImage(img.file, 'hoteles');
+        console.log(
+          "☁️ [ensureHotelImageInCloudinary] Subiendo a Cloudinary",
+          img.file.name,
+          img.file.size,
+        );
+        const result = await cloudinarySvc.uploadImage(img.file, "hoteles");
         return {
           cloudinary_public_id: result.public_id,
           cloudinary_url: result.secure_url || result.url,
         };
       } catch (e) {
-        console.error('❌ Falló subida Cloudinary imagen hotel:', e);
+        console.error("❌ Falló subida Cloudinary imagen hotel:", e);
         return null;
       }
     };
 
-    const delay = (ms) => new Promise(r => setTimeout(r, ms));
+    const delay = (ms) => new Promise((r) => setTimeout(r, ms));
     const fetchAsBlob = async (url, attempt = 1) => {
       try {
-        const res = await fetch(url, { mode: 'cors' });
+        const res = await fetch(url, { mode: "cors" });
         if (!res.ok) throw new Error(`Status ${res.status}`);
         return await res.blob();
       } catch (e) {
         if (attempt < 2) {
-          console.warn(`↩️ Retry descarga (${attempt}) URL hotel:`, url, e.message);
+          console.warn(
+            `↩️ Retry descarga (${attempt}) URL hotel:`,
+            url,
+            e.message,
+          );
           await delay(350);
           return fetchAsBlob(url, attempt + 1);
         }
-        console.warn('⚠️ No se pudo descargar URL para subir a Cloudinary:', url, e.message);
-        setHotelImagesProgress(prev => ({ ...prev, errors: prev.errors + 1, lastMessage: `Fallo descarga ${url.substring(0,40)}...` }));
+        console.warn(
+          "⚠️ No se pudo descargar URL para subir a Cloudinary:",
+          url,
+          e.message,
+        );
+        setHotelImagesProgress((prev) => ({
+          ...prev,
+          errors: prev.errors + 1,
+          lastMessage: `Fallo descarga ${url.substring(0, 40)}...`,
+        }));
         return null;
       }
     };
 
     for (let index = 0; index < imageList.length; index++) {
       const img = imageList[index];
-        console.log(`🏨 Procesando imagen de hotel ${index + 1}:`, {
-          tipo: img.tipo,
-          hasFile: !!img.file,
-          contenido: img.contenido?.substring(0, 50) + "...",
-          isUserUpload: !!img.file,
-        });
+      console.log(`🏨 Procesando imagen de hotel ${index + 1}:`, {
+        tipo: img.tipo,
+        hasFile: !!img.file,
+        contenido: img.contenido?.substring(0, 50) + "...",
+        isUserUpload: !!img.file,
+      });
 
-        // Caso especial: si es hotel Google y la imagen es google_places_url, NO convertir, se envía tal cual
-        if (isGoogleHotel && img.tipo === 'google_places_url' && img.contenido) {
-          const cacheKey = `google:${img.contenido}`;
-          if (hotelImageCacheRef.current[cacheKey]) {
-            const cached = hotelImageCacheRef.current[cacheKey];
-            const entry = { orden: index + 1, ...cached };
-            hotelImages.push(entry);
-            setHotelImagesProgress(prev => ({ ...prev, processed: prev.processed + 1, lastMessage: `Reutilizada Google ${index+1}` }));
-            continue;
-          }
-          const entry = { orden: index + 1, tipo: 'google_places_url', contenido: img.contenido, mime_type: img.mime_type || 'image/jpeg', nombre: img.nombre || `hotel-google-${index + 1}.jpg` };
-          hotelImageCacheRef.current[cacheKey] = { ...entry };
+      // Caso especial: si es hotel Google y la imagen es google_places_url, NO convertir, se envía tal cual
+      if (isGoogleHotel && img.tipo === "google_places_url" && img.contenido) {
+        const cacheKey = `google:${img.contenido}`;
+        if (hotelImageCacheRef.current[cacheKey]) {
+          const cached = hotelImageCacheRef.current[cacheKey];
+          const entry = { orden: index + 1, ...cached };
           hotelImages.push(entry);
-          setHotelImagesProgress(prev => ({ ...prev, processed: prev.processed + 1, lastMessage: `Imagen Google ${index+1}` }));
+          setHotelImagesProgress((prev) => ({
+            ...prev,
+            processed: prev.processed + 1,
+            lastMessage: `Reutilizada Google ${index + 1}`,
+          }));
           continue;
         }
+        const entry = {
+          orden: index + 1,
+          tipo: "google_places_url",
+          contenido: img.contenido,
+          mime_type: img.mime_type || "image/jpeg",
+          nombre: img.nombre || `hotel-google-${index + 1}.jpg`,
+        };
+        hotelImageCacheRef.current[cacheKey] = { ...entry };
+        hotelImages.push(entry);
+        setHotelImagesProgress((prev) => ({
+          ...prev,
+          processed: prev.processed + 1,
+          lastMessage: `Imagen Google ${index + 1}`,
+        }));
+        continue;
+      }
 
-        // Normalizar cualquier otra entrada (file o url) a Cloudinary
-        if (img.file) {
-          const fileKey = `file:${img.file.name}:${img.file.size}:${img.file.lastModified}`;
-          if (hotelImageCacheRef.current[fileKey]) {
-            const cached = hotelImageCacheRef.current[fileKey];
-            hotelImages.push({ orden: index + 1, ...cached });
-            setHotelImagesProgress(prev => ({ ...prev, processed: prev.processed + 1, lastMessage: `Reutilizada Cloudinary ${index+1}` }));
-            continue;
-          }
-          console.log('☁️ Subiendo archivo hotel a Cloudinary');
-          const uploaded = await ensureHotelImageInCloudinary(img);
-          if (!uploaded?.cloudinary_url) {
-            hotelImages.push({ drop: true });
-            setHotelImagesProgress(prev => ({ ...prev, processed: prev.processed + 1, dropped: prev.dropped + 1, lastMessage: `Descartada (fallo subida) ${index+1}` }));
-            continue;
-          }
-          const cloudEntry = {
-            orden: index + 1,
-            tipo: 'cloudinary',
-            contenido: uploaded.cloudinary_url,
-            cloudinary_public_id: uploaded.cloudinary_public_id,
-            cloudinary_url: uploaded.cloudinary_url,
-            mime_type: img.file?.type || 'image/jpeg',
-            nombre: img.file?.name || `hotel-imagen-${index + 1}.jpg`,
-          };
-          hotelImages.push(cloudEntry);
-          hotelImageCacheRef.current[fileKey] = { ...cloudEntry };
-          setHotelImagesProgress(prev => ({ ...prev, processed: prev.processed + 1, lastMessage: `Subida cloudinary ${index+1}` }));
-          continue;
-        }
-
-        const rawUrl = img.contenido || img.url;
-        if (!rawUrl) {
-          hotelImages.push({ drop: true });
-          setHotelImagesProgress(prev => ({ ...prev, processed: prev.processed + 1, dropped: prev.dropped + 1, lastMessage: `Sin URL ${index+1}` }));
-          continue;
-        }
-        const urlKey = `url:${rawUrl}`;
-        if (hotelImageCacheRef.current[urlKey]) {
-          const cached = hotelImageCacheRef.current[urlKey];
+      // Normalizar cualquier otra entrada (file o url) a Cloudinary
+      if (img.file) {
+        const fileKey = `file:${img.file.name}:${img.file.size}:${img.file.lastModified}`;
+        if (hotelImageCacheRef.current[fileKey]) {
+          const cached = hotelImageCacheRef.current[fileKey];
           hotelImages.push({ orden: index + 1, ...cached });
-          setHotelImagesProgress(prev => ({ ...prev, processed: prev.processed + 1, lastMessage: `Reutilizada URL ${index+1}` }));
+          setHotelImagesProgress((prev) => ({
+            ...prev,
+            processed: prev.processed + 1,
+            lastMessage: `Reutilizada Cloudinary ${index + 1}`,
+          }));
           continue;
         }
+        console.log("☁️ Subiendo archivo hotel a Cloudinary");
+        const uploaded = await ensureHotelImageInCloudinary(img);
+        if (!uploaded?.cloudinary_url) {
+          hotelImages.push({ drop: true });
+          setHotelImagesProgress((prev) => ({
+            ...prev,
+            processed: prev.processed + 1,
+            dropped: prev.dropped + 1,
+            lastMessage: `Descartada (fallo subida) ${index + 1}`,
+          }));
+          continue;
+        }
+        const cloudEntry = {
+          orden: index + 1,
+          tipo: "cloudinary",
+          contenido: uploaded.cloudinary_url,
+          cloudinary_public_id: uploaded.cloudinary_public_id,
+          cloudinary_url: uploaded.cloudinary_url,
+          mime_type: img.file?.type || "image/jpeg",
+          nombre: img.file?.name || `hotel-imagen-${index + 1}.jpg`,
+        };
+        hotelImages.push(cloudEntry);
+        hotelImageCacheRef.current[fileKey] = { ...cloudEntry };
+        setHotelImagesProgress((prev) => ({
+          ...prev,
+          processed: prev.processed + 1,
+          lastMessage: `Subida cloudinary ${index + 1}`,
+        }));
+        continue;
+      }
 
-        console.log('🌐 Descargando para subir a Cloudinary:', rawUrl.substring(0,80)+'...');
-        const blob = await fetchAsBlob(rawUrl);
-        if (!blob) {
-          hotelImages.push({ drop: true });
-          setHotelImagesProgress(prev => ({ ...prev, processed: prev.processed + 1, dropped: prev.dropped + 1 }));
-          continue;
-        }
-        const fileLike = new File([blob], img.nombre || `hotel-url-${index + 1}.jpg`, { type: blob.type || 'image/jpeg' });
-        try {
-          const uploaded = await cloudinarySvc.uploadImage(fileLike, 'hoteles');
-          const converted = {
-            orden: index + 1,
-            tipo: 'cloudinary',
-            contenido: uploaded.secure_url || uploaded.url,
-            cloudinary_public_id: uploaded.public_id,
-            cloudinary_url: uploaded.secure_url || uploaded.url,
-            mime_type: blob.type || 'image/jpeg',
-            nombre: fileLike.name,
-          };
-          hotelImages.push(converted);
-          hotelImageCacheRef.current[urlKey] = { ...converted };
-          setHotelImagesProgress(prev => ({ ...prev, processed: prev.processed + 1, lastMessage: `Convertida URL ${index+1}` }));
-          continue;
-        } catch (e) {
-          console.error('❌ Falló subida desde URL para hotel -> descartada', rawUrl, e.message);
-          hotelImages.push({ drop: true });
-          setHotelImagesProgress(prev => ({ ...prev, processed: prev.processed + 1, dropped: prev.dropped + 1, lastMessage: `Error URL ${index+1}` }));
-          continue;
-        }
+      const rawUrl = img.contenido || img.url;
+      if (!rawUrl) {
+        hotelImages.push({ drop: true });
+        setHotelImagesProgress((prev) => ({
+          ...prev,
+          processed: prev.processed + 1,
+          dropped: prev.dropped + 1,
+          lastMessage: `Sin URL ${index + 1}`,
+        }));
+        continue;
+      }
+      const urlKey = `url:${rawUrl}`;
+      if (hotelImageCacheRef.current[urlKey]) {
+        const cached = hotelImageCacheRef.current[urlKey];
+        hotelImages.push({ orden: index + 1, ...cached });
+        setHotelImagesProgress((prev) => ({
+          ...prev,
+          processed: prev.processed + 1,
+          lastMessage: `Reutilizada URL ${index + 1}`,
+        }));
+        continue;
+      }
+
+      console.log(
+        "🌐 Descargando para subir a Cloudinary:",
+        rawUrl.substring(0, 80) + "...",
+      );
+      const blob = await fetchAsBlob(rawUrl);
+      if (!blob) {
+        hotelImages.push({ drop: true });
+        setHotelImagesProgress((prev) => ({
+          ...prev,
+          processed: prev.processed + 1,
+          dropped: prev.dropped + 1,
+        }));
+        continue;
+      }
+      const fileLike = new File(
+        [blob],
+        img.nombre || `hotel-url-${index + 1}.jpg`,
+        { type: blob.type || "image/jpeg" },
+      );
+      try {
+        const uploaded = await cloudinarySvc.uploadImage(fileLike, "hoteles");
+        const converted = {
+          orden: index + 1,
+          tipo: "cloudinary",
+          contenido: uploaded.secure_url || uploaded.url,
+          cloudinary_public_id: uploaded.public_id,
+          cloudinary_url: uploaded.secure_url || uploaded.url,
+          mime_type: blob.type || "image/jpeg",
+          nombre: fileLike.name,
+        };
+        hotelImages.push(converted);
+        hotelImageCacheRef.current[urlKey] = { ...converted };
+        setHotelImagesProgress((prev) => ({
+          ...prev,
+          processed: prev.processed + 1,
+          lastMessage: `Convertida URL ${index + 1}`,
+        }));
+        continue;
+      } catch (e) {
+        console.error(
+          "❌ Falló subida desde URL para hotel -> descartada",
+          rawUrl,
+          e.message,
+        );
+        hotelImages.push({ drop: true });
+        setHotelImagesProgress((prev) => ({
+          ...prev,
+          processed: prev.processed + 1,
+          dropped: prev.dropped + 1,
+          lastMessage: `Error URL ${index + 1}`,
+        }));
+        continue;
+      }
     }
 
     // Validar longitud y caracteres de cada imagen (>=2000 indica probable dataURL base64 gigante)
     const sanitizedHotelImages = hotelImages
-      .map(hImg => {
+      .map((hImg) => {
         let img = { ...hImg };
         if (img.drop) return img; // marcar para filtrar luego
-        if (typeof img.contenido === 'string') {
-          if (img.contenido.startsWith('data:image') && img.contenido.length > 2000) {
-            console.warn('⚠️ Eliminando dataURL grande de imagen hotel (subir a Cloudinary faltó). Longitud:', img.contenido.length);
+        if (typeof img.contenido === "string") {
+          if (
+            img.contenido.startsWith("data:image") &&
+            img.contenido.length > 2000
+          ) {
+            console.warn(
+              "⚠️ Eliminando dataURL grande de imagen hotel (subir a Cloudinary faltó). Longitud:",
+              img.contenido.length,
+            );
             return { ...img, drop: true };
           }
-          if (img.contenido.length > 2000 && img.tipo !== 'cloudinary') {
-            console.warn('⚠️ Cadena >2000 (no cloudinary). Manteniendo pero revisar backend:', img.contenido.substring(0,60)+'...');
+          if (img.contenido.length > 2000 && img.tipo !== "cloudinary") {
+            console.warn(
+              "⚠️ Cadena >2000 (no cloudinary). Manteniendo pero revisar backend:",
+              img.contenido.substring(0, 60) + "...",
+            );
           }
         }
         if (img.cloudinary_public_id && img.cloudinary_url) {
           // Forzar uniformidad cloudinary
-            img = {
+          img = {
             ...img,
-            tipo: 'cloudinary',
+            tipo: "cloudinary",
             contenido: img.cloudinary_url,
           };
         }
         return img;
       })
-      .filter(img => !img.drop);
+      .filter((img) => !img.drop);
 
     const hotelPayload = {
       placeId: hotel.place_id || hotel.id,
@@ -1518,15 +1702,21 @@ export const usePackageForm = (initialPackageData = null) => {
         orden: idx + 1,
         tipo: img.tipo,
         contenido: img.contenido,
-        mime_type: img.mime_type || 'image/jpeg',
+        mime_type: img.mime_type || "image/jpeg",
         nombre: img.nombre || `hotel-imagen-${idx + 1}.jpg`,
-        ...(img.cloudinary_public_id ? { cloudinary_public_id: img.cloudinary_public_id } : {}),
+        ...(img.cloudinary_public_id
+          ? { cloudinary_public_id: img.cloudinary_public_id }
+          : {}),
         ...(img.cloudinary_url ? { cloudinary_url: img.cloudinary_url } : {}),
       })),
     };
 
-  console.log("📋 Hotel payload final:", hotelPayload);
-  setHotelImagesProgress(prev => ({ ...prev, inProgress: false, lastMessage: `Finalizado: ${hotelPayload.imagenes.length} válidas / ${prev.dropped} descartadas` }));
+    console.log("📋 Hotel payload final:", hotelPayload);
+    setHotelImagesProgress((prev) => ({
+      ...prev,
+      inProgress: false,
+      lastMessage: `Finalizado: ${hotelPayload.imagenes.length} válidas / ${prev.dropped} descartadas`,
+    }));
 
     return hotelPayload;
   };

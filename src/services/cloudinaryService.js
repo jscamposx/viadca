@@ -38,7 +38,8 @@ class CloudinaryService {
               bodySnippet = text.slice(0, 400);
             } catch (__) {}
           }
-          const cloudinaryMsg = errorJson?.error?.message || errorJson?.message || bodySnippet;
+          const cloudinaryMsg =
+            errorJson?.error?.message || errorJson?.message || bodySnippet;
           const errMsg = `Cloudinary direct upload failed ${res.status}${cloudinaryMsg ? `: ${cloudinaryMsg}` : ""}`;
 
           const guidance = [];
@@ -83,13 +84,17 @@ class CloudinaryService {
             guidance,
           });
           if (guidance.length) {
-            console.groupCollapsed("🛠️ Sugerencias para resolver 400 Cloudinary");
+            console.groupCollapsed(
+              "🛠️ Sugerencias para resolver 400 Cloudinary",
+            );
             guidance.forEach((g) => console.log(g));
             console.groupEnd();
           }
           // Si es error de cliente (400/401/403) no intentar fallback para no spamear backend
           if ([400, 401, 403].includes(res.status)) {
-            throw new Error(errMsg + " (verifica upload_preset y configuración)");
+            throw new Error(
+              errMsg + " (verifica upload_preset y configuración)",
+            );
           }
           throw new Error(errMsg);
         }
@@ -118,10 +123,15 @@ class CloudinaryService {
       } catch (e) {
         if (e.message?.includes("(verifica upload_preset")) {
           // Error de configuración: no tiene sentido fallback
-          console.error("❌ Upload directo falló por configuración:", e.message);
+          console.error(
+            "❌ Upload directo falló por configuración:",
+            e.message,
+          );
           throw e;
         }
-        console.log("↩️ Fallback a endpoint backend /admin/upload/image (error no configurativo)");
+        console.log(
+          "↩️ Fallback a endpoint backend /admin/upload/image (error no configurativo)",
+        );
       }
     }
     // Fallback legacy (requiere que backend suba a Cloudinary)
@@ -202,7 +212,8 @@ class CloudinaryService {
 
     // Manejo individual de width/height para evitar transformaciones inválidas
     const hasWidth = width !== undefined && width !== null && width !== "auto";
-    const hasHeight = height !== undefined && height !== null && height !== "auto";
+    const hasHeight =
+      height !== undefined && height !== null && height !== "auto";
 
     if (hasWidth) transformations.push(`w_${width}`);
     if (hasHeight) transformations.push(`h_${height}`);
@@ -377,9 +388,21 @@ class CloudinaryService {
       const segments = afterVersion.split("/");
       if (segments.length === 0) return null;
 
-      const transformationIndicators = ["w_", "h_", "c_", "q_", "g_", "f_", "e_", "r_", "dpr_"]; // comunes
+      const transformationIndicators = [
+        "w_",
+        "h_",
+        "c_",
+        "q_",
+        "g_",
+        "f_",
+        "e_",
+        "r_",
+        "dpr_",
+      ]; // comunes
       const first = segments[0];
-      const looksLikeTransformation = transformationIndicators.some((t) => first.includes(t) || first.startsWith(t));
+      const looksLikeTransformation = transformationIndicators.some(
+        (t) => first.includes(t) || first.startsWith(t),
+      );
       if (looksLikeTransformation) {
         segments.shift(); // quitar bloque de transformaciones
       }
@@ -390,7 +413,7 @@ class CloudinaryService {
       }
 
       // 4) Reconstruir public_id (puede incluir subcarpetas) y remover extensión final
-  const publicIdWithExt = segments.join("/");
+      const publicIdWithExt = segments.join("/");
       const publicId = publicIdWithExt.replace(/\.[^.]+$/, "");
       return publicId || null;
     } catch (error) {

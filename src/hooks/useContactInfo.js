@@ -43,10 +43,8 @@ export const useContactInfo = () => {
             data.direccion ||
             "Mascareñas #803, Durango Dgo, México. 34000, Durango, Mexico",
           horario: data.horario || "L-V 9:00-18:00",
-          facebook:
-            data.facebook || "https://www.facebook.com/viajes.viadca/",
-          instagram:
-            data.instagram || "https://www.instagram.com/viajesviadca",
+          facebook: data.facebook || "https://www.facebook.com/viajes.viadca/",
+          instagram: data.instagram || "https://www.instagram.com/viajesviadca",
           tiktok: data.tiktok || "https://www.tiktok.com/@viajes.viadca.age",
           youtube: data.youtube || "https://youtube.com/@viadca",
         };

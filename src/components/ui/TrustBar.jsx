@@ -44,26 +44,26 @@ export default function TrustBar({ className = "" }) {
   return (
     <section className={`relative py-8 sm:py-10 lg:py-12 ${className}`}>
       <div
-        className="absolute inset-0 bg-gradient-to-b sm:bg-gradient-to-r from-slate-50/90 via-white/95 to-slate-50/90 sm:from-slate-50 sm:via-white sm:to-slate-50"
+        className="absolute inset-0 bg-gradient-to-b from-slate-50/90 via-white/95 to-slate-50/90 sm:bg-gradient-to-r sm:from-slate-50 sm:via-white sm:to-slate-50"
         aria-hidden="true"
       />
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 lg:gap-5">
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5 lg:gap-5">
           {items.map(({ icon: Icon, title, subtitle, gradient }, i) => (
             <div
               key={i}
-              className="group relative overflow-hidden rounded-2xl bg-white/80 backdrop-blur-sm border border-white/60 shadow-sm md:hover:shadow-lg transition-all duration-300 p-3 sm:p-4"
+              className="group relative overflow-hidden rounded-2xl border border-white/60 bg-white/80 p-3 shadow-sm backdrop-blur-sm transition-all duration-300 sm:p-4 md:hover:shadow-lg"
             >
               <div
-                className={`w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br ${gradient} text-white flex items-center justify-center shadow-md mb-2 sm:mb-3`}
+                className={`h-10 w-10 rounded-xl bg-gradient-to-br sm:h-11 sm:w-11 ${gradient} mb-2 flex items-center justify-center text-white shadow-md sm:mb-3`}
               >
-                <Icon className="w-5 h-5" aria-hidden="true" />
+                <Icon className="h-5 w-5" aria-hidden="true" />
               </div>
               <div>
-                <div className="text-[13px] sm:text-sm font-semibold text-slate-800">
+                <div className="text-[13px] font-semibold text-slate-800 sm:text-sm">
                   {title}
                 </div>
-                <div className="text-[11px] sm:text-xs text-slate-600">
+                <div className="text-[11px] text-slate-600 sm:text-xs">
                   {subtitle}
                 </div>
               </div>

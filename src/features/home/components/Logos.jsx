@@ -1,16 +1,67 @@
 import React from "react";
 
-import { AnimatedSection, useSectionReveal } from "../../../hooks/useScrollAnimations";
+import {
+  AnimatedSection,
+  useSectionReveal,
+} from "../../../hooks/useScrollAnimations";
 
 const defaultLogos = [
-  { src: "/HomePage/logo1.avif", alt: "Partner 1", h: "h-24", width: 240, height: 96 },
-  { src: "/HomePage/logo2.avif", alt: "Partner 2", h: "h-24", width: 240, height: 96 },
-  { src: "/HomePage/logo3.avif", alt: "Partner 3", h: "h-24", width: 240, height: 96 },
-  { src: "/HomePage/logo7.avif", alt: "Partner 4", h: "h-14", width: 240, height: 96 },
-  { src: "/HomePage/logo6.avif", alt: "Partner 5", h: "h-12", width: 240, height: 96 },
-  { src: "/HomePage/logo8.avif", alt: "Partner 6", h: "h-24", width: 240, height: 96 },
-  { src: "/HomePage/logo9.avif", alt: "Partner 7", h: "h-24", width: 240, height: 96 },
-  { src: "/HomePage/logo10.avif", alt: "Partner 8", h: "h-24", width: 240, height: 96 },
+  {
+    src: "/HomePage/logo1.avif",
+    alt: "Partner 1",
+    h: "h-24",
+    width: 240,
+    height: 96,
+  },
+  {
+    src: "/HomePage/logo2.avif",
+    alt: "Partner 2",
+    h: "h-24",
+    width: 240,
+    height: 96,
+  },
+  {
+    src: "/HomePage/logo3.avif",
+    alt: "Partner 3",
+    h: "h-24",
+    width: 240,
+    height: 96,
+  },
+  {
+    src: "/HomePage/logo7.avif",
+    alt: "Partner 4",
+    h: "h-14",
+    width: 240,
+    height: 96,
+  },
+  {
+    src: "/HomePage/logo6.avif",
+    alt: "Partner 5",
+    h: "h-12",
+    width: 240,
+    height: 96,
+  },
+  {
+    src: "/HomePage/logo8.avif",
+    alt: "Partner 6",
+    h: "h-24",
+    width: 240,
+    height: 96,
+  },
+  {
+    src: "/HomePage/logo9.avif",
+    alt: "Partner 7",
+    h: "h-24",
+    width: 240,
+    height: 96,
+  },
+  {
+    src: "/HomePage/logo10.avif",
+    alt: "Partner 8",
+    h: "h-24",
+    width: 240,
+    height: 96,
+  },
 ];
 
 const Logos = ({ logos: logosProp }) => {
@@ -111,18 +162,16 @@ const Logos = ({ logos: logosProp }) => {
       id="socios"
       ref={sectionRef}
       aria-labelledby="logos-heading"
-      className="py-12 sm:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 relative scroll-mt-32 bg-gradient-to-b from-gray-50 to-white overflow-hidden" // overflow-hidden importante en la sección o contenedor
+      className="relative scroll-mt-32 overflow-hidden bg-gradient-to-b from-gray-50 to-white px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20" // overflow-hidden importante en la sección o contenedor
       role="region"
     >
-      <div className="max-w-375  mx-auto">
-       
-
+      <div className="mx-auto max-w-375">
         {/* Contenedor principal del carrusel */}
         <AnimatedSection
           animation="scaleInPremium"
           delay={200}
           forceVisible={sectionVisible}
-          className="relative overflow-hidden rounded-2xl bg-white/70 backdrop-blur supports-[backdrop-filter]:bg-white/50 border border-slate-100/50"
+          className="relative overflow-hidden rounded-2xl border border-slate-100/50 bg-white/70 backdrop-blur supports-[backdrop-filter]:bg-white/50"
           aria-live="polite"
           ref={containerRef}
           onMouseEnter={() => setPaused(true)}
@@ -133,18 +182,18 @@ const Logos = ({ logos: logosProp }) => {
         >
           {/* Sombras de desvanecimiento laterales */}
           <div
-            className="pointer-events-none absolute left-0 top-0 h-full w-16 sm:w-24 lg:w-32 bg-gradient-to-r from-white to-transparent z-10"
+            className="pointer-events-none absolute top-0 left-0 z-10 h-full w-16 bg-gradient-to-r from-white to-transparent sm:w-24 lg:w-32"
             aria-hidden="true"
           />
           <div
-            className="pointer-events-none absolute right-0 top-0 h-full w-16 sm:w-24 lg:w-32 bg-gradient-to-l from-white to-transparent z-10"
+            className="pointer-events-none absolute top-0 right-0 z-10 h-full w-16 bg-gradient-to-l from-white to-transparent sm:w-24 lg:w-32"
             aria-hidden="true"
           />
 
           {/* TRACK: Flex continuo */}
           <div
             ref={trackRef}
-            className="flex w-max items-center opacity-90 hover:opacity-100 transition-opacity py-6 px-2 sm:px-4 will-change-transform select-none"
+            className="flex w-max items-center px-2 py-6 opacity-90 transition-opacity will-change-transform select-none hover:opacity-100 sm:px-4"
             style={{ transform: "translate3d(0,0,0)" }}
           >
             {sequences.map((seq, sIdx) => (
@@ -158,16 +207,17 @@ const Logos = ({ logos: logosProp }) => {
                 {seq.map((logo, idx) => (
                   <li
                     key={`logo-${sIdx}-${idx}`}
-                    // CAMBIO 2: Añadimos padding-right (pr) aquí. 
+                    // CAMBIO 2: Añadimos padding-right (pr) aquí.
                     // Esto asegura que el espacio es parte del ancho del elemento.
                     // Al terminar la lista 1, el último elemento tiene padding, separándolo del primero de la lista 2.
                     className="shrink-0 pr-16 sm:pr-20 lg:pr-24"
                   >
                     <div
-                      className={`${"flex items-center justify-center"} ${logo.boxed
-                        ? "bg-white/90 backdrop-blur rounded-2xl p-6 shadow-xl border border-slate-100"
-                        : ""
-                        }`}
+                      className={`${"flex items-center justify-center"} ${
+                        logo.boxed
+                          ? "rounded-2xl border border-slate-100 bg-white/90 p-6 shadow-xl backdrop-blur"
+                          : ""
+                      }`}
                       role="img"
                       aria-label={logo.alt}
                     >
@@ -176,8 +226,9 @@ const Logos = ({ logos: logosProp }) => {
                         alt={logo.alt}
                         width={logo.width || undefined}
                         height={logo.height || undefined}
-                        className={`${logo.h || "h-16"
-                          } w-auto grayscale hover:grayscale-0 transition-all duration-500 ease-linear drop-shadow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-blue-600`}
+                        className={`${
+                          logo.h || "h-16"
+                        } w-auto drop-shadow grayscale transition-all duration-500 ease-linear hover:grayscale-0 focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 focus-visible:outline-none`}
                         decoding="async"
                         loading="lazy"
                         draggable="false" // Buena práctica en carruseles para evitar arrastrar la imagen fantasma

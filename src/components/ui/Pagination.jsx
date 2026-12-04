@@ -32,32 +32,32 @@ const Pagination = ({
 
   return (
     <nav
-      className="flex flex-col gap-3 sm:flex-row sm:justify-between sm:items-center mt-8 w-full"
+      className="mt-8 flex w-full flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
       role="navigation"
       aria-label="Paginación"
     >
       {/* Info */}
-      <div className="text-xs sm:text-sm text-gray-600 px-1">
+      <div className="px-1 text-xs text-gray-600 sm:text-sm">
         Mostrando {start}-{end} de {totalItems || end}
       </div>
 
-      <div className="flex flex-col sm:flex-row gap-2 sm:items-center w-full sm:w-auto">
+      <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:items-center">
         {/* Controles */}
-        <div className="flex items-center gap-2 justify-center sm:justify-start">
+        <div className="flex items-center justify-center gap-2 sm:justify-start">
           <button
             type="button"
             aria-label="Página anterior"
             onClick={() => onPageChange(currentPage - 1)}
             disabled={currentPage === 1}
-            className="flex items-center px-2.5 sm:px-3 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 disabled:opacity-50 disabled:cursor-not-allowed transition-colors text-xs sm:text-sm"
+            className="flex items-center rounded-lg bg-gray-100 px-2.5 py-2 text-xs text-gray-700 transition-colors hover:bg-gray-200 disabled:cursor-not-allowed disabled:opacity-50 sm:px-3 sm:text-sm"
           >
-            <FiChevronLeft className="w-4 h-4" />
-            <span className="hidden sm:inline ml-1">Anterior</span>
+            <FiChevronLeft className="h-4 w-4" />
+            <span className="ml-1 hidden sm:inline">Anterior</span>
           </button>
 
           {/* Páginas */}
           <div
-            className="flex gap-1 max-w-full overflow-x-auto scrollbar-thin scrollbar-thumb-gray-300 px-1"
+            className="scrollbar-thin scrollbar-thumb-gray-300 flex max-w-full gap-1 overflow-x-auto px-1"
             aria-label="Lista de páginas"
           >
             {/* Primera */}
@@ -66,12 +66,12 @@ const Pagination = ({
                 <button
                   type="button"
                   onClick={() => onPageChange(1)}
-                  className="min-w-[34px] px-2.5 py-1.5 rounded-lg bg-gray-100 text-gray-700 hover:bg-gray-200 text-xs sm:text-sm"
+                  className="min-w-[34px] rounded-lg bg-gray-100 px-2.5 py-1.5 text-xs text-gray-700 hover:bg-gray-200 sm:text-sm"
                 >
                   1
                 </button>
                 {visiblePages[0] > 2 && (
-                  <span className="px-1.5 py-1.5 text-gray-500 text-xs sm:text-sm select-none">
+                  <span className="px-1.5 py-1.5 text-xs text-gray-500 select-none sm:text-sm">
                     …
                   </span>
                 )}
@@ -84,7 +84,7 @@ const Pagination = ({
                 type="button"
                 key={pageNum}
                 onClick={() => onPageChange(pageNum)}
-                className={`min-w-[34px] px-2.5 py-1.5 rounded-lg text-xs sm:text-sm transition-colors whitespace-nowrap ${
+                className={`min-w-[34px] rounded-lg px-2.5 py-1.5 text-xs whitespace-nowrap transition-colors sm:text-sm ${
                   currentPage === pageNum
                     ? "bg-blue-500 text-white"
                     : "bg-gray-100 text-gray-700 hover:bg-gray-200"
@@ -99,14 +99,14 @@ const Pagination = ({
             {visiblePages[visiblePages.length - 1] < totalPages && (
               <>
                 {visiblePages[visiblePages.length - 1] < totalPages - 1 && (
-                  <span className="px-1.5 py-1.5 text-gray-500 text-xs sm:text-sm select-none">
+                  <span className="px-1.5 py-1.5 text-xs text-gray-500 select-none sm:text-sm">
                     …
                   </span>
                 )}
                 <button
                   type="button"
                   onClick={() => onPageChange(totalPages)}
-                  className="min-w-[34px] px-2.5 py-1.5 rounded-lg bg-gray-100 text-gray-700 hover:bg-gray-200 text-xs sm:text-sm"
+                  className="min-w-[34px] rounded-lg bg-gray-100 px-2.5 py-1.5 text-xs text-gray-700 hover:bg-gray-200 sm:text-sm"
                 >
                   {totalPages}
                 </button>
@@ -119,10 +119,10 @@ const Pagination = ({
             aria-label="Página siguiente"
             onClick={() => onPageChange(currentPage + 1)}
             disabled={currentPage === totalPages}
-            className="flex items-center px-2.5 sm:px-3 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 disabled:opacity-50 disabled:cursor-not-allowed transition-colors text-xs sm:text-sm"
+            className="flex items-center rounded-lg bg-gray-100 px-2.5 py-2 text-xs text-gray-700 transition-colors hover:bg-gray-200 disabled:cursor-not-allowed disabled:opacity-50 sm:px-3 sm:text-sm"
           >
-            <span className="hidden sm:inline mr-1">Siguiente</span>
-            <FiChevronRight className="w-4 h-4" />
+            <span className="mr-1 hidden sm:inline">Siguiente</span>
+            <FiChevronRight className="h-4 w-4" />
           </button>
         </div>
       </div>

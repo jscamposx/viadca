@@ -67,13 +67,13 @@ const AdminPaquetes = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const deferredSearchTerm = useDeferredValue(searchTerm);
   const [filteredPaquetes, setFilteredPaquetes] = useState([]);
-  
+
   // Estado de ordenamiento para backend
   const [sortConfig, setSortConfig] = useState({
     sortBy: null,
     sortOrder: null,
   });
-  
+
   const [priceFilter, setPriceFilter] = useState({ min: "", max: "" });
   const [durationFilter, setDurationFilter] = useState("");
   const [mayoristaFilter, setMayoristaFilter] = useState("");
@@ -87,14 +87,14 @@ const AdminPaquetes = () => {
     packageId: null,
     packageName: "",
   });
-  
+
   // Estado para modal de exportación
   const [exportDialog, setExportDialog] = useState({
     isOpen: false,
     packageId: null,
     packageName: "",
   });
-  
+
   // const { addNotification } = useNotification();
   const { notify } = useNotifications();
   const [isRefreshing, setIsRefreshing] = useState(false);
@@ -111,7 +111,7 @@ const AdminPaquetes = () => {
 
   // Debug: verificar que los mayoristas se cargan
   useEffect(() => {
-    console.log('👥 Mayoristas cargados:', mayoristas?.length || 0, mayoristas);
+    console.log("👥 Mayoristas cargados:", mayoristas?.length || 0, mayoristas);
   }, [mayoristas]);
 
   // Sincronizar búsqueda con backend (consulta global)
@@ -213,7 +213,7 @@ const AdminPaquetes = () => {
     // Abrir modal de exportación en lugar de exportar directamente
     const found = paquetes?.find?.((p) => p.id === paqueteId);
     const packageName = found?.titulo || found?.title || "Paquete";
-    
+
     setExportDialog({
       isOpen: true,
       packageId: paqueteId,
@@ -223,7 +223,7 @@ const AdminPaquetes = () => {
 
   const handleExportExcel = async () => {
     const { packageId } = exportDialog;
-    
+
     // Local slugify (igual enfoque que en PackageLookupPanel)
     const slugify = (str = "") =>
       String(str)
@@ -265,7 +265,7 @@ const AdminPaquetes = () => {
 
   const handleExportPDF = async () => {
     const { packageId } = exportDialog;
-    
+
     const slugify = (str = "") =>
       String(str)
         .normalize("NFD")
@@ -284,9 +284,12 @@ const AdminPaquetes = () => {
 
     await notify.operation(
       async () => {
-        const response = await apiClient.get(`/admin/paquetes/pdf/${packageId}`, {
-          responseType: 'blob',
-        });
+        const response = await apiClient.get(
+          `/admin/paquetes/pdf/${packageId}`,
+          {
+            responseType: "blob",
+          },
+        );
         const url = window.URL.createObjectURL(new Blob([response.data]));
         const link = document.createElement("a");
         link.href = url;
@@ -349,49 +352,67 @@ const AdminPaquetes = () => {
   // Sincronizar filtros y ordenamiento con backend
   useEffect(() => {
     const backendFilters = {};
-    
-    console.log('🔍 Estados de filtros:', { statusFilter, favoritoFilter, mayoristaFilter, tipoProductoFilter });
-    
+
+    console.log("🔍 Estados de filtros:", {
+      statusFilter,
+      favoritoFilter,
+      mayoristaFilter,
+      tipoProductoFilter,
+    });
+
     // Filtro de estado: activo=true o activo=false
     if (statusFilter) {
-      backendFilters.activo = statusFilter === 'activo';
-      console.log('✅ Agregando filtro activo:', backendFilters.activo);
+      backendFilters.activo = statusFilter === "activo";
+      console.log("✅ Agregando filtro activo:", backendFilters.activo);
     }
-    
+
     // Filtro de favoritos: favorito=true
     if (favoritoFilter) {
       backendFilters.favorito = true;
-      console.log('✅ Agregando filtro favorito');
+      console.log("✅ Agregando filtro favorito");
     }
-    
+
     // Filtro de mayorista: mayorista=nombre (el backend usa el nombre, no el ID)
     if (mayoristaFilter) {
       // Buscar el nombre del mayorista por su ID
-      const mayorista = mayoristas?.find(m => m.id === mayoristaFilter);
+      const mayorista = mayoristas?.find((m) => m.id === mayoristaFilter);
       if (mayorista?.nombre) {
         backendFilters.mayorista = mayorista.nombre;
-        console.log('✅ Agregando filtro mayorista:', mayorista.nombre);
+        console.log("✅ Agregando filtro mayorista:", mayorista.nombre);
       }
     }
-    
+
     // Filtro de tipo de producto: tipoProducto=tours/hospedaje/etc
     if (tipoProductoFilter) {
       backendFilters.tipoProducto = tipoProductoFilter;
-      console.log('✅ Agregando filtro tipoProducto:', tipoProductoFilter);
+      console.log("✅ Agregando filtro tipoProducto:", tipoProductoFilter);
     }
-    
+
     // Agregar ordenamiento solo si está activo
     if (sortConfig.sortBy && sortConfig.sortOrder) {
       backendFilters.sortBy = sortConfig.sortBy;
       backendFilters.sortOrder = sortConfig.sortOrder;
-      console.log('🔀 Agregando ordenamiento:', sortConfig);
+      console.log("🔀 Agregando ordenamiento:", sortConfig);
     } else {
-      console.log('🔀 Sin ordenamiento personalizado (usando default del backend)');
+      console.log(
+        "🔀 Sin ordenamiento personalizado (usando default del backend)",
+      );
     }
-    
-    console.log('📊 Filtros finales que se enviarán al backend:', backendFilters);
+
+    console.log(
+      "📊 Filtros finales que se enviarán al backend:",
+      backendFilters,
+    );
     setFilters(backendFilters);
-  }, [statusFilter, favoritoFilter, mayoristaFilter, tipoProductoFilter, mayoristas, sortConfig, setFilters]);
+  }, [
+    statusFilter,
+    favoritoFilter,
+    mayoristaFilter,
+    tipoProductoFilter,
+    mayoristas,
+    sortConfig,
+    setFilters,
+  ]);
 
   // Aplicar filtros locales: SOLO precio y ordenamiento
   // Los demás filtros (activo, favorito, mayorista, tipo) los maneja el backend
@@ -442,11 +463,7 @@ const AdminPaquetes = () => {
     } else {
       setFilteredPaquetes([]);
     }
-  }, [
-    paquetes,
-    sortConfig,
-    priceFilter,
-  ]);
+  }, [paquetes, sortConfig, priceFilter]);
 
   const requestSort = (key) => {
     let direction = "asc";
@@ -636,15 +653,15 @@ const AdminPaquetes = () => {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-gray-50 flex flex-col items-center justify-center p-4">
-        <div className="bg-red-100 p-6 rounded-2xl max-w-md text-center shadow-md">
-          <div className="text-red-500 text-5xl mb-3">⚠️</div>
-          <h2 className="text-xl font-bold text-red-700 mb-2">
+      <div className="flex min-h-screen flex-col items-center justify-center bg-gray-50 p-4">
+        <div className="max-w-md rounded-2xl bg-red-100 p-6 text-center shadow-md">
+          <div className="mb-3 text-5xl text-red-500">⚠️</div>
+          <h2 className="mb-2 text-xl font-bold text-red-700">
             Error al cargar los paquetes
           </h2>
-          <p className="text-red-600 mb-4">{error}</p>
+          <p className="mb-4 text-red-600">{error}</p>
           <button
-            className="bg-red-600 hover:bg-red-700 text-white font-medium py-2 px-4 rounded-lg transition transform hover:-translate-y-0.5"
+            className="transform rounded-lg bg-red-600 px-4 py-2 font-medium text-white transition hover:-translate-y-0.5 hover:bg-red-700"
             onClick={() => window.location.reload()}
           >
             Intentar de nuevo
@@ -656,51 +673,56 @@ const AdminPaquetes = () => {
 
   return (
     <div className="min-h-screen bg-gray-50 p-2 sm:p-4 lg:p-6">
-      <div className="max-w-7xl mx-auto">
+      <div className="mx-auto max-w-7xl">
         <AdminHeaderCard
           title="Gestión de Paquetes"
           loading={isStatsOrListLoading}
-          description={!isStatsOrListLoading && 'Administra todos tus paquetes turísticos en un solo lugar'}
+          description={
+            !isStatsOrListLoading &&
+            "Administra todos tus paquetes turísticos en un solo lugar"
+          }
           persistentGlass
-          actions={(
+          actions={
             <>
               <button
                 type="button"
                 onClick={handleRefresh}
                 disabled={isRefreshing || isLoading}
-                className={`group relative flex items-center justify-center gap-2 font-semibold py-3 px-4 rounded-xl transition-all text-sm sm:text-base whitespace-nowrap ${
+                className={`group relative flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold whitespace-nowrap transition-all sm:text-base ${
                   isRefreshing || isLoading
-                    ? 'bg-gray-100 text-gray-400 border border-gray-200'
-                    : 'bg-white/70 hover:bg-white/90 text-gray-700 border border-white/60 shadow-sm hover:shadow'
+                    ? "border border-gray-200 bg-gray-100 text-gray-400"
+                    : "border border-white/60 bg-white/70 text-gray-700 shadow-sm hover:bg-white/90 hover:shadow"
                 }`}
                 aria-label="Actualizar lista de paquetes"
                 title="Actualizar"
               >
-                <FiRefreshCw className={`w-4 h-4 sm:w-5 sm:h-5 ${isRefreshing ? 'animate-spin' : 'group-hover:rotate-180 transition-transform duration-700'}`} />
+                <FiRefreshCw
+                  className={`h-4 w-4 sm:h-5 sm:w-5 ${isRefreshing ? "animate-spin" : "transition-transform duration-700 group-hover:rotate-180"}`}
+                />
                 <span>Actualizar</span>
               </button>
               <Link
                 to="/admin/paquetes/nuevo"
-                className="group relative flex items-center justify-center gap-2 bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-700 hover:from-blue-600 hover:via-indigo-500 hover:to-purple-600 text-white font-semibold py-3 px-5 rounded-xl shadow-lg transition-all duration-400 ease-out transform hover:-translate-y-0.5 hover:shadow-xl text-sm sm:text-base whitespace-nowrap"
+                className="group relative flex transform items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-700 px-5 py-3 text-sm font-semibold whitespace-nowrap text-white shadow-lg transition-all duration-400 ease-out hover:-translate-y-0.5 hover:from-blue-600 hover:via-indigo-500 hover:to-purple-600 hover:shadow-xl sm:text-base"
               >
-                <FiPlus className="w-4 h-4 sm:w-5 sm:h-5" />
+                <FiPlus className="h-4 w-4 sm:h-5 sm:w-5" />
                 <span>Nuevo Paquete</span>
               </Link>
             </>
-          )}
+          }
         />
 
-        <div className="bg-gradient-to-br from-white/95 via-purple-50/30 to-blue-50/30 backdrop-blur-sm border border-white/40 rounded-xl sm:rounded-2xl shadow-lg p-3 sm:p-4 lg:p-6 mb-4 sm:mb-6">
+        <div className="mb-4 rounded-xl border border-white/40 bg-gradient-to-br from-white/95 via-purple-50/30 to-blue-50/30 p-3 shadow-lg backdrop-blur-sm sm:mb-6 sm:rounded-2xl sm:p-4 lg:p-6">
           <div className="space-y-3 sm:space-y-4">
             {/* Barra de búsqueda */}
             <div className="relative">
-              <div className="absolute inset-y-0 left-0 pl-3 sm:pl-4 flex items-center pointer-events-none">
-                <FiSearch className="text-purple-400 text-base sm:text-lg" />
+              <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 sm:pl-4">
+                <FiSearch className="text-base text-purple-400 sm:text-lg" />
               </div>
               <input
                 type="text"
                 placeholder="Buscar por título, precio o destino..."
-                className="w-full pl-10 sm:pl-12 pr-3 sm:pr-4 py-3 sm:py-4 rounded-lg sm:rounded-xl border border-purple-200 focus:ring-2 focus:ring-purple-500 focus:border-purple-500 text-sm bg-purple-50/50 font-medium shadow-md focus:shadow-lg transition-all duración-200"
+                className="duración-200 w-full rounded-lg border border-purple-200 bg-purple-50/50 py-3 pr-3 pl-10 text-sm font-medium shadow-md transition-all focus:border-purple-500 focus:shadow-lg focus:ring-2 focus:ring-purple-500 sm:rounded-xl sm:py-4 sm:pr-4 sm:pl-12"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
               />
@@ -712,14 +734,14 @@ const AdminPaquetes = () => {
               <div className="grid grid-cols-1 gap-2 lg:hidden">
                 <button
                   onClick={() => setIsFiltersOpen(!isFiltersOpen)}
-                  className={`flex items-center justify-center gap-2 font-medium py-3 px-3 rounded-lg transition text-xs ${
+                  className={`flex items-center justify-center gap-2 rounded-lg px-3 py-3 text-xs font-medium transition ${
                     isFiltersOpen
-                      ? "bg-blue-100 text-blue-700 border border-blue-200"
-                      : "bg-gray-100 hover:bg-gray-200 text-gray-700"
+                      ? "border border-blue-200 bg-blue-100 text-blue-700"
+                      : "bg-gray-100 text-gray-700 hover:bg-gray-200"
                   }`}
                   disabled={isLoading}
                 >
-                  <FiFilter className="w-4 h-4" />
+                  <FiFilter className="h-4 w-4" />
                   <span>Filtros</span>
                 </button>
               </div>
@@ -727,44 +749,44 @@ const AdminPaquetes = () => {
               {/* Estadísticas - Solo en móvil, mejoradas */}
               <div className="grid grid-cols-2 gap-3 lg:hidden">
                 <div
-                  className="rounded-xl p-3 bg-gradient-to-r from-blue-500 to-indigo-600 text-white shadow-md"
+                  className="rounded-xl bg-gradient-to-r from-blue-500 to-indigo-600 p-3 text-white shadow-md"
                   aria-label="Paquetes (totales)"
                 >
                   <div className="flex items-center gap-2">
-                    <FiPackage className="w-4 h-4 opacity-95" />
+                    <FiPackage className="h-4 w-4 opacity-95" />
                     <span className="text-xs font-medium">Paquetes</span>
                   </div>
                   {isStatsOrListLoading ? (
-                    <div className="mt-1 h-6 w-10 bg-white/40 rounded animate-pulse" />
+                    <div className="mt-1 h-6 w-10 animate-pulse rounded bg-white/40" />
                   ) : (
-                    <div className="mt-1 text-2xl font-extrabold leading-none">
+                    <div className="mt-1 text-2xl leading-none font-extrabold">
                       {(stats?.total ?? stats?.paquetes) || 0}
                     </div>
                   )}
                 </div>
 
                 <div
-                  className="rounded-xl p-3 bg-gradient-to-r from-emerald-500 to-green-600 text-white shadow-md"
+                  className="rounded-xl bg-gradient-to-r from-emerald-500 to-green-600 p-3 text-white shadow-md"
                   aria-label="Activos"
                 >
                   <div className="flex items-center gap-2">
-                    <FiCheckCircle className="w-4 h-4 opacity-95" />
+                    <FiCheckCircle className="h-4 w-4 opacity-95" />
                     <span className="text-xs font-medium">Activos</span>
                   </div>
                   {isStatsOrListLoading ? (
-                    <div className="mt-1 h-6 w-10 bg-white/40 rounded animate-pulse" />
+                    <div className="mt-1 h-6 w-10 animate-pulse rounded bg-white/40" />
                   ) : (
-                    <div className="mt-1 text-2xl font-extrabold leading-none">
+                    <div className="mt-1 text-2xl leading-none font-extrabold">
                       {stats?.activos ?? 0}
                     </div>
                   )}
                 </div>
 
-                <div className="hidden md:flex gap-3">
-                  <div className="bg-gradient-to-r from-blue-500 to-indigo-600 text-white py-2.5 px-4 rounded-xl font-medium text-sm flex items-center gap-2 shadow-md">
-                    <div className="w-2 h-2 bg-white rounded-full"></div>
+                <div className="hidden gap-3 md:flex">
+                  <div className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-500 to-indigo-600 px-4 py-2.5 text-sm font-medium text-white shadow-md">
+                    <div className="h-2 w-2 rounded-full bg-white"></div>
                     {isStatsOrListLoading ? (
-                      <div className="h-4 w-6 bg-white/40 rounded animate-pulse" />
+                      <div className="h-4 w-6 animate-pulse rounded bg-white/40" />
                     ) : (
                       <span className="font-bold">
                         {(stats?.total ?? stats?.paquetes) || 0}
@@ -773,10 +795,10 @@ const AdminPaquetes = () => {
                     <span>paquetes</span>
                   </div>
 
-                  <div className="bg-gradient-to-r from-emerald-500 to-green-600 text-white py-2.5 px-4 rounded-xl font-medium text-sm flex items-center gap-2 shadow-md">
-                    <div className="w-2 h-2 bg-white rounded-full animate-pulse"></div>
+                  <div className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 to-green-600 px-4 py-2.5 text-sm font-medium text-white shadow-md">
+                    <div className="h-2 w-2 animate-pulse rounded-full bg-white"></div>
                     {isStatsOrListLoading ? (
-                      <div className="h-4 w-6 bg-white/40 rounded animate-pulse" />
+                      <div className="h-4 w-6 animate-pulse rounded bg-white/40" />
                     ) : (
                       <span className="font-bold">{stats?.activos ?? 0}</span>
                     )}
@@ -784,10 +806,10 @@ const AdminPaquetes = () => {
                   </div>
 
                   {/* Tarjeta de "inactivos" actualizada (ahora en rojo) */}
-                  <div className="bg-gradient-to-r from-red-500 to-rose-600 text-white py-2.5 px-4 rounded-xl font-medium text-sm flex items-center gap-2 shadow-md">
-                    <FiXCircle className="w-4 h-4" />
+                  <div className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-red-500 to-rose-600 px-4 py-2.5 text-sm font-medium text-white shadow-md">
+                    <FiXCircle className="h-4 w-4" />
                     {isStatsOrListLoading ? (
-                      <div className="h-4 w-8 bg-white/40 rounded animate-pulse" />
+                      <div className="h-4 w-8 animate-pulse rounded bg-white/40" />
                     ) : (
                       <span className="font-bold">
                         {typeof stats?.inactivos === "number"
@@ -807,40 +829,40 @@ const AdminPaquetes = () => {
                 <div className="grid grid-cols-2 gap-2">
                   <button
                     onClick={() => setIsFiltersOpen(!isFiltersOpen)}
-                    className={`flex items-center justify-center gap-2 font-medium py-3 px-4 rounded-xl transition text-sm ${
+                    className={`flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-medium transition ${
                       isFiltersOpen
-                        ? "bg-blue-100 text-blue-700 border border-blue-200"
-                        : "bg-gray-100 hover:bg-gray-200 text-gray-700"
+                        ? "border border-blue-200 bg-blue-100 text-blue-700"
+                        : "bg-gray-100 text-gray-700 hover:bg-gray-200"
                     }`}
                     disabled={isLoading}
                   >
-                    <FiFilter className="w-4 h-4" />
+                    <FiFilter className="h-4 w-4" />
                     <span>Filtros avanzados</span>
                   </button>
 
                   <button
                     onClick={() => setIsSortMenuOpen(!isSortMenuOpen)}
-                    className={`flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-medium transition text-sm ${
+                    className={`flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-medium transition ${
                       isSortMenuOpen
-                        ? "bg-blue-100 text-blue-700 border border-blue-200"
+                        ? "border border-blue-200 bg-blue-100 text-blue-700"
                         : "bg-gray-100 text-gray-700 hover:bg-gray-200"
                     }`}
                     disabled={isLoading}
                   >
                     {sortConfig.direction === "asc" ? (
-                      <FiArrowUp className="w-4 h-4" />
+                      <FiArrowUp className="h-4 w-4" />
                     ) : (
-                      <FiArrowDown className="w-4 h-4" />
+                      <FiArrowDown className="h-4 w-4" />
                     )}
                     <span>Ordenar</span>
                   </button>
                 </div>
 
                 <div className="flex gap-3">
-                  <div className="bg-gradient-to-r from-blue-500 to-indigo-600 text-white py-2.5 px-4 rounded-xl font-medium text-sm flex items-center gap-2 shadow-md">
-                    <div className="w-2 h-2 bg-white rounded-full"></div>
+                  <div className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-500 to-indigo-600 px-4 py-2.5 text-sm font-medium text-white shadow-md">
+                    <div className="h-2 w-2 rounded-full bg-white"></div>
                     {isStatsOrListLoading ? (
-                      <div className="h-4 w-6 bg-white/40 rounded animate-pulse" />
+                      <div className="h-4 w-6 animate-pulse rounded bg-white/40" />
                     ) : (
                       <span className="font-bold">
                         {(stats?.total ?? stats?.paquetes) || 0}
@@ -849,10 +871,10 @@ const AdminPaquetes = () => {
                     <span>paquetes</span>
                   </div>
 
-                  <div className="bg-gradient-to-r from-emerald-500 to-green-600 text-white py-2.5 px-4 rounded-xl font-medium text-sm flex items-center gap-2 shadow-md">
-                    <div className="w-2 h-2 bg-white rounded-full animate-pulse"></div>
+                  <div className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 to-green-600 px-4 py-2.5 text-sm font-medium text-white shadow-md">
+                    <div className="h-2 w-2 animate-pulse rounded-full bg-white"></div>
                     {isStatsOrListLoading ? (
-                      <div className="h-4 w-6 bg-white/40 rounded animate-pulse" />
+                      <div className="h-4 w-6 animate-pulse rounded bg-white/40" />
                     ) : (
                       <span className="font-bold">{stats?.activos ?? 0}</span>
                     )}
@@ -860,10 +882,10 @@ const AdminPaquetes = () => {
                   </div>
 
                   {/* Tarjeta de "inactivos" actualizada (ahora en rojo) */}
-                  <div className="bg-gradient-to-r from-red-500 to-rose-600 text-white py-2.5 px-4 rounded-xl font-medium text-sm flex items-center gap-2 shadow-md">
-                    <FiXCircle className="w-4 h-4" />
+                  <div className="flex items-center gap-2 rounded-xl bg-gradient-to-r from-red-500 to-rose-600 px-4 py-2.5 text-sm font-medium text-white shadow-md">
+                    <FiXCircle className="h-4 w-4" />
                     {isStatsOrListLoading ? (
-                      <div className="h-4 w-8 bg-white/40 rounded animate-pulse" />
+                      <div className="h-4 w-8 animate-pulse rounded bg-white/40" />
                     ) : (
                       <span className="font-bold">
                         {typeof stats?.inactivos === "number"
@@ -882,10 +904,10 @@ const AdminPaquetes = () => {
 
           {/* Menú de ordenamiento ahora anidado dentro del contenedor principal */}
           {isSortMenuOpen && (
-            <div className="mt-3 sm:mt-4 p-3 sm:p-4 bg-gray-50 rounded-lg sm:rounded-xl">
-              <div className="grid grid-cols-1 sm:grid-cols-4 gap-2">
+            <div className="mt-3 rounded-lg bg-gray-50 p-3 sm:mt-4 sm:rounded-xl sm:p-4">
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-4">
                 <button
-                  className={`px-3 py-2.5 rounded-lg font-medium transition flex items-center justify-center gap-2 text-sm ${
+                  className={`flex items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium transition ${
                     sortConfig.key === "titulo"
                       ? "bg-blue-100 text-blue-700"
                       : "bg-white text-gray-700 hover:bg-gray-100"
@@ -895,13 +917,13 @@ const AdminPaquetes = () => {
                   <span>Título</span>
                   {sortConfig.key === "titulo" &&
                     (sortConfig.direction === "asc" ? (
-                      <FiArrowUp className="w-3 h-3" />
+                      <FiArrowUp className="h-3 w-3" />
                     ) : (
-                      <FiArrowDown className="w-3 h-3" />
+                      <FiArrowDown className="h-3 w-3" />
                     ))}
                 </button>
                 <button
-                  className={`px-3 py-2.5 rounded-lg font-medium transition flex items-center justify-center gap-2 text-sm ${
+                  className={`flex items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium transition ${
                     sortConfig.key === "precio_total"
                       ? "bg-blue-100 text-blue-700"
                       : "bg-white text-gray-700 hover:bg-gray-100"
@@ -911,13 +933,13 @@ const AdminPaquetes = () => {
                   <span>Precio</span>
                   {sortConfig.key === "precio_total" &&
                     (sortConfig.direction === "asc" ? (
-                      <FiArrowUp className="w-3 h-3" />
+                      <FiArrowUp className="h-3 w-3" />
                     ) : (
-                      <FiArrowDown className="w-3 h-3" />
+                      <FiArrowDown className="h-3 w-3" />
                     ))}
                 </button>
                 <button
-                  className={`px-3 py-2.5 rounded-lg font-medium transition flex items-center justify-center gap-2 text-sm ${
+                  className={`flex items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium transition ${
                     sortConfig.key === "fecha_inicio"
                       ? "bg-blue-100 text-blue-700"
                       : "bg-white text-gray-700 hover:bg-gray-100"
@@ -927,13 +949,13 @@ const AdminPaquetes = () => {
                   <span>Fecha inicio</span>
                   {sortConfig.key === "fecha_inicio" &&
                     (sortConfig.direction === "asc" ? (
-                      <FiArrowUp className="w-3 h-3" />
+                      <FiArrowUp className="h-3 w-3" />
                     ) : (
-                      <FiArrowDown className="w-3 h-3" />
+                      <FiArrowDown className="h-3 w-3" />
                     ))}
                 </button>
                 <button
-                  className={`px-3 py-2.5 rounded-lg font-medium transition flex items-center justify-center gap-2 text-sm ${
+                  className={`flex items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium transition ${
                     sortConfig.key === "activo"
                       ? "bg-blue-100 text-blue-700"
                       : "bg-white text-gray-700 hover:bg-gray-100"
@@ -943,9 +965,9 @@ const AdminPaquetes = () => {
                   <span>Estado</span>
                   {sortConfig.key === "activo" &&
                     (sortConfig.direction === "asc" ? (
-                      <FiArrowUp className="w-3 h-3" />
+                      <FiArrowUp className="h-3 w-3" />
                     ) : (
-                      <FiArrowDown className="w-3 h-3" />
+                      <FiArrowDown className="h-3 w-3" />
                     ))}
                 </button>
               </div>
@@ -954,24 +976,24 @@ const AdminPaquetes = () => {
 
           {/* Filtros avanzados ahora anidados dentro del contenedor principal */}
           {isFiltersOpen && (
-            <div className="mt-3 sm:mt-4 p-3 sm:p-4 lg:p-6 bg-gradient-to-br from-white via-purple-50/40 to-blue-50/40 rounded-lg sm:rounded-xl lg:rounded-2xl">
-              <div className="flex justify-between items-center mb-3 sm:mb-4 lg:mb-6">
-                <h3 className="text-sm sm:text-base lg:text-xl font-semibold text-gray-800">
+            <div className="mt-3 rounded-lg bg-gradient-to-br from-white via-purple-50/40 to-blue-50/40 p-3 sm:mt-4 sm:rounded-xl sm:p-4 lg:rounded-2xl lg:p-6">
+              <div className="mb-3 flex items-center justify-between sm:mb-4 lg:mb-6">
+                <h3 className="text-sm font-semibold text-gray-800 sm:text-base lg:text-xl">
                   Filtros avanzados
                 </h3>
                 <button
                   onClick={() => setIsFiltersOpen(false)}
-                  className="p-2 rounded-full hover:bg-gray-200 transition"
+                  className="rounded-full p-2 transition hover:bg-gray-200"
                 >
-                  <FiX className="w-4 h-4 sm:w-5 sm:h-5 text-gray-500" />
+                  <FiX className="h-4 w-4 text-gray-500 sm:h-5 sm:w-5" />
                 </button>
               </div>
 
-              <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5 lg:gap-6">
+              <div className="grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-2 lg:gap-6 xl:grid-cols-4">
                 {/* Rango de precios */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2 lg:mb-3">
-                    <FiDollarSign className="inline w-4 h-4 mr-1" /> Rango de
+                  <label className="mb-2 block text-sm font-medium text-gray-700 lg:mb-3">
+                    <FiDollarSign className="mr-1 inline h-4 w-4" /> Rango de
                     precios
                   </label>
                   <div className="grid grid-cols-2 gap-2">
@@ -984,7 +1006,7 @@ const AdminPaquetes = () => {
                       onChange={(e) =>
                         setPriceFilter((p) => ({ ...p, min: e.target.value }))
                       }
-                      className="w-full px-3 py-2.5 lg:py-3 rounded-lg lg:rounded-xl border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm lg:text-base"
+                      className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:border-transparent focus:ring-2 focus:ring-blue-500 lg:rounded-xl lg:py-3 lg:text-base"
                     />
                     <input
                       type="number"
@@ -995,20 +1017,20 @@ const AdminPaquetes = () => {
                       onChange={(e) =>
                         setPriceFilter((p) => ({ ...p, max: e.target.value }))
                       }
-                      className="w-full px-3 py-2.5 lg:py-3 rounded-lg lg:rounded-xl border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm lg:text-base"
+                      className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:border-transparent focus:ring-2 focus:ring-blue-500 lg:rounded-xl lg:py-3 lg:text-base"
                     />
                   </div>
                 </div>
 
                 {/* Mayorista */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2 lg:mb-3">
-                    <FiUsers className="inline w-4 h-4 mr-1" /> Mayorista
+                  <label className="mb-2 block text-sm font-medium text-gray-700 lg:mb-3">
+                    <FiUsers className="mr-1 inline h-4 w-4" /> Mayorista
                   </label>
                   <select
                     value={mayoristaFilter}
                     onChange={(e) => setMayoristaFilter(e.target.value)}
-                    className="w-full px-3 py-2.5 lg:py-3 rounded-lg lg:rounded-xl border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm lg:text-base"
+                    className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:border-transparent focus:ring-2 focus:ring-blue-500 lg:rounded-xl lg:py-3 lg:text-base"
                     disabled={mayoristasLoading}
                   >
                     <option value="">Todos los mayoristas</option>
@@ -1022,13 +1044,13 @@ const AdminPaquetes = () => {
 
                 {/* Tipo de producto */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2 lg:mb-3">
-                    <FiTag className="inline w-4 h-4 mr-1" /> Tipo de producto
+                  <label className="mb-2 block text-sm font-medium text-gray-700 lg:mb-3">
+                    <FiTag className="mr-1 inline h-4 w-4" /> Tipo de producto
                   </label>
                   <select
                     value={tipoProductoFilter}
                     onChange={(e) => setTipoProductoFilter(e.target.value)}
-                    className="w-full px-3 py-2.5 lg:py-3 rounded-lg lg:rounded-xl border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm lg:text-base"
+                    className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:border-transparent focus:ring-2 focus:ring-blue-500 lg:rounded-xl lg:py-3 lg:text-base"
                   >
                     <option value="">Todos los tipos</option>
                     {tiposUnicos.map((tipo) => (
@@ -1041,14 +1063,14 @@ const AdminPaquetes = () => {
 
                 {/* Estado del paquete */}
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2 lg:mb-3">
-                    <FiActivity className="inline w-4 h-4 mr-1" /> Estado del
+                  <label className="mb-2 block text-sm font-medium text-gray-700 lg:mb-3">
+                    <FiActivity className="mr-1 inline h-4 w-4" /> Estado del
                     paquete
                   </label>
                   <select
                     value={statusFilter}
                     onChange={(e) => setStatusFilter(e.target.value)}
-                    className="w-full px-3 py-2.5 lg:py-3 rounded-lg lg:rounded-xl border border-gray-300 focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm lg:text-base"
+                    className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm focus:border-transparent focus:ring-2 focus:ring-blue-500 lg:rounded-xl lg:py-3 lg:text-base"
                   >
                     <option value="">Todos los estados</option>
                     <option value="activo">Paquetes activos</option>
@@ -1058,8 +1080,8 @@ const AdminPaquetes = () => {
               </div>
 
               {/* Botones de acción */}
-              <div className="flex flex-col lg:flex-row justify-between items-center pt-4 lg:pt-6 gap-3 lg:gap-4 border-t border-gray-200 mt-4 lg:mt-6">
-                <div className="text-sm lg:text-base text-gray-600 order-2 lg:order-1 text-center lg:text-left">
+              <div className="mt-4 flex flex-col items-center justify-between gap-3 border-t border-gray-200 pt-4 lg:mt-6 lg:flex-row lg:gap-4 lg:pt-6">
+                <div className="order-2 text-center text-sm text-gray-600 lg:order-1 lg:text-left lg:text-base">
                   <span className="font-semibold text-blue-600">
                     {filteredPaquetes.length}
                   </span>
@@ -1068,22 +1090,22 @@ const AdminPaquetes = () => {
                     paquete{filteredPaquetes.length !== 1 ? "s" : ""} encontrado
                     {filteredPaquetes.length !== 1 ? "s" : ""}
                   </span>
-                  <span className="text-gray-500 ml-2">
+                  <span className="ml-2 text-gray-500">
                     de {Array.isArray(paquetes) ? paquetes.length : 0} total
                   </span>
                 </div>
-                <div className="flex gap-3 lg:gap-4 order-1 lg:order-2 w-full lg:w-auto">
+                <div className="order-1 flex w-full gap-3 lg:order-2 lg:w-auto lg:gap-4">
                   <button
                     onClick={clearFilters}
-                    className="flex-1 lg:flex-none px-4 lg:px-6 py-2.5 lg:py-3 bg-gradient-to-r from-gray-100 to-gray-200 hover:from-gray-200 hover:to-gray-300 text-gray-700 font-medium rounded-lg lg:rounded-xl transition-all duration-200 text-sm lg:text-base shadow-sm hover:shadow-md"
+                    className="flex-1 rounded-lg bg-gradient-to-r from-gray-100 to-gray-200 px-4 py-2.5 text-sm font-medium text-gray-700 shadow-sm transition-all duration-200 hover:from-gray-200 hover:to-gray-300 hover:shadow-md lg:flex-none lg:rounded-xl lg:px-6 lg:py-3 lg:text-base"
                   >
                     Limpiar todo
                   </button>
                   <button
                     onClick={() => setIsFiltersOpen(false)}
-                    className="flex-1 lg:flex-none px-4 lg:px-6 py-2.5 lg:py-3 bg-gradient-to-r from-blue-600 to-indigo-700 hover:from-blue-700 hover:to-indigo-800 text-white font-medium rounded-lg lg:rounded-xl transition-all duration-200 text-sm lg:text-base flex items-center justify-center gap-2 shadow-lg hover:shadow-xl"
+                    className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-700 px-4 py-2.5 text-sm font-medium text-white shadow-lg transition-all duration-200 hover:from-blue-700 hover:to-indigo-800 hover:shadow-xl lg:flex-none lg:rounded-xl lg:px-6 lg:py-3 lg:text-base"
                   >
-                    <FiFilter className="w-4 h-4" />
+                    <FiFilter className="h-4 w-4" />
                     Aplicar filtros
                   </button>
                 </div>
@@ -1094,16 +1116,16 @@ const AdminPaquetes = () => {
 
         {/* Filtros Rápidos - sección separada, consistente con otras páginas */}
         <section
-          className="bg-gradient-to-r from-white via-gray-50 to-white rounded-xl sm:rounded-2xl shadow-lg border border-gray-100 p-3 sm:p-4 lg:p-5 mb-4 sm:mb-6"
+          className="mb-4 rounded-xl border border-gray-100 bg-gradient-to-r from-white via-gray-50 to-white p-3 shadow-lg sm:mb-6 sm:rounded-2xl sm:p-4 lg:p-5"
           aria-labelledby="filtros-rapidos-paquetes"
         >
           <div className="space-y-3 sm:space-y-4">
-            <div className="flex items-center justify-between gap-2 sm:gap-3 flex-wrap">
+            <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
               <div className="flex items-center gap-2 sm:gap-3">
-                <div className="w-1 h-4 sm:h-6 bg-gradient-to-b from-purple-500 to-indigo-600 rounded-full"></div>
+                <div className="h-4 w-1 rounded-full bg-gradient-to-b from-purple-500 to-indigo-600 sm:h-6"></div>
                 <h2
                   id="filtros-rapidos-paquetes"
-                  className="text-xs sm:text-sm font-semibold text-gray-800"
+                  className="text-xs font-semibold text-gray-800 sm:text-sm"
                 >
                   Filtros Rápidos
                 </h2>
@@ -1112,17 +1134,19 @@ const AdminPaquetes = () => {
 
             {/* Botones de Ordenamiento */}
             <div className="border-t border-gray-200 pt-3">
-              <div className="flex items-center gap-2 mb-2">
-                <FiArrowUp className="w-4 h-4 text-gray-500" />
-                <span className="text-xs font-semibold text-gray-600">Ordenar por:</span>
+              <div className="mb-2 flex items-center gap-2">
+                <FiArrowUp className="h-4 w-4 text-gray-500" />
+                <span className="text-xs font-semibold text-gray-600">
+                  Ordenar por:
+                </span>
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                 <button
                   onClick={() => handleSort("titulo")}
-                  className={`px-3 py-2.5 rounded-lg font-medium transition flex items-center justify-center gap-2 text-sm ${
+                  className={`flex items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium transition ${
                     sortConfig.sortBy === "titulo"
                       ? "bg-blue-100 text-blue-700"
-                      : "bg-white text-gray-700 hover:bg-gray-100 border border-gray-200"
+                      : "border border-gray-200 bg-white text-gray-700 hover:bg-gray-100"
                   }`}
                 >
                   <span>Título</span>
@@ -1134,7 +1158,7 @@ const AdminPaquetes = () => {
                       viewBox="0 0 24 24"
                       strokeLinecap="round"
                       strokeLinejoin="round"
-                      className={`w-3 h-3 transition-transform ${
+                      className={`h-3 w-3 transition-transform ${
                         sortConfig.sortOrder === "DESC" ? "rotate-180" : ""
                       }`}
                       height="1em"
@@ -1148,10 +1172,10 @@ const AdminPaquetes = () => {
                 </button>
                 <button
                   onClick={() => handleSort("precio_total")}
-                  className={`px-3 py-2.5 rounded-lg font-medium transition flex items-center justify-center gap-2 text-sm ${
+                  className={`flex items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium transition ${
                     sortConfig.sortBy === "precio_total"
                       ? "bg-blue-100 text-blue-700"
-                      : "bg-white text-gray-700 hover:bg-gray-100 border border-gray-200"
+                      : "border border-gray-200 bg-white text-gray-700 hover:bg-gray-100"
                   }`}
                 >
                   <span>Precio</span>
@@ -1163,7 +1187,7 @@ const AdminPaquetes = () => {
                       viewBox="0 0 24 24"
                       strokeLinecap="round"
                       strokeLinejoin="round"
-                      className={`w-3 h-3 transition-transform ${
+                      className={`h-3 w-3 transition-transform ${
                         sortConfig.sortOrder === "DESC" ? "rotate-180" : ""
                       }`}
                       height="1em"
@@ -1177,10 +1201,10 @@ const AdminPaquetes = () => {
                 </button>
                 <button
                   onClick={() => handleSort("fecha_inicio")}
-                  className={`px-3 py-2.5 rounded-lg font-medium transition flex items-center justify-center gap-2 text-sm ${
+                  className={`flex items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium transition ${
                     sortConfig.sortBy === "fecha_inicio"
                       ? "bg-blue-100 text-blue-700"
-                      : "bg-white text-gray-700 hover:bg-gray-100 border border-gray-200"
+                      : "border border-gray-200 bg-white text-gray-700 hover:bg-gray-100"
                   }`}
                 >
                   <span>Fecha inicio</span>
@@ -1192,7 +1216,7 @@ const AdminPaquetes = () => {
                       viewBox="0 0 24 24"
                       strokeLinecap="round"
                       strokeLinejoin="round"
-                      className={`w-3 h-3 transition-transform ${
+                      className={`h-3 w-3 transition-transform ${
                         sortConfig.sortOrder === "DESC" ? "rotate-180" : ""
                       }`}
                       height="1em"
@@ -1206,10 +1230,10 @@ const AdminPaquetes = () => {
                 </button>
                 <button
                   onClick={() => handleSort("activo")}
-                  className={`px-3 py-2.5 rounded-lg font-medium transition flex items-center justify-center gap-2 text-sm ${
+                  className={`flex items-center justify-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium transition ${
                     sortConfig.sortBy === "activo"
                       ? "bg-blue-100 text-blue-700"
-                      : "bg-white text-gray-700 hover:bg-gray-100 border border-gray-200"
+                      : "border border-gray-200 bg-white text-gray-700 hover:bg-gray-100"
                   }`}
                 >
                   <span>Estado</span>
@@ -1221,7 +1245,7 @@ const AdminPaquetes = () => {
                       viewBox="0 0 24 24"
                       strokeLinecap="round"
                       strokeLinejoin="round"
-                      className={`w-3 h-3 transition-transform ${
+                      className={`h-3 w-3 transition-transform ${
                         sortConfig.sortOrder === "DESC" ? "rotate-180" : ""
                       }`}
                       height="1em"
@@ -1238,7 +1262,7 @@ const AdminPaquetes = () => {
 
             {/* Grupo principal: Todos / Activos / Inactivos */}
             <div
-              className="flex flex-col sm:flex-row flex-wrap gap-2 sm:gap-3"
+              className="flex flex-col flex-wrap gap-2 sm:flex-row sm:gap-3"
               role="group"
               aria-labelledby="filtros-rapidos-paquetes"
             >
@@ -1257,17 +1281,17 @@ const AdminPaquetes = () => {
                   !favoritoFilter
                 }
                 aria-label="Mostrar todos los paquetes"
-                className={`px-3 sm:px-4 py-2 sm:py-2.5 rounded-lg sm:rounded-xl text-xs sm:text-sm font-medium transition-all duration-200 ${
+                className={`rounded-lg px-3 py-2 text-xs font-medium transition-all duration-200 sm:rounded-xl sm:px-4 sm:py-2.5 sm:text-sm ${
                   !mayoristaFilter &&
                   !tipoProductoFilter &&
                   !statusFilter &&
                   !favoritoFilter
                     ? "bg-gradient-to-r from-purple-500 to-indigo-600 text-white shadow-lg"
-                    : "bg-white text-gray-600 hover:bg-purple-50 hover:text-purple-700 border border-gray-200 hover:border-purple-200"
+                    : "border border-gray-200 bg-white text-gray-600 hover:border-purple-200 hover:bg-purple-50 hover:text-purple-700"
                 }`}
               >
                 <div className="flex items-center justify-center gap-2">
-                  <FiSearch className="w-3 h-3 sm:w-4 sm:h-4" />
+                  <FiSearch className="h-3 w-3 sm:h-4 sm:w-4" />
                   <span className="hidden sm:inline">Todos los Paquetes</span>
                   <span className="sm:hidden">Todos</span>
                 </div>
@@ -1281,15 +1305,15 @@ const AdminPaquetes = () => {
                 }}
                 aria-pressed={statusFilter === "activo"}
                 aria-label="Paquetes activos"
-                className={`px-3 sm:px-4 py-2 sm:py-2.5 rounded-lg sm:rounded-xl text-xs sm:text-sm font-medium transition-all duration-200 ${
+                className={`rounded-lg px-3 py-2 text-xs font-medium transition-all duration-200 sm:rounded-xl sm:px-4 sm:py-2.5 sm:text-sm ${
                   statusFilter === "activo"
                     ? "bg-emerald-500 text-white shadow-lg"
-                    : "bg-white text-gray-600 hover:bg-emerald-50 hover:text-emerald-700 border border-gray-200 hover:border-emerald-200"
+                    : "border border-gray-200 bg-white text-gray-600 hover:border-emerald-200 hover:bg-emerald-50 hover:text-emerald-700"
                 }`}
               >
                 <div className="flex items-center justify-center gap-2">
                   <div
-                    className={`w-2 h-2 rounded-full ${statusFilter === "activo" ? "bg-white" : "bg-emerald-500"}`}
+                    className={`h-2 w-2 rounded-full ${statusFilter === "activo" ? "bg-white" : "bg-emerald-500"}`}
                   ></div>
                   <span className="hidden sm:inline">Paquetes Activos</span>
                   <span className="sm:hidden">Activos</span>
@@ -1304,15 +1328,15 @@ const AdminPaquetes = () => {
                 }}
                 aria-pressed={statusFilter === "inactivo"}
                 aria-label="Paquetes inactivos"
-                className={`px-3 sm:px-4 py-2 sm:py-2.5 rounded-lg sm:rounded-xl text-xs sm:text-sm font-medium transition-all duration-200 ${
+                className={`rounded-lg px-3 py-2 text-xs font-medium transition-all duration-200 sm:rounded-xl sm:px-4 sm:py-2.5 sm:text-sm ${
                   statusFilter === "inactivo"
                     ? "bg-red-500 text-white shadow-lg"
-                    : "bg-white text-gray-600 hover:bg-red-50 hover:text-red-700 border border-gray-200 hover:border-red-200"
+                    : "border border-gray-200 bg-white text-gray-600 hover:border-red-200 hover:bg-red-50 hover:text-red-700"
                 }`}
               >
                 <div className="flex items-center justify-center gap-2">
                   <div
-                    className={`w-2 h-2 rounded-full ${statusFilter === "inactivo" ? "bg-white" : "bg-red-500"}`}
+                    className={`h-2 w-2 rounded-full ${statusFilter === "inactivo" ? "bg-white" : "bg-red-500"}`}
                   ></div>
                   <span className="hidden sm:inline">Paquetes Inactivos</span>
                   <span className="sm:hidden">Inactivos</span>
@@ -1327,15 +1351,15 @@ const AdminPaquetes = () => {
                 }}
                 aria-pressed={favoritoFilter}
                 aria-label="Paquetes favoritos"
-                className={`px-3 sm:px-4 py-2 sm:py-2.5 rounded-lg sm:rounded-xl text-xs sm:text-sm font-medium transition-all duration-200 ${
+                className={`rounded-lg px-3 py-2 text-xs font-medium transition-all duration-200 sm:rounded-xl sm:px-4 sm:py-2.5 sm:text-sm ${
                   favoritoFilter
                     ? "bg-yellow-400 text-yellow-900 shadow-lg"
-                    : "bg-white text-gray-600 hover:bg-yellow-50 hover:text-yellow-700 border border-gray-200 hover:border-yellow-300"
+                    : "border border-gray-200 bg-white text-gray-600 hover:border-yellow-300 hover:bg-yellow-50 hover:text-yellow-700"
                 }`}
               >
                 <div className="flex items-center justify-center gap-1.5">
                   <FiStar
-                    className={`w-3.5 h-3.5 ${
+                    className={`h-3.5 w-3.5 ${
                       favoritoFilter ? "fill-yellow-900" : ""
                     }`}
                   />
@@ -1349,8 +1373,8 @@ const AdminPaquetes = () => {
             {Array.isArray(mayoristas) && mayoristas.length > 0 && (
               <div className="space-y-2 sm:space-y-3">
                 <div className="flex items-center gap-2">
-                  <FiUsers className="w-3 h-3 sm:w-4 sm:h-4 text-purple-500" />
-                  <span className="text-xs sm:text-sm font-medium text-gray-700">
+                  <FiUsers className="h-3 w-3 text-purple-500 sm:h-4 sm:w-4" />
+                  <span className="text-xs font-medium text-gray-700 sm:text-sm">
                     Filtrar por Mayorista:
                   </span>
                 </div>
@@ -1365,10 +1389,10 @@ const AdminPaquetes = () => {
                         setIsFiltersOpen(false);
                       }}
                       title={m.nombre}
-                      className={`px-2 py-1.5 rounded-lg text-xs font-medium transition-all duration-200 truncate ${
+                      className={`truncate rounded-lg px-2 py-1.5 text-xs font-medium transition-all duration-200 ${
                         mayoristaFilter === m.id
                           ? "bg-purple-500 text-white shadow-md"
-                          : "bg-white text-gray-600 hover:bg-purple-50 hover:text-purple-700 border border-gray-200 hover:border-purple-200"
+                          : "border border-gray-200 bg-white text-gray-600 hover:border-purple-200 hover:bg-purple-50 hover:text-purple-700"
                       }`}
                     >
                       {m.nombre.length > 12
@@ -1379,7 +1403,7 @@ const AdminPaquetes = () => {
                   {mayoristas.length > 3 && (
                     <button
                       onClick={() => setIsFiltersOpen(true)}
-                      className="px-2 py-1.5 rounded-lg text-xs font-medium bg-gradient-to-r from-gray-100 to-gray-200 text-gray-700 hover:from-gray-200 hover:to-gray-300 transition-all duration-200 border border-gray-300 col-span-2"
+                      className="col-span-2 rounded-lg border border-gray-300 bg-gradient-to-r from-gray-100 to-gray-200 px-2 py-1.5 text-xs font-medium text-gray-700 transition-all duration-200 hover:from-gray-200 hover:to-gray-300"
                     >
                       +{mayoristas.length - 3} más
                     </button>
@@ -1396,14 +1420,14 @@ const AdminPaquetes = () => {
                         setIsFiltersOpen(false);
                       }}
                       title={`${m.nombre} - ${m.clave}`}
-                      className={`px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200 flex items-center gap-2 ${
+                      className={`flex items-center gap-2 rounded-xl px-4 py-3 text-sm font-medium transition-all duration-200 ${
                         mayoristaFilter === m.id
-                          ? "bg-purple-500 text-white shadow-lg transform scale-105"
-                          : "bg-white text-gray-600 hover:bg-purple-50 hover:text-purple-700 border border-gray-200 hover:border-purple-200 hover:shadow-md"
+                          ? "scale-105 transform bg-purple-500 text-white shadow-lg"
+                          : "border border-gray-200 bg-white text-gray-600 hover:border-purple-200 hover:bg-purple-50 hover:text-purple-700 hover:shadow-md"
                       }`}
                     >
                       <div
-                        className={`w-2 h-2 rounded-full ${mayoristaFilter === m.id ? "bg-white" : "bg-purple-500"}`}
+                        className={`h-2 w-2 rounded-full ${mayoristaFilter === m.id ? "bg-white" : "bg-purple-500"}`}
                       ></div>
                       <span className="truncate">{m.nombre}</span>
                     </button>
@@ -1420,13 +1444,13 @@ const AdminPaquetes = () => {
               statusFilter ||
               tipoProductoFilter ||
               favoritoFilter) && (
-              <div className="pt-2 sm:pt-2 border-t border-gray-200">
+              <div className="border-t border-gray-200 pt-2 sm:pt-2">
                 <button
                   onClick={clearFilters}
                   aria-label="Limpiar todos los filtros aplicados"
-                  className="w-full px-3 sm:px-4 py-2 sm:py-2.5 rounded-lg sm:rounded-xl text-xs sm:text-sm font-medium bg-gradient-to-r from-red-50 to-pink-50 text-red-600 hover:from-red-100 hover:to-pink-100 border border-red-200 hover:border-red-300 transition-all duration-200 flex items-center justify-center gap-2"
+                  className="flex w-full items-center justify-center gap-2 rounded-lg border border-red-200 bg-gradient-to-r from-red-50 to-pink-50 px-3 py-2 text-xs font-medium text-red-600 transition-all duration-200 hover:border-red-300 hover:from-red-100 hover:to-pink-100 sm:rounded-xl sm:px-4 sm:py-2.5 sm:text-sm"
                 >
-                  <FiX className="w-3 h-3 sm:w-4 sm:h-4" />
+                  <FiX className="h-3 w-3 sm:h-4 sm:w-4" />
                   <span className="hidden sm:inline">Limpiar filtros</span>
                   <span className="sm:hidden">Limpiar</span>
                 </button>
@@ -1438,39 +1462,40 @@ const AdminPaquetes = () => {
         {/* Lista / Skeleton / Vacío */}
         {isLoading ? (
           <>
-            <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6 [content-visibility:auto] [contain-intrinsic-size:600px_900px]">
+            <div className="grid grid-cols-1 gap-4 [contain-intrinsic-size:600px_900px] [content-visibility:auto] sm:gap-6 lg:grid-cols-2 xl:grid-cols-3">
               {Array.from({ length: limit || 9 }).map((_, i) => (
                 <div
                   key={i}
-                  className="bg-white rounded-2xl border border-gray-100 shadow-sm p-4 sm:p-5 animate-pulse"
+                  className="animate-pulse rounded-2xl border border-gray-100 bg-white p-4 shadow-sm sm:p-5"
                 >
-                  <div className="h-48 sm:h-56 lg:h-64 bg-gray-200 rounded-xl mb-4" />
-                  <div className="h-5 bg-gray-200 rounded w-3/4 mb-3" />
-                  <div className="grid grid-cols-3 gap-2 mb-3 sm:mb-4">
-                    <div className="h-14 bg-gray-200 rounded" />
-                    <div className="h-14 bg-gray-200 rounded" />
-                    <div className="h-14 bg-gray-200 rounded" />
+                  <div className="mb-4 h-48 rounded-xl bg-gray-200 sm:h-56 lg:h-64" />
+                  <div className="mb-3 h-5 w-3/4 rounded bg-gray-200" />
+                  <div className="mb-3 grid grid-cols-3 gap-2 sm:mb-4">
+                    <div className="h-14 rounded bg-gray-200" />
+                    <div className="h-14 rounded bg-gray-200" />
+                    <div className="h-14 rounded bg-gray-200" />
                   </div>
                   <div className="grid grid-cols-2 gap-2">
-                    <div className="h-10 bg-gray-200 rounded" />
-                    <div className="h-10 bg-gray-200 rounded" />
+                    <div className="h-10 rounded bg-gray-200" />
+                    <div className="h-10 rounded bg-gray-200" />
                   </div>
                 </div>
               ))}
             </div>
             {/* Paginación skeleton */}
-            <div className="mt-6 sm:mt-8 flex items-center justify-between">
-              <div className="h-4 bg-gray-200 rounded w-24" />
-              <div className="h-10 bg-gray-200 rounded w-64" />
-              <div className="h-4 bg-gray-200 rounded w-24" />
+            <div className="mt-6 flex items-center justify-between sm:mt-8">
+              <div className="h-4 w-24 rounded bg-gray-200" />
+              <div className="h-10 w-64 rounded bg-gray-200" />
+              <div className="h-4 w-24 rounded bg-gray-200" />
             </div>
           </>
         ) : filteredPaquetes.length > 0 ? (
-          <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6 items-stretch [content-visibility:auto] [contain-intrinsic-size:600px_900px]">
+          <div className="grid grid-cols-1 items-stretch gap-4 [contain-intrinsic-size:600px_900px] [content-visibility:auto] sm:gap-6 lg:grid-cols-2 xl:grid-cols-3">
             {filteredPaquetes.map((paquete) => {
               const moneda = sanitizeMoneda(paquete?.moneda);
               const personasValue = parseInt(paquete?.personas, 10);
-              const personasValidas = !isNaN(personasValue) && personasValue > 0;
+              const personasValidas =
+                !isNaN(personasValue) && personasValue > 0;
               const precioTotalFormatted = formatPrecio(
                 paquete?.precio_total,
                 moneda,
@@ -1478,8 +1503,7 @@ const AdminPaquetes = () => {
               const precioPersonaFormatted =
                 personasValidas && paquete?.precio_total
                   ? formatPrecio(
-                      (parseFloat(paquete?.precio_total) || 0) /
-                        personasValue,
+                      (parseFloat(paquete?.precio_total) || 0) / personasValue,
                       moneda,
                     )
                   : null;
@@ -1487,10 +1511,10 @@ const AdminPaquetes = () => {
               return (
                 <div
                   key={paquete.id}
-                  className="group bg-white rounded-2xl sm:rounded-3xl shadow-lg overflow-hidden border border-gray-100 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 flex flex-col h-full"
+                  className="group flex h-full transform flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl sm:rounded-3xl"
                 >
                   {/* Imagen del paquete */}
-                  <div className="relative h-48 sm:h-56 lg:h-64 overflow-hidden">
+                  <div className="relative h-48 overflow-hidden sm:h-56 lg:h-64">
                     {paquete.primera_imagen ? (
                       <OptimizedImage
                         src={paquete.primera_imagen}
@@ -1500,34 +1524,34 @@ const AdminPaquetes = () => {
                         quality="auto"
                         format="webp"
                         crop="fill"
-                        className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                         lazy={true}
                       />
                     ) : (
-                      <div className="w-full h-full bg-gradient-to-br from-blue-100 via-indigo-50 to-purple-100 flex flex-col items-center justify-center text-gray-500 p-4 sm:p-6">
-                        <div className="bg-white/80 backdrop-blur-sm border-2 border-dashed border-gray-300 rounded-xl sm:rounded-2xl w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center mb-3 sm:mb-4 shadow-lg">
-                          <FiMapPin className="w-8 h-8 sm:w-10 sm:h-10 text-gray-400" />
+                      <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-blue-100 via-indigo-50 to-purple-100 p-4 text-gray-500 sm:p-6">
+                        <div className="mb-3 flex h-16 w-16 items-center justify-center rounded-xl border-2 border-dashed border-gray-300 bg-white/80 shadow-lg backdrop-blur-sm sm:mb-4 sm:h-20 sm:w-20 sm:rounded-2xl">
+                          <FiMapPin className="h-8 w-8 text-gray-400 sm:h-10 sm:w-10" />
                         </div>
-                        <span className="text-xs sm:text-sm font-medium text-center text-gray-600">
+                        <span className="text-center text-xs font-medium text-gray-600 sm:text-sm">
                           Sin imagen disponible
                         </span>
                       </div>
                     )}
 
                     {/* Overlay */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
 
                     {/* Botón favorito (separado del precio) */}
-                    <div className="absolute top-2 sm:top-3 right-2 sm:right-3 z-20">
+                    <div className="absolute top-2 right-2 z-20 sm:top-3 sm:right-3">
                       <button
                         type="button"
                         onClick={() => toggleFavorito(paquete)}
                         disabled={!!favoritoLoading[paquete.id]}
-                        className={`group/fav relative p-2 rounded-xl shadow-md border text-xs font-semibold transition-all duration-300 flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-yellow-400 ${
+                        className={`group/fav relative flex items-center justify-center rounded-xl border p-2 text-xs font-semibold shadow-md transition-all duration-300 focus:ring-2 focus:ring-yellow-400 focus:ring-offset-2 focus:outline-none ${
                           paquete.favorito
-                            ? "bg-yellow-400/95 border-yellow-300 text-yellow-900 hover:bg-yellow-300"
-                            : "bg-white/90 border-gray-200 text-gray-500 hover:bg-yellow-100 hover:text-yellow-700"
-                        } ${favoritoLoading[paquete.id] ? "opacity-50 cursor-not-allowed" : "cursor-pointer hover:scale-105 active:scale-95"}`}
+                            ? "border-yellow-300 bg-yellow-400/95 text-yellow-900 hover:bg-yellow-300"
+                            : "border-gray-200 bg-white/90 text-gray-500 hover:bg-yellow-100 hover:text-yellow-700"
+                        } ${favoritoLoading[paquete.id] ? "cursor-not-allowed opacity-50" : "cursor-pointer hover:scale-105 active:scale-95"}`}
                         title={
                           paquete.favorito
                             ? "Quitar de favoritos"
@@ -1541,7 +1565,7 @@ const AdminPaquetes = () => {
                         }
                       >
                         <FiStar
-                          className={`w-4 h-4 transition-colors duration-300 ${
+                          className={`h-4 w-4 transition-colors duration-300 ${
                             paquete.favorito
                               ? "fill-yellow-900"
                               : "group-hover/fav:scale-110"
@@ -1549,13 +1573,13 @@ const AdminPaquetes = () => {
                         />
                         <span className="sr-only">Toggle favorito</span>
                         <span
-                          className={`absolute inset-0 rounded-xl ring-2 ring-yellow-400/40 animate-ping ${
+                          className={`absolute inset-0 animate-ping rounded-xl ring-2 ring-yellow-400/40 ${
                             paquete.favorito
                               ? "opacity-70"
                               : "opacity-0 group-hover/fav:opacity-40"
                           }`}
                         />
-                        <span className="pointer-events-none absolute top-full mt-1 px-2 py-1 rounded-md bg-gray-900 text-[10px] font-medium text-white opacity-0 group-hover/fav:opacity-100 transition-opacity whitespace-nowrap shadow-lg">
+                        <span className="pointer-events-none absolute top-full mt-1 rounded-md bg-gray-900 px-2 py-1 text-[10px] font-medium whitespace-nowrap text-white opacity-0 shadow-lg transition-opacity group-hover/fav:opacity-100">
                           {paquete.favorito ? "Favorito" : "Marcar favorito"}
                         </span>
                       </button>
@@ -1563,30 +1587,30 @@ const AdminPaquetes = () => {
 
                     {/* Badge de precio reposicionado (esquina inferior derecha) */}
                     <div
-                      className="absolute bottom-2 sm:bottom-3 right-2 sm:right-3 z-20"
+                      className="absolute right-2 bottom-2 z-20 sm:right-3 sm:bottom-3"
                       title={`Moneda: ${moneda}`}
                     >
-                      <div className="bg-white/90 backdrop-blur-md border border-gray-200/70 shadow-lg rounded-xl px-2.5 sm:px-4 py-1.5 sm:py-2 flex items-center gap-1.5 sm:gap-2">
-                        <span className="text-[11px] sm:text-sm font-bold text-blue-700 tracking-tight">
+                      <div className="flex items-center gap-1.5 rounded-xl border border-gray-200/70 bg-white/90 px-2.5 py-1.5 shadow-lg backdrop-blur-md sm:gap-2 sm:px-4 sm:py-2">
+                        <span className="text-[11px] font-bold tracking-tight text-blue-700 sm:text-sm">
                           {precioTotalFormatted}
                         </span>
-                        <span className="text-[9px] sm:text-[10px] leading-none tracking-wide bg-blue-600/10 text-blue-700 px-1.5 py-0.5 rounded uppercase font-semibold">
+                        <span className="rounded bg-blue-600/10 px-1.5 py-0.5 text-[9px] leading-none font-semibold tracking-wide text-blue-700 uppercase sm:text-[10px]">
                           {moneda}
                         </span>
                       </div>
                     </div>
 
                     {/* Badge de estado */}
-                    <div className="absolute top-2 sm:top-4 left-2 sm:left-4">
+                    <div className="absolute top-2 left-2 sm:top-4 sm:left-4">
                       <div
-                        className={`px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl text-xs font-semibold shadow-md backdrop-blur-sm border ${
+                        className={`rounded-lg border px-2 py-1 text-xs font-semibold shadow-md backdrop-blur-sm sm:rounded-xl sm:px-3 sm:py-1.5 ${
                           paquete.activo
-                            ? "bg-gradient-to-r from-emerald-500 to-green-600 text-white border-emerald-400"
-                            : "bg-red-500 text-white border-red-400"
+                            ? "border-emerald-400 bg-gradient-to-r from-emerald-500 to-green-600 text-white"
+                            : "border-red-400 bg-red-500 text-white"
                         }`}
                       >
                         <div className="flex items-center gap-1 sm:gap-2">
-                          <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-white animate-pulse"></div>
+                          <div className="h-1.5 w-1.5 animate-pulse rounded-full bg-white sm:h-2 sm:w-2"></div>
                           <span className="hidden sm:inline">
                             {paquete.activo ? "ACTIVO" : "INACTIVO"}
                           </span>
@@ -1599,8 +1623,8 @@ const AdminPaquetes = () => {
 
                     {/* Clave mayorista */}
                     {paquete.clave_mayorista && (
-                      <div className="absolute bottom-2 sm:bottom-4 left-2 sm:left-4">
-                        <div className="bg-white/90 backdrop-blur-sm text-gray-800 text-xs font-semibold px-2 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl shadow-lg border border-gray-200">
+                      <div className="absolute bottom-2 left-2 sm:bottom-4 sm:left-4">
+                        <div className="rounded-lg border border-gray-200 bg-white/90 px-2 py-1 text-xs font-semibold text-gray-800 shadow-lg backdrop-blur-sm sm:rounded-xl sm:px-3 sm:py-1.5">
                           {paquete.clave_mayorista}
                         </div>
                       </div>
@@ -1608,20 +1632,20 @@ const AdminPaquetes = () => {
                   </div>
 
                   {/* Contenido de la tarjeta */}
-                  <div className="p-4 sm:p-5 lg:p-6 flex-1 flex flex-col">
+                  <div className="flex flex-1 flex-col p-4 sm:p-5 lg:p-6">
                     {/* Título */}
-                    <h2 className="text-lg sm:text-xl font-bold text-gray-900 line-clamp-2 mb-3 sm:mb-4 group-hover:text-blue-600 transition-colors duration-200">
+                    <h2 className="mb-3 line-clamp-2 text-lg font-bold text-gray-900 transition-colors duration-200 group-hover:text-blue-600 sm:mb-4 sm:text-xl">
                       {paquete.titulo}
                     </h2>
 
                     {/* Contenido variable que puede crecer */}
                     <div className="flex-1">
                       {/* Información en cards pequeñas */}
-                      <div className="grid grid-cols-3 sm:grid-cols-4 gap-1.5 sm:gap-2 mb-3 sm:mb-4">
+                      <div className="mb-3 grid grid-cols-3 gap-1.5 sm:mb-4 sm:grid-cols-4 sm:gap-2">
                         {paquete.fecha_inicio && (
-                          <div className="bg-blue-50 hover:bg-blue-100 rounded-lg sm:rounded-xl p-2 sm:p-3 text-center transition-all duration-200 hover:shadow-md hover:scale-105 cursor-pointer">
-                            <FiCalendar className="w-3 h-3 sm:w-4 sm:h-4 text-blue-500 mx-auto mb-1 transition-transform duración-200" />
-                            <div className="text-xs text-blue-700 font-medium">
+                          <div className="cursor-pointer rounded-lg bg-blue-50 p-2 text-center transition-all duration-200 hover:scale-105 hover:bg-blue-100 hover:shadow-md sm:rounded-xl sm:p-3">
+                            <FiCalendar className="duración-200 mx-auto mb-1 h-3 w-3 text-blue-500 transition-transform sm:h-4 sm:w-4" />
+                            <div className="text-xs font-medium text-blue-700">
                               {new Date(
                                 paquete.fecha_inicio,
                               ).toLocaleDateString("es-MX", {
@@ -1634,9 +1658,9 @@ const AdminPaquetes = () => {
 
                         {paquete.mayoristas &&
                           paquete.mayoristas.length > 0 && (
-                            <div className="bg-purple-50 hover:bg-purple-100 rounded-lg sm:rounded-xl p-2 sm:p-3 text-center transition-all duration-200 hover:shadow-md hover:scale-105 cursor-pointer">
-                              <FiUsers className="w-3 h-3 sm:w-4 sm:h-4 text-purple-500 mx-auto mb-1 transition-transform duración-200" />
-                              <div className="text-xs text-purple-700 font-medium">
+                            <div className="cursor-pointer rounded-lg bg-purple-50 p-2 text-center transition-all duration-200 hover:scale-105 hover:bg-purple-100 hover:shadow-md sm:rounded-xl sm:p-3">
+                              <FiUsers className="duración-200 mx-auto mb-1 h-3 w-3 text-purple-500 transition-transform sm:h-4 sm:w-4" />
+                              <div className="text-xs font-medium text-purple-700">
                                 {paquete.mayoristas.length}{" "}
                                 <span className="hidden sm:inline">mayor.</span>
                               </div>
@@ -1644,9 +1668,9 @@ const AdminPaquetes = () => {
                           )}
 
                         {paquete.destinos && paquete.destinos.length > 0 && (
-                          <div className="bg-teal-50 hover:bg-teal-100 rounded-lg sm:rounded-xl p-2 sm:p-3 text-center transition-all duration-200 hover:shadow-md hover:scale-105 cursor-pointer">
-                            <FiMapPin className="w-3 h-3 sm:w-4 sm:h-4 text-teal-500 mx-auto mb-1 transition-transform duración-200" />
-                            <div className="text-xs text-teal-700 font-medium">
+                          <div className="cursor-pointer rounded-lg bg-teal-50 p-2 text-center transition-all duration-200 hover:scale-105 hover:bg-teal-100 hover:shadow-md sm:rounded-xl sm:p-3">
+                            <FiMapPin className="duración-200 mx-auto mb-1 h-3 w-3 text-teal-500 transition-transform sm:h-4 sm:w-4" />
+                            <div className="text-xs font-medium text-teal-700">
                               {paquete.destinos.length}{" "}
                               <span className="hidden sm:inline">dest.</span>
                             </div>
@@ -1655,18 +1679,18 @@ const AdminPaquetes = () => {
 
                         {/* Moneda */}
                         <div
-                          className="bg-amber-50 hover:bg-amber-100 rounded-lg sm:rounded-xl p-2 sm:p-3 text-center transition-all duration-200 hover:shadow-md hover:scale-105 cursor-pointer"
+                          className="cursor-pointer rounded-lg bg-amber-50 p-2 text-center transition-all duration-200 hover:scale-105 hover:bg-amber-100 hover:shadow-md sm:rounded-xl sm:p-3"
                           title={`Moneda: ${sanitizeMoneda(paquete?.moneda)}`}
                         >
-                          <FiDollarSign className="w-3 h-3 sm:w-4 sm:h-4 text-amber-600 mx-auto mb-1 transition-transform duración-200" />
-                          <div className="text-xs text-amber-700 font-medium uppercase tracking-wide">
+                          <FiDollarSign className="duración-200 mx-auto mb-1 h-3 w-3 text-amber-600 transition-transform sm:h-4 sm:w-4" />
+                          <div className="text-xs font-medium tracking-wide text-amber-700 uppercase">
                             {sanitizeMoneda(paquete?.moneda)}
                           </div>
                         </div>
                         {paquete.favorito && (
-                          <div className="bg-yellow-50 ring-1 ring-yellow-300/60 hover:bg-yellow-100 rounded-lg sm:rounded-xl p-2 sm:p-3 text-center transition-all duration-200 hover:shadow-md hover:scale-105 cursor-pointer col-span-1 relative overflow-hidden">
-                            <FiStar className="w-3 h-3 sm:w-4 sm:h-4 text-yellow-600 mx-auto mb-1" />
-                            <div className="text-[10px] text-yellow-700 font-medium uppercase tracking-wide">
+                          <div className="relative col-span-1 cursor-pointer overflow-hidden rounded-lg bg-yellow-50 p-2 text-center ring-1 ring-yellow-300/60 transition-all duration-200 hover:scale-105 hover:bg-yellow-100 hover:shadow-md sm:rounded-xl sm:p-3">
+                            <FiStar className="mx-auto mb-1 h-3 w-3 text-yellow-600 sm:h-4 sm:w-4" />
+                            <div className="text-[10px] font-medium tracking-wide text-yellow-700 uppercase">
                               Fav
                             </div>
                             <span className="absolute inset-0 bg-gradient-to-br from-yellow-300/10 via-transparent to-transparent" />
@@ -1677,7 +1701,7 @@ const AdminPaquetes = () => {
                       {/* Mayoristas - Completo para desktop, simplificado para móvil */}
                       {paquete.mayoristas && paquete.mayoristas.length > 0 && (
                         <div className="mb-3 sm:mb-4">
-                          <p className="text-xs text-gray-500 mb-1 sm:mb-2 font-medium">
+                          <p className="mb-1 text-xs font-medium text-gray-500 sm:mb-2">
                             MAYORISTAS
                           </p>
                           <div className="flex flex-wrap gap-1 lg:gap-2">
@@ -1701,7 +1725,7 @@ const AdminPaquetes = () => {
                                   return (
                                     <span
                                       key={key}
-                                      className="inline-block bg-gradient-to-r from-gray-100 to-gray-200 text-gray-700 text-xs font-medium px-2 py-1 rounded-lg"
+                                      className="inline-block rounded-lg bg-gradient-to-r from-gray-100 to-gray-200 px-2 py-1 text-xs font-medium text-gray-700"
                                       title={String(clave)}
                                     >
                                       {displayClave}
@@ -1709,7 +1733,7 @@ const AdminPaquetes = () => {
                                   );
                                 })}
                               {paquete.mayoristas.length > 2 && (
-                                <span className="inline-block bg-gradient-to-r from-blue-100 to-indigo-100 text-blue-700 text-xs font-medium px-2 py-1 rounded-lg">
+                                <span className="inline-block rounded-lg bg-gradient-to-r from-blue-100 to-indigo-100 px-2 py-1 text-xs font-medium text-blue-700">
                                   +{paquete.mayoristas.length - 2}
                                 </span>
                               )}
@@ -1734,7 +1758,7 @@ const AdminPaquetes = () => {
                                 return (
                                   <span
                                     key={key}
-                                    className="inline-block bg-gradient-to-r from-gray-100 to-gray-200 hover:from-purple-100 hover:to-indigo-100 text-gray-700 hover:text-purple-700 text-sm font-medium px-3 py-1.5 rounded-xl transition-all duration-200 shadow-sm hover:shadow-md"
+                                    className="inline-block rounded-xl bg-gradient-to-r from-gray-100 to-gray-200 px-3 py-1.5 text-sm font-medium text-gray-700 shadow-sm transition-all duration-200 hover:from-purple-100 hover:to-indigo-100 hover:text-purple-700 hover:shadow-md"
                                     title={title}
                                   >
                                     {clave}
@@ -1756,11 +1780,11 @@ const AdminPaquetes = () => {
                           to={`/paquetes/${paquete.url}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="grupo/vista-previa flex items-center justify-center gap-1 sm:gap-2 bg-gradient-to-r from-gray-100 to-gray-200 hover:from-blue-50 hover:to-indigo-100 text-gray-700 hover:text-blue-700 font-semibold py-2.5 sm:py-3 px-2 sm:px-4 rounded-lg sm:rounded-2xl transition-all duration-300 text-xs sm:text-sm shadow-sm hover:shadow-lg hover:scale-105 transform hover:-translate-y-1"
+                          className="grupo/vista-previa flex transform items-center justify-center gap-1 rounded-lg bg-gradient-to-r from-gray-100 to-gray-200 px-2 py-2.5 text-xs font-semibold text-gray-700 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:scale-105 hover:from-blue-50 hover:to-indigo-100 hover:text-blue-700 hover:shadow-lg sm:gap-2 sm:rounded-2xl sm:px-4 sm:py-3 sm:text-sm"
                           title="Vista previa del paquete"
                         >
-                          <FiEye className="w-3 h-3 sm:w-4 sm:h-4 grupo-hover/vista-previa:scale-125 grupo-hover/vista-previa:text-blue-600 transition-all duration-300" />
-                          <span className="hidden sm:inline grupo-hover/vista-previa:font-bold transition-all duration-200">
+                          <FiEye className="grupo-hover/vista-previa:scale-125 grupo-hover/vista-previa:text-blue-600 h-3 w-3 transition-all duration-300 sm:h-4 sm:w-4" />
+                          <span className="grupo-hover/vista-previa:font-bold hidden transition-all duration-200 sm:inline">
                             Vista previa
                           </span>
                           <span className="sm:hidden">Ver</span>
@@ -1769,11 +1793,11 @@ const AdminPaquetes = () => {
                         {/* Editar */}
                         <Link
                           to={`/admin/paquetes/editar/${paquete.id}`}
-                          className="grupo/editar flex items-center justify-center gap-1 sm:gap-2 bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-indigo-600 hover:to-purple-700 text-white font-semibold py-2.5 sm:py-3 px-2 sm:px-4 rounded-lg sm:rounded-2xl transition-all duration-300 text-xs sm:text-sm shadow-sm hover:shadow-xl hover:scale-105 transform hover:-translate-y-1"
+                          className="grupo/editar flex transform items-center justify-center gap-1 rounded-lg bg-gradient-to-r from-blue-500 to-indigo-600 px-2 py-2.5 text-xs font-semibold text-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:scale-105 hover:from-indigo-600 hover:to-purple-700 hover:shadow-xl sm:gap-2 sm:rounded-2xl sm:px-4 sm:py-3 sm:text-sm"
                           title="Editar paquete"
                         >
-                          <FiEdit2 className="w-3 h-3 sm:w-4 sm:h-4 grupo-hover/editar:scale-110 grupo-hover/editar:rotate-45 grupo-hover/editar:text-yellow-200 transition-all duration-300" />
-                          <span className="hidden sm:inline grupo-hover/editar:tracking-wide transition-all duration-200">
+                          <FiEdit2 className="grupo-hover/editar:scale-110 grupo-hover/editar:rotate-45 grupo-hover/editar:text-yellow-200 h-3 w-3 transition-all duration-300 sm:h-4 sm:w-4" />
+                          <span className="grupo-hover/editar:tracking-wide hidden transition-all duration-200 sm:inline">
                             Editar
                           </span>
                           <span className="sm:hidden">Editar</span>
@@ -1785,11 +1809,11 @@ const AdminPaquetes = () => {
                         {/* Exportar */}
                         <button
                           onClick={() => handleExport(paquete.id)}
-                          className="grupo/exportar flex items-center justify-center gap-1 sm:gap-2 bg-gradient-to-r from-emerald-500 to-green-600 hover:from-green-600 hover:to-emerald-700 text-white font-semibold py-2.5 sm:py-3 px-2 sm:px-4 rounded-lg sm:rounded-2xl transition-all duration-300 text-xs sm:text-sm shadow-sm hover:shadow-xl hover:scale-105 transform hover:-translate-y-1"
+                          className="grupo/exportar flex transform items-center justify-center gap-1 rounded-lg bg-gradient-to-r from-emerald-500 to-green-600 px-2 py-2.5 text-xs font-semibold text-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:scale-105 hover:from-green-600 hover:to-emerald-700 hover:shadow-xl sm:gap-2 sm:rounded-2xl sm:px-4 sm:py-3 sm:text-sm"
                           title="Exportar a Excel"
                         >
-                          <FiDownload className="w-3 h-3 sm:w-4 sm:h-4 grupo-hover/exportar:scale-125 grupo-hover/exportar:translate-y-2 grupo-hover/exportar:text-green-200 transition-all duration-300" />
-                          <span className="hidden sm:inline grupo-hover/exportar:font-bold grupo-hover/exportar:text-green-100 transition-all duration-200">
+                          <FiDownload className="grupo-hover/exportar:scale-125 grupo-hover/exportar:translate-y-2 grupo-hover/exportar:text-green-200 h-3 w-3 transition-all duration-300 sm:h-4 sm:w-4" />
+                          <span className="grupo-hover/exportar:font-bold grupo-hover/exportar:text-green-100 hidden transition-all duration-200 sm:inline">
                             Exportar
                           </span>
                           <span className="sm:hidden">Excel</span>
@@ -1800,11 +1824,11 @@ const AdminPaquetes = () => {
                           onClick={() =>
                             handleDelete(paquete.id, paquete.titulo)
                           }
-                          className="grupo/eliminar flex items-center justify-center gap-1 sm:gap-2 bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700 text-white font-semibold py-2.5 sm:py-3 px-2 sm:px-4 rounded-lg sm:rounded-2xl transition-all duration-300 text-xs sm:text-sm shadow-sm hover:shadow-xl hover:scale-105 transform hover:-translate-y-1"
+                          className="grupo/eliminar flex transform items-center justify-center gap-1 rounded-lg bg-gradient-to-r from-orange-500 to-red-600 px-2 py-2.5 text-xs font-semibold text-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:scale-105 hover:from-orange-600 hover:to-red-700 hover:shadow-xl sm:gap-2 sm:rounded-2xl sm:px-4 sm:py-3 sm:text-sm"
                           title="Mover a papelera"
                         >
-                          <FiTrash2 className="w-3 h-3 sm:w-4 sm:h-4 grupo-hover/eliminar:scale-125 grupo-hover/eliminar:-rotate-12 grupo-hover/eliminar:text-yellow-200 transition-all duration-300" />
-                          <span className="hidden sm:inline grupo-hover/eliminar:font-bold transition-all duration-200">
+                          <FiTrash2 className="grupo-hover/eliminar:scale-125 grupo-hover/eliminar:-rotate-12 grupo-hover/eliminar:text-yellow-200 h-3 w-3 transition-all duration-300 sm:h-4 sm:w-4" />
+                          <span className="grupo-hover/eliminar:font-bold hidden transition-all duration-200 sm:inline">
                             Eliminar
                           </span>
                           <span className="sm:hidden">Eliminar</span>
@@ -1817,18 +1841,18 @@ const AdminPaquetes = () => {
             })}
           </div>
         ) : (
-          <div className="bg-gradient-to-br from-white via-gray-50 to-white rounded-2xl sm:rounded-3xl shadow-xl p-6 sm:p-8 lg:p-12 text-center border border-gray-200">
-            <div className="max-w-md mx-auto">
-              <div className="relative inline-flex items-center justify-center w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-br from-blue-100 to-indigo-100 text-blue-500 mb-4 sm:mb-6">
-                <FiPackage className="w-10 h-10 sm:w-12 sm:h-12" />
-                <div className="absolute inset-0 rounded-full bg-gradient-to-br from-blue-500/20 to-indigo-500/20 animate-ping"></div>
+          <div className="rounded-2xl border border-gray-200 bg-gradient-to-br from-white via-gray-50 to-white p-6 text-center shadow-xl sm:rounded-3xl sm:p-8 lg:p-12">
+            <div className="mx-auto max-w-md">
+              <div className="relative mb-4 inline-flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-blue-100 to-indigo-100 text-blue-500 sm:mb-6 sm:h-24 sm:w-24">
+                <FiPackage className="h-10 w-10 sm:h-12 sm:w-12" />
+                <div className="absolute inset-0 animate-ping rounded-full bg-gradient-to-br from-blue-500/20 to-indigo-500/20"></div>
               </div>
 
-              <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold text-indigo-700 mb-3 sm:mb-4">
+              <h3 className="mb-3 text-xl font-bold text-indigo-700 sm:mb-4 sm:text-2xl lg:text-3xl">
                 No se encontraron paquetes
               </h3>
 
-              <p className="text-gray-600 mb-6 sm:mb-8 leading-relaxed text-sm sm:text-base">
+              <p className="mb-6 text-sm leading-relaxed text-gray-600 sm:mb-8 sm:text-base">
                 {searchTerm
                   ? `No hay resultados para "${searchTerm}".`
                   : mayoristaFilter
@@ -1847,20 +1871,20 @@ const AdminPaquetes = () => {
                 statusFilter ||
                 tipoProductoFilter ||
                 favoritoFilter) && (
-                <div className="mb-6 sm:mb-8 p-4 sm:p-6 bg-gradient-to-r from-gray-50 to-blue-50 rounded-xl sm:rounded-2xl border border-gray-200">
-                  <p className="text-xs sm:text-sm font-semibold text-gray-700 mb-2 sm:mb-3">
+                <div className="mb-6 rounded-xl border border-gray-200 bg-gradient-to-r from-gray-50 to-blue-50 p-4 sm:mb-8 sm:rounded-2xl sm:p-6">
+                  <p className="mb-2 text-xs font-semibold text-gray-700 sm:mb-3 sm:text-sm">
                     FILTROS APLICADOS
                   </p>
-                  <div className="flex flex-wrap gap-1 sm:gap-2 justify-center">
+                  <div className="flex flex-wrap justify-center gap-1 sm:gap-2">
                     {searchTerm && (
-                      <span className="px-2 sm:px-3 py-1 sm:py-2 bg-gradient-to-r from-blue-500 to-indigo-600 text-white text-xs rounded-lg sm:rounded-xl font-medium shadow-md">
+                      <span className="rounded-lg bg-gradient-to-r from-blue-500 to-indigo-600 px-2 py-1 text-xs font-medium text-white shadow-md sm:rounded-xl sm:px-3 sm:py-2">
                         <span className="hidden sm:inline">Búsqueda: "</span>
                         {searchTerm}
                         <span className="hidden sm:inline">"</span>
                       </span>
                     )}
                     {mayoristaFilter && (
-                      <span className="px-2 sm:px-3 py-1 sm:py-2 bg-gradient-to-r from-purple-500 to-indigo-600 text-white text-xs rounded-lg sm:rounded-xl font-medium shadow-md">
+                      <span className="rounded-lg bg-gradient-to-r from-purple-500 to-indigo-600 px-2 py-1 text-xs font-medium text-white shadow-md sm:rounded-xl sm:px-3 sm:py-2">
                         <span className="hidden sm:inline">Mayorista: </span>
                         {
                           mayoristas?.find((m) => m.id === mayoristaFilter)
@@ -1869,26 +1893,26 @@ const AdminPaquetes = () => {
                       </span>
                     )}
                     {statusFilter && (
-                      <span className="px-2 sm:px-3 py-1 sm:py-2 bg-gradient-to-r from-emerald-500 to-green-600 text-white text-xs rounded-lg sm:rounded-xl font-medium shadow-md">
+                      <span className="rounded-lg bg-gradient-to-r from-emerald-500 to-green-600 px-2 py-1 text-xs font-medium text-white shadow-md sm:rounded-xl sm:px-3 sm:py-2">
                         <span className="hidden sm:inline">Estado: </span>
                         {statusFilter === "activo" ? "Activos" : "Inactivos"}
                       </span>
                     )}
                     {tipoProductoFilter && (
-                      <span className="px-2 sm:px-3 py-1 sm:py-2 bg-gradient-to-r from-teal-500 to-cyan-600 text-white text-xs rounded-lg sm:rounded-XL font-medium shadow-md">
+                      <span className="sm:rounded-XL rounded-lg bg-gradient-to-r from-teal-500 to-cyan-600 px-2 py-1 text-xs font-medium text-white shadow-md sm:px-3 sm:py-2">
                         <span className="hidden sm:inline">Tipo: </span>
                         {tipoProductoFilter}
                       </span>
                     )}
                     {(priceFilter.min || priceFilter.max) && (
-                      <span className="px-2 sm:px-3 py-1 sm:py-2 bg-gradient-to-r from-yellow-500 to-orange-600 text-white text-xs rounded-lg sm:rounded-XL font-medium shadow-md">
+                      <span className="sm:rounded-XL rounded-lg bg-gradient-to-r from-yellow-500 to-orange-600 px-2 py-1 text-xs font-medium text-white shadow-md sm:px-3 sm:py-2">
                         <span className="hidden sm:inline">Precio: </span>$
                         {priceFilter.min || "0"} - ${priceFilter.max || "∞"}
                       </span>
                     )}
                     {favoritoFilter && (
-                      <span className="px-2 sm:px-3 py-1 sm:py-2 bg-gradient-to-r from-yellow-400 to-amber-500 text-yellow-900 text-xs rounded-lg sm:rounded-XL font-medium shadow-md flex items-center gap-1">
-                        <FiStar className="w-3 h-3" /> Favoritos
+                      <span className="sm:rounded-XL flex items-center gap-1 rounded-lg bg-gradient-to-r from-yellow-400 to-amber-500 px-2 py-1 text-xs font-medium text-yellow-900 shadow-md sm:px-3 sm:py-2">
+                        <FiStar className="h-3 w-3" /> Favoritos
                       </span>
                     )}
                   </div>
@@ -1896,13 +1920,13 @@ const AdminPaquetes = () => {
               )}
 
               {/* Botones de acción - Responsivos */}
-              <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center">
+              <div className="flex flex-col justify-center gap-3 sm:flex-row sm:gap-4">
                 <button
                   onClick={clearFilters}
-                  className="group px-4 sm:px-6 py-2.5 sm:py-3 bg-gradient-to-r from-gray-100 to-gray-200 hover:from-gray-200 hover:to-gray-300 text-gray-700 font-semibold rounded-xl sm:rounded-2xl transition-all duración-300 shadow-md hover:shadow-lg transform hover:-translate-y-1 text-sm sm:text-base"
+                  className="group duración-300 transform rounded-xl bg-gradient-to-r from-gray-100 to-gray-200 px-4 py-2.5 text-sm font-semibold text-gray-700 shadow-md transition-all hover:-translate-y-1 hover:from-gray-200 hover:to-gray-300 hover:shadow-lg sm:rounded-2xl sm:px-6 sm:py-3 sm:text-base"
                 >
                   <span className="flex items-center justify-center gap-2">
-                    <FiX className="w-4 h-4 group-hover:rotate-90 transition-transform duración-200" />
+                    <FiX className="duración-200 h-4 w-4 transition-transform group-hover:rotate-90" />
                     <span className="hidden sm:inline">Limpiar filtros</span>
                     <span className="sm:hidden">Limpiar</span>
                   </span>
@@ -1910,10 +1934,10 @@ const AdminPaquetes = () => {
 
                 <Link
                   to="/admin/paquetes/nuevo"
-                  className="group px-4 sm:px-6 py-2.5 sm:py-3 bg-gradient-to-r from-blue-600 to-indigo-700 hover:from-blue-700 hover:to-indigo-800 text-white font-semibold rounded-xl sm:rounded-2xl shadow-lg hover:shadow-xl transition-all duración-300 transform hover:-translate-y-1 text-sm sm:text-base"
+                  className="group duración-300 transform rounded-xl bg-gradient-to-r from-blue-600 to-indigo-700 px-4 py-2.5 text-sm font-semibold text-white shadow-lg transition-all hover:-translate-y-1 hover:from-blue-700 hover:to-indigo-800 hover:shadow-xl sm:rounded-2xl sm:px-6 sm:py-3 sm:text-base"
                 >
                   <span className="flex items-center justify-center gap-2">
-                    <FiPlus className="w-4 h-4 group-hover:rotate-90 transition-transform duración-200" />
+                    <FiPlus className="duración-200 h-4 w-4 transition-transform group-hover:rotate-90" />
                     <span className="hidden sm:inline">
                       Crear nuevo paquete
                     </span>
@@ -1950,8 +1974,8 @@ const AdminPaquetes = () => {
 
       {/* Modal de exportación */}
       {exportDialog.isOpen && (
-        <div 
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-fadeIn"
+        <div
+          className="animate-fadeIn fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm"
           onClick={() =>
             setExportDialog({
               isOpen: false,
@@ -1960,18 +1984,18 @@ const AdminPaquetes = () => {
             })
           }
         >
-          <div 
-            className="bg-white rounded-2xl shadow-2xl max-w-md w-full transform transition-all animate-scaleIn"
+          <div
+            className="animate-scaleIn w-full max-w-md transform rounded-2xl bg-white shadow-2xl transition-all"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Header */}
-            <div className="bg-gradient-to-r from-blue-600 to-indigo-700 px-6 py-4 rounded-t-2xl">
-              <h3 className="text-xl font-bold text-white flex items-center gap-2">
-                <FiDownload className="w-5 h-5" />
+            <div className="rounded-t-2xl bg-gradient-to-r from-blue-600 to-indigo-700 px-6 py-4">
+              <h3 className="flex items-center gap-2 text-xl font-bold text-white">
+                <FiDownload className="h-5 w-5" />
                 Exportar Paquete
               </h3>
               {exportDialog.packageName && (
-                <p className="text-blue-100 text-sm mt-1 truncate">
+                <p className="mt-1 truncate text-sm text-blue-100">
                   {exportDialog.packageName}
                 </p>
               )}
@@ -1979,28 +2003,30 @@ const AdminPaquetes = () => {
 
             {/* Body */}
             <div className="p-6">
-              <p className="text-gray-600 mb-6 text-center">
+              <p className="mb-6 text-center text-gray-600">
                 Selecciona el formato de exportación
               </p>
 
               {/* Botones de exportación */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {/* Botón PDF */}
                 <button
                   onClick={handleExportPDF}
-                  className="group flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-red-500 to-pink-600 hover:from-red-600 hover:to-pink-700 text-white font-semibold py-4 px-4 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105 transform"
+                  className="group flex transform flex-col items-center justify-center gap-2 rounded-xl bg-gradient-to-br from-red-500 to-pink-600 px-4 py-4 font-semibold text-white shadow-lg transition-all duration-300 hover:scale-105 hover:from-red-600 hover:to-pink-700 hover:shadow-xl"
                 >
-                  <FiFileText className="w-8 h-8 group-hover:scale-110 transition-transform" />
+                  <FiFileText className="h-8 w-8 transition-transform group-hover:scale-110" />
                   <span className="text-sm">Cotización PDF</span>
-                  <span className="text-xs opacity-90">Documento profesional</span>
+                  <span className="text-xs opacity-90">
+                    Documento profesional
+                  </span>
                 </button>
 
                 {/* Botón Excel */}
                 <button
                   onClick={handleExportExcel}
-                  className="group flex flex-col items-center justify-center gap-2 bg-gradient-to-br from-emerald-500 to-green-600 hover:from-emerald-600 hover:to-green-700 text-white font-semibold py-4 px-4 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105 transform"
+                  className="group flex transform flex-col items-center justify-center gap-2 rounded-xl bg-gradient-to-br from-emerald-500 to-green-600 px-4 py-4 font-semibold text-white shadow-lg transition-all duration-300 hover:scale-105 hover:from-emerald-600 hover:to-green-700 hover:shadow-xl"
                 >
-                  <FiDownload className="w-8 h-8 group-hover:scale-110 group-hover:translate-y-1 transition-all" />
+                  <FiDownload className="h-8 w-8 transition-all group-hover:translate-y-1 group-hover:scale-110" />
                   <span className="text-sm">Datos Excel</span>
                   <span className="text-xs opacity-90">Hoja de cálculo</span>
                 </button>
@@ -2015,7 +2041,7 @@ const AdminPaquetes = () => {
                     packageName: "",
                   })
                 }
-                className="mt-4 w-full py-3 px-4 bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium rounded-xl transition-all duration-200"
+                className="mt-4 w-full rounded-xl bg-gray-100 px-4 py-3 font-medium text-gray-700 transition-all duration-200 hover:bg-gray-200"
               >
                 Cancelar
               </button>

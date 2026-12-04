@@ -14,10 +14,10 @@ export const usePackage = (identifier, isId = false) => {
 
   // Detectar acceso denegado (403)
   // error puede ser un objeto Error con response, o un string
-  const accessDenied = 
-    error?.response?.status === 403 || 
+  const accessDenied =
+    error?.response?.status === 403 ||
     error?.status === 403 ||
-    (typeof error === 'object' && error?.message?.includes('403'));
+    (typeof error === "object" && error?.message?.includes("403"));
 
   return { paquete, loading, error, accessDenied };
 };

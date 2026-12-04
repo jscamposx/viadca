@@ -51,7 +51,8 @@ const getQueueHistory = async (filters = {}) => {
   const params = new URLSearchParams();
 
   if (filters.status) params.append("status", filters.status);
-  if (filters.usuarioId) params.append("usuarioId", filters.usuarioId.toString());
+  if (filters.usuarioId)
+    params.append("usuarioId", filters.usuarioId.toString());
   if (filters.startDate) params.append("startDate", filters.startDate);
   if (filters.endDate) params.append("endDate", filters.endDate);
   if (filters.endpoint) params.append("endpoint", filters.endpoint);
@@ -59,7 +60,9 @@ const getQueueHistory = async (filters = {}) => {
   if (filters.limit) params.append("limit", filters.limit.toString());
   if (filters.offset) params.append("offset", filters.offset.toString());
 
-  const response = await apiClient.get(`/admin/queue/history?${params.toString()}`);
+  const response = await apiClient.get(
+    `/admin/queue/history?${params.toString()}`,
+  );
   return response.data;
 };
 
@@ -72,9 +75,12 @@ const getQueueStats = async (filters = {}) => {
 
   if (filters.startDate) params.append("startDate", filters.startDate);
   if (filters.endDate) params.append("endDate", filters.endDate);
-  if (filters.usuarioId) params.append("usuarioId", filters.usuarioId.toString());
+  if (filters.usuarioId)
+    params.append("usuarioId", filters.usuarioId.toString());
 
-  const response = await apiClient.get(`/admin/queue/stats?${params.toString()}`);
+  const response = await apiClient.get(
+    `/admin/queue/stats?${params.toString()}`,
+  );
   return response.data;
 };
 

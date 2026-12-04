@@ -29,10 +29,11 @@ const LEGAL_CONTENT = {
       id: "c2-p1",
       content: (
         <>
-          Privacidad: no vendemos tus datos y los usamos solo para gestionar tus viajes. Puedes ejercer tus derechos ARCO según nuestra {" "}
+          Privacidad: no vendemos tus datos y los usamos solo para gestionar tus
+          viajes. Puedes ejercer tus derechos ARCO según nuestra{" "}
           <Link
             to="/privacidad"
-            className="text-gray-700 underline hover:text-black transition-colors"
+            className="text-gray-700 underline transition-colors hover:text-black"
           >
             Política de Privacidad
           </Link>
@@ -44,10 +45,12 @@ const LEGAL_CONTENT = {
       id: "c2-p2",
       content: (
         <>
-          Cookies: utilizamos cookies esenciales, analíticas y de preferencias para mejorar la experiencia. Puedes gestionarlas en tu navegador o revisar la {" "}
+          Cookies: utilizamos cookies esenciales, analíticas y de preferencias
+          para mejorar la experiencia. Puedes gestionarlas en tu navegador o
+          revisar la{" "}
           <Link
             to="/cookies"
-            className="text-gray-700 underline hover:text-black transition-colors"
+            className="text-gray-700 underline transition-colors hover:text-black"
           >
             Política de Cookies
           </Link>
@@ -59,10 +62,11 @@ const LEGAL_CONTENT = {
       id: "c2-p3",
       content: (
         <>
-          Actualizaciones: podemos modificar términos y avisos legales. Consulta la versión vigente en {" "}
+          Actualizaciones: podemos modificar términos y avisos legales. Consulta
+          la versión vigente en{" "}
           <Link
             to="/terminos"
-            className="text-gray-700 underline hover:text-black transition-colors"
+            className="text-gray-700 underline transition-colors hover:text-black"
           >
             Términos y Condiciones
           </Link>
@@ -72,11 +76,13 @@ const LEGAL_CONTENT = {
     },
     {
       id: "c2-p4",
-      content: "Conservamos tus datos solo el tiempo necesario para la gestión de viajes y cumplimiento legal; luego aplicamos eliminación o anonimización segura.",
+      content:
+        "Conservamos tus datos solo el tiempo necesario para la gestión de viajes y cumplimiento legal; luego aplicamos eliminación o anonimización segura.",
     },
     {
       id: "c2-p5",
-      content: "Puedes ejercer tus derechos de acceso, rectificación o cancelación escribiendo a nuestro canal de soporte; responderemos con la misma transparencia que en nuestras políticas.",
+      content:
+        "Puedes ejercer tus derechos de acceso, rectificación o cancelación escribiendo a nuestro canal de soporte; responderemos con la misma transparencia que en nuestras políticas.",
     },
   ],
 };
@@ -85,9 +91,9 @@ const LegalFoot = () => {
   return (
     <section
       aria-label="Notas legales"
-      className="w-full bg-white px-6 md:px-12 border-t border-gray-100"
+      className="w-full border-t border-gray-100 bg-white px-6 md:px-12"
     >
-      <div className="max-w-375 mx-auto grid grid-cols-1 md:grid-cols-2 gap-3 text-xs leading-relaxed text-gray-500">
+      <div className="mx-auto grid max-w-375 grid-cols-1 gap-3 text-xs leading-relaxed text-gray-500 md:grid-cols-2">
         <p className="text-justify">
           {LEGAL_CONTENT.column1.map((item, idx) => (
             <React.Fragment key={item.id}>

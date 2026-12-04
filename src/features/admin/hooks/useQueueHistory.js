@@ -7,7 +7,11 @@ import queueService from "../../../api/queueService";
  * @param {Object} options - Opciones del hook
  */
 export const useQueueHistory = (initialFilters = {}, options = {}) => {
-  const { enabled = true, autoRefresh = false, refreshInterval = 30000 } = options;
+  const {
+    enabled = true,
+    autoRefresh = false,
+    refreshInterval = 30000,
+  } = options;
 
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(enabled);
@@ -29,7 +33,7 @@ export const useQueueHistory = (initialFilters = {}, options = {}) => {
 
     try {
       const result = await queueService.getQueueHistory(filters);
-      
+
       if (isMountedRef.current) {
         setData(result);
       }
@@ -47,7 +51,7 @@ export const useQueueHistory = (initialFilters = {}, options = {}) => {
 
   useEffect(() => {
     isMountedRef.current = true;
-    
+
     if (enabled) {
       fetchHistory();
     }
@@ -64,7 +68,7 @@ export const useQueueHistory = (initialFilters = {}, options = {}) => {
   useEffect(() => {
     if (autoRefresh && enabled) {
       refreshTimerRef.current = setInterval(fetchHistory, refreshInterval);
-      
+
       return () => {
         if (refreshTimerRef.current) {
           clearInterval(refreshTimerRef.current);
@@ -100,7 +104,9 @@ export const useQueueHistory = (initialFilters = {}, options = {}) => {
 
   const currentPage = Math.floor(filters.offset / (filters.limit || 50));
   const totalPages = data ? Math.ceil(data.total / (filters.limit || 50)) : 0;
-  const hasNextPage = data ? filters.offset + (filters.limit || 50) < data.total : false;
+  const hasNextPage = data
+    ? filters.offset + (filters.limit || 50) < data.total
+    : false;
   const hasPrevPage = filters.offset > 0;
 
   return {

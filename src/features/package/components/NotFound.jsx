@@ -1,5 +1,5 @@
 const NotFound = () => (
-  <div className="text-center p-10">
+  <div className="p-10 text-center">
     No se encontró información del paquete.
   </div>
 );

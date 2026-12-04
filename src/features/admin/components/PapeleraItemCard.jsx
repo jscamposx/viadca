@@ -54,30 +54,22 @@ const PapeleraItemCard = ({
 
   return (
     <div
-      className={`
-      bg-white rounded-2xl shadow-lg border overflow-hidden
-      transition-all duration-300 hover:shadow-xl group flex flex-col h-auto
-      ${
+      className={`group flex h-auto flex-col overflow-hidden rounded-2xl border bg-white shadow-lg transition-all duration-300 hover:shadow-xl ${
         isCritical
           ? "border-red-300 bg-red-50/80"
           : isUrgent
             ? "border-orange-300 bg-orange-50/80"
             : `border-gray-100 ${colors.bg}`
-      }
-    `}
+      } `}
     >
       {/* Encabezado con imagen y estado */}
       <div className="relative">
         {/* Badge de urgencia */}
         {isUrgent && (
           <div
-            className={`
-            absolute top-3 left-3 z-10 px-3 py-1.5 text-xs font-bold 
-            text-white rounded-lg flex items-center gap-1 shadow-md
-            ${isCritical ? "bg-red-500 animate-pulse" : "bg-orange-500"}
-          `}
+            className={`absolute top-3 left-3 z-10 flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-bold text-white shadow-md ${isCritical ? "animate-pulse bg-red-500" : "bg-orange-500"} `}
           >
-            <FiAlertTriangle className="w-4 h-4" />
+            <FiAlertTriangle className="h-4 w-4" />
             <span>
               {daysLeft === 0
                 ? "¡Eliminar hoy!"
@@ -87,30 +79,30 @@ const PapeleraItemCard = ({
         )}
 
         {/* Imagen */}
-        <div className="relative h-28 sm:h-36 md:h-40 overflow-hidden">
+        <div className="relative h-28 overflow-hidden sm:h-36 md:h-40">
           {item.type === "paquete" && item.imagen_principal ? (
             <OptimizedImage
               src={getImageUrl(item.imagen_principal)}
               alt={item.name}
-              className="w-full h-full object-cover transition-all duration-500 group-hover:scale-105"
+              className="h-full w-full object-cover transition-all duration-500 group-hover:scale-105"
               fallback={
                 <div
-                  className={`w-full h-full bg-gradient-to-br ${colors.bg} flex items-center justify-center`}
+                  className={`h-full w-full bg-gradient-to-br ${colors.bg} flex items-center justify-center`}
                 >
-                  <FiPackage className="w-14 h-14 text-blue-400 opacity-80" />
+                  <FiPackage className="h-14 w-14 text-blue-400 opacity-80" />
                 </div>
               }
             />
           ) : (
             <div
-              className={`w-full h-full flex items-center justify-center bg-gradient-to-br ${colors.bg}`}
+              className={`flex h-full w-full items-center justify-center bg-gradient-to-br ${colors.bg}`}
             >
               {item.type === "paquete" ? (
-                <FiPackage className="w-14 h-14 text-blue-400 opacity-80" />
+                <FiPackage className="h-14 w-14 text-blue-400 opacity-80" />
               ) : item.type === "mayorista" ? (
-                <FiUsers className="w-14 h-14 text-green-400 opacity-80" />
+                <FiUsers className="h-14 w-14 text-green-400 opacity-80" />
               ) : (
-                <FiUsers className="w-14 h-14 text-amber-400 opacity-80" />
+                <FiUsers className="h-14 w-14 text-amber-400 opacity-80" />
               )}
             </div>
           )}
@@ -118,10 +110,7 @@ const PapeleraItemCard = ({
           {/* Badge de tipo */}
           <div className="absolute top-3 right-3">
             <span
-              className={`
-              px-3 py-1.5 text-xs font-semibold rounded-lg text-white shadow-md
-              ${colors.badge}
-            `}
+              className={`rounded-lg px-3 py-1.5 text-xs font-semibold text-white shadow-md ${colors.badge} `}
             >
               {item.type === "paquete"
                 ? "Paquete"
@@ -134,21 +123,21 @@ const PapeleraItemCard = ({
       </div>
 
       {/* Contenido principal */}
-      <div className="p-4 sm:p-5 flex flex-col h-full">
+      <div className="flex h-full flex-col p-4 sm:p-5">
         <div className="flex-1">
           {/* Título */}
-          <h3 className="text-lg sm:text-xl font-bold text-gray-800 mb-2 sm:mb-3 line-clamp-1 sm:line-clamp-2 leading-tight">
+          <h3 className="mb-2 line-clamp-1 text-lg leading-tight font-bold text-gray-800 sm:mb-3 sm:line-clamp-2 sm:text-xl">
             {item.name}
           </h3>
 
           {/* Información específica */}
-          <div className="space-y-2 sm:space-y-3 mb-3 sm:mb-4">
+          <div className="mb-3 space-y-2 sm:mb-4 sm:space-y-3">
             {item.type === "paquete" ? (
               <>
                 {item.destinos && item.destinos.length > 0 && (
                   <div className="flex items-start text-gray-600">
-                    <FiMapPin className="w-4 h-4 mr-2 text-blue-500 mt-0.5 flex-shrink-0" />
-                    <span className="text-sm line-clamp-2">
+                    <FiMapPin className="mt-0.5 mr-2 h-4 w-4 flex-shrink-0 text-blue-500" />
+                    <span className="line-clamp-2 text-sm">
                       {item.destinos
                         .slice(0, 2)
                         .map((d) => d.nombre)
@@ -161,7 +150,7 @@ const PapeleraItemCard = ({
                 {item.precio_base !== null &&
                   item.precio_base !== undefined &&
                   item.precio_base !== "" && (
-                    <div className="text-lg sm:text-xl font-bold text-blue-600">
+                    <div className="text-lg font-bold text-blue-600 sm:text-xl">
                       {formatPrecio(item.precio_base, moneda)}
                     </div>
                   )}
@@ -170,18 +159,18 @@ const PapeleraItemCard = ({
               <>
                 {item.email && (
                   <div className="flex items-start text-gray-600">
-                    <span className="text-sm font-medium min-w-[70px]">
+                    <span className="min-w-[70px] text-sm font-medium">
                       Email:
                     </span>
-                    <span className="text-sm ml-2 break-all">{item.email}</span>
+                    <span className="ml-2 text-sm break-all">{item.email}</span>
                   </div>
                 )}
                 {item.telefono && (
                   <div className="flex items-start text-gray-600">
-                    <span className="text-sm font-medium min-w-[70px]">
+                    <span className="min-w-[70px] text-sm font-medium">
                       Teléfono:
                     </span>
-                    <span className="text-sm ml-2">{item.telefono}</span>
+                    <span className="ml-2 text-sm">{item.telefono}</span>
                   </div>
                 )}
               </>
@@ -189,30 +178,27 @@ const PapeleraItemCard = ({
               <>
                 {item.correo && (
                   <div className="flex items-start text-gray-600">
-                    <span className="text-sm font-medium min-w-[70px]">
+                    <span className="min-w-[70px] text-sm font-medium">
                       Email:
                     </span>
-                    <span className="text-sm ml-2 break-all">
+                    <span className="ml-2 text-sm break-all">
                       {item.correo}
                     </span>
                   </div>
                 )}
                 {item.rol && (
                   <div className="flex items-center">
-                    <span className="text-sm font-medium min-w-[70px]">
+                    <span className="min-w-[70px] text-sm font-medium">
                       Rol:
                     </span>
                     <span
-                      className={`
-                      ml-2 px-2.5 py-1 rounded-lg text-xs font-medium
-                      ${
+                      className={`ml-2 rounded-lg px-2.5 py-1 text-xs font-medium ${
                         item.rol === "admin"
                           ? "bg-red-100 text-red-800"
                           : item.rol === "pre-autorizado"
                             ? "bg-blue-100 text-blue-800"
                             : "bg-gray-100 text-gray-800"
-                      }
-                    `}
+                      } `}
                     >
                       {item.rol === "admin"
                         ? "Administrador"
@@ -228,9 +214,9 @@ const PapeleraItemCard = ({
         </div>
 
         {/* Información temporal */}
-        <div className="mt-auto pt-3 sm:pt-4 border-t border-gray-100 space-y-2">
+        <div className="mt-auto space-y-2 border-t border-gray-100 pt-3 sm:pt-4">
           <div className="flex items-center text-sm text-gray-500">
-            <FiCalendar className="w-4 h-4 mr-2 text-gray-400 flex-shrink-0" />
+            <FiCalendar className="mr-2 h-4 w-4 flex-shrink-0 text-gray-400" />
             <span>
               Eliminado:{" "}
               <span className="font-medium">
@@ -241,18 +227,15 @@ const PapeleraItemCard = ({
 
           {daysLeft !== null && (
             <div
-              className={`
-              flex items-center text-sm p-2.5 rounded-lg
-              ${
+              className={`flex items-center rounded-lg p-2.5 text-sm ${
                 isCritical
-                  ? "text-red-700 bg-red-50 border border-red-200"
+                  ? "border border-red-200 bg-red-50 text-red-700"
                   : isUrgent
-                    ? "text-orange-700 bg-orange-50 border border-orange-200"
-                    : "text-gray-600 bg-gray-50 border border-gray-200"
-              }
-            `}
+                    ? "border border-orange-200 bg-orange-50 text-orange-700"
+                    : "border border-gray-200 bg-gray-50 text-gray-600"
+              } `}
             >
-              <FiClock className="w-4 h-4 mr-2 flex-shrink-0" />
+              <FiClock className="mr-2 h-4 w-4 flex-shrink-0" />
               <span>
                 {daysLeft === 0
                   ? "Se elimina hoy automáticamente"
@@ -269,21 +252,21 @@ const PapeleraItemCard = ({
               to={`/paquetes/${item.url}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 px-4 py-2.5 bg-gray-50 hover:bg-gray-100 text-gray-700 font-medium rounded-xl transition-all text-sm border border-gray-200 hover:border-gray-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-300"
+              className="flex items-center justify-center gap-2 rounded-xl border border-gray-200 bg-gray-50 px-4 py-2.5 text-sm font-medium text-gray-700 transition-all hover:border-gray-300 hover:bg-gray-100 focus-visible:ring-2 focus-visible:ring-gray-300 focus-visible:outline-none"
             >
-              <FiEye className="w-4 h-4" />
+              <FiEye className="h-4 w-4" />
               Vista previa
             </Link>
           )}
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3">
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-3">
             <button
               type="button"
               aria-label={`Restaurar ${item.name}`}
               onClick={() => onRestore(item)}
-              className="flex items-center justify-center gap-2 px-4 py-2.5 sm:py-3 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold rounded-xl transition-all text-sm shadow-sm hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
+              className="flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-emerald-600 hover:shadow-md focus-visible:ring-2 focus-visible:ring-emerald-300 focus-visible:outline-none sm:py-3"
             >
-              <FiRotateCcw className="w-4 h-4" />
+              <FiRotateCcw className="h-4 w-4" />
               Restaurar
             </button>
 
@@ -291,9 +274,9 @@ const PapeleraItemCard = ({
               type="button"
               aria-label={`Eliminar permanentemente ${item.name}`}
               onClick={() => onHardDelete(item)}
-              className="flex items-center justify-center gap-2 px-4 py-2.5 sm:py-3 bg-red-500 hover:bg-red-600 text-white font-semibold rounded-xl transition-all text-sm shadow-sm hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-300"
+              className="flex items-center justify-center gap-2 rounded-xl bg-red-500 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-red-600 hover:shadow-md focus-visible:ring-2 focus-visible:ring-red-300 focus-visible:outline-none sm:py-3"
             >
-              <FiTrash2 className="w-4 h-4" />
+              <FiTrash2 className="h-4 w-4" />
               Eliminar
             </button>
           </div>

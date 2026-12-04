@@ -54,7 +54,7 @@ const VerifyEmailPage = () => {
         return {
           icon: (
             <FiLoader
-              className="w-16 h-16 text-indigo-600 animate-spin"
+              className="h-16 w-16 animate-spin text-indigo-600"
               aria-hidden="true"
             />
           ),
@@ -70,7 +70,7 @@ const VerifyEmailPage = () => {
         return {
           icon: (
             <FiCheckCircle
-              className="w-16 h-16 text-green-600"
+              className="h-16 w-16 text-green-600"
               aria-hidden="true"
             />
           ),
@@ -86,7 +86,7 @@ const VerifyEmailPage = () => {
         return {
           icon: (
             <FiAlertCircle
-              className="w-16 h-16 text-red-600"
+              className="h-16 w-16 text-red-600"
               aria-hidden="true"
             />
           ),
@@ -101,7 +101,7 @@ const VerifyEmailPage = () => {
       default:
         return {
           icon: (
-            <FiMail className="w-16 h-16 text-gray-600" aria-hidden="true" />
+            <FiMail className="h-16 w-16 text-gray-600" aria-hidden="true" />
           ),
           bg: "from-gray-50 to-slate-50",
           card: "border-gray-200 bg-white",
@@ -118,30 +118,30 @@ const VerifyEmailPage = () => {
 
   return (
     <PageTransition>
-      <div className="min-h-screen flex flex-col md:flex-row bg-gradient-to-br from-gray-50 to-gray-100 overflow-hidden">
+      <div className="flex min-h-screen flex-col overflow-hidden bg-gradient-to-br from-gray-50 to-gray-100 md:flex-row">
         {/* Panel izquierdo */}
-        <div className="hidden md:flex md:w-1/2 min-h-screen relative bg-gradient-to-br from-indigo-600 to-blue-600 overflow-hidden">
+        <div className="relative hidden min-h-screen overflow-hidden bg-gradient-to-br from-indigo-600 to-blue-600 md:flex md:w-1/2">
           <div className="absolute inset-0">
-            <div className="absolute top-0 right-0 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl"></div>
-            <div className="absolute bottom-20 left-20 w-80 h-80 bg-indigo-500/20 rounded-full blur-3xl"></div>
-            <div className="absolute top-1/3 left-1/4 w-64 h-64 bg-white/10 rounded-full blur-2xl"></div>
+            <div className="absolute top-0 right-0 h-96 w-96 rounded-full bg-blue-500/10 blur-3xl"></div>
+            <div className="absolute bottom-20 left-20 h-80 w-80 rounded-full bg-indigo-500/20 blur-3xl"></div>
+            <div className="absolute top-1/3 left-1/4 h-64 w-64 rounded-full bg-white/10 blur-2xl"></div>
 
             <div className="absolute inset-0 opacity-20" aria-hidden="true">
-              <div className="absolute top-10 left-10 w-16 h-16 rounded-lg border-2 border-white rotate-45"></div>
-              <div className="absolute top-40 right-20 w-24 h-24 rounded-lg border-2 border-white rotate-12"></div>
-              <div className="absolute bottom-20 left-1/3 w-20 h-20 rounded-lg border-2 border-white rotate-30"></div>
+              <div className="absolute top-10 left-10 h-16 w-16 rotate-45 rounded-lg border-2 border-white"></div>
+              <div className="absolute top-40 right-20 h-24 w-24 rotate-12 rounded-lg border-2 border-white"></div>
+              <div className="absolute bottom-20 left-1/3 h-20 w-20 rotate-30 rounded-lg border-2 border-white"></div>
             </div>
           </div>
 
-          <div className="relative z-10 h-full flex flex-col justify-between p-10 lg:p-12 text-white">
+          <div className="relative z-10 flex h-full flex-col justify-between p-10 text-white lg:p-12">
             <div>
               <div className="mb-6">
                 <div className="text-3xl font-bold">VIADCA</div>
-                <div className="text-blue-200 text-sm">by Zafiro Tours</div>
+                <div className="text-sm text-blue-200">by Zafiro Tours</div>
               </div>
 
-              <div className="mt-12 lg:mt-16 max-w-md">
-                <h2 className="text-3xl md:text-4xl font-bold mb-4">
+              <div className="mt-12 max-w-md lg:mt-16">
+                <h2 className="mb-4 text-3xl font-bold md:text-4xl">
                   Verificación de cuenta
                 </h2>
                 <p className="text-blue-100 opacity-90">
@@ -154,12 +154,12 @@ const VerifyEmailPage = () => {
 
             <div className="flex flex-col gap-3">
               <div className="flex items-center gap-2 text-blue-200">
-                <FiShield className="w-5 h-5" aria-hidden="true" />
+                <FiShield className="h-5 w-5" aria-hidden="true" />
                 <span>Protección de datos garantizada</span>
               </div>
               <div className="flex items-center gap-2 text-blue-200">
                 <div
-                  className="w-3 h-3 bg-green-400 rounded-full animate-pulse"
+                  className="h-3 w-3 animate-pulse rounded-full bg-green-400"
                   aria-hidden="true"
                 ></div>
                 <span>+50,000 viajeros satisfechos</span>
@@ -169,16 +169,16 @@ const VerifyEmailPage = () => {
         </div>
 
         {/* Contenido principal */}
-        <div className="flex-1 flex items-center justify-center min-h-[calc(100vh-80px)] md:min-h-0">
-          <div className="w-full max-w-[28rem] sm:max-w-md md:max-w-lg p-4 md:p-6">
+        <div className="flex min-h-[calc(100vh-80px)] flex-1 items-center justify-center md:min-h-0">
+          <div className="w-full max-w-[28rem] p-4 sm:max-w-md md:max-w-lg md:p-6">
             {/* Volver al inicio - Mobile */}
-            <div className="md:hidden mb-6">
+            <div className="mb-6 md:hidden">
               <Link
                 to="/"
-                className="inline-flex items-center gap-2 text-indigo-600 hover:text-indigo-800 transition-colors font-medium group"
+                className="group inline-flex items-center gap-2 font-medium text-indigo-600 transition-colors hover:text-indigo-800"
               >
                 <FiArrowLeft
-                  className="w-5 h-5 transition-transform group-hover:-translate-x-1"
+                  className="h-5 w-5 transition-transform group-hover:-translate-x-1"
                   aria-hidden="true"
                 />
                 <span>Volver al inicio</span>
@@ -187,24 +187,24 @@ const VerifyEmailPage = () => {
 
             {/* Tarjeta principal */}
             <div
-              className={`bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100`}
+              className={`overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-xl`}
             >
               {/* Cabecera con gradiente */}
               <div
-                className={`bg-gradient-to-r ${statusConfig.gradient} py-6 px-6 sm:px-8`}
+                className={`bg-gradient-to-r ${statusConfig.gradient} px-6 py-6 sm:px-8`}
               >
-                <div className="flex items-center justify-center mb-4">
-                  <div className="bg-white/20 p-3 rounded-full">
+                <div className="mb-4 flex items-center justify-center">
+                  <div className="rounded-full bg-white/20 p-3">
                     <FiUserCheck
-                      className="w-8 h-8 text-white"
+                      className="h-8 w-8 text-white"
                       aria-hidden="true"
                     />
                   </div>
                 </div>
-                <h1 className="text-2xl font-bold text-white text-center">
+                <h1 className="text-center text-2xl font-bold text-white">
                   {statusConfig.title}
                 </h1>
-                <p className="text-blue-100 text-center mt-1">
+                <p className="mt-1 text-center text-blue-100">
                   {status === "loading"
                     ? "Estamos procesando tu verificación"
                     : status === "success"
@@ -216,13 +216,13 @@ const VerifyEmailPage = () => {
               {/* Contenido */}
               <div className="p-6 md:p-8">
                 {/* Icono de estado */}
-                <div className="flex justify-center mb-6">
+                <div className="mb-6 flex justify-center">
                   {statusConfig.icon}
                 </div>
 
                 {/* Mensaje */}
                 <p
-                  className={`text-center text-base md:text-lg mb-8 ${statusConfig.text}`}
+                  className={`mb-8 text-center text-base md:text-lg ${statusConfig.text}`}
                   role={status === "error" ? "alert" : "status"}
                   aria-live={status === "error" ? "assertive" : "polite"}
                 >
@@ -234,14 +234,14 @@ const VerifyEmailPage = () => {
                   <div className="space-y-4">
                     <Link
                       to="/iniciar-sesion"
-                      className={`w-full inline-block bg-gradient-to-r ${statusConfig.button} text-white font-semibold py-3.5 px-6 rounded-xl shadow-md hover:shadow-lg transition-all duration-300 transform hover:-translate-y-0.5 text-center`}
+                      className={`inline-block w-full bg-gradient-to-r ${statusConfig.button} transform rounded-xl px-6 py-3.5 text-center font-semibold text-white shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg`}
                     >
                       Iniciar Sesión
                     </Link>
                     <div className="text-center">
                       <Link
                         to="/"
-                        className="text-indigo-600 hover:text-indigo-800 font-medium transition-colors"
+                        className="font-medium text-indigo-600 transition-colors hover:text-indigo-800"
                       >
                         Volver al inicio
                       </Link>
@@ -254,13 +254,13 @@ const VerifyEmailPage = () => {
                     <div className="flex flex-col gap-4">
                       <Link
                         to="/registro"
-                        className={`text-center bg-gradient-to-r ${statusConfig.button} text-white font-semibold py-3.5 px-6 rounded-xl shadow-md hover:shadow-lg transition-all duration-300`}
+                        className={`bg-gradient-to-r text-center ${statusConfig.button} rounded-xl px-6 py-3.5 font-semibold text-white shadow-md transition-all duration-300 hover:shadow-lg`}
                       >
                         Registrarse de Nuevo
                       </Link>
                       <Link
                         to="/iniciar-sesion"
-                        className="text-center bg-white border border-indigo-600 text-indigo-600 hover:bg-indigo-50 font-semibold py-3.5 px-6 rounded-xl shadow-sm transition-colors"
+                        className="rounded-xl border border-indigo-600 bg-white px-6 py-3.5 text-center font-semibold text-indigo-600 shadow-sm transition-colors hover:bg-indigo-50"
                       >
                         Intentar Iniciar Sesión
                       </Link>
@@ -268,7 +268,7 @@ const VerifyEmailPage = () => {
                     <div className="text-center">
                       <Link
                         to="/"
-                        className="text-gray-600 hover:text-gray-800 transition-colors"
+                        className="text-gray-600 transition-colors hover:text-gray-800"
                       >
                         Volver al inicio
                       </Link>
@@ -278,10 +278,10 @@ const VerifyEmailPage = () => {
 
                 {status === "loading" && (
                   <div className="text-center">
-                    <p className="text-sm text-gray-600 mb-4">
+                    <p className="mb-4 text-sm text-gray-600">
                       Por favor espera mientras verificamos tu email...
                     </p>
-                    <div className="bg-indigo-50 border border-indigo-200 rounded-xl p-4">
+                    <div className="rounded-xl border border-indigo-200 bg-indigo-50 p-4">
                       <p className="text-sm text-indigo-700">
                         Este proceso puede tomar unos segundos. No cierres esta
                         página.
@@ -294,16 +294,16 @@ const VerifyEmailPage = () => {
 
             {/* Información adicional */}
             {status === "success" && (
-              <div className="mt-6 p-4 bg-white rounded-xl border border-green-200 shadow-sm">
+              <div className="mt-6 rounded-xl border border-green-200 bg-white p-4 shadow-sm">
                 <div className="flex items-start gap-3">
-                  <div className="bg-green-100 p-2 rounded-full">
+                  <div className="rounded-full bg-green-100 p-2">
                     <FiCheckCircle
-                      className="w-5 h-5 text-green-600"
+                      className="h-5 w-5 text-green-600"
                       aria-hidden="true"
                     />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-green-800 mb-1">
+                    <h3 className="mb-1 font-semibold text-green-800">
                       ¡Cuenta verificada!
                     </h3>
                     <p className="text-sm text-green-700">
@@ -318,18 +318,18 @@ const VerifyEmailPage = () => {
 
             {status === "error" && (
               <div
-                className="mt-6 p-4 bg-white rounded-xl border border-red-200 shadow-sm"
+                className="mt-6 rounded-xl border border-red-200 bg-white p-4 shadow-sm"
                 role="note"
               >
                 <div className="flex items-start gap-3">
-                  <div className="bg-red-100 p-2 rounded-full">
+                  <div className="rounded-full bg-red-100 p-2">
                     <FiHelpCircle
-                      className="w-5 h-5 text-red-600"
+                      className="h-5 w-5 text-red-600"
                       aria-hidden="true"
                     />
                   </div>
                   <div>
-                    <h3 className="font-semibold text-red-800 mb-1">
+                    <h3 className="mb-1 font-semibold text-red-800">
                       ¿Necesitas ayuda?
                     </h3>
                     <p className="text-sm text-red-700">
@@ -343,14 +343,14 @@ const VerifyEmailPage = () => {
             )}
 
             {/* Pie de página móvil */}
-            <div className="mt-4 text-center text-gray-500 text-sm md:hidden">
+            <div className="mt-4 text-center text-sm text-gray-500 md:hidden">
               © {new Date().getFullYear()} VIADCA by Zafiro Tours
             </div>
           </div>
         </div>
 
         {/* Pie de página desktop */}
-        <div className="hidden md:block absolute bottom-0 right-0 p-6 text-gray-500 text-sm">
+        <div className="absolute right-0 bottom-0 hidden p-6 text-sm text-gray-500 md:block">
           © {new Date().getFullYear()} VIADCA by Zafiro Tours. Todos los
           derechos reservados.
         </div>

@@ -41,30 +41,30 @@ const PendingApprovalPage = () => {
 
   return (
     <PageTransition>
-      <div className="min-h-screen flex flex-col md:flex-row bg-gradient-to-br from-gray-50 to-gray-100 overflow-hidden">
+      <div className="flex min-h-screen flex-col overflow-hidden bg-gradient-to-br from-gray-50 to-gray-100 md:flex-row">
         {/* Panel izquierdo */}
-        <div className="hidden md:flex md:w-1/2 min-h-screen relative bg-gradient-to-br from-amber-500 to-orange-600 overflow-hidden">
+        <div className="relative hidden min-h-screen overflow-hidden bg-gradient-to-br from-amber-500 to-orange-600 md:flex md:w-1/2">
           <div className="absolute inset-0">
-            <div className="absolute top-0 right-0 w-96 h-96 bg-orange-500/20 rounded-full blur-3xl"></div>
-            <div className="absolute bottom-20 left-20 w-80 h-80 bg-amber-500/20 rounded-full blur-3xl"></div>
-            <div className="absolute top-1/3 left-1/4 w-64 h-64 bg-white/10 rounded-full blur-2xl"></div>
+            <div className="absolute top-0 right-0 h-96 w-96 rounded-full bg-orange-500/20 blur-3xl"></div>
+            <div className="absolute bottom-20 left-20 h-80 w-80 rounded-full bg-amber-500/20 blur-3xl"></div>
+            <div className="absolute top-1/3 left-1/4 h-64 w-64 rounded-full bg-white/10 blur-2xl"></div>
 
             <div className="absolute inset-0 opacity-20" aria-hidden="true">
-              <div className="absolute top-10 left-10 w-16 h-16 rounded-lg border-2 border-white rotate-45"></div>
-              <div className="absolute top-40 right-20 w-24 h-24 rounded-lg border-2 border-white rotate-12"></div>
-              <div className="absolute bottom-20 left-1/3 w-20 h-20 rounded-lg border-2 border-white rotate-30"></div>
+              <div className="absolute top-10 left-10 h-16 w-16 rotate-45 rounded-lg border-2 border-white"></div>
+              <div className="absolute top-40 right-20 h-24 w-24 rotate-12 rounded-lg border-2 border-white"></div>
+              <div className="absolute bottom-20 left-1/3 h-20 w-20 rotate-30 rounded-lg border-2 border-white"></div>
             </div>
           </div>
 
-          <div className="relative z-10 h-full flex flex-col justify-between p-10 lg:p-12 text-white">
+          <div className="relative z-10 flex h-full flex-col justify-between p-10 text-white lg:p-12">
             <div>
               <div className="mb-6">
                 <div className="text-3xl font-bold">VIADCA</div>
-                <div className="text-amber-200 text-sm">by Zafiro Tours</div>
+                <div className="text-sm text-amber-200">by Zafiro Tours</div>
               </div>
 
-              <div className="mt-12 lg:mt-16 max-w-md">
-                <h2 className="text-3xl md:text-4xl font-bold mb-4">
+              <div className="mt-12 max-w-md lg:mt-16">
+                <h2 className="mb-4 text-3xl font-bold md:text-4xl">
                   Aprobación Pendiente
                 </h2>
                 <p className="text-amber-100 opacity-90">
@@ -77,12 +77,12 @@ const PendingApprovalPage = () => {
 
             <div className="flex flex-col gap-3">
               <div className="flex items-center gap-2 text-amber-200">
-                <FiShield className="w-5 h-5" aria-hidden="true" />
+                <FiShield className="h-5 w-5" aria-hidden="true" />
                 <span>Proceso de verificación seguro</span>
               </div>
               <div className="flex items-center gap-2 text-amber-200">
                 <div
-                  className="w-3 h-3 bg-green-400 rounded-full animate-pulse"
+                  className="h-3 w-3 animate-pulse rounded-full bg-green-400"
                   aria-hidden="true"
                 ></div>
                 <span>+50,000 viajeros satisfechos</span>
@@ -92,16 +92,16 @@ const PendingApprovalPage = () => {
         </div>
 
         {/* Contenido principal */}
-        <div className="flex-1 flex items-center justify-center min-h-[calc(100vh-80px)] md:min-h-0">
-          <div className="w-full max-w-[28rem] sm:max-w-md md:max-w-lg p-4 md:p-6">
+        <div className="flex min-h-[calc(100vh-80px)] flex-1 items-center justify-center md:min-h-0">
+          <div className="w-full max-w-[28rem] p-4 sm:max-w-md md:max-w-lg md:p-6">
             {/* Volver al inicio - Mobile */}
-            <div className="md:hidden mb-6">
+            <div className="mb-6 md:hidden">
               <Link
                 to="/"
-                className="inline-flex items-center gap-2 text-amber-600 hover:text-amber-800 transition-colors font-medium group"
+                className="group inline-flex items-center gap-2 font-medium text-amber-600 transition-colors hover:text-amber-800"
               >
                 <FiArrowLeft
-                  className="w-5 h-5 transition-transform group-hover:-translate-x-1"
+                  className="h-5 w-5 transition-transform group-hover:-translate-x-1"
                   aria-hidden="true"
                 />
                 <span>Volver al inicio</span>
@@ -109,21 +109,21 @@ const PendingApprovalPage = () => {
             </div>
 
             {/* Tarjeta principal */}
-            <div className="bg-white rounded-2xl shadow-xl overflow-hidden border border-amber-200">
+            <div className="overflow-hidden rounded-2xl border border-amber-200 bg-white shadow-xl">
               {/* Cabecera con gradiente */}
-              <div className="bg-gradient-to-r from-amber-500 to-orange-600 py-6 px-6 sm:px-8 text-center">
-                <div className="flex items-center justify-center mb-4">
-                  <div className="bg-white/20 p-3 rounded-full">
+              <div className="bg-gradient-to-r from-amber-500 to-orange-600 px-6 py-6 text-center sm:px-8">
+                <div className="mb-4 flex items-center justify-center">
+                  <div className="rounded-full bg-white/20 p-3">
                     <FiClock
-                      className="w-8 h-8 text-white"
+                      className="h-8 w-8 text-white"
                       aria-hidden="true"
                     />
                   </div>
                 </div>
-                <h1 className="text-2xl font-bold text-white mb-2">
+                <h1 className="mb-2 text-2xl font-bold text-white">
                   Cuenta Pendiente de Aprobación
                 </h1>
-                <p className="text-amber-100 text-center">
+                <p className="text-center text-amber-100">
                   Tu registro está siendo revisado por nuestro equipo
                 </p>
               </div>
@@ -131,11 +131,11 @@ const PendingApprovalPage = () => {
               {/* Contenido */}
               <div className="p-6 md:p-8">
                 {/* Información del usuario */}
-                <div className="bg-gradient-to-r from-amber-50 to-orange-50 rounded-xl p-5 mb-6 border border-amber-200">
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="bg-amber-500 p-2 rounded-lg">
+                <div className="mb-6 rounded-xl border border-amber-200 bg-gradient-to-r from-amber-50 to-orange-50 p-5">
+                  <div className="mb-4 flex items-center gap-3">
+                    <div className="rounded-lg bg-amber-500 p-2">
                       <FiUser
-                        className="w-5 h-5 text-white"
+                        className="h-5 w-5 text-white"
                         aria-hidden="true"
                       />
                     </div>
@@ -150,44 +150,44 @@ const PendingApprovalPage = () => {
                   </div>
 
                   <div className="grid grid-cols-1 gap-3">
-                    <div className="bg-white p-3 rounded-lg border border-amber-200">
-                      <div className="flex items-center gap-2 mb-1">
+                    <div className="rounded-lg border border-amber-200 bg-white p-3">
+                      <div className="mb-1 flex items-center gap-2">
                         <FiUser
-                          className="w-4 h-4 text-amber-600"
+                          className="h-4 w-4 text-amber-600"
                           aria-hidden="true"
                         />
-                        <span className="text-gray-600 font-medium">
+                        <span className="font-medium text-gray-600">
                           Usuario:
                         </span>
                       </div>
-                      <p className="font-medium text-gray-800 truncate">
+                      <p className="truncate font-medium text-gray-800">
                         {user?.usuario}
                       </p>
                     </div>
 
-                    <div className="bg-white p-3 rounded-lg border border-amber-200">
-                      <div className="flex items-center gap-2 mb-1">
+                    <div className="rounded-lg border border-amber-200 bg-white p-3">
+                      <div className="mb-1 flex items-center gap-2">
                         <FiMail
-                          className="w-4 h-4 text-amber-600"
+                          className="h-4 w-4 text-amber-600"
                           aria-hidden="true"
                         />
-                        <span className="text-gray-600 font-medium">
+                        <span className="font-medium text-gray-600">
                           Email:
                         </span>
                       </div>
-                      <p className="font-medium text-gray-800 truncate">
+                      <p className="truncate font-medium text-gray-800">
                         {user?.correo}
                       </p>
                     </div>
 
                     <div className="grid grid-cols-2 gap-3">
-                      <div className="bg-white p-3 rounded-lg border border-amber-200">
-                        <div className="flex items-center gap-2 mb-1">
+                      <div className="rounded-lg border border-amber-200 bg-white p-3">
+                        <div className="mb-1 flex items-center gap-2">
                           <FiAlertTriangle
-                            className="w-4 h-4 text-amber-600"
+                            className="h-4 w-4 text-amber-600"
                             aria-hidden="true"
                           />
-                          <span className="text-gray-600 font-medium">
+                          <span className="font-medium text-gray-600">
                             Estado:
                           </span>
                         </div>
@@ -196,13 +196,13 @@ const PendingApprovalPage = () => {
                         </p>
                       </div>
 
-                      <div className="bg-white p-3 rounded-lg border border-amber-200">
-                        <div className="flex items-center gap-2 mb-1">
+                      <div className="rounded-lg border border-amber-200 bg-white p-3">
+                        <div className="mb-1 flex items-center gap-2">
                           <FiCheckCircle
-                            className="w-4 h-4 text-green-600"
+                            className="h-4 w-4 text-green-600"
                             aria-hidden="true"
                           />
-                          <span className="text-gray-600 font-medium">
+                          <span className="font-medium text-gray-600">
                             Email:
                           </span>
                         </div>
@@ -213,45 +213,45 @@ const PendingApprovalPage = () => {
                 </div>
 
                 {/* Mensaje principal */}
-                <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl p-6 mb-6 border border-blue-200">
+                <div className="mb-6 rounded-xl border border-blue-200 bg-gradient-to-r from-blue-50 to-indigo-50 p-6">
                   <div className="flex flex-col items-center text-center">
-                    <div className="bg-blue-100 p-3 rounded-full mb-4">
+                    <div className="mb-4 rounded-full bg-blue-100 p-3">
                       <FiShield
-                        className="w-8 h-8 text-blue-600"
+                        className="h-8 w-8 text-blue-600"
                         aria-hidden="true"
                       />
                     </div>
-                    <h2 className="text-xl font-bold text-gray-800 mb-3">
+                    <h2 className="mb-3 text-xl font-bold text-gray-800">
                       ¡Gracias por registrarte!
                     </h2>
-                    <p className="text-gray-600 mb-4">
+                    <p className="mb-4 text-gray-600">
                       Tu cuenta ha sido creada exitosamente y tu email ha sido
                       verificado. Ahora estamos revisando tu solicitud para
                       darte acceso completo al panel de administración.
                     </p>
                   </div>
 
-                  <div className="bg-white rounded-lg p-4 border border-blue-200 mt-4">
-                    <h3 className="font-semibold text-blue-800 mb-3 flex items-center gap-2">
-                      <FiHelpCircle className="w-5 h-5" aria-hidden="true" />
+                  <div className="mt-4 rounded-lg border border-blue-200 bg-white p-4">
+                    <h3 className="mb-3 flex items-center gap-2 font-semibold text-blue-800">
+                      <FiHelpCircle className="h-5 w-5" aria-hidden="true" />
                       ¿Qué sigue?
                     </h3>
-                    <ul className="text-sm text-blue-700 space-y-2">
+                    <ul className="space-y-2 text-sm text-blue-700">
                       <li className="flex items-start gap-2">
                         <div
-                          className="bg-blue-100 p-1 rounded-full mt-0.5"
+                          className="mt-0.5 rounded-full bg-blue-100 p-1"
                           aria-hidden="true"
                         >
-                          <FiChevronRight className="w-3 h-3 text-blue-600" />
+                          <FiChevronRight className="h-3 w-3 text-blue-600" />
                         </div>
                         <span>Un administrador revisará tu solicitud</span>
                       </li>
                       <li className="flex items-start gap-2">
                         <div
-                          className="bg-blue-100 p-1 rounded-full mt-0.5"
+                          className="mt-0.5 rounded-full bg-blue-100 p-1"
                           aria-hidden="true"
                         >
-                          <FiChevronRight className="w-3 h-3 text-blue-600" />
+                          <FiChevronRight className="h-3 w-3 text-blue-600" />
                         </div>
                         <span>
                           Recibirás un email cuando tu cuenta sea aprobada
@@ -259,10 +259,10 @@ const PendingApprovalPage = () => {
                       </li>
                       <li className="flex items-start gap-2">
                         <div
-                          className="bg-blue-100 p-1 rounded-full mt-0.5"
+                          className="mt-0.5 rounded-full bg-blue-100 p-1"
                           aria-hidden="true"
                         >
-                          <FiChevronRight className="w-3 h-3 text-blue-600" />
+                          <FiChevronRight className="h-3 w-3 text-blue-600" />
                         </div>
                         <span>
                           Podrás acceder al panel administrativo completo
@@ -277,51 +277,51 @@ const PendingApprovalPage = () => {
                   className="mb-6"
                   aria-label="Estado del proceso de aprobación"
                 >
-                  <h3 className="font-semibold text-gray-800 mb-4 text-center">
+                  <h3 className="mb-4 text-center font-semibold text-gray-800">
                     Estado del Proceso
                   </h3>
 
                   <div className="relative mb-1">
                     <div
-                      className="absolute top-1/2 transform -translate-y-1/2 w-full h-1.5 bg-gray-200 rounded-full"
+                      className="absolute top-1/2 h-1.5 w-full -translate-y-1/2 transform rounded-full bg-gray-200"
                       aria-hidden="true"
                     ></div>
                     <div
-                      className="absolute top-1/2 transform -translate-y-1/2 h-1.5 bg-gradient-to-r from-green-500 via-blue-500 to-amber-500 rounded-full"
+                      className="absolute top-1/2 h-1.5 -translate-y-1/2 transform rounded-full bg-gradient-to-r from-green-500 via-blue-500 to-amber-500"
                       style={{ width: "66%" }}
                     ></div>
                     <div className="relative flex justify-between">
                       <div className="z-10">
-                        <div className="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center">
+                        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-green-500">
                           <FiCheckCircle
-                            className="w-4 h-4 text-white"
+                            className="h-4 w-4 text-white"
                             aria-hidden="true"
                           />
                         </div>
                       </div>
                       <div className="z-10">
-                        <div className="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center">
+                        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-green-500">
                           <FiCheckCircle
-                            className="w-4 h-4 text-white"
+                            className="h-4 w-4 text-white"
                             aria-hidden="true"
                           />
                         </div>
                       </div>
                       <div className="z-10">
                         <div
-                          className="w-8 h-8 bg-amber-500 rounded-full flex items-center justify-center animate-pulse"
+                          className="flex h-8 w-8 animate-pulse items-center justify-center rounded-full bg-amber-500"
                           aria-live="polite"
                         >
                           <FiClock
-                            className="w-4 h-4 text-white"
+                            className="h-4 w-4 text-white"
                             aria-hidden="true"
                           />
                         </div>
                       </div>
                       <div className="z-10">
-                        <div className="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center">
+                        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gray-300">
                           <FiClock
-                            className="w-4 h-4 text-white"
+                            className="h-4 w-4 text-white"
                             aria-hidden="true"
                           />
                         </div>
@@ -330,38 +330,38 @@ const PendingApprovalPage = () => {
                   </div>
 
                   <div
-                    className="flex justify-between mt-4 text-center"
+                    className="mt-4 flex justify-between text-center"
                     aria-hidden="true"
                   >
                     <div className="flex flex-col items-center">
-                      <span className="text-xs text-green-600 font-medium">
+                      <span className="text-xs font-medium text-green-600">
                         Registro
                       </span>
-                      <span className="text-xs text-green-600 font-medium">
+                      <span className="text-xs font-medium text-green-600">
                         Completado
                       </span>
                     </div>
                     <div className="flex flex-col items-center">
-                      <span className="text-xs text-green-600 font-medium">
+                      <span className="text-xs font-medium text-green-600">
                         Verificación
                       </span>
-                      <span className="text-xs text-green-600 font-medium">
+                      <span className="text-xs font-medium text-green-600">
                         Completado
                       </span>
                     </div>
                     <div className="flex flex-col items-center">
-                      <span className="text-xs text-amber-600 font-medium">
+                      <span className="text-xs font-medium text-amber-600">
                         Aprobación
                       </span>
-                      <span className="text-xs text-amber-600 font-medium">
+                      <span className="text-xs font-medium text-amber-600">
                         En proceso
                       </span>
                     </div>
                     <div className="flex flex-col items-center">
-                      <span className="text-xs text-gray-500 font-medium">
+                      <span className="text-xs font-medium text-gray-500">
                         Acceso
                       </span>
-                      <span className="text-xs text-gray-500 font-medium">
+                      <span className="text-xs font-medium text-gray-500">
                         Pendiente
                       </span>
                     </div>
@@ -369,15 +369,15 @@ const PendingApprovalPage = () => {
                 </div>
 
                 {/* Tiempo estimado */}
-                <div className="bg-gradient-to-r from-gray-50 to-blue-50 rounded-xl p-4 mb-6 border border-gray-200 flex items-start gap-4">
-                  <div className="bg-blue-100 p-2 rounded-lg">
+                <div className="mb-6 flex items-start gap-4 rounded-xl border border-gray-200 bg-gradient-to-r from-gray-50 to-blue-50 p-4">
+                  <div className="rounded-lg bg-blue-100 p-2">
                     <FiClock
-                      className="w-6 h-6 text-blue-600"
+                      className="h-6 w-6 text-blue-600"
                       aria-hidden="true"
                     />
                   </div>
                   <div>
-                    <h4 className="font-semibold text-gray-800 mb-1">
+                    <h4 className="mb-1 font-semibold text-gray-800">
                       Tiempo estimado de aprobación
                     </h4>
                     <p className="text-sm text-gray-600">
@@ -393,28 +393,28 @@ const PendingApprovalPage = () => {
                 <div className="grid grid-cols-1 gap-4">
                   <button
                     onClick={handleRefresh}
-                    className="flex items-center justify-center gap-3 bg-gradient-to-r from-blue-600 to-indigo-700 hover:from-blue-700 hover:to-indigo-800 text-white font-semibold py-3.5 px-6 rounded-xl shadow-md hover:shadow-lg transition-all duration-300"
+                    className="flex items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-700 px-6 py-3.5 font-semibold text-white shadow-md transition-all duration-300 hover:from-blue-700 hover:to-indigo-800 hover:shadow-lg"
                     aria-label="Verificar estado"
                   >
-                    <FiRefreshCw className="w-5 h-5" aria-hidden="true" />
+                    <FiRefreshCw className="h-5 w-5" aria-hidden="true" />
                     <span>Verificar Estado</span>
                   </button>
 
                   <div className="grid grid-cols-2 gap-4">
                     <Link
                       to="/"
-                      className="flex items-center justify-center gap-3 bg-gradient-to-r from-gray-600 to-gray-700 hover:from-gray-700 hover:to-gray-800 text-white font-semibold py-3.5 px-6 rounded-xl shadow-md hover:shadow-lg transition-all duration-300"
+                      className="flex items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-gray-600 to-gray-700 px-6 py-3.5 font-semibold text-white shadow-md transition-all duration-300 hover:from-gray-700 hover:to-gray-800 hover:shadow-lg"
                     >
-                      <FiHome className="w-5 h-5" aria-hidden="true" />
+                      <FiHome className="h-5 w-5" aria-hidden="true" />
                       <span>Ir al Inicio</span>
                     </Link>
 
                     <button
                       onClick={handleLogout}
-                      className="flex items-center justify-center gap-3 bg-gradient-to-r from-red-600 to-rose-700 hover:from-red-700 hover:to-rose-800 text-white font-semibold py-3.5 px-6 rounded-xl shadow-md hover:shadow-lg transition-all duration-300"
+                      className="flex items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-red-600 to-rose-700 px-6 py-3.5 font-semibold text-white shadow-md transition-all duration-300 hover:from-red-700 hover:to-rose-800 hover:shadow-lg"
                       aria-label="Cerrar sesión"
                     >
-                      <FiLogOut className="w-5 h-5" aria-hidden="true" />
+                      <FiLogOut className="h-5 w-5" aria-hidden="true" />
                       <span>Cerrar Sesión</span>
                     </button>
                   </div>
@@ -423,16 +423,16 @@ const PendingApprovalPage = () => {
             </div>
 
             {/* Información de contacto */}
-            <div className="mt-6 p-4 bg-white rounded-xl border border-amber-200 shadow-sm">
+            <div className="mt-6 rounded-xl border border-amber-200 bg-white p-4 shadow-sm">
               <div className="flex items-start gap-3">
-                <div className="bg-amber-100 p-2 rounded-full">
+                <div className="rounded-full bg-amber-100 p-2">
                   <FiMail
-                    className="w-5 h-5 text-amber-600"
+                    className="h-5 w-5 text-amber-600"
                     aria-hidden="true"
                   />
                 </div>
                 <div>
-                  <h3 className="font-semibold text-gray-800 mb-1">
+                  <h3 className="mb-1 font-semibold text-gray-800">
                     ¿Necesitas ayuda?
                   </h3>
                   <p className="text-sm text-gray-600">
@@ -440,7 +440,7 @@ const PendingApprovalPage = () => {
                     contactarnos en{" "}
                     <a
                       href="mailto:admin@viajes.com"
-                      className="text-amber-600 hover:text-amber-700 font-medium"
+                      className="font-medium text-amber-600 hover:text-amber-700"
                     >
                       admin@viajes.com
                     </a>
@@ -450,14 +450,14 @@ const PendingApprovalPage = () => {
             </div>
 
             {/* Pie de página móvil */}
-            <div className="mt-4 text-center text-gray-500 text-sm md:hidden">
+            <div className="mt-4 text-center text-sm text-gray-500 md:hidden">
               © {new Date().getFullYear()} VIADCA by Zafiro Tours
             </div>
           </div>
         </div>
 
         {/* Pie de página desktop */}
-        <div className="hidden md:block absolute bottom-0 right-0 p-6 text-gray-500 text-sm">
+        <div className="absolute right-0 bottom-0 hidden p-6 text-sm text-gray-500 md:block">
           © {new Date().getFullYear()} VIADCA by Zafiro Tours. Todos los
           derechos reservados.
         </div>

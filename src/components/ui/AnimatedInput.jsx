@@ -17,7 +17,7 @@ const AnimatedInput = ({
     >
       {label && (
         <motion.label
-          className="block text-sm font-medium text-gray-700 mb-2"
+          className="mb-2 block text-sm font-medium text-gray-700"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.3, delay: delay + 0.1 }}
@@ -28,16 +28,16 @@ const AnimatedInput = ({
       <div className="relative">
         {Icon && (
           <motion.div
-            className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"
+            className="absolute top-1/2 left-3 -translate-y-1/2 transform text-gray-400"
             initial={{ opacity: 0, x: -10 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.3, delay: delay + 0.2 }}
           >
-            <Icon className="w-5 h-5" />
+            <Icon className="h-5 w-5" />
           </motion.div>
         )}
         <motion.input
-          className={`${className} transition-all duration-300 focus:ring-2 focus:ring-indigo-300 focus:border-indigo-500`}
+          className={`${className} transition-all duration-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-300`}
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.3, delay: delay + 0.2 }}
@@ -50,7 +50,7 @@ const AnimatedInput = ({
       </div>
       {error && (
         <motion.p
-          className="text-red-600 text-sm mt-2 flex items-center gap-2"
+          className="mt-2 flex items-center gap-2 text-sm text-red-600"
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.3 }}

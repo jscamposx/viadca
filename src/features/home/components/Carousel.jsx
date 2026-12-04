@@ -10,7 +10,8 @@ const FALLBACK_ROUTES = [
     title: "Escápate al Caribe",
     dates: "Próxima salida",
     price: "--",
-    image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=900&auto=format&fit=crop",
+    image:
+      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=900&auto=format&fit=crop",
     alt: "Playa en el Caribe mexicano",
   },
   {
@@ -18,7 +19,8 @@ const FALLBACK_ROUTES = [
     title: "Europa 2025",
     dates: "Circuitos 2025",
     price: "--",
-    image: "https://images.unsplash.com/photo-1505764706515-aa95265c5abc?q=80&w=900&auto=format&fit=crop",
+    image:
+      "https://images.unsplash.com/photo-1505764706515-aa95265c5abc?q=80&w=900&auto=format&fit=crop",
     alt: "Ciudad europea al atardecer",
   },
   {
@@ -26,7 +28,8 @@ const FALLBACK_ROUTES = [
     title: "City breaks USA",
     dates: "City breaks",
     price: "--",
-    image: "https://images.unsplash.com/photo-1485736231960-0c8ad5b04c8e?q=80&w=900&auto=format&fit=crop",
+    image:
+      "https://images.unsplash.com/photo-1485736231960-0c8ad5b04c8e?q=80&w=900&auto=format&fit=crop",
     alt: "Skyline urbano",
   },
 ];
@@ -57,11 +60,7 @@ const normalizePackages = (raw = []) => {
         "Destino";
       const origen = p?.origen || p?.ciudadSalida || "Durango";
       const price =
-        p?.precioDesde ??
-        p?.precio_total ??
-        p?.precio ??
-        p?.price ??
-        null;
+        p?.precioDesde ?? p?.precio_total ?? p?.precio ?? p?.price ?? null;
       const currency = p?.moneda || p?.currency || "MXN";
       const fechaSalida = p?.fechaSalida || p?.fechaInicio;
       const fechaFin = p?.fechaFin;
@@ -81,14 +80,13 @@ const normalizePackages = (raw = []) => {
         price: price ? `${currency} ${price}` : "Cotiza",
         image: pickImage(p),
         alt: `Viaje a ${destino}`,
-        href:
-          p?.codigoUrl
-            ? `/paquetes/${p.codigoUrl}`
-            : p?.slug
-              ? `/paquetes/${p.slug}`
-              : p?.id
-                ? `/paquetes/${p.id}`
-                : null,
+        href: p?.codigoUrl
+          ? `/paquetes/${p.codigoUrl}`
+          : p?.slug
+            ? `/paquetes/${p.slug}`
+            : p?.id
+              ? `/paquetes/${p.id}`
+              : null,
       };
     })
     .filter(Boolean);
@@ -124,30 +122,31 @@ const Carousel = () => {
     };
   }, []);
 
-  useGSAP(() => {
-    gsap.from(".route-card", {
-      y: 30,
-      opacity: 0,
-      duration: 0.8,
-      stagger: 0.1,
-      ease: "power2.out",
-      clearProps: "all"
-    });
-  }, { scope: containerRef });
+  useGSAP(
+    () => {
+      gsap.from(".route-card", {
+        y: 30,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.1,
+        ease: "power2.out",
+        clearProps: "all",
+      });
+    },
+    { scope: containerRef },
+  );
 
   const scroll = (direction) => {
     if (carouselRef.current) {
-      const cardWidth = 320; 
-      const gap = 24; 
+      const cardWidth = 320;
+      const gap = 24;
       const scrollAmount = cardWidth + gap;
 
-      const leftPos = direction === 'left' 
-        ? -scrollAmount 
-        : scrollAmount;
+      const leftPos = direction === "left" ? -scrollAmount : scrollAmount;
 
       carouselRef.current.scrollBy({
         left: leftPos,
-        behavior: 'smooth' 
+        behavior: "smooth",
       });
     }
   };
@@ -155,7 +154,7 @@ const Carousel = () => {
   return (
     <section
       ref={containerRef}
-      className="bg-white min-h-screen w-full flex items-center justify-center px-6 md:px-12 py-16 font-sans"
+      className="flex min-h-screen w-full items-center justify-center bg-white px-6 py-16 font-sans md:px-12"
     >
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
@@ -164,28 +163,27 @@ const Carousel = () => {
         .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
       `}</style>
 
-      <div className="w-full max-w-375 mx-auto font-inter">
-        
-        <div className="flex flex-col sm:flex-row items-center justify-between mb-8 sm:mb-12 gap-4 sm:gap-0">
-          <h1 className="text-4xl sm:text-6xl font-extrabold text-gray-900 tracking-tighter uppercase text-center sm:text-left">
+      <div className="font-inter mx-auto w-full max-w-375">
+        <div className="mb-8 flex flex-col items-center justify-between gap-4 sm:mb-12 sm:flex-row sm:gap-0">
+          <h1 className="text-center text-4xl font-extrabold tracking-tighter text-gray-900 uppercase sm:text-left sm:text-6xl">
             Viajes
           </h1>
 
           {/* Botones ocultos en móvil (hidden) y visibles en tablet/desktop (sm:flex) */}
-          <div className="hidden sm:flex gap-4">
+          <div className="hidden gap-4 sm:flex">
             <button
-              onClick={() => scroll('left')}
-              className="w-12 h-12 flex items-center justify-center rounded-full border border-gray-300 bg-white text-gray-800 hover:bg-gray-100 hover:border-gray-400 transition-all focus:outline-none active:scale-95 z-10 shadow-sm"
+              onClick={() => scroll("left")}
+              className="z-10 flex h-12 w-12 items-center justify-center rounded-full border border-gray-300 bg-white text-gray-800 shadow-sm transition-all hover:border-gray-400 hover:bg-gray-100 focus:outline-none active:scale-95"
               aria-label="Scroll left"
             >
-              <ArrowLeft className="w-5 h-5" />
+              <ArrowLeft className="h-5 w-5" />
             </button>
             <button
-              onClick={() => scroll('right')}
-              className="w-12 h-12 flex items-center justify-center rounded-full border border-gray-300 bg-white text-gray-800 hover:bg-gray-100 hover:border-gray-400 transition-all focus:outline-none active:scale-95 z-10 shadow-sm"
+              onClick={() => scroll("right")}
+              className="z-10 flex h-12 w-12 items-center justify-center rounded-full border border-gray-300 bg-white text-gray-800 shadow-sm transition-all hover:border-gray-400 hover:bg-gray-100 focus:outline-none active:scale-95"
               aria-label="Scroll right"
             >
-              <ArrowRight className="w-5 h-5" />
+              <ArrowRight className="h-5 w-5" />
             </button>
           </div>
         </div>
@@ -193,7 +191,7 @@ const Carousel = () => {
         <div className="relative">
           <div
             ref={carouselRef}
-            className="flex gap-4 sm:gap-6 overflow-x-auto scrollbar-hide pb-8 snap-x snap-proximity px-2 scroll-smooth"
+            className="scrollbar-hide flex snap-x snap-proximity gap-4 overflow-x-auto scroll-smooth px-2 pb-8 sm:gap-6"
           >
             {routes.map((route, index) => (
               <a
@@ -206,21 +204,21 @@ const Carousel = () => {
                     e.preventDefault();
                   }
                 }}
-                className="route-card flex-none w-[85vw] sm:w-[320px] snap-center group cursor-pointer"
+                className="route-card group w-[85vw] flex-none cursor-pointer snap-center sm:w-[320px]"
               >
-                <div className="relative overflow-hidden rounded-3xl aspect-3/4 mb-5 shadow-sm hover:shadow-xl transition-shadow duration-300 bg-gray-200">
+                <div className="relative mb-5 aspect-3/4 overflow-hidden rounded-3xl bg-gray-200 shadow-sm transition-shadow duration-300 hover:shadow-xl">
                   <img
                     src={route.image}
                     alt={route.alt}
-                    loading={index < 2 ? "eager" : "lazy"} 
+                    loading={index < 2 ? "eager" : "lazy"}
                     decoding="async"
-                    className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500 ease-out"
+                    className="h-full w-full transform object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-linear-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                  <div className="absolute inset-0 bg-linear-to-t from-black/40 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                 </div>
 
-                <div className="text-center space-y-2">
-                  <div className="text-xl font-bold text-gray-900 tracking-tight">
+                <div className="space-y-2 text-center">
+                  <div className="text-xl font-bold tracking-tight text-gray-900">
                     {route.title || route.cityTo || "Paquete"}
                   </div>
 
@@ -229,13 +227,15 @@ const Carousel = () => {
                   </p>
 
                   <p className="text-base font-bold text-gray-900">
-                    <span className="text-gray-400 font-normal text-xs mr-1 uppercase tracking-wide">Desde</span>
+                    <span className="mr-1 text-xs font-normal tracking-wide text-gray-400 uppercase">
+                      Desde
+                    </span>
                     {route.price}
                   </p>
 
-                  <div className="inline-flex items-center justify-center gap-2 text-sm font-semibold text-indigo-600 group-hover:text-indigo-700 transition-colors">
+                  <div className="inline-flex items-center justify-center gap-2 text-sm font-semibold text-indigo-600 transition-colors group-hover:text-indigo-700">
                     <span>Ver detalles</span>
-                    <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+                    <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                   </div>
                 </div>
               </a>
