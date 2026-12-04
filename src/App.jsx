@@ -34,6 +34,7 @@ import React, { Suspense } from "react";
 const FaqPage = React.lazy(() => import("./features/help/pages/FaqPage"));
 import FaqPageSkeleton from "./features/help/components/FaqPageSkeleton";
 import ScrollToTop from "./components/ui/ScrollToTop";
+import DesignSystemPage from "./shared/components/dev/DesignSystemPage";
 
 function AppRoutes() {
   const location = useLocation();
@@ -44,6 +45,11 @@ function AppRoutes() {
       <AnimatePresence mode="wait" initial={false}>
         <Routes location={location} key={location.pathname}>
           <Route path="/" element={<Home />} />
+
+          {/* Escaparate del sistema de diseño: solo en desarrollo. */}
+          {import.meta.env.DEV && (
+            <Route path="/__design" element={<DesignSystemPage />} />
+          )}
           <Route path="/paquetes" element={<DestinationsPage />} />
           <Route path="/paquetes/:url" element={<PaqueteDetalle />} />
           <Route path="/mis-paquetes" element={<MyPackagesPage />} />
