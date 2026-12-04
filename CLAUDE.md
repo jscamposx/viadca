@@ -1,0 +1,234 @@
+# Viadca Frontend — Reglas del proyecto
+
+Sitio público + panel de administración de Viadca Viajes (agencia en Durango).
+Producción: https://www.viadca.app
+
+**Stack**: Vite 7 · React 19 · react-router-dom 7 (`<Routes>` declarativo) ·
+Tailwind CSS 4 (CSS-first, sin `tailwind.config.js`) · axios · framer-motion ·
+gsap · leaflet · pnpm.
+
+---
+
+## 1. Arquitectura y estructura
+
+- Arquitectura basada en features: `src/features/<dominio>`.
+- `src/shared` **no puede importar nada** desde `src/features`.
+- Cada feature expone su API pública **únicamente** por su `index.ts`.
+  Nada importa los internos de otra feature.
+- Las páginas en `features/<dominio>/pages/` **solo ensamblan** componentes y
+  layouts: sin lógica de negocio y sin peticiones HTTP.
+  (Excepción documentada: `useSEO` — ver §7.)
+
+## 2. Gestión de estado (cero abuso de useState)
+
+- **Prohibido** `useEffect` + `useState` para fetching de datos. Siempre
+  TanStack Query.
+- El estado de filtros, búsqueda, paginación y modales se sincroniza con la URL
+  (`useSearchParams`). (Excepción: diálogos de confirmación — ver §7.)
+- Todos los formularios usan React Hook Form + Zod.
+- Zustand solo para estado **global de cliente** (sesión, reserva en curso,
+  preferencias). No para caché de servidor.
+- No guardes valores derivados en `useState`: calcúlalos en el render.
+
+## 3. Componentes, clean code y naming
+
+- ~150 líneas por componente es un **olor**, no una ley: 150 avisa (`warn`),
+  400 es techo duro (`error`). Todo archivo sobre 150 lleva una línea de
+  justificación. Descompón hasta que cada pieza tenga **una sola razón para
+  cambiar**, y ahí para.
+- Naming explícito y consistente: `Dominio + Rol + Modificador`
+  (ej. `TripFilterSidebar.tsx`). Los hooks se llaman `use*`.
+- **Prohibido** dejar archivos duplicados o viejos (`*Old`, `*V2`, `*Backup`,
+  carpetas `old/`).
+
+## 4. Estilos y accesibilidad
+
+- Siempre `cn()` (`clsx` + `tailwind-merge`) para combinar clases dinámicas.
+  Nunca template literals con ternarios dentro del `className`.
+- `cva` para componentes con múltiples variantes visuales.
+- **Prohibido** `<div onClick>`. Usa `<button>`, `<Link>` o primitivas
+  accesibles (Radix).
+- Toda imagen lleva `alt` descriptivo. Jerarquía semántica: `<main>` único por
+  página, `<section>`, **un solo `<h1>` por página**.
+
+## 5. Navegación y SEO
+
+- **Nunca** `window.open` ni `target="_blank"` para navegación interna.
+- Todas las rutas salen de las constantes de `src/app/routes.ts`. Prohibido
+  escribir un literal `to="/..."` o `navigate("/...")`.
+- Cada página pública define su título, meta descripción y Open Graph
+  dinámicos (vía `useSEO`). Las páginas de admin y de auth van `noindex`.
+
+---
+
+## 6. Sistema de diseño: GNOME / Adwaita
+
+El diseño sigue el lenguaje de Adwaita (el de Zorin OS), con el azul de marca
+como acento. Una rampa de neutro, **un** acento, y color semántico solo para
+destructivo / alerta / éxito.
+
+El idioma completo —headerbar, sidebar, boxed lists— se aplica en `/admin`,
+donde encaja de forma nativa. El sitio público hereda paleta, tipografía,
+radios y planitud, pero **conserva la imagen y el video de héroe a sangre**:
+vende viajes, no es un diálogo de escritorio.
+
+### Superficies (valores de libadwaita)
+
+| Token               | Claro             | Oscuro                  |
+| ------------------- | ----------------- | ----------------------- |
+| `--color-window`    | `#fafafa`         | `#242424`               |
+| `--color-view`      | `#ffffff`         | `#1e1e1e`               |
+| `--color-headerbar` | `#ebebeb`         | `#303030`               |
+| `--color-card`      | `#ffffff`         | `rgba(255,255,255,.08)` |
+| `--color-border`    | `rgba(0,0,0,.15)` | `rgba(255,255,255,.15)` |
+
+### Acento y semánticos
+
+- `--color-accent`: **`#0b4fa3`** (azul Viadca, el `theme-color` de
+  `index.html`) en claro. En **oscuro va un tinte más claro** de la misma marca
+  (~`#5a9fe0`, afinado a ≥4.5:1 contra la superficie): `#0b4fa3` sobre
+  `#1e1e1e` es azul oscuro sobre casi-negro y el botón pierde definición. Es el
+  único punto donde la marca no se usa literal, y la razón es contraste.
+- `--color-destructive`, `--color-warning`, `--color-success`. Nada más.
+- **Retirados**: `indigo`, `purple` y la rampa `gray` completa. El neutro único
+  es `slate`.
+- **Excepción**: los hex de marcas ajenas se quedan tal cual — `#25D366`
+  (WhatsApp), `#1877F2` (Facebook), `#FF0000` (YouTube). No son paleta, son
+  logos.
+
+### Radios, elevación, tipografía
+
+- Radios: `--radius-sm: 6px` (botones, inputs) · `--radius-md: 9px` ·
+  `--radius-lg: 12px` (tarjetas, diálogos) · `--radius-full` (pills).
+- **Adwaita es plano**: borde de 1px y divisores. La elevación se reserva a
+  diálogos y popovers (`--shadow-dialog`, `--shadow-popover`). No uses
+  `shadow-lg`/`shadow-xl`/`shadow-2xl`.
+- **Inter, una sola familia** (la de Zorin). Se carga por `<link>` en
+  `index.html`. No hay serif de display: si algún día se quiere uno para el
+  héroe público, es una decisión deliberada y aparte.
+- Claro y oscuro por `prefers-color-scheme`, con `color-scheme: light dark`.
+
+---
+
+## 7. Excepciones razonadas a las reglas
+
+No son incumplimientos: son decisiones. No las "arregles" sin leer el motivo.
+
+1. **`useSEO` en las páginas.** Llamar
+   `useSEO({ title, canonical, jsonLd })` desde una página es, literalmente,
+   lógica en una página (regla 1.4). Se permite: los metadatos de una página
+   pertenecen a la página, y sacarlos produce un diseño peor.
+2. **Los diálogos de confirmación no van a la URL** (regla 2.2). Poner
+   "¿estás seguro?" en la query hace que recargar o compartir el enlace reabra
+   un diálogo destructivo. Solo se sincronizan los modales que tiene sentido
+   enlazar (lightbox, detalle de tarea).
+3. **Radix sí, shadcn no.** `shadcn init` genera componentes que asumen tokens
+   en variables CSS y un `tailwind.config.js`; aquí Tailwind 4 es CSS-first sin
+   archivo de config, y su vocabulario `bg-background`/`text-foreground` sería
+   un tercer sistema de color. Se usan tres primitivas Radix sin estilo
+   (`dialog`, `dropdown-menu`, `tooltip`) por el comportamiento: focus trap,
+   Escape y restitución de foco.
+4. **Archivos que se quedan grandes a propósito**: `HotelFinder.jsx` y
+   `DestinationImageManager.jsx` son widgets cohesivos de un solo propósito;
+   `seoUtils.js` es una librería plana de generadores puros. Partirlos es churn.
+5. **Las dos rutas acentuadas no se renombran.** `/recuperar-contraseña` y
+   `/restablecer-contraseña` están vivas y **hay correos de recuperación ya
+   enviados con esas rutas**. Se guardan como literales acentuados (React
+   Router codifica bien) y se agregan alias ASCII, porque los clientes de
+   correo codifican la `ñ` de forma inconsistente.
+6. **El dominio no se traduce.** Las claves del cable y los nombres de tipo se
+   quedan en español (`Paquete`, `Mayorista`, `Usuario`, `rol`, `contrasena`).
+7. **Zod permisivo en el borde API.** `parseResponse(schema, data)` usa
+   `safeParse`: si falla, reporta y devuelve el dato crudo casteado, para que
+   ninguna página en vivo se rompa porque el backend agregó un campo.
+   Ojo: `terser` corre con `drop_console: true`, así que **en producción no hay
+   consola**; "reportar" no puede ser `console.error`.
+8. **`useAuth()` es API pública.** Al separar caché de servidor (query de
+   perfil) de sesión de cliente (store Zustand), la forma que devuelve
+   `useAuth()` se mantiene idéntica para no tocar sus 17 consumidores en un
+   commit atómico.
+9. **No instalar Zustand más allá de la sesión.** El estado global de cliente
+   real de esta app es la sesión, la preferencia `forceMotion` de `main.jsx` y
+   un flujo de reserva que todavía no existe. Agregar stores para parecer
+   conforme recrearía la dispersión que estamos quitando.
+
+---
+
+## 8. Comandos
+
+```bash
+pnpm install        # node_modules no está versionado
+pnpm dev
+pnpm lint
+pnpm build
+pnpm build:gzip     # tamaños comprimidos, para comparar entre fases
+pnpm build:analyze
+pnpm format         # prettier + orden canónico de clases Tailwind
+```
+
+## 9. Lista fija de smoke manual
+
+Sin tests automatizados, esta lista **es** la prueba de regresión. Se re-corre
+igual en cada fase, contra un **build de producción** (`pnpm build && pnpm
+preview`), no solo en dev: `drop_console`, StrictMode y los chunks lazy solo se
+manifiestan ahí.
+
+1. `/` — héroe, carrusel, animaciones de scroll
+2. `/paquetes` — filtrar y paginar
+3. `/paquetes/<código-conocido>` — galería, mapa, clima
+4. `/contacto` — formulario
+5. `/preguntas-frecuentes` · `/terminos` · `/privacidad` · `/cookies`
+6. `/iniciar-sesion` como admin → `/perfil` → `/mis-paquetes`
+7. `/admin` · `/admin/paquetes` (filtrar, ordenar, paginar)
+8. `/admin/paquetes/nuevo` — crear
+9. `/admin/paquetes/editar/:id` — editar, **revisando el payload del PATCH en
+   la pestaña de red**
+10. `/admin/usuarios` · `/admin/mayoristas` · `/admin/papelera`
+11. `/admin/cola` — polling
+12. Una URL inventada → 404
+13. Un CTA de WhatsApp y un mapa de Leaflet
+14. Desde la fase 2: **cada ruta en claro y en oscuro**
+
+Y la única comprobación del prerenderer de OG:
+
+```bash
+curl -A facebookexternalhit https://www.viadca.app/paquetes/<codigo> | grep "og:"
+```
+
+---
+
+## 10. Estado actual
+
+**Fase 1 completada** (limpieza, bugs de producción, reglas escritas).
+
+Deuda conocida, con dueño asignado por fase:
+
+- **`pnpm lint` falla con 139 errores y 27 warnings, y es preexistente**
+  (en `main` eran 155 y 28; el código muerto cargaba 16). Son casi todos
+  `no-unused-vars`, parámetros de `catch` sin usar y `no-prototype-builtins`.
+  No es una regresión: **la puerta de cada fase es "sin errores nuevos", no
+  "cero errores"**. La migración a TypeScript (fase 7) los saca a flote de
+  todos modos.
+- **`server-og.js` no puede ejecutarse**: importa `express` y `node-fetch`, y
+  **ninguno de los dos está declarado como dependencia**; tampoco hay script
+  `start`. Es código muerto, no un camino de servido vivo, aunque
+  `README_SEO.md` lo documenta como activo. Decidir: cablearlo (declarar las
+  deps + script `start`) o borrarlo. Mientras no se decida, las vistas previas
+  en WhatsApp las sirven solo las etiquetas OG estáticas de `index.html`.
+- **`nginx.conf` es una plantilla, no está desplegada**: su `server_name` lleva
+  el esquema `https://` (sintaxis inválida en nginx), los certificados están
+  comentados y el `root` apunta a un nombre de proyecto viejo.
+- **Teléfono real pendiente** en el JSON-LD de `LocalBusiness` de `index.html`.
+  Se quitó el placeholder `+52-618-XXX-XXXX`. Candidato derivado del fallback
+  de `useContactInfo` (`whatsapp: "5216181098565"`): **+52 618 109 8565** —
+  confirmar antes de ponerlo, y ojo que el `telefono` de ese mismo fallback es
+  `999 242 3321`, con lada de Mérida, no de Durango.
+- **`pnpm` local es 12.23.0** e ignora `pnpm.onlyBuiltDependencies` de
+  `package.json` (avisa `Ignored build scripts` para `@swc/core`,
+  `@tailwindcss/oxide`, `esbuild`). El build funciona con los binarios
+  precompilados. El campo se deja porque es el correcto para pnpm 10.x, que es
+  lo que usaría un CI.
+- **Duplicados en `styles/animations.css`**: `.animate-fade-in` y
+  `.hover-lift:hover` están definidos dos veces. Es intencional — preserva la
+  cascada que tenían `index.css` y `App.css` por separado. Se resuelve en la
+  fase 4, cuando esa capa pasa a tokens.
