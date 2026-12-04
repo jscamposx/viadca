@@ -218,11 +218,18 @@ Deuda conocida, con dueño asignado por fase:
 - **`nginx.conf` es una plantilla, no está desplegada**: su `server_name` lleva
   el esquema `https://` (sintaxis inválida en nginx), los certificados están
   comentados y el `root` apunta a un nombre de proyecto viejo.
-- **Teléfono real pendiente** en el JSON-LD de `LocalBusiness` de `index.html`.
-  Se quitó el placeholder `+52-618-XXX-XXXX`. Candidato derivado del fallback
-  de `useContactInfo` (`whatsapp: "5216181098565"`): **+52 618 109 8565** —
-  confirmar antes de ponerlo, y ojo que el `telefono` de ese mismo fallback es
-  `999 242 3321`, con lada de Mérida, no de Durango.
+- **Teléfono: el real es `+52 618 453 7278`**, confirmado contra la API en
+  vivo (`GET https://api.viadca.app/contacto` devuelve
+  `telefono: "+5216184537278"`). Falta ponerlo en el JSON-LD de
+  `LocalBusiness` de `index.html`, de donde se quitó el placeholder.
+  Ojo: el candidato que se había inferido del fallback (`618 109 8565`) era
+  **incorrecto**.
+- **Los fallbacks de `useContactInfo.js` están obsoletos y son otro número.**
+  Codifican `telefono: "999 242 3321"` (lada 999, Mérida) y
+  `whatsapp: "5216181098565"`, ninguno de los dos coincide con la API. Si la
+  API se cae en producción, el sitio enseña un teléfono que no es del
+  negocio. En desarrollo pasa siempre, porque sin `VITE_API_URL` la base
+  resuelve a `http://localhost:3000` y no hay backend local.
 - **Aprobación de scripts de build de pnpm**: se declara en los dos sitios a
   propósito. `pnpm` 12 (el local) lee `allowBuilds` de `pnpm-workspace.yaml`;
   `pnpm` 10 (lo que usaría un CI) lee `pnpm.onlyBuiltDependencies` de
