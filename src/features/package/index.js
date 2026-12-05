@@ -1,0 +1,12 @@
+/**
+ * API pública de la feature `package` (regla 1.3).
+ *
+ * Detalle de paquete y sus hooks de datos.
+ * Nada fuera de esta feature debe importar sus internos: si hace falta
+ * algo de aquí, se exporta en este archivo.
+ */
+
+export { default as PackageViewPage } from "./pages/PackageViewPage";
+export { usePackage } from "./hooks/usePackage";
+export { useAllPackages } from "./hooks/useAllPackages";
+export { usePaginatedPackages } from "./hooks/usePaginatedPackages";

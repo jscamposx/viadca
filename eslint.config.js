@@ -1,5 +1,6 @@
 import js from "@eslint/js";
 import globals from "globals";
+import boundaries from "eslint-plugin-boundaries";
 import jsxA11y from "eslint-plugin-jsx-a11y";
 import react from "eslint-plugin-react";
 import reactHooks from "eslint-plugin-react-hooks";
@@ -26,7 +27,21 @@ export default defineConfig([
         sourceType: "module",
       },
     },
-    plugins: { react, "jsx-a11y": jsxA11y },
+    plugins: { react, "jsx-a11y": jsxA11y, boundaries },
+    settings: {
+      "boundaries/elements": [
+        { type: "app", pattern: "src/app/**" },
+        { type: "shared", pattern: "src/shared/**" },
+        { type: "feature", pattern: "src/features/*/**", capture: ["nombre"] },
+      ],
+      "boundaries/include": ["src/**"],
+      // Sin esto boundaries no sabe a que apunta "@/..." y, al no poder
+      // clasificar el destino, no reporta nada: la regla pareceria estar
+      // activa y no estaria mirando.
+      "import/resolver": {
+        typescript: { alwaysTryTypes: true, project: "./tsconfig.json" },
+      },
+    },
     rules: {
       // Sin esta regla, ESLint no sabe que <Foo /> usa la variable Foo, y
       // marca como no usado cualquier componente que solo aparezca en JSX.
@@ -34,10 +49,49 @@ export default defineConfig([
       // mayúscula, pero no los props desestructurados.
       "react/jsx-uses-vars": "error",
 
-      // Accesibilidad. El nivel refleja lo que ya esta limpio: lo que no
-      // tiene violaciones entra como error para que no vuelva a entrar
-      // ninguna; lo que todavia tiene deuda entra como warning y sube
-      // cuando se cierre.
+      // Reglas 1.2 y 1.3, en sintaxis de boundaries v7. Entran en error
+      // porque ya se cumplen: shared no importa de features y ninguna
+      // feature entra en los internos de otra. Lo que hacen es impedir que
+      // vuelvan a romperse.
+      "boundaries/dependencies": [
+        "error",
+        {
+          default: "disallow",
+          policies: [
+            {
+              from: [{ element: { type: "app" } }],
+              allow: [
+                { to: { element: { type: "app" } } },
+                { to: { element: { type: "shared" } } },
+                { to: { element: { type: "feature" } } },
+              ],
+            },
+            {
+              from: [{ element: { type: "shared" } }],
+              allow: [{ to: { element: { type: "shared" } } }],
+            },
+            {
+              from: [{ element: { type: "feature" } }],
+              allow: [
+                { to: { element: { type: "app" } } },
+                { to: { element: { type: "shared" } } },
+                // Otra feature: permitido. Que sea a traves de su index y
+                // no de sus internos (regla 1.3) no esta automatizado; ver
+                // la nota de abajo.
+                { to: { element: { type: "feature" } } },
+              ],
+            },
+          ],
+        },
+      ],
+      /* La regla 1.3 ("de fuera, solo el index") NO esta automatizada.
+         boundaries/entry-point esta deprecada en la v7 y rechaza incluso el
+         import legitimo a traves del index; el selector `path` de
+         dependencies tampoco casa con el index resuelto. Hoy se cumple
+         —cero imports profundos entre features— pero lo sostiene la
+         revision, no el linter. Pendiente de revisar al actualizar el
+         plugin. */
+
       "jsx-a11y/alt-text": [
         "error",
         { elements: ["img"], img: ["OptimizedImage"] },

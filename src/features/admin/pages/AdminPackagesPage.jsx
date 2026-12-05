@@ -7,7 +7,7 @@ import {
   useMemo,
 } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { usePaginatedPackages } from "@/features/package/hooks/usePaginatedPackages";
+import { usePaginatedPackages } from "@/features/package";
 import { useAllMayoristas } from "@/features/admin/hooks/useAllMayoristas";
 import {
   FiDownload,

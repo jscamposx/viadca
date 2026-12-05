@@ -17,7 +17,7 @@ import { useContactInfo } from "@/shared/hooks/useContactInfo";
 import PageTransition from "@/shared/components/ui/PageTransition";
 import LightboxModal from "@/shared/components/ui/LightboxModal";
 import { AnimatedSection } from "@/shared/hooks/useScrollAnimations";
-import Footer from "@/shared/components/layout/Footer";
+import Footer from "@/app/layout/Footer";
 import TrustBar from "@/shared/components/ui/TrustBar";
 import ExpandableContent from "@/shared/components/ui/ExpandableContent.jsx";
 import {

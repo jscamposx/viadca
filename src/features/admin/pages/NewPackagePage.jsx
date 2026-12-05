@@ -15,7 +15,7 @@ import {
   FiCheck,
   FiChevronRight,
 } from "react-icons/fi";
-import { usePackage } from "@/features/package/hooks/usePackage";
+import { usePackage } from "@/features/package";
 import { usePackageForm } from "@/features/admin/hooks/usePackageForm";
 import BasicInfoForm from "@/features/admin/components/BasicInfoForm";
 import PricingForm from "@/features/admin/components/PricingForm";
@@ -25,8 +25,8 @@ import HotelFinder from "@/features/admin/components/HotelFinder.jsx";
 import MayoristasForm from "@/features/admin/components/MayoristasForm";
 import ConfigurationForm from "@/features/admin/components/ConfigurationForm";
 import UsuariosVisibilidadForm from "@/features/admin/components/UsuariosVisibilidadForm";
-import Loading from "@/features/package/components/Loading";
-import Error from "@/features/package/components/Error";
+import Loading from "@/shared/components/ui/Loading";
+import ErrorState from "@/shared/components/ui/ErrorState";
 import PatchPreview from "@/features/admin/components/PatchPreview";
 import { setOperation } from "@/features/admin/utils/operationBus";
 import { ROUTES } from "@/app/routes";
@@ -206,7 +206,7 @@ const NuevoPaquete = () => {
   }, [activeSection]);
 
   if (id && loading) return <Loading />;
-  if (id && error) return <Error message={error} />;
+  if (id && error) return <ErrorState message={error} />;
 
   const currentSection = sections.find((s) => s.id === activeSection);
   const progress = ((getCurrentSectionIndex() + 1) / sections.length) * 100;

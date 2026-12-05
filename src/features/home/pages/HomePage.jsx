@@ -1,6 +1,6 @@
 import React from "react";
 import { useLocation } from "react-router-dom";
-import UnifiedNav from "@/shared/components/layout/UnifiedNav";
+import UnifiedNav from "@/app/layout/UnifiedNav";
 import PageTransition from "@/shared/components/ui/PageTransition";
 import { useContactInfo } from "@/shared/hooks/useContactInfo";
 import { useSEO } from "@/shared/hooks/useSEO";
@@ -12,7 +12,7 @@ import Reviews from "@/features/home/components/Reviews";
 import GetStartedSection from "@/features/home/components/GetStartedSection";
 import LegalFoot from "@/features/home/components/LegalFoot";
 import Logos from "@/features/home/components/Logos";
-import Footer from "@/shared/components/layout/Footer";
+import Footer from "@/app/layout/Footer";
 
 const Home = () => {
   const { contactInfo, loading: contactLoading } = useContactInfo();

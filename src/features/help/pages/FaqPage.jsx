@@ -5,9 +5,9 @@ import {
 } from "@/shared/hooks/useScrollAnimations";
 import FaqSchema from "@/features/help/components/FaqSchema";
 import { useSEO } from "@/shared/hooks/useSEO";
-import Footer from "@/shared/components/layout/Footer";
+import Footer from "@/app/layout/Footer";
 import { useContactInfo } from "@/shared/hooks/useContactInfo";
-import UnifiedNav from "@/shared/components/layout/UnifiedNav";
+import UnifiedNav from "@/app/layout/UnifiedNav";
 import { useContactActions } from "@/shared/hooks/useContactActions";
 
 // Estructuramos las FAQs en categorías con preguntas y respuestas.

@@ -1,4 +1,4 @@
-const Error = ({ message }) => (
+const ErrorState = ({ message }) => (
   <div className="rounded-card border border-destructive/25 bg-card p-6 text-center">
     <div className="mb-3 inline-flex h-12 w-12 items-center justify-center rounded-full bg-destructive/10">
       <span className="text-xl text-destructive">❌</span>
@@ -8,4 +8,4 @@ const Error = ({ message }) => (
   </div>
 );
 
-export default Error;
+export default ErrorState;

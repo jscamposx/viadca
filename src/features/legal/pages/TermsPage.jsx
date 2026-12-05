@@ -1,8 +1,8 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import PageTransition from "@/shared/components/ui/PageTransition";
-import UnifiedNav from "@/shared/components/layout/UnifiedNav";
-import Footer from "@/shared/components/layout/Footer";
+import UnifiedNav from "@/app/layout/UnifiedNav";
+import Footer from "@/app/layout/Footer";
 import { useContactActions } from "@/shared/hooks/useContactActions";
 import { useContactInfo } from "@/shared/hooks/useContactInfo";
 import {

@@ -14,8 +14,8 @@ import FiltersPanel from "@/features/destinations/components/FiltersPanel";
 import CategoryTabs from "@/features/destinations/components/CategoryTabs";
 import { FiClock, FiMapPin, FiArrowRight } from "react-icons/fi";
 // import AlphaIndex from '@/features/destinations/components/AlphaIndex'; // Eliminado: ya no agrupamos por letra
-import UnifiedNav from "@/shared/components/layout/UnifiedNav";
-import Footer from "@/shared/components/layout/Footer";
+import UnifiedNav from "@/app/layout/UnifiedNav";
+import Footer from "@/app/layout/Footer";
 import { useContactInfo } from "@/shared/hooks/useContactInfo";
 import { useAuth } from "@/app/AuthContext";
 import { ROUTES } from "@/app/routes";

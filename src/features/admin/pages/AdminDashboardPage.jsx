@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { useAllPackages } from "@/features/package/hooks/useAllPackages";
+import { useAllPackages } from "@/features/package";
 import { useMayoristas } from "@/features/admin/hooks/useMayoristas";
 import { useEffect, useState, useMemo, useRef } from "react";
 import api from "@/shared/api";
