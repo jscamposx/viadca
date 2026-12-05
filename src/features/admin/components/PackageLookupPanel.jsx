@@ -76,8 +76,8 @@ export default function PackageLookupPanel() {
     setIsFetching(true);
     setError(null);
     try {
-      const resp = await getPaqueteByUrl(trimmed);
-      let raw = resp?.data ?? resp;
+      // getPaqueteByUrl ya devuelve el paquete, no la respuesta de axios.
+      let raw = await getPaqueteByUrl(trimmed);
       if (
         raw &&
         typeof raw === "object" &&

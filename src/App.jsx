@@ -3,6 +3,7 @@ import { Routes, Route, useLocation } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
 
 import { AuthProvider } from "@/app/AuthContext";
+import QueryProvider from "@/app/providers/QueryProvider";
 import ProtectedRoute from "@/app/ProtectedRoute";
 import ScrollToTop from "@/shared/components/ui/ScrollToTop";
 import { ASCII_ALIASES, ROUTES, adminChildPath } from "./app/routes";
@@ -209,9 +210,11 @@ function AppRoutes() {
 
 function App() {
   return (
-    <AuthProvider>
-      <AppRoutes />
-    </AuthProvider>
+    <QueryProvider>
+      <AuthProvider>
+        <AppRoutes />
+      </AuthProvider>
+    </QueryProvider>
   );
 }
 

@@ -1,65 +1,35 @@
-import { useState, useEffect, useRef } from "react";
+import { useQuery } from "@tanstack/react-query";
 import contactService from "@/shared/api/contactService";
+import { parseResponse } from "@/shared/api/parseResponse";
+import {
+  CONTACTO_POR_DEFECTO,
+  ContactoSchema,
+} from "@/shared/api/schemas/contacto";
+import { queryKeys } from "@/shared/api/queryKeys";
 
+/**
+ * Datos de contacto. Los usa el nav, el footer y media app.
+ *
+ * Antes este hook llevaba su propia guarda de StrictMode (`didInitRef`) y
+ * su propio dedupe de peticiones en vuelo (`inFlightRef`). Las dos cosas
+ * las hace Query de serie.
+ */
 export const useContactInfo = () => {
-  const [contactInfo, setContactInfo] = useState({
-    telefono: "999 242 3321",
-    email: "viadca@zafirotours.mx",
-    whatsapp: "5216181098565",
-    direccion: "Mascareñas #803, Durango Dgo, México. 34000, Durango, Mexico",
-    horario: "L-V 9:00-18:00",
-    facebook: "https://www.facebook.com/viajes.viadca/",
-    instagram: "https://www.instagram.com/viajesviadca",
-    tiktok: "https://www.tiktok.com/@viajes.viadca.age",
-    youtube: "https://youtube.com/@viadca",
+  const { data, isPending, error } = useQuery({
+    queryKey: queryKeys.contacto,
+    queryFn: async () =>
+      parseResponse(
+        "contacto",
+        ContactoSchema,
+        await contactService.getContacto(),
+      ),
+    // Cambia poco y lo pide casi cada página: no tiene sentido refrescarlo.
+    staleTime: 10 * 60_000,
   });
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(null);
 
-  const didInitRef = useRef(false);
-  const inFlightRef = useRef(null);
-
-  useEffect(() => {
-    if (didInitRef.current) return;
-    didInitRef.current = true;
-
-    const fetchContactInfo = async () => {
-      try {
-        setLoading(true);
-        setError(null);
-
-        if (!inFlightRef.current) {
-          inFlightRef.current = contactService.getContacto().finally(() => {
-            inFlightRef.current = null;
-          });
-        }
-        const data = await inFlightRef.current;
-
-        const processedData = {
-          telefono: data.telefono || "999 242 3321",
-          email: data.email || "viadca@zafirotours.mx",
-          whatsapp: data.whatsapp || "5216181098565",
-          direccion:
-            data.direccion ||
-            "Mascareñas #803, Durango Dgo, México. 34000, Durango, Mexico",
-          horario: data.horario || "L-V 9:00-18:00",
-          facebook: data.facebook || "https://www.facebook.com/viajes.viadca/",
-          instagram: data.instagram || "https://www.instagram.com/viajesviadca",
-          tiktok: data.tiktok || "https://www.tiktok.com/@viajes.viadca.age",
-          youtube: data.youtube || "https://youtube.com/@viadca",
-        };
-
-        setContactInfo(processedData);
-      } catch (err) {
-        console.error("Error al cargar información de contacto:", err);
-        setError(err);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchContactInfo();
-  }, []);
-
-  return { contactInfo, loading, error };
+  return {
+    contactInfo: data ?? CONTACTO_POR_DEFECTO,
+    loading: isPending,
+    error,
+  };
 };

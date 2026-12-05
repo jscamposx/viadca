@@ -76,20 +76,19 @@ export const getAllPaquetes = () => {
   return apiClient.get("/admin/paquetes");
 };
 
-export const getPaqueteById = (id) => {
-  return apiClient.get(`/admin/paquetes/${id}`);
+/** Devuelve el paquete ya desempaquetado, no la respuesta de axios. */
+export const getPaqueteById = async (id) => {
+  const res = await apiClient.get(`/admin/paquetes/${id}`);
+  return res.data;
 };
 
+/** Devuelve el paquete ya desempaquetado, no la respuesta de axios. */
 export const getPaqueteByUrl = async (codigoUrl) => {
   const res = await apiClient.get(`/paquetes/${codigoUrl}`);
-  if (isTestEnv()) {
-    const paquete = res?.data;
-    if (paquete && paquete.activo === false) {
-      // Simulamos 404 lógico para ocultar en test; los componentes pueden manejar null
-      return { ...res, data: null, ocultoPorTest: true };
-    }
-  }
-  return res;
+  const paquete = res?.data;
+  // En entorno de pruebas los inactivos se ocultan como si no existieran.
+  if (isTestEnv() && paquete?.activo === false) return null;
+  return paquete;
 };
 
 export const createPaquete = (paqueteData) => {
