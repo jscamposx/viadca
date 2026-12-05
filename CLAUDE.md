@@ -199,8 +199,8 @@ curl -A facebookexternalhit https://www.viadca.app/paquetes/<codigo> | grep "og:
 
 ## 10. Estado actual
 
-**Fases 1 a 6 completadas.** Siguiente: fase 7, cimientos técnicos
-(TypeScript, `src/shared`, barrels y guardarraíles de ESLint).
+**Fases 1 a 7 completadas.** Siguiente: fase 8, datos (TanStack Query y
+esquemas Zod).
 
 Deuda conocida, con dueño asignado por fase:
 
@@ -259,6 +259,46 @@ Deuda conocida, con dueño asignado por fase:
   `.hover-lift:hover` están definidos dos veces. Es intencional — preserva la
   cascada que tenían `index.css` y `App.css` por separado. Se resuelve en la
   fase 4, cuando esa capa pasa a tokens.
+
+### Estructura y fronteras
+
+`src` es `app` / `features` / `shared` / `styles`. Los imports usan el alias
+`@/`, no cadenas de `../../../`.
+
+- **`app`** puede depender de todo: es la composición (rutas, providers,
+  chrome). Ahí viven `AuthContext`, `ProtectedRoute`, `routes.js`, el nav y
+  el footer. Un componente que conoce rutas o sesión es chrome, no una
+  primitiva compartida.
+- **`shared`** solo depende de sí mismo. Lo impone
+  `boundaries/dependencies` en **error**.
+- **`features`** dependen de `app`, `shared` y otras features.
+
+**La regla 1.3 ("de fuera, solo el index") no está automatizada.**
+`boundaries/entry-point` está deprecada en la v7 y rechaza hasta el import
+legítimo por el index. Hoy se cumple —cero imports profundos entre
+features— pero lo sostiene la revisión. Revisar al actualizar el plugin.
+
+Ojo: `boundaries` necesita el resolver de alias (`import/resolver` →
+`typescript`) para clasificar un `@/...`. Sin él **no reporta nada** y
+parece estar funcionando.
+
+### TypeScript
+
+`tsconfig.json` con `allowJs: true` y `checkJs: false`: los `.js` conviven
+sin comprobarse hasta que les toca reescribirse. La fase 9 quita `allowJs`.
+TypeScript 7 retiró `baseUrl`, así que `paths` se resuelve relativo al
+tsconfig.
+
+### Pruebas
+
+Alcance deliberadamente estrecho: las superficies puras donde un fallo es
+silencioso. Hoy, los conflictos de `cn()` y el invariante sitemap ⊆
+`ROUTES`. `pnpm verify` encadena lint, typecheck, test y build.
+
+`cn()` usa `extendTailwindMerge` con nuestras escalas propias de radio y
+sombra. Sin declararlas, `cn("rounded-card", "rounded-full")` devuelve las
+dos clases: twMerge no las ve en conflicto. **Si añades un token de una
+escala nueva, decláraselo ahí.**
 
 ### SEO: cómo está montado
 
