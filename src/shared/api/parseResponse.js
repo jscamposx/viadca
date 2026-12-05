@@ -25,3 +25,21 @@ export function parseResponse(nombre, schema, data) {
   reportarDesviacion(nombre, r.error);
   return data;
 }
+
+/**
+ * Saca el array de una respuesta, sea cual sea su envoltorio.
+ *
+ * La API devuelve a veces `[...]`, a veces `{ data: [...] }` y a veces
+ * `{ data: { data: [...] } }`. Cada hook se defendia por su cuenta con su
+ * propia escalera de ifs; aqui esta una vez.
+ */
+export function desempaquetarLista(respuesta) {
+  const candidatos = [
+    respuesta,
+    respuesta?.data,
+    respuesta?.data?.data,
+    respuesta?.items,
+    respuesta?.data?.items,
+  ];
+  return candidatos.find(Array.isArray) ?? [];
+}
