@@ -1,40 +1,16 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { FiUsers, FiSearch, FiX, FiCheck, FiAlertCircle } from "react-icons/fi";
-import api from "@/shared/api";
+import { useNonAdminUsers } from "@/features/admin/hooks/useNonAdminUsers";
 
 const UsuariosAutorizadosSelector = ({
   usuariosAutorizadosIds = [],
   onUsuariosChange,
   esPublico = true,
 }) => {
-  const [usuarios, setUsuarios] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const { usuarios, loading, error } = useNonAdminUsers({
+    enabled: !esPublico,
+  });
   const [searchTerm, setSearchTerm] = useState("");
-
-  useEffect(() => {
-    async function fetchUsuarios() {
-      try {
-        setLoading(true);
-        setError(null);
-        const response = await api.users.getAllUsers({ page: 1, limit: 1000 });
-        // Filtrar solo usuarios no-admin para la lista
-        const usuariosNoAdmin = (
-          response?.usuarios ||
-          response?.data ||
-          []
-        ).filter((u) => u.rol !== "admin");
-        setUsuarios(usuariosNoAdmin);
-      } catch (err) {
-        console.error("Error cargando usuarios:", err);
-        setError("No se pudieron cargar los usuarios");
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    fetchUsuarios();
-  }, []);
 
   const handleToggleUsuario = (usuarioId) => {
     const isSelected = usuariosAutorizadosIds.includes(usuarioId);

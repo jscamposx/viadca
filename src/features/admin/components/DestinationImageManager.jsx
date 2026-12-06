@@ -11,7 +11,7 @@ import {
   FiInfo,
   FiPlus,
 } from "react-icons/fi";
-import axios from "axios";
+import api from "@/shared/api";
 import { cloudinaryService } from "@/shared/services/cloudinaryService";
 import { safeCreateGeocoder } from "@/shared/utils/mapsUtils";
 import CloudinaryImageUploader from "@/shared/components/ui/CloudinaryImageUploader";
@@ -476,31 +476,10 @@ const DestinationImageManager = ({
             : [`${components?.city || destinationName} lugares turísticos`];
 
         // 4) Ejecutar solo 1-2 llamadas a Pexels con 15 imágenes por request
-        const axiosCalls = allQueries.map((query) =>
-          axios.get(`https://api.pexels.com/v1/search`, {
-            headers: { Authorization: PEXELS_API_KEY },
-            params: {
-              query,
-              per_page: 15, // Aumentado de 6 a 15 para obtener suficientes imágenes en pocas requests
-              orientation: "landscape",
-              locale: "es-ES",
-            },
-          }),
-        );
-
-        console.log(
-          `🔍 Haciendo ${axiosCalls.length} request${axiosCalls.length !== 1 ? "s" : ""} a Pexels API:`,
+        const allPhotos = await api.pexels.searchPexelsPhotos(
           allQueries,
+          PEXELS_API_KEY,
         );
-
-        const responses = await Promise.allSettled(axiosCalls);
-
-        const allPhotos = [];
-        responses.forEach((res) => {
-          if (res.status === "fulfilled" && res.value?.data?.photos) {
-            allPhotos.push(...res.value.data.photos);
-          }
-        });
 
         const uniquePhotos = allPhotos.filter(
           (photo, index, self) =>

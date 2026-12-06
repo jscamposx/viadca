@@ -1,56 +1,16 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useRef } from "react";
 import { Star, Quote } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { useTestimonials } from "@/features/home/hooks/useTestimonials";
 
 gsap.registerPlugin(ScrollTrigger);
-
-const FALLBACK_REVIEWS = [
-  {
-    id: "fallback-1",
-    name: "Viadca",
-    role: "Agencia de viajes",
-    quote:
-      "Planeamos tus viajes con atención personalizada, desde vuelos y hospedaje hasta traslados y seguros.",
-    score: 5,
-  },
-];
 
 const Reviews = () => {
   const containerRef = useRef(null);
   const trackRef = useRef(null);
-  const [reviews, setReviews] = useState(FALLBACK_REVIEWS);
-
-  useEffect(() => {
-    let active = true;
-    (async () => {
-      try {
-        const res = await fetch("/data/testimonials.json");
-        if (!res.ok) throw new Error("No se pudieron cargar testimonios");
-        const data = await res.json();
-        const normalized = Array.isArray(data)
-          ? data.map((item, idx) => ({
-              id: item.name || `rev-${idx}`,
-              name: item.name || "Cliente",
-              role: item.location || "",
-              quote: item.quote || "",
-              score: 5,
-              avatar: item.avatar,
-            }))
-          : [];
-        if (active && normalized.length) {
-          setReviews(normalized);
-        }
-      } catch (err) {
-        console.error("Testimonios: fallback por error", err);
-        if (active) setReviews(FALLBACK_REVIEWS);
-      }
-    })();
-    return () => {
-      active = false;
-    };
-  }, []);
+  const reviews = useTestimonials();
 
   useGSAP(
     () => {

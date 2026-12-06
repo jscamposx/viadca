@@ -2,8 +2,6 @@ import apiClient from "./axiosConfig";
 import { buildPaginatedParams } from "./params";
 
 // Helper: detectar entorno de pruebas (test e2e / staging) para ocultar paquetes inactivos
-// Criterios: VITE_APP_ENV === 'test' || import.meta.env.MODE === 'test'
-// Se centraliza aquí para evitar duplicación en componentes.
 const isTestEnv = () => {
   try {
     const env = import.meta?.env || {};
@@ -12,30 +10,24 @@ const isTestEnv = () => {
       env.MODE === "test" ||
       env.NODE_ENV === "test"
     );
-  } catch (e) {
+  } catch {
     return false;
   }
 };
 
 export const getPaquetes = (page = 1, limit = 6, search, filters = {}) => {
-  // Construir params base
   const params = buildPaginatedParams({ page, limit, search });
 
-  // Detectar si hay filtros activos (excluyendo valores vacíos/null/undefined)
-  const hasActiveFilters = Object.entries(filters).some(
-    ([key, value]) => value !== undefined && value !== null && value !== "",
+  const hasActiveFilters = Object.values(filters).some(
+    (value) => value !== undefined && value !== null && value !== "",
   );
 
-  // Si hay filtros activos, activar noPagination para buscar en todos los paquetes
   if (hasActiveFilters) {
     params.noPagination = "true";
-    console.log("🔍 Filtros activos detectados, activando noPagination=true");
   }
 
-  // Agregar filtros, convirtiendo booleanos a strings si es necesario
   Object.entries(filters).forEach(([key, value]) => {
     if (value !== undefined && value !== null && value !== "") {
-      // Convertir booleanos a strings para compatibilidad con query params
       params[key] = typeof value === "boolean" ? String(value) : value;
     }
   });
@@ -43,14 +35,14 @@ export const getPaquetes = (page = 1, limit = 6, search, filters = {}) => {
   return apiClient.get("/admin/paquetes", { params });
 };
 
-// Nuevo endpoint público para listado de paquetes (fuera de /admin)
-// Devuelve solo paquetes públicos (esPublico = true)
+/**
+ * Listado público paginado (por ejemplo, para el carrusel del inicio).
+ */
 export const getPaquetesPublic = async (page = 1, limit = 12, search) => {
   const res = await apiClient.get("/paquetes/listado", {
     params: buildPaginatedParams({ page, limit, search }),
   });
   if (!isTestEnv()) return res;
-  // En entorno test filtramos los inactivos (activo === false)
   if (Array.isArray(res?.data?.data)) {
     const filtrados = res.data.data.filter((p) => p?.activo !== false);
     return { ...res, data: { ...res.data, data: filtrados } };
@@ -58,13 +50,29 @@ export const getPaquetesPublic = async (page = 1, limit = 12, search) => {
   return res;
 };
 
-// Endpoint para usuario autenticado: devuelve paquetes públicos + privados autorizados
+/**
+ * Listado público completo sin recortar a 12 elementos (para `/paquetes` y
+ * recomendados, que filtran y ordenan en cliente).
+ */
+export const getListadoPublico = async () => {
+  const res = await apiClient.get("/paquetes/listado");
+  if (!isTestEnv()) return res;
+  if (Array.isArray(res?.data?.data)) {
+    const filtrados = res.data.data.filter((p) => p?.activo !== false);
+    return { ...res, data: { ...res.data, data: filtrados } };
+  }
+  if (Array.isArray(res?.data)) {
+    return { ...res, data: res.data.filter((p) => p?.activo !== false) };
+  }
+  return res;
+};
+
+// Endpoint para usuario autenticado: devuelve paquetes privados autorizados
 export const getMisPaquetes = async (page = 1, limit = 12, search) => {
   const res = await apiClient.get("/paquetes/mis-paquetes", {
     params: buildPaginatedParams({ page, limit, search }),
   });
   if (!isTestEnv()) return res;
-  // En entorno test filtramos los inactivos (activo === false)
   if (Array.isArray(res?.data?.data)) {
     const filtrados = res.data.data.filter((p) => p?.activo !== false);
     return { ...res, data: { ...res.data, data: filtrados } };
@@ -86,7 +94,6 @@ export const getPaqueteById = async (id) => {
 export const getPaqueteByUrl = async (codigoUrl) => {
   const res = await apiClient.get(`/paquetes/${codigoUrl}`);
   const paquete = res?.data;
-  // En entorno de pruebas los inactivos se ocultan como si no existieran.
   if (isTestEnv() && paquete?.activo === false) return null;
   return paquete;
 };
@@ -109,19 +116,23 @@ export const exportToExcel = (id) => {
   });
 };
 
+export const exportToPdf = (id) => {
+  return apiClient.get(`/admin/paquetes/pdf/${id}`, {
+    responseType: "blob",
+  });
+};
+
 // Stats overview: { total, paquetes, activos, inactivos }
 export const getPaquetesStatsOverview = () => {
   return apiClient.get("/admin/paquetes/stats/overview");
 };
 
-// Nuevo: toggle de favorito (solo admins)
+// Toggle de favorito (solo admins)
 export const toggleFavorito = (id, favorito) => {
   return apiClient.patch(`/admin/paquetes/${id}`, { favorito: !!favorito });
 };
 
 // Hoteles custom completos para administración
-// GET /admin/paquetes/custom/hoteles
-// Devuelve [{ hotel: {...}, paquete: { id, codigoUrl, titulo, activo } }]
 export const getCustomHotelsFull = () => {
   return apiClient.get("/admin/paquetes/custom/hoteles");
 };

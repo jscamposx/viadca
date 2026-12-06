@@ -17,7 +17,7 @@ import {
   FiAlertCircle,
   FiEye,
 } from "react-icons/fi";
-import contactService from "@/shared/api/contactService";
+import { useContactAdmin } from "@/features/admin/hooks/useContactAdmin";
 
 const EMPTY = {
   telefono: "",
@@ -108,38 +108,43 @@ const fieldMeta = [
 
 const AdminConfigPage = () => {
   const navigate = useNavigate();
+  const {
+    contacto,
+    loading,
+    error: fetchError,
+    saving,
+    createOrReplace,
+    updatePartial,
+    refetch,
+  } = useContactAdmin();
   const [data, setData] = useState(EMPTY);
   const [initial, setInitial] = useState(EMPTY);
-  const [loading, setLoading] = useState(false);
-  const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState({ text: "", type: "" });
+
+  useEffect(() => {
+    if (!contacto) return;
+    const normalized = Object.fromEntries(
+      Object.entries(contacto).map(([k, v]) => [k, v ?? ""]),
+    );
+    setData({ ...EMPTY, ...normalized });
+    setInitial({ ...EMPTY, ...normalized });
+  }, [contacto]);
+
+  useEffect(() => {
+    if (fetchError) {
+      setMessage({ text: fetchError, type: "error" });
+    }
+  }, [fetchError]);
 
   const dirty = useMemo(
     () => JSON.stringify(data) !== JSON.stringify(initial),
     [data, initial],
   );
 
-  const fetchData = async (force = false) => {
-    setLoading(true);
+  const fetchData = async () => {
     setMessage({ text: "", type: "" });
-    try {
-      const res = await contactService.getContacto(force);
-      const normalized = Object.fromEntries(
-        Object.entries(res).map(([k, v]) => [k, v ?? ""]),
-      );
-      setData({ ...EMPTY, ...normalized });
-      setInitial({ ...EMPTY, ...normalized });
-    } catch (e) {
-      setMessage({ text: "No se pudo cargar el contacto", type: "error" });
-      console.error(e);
-    } finally {
-      setLoading(false);
-    }
+    await refetch();
   };
-
-  useEffect(() => {
-    fetchData(false);
-  }, []);
 
   const handleChange = (key, value) => {
     setData((prev) => ({ ...prev, [key]: value }));
@@ -156,12 +161,11 @@ const AdminConfigPage = () => {
   };
 
   const handleSave = async () => {
-    setSaving(true);
     setMessage({ text: "", type: "" });
     try {
       const hasAny = Object.values(initial).some((v) => (v ?? "") !== "");
       if (!hasAny) {
-        const res = await contactService.createOrReplaceContacto(data);
+        const res = await createOrReplace(data);
         const normalized = Object.fromEntries(
           Object.entries(res).map(([k, v]) => [k, v ?? ""]),
         );
@@ -170,7 +174,7 @@ const AdminConfigPage = () => {
         setMessage({ text: "Contacto creado exitosamente", type: "success" });
       } else {
         const partial = getDiff(data, initial);
-        const res = await contactService.updateContacto(partial);
+        const res = await updatePartial(partial);
         const normalized = Object.fromEntries(
           Object.entries(res).map(([k, v]) => [k, v ?? ""]),
         );
@@ -184,8 +188,6 @@ const AdminConfigPage = () => {
     } catch (e) {
       setMessage({ text: "Error al guardar los cambios", type: "error" });
       console.error(e);
-    } finally {
-      setSaving(false);
     }
   };
 

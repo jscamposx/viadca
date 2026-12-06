@@ -1,8 +1,8 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useMemo, useRef } from "react";
 import { ArrowLeft, ArrowRight, ArrowRightLeft } from "lucide-react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { getPaquetesPublic } from "@/shared/api/packagesService";
+import { usePublicPackages } from "@/features/package";
 
 const FALLBACK_ROUTES = [
   {
@@ -95,32 +95,11 @@ const normalizePackages = (raw = []) => {
 const Carousel = () => {
   const containerRef = useRef(null);
   const carouselRef = useRef(null);
-  const [routes, setRoutes] = useState(FALLBACK_ROUTES);
-
-  useEffect(() => {
-    let active = true;
-    (async () => {
-      try {
-        const { data } = await getPaquetesPublic(1, 12);
-        const items = Array.isArray(data?.data)
-          ? data.data
-          : Array.isArray(data?.items)
-            ? data.items
-            : Array.isArray(data)
-              ? data
-              : [];
-        if (!active) return;
-        const normalized = normalizePackages(items);
-        setRoutes(normalized.length ? normalized : FALLBACK_ROUTES);
-      } catch (err) {
-        console.error("Error cargando paquetes públicos", err);
-        if (active) setRoutes(FALLBACK_ROUTES);
-      }
-    })();
-    return () => {
-      active = false;
-    };
-  }, []);
+  const { paquetes } = usePublicPackages({ page: 1, limit: 12 });
+  const routes = useMemo(() => {
+    const normalized = normalizePackages(paquetes);
+    return normalized.length ? normalized : FALLBACK_ROUTES;
+  }, [paquetes]);
 
   useGSAP(
     () => {

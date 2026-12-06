@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import {
   FiUsers,
   FiGlobe,
@@ -10,49 +10,11 @@ import {
   FiPackage,
   FiLink,
 } from "react-icons/fi";
-import api from "@/shared/api";
+import { useNonAdminUsers } from "@/features/admin/hooks/useNonAdminUsers";
 
 const UsuariosVisibilidadForm = ({ formData, onFormChange }) => {
-  const [usuarios, setUsuarios] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const { usuarios, loading, error } = useNonAdminUsers();
   const [searchTerm, setSearchTerm] = useState("");
-
-  useEffect(() => {
-    async function fetchUsuarios() {
-      try {
-        setLoading(true);
-        setError(null);
-        const response = await api.users.getAllUsers({ page: 1, limit: 1000 });
-
-        // La respuesta tiene estructura: { data: { data: [...usuarios], pagination: {...} } }
-        // authService ya devuelve response.data, así que aquí recibimos { data: [...], pagination: {...} }
-        const usuariosList = response?.data || [];
-
-        console.log("👥 Total de usuarios recibidos:", usuariosList.length);
-
-        // Filtrar usuarios que NO sean admin
-        const usuariosNoAdmin = usuariosList.filter((u) => u.rol !== "admin");
-        console.log(
-          "✅ Usuarios disponibles (sin admin):",
-          usuariosNoAdmin.length,
-        );
-
-        setUsuarios(usuariosNoAdmin);
-      } catch (err) {
-        console.error("❌ Error cargando usuarios:", err);
-        console.error(
-          "❌ Detalles del error:",
-          err.response?.data || err.message,
-        );
-        setError("No se pudieron cargar los usuarios");
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    fetchUsuarios();
-  }, []);
 
   const handleTipoAccesoChange = (tipoAcceso) => {
     console.log(`🔄 Tipo de acceso cambió:`, tipoAcceso);

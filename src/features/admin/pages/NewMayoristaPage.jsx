@@ -1,6 +1,9 @@
 import { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { useMayoristas } from "@/features/admin/hooks/useMayoristas";
+import {
+  useMayorista,
+  useMayoristas,
+} from "@/features/admin/hooks/useMayoristas";
 // import { useNotifications } from "@/features/admin/hooks/useNotifications";
 import {
   FiSave,
@@ -18,9 +21,12 @@ const NewMayoristaPage = () => {
   const navigate = useNavigate();
   const { id } = useParams();
   const isEditing = Boolean(id);
-  const { createMayorista, updateMayorista, getMayoristaById } =
-    useMayoristas();
-  // const { notify } = useNotifications();
+  const { createMayorista, updateMayorista } = useMayoristas();
+  const {
+    mayorista: mayoristaActual,
+    loading: isLoadingData,
+    error: mayoristaError,
+  } = useMayorista(isEditing ? id : null);
 
   const [formData, setFormData] = useState({
     nombre: "",
@@ -29,7 +35,6 @@ const NewMayoristaPage = () => {
 
   const [errors, setErrors] = useState({});
   const [isLoading, setIsLoading] = useState(false);
-  const [isLoadingData, setIsLoadingData] = useState(isEditing);
 
   const tiposProducto = [
     "Circuito",
@@ -43,28 +48,19 @@ const NewMayoristaPage = () => {
   ];
 
   useEffect(() => {
-    if (isEditing && id) {
-      const loadMayorista = async () => {
-        try {
-          setIsLoadingData(true);
-          const mayorista = await getMayoristaById(id);
-          setFormData({
-            nombre: mayorista.nombre || "",
-            tipo_producto: mayorista.tipo_producto || "",
-          });
-        } catch (error) {
-          if (import.meta.env.DEV) {
-            console.error("Error al cargar mayorista:", error);
-          }
-          // Notificaciones deshabilitadas en esta página
-          navigate(ROUTES.adminWholesalers);
-        } finally {
-          setIsLoadingData(false);
-        }
-      };
-      loadMayorista();
+    if (mayoristaActual) {
+      setFormData({
+        nombre: mayoristaActual.nombre || "",
+        tipo_producto: mayoristaActual.tipo_producto || "",
+      });
     }
-  }, [isEditing, id, navigate]);
+  }, [mayoristaActual]);
+
+  useEffect(() => {
+    if (isEditing && mayoristaError) {
+      navigate(ROUTES.adminWholesalers);
+    }
+  }, [isEditing, mayoristaError, navigate]);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;

@@ -1,7 +1,7 @@
-import React, { useState, useEffect } from "react";
+import React from "react";
 import { Link } from "react-router-dom";
 import { useAuth } from "@/app/AuthContext";
-import api from "@/shared/api";
+import { useMisPaquetes } from "@/features/package";
 import UnifiedNav from "@/app/layout/UnifiedNav";
 import Footer from "@/app/layout/Footer";
 import PageTransition from "@/shared/components/ui/PageTransition";
@@ -23,44 +23,22 @@ import { usePageSeo } from "@/app/usePageSeo";
 const MyPackagesPage = () => {
   usePageSeo(ROUTES.myPackages);
   const { user, isAuthenticated } = useAuth();
-  const { contactInfo, loading: contactLoading } = useContactInfo();
-
-  const [paquetes, setPaquetes] = useState([]);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(null);
-
-  useEffect(() => {
-    // Solo cargar si está autenticado
-    if (isAuthenticated) {
-      fetchMisPaquetes();
-    } else {
-      setLoading(false);
-    }
-  }, [isAuthenticated]);
-
-  const fetchMisPaquetes = async () => {
-    try {
-      setLoading(true);
-      setError(null);
-      const response = await api.packages.getMisPaquetes();
-
-      // El backend YA devuelve solo paquetes privados, no necesitamos filtrar
-      const paquetesData = response?.data?.data || response?.data || [];
-      setPaquetes(Array.isArray(paquetesData) ? paquetesData : []);
-    } catch (err) {
-      console.error("Error cargando mis paquetes:", err);
-      setError(
-        "No se pudieron cargar los paquetes. Por favor, intenta de nuevo.",
-      );
-    } finally {
-      setLoading(false);
-    }
-  };
+  const { contactInfo } = useContactInfo();
+  const autenticado =
+    typeof isAuthenticated === "function"
+      ? isAuthenticated()
+      : Boolean(isAuthenticated);
+  const {
+    paquetes,
+    loading,
+    error,
+    refetch: fetchMisPaquetes,
+  } = useMisPaquetes({ enabled: autenticado });
 
   const isAdmin = user?.rol === "admin";
 
   // Si no está autenticado
-  if (!isAuthenticated) {
+  if (!autenticado) {
     return (
       <PageTransition>
         <div className="flex min-h-screen flex-col bg-window">

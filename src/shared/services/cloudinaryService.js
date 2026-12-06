@@ -1,4 +1,8 @@
-import apiClient from "@/shared/api/axiosConfig";
+import {
+  deleteUploadedImageFallback,
+  uploadMultipleImagesFallback,
+  uploadSingleImageFallback,
+} from "@/shared/api/uploadFallbackApi";
 
 // Nota: No exponer API_SECRET en frontend. Usamos unsigned preset.
 
@@ -139,10 +143,7 @@ class CloudinaryService {
       const formData = new FormData();
       formData.append("file", file);
       formData.append("folder", folder);
-      const response = await apiClient.post("/admin/upload/image", formData, {
-        headers: { "Content-Type": "multipart/form-data" },
-      });
-      return response.data;
+      return await uploadSingleImageFallback(formData);
     } catch (error) {
       console.error("Error subiendo imagen (fallback backend):", error);
       throw error;
@@ -168,10 +169,7 @@ class CloudinaryService {
       const formData = new FormData();
       Array.from(files).forEach((file) => formData.append("files", file));
       formData.append("folder", folder);
-      const response = await apiClient.post("/admin/upload/images", formData, {
-        headers: { "Content-Type": "multipart/form-data" },
-      });
-      return response.data;
+      return await uploadMultipleImagesFallback(formData);
     } catch (error) {
       console.error("Error subiendo múltiples imágenes (fallback):", error);
       throw error;
@@ -180,11 +178,7 @@ class CloudinaryService {
 
   async deleteImage(publicId) {
     try {
-      const encodedPublicId = encodeURIComponent(publicId);
-      const response = await apiClient.delete(
-        `/admin/upload/image/${encodedPublicId}`,
-      );
-      return response.data;
+      return await deleteUploadedImageFallback(publicId);
     } catch (error) {
       console.error("Error eliminando imagen de Cloudinary:", error);
       throw error;

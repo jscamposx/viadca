@@ -1,10 +1,9 @@
-import React, { useEffect, useState, useMemo, useRef } from "react";
+import React, { useEffect, useState, useMemo } from "react";
 import { createPortal } from "react-dom";
 import DestinationsHero from "@/features/destinations/components/DestinationsHero";
 import PackagesSearchBar from "@/features/destinations/components/PackagesSearchBar";
 import PackagesSection from "@/features/destinations/components/PackagesSection";
-// import { getPaquetesPublic         <div className="flex flex-col min-h-screen bg-gradient-to-br from-slate-50 via-white to-blue-50/30 overflow-x-hidden [contain:paint]"> from '@/shared/api/packagesService';
-import apiClient from "@/shared/api/axiosConfig";
+import { usePublicPackages } from "@/features/package";
 import OptimizedImage from "@/shared/components/ui/OptimizedImage";
 import { formatPrecio, sanitizeMoneda } from "@/shared/utils/priceUtils";
 import PageTransition from "@/shared/components/ui/PageTransition";
@@ -13,16 +12,13 @@ import { Link } from "react-router-dom";
 import FiltersPanel from "@/features/destinations/components/FiltersPanel";
 import CategoryTabs from "@/features/destinations/components/CategoryTabs";
 import { FiClock, FiMapPin, FiArrowRight } from "react-icons/fi";
-// import AlphaIndex from '@/features/destinations/components/AlphaIndex'; // Eliminado: ya no agrupamos por letra
 import UnifiedNav from "@/app/layout/UnifiedNav";
 import Footer from "@/app/layout/Footer";
 import { useContactInfo } from "@/shared/hooks/useContactInfo";
-import { useAuth } from "@/app/AuthContext";
 import { ROUTES } from "@/app/routes";
 import { usePageSeo } from "@/app/usePageSeo";
 
 const PackageCard = ({ paquete }) => {
-  usePageSeo(ROUTES.packages);
   const img =
     paquete?.primera_imagen ||
     "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80&auto=format&fit=crop";
@@ -245,15 +241,12 @@ const PackageCard = ({ paquete }) => {
 };
 
 const DestinationsPage = () => {
-  const { isAuthenticated } = useAuth();
+  usePageSeo(ROUTES.packages);
+  const { paquetes: data, loading, error } = usePublicPackages();
   const [search, setSearch] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(null);
-  const [data, setData] = useState([]);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [filters, setFilters] = useState({});
   const [activeCategory, setActiveCategory] = useState("todos");
-  const hasFetched = useRef(false); // evita doble carga StrictMode
 
   const categories = useMemo(
     () => [
@@ -265,33 +258,6 @@ const DestinationsPage = () => {
     ],
     [],
   );
-
-  const loadData = async () => {
-    try {
-      setLoading(true);
-      setError(null);
-
-      // SIEMPRE usar /paquetes/listado (solo públicos, no requiere login)
-      const { data: resp } = await apiClient.get("/paquetes/listado");
-
-      const items = Array.isArray(resp?.data)
-        ? resp.data
-        : Array.isArray(resp)
-          ? resp
-          : [];
-      setData(items);
-    } catch (e) {
-      setError(e?.response?.data?.message || "Error cargando paquetes");
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    if (hasFetched.current) return;
-    hasFetched.current = true;
-    loadData();
-  }, []); // Solo cargar una vez al montar
 
   // Filtrado base (ahora todo en cliente, incluye búsqueda local)
   const filteredData = useMemo(() => {

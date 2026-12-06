@@ -9,6 +9,7 @@ import {
 import { Link, useLocation } from "react-router-dom";
 import { usePaginatedPackages } from "@/features/package";
 import { useAllMayoristas } from "@/features/admin/hooks/useAllMayoristas";
+import { usePaquetesStats } from "@/features/admin/hooks/useAdminStats";
 import {
   FiDownload,
   FiArrowUp,
@@ -37,8 +38,6 @@ import {
 } from "react-icons/fi";
 import AdminHeaderCard from "@/features/admin/components/AdminHeaderCard";
 import api from "@/shared/api";
-import apiClient from "@/shared/api/axiosConfig";
-// import { useNotification } from "./AdminLayout";
 import { useNotifications } from "@/features/admin/hooks/useNotifications";
 import Pagination from "@/shared/components/ui/Pagination";
 import OptimizedImage from "@/shared/components/ui/OptimizedImage";
@@ -132,28 +131,7 @@ const AdminPaquetes = () => {
   }, [deferredSearchTerm, setSearch]);
 
   // Stats overview para chips y totales
-  const [stats, setStats] = useState(null);
-  const [statsLoading, setStatsLoading] = useState(true);
-
-  useEffect(() => {
-    let mounted = true;
-    const loadStats = async () => {
-      try {
-        const resp = await api.packages.getPaquetesStatsOverview();
-        const data = resp?.data ?? resp;
-        if (mounted) setStats(data);
-      } catch (e) {
-        if (import.meta.env.DEV)
-          console.error("Error cargando stats paquetes:", e);
-      } finally {
-        if (mounted) setStatsLoading(false);
-      }
-    };
-    loadStats();
-    return () => {
-      mounted = false;
-    };
-  }, []);
+  const { stats, statsLoading } = usePaquetesStats();
 
   // Nuevo: bandera de carga y valores seguros para evitar saltos de layout y LCP tardío
   const isLoading = loading;
@@ -296,12 +274,7 @@ const AdminPaquetes = () => {
 
     await notify.operation(
       async () => {
-        const response = await apiClient.get(
-          `/admin/paquetes/pdf/${packageId}`,
-          {
-            responseType: "blob",
-          },
-        );
+        const response = await api.packages.exportToPdf(packageId);
         const url = window.URL.createObjectURL(new Blob([response.data]));
         const link = document.createElement("a");
         link.href = url;

@@ -25,7 +25,6 @@ import MayoristaCard from "@/features/admin/components/MayoristaCard";
 import ConfirmDialog from "@/features/admin/components/ConfirmDialog";
 import { useNotifications } from "@/features/admin/hooks/useNotifications";
 import Pagination from "@/shared/components/ui/Pagination";
-import api from "@/shared/api";
 import {
   getOperation,
   clearOperation,

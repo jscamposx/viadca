@@ -6,7 +6,6 @@ import {
   lazy,
   Suspense,
   useDeferredValue,
-  useRef,
 } from "react";
 import { useUsers } from "@/shared/hooks/useUsers";
 import { useAuth } from "@/app/AuthContext";
@@ -67,9 +66,6 @@ const AdminUsersPage = () => {
     isInitialized, // <-- añadido
   } = useUsers();
 
-  // Evitar doble montaje/llamadas en StrictMode (dev) para la carga inicial
-  const didInitRef = useRef(false);
-
   const [searchTerm, setSearchTerm] = useState("");
   const deferredSearch = useDeferredValue(searchTerm);
   const [roleFilter, setRoleFilter] = useState("todos");
@@ -88,16 +84,6 @@ const AdminUsersPage = () => {
     user: null,
     newRole: null,
   });
-
-  useEffect(() => {
-    if (didInitRef.current) return;
-    didInitRef.current = true;
-    // Evitar doble carga de usuarios: el hook ya hace fetch inicial.
-    // Solo obtenemos stats aquí.
-    fetchStats().catch((e) => {
-      console.error("Error en carga inicial de estadísticas de usuarios:", e);
-    });
-  }, []);
 
   // Estado de carga inicial para evitar bloquear el layout (mejora LCP)
   const isInitialLoading = loading && users.length === 0;

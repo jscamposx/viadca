@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState } from "react";
 import {
   FiLoader,
   FiRefreshCw,
@@ -8,120 +8,21 @@ import {
   FiEye,
   FiThermometer,
 } from "react-icons/fi";
-import axios from "axios";
+import { useWeatherForecast } from "@/features/package/hooks/useWeatherForecast";
 
 const WeatherForecast = ({ lat, lon = "Ubicación Actual" }) => {
-  const [forecast, setForecast] = useState([]);
-  const [currentWeather, setCurrentWeather] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-  const [lastUpdate, setLastUpdate] = useState(null);
-  const [refreshing, setRefreshing] = useState(false);
-
-  const groupForecastByDay = useCallback((list) => {
-    const dailyData = {};
-
-    list.forEach((reading) => {
-      const date = new Date(reading.dt * 1000);
-      const dayKey = date.toISOString().split("T")[0];
-
-      if (!dailyData[dayKey]) {
-        dailyData[dayKey] = {
-          date: date,
-          temps: [],
-          weathers: [],
-          timestamps: [],
-          humidity: [],
-          windSpeed: [],
-          pressure: [],
-        };
-      }
-
-      dailyData[dayKey].temps.push(reading.main.temp);
-      dailyData[dayKey].weathers.push(reading.weather[0]);
-      dailyData[dayKey].timestamps.push(reading.dt);
-      dailyData[dayKey].humidity.push(reading.main.humidity);
-      dailyData[dayKey].windSpeed.push(reading.wind?.speed || 0);
-      dailyData[dayKey].pressure.push(reading.main.pressure);
-    });
-
-    return Object.values(dailyData).map((day) => {
-      const noonIndex = day.timestamps.findIndex(
-        (ts) => new Date(ts * 1000).getHours() >= 11,
-      );
-
-      return {
-        date: day.date,
-        day: day.date.toLocaleDateString("es-MX", { weekday: "short" }),
-        dayNumber: day.date.getDate(),
-        minTemp: Math.min(...day.temps),
-        maxTemp: Math.max(...day.temps),
-        avgTemp: day.temps.reduce((a, b) => a + b, 0) / day.temps.length,
-        weather:
-          noonIndex >= 0
-            ? day.weathers[noonIndex]
-            : day.weathers[Math.floor(day.weathers.length / 2)],
-        humidity: Math.round(
-          day.humidity.reduce((a, b) => a + b, 0) / day.humidity.length,
-        ),
-        windSpeed: Math.round(
-          day.windSpeed.reduce((a, b) => a + b, 0) / day.windSpeed.length,
-        ),
-        pressure: Math.round(
-          day.pressure.reduce((a, b) => a + b, 0) / day.pressure.length,
-        ),
-      };
-    });
-  }, []);
-
-  const fetchWeather = useCallback(
-    async (isRefresh = false) => {
-      if (!lat || !lon) return;
-
-      if (isRefresh) {
-        setRefreshing(true);
-      } else {
-        setLoading(true);
-      }
-      setError(null);
-
-      try {
-        const apiKey = import.meta.env.VITE_OPENWEATHER_API_KEY;
-
-        const forecastUrl = `https://api.openweathermap.org/data/2.5/forecast?lat=${lat}&lon=${lon}&appid=${apiKey}&units=metric&lang=es`;
-        const currentUrl = `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${apiKey}&units=metric&lang=es`;
-
-        const [forecastResponse, currentWeatherResponse] = await Promise.all([
-          axios.get(forecastUrl),
-          axios.get(currentUrl),
-        ]);
-
-        const processedForecast = groupForecastByDay(
-          forecastResponse.data.list,
-        );
-        setForecast(processedForecast.slice(0, 5));
-        setCurrentWeather(currentWeatherResponse.data);
-        setLastUpdate(new Date());
-      } catch (err) {
-        setError(
-          err.response?.data?.message ||
-            "Error al cargar el pronóstico. Verifica la API key y la conexión.",
-        );
-        console.error("Weather API error:", err);
-      } finally {
-        setLoading(false);
-        setRefreshing(false);
-      }
-    },
-    [lat, lon, groupForecastByDay],
-  );
-
-  useEffect(() => {
-    fetchWeather();
-  }, [fetchWeather]);
+  const {
+    forecast,
+    currentWeather,
+    loading,
+    refreshing,
+    error,
+    lastUpdate,
+    refetch,
+  } = useWeatherForecast(lat, lon);
 
   const handleRefresh = () => {
-    fetchWeather(true);
+    refetch();
   };
 
   if (error) {
@@ -137,7 +38,7 @@ const WeatherForecast = ({ lat, lon = "Ubicación Actual" }) => {
           {error}
         </p>
         <button
-          onClick={() => fetchWeather()}
+          onClick={handleRefresh}
           className="flex items-center gap-2 rounded-control bg-destructive-bg px-3 py-2 text-sm text-white transition-colors duration-200 hover:bg-destructive-bg sm:px-4 sm:text-base"
         >
           <FiRefreshCw className="h-4 w-4" />

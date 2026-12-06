@@ -2,15 +2,14 @@ import { useId, useState, useEffect, useCallback, useRef } from "react";
 import StarRating from "./StarRating";
 import { getImageUrl } from "@/shared/utils/imageUtils";
 import OptimizedImage from "@/shared/components/ui/OptimizedImage";
-import api from "@/shared/api";
+import { useCustomHotels } from "@/features/admin/hooks/useCustomHotels";
 
 const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
   const fieldId = useId();
   const places = null;
   const [allHotels, setAllHotels] = useState([]);
-  const [customHotels, setCustomHotels] = useState([]);
+  const { customHotels, loadingCustom } = useCustomHotels();
   const [loading, setLoading] = useState(false);
-  const [loadingCustom, setLoadingCustom] = useState(false);
   const [error, setError] = useState(null);
   const [currentPage, setCurrentPage] = useState(0);
   const [searchTerm, setSearchTerm] = useState("");
@@ -243,57 +242,6 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
     [places],
   );
 
-  // Cargar hoteles custom desde backend (admin)
-  const fetchCustomHotels = useCallback(async () => {
-    setLoadingCustom(true);
-    try {
-      const { data } = await api.packages.getCustomHotelsFull();
-      // Normalizar y agrupar por hotel (dedupe). Mantener lista de paquetes asociados
-      const groups = new Map();
-      (data || []).forEach((item, idx) => {
-        const h = item.hotel || item;
-        const key =
-          h.placeId ||
-          h.place_id ||
-          (h.nombre
-            ? `name:${slugifyName(h.nombre)}`
-            : h.id || `custom-${idx}`);
-        const normalizedHotel = {
-          id: h.id || `custom-${idx}`,
-          place_id: h.placeId || h.place_id || null,
-          nombre: h.nombre,
-          estrellas: h.estrellas || 0,
-          total_calificaciones: h.total_calificaciones || 0,
-          imagenes: (h.imagenes || []).map((img, i) => ({
-            orden: img.orden || i + 1,
-            tipo: img.tipo || (img.cloudinary_url ? "cloudinary" : "url"),
-            contenido: img.contenido || img.cloudinary_url || img.url,
-            cloudinary_public_id: img.cloudinary_public_id,
-            cloudinary_url: img.cloudinary_url,
-            mime_type: img.mime_type || "image/jpeg",
-            nombre: img.nombre || `hotel-${i + 1}.jpg`,
-          })),
-          isCustom: true,
-          paquetes: [],
-        };
-
-        const pkg = item.paquete || null;
-        if (!groups.has(key)) {
-          normalizedHotel.paquetes = pkg ? [pkg] : [];
-          groups.set(key, normalizedHotel);
-        } else {
-          const existing = groups.get(key);
-          if (pkg) existing.paquetes.push(pkg);
-        }
-      });
-      setCustomHotels(Array.from(groups.values()));
-    } catch (e) {
-      console.error("Error cargando hoteles custom:", e);
-    } finally {
-      setLoadingCustom(false);
-    }
-  }, []);
-
   useEffect(() => {
     if (destination?.lat && destination?.lng) {
       fetchHotels(destination.lat, destination.lng);
@@ -301,11 +249,6 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
       setAllHotels([]);
     }
   }, [destination, fetchHotels]);
-
-  // Cargar custom al montar (solo una vez)
-  useEffect(() => {
-    fetchCustomHotels();
-  }, [fetchCustomHotels]);
 
   const handleSelectHotel = async (hotel) => {
     // Verificar si el hotel ya está seleccionado usando la función utilitaria

@@ -7,8 +7,11 @@ import {
   FiLink,
 } from "react-icons/fi";
 import { useNotifications } from "@/features/admin/hooks/useNotifications";
-import { exportToExcel, getPaqueteByUrl } from "@/shared/api/packagesService";
-import apiClient from "@/shared/api/axiosConfig";
+import {
+  exportToExcel,
+  getPaqueteByUrl,
+  getPaquetes,
+} from "@/shared/api/packagesService";
 import { formatPrecio, sanitizeMoneda } from "@/shared/utils/priceUtils";
 import { getImageUrl } from "@/shared/utils/imageUtils";
 import OptimizedImage from "@/shared/components/ui/OptimizedImage";
@@ -202,9 +205,7 @@ export default function PackageLookupPanel() {
     if (!codigoUrl) return null;
     setResolvingId(true);
     try {
-      const resp = await apiClient.get("/admin/paquetes", {
-        params: { search: codigoUrl, limit: 20 },
-      });
+      const resp = await getPaquetes(1, 20, codigoUrl);
       const list = resp?.data?.data || resp?.data || [];
       if (Array.isArray(list)) {
         // buscar coincidencia exacta en cualquier forma del código

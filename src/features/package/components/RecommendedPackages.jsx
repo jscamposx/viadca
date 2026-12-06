@@ -1,6 +1,6 @@
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useMemo } from "react";
 import { Link } from "react-router-dom";
-import apiClient from "@/shared/api/axiosConfig";
+import { usePublicPackages } from "@/features/package/hooks/usePublicPackages";
 import OptimizedImage from "@/shared/components/ui/OptimizedImage.jsx";
 import { formatPrecio, sanitizeMoneda } from "@/shared/utils/priceUtils";
 import {
@@ -248,65 +248,47 @@ const MoreDestinationsCard = ({ compact = false }) => (
 );
 
 export default function RecommendedPackages({ currentCodigoUrl, currentId }) {
-  const [items, setItems] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const { paquetes: list, loading, error } = usePublicPackages();
   const [sectionRef, sectionVisible] = useSectionReveal({ threshold: 0.15 });
 
   const MAX_VISIBLE = 3;
 
-  const loadData = useCallback(async () => {
-    try {
-      setLoading(true);
-      setError(null);
-      const { data } = await apiClient.get("/paquetes/listado");
-      const list = Array.isArray(data) ? data : [];
-      const activos = list.filter((p) => p?.activo !== false);
-      // Normalización robusta para evitar recomendar el mismo paquete
-      const normalize = (v) =>
-        typeof v === "string" ? decodeURIComponent(v).trim().toLowerCase() : "";
-      const currentCode = normalize(currentCodigoUrl);
+  const items = useMemo(() => {
+    const activos = (Array.isArray(list) ? list : []).filter(
+      (p) => p?.activo !== false,
+    );
+    const normalize = (v) =>
+      typeof v === "string" ? decodeURIComponent(v).trim().toLowerCase() : "";
+    const currentCode = normalize(currentCodigoUrl);
 
-      // Filtrar el paquete actual por codigoUrl (case-insensitive) o por id
-      const prelimFiltered = activos.filter((p) => {
-        const code = normalize(p?.codigoUrl);
-        const sameCode = currentCode && code === currentCode;
-        const sameId = currentId != null && p?.id === currentId;
-        return !(sameCode || sameId);
-      });
+    const prelimFiltered = activos.filter((p) => {
+      const code = normalize(p?.codigoUrl);
+      const sameCode = currentCode && code === currentCode;
+      const sameId = currentId != null && p?.id === currentId;
+      return !(sameCode || sameId);
+    });
 
-      // Deduplicar por codigoUrl normalizado para evitar repetidos
-      const seen = new Set();
-      const filtered = prelimFiltered.filter((p) => {
-        const key = normalize(p?.codigoUrl) || String(p?.id ?? "");
-        if (seen.has(key)) return false;
-        seen.add(key);
-        return true;
-      });
-      // Normalizar y priorizar favoritos
-      const normalized = filtered.map((p, idx) => ({
+    const seen = new Set();
+    const filtered = prelimFiltered.filter((p) => {
+      const key = normalize(p?.codigoUrl) || String(p?.id ?? "");
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+
+    const entries = filtered.map((p, idx) => ({
+      item: {
         ...p,
         destinos: Array.isArray(p.destinos) ? p.destinos : [],
-        __idx: idx,
-      }));
-      normalized.sort((a, b) => {
-        if (!!b.favorito === !!a.favorito) return a.__idx - b.__idx;
-        return b.favorito ? 1 : -1;
-      });
-      setItems(normalized.map(({ __idx, ...rest }) => rest));
-    } catch (e) {
-      setError(
-        e?.response?.data?.message ||
-          "No se pudieron cargar los paquetes recomendados. Intenta más tarde.",
-      );
-    } finally {
-      setLoading(false);
-    }
-  }, [currentCodigoUrl, currentId]);
-
-  useEffect(() => {
-    loadData();
-  }, [loadData]);
+      },
+      idx,
+    }));
+    entries.sort((a, b) => {
+      if (!!b.item.favorito === !!a.item.favorito) return a.idx - b.idx;
+      return b.item.favorito ? 1 : -1;
+    });
+    return entries.map((entry) => entry.item);
+  }, [list, currentCodigoUrl, currentId]);
 
   const displayItems = useMemo(() => items.slice(0, MAX_VISIBLE), [items]);
   const hasMore = items.length > MAX_VISIBLE;

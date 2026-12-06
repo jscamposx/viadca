@@ -10,3 +10,5 @@ export { default as PackageViewPage } from "./pages/PackageViewPage";
 export { usePackage } from "./hooks/usePackage";
 export { useAllPackages } from "./hooks/useAllPackages";
 export { usePaginatedPackages } from "./hooks/usePaginatedPackages";
+export { usePublicPackages } from "./hooks/usePublicPackages";
+export { useMisPaquetes } from "./hooks/useMisPaquetes";

@@ -1,8 +1,8 @@
 import { Link } from "react-router-dom";
 import { useAllPackages } from "@/features/package";
 import { useMayoristas } from "@/features/admin/hooks/useMayoristas";
+import { useAdminDashboardStats } from "@/features/admin/hooks/useAdminStats";
 import { useEffect, useState, useMemo, useRef } from "react";
-import api from "@/shared/api";
 import {
   FiRefreshCw,
   FiPackage,
@@ -117,133 +117,11 @@ const AdminDashboard = () => {
     paquetes.length === 0 &&
     mayoristas.length === 0;
 
-  const [pkgStats, setPkgStats] = useState({
-    total: null,
-    paquetes: null,
-    activos: null,
-    inactivos: null,
+  const { pkgStats, mayStats, hasFetched } = useAdminDashboardStats({
+    paquetes,
+    mayoristas,
   });
-  const [mayStats, setMayStats] = useState({
-    total: null,
-    mayoristas: null,
-    activos: null,
-    inactivos: null,
-  });
-  const [statsLoading, setStatsLoading] = useState(true);
-  const [hasFetched, setHasFetched] = useState(false); // evita mostrar ceros antes del primer fetch real
   const [refreshingVisual, setRefreshingVisual] = useState(false);
-  const refreshTimeoutRef = useRef(null);
-
-  // Caché simple en módulo (sobrevive montajes mientras se mantenga la sesión SPA)
-  const statsCacheRef = useRef({ paquetes: null, mayoristas: null, ts: 0 });
-  const fetchedOnceRef = useRef(false); // evita doble invocación StrictMode
-  const lastLengthsRef = useRef({ paquetes: 0, mayoristas: 0 });
-
-  useEffect(() => {
-    let aborted = false;
-    const loadStats = async (visual = false) => {
-      const cache = statsCacheRef.current;
-      const sameLengths =
-        (paquetes?.length || 0) === lastLengthsRef.current.paquetes &&
-        (mayoristas?.length || 0) === lastLengthsRef.current.mayoristas;
-      const fresh = Date.now() - cache.ts < 30000; // 30s
-      if (cache.paquetes && cache.mayoristas && fresh && sameLengths) {
-        setPkgStats(cache.paquetes);
-        setMayStats(cache.mayoristas);
-        setStatsLoading(false);
-        setHasFetched(true);
-        return;
-      }
-
-      setStatsLoading(true);
-      if (visual) {
-        setRefreshingVisual(true);
-        if (refreshTimeoutRef.current) clearTimeout(refreshTimeoutRef.current);
-        refreshTimeoutRef.current = setTimeout(
-          () => setRefreshingVisual(false),
-          1800,
-        );
-      }
-
-      try {
-        const [pResp, mResp] = await Promise.allSettled([
-          api.packages?.getPaquetesStatsOverview?.(),
-          api.mayoristas?.getMayoristasStatsOverview?.(),
-        ]);
-
-        if (!aborted) {
-          let pkg, may;
-          if (pResp.status === "fulfilled") {
-            const d = pResp.value?.data ?? pResp.value;
-            pkg = {
-              total: d?.total ?? d?.paquetes ?? 0,
-              paquetes: d?.paquetes ?? d?.total ?? 0,
-              activos: d?.activos ?? 0,
-              inactivos: d?.inactivos ?? 0,
-            };
-          } else {
-            pkg = {
-              total: paquetes?.length || 0,
-              paquetes: paquetes?.length || 0,
-              activos: Array.isArray(paquetes)
-                ? paquetes.filter((p) => p.activo).length
-                : 0,
-              inactivos: 0,
-            };
-          }
-          if (mResp.status === "fulfilled") {
-            const d = mResp.value?.data ?? mResp.value;
-            may = {
-              total: d?.total ?? d?.mayoristas ?? 0,
-              mayoristas: d?.mayoristas ?? d?.total ?? 0,
-              activos: d?.activos ?? 0,
-              inactivos: d?.inactivos ?? 0,
-            };
-          } else {
-            may = {
-              total: mayoristas?.length || 0,
-              mayoristas: mayoristas?.length || 0,
-              activos: 0,
-              inactivos: 0,
-            };
-          }
-          setPkgStats(pkg);
-          setMayStats(may);
-          statsCacheRef.current = {
-            paquetes: pkg,
-            mayoristas: may,
-            ts: Date.now(),
-          };
-          lastLengthsRef.current = {
-            paquetes: paquetes.length || 0,
-            mayoristas: mayoristas.length || 0,
-          };
-          setHasFetched(true);
-        }
-      } catch (e) {
-        if (import.meta.env.DEV)
-          console.warn("Error cargando stats dashboard", e);
-      } finally {
-        // Siempre liberamos loading aunque se haya abortado la primera ejecución (caso StrictMode)
-        setStatsLoading(false);
-      }
-    };
-
-    const needFirstFetch = !fetchedOnceRef.current;
-    const cacheEmpty =
-      !statsCacheRef.current.paquetes || !statsCacheRef.current.mayoristas;
-    const lengthChanged =
-      (paquetes?.length || 0) !== lastLengthsRef.current.paquetes ||
-      (mayoristas?.length || 0) !== lastLengthsRef.current.mayoristas;
-
-    if (needFirstFetch || cacheEmpty || lengthChanged) {
-      fetchedOnceRef.current = true;
-      loadStats();
-    }
-    return () => {
-      aborted = true;
-    };
-  }, [paquetes?.length, mayoristas?.length]);
 
   const manualRefresh = () => {
     // fuerza recarga de la página (como antes) pero disparando animación local
