@@ -51,14 +51,13 @@ export const useMayoristas = (initialPage = 1, initialLimit = 6) => {
   const [limit, setLimit] = useState(initialLimit);
   const [search, setSearchState] = useState("");
 
-  const params = { page, limit, search };
   const {
     data,
     isPending,
     error,
     refetch: refetchQuery,
   } = useQuery({
-    queryKey: queryKeys.mayoristas.lista(params),
+    queryKey: queryKeys.mayoristas.lista({ page, limit, search }),
     queryFn: async () => {
       const paginado = desempaquetarPaginado(
         await api.mayoristas.getMayoristas(page, limit, search),

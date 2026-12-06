@@ -17,20 +17,20 @@ import { queryKeys } from "@/shared/api/queryKeys";
  * recomendados comparten exactamente la misma caché).
  */
 export const usePublicPackages = ({ page, limit, search } = {}) => {
-  const tienePaginacion = limit !== undefined;
-  const clave = tienePaginacion ? { page: page ?? 1, limit, search } : {};
-
   const {
     data,
     isPending,
     error,
     refetch: refetchQuery,
   } = useQuery({
-    queryKey: queryKeys.paquetes.publicos(clave),
+    queryKey: queryKeys.paquetes.publicos(
+      limit !== undefined ? { page: page ?? 1, limit, search } : {},
+    ),
     queryFn: async () => {
-      const respuesta = tienePaginacion
-        ? await api.packages.getPaquetesPublic(page ?? 1, limit, search)
-        : await api.packages.getListadoPublico();
+      const respuesta =
+        limit !== undefined
+          ? await api.packages.getPaquetesPublic(page ?? 1, limit, search)
+          : await api.packages.getListadoPublico();
       return parseResponse(
         "paquetes.publicos",
         ListaPaquetesSchema,

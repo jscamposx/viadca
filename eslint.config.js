@@ -1,5 +1,6 @@
 import js from "@eslint/js";
 import globals from "globals";
+import tanstackQuery from "@tanstack/eslint-plugin-query";
 import boundaries from "eslint-plugin-boundaries";
 import jsxA11y from "eslint-plugin-jsx-a11y";
 import react from "eslint-plugin-react";
@@ -10,6 +11,7 @@ import { defineConfig, globalIgnores } from "eslint/config";
 
 export default defineConfig([
   globalIgnores(["dist"]),
+  ...tanstackQuery.configs["flat/recommended"],
   {
     files: ["**/*.{js,jsx}"],
     extends: [
@@ -35,9 +37,9 @@ export default defineConfig([
         { type: "feature", pattern: "src/features/*/**", capture: ["nombre"] },
       ],
       "boundaries/include": ["src/**"],
-      // Sin esto boundaries no sabe a que apunta "@/..." y, al no poder
-      // clasificar el destino, no reporta nada: la regla pareceria estar
-      // activa y no estaria mirando.
+      // Sin esto boundaries no sabe a qué apunta "@/..." y, al no poder
+      // clasificar el destino, no reporta nada: la regla parecería estar
+      // activa y no estaría mirando.
       "import/resolver": {
         typescript: { alwaysTryTypes: true, project: "./tsconfig.json" },
       },
@@ -45,8 +47,6 @@ export default defineConfig([
     rules: {
       // Sin esta regla, ESLint no sabe que <Foo /> usa la variable Foo, y
       // marca como no usado cualquier componente que solo aparezca en JSX.
-      // El varsIgnorePattern de abajo era el apaño: cubre los imports en
-      // mayúscula, pero no los props desestructurados.
       "react/jsx-uses-vars": "error",
 
       // Reglas 1.2 y 1.3, en sintaxis de boundaries v7. Entran en error
@@ -75,8 +75,8 @@ export default defineConfig([
               allow: [
                 { to: { element: { type: "app" } } },
                 { to: { element: { type: "shared" } } },
-                // Otra feature: permitido. Que sea a traves de su index y
-                // no de sus internos (regla 1.3) no esta automatizado; ver
+                // Otra feature: permitido. Que sea a través de su index y
+                // no de sus internos (regla 1.3) no está automatizado; ver
                 // la nota de abajo.
                 { to: { element: { type: "feature" } } },
               ],
@@ -84,12 +84,12 @@ export default defineConfig([
           ],
         },
       ],
-      /* La regla 1.3 ("de fuera, solo el index") NO esta automatizada.
-         boundaries/entry-point esta deprecada en la v7 y rechaza incluso el
-         import legitimo a traves del index; el selector `path` de
+      /* La regla 1.3 ("de fuera, solo el index") NO está automatizada.
+         boundaries/entry-point está deprecada en la v7 y rechaza incluso el
+         import legítimo a través del index; el selector `path` de
          dependencies tampoco casa con el index resuelto. Hoy se cumple
          —cero imports profundos entre features— pero lo sostiene la
-         revision, no el linter. Pendiente de revisar al actualizar el
+         revisión, no el linter. Pendiente de revisar al actualizar el
          plugin. */
 
       "jsx-a11y/alt-text": [
@@ -102,7 +102,7 @@ export default defineConfig([
       "jsx-a11y/aria-props": "error",
       "jsx-a11y/aria-role": "error",
       "jsx-a11y/role-has-required-aria-props": "error",
-      // 8 sitios pendientes, todos clics sobre imagenes dentro de visores
+      // Sitios pendientes: clics sobre imágenes dentro de visores
       "jsx-a11y/click-events-have-key-events": "warn",
       "jsx-a11y/no-static-element-interactions": "warn",
       "jsx-a11y/no-noninteractive-element-interactions": "warn",
@@ -111,6 +111,43 @@ export default defineConfig([
       // regla no lo ve y las marca como etiquetas sin texto.
       "jsx-a11y/label-has-associated-control": ["warn", { depth: 4 }],
       "no-unused-vars": ["error", { varsIgnorePattern: "^[A-Z_]" }],
+    },
+  },
+  // Regla 2.1: prohibido usar axios o axiosConfig fuera de la capa shared/api.
+  {
+    files: ["src/**/*.{js,jsx,ts,tsx}"],
+    ignores: ["src/shared/api/**"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          paths: [
+            {
+              name: "axios",
+              message:
+                "No uses axios fuera de src/shared/api/. Crea una función en el servicio correspondiente y consúmela con TanStack Query (regla 2.1).",
+            },
+            {
+              name: "@/shared/api/axiosConfig",
+              message:
+                "No importes axiosConfig fuera de src/shared/api/. Expón la operación desde un servicio en src/shared/api/ (regla 2.1).",
+            },
+          ],
+          patterns: [
+            {
+              group: ["**/axiosConfig", "**/axiosConfig.*"],
+              message: "axiosConfig es interno de src/shared/api/ (regla 2.1).",
+            },
+          ],
+        },
+      ],
+    },
+  },
+  // Los barrels de feature exportan tanto componentes como hooks por diseño.
+  {
+    files: ["**/index.{js,jsx,ts,tsx}"],
+    rules: {
+      "react-refresh/only-export-components": "off",
     },
   },
 ]);

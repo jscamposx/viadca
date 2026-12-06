@@ -32,13 +32,16 @@ export const useUsers = (initialPage = 1, initialLimit = 10) => {
   const [limit, setLimit] = useState(initialLimit);
   const [search, setSearchState] = useState("");
 
-  const params = { page, limit, search };
-
-  const listado = useQuery({
-    queryKey: queryKeys.usuarios.lista(params),
+  const {
+    data: listadoData,
+    isPending: listadoPending,
+    error: listadoError,
+    refetch: refetchListado,
+  } = useQuery({
+    queryKey: queryKeys.usuarios.lista({ page, limit, search }),
     queryFn: async () => {
       const paginado = desempaquetarPaginado(
-        await authService.getAllUsers(params),
+        await authService.getAllUsers({ page, limit, search }),
         limit,
       );
       return {
@@ -53,7 +56,7 @@ export const useUsers = (initialPage = 1, initialLimit = 10) => {
     placeholderData: keepPreviousData,
   });
 
-  const estadisticas = useQuery({
+  const { data: statsData, refetch: refetchStats } = useQuery({
     queryKey: queryKeys.usuarios.stats,
     queryFn: async () =>
       parseResponse(
@@ -96,18 +99,18 @@ export const useUsers = (initialPage = 1, initialLimit = 10) => {
     setPage(1);
   }, []);
 
-  const fetchUsers = useCallback(() => listado.refetch(), [listado]);
-  const fetchStats = useCallback(() => estadisticas.refetch(), [estadisticas]);
+  const fetchUsers = useCallback(() => refetchListado(), [refetchListado]);
+  const fetchStats = useCallback(() => refetchStats(), [refetchStats]);
 
   return {
-    users: listado.data?.data ?? [],
-    stats: estadisticas.data ?? null,
-    loading: listado.isPending,
-    error: mensajeDeError(listado.error, "Error al cargar usuarios"),
+    users: listadoData?.data ?? [],
+    stats: statsData ?? null,
+    loading: listadoPending,
+    error: mensajeDeError(listadoError, "Error al cargar usuarios"),
     page,
     limit,
-    totalPages: listado.data?.totalPages ?? 0,
-    totalItems: listado.data?.totalItems ?? 0,
+    totalPages: listadoData?.totalPages ?? 0,
+    totalItems: listadoData?.totalItems ?? 0,
     fetchUsers,
     fetchStats,
     getUserById: (id) => authService.getUserById(id),
@@ -120,7 +123,7 @@ export const useUsers = (initialPage = 1, initialLimit = 10) => {
     setItemsPerPage,
     search,
     setSearch,
-    isInitialized: !listado.isPending,
+    isInitialized: !listadoPending,
   };
 };
 

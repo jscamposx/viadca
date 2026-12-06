@@ -64,19 +64,19 @@ export const usePapelera = () => {
     [queryClient],
   );
 
-  const restaurar = useMutation({
+  const { mutateAsync: restaurarAsync } = useMutation({
     mutationFn: ({ itemId, itemType }) =>
       api.trash.restoreTrashItem(itemId, itemType),
     onSuccess: (_data, variables) => invalidarPapelera(variables.itemType),
   });
 
-  const eliminarDefinitivo = useMutation({
+  const { mutateAsync: eliminarDefinitivoAsync } = useMutation({
     mutationFn: ({ itemId, itemType }) =>
       api.trash.hardDeleteTrashItem(itemId, itemType),
     onSuccess: () => invalidarPapelera(),
   });
 
-  const vaciar = useMutation({
+  const { mutateAsync: vaciarAsync } = useMutation({
     mutationFn: () => api.trash.emptyTrashAll(),
     onSuccess: () => invalidarPapelera(),
   });
@@ -92,35 +92,35 @@ export const usePapelera = () => {
   const restoreItem = useCallback(
     async (itemId, itemType) => {
       try {
-        await restaurar.mutateAsync({ itemId, itemType });
+        await restaurarAsync({ itemId, itemType });
         return true;
       } catch {
         return false;
       }
     },
-    [restaurar],
+    [restaurarAsync],
   );
 
   const hardDeleteItem = useCallback(
     async (itemId, itemType) => {
       try {
-        await eliminarDefinitivo.mutateAsync({ itemId, itemType });
+        await eliminarDefinitivoAsync({ itemId, itemType });
         return true;
       } catch {
         return false;
       }
     },
-    [eliminarDefinitivo],
+    [eliminarDefinitivoAsync],
   );
 
   const emptyTrash = useCallback(async () => {
     try {
-      await vaciar.mutateAsync();
+      await vaciarAsync();
       return true;
     } catch {
       return false;
     }
-  }, [vaciar]);
+  }, [vaciarAsync]);
 
   const stats = useMemo(() => {
     const totalPaquetes = paquetesEliminados.length;

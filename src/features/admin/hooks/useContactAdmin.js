@@ -13,7 +13,13 @@ import { queryKeys } from "@/shared/api/queryKeys";
 export const useContactAdmin = () => {
   const queryClient = useQueryClient();
 
-  const consulta = useQuery({
+  const {
+    data,
+    isPending,
+    isFetching,
+    error,
+    refetch: refetchQuery,
+  } = useQuery({
     queryKey: queryKeys.contacto,
     queryFn: () => contactService.getContacto(false),
   });
@@ -33,12 +39,12 @@ export const useContactAdmin = () => {
     onSuccess: invalidar,
   });
 
-  const refetch = useCallback(() => consulta.refetch(), [consulta]);
+  const refetch = useCallback(() => refetchQuery(), [refetchQuery]);
 
   return {
-    contacto: consulta.data ?? null,
-    loading: consulta.isPending || consulta.isFetching,
-    error: mensajeDeError(consulta.error, "No se pudo cargar el contacto"),
+    contacto: data ?? null,
+    loading: isPending || isFetching,
+    error: mensajeDeError(error, "No se pudo cargar el contacto"),
     saving: reemplazar.isPending || actualizar.isPending,
     createOrReplace: (datos) => reemplazar.mutateAsync(datos),
     updatePartial: (parcial) => actualizar.mutateAsync(parcial),
