@@ -7,24 +7,31 @@
  */
 export const queryKeys = {
   contacto: ["contacto"],
+  testimonios: ["testimonios"],
+  clima: (lat, lon) => ["clima", String(lat ?? ""), String(lon ?? "")],
 
   paquetes: {
     all: ["paquetes"],
     lista: (filtros) => ["paquetes", "lista", filtros ?? {}],
+    publicos: (params) => ["paquetes", "publicos", params ?? {}],
+    misPaquetes: ["paquetes", "mis-paquetes"],
     paginados: (params) => ["paquetes", "paginados", params],
     detalle: (url) => ["paquetes", "detalle", url],
     stats: ["paquetes", "stats"],
+    hotelesCustom: ["paquetes", "hoteles-custom"],
   },
 
   mayoristas: {
     all: ["mayoristas"],
     lista: (params) => ["mayoristas", "lista", params ?? {}],
+    detalle: (id) => ["mayoristas", "detalle", id],
     stats: ["mayoristas", "stats"],
   },
 
   usuarios: {
     all: ["usuarios"],
     lista: (params) => ["usuarios", "lista", params ?? {}],
+    noAdmin: ["usuarios", "no-admin"],
     stats: ["usuarios", "stats"],
     perfil: ["usuarios", "perfil"],
   },
@@ -32,9 +39,13 @@ export const queryKeys = {
   cola: {
     all: ["cola"],
     estado: ["cola", "estado"],
-    stats: ["cola", "stats"],
+    stats: (filtros) => ["cola", "stats", filtros ?? {}],
+    almacenamiento: ["cola", "almacenamiento"],
     historial: (params) => ["cola", "historial", params ?? {}],
   },
 
-  papelera: (tipo) => ["papelera", tipo],
+  papelera: {
+    all: ["papelera"],
+    tipo: (tipo) => ["papelera", tipo],
+  },
 };

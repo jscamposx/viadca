@@ -1,51 +1,12 @@
 import apiClient from "./axiosConfig";
 
-const CACHE_TTL_MS = 5000; // reutilizar respuesta por hasta 5s para evitar golpear el endpoint en exceso
-
-let lastResponse = null;
-let lastResponseTs = 0;
-let inFlightPromise = null;
-
-const getQueueStatus = async ({ signal, force = false } = {}) => {
-  const now = Date.now();
-
-  if (!force && lastResponse && now - lastResponseTs < CACHE_TTL_MS) {
-    return lastResponse;
-  }
-
-  if (!force && inFlightPromise) {
-    return inFlightPromise;
-  }
-
-  const request = apiClient
-    .get("/admin/queue/status", { signal })
-    .then((res) => res.data)
-    .then((data) => {
-      lastResponse = data;
-      lastResponseTs = Date.now();
-      return data;
-    })
-    .finally(() => {
-      if (inFlightPromise === request) {
-        inFlightPromise = null;
-      }
-    });
-
-  if (!force) {
-    inFlightPromise = request;
-  }
-
-  return request;
-};
-
-const clearQueueStatusCache = () => {
-  lastResponse = null;
-  lastResponseTs = 0;
+const getQueueStatus = async ({ signal } = {}) => {
+  const res = await apiClient.get("/admin/queue/status", { signal });
+  return res.data;
 };
 
 /**
- * Obtener historial de tareas con filtros opcionales
- * @param {Object} filters - Filtros: status, usuarioId, startDate, endDate, endpoint, method, limit, offset
+ * Obtener historial de tareas con filtros opcionales.
  */
 const getQueueHistory = async (filters = {}) => {
   const params = new URLSearchParams();
@@ -58,7 +19,9 @@ const getQueueHistory = async (filters = {}) => {
   if (filters.endpoint) params.append("endpoint", filters.endpoint);
   if (filters.method) params.append("method", filters.method);
   if (filters.limit) params.append("limit", filters.limit.toString());
-  if (filters.offset) params.append("offset", filters.offset.toString());
+  if (filters.offset !== undefined && filters.offset !== null) {
+    params.append("offset", filters.offset.toString());
+  }
 
   const response = await apiClient.get(
     `/admin/queue/history?${params.toString()}`,
@@ -67,8 +30,7 @@ const getQueueHistory = async (filters = {}) => {
 };
 
 /**
- * Obtener estadísticas agregadas de la cola
- * @param {Object} filters - Filtros: startDate, endDate, usuarioId
+ * Obtener estadísticas agregadas de la cola.
  */
 const getQueueStats = async (filters = {}) => {
   const params = new URLSearchParams();
@@ -85,7 +47,7 @@ const getQueueStats = async (filters = {}) => {
 };
 
 /**
- * Obtener estadísticas de almacenamiento
+ * Obtener estadísticas de almacenamiento.
  */
 const getQueueStorage = async () => {
   const response = await apiClient.get("/admin/queue/storage");
@@ -93,8 +55,7 @@ const getQueueStorage = async () => {
 };
 
 /**
- * Ejecutar limpieza manual de registros antiguos
- * @param {number} daysToKeep - Días de retención (por defecto 30)
+ * Ejecutar limpieza manual de registros antiguos.
  */
 const cleanupQueue = async (daysToKeep = 30) => {
   const response = await apiClient.post("/admin/queue/cleanup", { daysToKeep });
@@ -103,7 +64,6 @@ const cleanupQueue = async (daysToKeep = 30) => {
 
 const queueService = {
   getQueueStatus,
-  clearQueueStatusCache,
   getQueueHistory,
   getQueueStats,
   getQueueStorage,
@@ -111,4 +71,4 @@ const queueService = {
 };
 
 export default queueService;
-export { getQueueStatus, clearQueueStatusCache };
+export { getQueueStatus };

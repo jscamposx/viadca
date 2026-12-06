@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import contactService from "@/shared/api/contactService";
-import { parseResponse } from "@/shared/api/parseResponse";
+import { mensajeDeError, parseResponse } from "@/shared/api/parseResponse";
 import {
   CONTACTO_POR_DEFECTO,
   ContactoSchema,
@@ -30,6 +30,6 @@ export const useContactInfo = () => {
   return {
     contactInfo: data ?? CONTACTO_POR_DEFECTO,
     loading: isPending,
-    error,
+    error: mensajeDeError(error, "Error al cargar información de contacto"),
   };
 };

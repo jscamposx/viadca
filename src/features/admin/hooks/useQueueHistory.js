@@ -1,132 +1,80 @@
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useCallback, useState } from "react";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import queueService from "@/shared/api/queueService";
+import { mensajeDeError, parseResponse } from "@/shared/api/parseResponse";
+import { ColaHistorialSchema } from "@/shared/api/schemas/cola";
+import { queryKeys } from "@/shared/api/queryKeys";
 
-/**
- * Hook para obtener historial de tareas con filtros
- * @param {Object} initialFilters - Filtros iniciales
- * @param {Object} options - Opciones del hook
- */
+/** Historial de tareas de la cola, paginado y filtrable. */
 export const useQueueHistory = (initialFilters = {}, options = {}) => {
   const {
     enabled = true,
+    limit = 20,
     autoRefresh = false,
-    refreshInterval = 30000,
+    refreshInterval = 30_000,
   } = options;
-
-  const [data, setData] = useState(null);
-  const [loading, setLoading] = useState(enabled);
-  const [error, setError] = useState(null);
   const [filters, setFilters] = useState({
-    limit: 50,
+    limit,
     offset: 0,
     ...initialFilters,
   });
 
-  const isMountedRef = useRef(false);
-  const refreshTimerRef = useRef(null);
+  const {
+    data,
+    isPending,
+    error,
+    refetch: refetchQuery,
+  } = useQuery({
+    queryKey: queryKeys.cola.historial(filters),
+    queryFn: async () =>
+      parseResponse(
+        "cola.historial",
+        ColaHistorialSchema,
+        await queueService.getQueueHistory(filters),
+      ),
+    enabled,
+    placeholderData: keepPreviousData,
+    refetchInterval: enabled && autoRefresh ? refreshInterval : false,
+  });
 
-  const fetchHistory = useCallback(async () => {
-    if (!enabled) return;
+  const total = data?.total ?? 0;
+  const porPagina = filters.limit || limit;
+  const paginaActual = Math.floor((filters.offset || 0) / porPagina) + 1;
+  const totalPaginas = Math.max(1, Math.ceil(total / porPagina));
 
-    setLoading(true);
-    setError(null);
+  const irA = useCallback(
+    (n) =>
+      setFilters((prev) => ({
+        ...prev,
+        offset: Math.max(0, (n - 1) * (prev.limit || limit)),
+      })),
+    [limit],
+  );
 
-    try {
-      const result = await queueService.getQueueHistory(filters);
+  const updateFilters = useCallback(
+    (nuevos) => setFilters((prev) => ({ ...prev, ...nuevos, offset: 0 })),
+    [],
+  );
 
-      if (isMountedRef.current) {
-        setData(result);
-      }
-    } catch (err) {
-      if (isMountedRef.current) {
-        setError(err.message || "Error al obtener historial");
-        console.error("Error fetching queue history:", err);
-      }
-    } finally {
-      if (isMountedRef.current) {
-        setLoading(false);
-      }
-    }
-  }, [enabled, filters]);
-
-  useEffect(() => {
-    isMountedRef.current = true;
-
-    if (enabled) {
-      fetchHistory();
-    }
-
-    return () => {
-      isMountedRef.current = false;
-      if (refreshTimerRef.current) {
-        clearInterval(refreshTimerRef.current);
-      }
-    };
-  }, [enabled, fetchHistory]);
-
-  // Auto-refresh si está habilitado
-  useEffect(() => {
-    if (autoRefresh && enabled) {
-      refreshTimerRef.current = setInterval(fetchHistory, refreshInterval);
-
-      return () => {
-        if (refreshTimerRef.current) {
-          clearInterval(refreshTimerRef.current);
-        }
-      };
-    }
-  }, [autoRefresh, enabled, fetchHistory, refreshInterval]);
-
-  const updateFilters = useCallback((newFilters) => {
-    setFilters((prev) => ({ ...prev, ...newFilters, offset: 0 }));
-  }, []);
-
-  const goToPage = useCallback((page) => {
-    setFilters((prev) => ({
-      ...prev,
-      offset: page * (prev.limit || 50),
-    }));
-  }, []);
-
-  const nextPage = useCallback(() => {
-    setFilters((prev) => ({
-      ...prev,
-      offset: prev.offset + (prev.limit || 50),
-    }));
-  }, []);
-
-  const prevPage = useCallback(() => {
-    setFilters((prev) => ({
-      ...prev,
-      offset: Math.max(0, prev.offset - (prev.limit || 50)),
-    }));
-  }, []);
-
-  const currentPage = Math.floor(filters.offset / (filters.limit || 50));
-  const totalPages = data ? Math.ceil(data.total / (filters.limit || 50)) : 0;
-  const hasNextPage = data
-    ? filters.offset + (filters.limit || 50) < data.total
-    : false;
-  const hasPrevPage = filters.offset > 0;
+  const refetch = useCallback(() => refetchQuery(), [refetchQuery]);
 
   return {
-    data,
-    tasks: data?.tasks || [],
-    total: data?.total || 0,
-    loading,
-    error,
+    data: data ?? null,
+    tasks: data?.tasks ?? [],
+    total,
+    loading: enabled ? isPending : false,
+    error: mensajeDeError(error, "Error al obtener historial"),
     filters,
     updateFilters,
     setFilters,
-    refetch: fetchHistory,
-    // Paginación
-    currentPage,
-    totalPages,
-    hasNextPage,
-    hasPrevPage,
-    goToPage,
-    nextPage,
-    prevPage,
+    refetch,
+    currentPage: paginaActual,
+    totalPages: totalPaginas,
+    hasNextPage: paginaActual < totalPaginas,
+    hasPrevPage: paginaActual > 1,
+    goToPage: irA,
+    nextPage: () => irA(paginaActual + 1),
+    prevPage: () => irA(paginaActual - 1),
   };
 };
 

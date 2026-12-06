@@ -1,0 +1,53 @@
+import apiClient from "./axiosConfig";
+import { desempaquetarLista } from "./parseResponse";
+
+const ENDPOINTS_LISTA = {
+  paquetes: "/admin/paquetes/deleted/list",
+  mayoristas: "/admin/mayoristas/deleted/list",
+  usuarios: "/admin/usuarios/deleted/list",
+};
+
+const ENDPOINTS_RESTORE = {
+  paquete: (id) => `/admin/paquetes/${id}/restore`,
+  mayorista: (id) => `/admin/mayoristas/${id}/restore`,
+  usuario: (id) => `/admin/usuarios/${id}/restore`,
+};
+
+export const getDeletedByType = async (tipo) => {
+  const endpoint = ENDPOINTS_LISTA[tipo];
+  if (!endpoint) {
+    throw new Error(`Tipo de papelera desconocido: ${tipo}`);
+  }
+  const res = await apiClient.get(endpoint);
+  return desempaquetarLista(res);
+};
+
+export const restoreTrashItem = async (itemId, itemType) => {
+  const buildEndpoint = ENDPOINTS_RESTORE[itemType];
+  if (!buildEndpoint) {
+    throw new Error(`Tipo de elemento desconocido: ${itemType}`);
+  }
+  const res = await apiClient.patch(buildEndpoint(itemId));
+  return res.data;
+};
+
+export const hardDeleteTrashItem = async (itemId, itemType) => {
+  if (itemType === "usuario") {
+    const res = await apiClient.post(`/admin/usuarios/${itemId}/hard-delete`);
+    return res.data;
+  }
+  if (itemType === "paquete") {
+    const res = await apiClient.delete(`/admin/paquetes/${itemId}/hard`);
+    return res.data;
+  }
+  if (itemType === "mayorista") {
+    const res = await apiClient.delete(`/admin/mayoristas/${itemId}/hard`);
+    return res.data;
+  }
+  throw new Error(`Tipo de elemento desconocido: ${itemType}`);
+};
+
+export const emptyTrashAll = async () => {
+  const res = await apiClient.post("/admin/cleanup/hard-delete");
+  return res.data;
+};

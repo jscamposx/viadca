@@ -1,6 +1,8 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import queueService from "@/shared/api/queueService";
+import { mensajeDeError, parseResponse } from "@/shared/api/parseResponse";
+import { ColaStatsSchema, ColaStorageSchema } from "@/shared/api/schemas/cola";
 import { queryKeys } from "@/shared/api/queryKeys";
 
 /**
@@ -18,19 +20,35 @@ export const useQueueStats = (initialFilters = {}, options = {}) => {
   } = options;
   const [filters, setFilters] = useState(initialFilters);
 
-  const { data, isPending, error, refetch } = useQuery({
-    queryKey: queryKeys.cola.stats.concat(JSON.stringify(filters)),
-    queryFn: () => queueService.getQueueStats(filters),
+  const {
+    data,
+    isPending,
+    error,
+    refetch: refetchQuery,
+  } = useQuery({
+    queryKey: queryKeys.cola.stats(filters),
+    queryFn: async () =>
+      parseResponse(
+        "cola.stats",
+        ColaStatsSchema,
+        await queueService.getQueueStats(filters),
+      ),
     enabled,
-    refetchInterval: autoRefresh ? refreshInterval : false,
+    refetchInterval: enabled && autoRefresh ? refreshInterval : false,
   });
+
+  const updateFilters = useCallback(
+    (nuevos) => setFilters((prev) => ({ ...prev, ...nuevos })),
+    [],
+  );
+  const refetch = useCallback(() => refetchQuery(), [refetchQuery]);
 
   return {
     stats: data ?? null,
-    loading: isPending,
-    error,
+    loading: enabled ? isPending : false,
+    error: mensajeDeError(error, "Error al obtener estadísticas"),
     filters,
-    updateFilters: (nuevos) => setFilters((prev) => ({ ...prev, ...nuevos })),
+    updateFilters,
     setFilters,
     refetch,
   };
@@ -44,14 +62,31 @@ export const useQueueStorage = (options = {}) => {
     refreshInterval = 120_000,
   } = options;
 
-  const { data, isPending, error, refetch } = useQuery({
-    queryKey: ["cola", "almacenamiento"],
-    queryFn: () => queueService.getQueueStorage(),
+  const {
+    data,
+    isPending,
+    error,
+    refetch: refetchQuery,
+  } = useQuery({
+    queryKey: queryKeys.cola.almacenamiento,
+    queryFn: async () =>
+      parseResponse(
+        "cola.almacenamiento",
+        ColaStorageSchema,
+        await queueService.getQueueStorage(),
+      ),
     enabled,
-    refetchInterval: autoRefresh ? refreshInterval : false,
+    refetchInterval: enabled && autoRefresh ? refreshInterval : false,
   });
 
-  return { storage: data ?? null, loading: isPending, error, refetch };
+  const refetch = useCallback(() => refetchQuery(), [refetchQuery]);
+
+  return {
+    storage: data ?? null,
+    loading: enabled ? isPending : false,
+    error: mensajeDeError(error, "Error al obtener almacenamiento"),
+    refetch,
+  };
 };
 
 export default useQueueStats;

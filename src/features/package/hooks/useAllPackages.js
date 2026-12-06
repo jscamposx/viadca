@@ -1,6 +1,12 @@
+import { useCallback } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import api from "@/shared/api";
-import { desempaquetarLista } from "@/shared/api/parseResponse";
+import {
+  desempaquetarLista,
+  mensajeDeError,
+  parseResponse,
+} from "@/shared/api/parseResponse";
+import { ListaPaquetesSchema } from "@/shared/api/schemas/paquete";
 import { queryKeys } from "@/shared/api/queryKeys";
 
 /**
@@ -14,17 +20,25 @@ import { queryKeys } from "@/shared/api/queryKeys";
 export const useAllPackages = () => {
   const queryClient = useQueryClient();
   const { data, isPending, error } = useQuery({
-    queryKey: queryKeys.paquetes.all,
+    queryKey: queryKeys.paquetes.lista({ todos: true }),
     queryFn: async () =>
-      desempaquetarLista(await api.packages.getAllPaquetes()),
+      parseResponse(
+        "paquetes.todos",
+        ListaPaquetesSchema,
+        desempaquetarLista(await api.packages.getAllPaquetes()),
+      ),
     staleTime: 60_000,
   });
+
+  const refetchAllPaquetes = useCallback(
+    () => queryClient.invalidateQueries({ queryKey: queryKeys.paquetes.all }),
+    [queryClient],
+  );
 
   return {
     paquetes: data ?? [],
     loading: isPending,
-    error,
-    refetchAllPaquetes: () =>
-      queryClient.invalidateQueries({ queryKey: queryKeys.paquetes.all }),
+    error: mensajeDeError(error, "Error al cargar paquetes"),
+    refetchAllPaquetes,
   };
 };
