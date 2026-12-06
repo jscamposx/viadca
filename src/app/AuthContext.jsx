@@ -1,9 +1,15 @@
-import { createContext, useContext, useState, useEffect, useRef } from "react";
+import { createContext, useCallback, useContext, useMemo } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import authService from "@/shared/api/authService";
-import { setAccessToken, clearAccessToken } from "@/shared/api/tokenManager";
+import { queryKeys } from "@/shared/api/queryKeys";
+import { clearAccessToken, setAccessToken } from "@/shared/api/tokenManager";
+import { useAuthSessionStore } from "./authSessionStore";
+import { obtenerPerfilValidado, useProfileQuery } from "./useProfileQuery";
 
-const AuthContext = createContext();
+const AuthContext = createContext(null);
 
+// `useAuth` es la costura pública de 17 consumidores (excepción §7.8 de CLAUDE.md).
+// eslint-disable-next-line react-refresh/only-export-components
 export const useAuth = () => {
   const context = useContext(AuthContext);
   if (!context) {
@@ -13,149 +19,131 @@ export const useAuth = () => {
 };
 
 export const AuthProvider = ({ children }) => {
-  const [user, setUser] = useState(() => {
-    // Cargar usuario desde storage sólo si existe (compat)
-    const savedUser = localStorage.getItem("auth_user");
-    return savedUser ? JSON.parse(savedUser) : null;
-  });
-  const [loading, setLoading] = useState(true);
-  const [isProfileLoaded, setIsProfileLoaded] = useState(false);
+  const queryClient = useQueryClient();
+  const hasSession = useAuthSessionStore((s) => s.hasSession);
+  const iniciarSesion = useAuthSessionStore((s) => s.iniciarSesion);
+  const cerrarSesion = useAuthSessionStore((s) => s.cerrarSesion);
 
-  // Guardas para evitar dobles efectos en StrictMode y deduplicar llamadas
-  const didInitRef = useRef(false);
-  const inFlightProfileRef = useRef(null);
-
-  // Función para limpiar autenticación (no hay token en cliente)
-  const clearAuth = () => {
-    setUser(null);
-    setIsProfileLoaded(true);
-    localStorage.removeItem("auth_user");
-    localStorage.removeItem("mock_user_role");
-    // limpia bearer en memoria
+  const clearAuth = useCallback(() => {
+    cerrarSesion();
     clearAccessToken();
-  };
+    queryClient.setQueryData(queryKeys.usuarios.perfil, null);
+    queryClient.removeQueries({ queryKey: queryKeys.paquetes.misPaquetes });
+    queryClient.removeQueries({ queryKey: queryKeys.usuarios.lista() });
+    queryClient.removeQueries({ queryKey: queryKeys.cola.all });
+    queryClient.removeQueries({ queryKey: queryKeys.papelera.all });
+  }, [cerrarSesion, queryClient]);
 
-  // Guardar usuario en storage (opcional) y estado
-  const saveUserToStorage = (userData) => {
-    localStorage.setItem("auth_user", JSON.stringify(userData));
-    setUser(userData);
-    setIsProfileLoaded(true);
-  };
+  const profileQuery = useProfileQuery({
+    enabled: hasSession,
+    onUnauthorized: clearAuth,
+  });
 
-  // Dedupe: obtener perfil reutilizando una promesa en vuelo
-  const fetchProfileOnce = async () => {
-    if (inFlightProfileRef.current) return inFlightProfileRef.current;
-    inFlightProfileRef.current = authService
-      .getProfile()
-      .then((userData) => {
-        saveUserToStorage(userData);
-        return userData;
-      })
-      .catch((err) => {
-        throw err;
-      })
-      .finally(() => {
-        inFlightProfileRef.current = null;
-      });
-    return inFlightProfileRef.current;
-  };
+  const user = hasSession ? (profileQuery.data ?? null) : null;
+  const loading = hasSession ? profileQuery.isPending : false;
+  const isProfileLoaded = !loading;
 
-  // Cargar usuario al inicializar sólo si existe en storage
-  // Evita golpear /usuarios/profile con 401 cuando no hay sesión
-  useEffect(() => {
-    if (didInitRef.current) return; // StrictMode guard
-    didInitRef.current = true;
+  const updateProfile = useCallback(async () => {
+    const userData = await queryClient.fetchQuery({
+      queryKey: queryKeys.usuarios.perfil,
+      queryFn: obtenerPerfilValidado,
+      staleTime: 0,
+    });
+    iniciarSesion();
+    return userData;
+  }, [iniciarSesion, queryClient]);
 
-    const initializeAuth = async () => {
-      const hasStoredUser = Boolean(localStorage.getItem("auth_user"));
-      if (!hasStoredUser) {
-        // Usuario anónimo: no llamar al backend
-        setLoading(false);
-        setIsProfileLoaded(true);
-        return;
-      }
-
-      try {
-        await fetchProfileOnce();
-      } catch (error) {
-        // No autenticado o cookie inválida -> limpiar
-        clearAuth();
-      } finally {
-        setLoading(false);
-        setIsProfileLoaded(true);
-      }
-    };
-
-    initializeAuth();
-  }, []);
-
-  const login = async (credentials) => {
-    // Backend setea cookie; además puede devolver access_token como fallback
-    const loginRes = await authService.login(credentials);
-    if (loginRes?.access_token) {
-      setAccessToken(loginRes.access_token);
+  const safeUpdateProfile = useCallback(async () => {
+    if (!useAuthSessionStore.getState().hasSession) return null;
+    try {
+      return await updateProfile();
+    } catch {
+      return null;
     }
-    const userData = await fetchProfileOnce();
-    return { usuario: userData };
-  };
+  }, [updateProfile]);
 
-  const register = async (userData) => {
-    const response = await authService.register(userData);
-    return response;
-  };
+  const login = useCallback(
+    async (credentials) => {
+      const loginRes = await authService.login(credentials);
+      if (loginRes?.access_token) {
+        setAccessToken(loginRes.access_token);
+      }
+      const userData = await updateProfile();
+      return { usuario: userData };
+    },
+    [updateProfile],
+  );
 
-  const logout = async () => {
+  const register = useCallback(
+    async (userData) => authService.register(userData),
+    [],
+  );
+
+  const logout = useCallback(async () => {
     try {
       await authService.logout();
     } finally {
       clearAuth();
     }
-  };
+  }, [clearAuth]);
 
-  const verifyEmail = async (token) => authService.verifyEmail(token);
-  const forgotPassword = async (email) => authService.forgotPassword(email);
-  const resetPassword = async (token, newPassword) =>
-    authService.resetPassword(token, newPassword);
+  const verifyEmail = useCallback(
+    async (token) => authService.verifyEmail(token),
+    [],
+  );
+  const forgotPassword = useCallback(
+    async (email) => authService.forgotPassword(email),
+    [],
+  );
+  const resetPassword = useCallback(
+    async (token, newPassword) => authService.resetPassword(token, newPassword),
+    [],
+  );
 
-  // updateProfile para refrescar desde backend (deduped)
-  const updateProfile = async () => {
-    const userData = await fetchProfileOnce();
-    return userData;
-  };
+  const isAuthenticated = useCallback(() => Boolean(user), [user]);
+  const isAdmin = useCallback(() => user?.rol === "admin", [user]);
+  const isPreAuthorized = useCallback(
+    () => user?.rol === "pre-autorizado",
+    [user],
+  );
+  const hasRole = useCallback((role) => user?.rol === role, [user]);
 
-  // Variante segura: si no hay sesión conocida, no intentes ir a backend
-  const safeUpdateProfile = async () => {
-    if (!localStorage.getItem("auth_user")) return null;
-    try {
-      return await fetchProfileOnce();
-    } catch (_) {
-      return null;
-    }
-  };
-
-  // Helpers
-  const isAuthenticated = () => !!user; // ya no dependemos de token
-  const isAdmin = () => user?.rol === "admin";
-  const isPreAuthorized = () => user?.rol === "pre-autorizado";
-  const hasRole = (role) => user?.rol === role;
-
-  const value = {
-    user,
-    loading,
-    isProfileLoaded,
-    login,
-    register,
-    logout,
-    verifyEmail,
-    forgotPassword,
-    resetPassword,
-    updateProfile,
-    safeUpdateProfile,
-    isAuthenticated,
-    isAdmin,
-    isPreAuthorized,
-    hasRole,
-  };
+  const value = useMemo(
+    () => ({
+      user,
+      loading,
+      isProfileLoaded,
+      login,
+      register,
+      logout,
+      verifyEmail,
+      forgotPassword,
+      resetPassword,
+      updateProfile,
+      safeUpdateProfile,
+      isAuthenticated,
+      isAdmin,
+      isPreAuthorized,
+      hasRole,
+    }),
+    [
+      user,
+      loading,
+      isProfileLoaded,
+      login,
+      register,
+      logout,
+      verifyEmail,
+      forgotPassword,
+      resetPassword,
+      updateProfile,
+      safeUpdateProfile,
+      isAuthenticated,
+      isAdmin,
+      isPreAuthorized,
+      hasRole,
+    ],
+  );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 };
