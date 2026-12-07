@@ -693,7 +693,7 @@ const AdminPaquetes = () => {
               </button>
               <Link
                 to={ROUTES.adminPackageNew}
-                className="group relative flex transform items-center justify-center gap-2 rounded-card bg-accent-bg px-5 py-3 text-sm font-semibold whitespace-nowrap text-white transition-all duration-400 ease-out hover:-translate-y-0.5 hover:from-blue-600 hover:via-indigo-500 hover:to-purple-600 sm:text-base"
+                className="group relative flex transform items-center justify-center gap-2 rounded-card bg-accent-bg px-5 py-3 text-sm font-semibold whitespace-nowrap text-white transition-all duration-400 ease-out hover:-translate-y-0.5 sm:text-base"
               >
                 <FiPlus className="h-4 w-4 sm:h-5 sm:w-5" />
                 <span>Nuevo Paquete</span>
@@ -712,7 +712,7 @@ const AdminPaquetes = () => {
               <input
                 type="text"
                 placeholder="Buscar por título, precio o destino..."
-                className="duración-200 bg-accent/10 w-full rounded-control border border-accent/25 py-3 pr-3 pl-10 text-sm font-medium transition-all focus:border-accent focus:ring-2 focus:ring-accent/30 sm:rounded-card sm:py-4 sm:pr-4 sm:pl-12"
+                className="duración-200 w-full rounded-control border border-accent/25 bg-accent/10 py-3 pr-3 pl-10 text-sm font-medium transition-all focus:border-accent focus:ring-2 focus:ring-accent/30 sm:rounded-card sm:py-4 sm:pr-4 sm:pl-12"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
               />
@@ -1103,13 +1103,13 @@ const AdminPaquetes = () => {
                 <div className="order-1 flex w-full gap-3 lg:order-2 lg:w-auto lg:gap-4">
                   <button
                     onClick={clearFilters}
-                    className="flex-1 rounded-control border border-border-subtle bg-window px-4 py-2.5 text-sm font-medium text-fg transition-all duration-200 hover:from-gray-200 hover:to-gray-300 lg:flex-none lg:rounded-card lg:px-6 lg:py-3 lg:text-base"
+                    className="flex-1 rounded-control border border-border-subtle bg-window px-4 py-2.5 text-sm font-medium text-fg transition-all duration-200 lg:flex-none lg:rounded-card lg:px-6 lg:py-3 lg:text-base"
                   >
                     Limpiar todo
                   </button>
                   <button
                     onClick={() => setIsFiltersOpen(false)}
-                    className="flex flex-1 items-center justify-center gap-2 rounded-control bg-accent-bg px-4 py-2.5 text-sm font-medium text-white transition-all duration-200 hover:from-blue-700 hover:to-indigo-800 lg:flex-none lg:rounded-card lg:px-6 lg:py-3 lg:text-base"
+                    className="flex flex-1 items-center justify-center gap-2 rounded-control bg-accent-bg px-4 py-2.5 text-sm font-medium text-white transition-all duration-200 lg:flex-none lg:rounded-card lg:px-6 lg:py-3 lg:text-base"
                   >
                     <FiFilter className="h-4 w-4" />
                     Aplicar filtros
@@ -1409,7 +1409,7 @@ const AdminPaquetes = () => {
                   {mayoristas.length > 3 && (
                     <button
                       onClick={() => setIsFiltersOpen(true)}
-                      className="col-span-2 rounded-control border border-border-subtle bg-window px-2 py-1.5 text-xs font-medium text-fg transition-all duration-200 hover:from-gray-200 hover:to-gray-300"
+                      className="col-span-2 rounded-control border border-border-subtle bg-window px-2 py-1.5 text-xs font-medium text-fg transition-all duration-200"
                     >
                       +{mayoristas.length - 3} más
                     </button>
@@ -1454,7 +1454,7 @@ const AdminPaquetes = () => {
                 <button
                   onClick={clearFilters}
                   aria-label="Limpiar todos los filtros aplicados"
-                  className="flex w-full items-center justify-center gap-2 rounded-control border border-destructive/25 bg-destructive/10 px-3 py-2 text-xs font-medium text-destructive transition-all duration-200 hover:border-destructive/25 hover:from-red-100 hover:to-pink-100 sm:rounded-card sm:px-4 sm:py-2.5 sm:text-sm"
+                  className="flex w-full items-center justify-center gap-2 rounded-control border border-destructive/25 bg-destructive/10 px-3 py-2 text-xs font-medium text-destructive transition-all duration-200 hover:border-destructive/25 sm:rounded-card sm:px-4 sm:py-2.5 sm:text-sm"
                 >
                   <FiX className="h-3 w-3 sm:h-4 sm:w-4" />
                   <span className="hidden sm:inline">Limpiar filtros</span>
@@ -1555,7 +1555,7 @@ const AdminPaquetes = () => {
                         disabled={!!favoritoLoading[paquete.id]}
                         className={`group/fav relative flex items-center justify-center rounded-card border p-2 text-xs font-semibold transition-all duration-300 focus:ring-2 focus:ring-warning/30 focus:ring-offset-2 focus:outline-none ${
                           paquete.favorito
-                            ? "bg-warning/10 border-warning/25 text-warning hover:bg-warning/10"
+                            ? "border-warning/25 bg-warning/10 text-warning hover:bg-warning/10"
                             : "border-border-subtle bg-white/90 text-muted hover:bg-warning/10 hover:text-warning"
                         } ${favoritoLoading[paquete.id] ? "cursor-not-allowed opacity-50" : "cursor-pointer hover:scale-105 active:scale-95"}`}
                         title={
@@ -1579,7 +1579,7 @@ const AdminPaquetes = () => {
                         />
                         <span className="sr-only">Toggle favorito</span>
                         <span
-                          className={`ring-warning/30 absolute inset-0 animate-ping rounded-card ring-2 ${
+                          className={`absolute inset-0 animate-ping rounded-card ring-2 ring-warning/30 ${
                             paquete.favorito
                               ? "opacity-70"
                               : "opacity-0 group-hover/fav:opacity-40"
@@ -1694,7 +1694,7 @@ const AdminPaquetes = () => {
                           </div>
                         </div>
                         {paquete.favorito && (
-                          <div className="ring-warning/30 relative col-span-1 cursor-pointer overflow-hidden rounded-control bg-warning/10 p-2 text-center ring-1 transition-all duration-200 hover:scale-105 hover:bg-warning/10 sm:rounded-card sm:p-3">
+                          <div className="relative col-span-1 cursor-pointer overflow-hidden rounded-control bg-warning/10 p-2 text-center ring-1 ring-warning/30 transition-all duration-200 hover:scale-105 hover:bg-warning/10 sm:rounded-card sm:p-3">
                             <FiStar className="mx-auto mb-1 h-3 w-3 text-warning sm:h-4 sm:w-4" />
                             <div className="text-[10px] font-medium tracking-wide text-warning uppercase">
                               Fav
@@ -1764,7 +1764,7 @@ const AdminPaquetes = () => {
                                 return (
                                   <span
                                     key={key}
-                                    className="inline-block rounded-card border border-border-subtle bg-window px-3 py-1.5 text-sm font-medium text-fg transition-all duration-200 hover:from-purple-100 hover:to-indigo-100 hover:text-accent"
+                                    className="inline-block rounded-card border border-border-subtle bg-window px-3 py-1.5 text-sm font-medium text-fg transition-all duration-200 hover:text-accent"
                                     title={title}
                                   >
                                     {clave}
@@ -1786,7 +1786,7 @@ const AdminPaquetes = () => {
                           to={toPackage(paquete.url)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="grupo/vista-previa flex transform items-center justify-center gap-1 rounded-control border border-border-subtle bg-window px-2 py-2.5 text-xs font-semibold text-fg transition-all duration-300 hover:-translate-y-1 hover:scale-105 hover:from-blue-50 hover:to-indigo-100 hover:text-accent sm:gap-2 sm:rounded-card sm:px-4 sm:py-3 sm:text-sm"
+                          className="grupo/vista-previa flex transform items-center justify-center gap-1 rounded-control border border-border-subtle bg-window px-2 py-2.5 text-xs font-semibold text-fg transition-all duration-300 hover:-translate-y-1 hover:scale-105 hover:text-accent sm:gap-2 sm:rounded-card sm:px-4 sm:py-3 sm:text-sm"
                           title="Vista previa del paquete"
                         >
                           <FiEye className="grupo-hover/vista-previa:scale-125 grupo-hover/vista-previa:text-accent h-3 w-3 transition-all duration-300 sm:h-4 sm:w-4" />
@@ -1799,7 +1799,7 @@ const AdminPaquetes = () => {
                         {/* Editar */}
                         <Link
                           to={`/admin/paquetes/editar/${paquete.id}`}
-                          className="grupo/editar flex transform items-center justify-center gap-1 rounded-control bg-accent-bg px-2 py-2.5 text-xs font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:scale-105 hover:from-indigo-600 hover:to-purple-700 sm:gap-2 sm:rounded-card sm:px-4 sm:py-3 sm:text-sm"
+                          className="grupo/editar flex transform items-center justify-center gap-1 rounded-control bg-accent-bg px-2 py-2.5 text-xs font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:scale-105 sm:gap-2 sm:rounded-card sm:px-4 sm:py-3 sm:text-sm"
                           title="Editar paquete"
                         >
                           <FiEdit2 className="grupo-hover/editar:scale-110 grupo-hover/editar:rotate-45 grupo-hover/editar:text-warning h-3 w-3 transition-all duration-300 sm:h-4 sm:w-4" />
@@ -1815,7 +1815,7 @@ const AdminPaquetes = () => {
                         {/* Exportar */}
                         <button
                           onClick={() => handleExport(paquete.id)}
-                          className="grupo/exportar flex transform items-center justify-center gap-1 rounded-control bg-success-bg px-2 py-2.5 text-xs font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:scale-105 hover:from-green-600 hover:to-emerald-700 sm:gap-2 sm:rounded-card sm:px-4 sm:py-3 sm:text-sm"
+                          className="grupo/exportar flex transform items-center justify-center gap-1 rounded-control bg-success-bg px-2 py-2.5 text-xs font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:scale-105 sm:gap-2 sm:rounded-card sm:px-4 sm:py-3 sm:text-sm"
                           title="Exportar a Excel"
                         >
                           <FiDownload className="grupo-hover/exportar:scale-125 grupo-hover/exportar:translate-y-2 grupo-hover/exportar:text-success h-3 w-3 transition-all duration-300 sm:h-4 sm:w-4" />
@@ -1830,7 +1830,7 @@ const AdminPaquetes = () => {
                           onClick={() =>
                             handleDelete(paquete.id, paquete.titulo)
                           }
-                          className="grupo/eliminar flex transform items-center justify-center gap-1 rounded-control bg-warning-bg px-2 py-2.5 text-xs font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:scale-105 hover:from-orange-600 hover:to-red-700 sm:gap-2 sm:rounded-card sm:px-4 sm:py-3 sm:text-sm"
+                          className="grupo/eliminar flex transform items-center justify-center gap-1 rounded-control bg-warning-bg px-2 py-2.5 text-xs font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:scale-105 sm:gap-2 sm:rounded-card sm:px-4 sm:py-3 sm:text-sm"
                           title="Mover a papelera"
                         >
                           <FiTrash2 className="grupo-hover/eliminar:scale-125 grupo-hover/eliminar:-rotate-12 grupo-hover/eliminar:text-warning h-3 w-3 transition-all duration-300 sm:h-4 sm:w-4" />
@@ -1929,7 +1929,7 @@ const AdminPaquetes = () => {
               <div className="flex flex-col justify-center gap-3 sm:flex-row sm:gap-4">
                 <button
                   onClick={clearFilters}
-                  className="group duración-300 transform rounded-card border border-border-subtle bg-window px-4 py-2.5 text-sm font-semibold text-fg transition-all hover:-translate-y-1 hover:from-gray-200 hover:to-gray-300 sm:rounded-card sm:px-6 sm:py-3 sm:text-base"
+                  className="group duración-300 transform rounded-card border border-border-subtle bg-window px-4 py-2.5 text-sm font-semibold text-fg transition-all hover:-translate-y-1 sm:rounded-card sm:px-6 sm:py-3 sm:text-base"
                 >
                   <span className="flex items-center justify-center gap-2">
                     <FiX className="duración-200 h-4 w-4 transition-transform group-hover:rotate-90" />
@@ -1940,7 +1940,7 @@ const AdminPaquetes = () => {
 
                 <Link
                   to={ROUTES.adminPackageNew}
-                  className="group duración-300 transform rounded-card bg-accent-bg px-4 py-2.5 text-sm font-semibold text-white transition-all hover:-translate-y-1 hover:from-blue-700 hover:to-indigo-800 sm:rounded-card sm:px-6 sm:py-3 sm:text-base"
+                  className="group duración-300 transform rounded-card bg-accent-bg px-4 py-2.5 text-sm font-semibold text-white transition-all hover:-translate-y-1 sm:rounded-card sm:px-6 sm:py-3 sm:text-base"
                 >
                   <span className="flex items-center justify-center gap-2">
                     <FiPlus className="duración-200 h-4 w-4 transition-transform group-hover:rotate-90" />
@@ -2018,7 +2018,7 @@ const AdminPaquetes = () => {
                 {/* Botón PDF */}
                 <button
                   onClick={handleExportPDF}
-                  className="group flex transform flex-col items-center justify-center gap-2 rounded-card bg-destructive-bg px-4 py-4 font-semibold text-white transition-all duration-300 hover:scale-105 hover:from-red-600 hover:to-pink-700"
+                  className="group flex transform flex-col items-center justify-center gap-2 rounded-card bg-destructive-bg px-4 py-4 font-semibold text-white transition-all duration-300 hover:scale-105"
                 >
                   <FiFileText className="h-8 w-8 transition-transform group-hover:scale-110" />
                   <span className="text-sm">Cotización PDF</span>
@@ -2030,7 +2030,7 @@ const AdminPaquetes = () => {
                 {/* Botón Excel */}
                 <button
                   onClick={handleExportExcel}
-                  className="group flex transform flex-col items-center justify-center gap-2 rounded-card bg-success-bg px-4 py-4 font-semibold text-white transition-all duration-300 hover:scale-105 hover:from-emerald-600 hover:to-green-700"
+                  className="group flex transform flex-col items-center justify-center gap-2 rounded-card bg-success-bg px-4 py-4 font-semibold text-white transition-all duration-300 hover:scale-105"
                 >
                   <FiDownload className="h-8 w-8 transition-all group-hover:translate-y-1 group-hover:scale-110" />
                   <span className="text-sm">Datos Excel</span>

@@ -306,7 +306,7 @@ const NewMayoristaPage = () => {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="group flex transform items-center justify-center gap-2 rounded-card bg-accent-bg px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:from-purple-700 hover:to-indigo-800 disabled:cursor-not-allowed disabled:opacity-50 sm:gap-3 sm:rounded-card sm:px-8 sm:py-4 sm:text-base"
+                  className="group flex transform items-center justify-center gap-2 rounded-card bg-accent-bg px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 disabled:cursor-not-allowed disabled:opacity-50 sm:gap-3 sm:rounded-card sm:px-8 sm:py-4 sm:text-base"
                 >
                   {isSubmitting ? (
                     <>

@@ -61,12 +61,11 @@ const VerifyEmailPage = () => {
               aria-hidden="true"
             />
           ),
-          bg: "from-indigo-50 to-blue-50",
+          bg: "",
           card: "border-accent/25 bg-card",
           text: "text-accent",
           title: "Verificando Email",
-          button:
-            "from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700",
+          button: "",
           gradient: "from-indigo-600 to-blue-600",
         };
       case "success":
@@ -77,12 +76,11 @@ const VerifyEmailPage = () => {
               aria-hidden="true"
             />
           ),
-          bg: "from-green-50 to-emerald-50",
+          bg: "",
           card: "border-success/25 bg-card",
           text: "text-success",
           title: "¡Email Verificado!",
-          button:
-            "from-green-600 to-emerald-700 hover:from-green-700 hover:to-emerald-800",
+          button: "",
           gradient: "from-green-600 to-emerald-600",
         };
       case "error":
@@ -93,23 +91,21 @@ const VerifyEmailPage = () => {
               aria-hidden="true"
             />
           ),
-          bg: "from-red-50 to-rose-50",
+          bg: "",
           card: "border-destructive/25 bg-card",
           text: "text-destructive",
           title: "Error de Verificación",
-          button:
-            "from-red-600 to-rose-700 hover:from-red-700 hover:to-rose-800",
+          button: "",
           gradient: "from-red-600 to-rose-600",
         };
       default:
         return {
           icon: <FiMail className="h-16 w-16 text-muted" aria-hidden="true" />,
-          bg: "from-gray-50 to-slate-50",
+          bg: "",
           card: "border-border-subtle bg-card",
           text: "text-muted",
           title: "Verificación de Email",
-          button:
-            "from-gray-600 to-slate-700 hover:from-gray-700 hover:to-slate-800",
+          button: "",
           gradient: "from-gray-600 to-slate-600",
         };
     }

@@ -402,7 +402,7 @@ const AdminUsersPage = () => {
               </div>
               <input
                 placeholder="Buscar por usuario, email o rol..."
-                className="duración-200 bg-accent/10 w-full rounded-control border border-accent/25 py-3 pr-3 pl-10 text-sm font-medium transition-all focus:border-accent focus:ring-2 focus:ring-accent/30 sm:rounded-card sm:py-4 sm:pr-4 sm:pl-12"
+                className="duración-200 w-full rounded-control border border-accent/25 bg-accent/10 py-3 pr-3 pl-10 text-sm font-medium transition-all focus:border-accent focus:ring-2 focus:ring-accent/30 sm:rounded-card sm:py-4 sm:pr-4 sm:pl-12"
                 type="text"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
@@ -765,13 +765,13 @@ const AdminUsersPage = () => {
                 <div className="order-1 flex w-full gap-3 lg:order-2 lg:w-auto lg:gap-4">
                   <button
                     onClick={clearFilters}
-                    className="duración-200 flex-1 rounded-control border border-border-subtle bg-window px-4 py-2.5 text-sm font-medium text-fg transition-all hover:from-gray-200 hover:to-gray-300 lg:flex-none lg:rounded-card lg:px-6 lg:py-3 lg:text-base"
+                    className="duración-200 flex-1 rounded-control border border-border-subtle bg-window px-4 py-2.5 text-sm font-medium text-fg transition-all lg:flex-none lg:rounded-card lg:px-6 lg:py-3 lg:text-base"
                   >
                     Limpiar todo
                   </button>
                   <button
                     onClick={() => setIsFiltersOpen(false)}
-                    className="duración-200 flex flex-1 items-center justify-center gap-2 rounded-control bg-accent-bg px-4 py-2.5 text-sm font-medium text-white transition-all hover:from-blue-700 hover:to-indigo-800 lg:flex-none lg:rounded-card lg:px-6 lg:py-3 lg:text-base"
+                    className="duración-200 flex flex-1 items-center justify-center gap-2 rounded-control bg-accent-bg px-4 py-2.5 text-sm font-medium text-white transition-all lg:flex-none lg:rounded-card lg:px-6 lg:py-3 lg:text-base"
                   >
                     <FiFilter className="h-4 w-4" />
                     Aplicar filtros
@@ -952,7 +952,7 @@ const AdminUsersPage = () => {
                 <button
                   onClick={clearFilters}
                   aria-label="Limpiar todos los filtros aplicados"
-                  className="duración-200 flex w-full items-center justify-center gap-2 rounded-control border border-destructive/25 bg-destructive/10 px-3 py-2 text-xs font-medium text-destructive transition-all hover:border-destructive/25 hover:from-red-100 hover:to-pink-100 sm:rounded-card sm:px-4 sm:py-2.5 sm:text-sm"
+                  className="duración-200 flex w-full items-center justify-center gap-2 rounded-control border border-destructive/25 bg-destructive/10 px-3 py-2 text-xs font-medium text-destructive transition-all hover:border-destructive/25 sm:rounded-card sm:px-4 sm:py-2.5 sm:text-sm"
                 >
                   <FiX className="h-3 w-3 sm:h-4 sm:w-4" />
                   <span className="hidden sm:inline">Limpiar filtros</span>
@@ -1068,7 +1068,7 @@ const AdminUsersPage = () => {
                       setRoleFilter("todos");
                       setVerificationFilter("todos");
                     }}
-                    className="group transición-all duración-300 transform rounded-card border border-border-subtle bg-window px-4 py-2.5 text-sm font-semibold text-fg hover:-translate-y-1 hover:from-gray-200 hover:to-gray-300 sm:rounded-card sm:px-6 sm:py-3 sm:text-base"
+                    className="group transición-all duración-300 transform rounded-card border border-border-subtle bg-window px-4 py-2.5 text-sm font-semibold text-fg hover:-translate-y-1 sm:rounded-card sm:px-6 sm:py-3 sm:text-base"
                   >
                     <span className="flex items-center justify-center gap-2">
                       <FiX className="transición-transform duración-200 h-4 w-4 group-hover:rotate-90" />
@@ -1081,7 +1081,7 @@ const AdminUsersPage = () => {
                     onClick={() => {
                       refresh(); // Actualizar lista sin notificaciones
                     }}
-                    className="group transición-all duración-300 transform rounded-card bg-accent-bg px-4 py-2.5 text-sm font-semibold text-white hover:-translate-y-1 hover:from-blue-700 hover:to-indigo-800 sm:rounded-card sm:px-6 sm:py-3 sm:text-base"
+                    className="group transición-all duración-300 transform rounded-card bg-accent-bg px-4 py-2.5 text-sm font-semibold text-white hover:-translate-y-1 sm:rounded-card sm:px-6 sm:py-3 sm:text-base"
                   >
                     <span className="flex items-center justify-center gap-2">
                       <FiRefreshCw className="transición-transform duración-300 h-4 w-4 group-hover:rotate-180" />

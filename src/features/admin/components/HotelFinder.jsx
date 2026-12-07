@@ -1347,7 +1347,7 @@ const HotelFinder = ({ destination, onHotelSelect, selectedHotel }) => {
                     <button
                       type="button"
                       onClick={handleAddCustomHotel}
-                      className="inline-flex transform items-center rounded-card border border-transparent bg-accent-bg px-6 py-3 text-base font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:from-blue-700 hover:to-blue-800 focus:ring-2 focus:ring-accent/30 focus:ring-offset-2 focus:outline-none"
+                      className="inline-flex transform items-center rounded-card border border-transparent bg-accent-bg px-6 py-3 text-base font-medium text-white transition-all duration-200 hover:-translate-y-0.5 focus:ring-2 focus:ring-accent/30 focus:ring-offset-2 focus:outline-none"
                     >
                       <svg
                         className="mr-3 -ml-1 h-5 w-5"

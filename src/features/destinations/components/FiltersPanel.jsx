@@ -301,7 +301,7 @@ const FiltersPanel = ({ open, onClose, onApply, initial }) => {
           </button>
           <button
             onClick={apply}
-            className="flex-1 rounded-card bg-accent-bg px-6 py-2.5 text-sm font-bold text-white transition-all hover:from-blue-700 hover:to-indigo-700 focus:ring-2 focus:ring-accent/30 focus:ring-offset-2 focus:outline-none active:scale-95 sm:flex-none sm:px-8 sm:py-3"
+            className="flex-1 rounded-card bg-accent-bg px-6 py-2.5 text-sm font-bold text-white transition-all focus:ring-2 focus:ring-accent/30 focus:ring-offset-2 focus:outline-none active:scale-95 sm:flex-none sm:px-8 sm:py-3"
           >
             Aplicar filtros
           </button>

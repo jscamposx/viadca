@@ -381,7 +381,7 @@ const AdminMayoristasPage = () => {
               </button>
               <Link
                 to={ROUTES.adminWholesalerNew}
-                className="group relative flex transform items-center justify-center gap-2 rounded-card bg-accent-bg px-5 py-3 text-sm font-semibold whitespace-nowrap text-white transition-all duration-400 ease-out hover:-translate-y-0.5 hover:from-blue-600 hover:via-indigo-500 hover:to-purple-600 sm:text-base"
+                className="group relative flex transform items-center justify-center gap-2 rounded-card bg-accent-bg px-5 py-3 text-sm font-semibold whitespace-nowrap text-white transition-all duration-400 ease-out hover:-translate-y-0.5 sm:text-base"
               >
                 <FiPlus className="h-4 w-4 sm:h-5 sm:w-5" />
                 <span>Nuevo Mayorista</span>
@@ -400,7 +400,7 @@ const AdminMayoristasPage = () => {
               <input
                 type="text"
                 placeholder="Buscar por nombre, clave o tipo de producto..."
-                className="duración-200 bg-accent/10 w-full rounded-control border border-accent/25 py-3 pr-3 pl-10 text-sm font-medium transition-all focus:border-accent focus:ring-2 focus:ring-accent/30 sm:rounded-card sm:py-4 sm:pr-4 sm:pl-12"
+                className="duración-200 w-full rounded-control border border-accent/25 bg-accent/10 py-3 pr-3 pl-10 text-sm font-medium transition-all focus:border-accent focus:ring-2 focus:ring-accent/30 sm:rounded-card sm:py-4 sm:pr-4 sm:pl-12"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
               />
@@ -662,13 +662,13 @@ const AdminMayoristasPage = () => {
                 <div className="order-1 flex w-full gap-3 lg:order-2 lg:w-auto lg:gap-4">
                   <button
                     onClick={clearFilters}
-                    className="flex-1 rounded-control border border-border-subtle bg-window px-4 py-2.5 text-sm font-medium text-fg transition-all duration-200 hover:from-gray-200 hover:to-gray-300 lg:flex-none lg:rounded-card lg:px-6 lg:py-3 lg:text-base"
+                    className="flex-1 rounded-control border border-border-subtle bg-window px-4 py-2.5 text-sm font-medium text-fg transition-all duration-200 lg:flex-none lg:rounded-card lg:px-6 lg:py-3 lg:text-base"
                   >
                     Limpiar todo
                   </button>
                   <button
                     onClick={() => setIsFiltersOpen(false)}
-                    className="flex flex-1 items-center justify-center gap-2 rounded-control bg-accent-bg px-4 py-2.5 text-sm font-medium text-white transition-all duration-200 hover:from-blue-700 hover:to-indigo-800 lg:flex-none lg:rounded-card lg:px-6 lg:py-3 lg:text-base"
+                    className="flex flex-1 items-center justify-center gap-2 rounded-control bg-accent-bg px-4 py-2.5 text-sm font-medium text-white transition-all duration-200 lg:flex-none lg:rounded-card lg:px-6 lg:py-3 lg:text-base"
                   >
                     <FiFilter className="h-4 w-4" />
                     Aplicar filtros
@@ -989,7 +989,7 @@ const AdminMayoristasPage = () => {
               <div className="flex flex-col justify-center gap-3 sm:flex-row sm:gap-4">
                 <button
                   onClick={clearFilters}
-                  className="group transform rounded-card border border-border-subtle bg-window px-4 py-2.5 text-sm font-semibold text-fg transition-all duration-300 hover:-translate-y-1 hover:from-gray-200 hover:to-gray-300 sm:rounded-card sm:px-6 sm:py-3 sm:text-base"
+                  className="group transform rounded-card border border-border-subtle bg-window px-4 py-2.5 text-sm font-semibold text-fg transition-all duration-300 hover:-translate-y-1 sm:rounded-card sm:px-6 sm:py-3 sm:text-base"
                 >
                   <span className="flex items-center justify-center gap-2">
                     <FiX className="h-4 w-4 transition-transform duration-200 group-hover:rotate-90" />
@@ -1000,7 +1000,7 @@ const AdminMayoristasPage = () => {
 
                 <Link
                   to={ROUTES.adminWholesalerNew}
-                  className="group transform rounded-card bg-accent-bg px-4 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:from-purple-700 hover:to-indigo-800 sm:rounded-card sm:px-6 sm:py-3 sm:text-base"
+                  className="group transform rounded-card bg-accent-bg px-4 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 sm:rounded-card sm:px-6 sm:py-3 sm:text-base"
                 >
                   <span className="flex items-center justify-center gap-2">
                     <FiPlus className="h-4 w-4 transition-transform duration-200 group-hover:rotate-90" />

@@ -85,7 +85,7 @@ const MayoristaCard = ({ mayorista, onDelete }) => {
             {/* Editar */}
             <Link
               to={`/admin/mayoristas/editar/${mayorista.id}`}
-              className="grupo/editar flex transform items-center justify-center gap-2 rounded-card bg-accent-bg px-4 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:scale-105 hover:from-indigo-600 hover:to-purple-700"
+              className="grupo/editar flex transform items-center justify-center gap-2 rounded-card bg-accent-bg px-4 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:scale-105"
               title="Editar mayorista"
             >
               <FiEdit2 className="grupo-hover/editar:scale-110 grupo-hover/editar:rotate-45 h-4 w-4 transition-all duration-300" />
@@ -97,7 +97,7 @@ const MayoristaCard = ({ mayorista, onDelete }) => {
             {/* Mover a papelera */}
             <button
               onClick={() => onDelete?.(mayorista.id, mayorista.nombre)}
-              className="grupo/eliminar flex transform items-center justify-center gap-2 rounded-card bg-warning-bg px-4 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:scale-105 hover:from-orange-600 hover:to-red-700"
+              className="grupo/eliminar flex transform items-center justify-center gap-2 rounded-card bg-warning-bg px-4 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:scale-105"
               title="Mover a papelera"
             >
               <FiTrash2 className="grupo-hover/eliminar:scale-125 grupo-hover/eliminar:rotate-12 h-4 w-4 transition-all duration-300" />

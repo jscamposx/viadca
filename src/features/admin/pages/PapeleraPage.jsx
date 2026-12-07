@@ -203,7 +203,7 @@ const PapeleraPage = () => {
               {!safeStats.isEmpty && (
                 <button
                   onClick={() => openConfirmDialog("emptyTrash")}
-                  className="group relative flex transform items-center justify-center gap-2 rounded-card bg-warning-bg px-5 py-3 text-sm font-semibold whitespace-nowrap text-white transition-all duration-300 ease-in-out hover:-translate-y-0.5 hover:from-orange-600 hover:to-red-700 sm:text-base"
+                  className="group relative flex transform items-center justify-center gap-2 rounded-card bg-warning-bg px-5 py-3 text-sm font-semibold whitespace-nowrap text-white transition-all duration-300 ease-in-out hover:-translate-y-0.5 sm:text-base"
                 >
                   <FiTrash2 className="h-4 w-4 sm:h-5 sm:w-5" />
                   <span>Vaciar papelera</span>
@@ -223,7 +223,7 @@ const PapeleraPage = () => {
                 </div>
                 <input
                   placeholder="Buscar por nombre..."
-                  className="bg-accent/10 w-full rounded-card border border-accent/25 py-3 pr-4 pl-10 text-sm font-medium focus:border-accent focus:ring-2 focus:ring-accent/30"
+                  className="w-full rounded-card border border-accent/25 bg-accent/10 py-3 pr-4 pl-10 text-sm font-medium focus:border-accent focus:ring-2 focus:ring-accent/30"
                   value={searchTerm}
                   onChange={(e) => {
                     setSearchTerm(e.target.value);
@@ -304,7 +304,7 @@ const PapeleraPage = () => {
               </p>
               <Link
                 to={ROUTES.admin}
-                className="inline-flex items-center gap-2 rounded-card bg-accent-bg px-6 py-3 font-semibold text-white transition-transform hover:-translate-y-0.5 hover:from-blue-700 hover:to-indigo-800"
+                className="inline-flex items-center gap-2 rounded-card bg-accent-bg px-6 py-3 font-semibold text-white transition-transform hover:-translate-y-0.5"
               >
                 <FiHome className="h-4 w-4" /> Dashboard
               </Link>

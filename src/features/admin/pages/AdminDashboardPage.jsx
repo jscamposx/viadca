@@ -184,7 +184,7 @@ const AdminDashboard = () => {
               </button>
               <Link
                 to={ROUTES.adminPackageNew}
-                className="group focus-ring-custom relative flex transform items-center justify-center gap-2 rounded-card bg-accent-bg px-6 py-3 text-sm font-semibold whitespace-nowrap text-white transition-all duration-400 ease-out hover:-translate-y-0.5 hover:from-blue-600 hover:via-indigo-500 hover:to-purple-600 sm:text-base"
+                className="group focus-ring-custom relative flex transform items-center justify-center gap-2 rounded-card bg-accent-bg px-6 py-3 text-sm font-semibold whitespace-nowrap text-white transition-all duration-400 ease-out hover:-translate-y-0.5 sm:text-base"
               >
                 <FiPlus className="h-5 w-5" />
                 <span>Nuevo Paquete</span>

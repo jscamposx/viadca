@@ -490,7 +490,7 @@ const AdminProfilePage = () => {
                       <button
                         onClick={sendPasswordReset}
                         disabled={pwdLoading}
-                        className="inline-flex items-center gap-2 rounded-card bg-accent-bg px-5 py-2.5 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:from-blue-700 hover:to-indigo-800 disabled:transform-none disabled:cursor-not-allowed disabled:opacity-50"
+                        className="inline-flex items-center gap-2 rounded-card bg-accent-bg px-5 py-2.5 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 disabled:transform-none disabled:cursor-not-allowed disabled:opacity-50"
                       >
                         {pwdLoading ? (
                           <>

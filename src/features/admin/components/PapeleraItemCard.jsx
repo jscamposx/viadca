@@ -30,19 +30,19 @@ const PapeleraItemCard = ({
   // Determinar colores según tipo de elemento
   const typeColors = {
     paquete: {
-      bg: "from-blue-50 to-blue-100",
+      bg: "",
       text: "text-accent",
       border: "border-accent/25",
       badge: "bg-accent-bg/90",
     },
     mayorista: {
-      bg: "from-green-50 to-green-100",
+      bg: "",
       text: "text-success",
       border: "border-success/25",
       badge: "bg-success-bg/90",
     },
     usuario: {
-      bg: "from-amber-50 to-amber-100",
+      bg: "",
       text: "text-warning",
       border: "border-warning/25",
       badge: "bg-warning-bg/90",
@@ -57,9 +57,9 @@ const PapeleraItemCard = ({
     <div
       className={`group flex h-auto flex-col overflow-hidden rounded-card border bg-card transition-all duration-300 ${
         isCritical
-          ? "bg-destructive/10 border-destructive/25"
+          ? "border-destructive/25 bg-destructive/10"
           : isUrgent
-            ? "bg-warning/10 border-warning/25"
+            ? "border-warning/25 bg-warning/10"
             : `border-border-subtle ${colors.bg}`
       } `}
     >

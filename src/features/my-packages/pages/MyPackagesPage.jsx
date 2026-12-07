@@ -150,7 +150,7 @@ const MyPackagesPage = () => {
                   <div className="space-y-3">
                     <Link
                       to={ROUTES.login}
-                      className="flex w-full transform items-center justify-center gap-2 rounded-card bg-accent-bg px-6 py-4 font-bold text-white transition-all duration-300 hover:scale-[1.02] hover:from-purple-700 hover:to-blue-700"
+                      className="flex w-full transform items-center justify-center gap-2 rounded-card bg-accent-bg px-6 py-4 font-bold text-white transition-all duration-300 hover:scale-[1.02]"
                     >
                       <FiLock className="h-5 w-5" />
                       Iniciar Sesión Ahora
@@ -257,7 +257,7 @@ const MyPackagesPage = () => {
           {/* Error */}
           {error && !loading && (
             <div className="mx-auto max-w-2xl">
-              <div className="border-destructive/25 rounded-card border bg-card p-8 text-center md:p-10">
+              <div className="rounded-card border border-destructive/25 bg-card p-8 text-center md:p-10">
                 <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-destructive/10">
                   <FiAlertCircle className="h-8 w-8 text-destructive" />
                 </div>
@@ -267,7 +267,7 @@ const MyPackagesPage = () => {
                 <p className="mx-auto mb-6 max-w-md text-muted">{error}</p>
                 <button
                   onClick={fetchMisPaquetes}
-                  className="inline-flex transform items-center gap-2 rounded-card bg-accent-bg px-8 py-4 font-bold text-white transition-all hover:scale-[1.02] hover:from-blue-700 hover:to-indigo-700"
+                  className="inline-flex transform items-center gap-2 rounded-card bg-accent-bg px-8 py-4 font-bold text-white transition-all hover:scale-[1.02]"
                 >
                   <FiRefreshCw className="h-5 w-5" />
                   Reintentar
@@ -392,7 +392,7 @@ const MyPackagesPage = () => {
                   {/* Action Button */}
                   <Link
                     to={ROUTES.packages}
-                    className="inline-flex transform items-center justify-center gap-3 rounded-card bg-accent-bg px-8 py-4 font-bold text-white transition-all hover:scale-[1.02] hover:from-blue-700 hover:to-indigo-700"
+                    className="inline-flex transform items-center justify-center gap-3 rounded-card bg-accent-bg px-8 py-4 font-bold text-white transition-all hover:scale-[1.02]"
                   >
                     <FiGlobe className="h-5 w-5" />
                     Explorar Paquetes Públicos
@@ -549,7 +549,7 @@ const PackageCard = ({ paquete, isAdmin }) => {
         {/* CTA Button */}
         <Link
           to={url}
-          className="block w-full transform rounded-card bg-accent-bg px-4 py-3.5 text-center font-bold text-white transition-all duration-300 hover:scale-[1.02] hover:from-blue-700 hover:to-indigo-700"
+          className="block w-full transform rounded-card bg-accent-bg px-4 py-3.5 text-center font-bold text-white transition-all duration-300 hover:scale-[1.02]"
         >
           Ver Detalles
         </Link>

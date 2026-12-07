@@ -152,7 +152,7 @@ const ForgotPasswordPage = () => {
                 <div className="space-y-6">
                   <Link
                     to={ROUTES.login}
-                    className="inline-block w-full transform rounded-card bg-success-bg px-6 py-3.5 text-center font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:from-green-700 hover:to-emerald-700"
+                    className="inline-block w-full transform rounded-card bg-success-bg px-6 py-3.5 text-center font-semibold text-white transition-all duration-300 hover:-translate-y-0.5"
                   >
                     Volver al Login
                   </Link>
@@ -356,7 +356,7 @@ const ForgotPasswordPage = () => {
                     type="submit"
                     disabled={isSubmitting}
                     aria-busy={isSubmitting}
-                    className="group w-full transform rounded-card bg-accent-bg px-6 py-3.5 font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:from-indigo-700 hover:to-purple-700 disabled:transform-none disabled:cursor-not-allowed disabled:opacity-70"
+                    className="group w-full transform rounded-card bg-accent-bg px-6 py-3.5 font-medium text-white transition-all duration-300 hover:-translate-y-0.5 disabled:transform-none disabled:cursor-not-allowed disabled:opacity-70"
                   >
                     <div className="flex items-center justify-center gap-3">
                       {isSubmitting ? (

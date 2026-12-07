@@ -260,7 +260,7 @@ export default function PackageLookupPanel() {
         <button
           type="submit"
           disabled={isFetching || !escrito}
-          className="focus-ring-custom relative inline-flex items-center justify-center gap-2 rounded-card bg-accent-bg px-5 py-3 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:from-blue-600 hover:via-indigo-500 hover:to-purple-600 disabled:opacity-50"
+          className="focus-ring-custom relative inline-flex items-center justify-center gap-2 rounded-card bg-accent-bg px-5 py-3 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 disabled:opacity-50"
         >
           <FiSearch className={cn("h-4 w-4", isFetching && "animate-spin")} />
           Añadir

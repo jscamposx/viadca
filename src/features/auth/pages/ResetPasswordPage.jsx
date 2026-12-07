@@ -124,7 +124,7 @@ const ResetPasswordPage = () => {
                 <div className="space-y-4">
                   <Link
                     to={ROUTES.forgotPassword}
-                    className="inline-block w-full transform rounded-control bg-destructive-bg px-6 py-3 font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:from-red-700 hover:to-rose-800"
+                    className="inline-block w-full transform rounded-control bg-destructive-bg px-6 py-3 font-semibold text-white transition-all duration-300 hover:-translate-y-0.5"
                   >
                     Solicitar Nuevo Enlace
                   </Link>
@@ -204,7 +204,7 @@ const ResetPasswordPage = () => {
 
                 <Link
                   to={ROUTES.login}
-                  className="inline-block w-full transform rounded-control bg-success-bg px-6 py-3 font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:from-green-700 hover:to-emerald-800"
+                  className="inline-block w-full transform rounded-control bg-success-bg px-6 py-3 font-semibold text-white transition-all duration-300 hover:-translate-y-0.5"
                 >
                   Iniciar Sesión
                 </Link>
@@ -443,7 +443,7 @@ const ResetPasswordPage = () => {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full transform rounded-control bg-accent-bg px-6 py-3 font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:from-indigo-700 hover:to-blue-700 disabled:transform-none disabled:cursor-not-allowed disabled:opacity-50"
+                  className="w-full transform rounded-control bg-accent-bg px-6 py-3 font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 disabled:transform-none disabled:cursor-not-allowed disabled:opacity-50"
                   aria-busy={isSubmitting}
                 >
                   {isSubmitting ? (

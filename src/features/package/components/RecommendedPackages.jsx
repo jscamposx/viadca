@@ -228,10 +228,10 @@ const MoreDestinationsCard = ({ compact = false }) => (
   <Link
     to={ROUTES.packages}
     aria-label="Ver todos los destinos"
-    className={`relative ${compact ? "flex w-[250px] min-w-[250px] snap-start" : "hidden lg:flex"} group border-accent/25 hover:border-accent/25 focus-visible:ring-accent/30 min-h-full flex-col items-center justify-center overflow-hidden rounded-card border bg-white/60 p-6 text-center backdrop-blur-sm transition-all duration-500 focus-visible:ring-4 focus-visible:outline-none lg:p-8`}
+    className={`relative ${compact ? "flex w-[250px] min-w-[250px] snap-start" : "hidden lg:flex"} group min-h-full flex-col items-center justify-center overflow-hidden rounded-card border border-accent/25 bg-white/60 p-6 text-center backdrop-blur-sm transition-all duration-500 hover:border-accent/25 focus-visible:ring-4 focus-visible:ring-accent/30 focus-visible:outline-none lg:p-8`}
   >
     <div className="absolute inset-0 bg-accent/10 opacity-80 transition-opacity group-hover:opacity-90"></div>
-    <div className="ring-accent/30 relative mb-4 rounded-full bg-accent/10 p-4 ring-1 transition-all duration-500 group-hover:from-blue-200 group-hover:to-indigo-200 lg:mb-6 lg:p-5">
+    <div className="relative mb-4 rounded-full bg-accent/10 p-4 ring-1 ring-accent/30 transition-all duration-500 lg:mb-6 lg:p-5">
       <FiPlus className="h-8 w-8 text-accent transition-transform duration-500 group-hover:scale-110 group-hover:text-accent lg:h-10 lg:w-10" />
     </div>
     <h3 className="relative mb-2 text-base font-bold tracking-tight text-fg lg:mb-3 lg:text-xl">
@@ -240,7 +240,7 @@ const MoreDestinationsCard = ({ compact = false }) => (
     <p className="relative mb-4 max-w-[200px] text-xs leading-relaxed text-muted lg:mb-6 lg:max-w-[240px] lg:text-sm">
       Descubre experiencias únicas ahora.
     </p>
-    <span className="relative inline-flex items-center gap-2 rounded-card bg-accent-bg px-4 py-2 text-xs font-semibold tracking-wide text-white shadow transition-all group-hover:from-blue-500 group-hover:to-indigo-500 lg:px-5 lg:py-3 lg:text-sm">
+    <span className="relative inline-flex items-center gap-2 rounded-card bg-accent-bg px-4 py-2 text-xs font-semibold tracking-wide text-white shadow transition-all lg:px-5 lg:py-3 lg:text-sm">
       Ver todos
       <FiArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
     </span>
@@ -377,7 +377,7 @@ export default function RecommendedPackages({ currentCodigoUrl, currentId }) {
             <div className="mt-8 text-center">
               <Link
                 to={ROUTES.packages}
-                className="focus-visible:ring-accent/30 inline-flex items-center gap-2 rounded-card bg-accent-bg px-6 py-3 text-sm font-semibold text-white transition-all focus-visible:ring-4 focus-visible:outline-none active:scale-[.98]"
+                className="inline-flex items-center gap-2 rounded-card bg-accent-bg px-6 py-3 text-sm font-semibold text-white transition-all focus-visible:ring-4 focus-visible:ring-accent/30 focus-visible:outline-none active:scale-[.98]"
                 aria-label="Ver todos los destinos disponibles"
               >
                 Ver todos los destinos <FiArrowRight className="h-4 w-4" />

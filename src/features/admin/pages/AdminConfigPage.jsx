@@ -248,7 +248,7 @@ const AdminConfigPage = () => {
               <button
                 onClick={handleSave}
                 disabled={!dirty || saving || loading}
-                className="col-span-2 flex w-full items-center justify-center gap-2 rounded-control bg-accent-bg px-3 py-2.5 text-sm text-white transition-all hover:from-blue-600 hover:to-indigo-700 disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto sm:px-4 sm:text-base"
+                className="col-span-2 flex w-full items-center justify-center gap-2 rounded-control bg-accent-bg px-3 py-2.5 text-sm text-white transition-all disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto sm:px-4 sm:text-base"
               >
                 <FiSave
                   className={`h-4 w-4 ${saving ? "animate-pulse" : ""}`}

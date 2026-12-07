@@ -393,7 +393,7 @@ const PendingApprovalPage = () => {
                 <div className="grid grid-cols-1 gap-4">
                   <button
                     onClick={handleRefresh}
-                    className="flex items-center justify-center gap-3 rounded-card bg-accent-bg px-6 py-3.5 font-semibold text-white transition-all duration-300 hover:from-blue-700 hover:to-indigo-800"
+                    className="flex items-center justify-center gap-3 rounded-card bg-accent-bg px-6 py-3.5 font-semibold text-white transition-all duration-300"
                     aria-label="Verificar estado"
                   >
                     <FiRefreshCw className="h-5 w-5" aria-hidden="true" />
@@ -403,7 +403,7 @@ const PendingApprovalPage = () => {
                   <div className="grid grid-cols-2 gap-4">
                     <Link
                       to={ROUTES.home}
-                      className="flex items-center justify-center gap-3 rounded-card bg-fg px-6 py-3.5 font-semibold text-window transition-all duration-300 hover:from-gray-700 hover:to-gray-800"
+                      className="flex items-center justify-center gap-3 rounded-card bg-fg px-6 py-3.5 font-semibold text-window transition-all duration-300"
                     >
                       <FiHome className="h-5 w-5" aria-hidden="true" />
                       <span>Ir al Inicio</span>
@@ -411,7 +411,7 @@ const PendingApprovalPage = () => {
 
                     <button
                       onClick={handleLogout}
-                      className="flex items-center justify-center gap-3 rounded-card bg-destructive-bg px-6 py-3.5 font-semibold text-white transition-all duration-300 hover:from-red-700 hover:to-rose-800"
+                      className="flex items-center justify-center gap-3 rounded-card bg-destructive-bg px-6 py-3.5 font-semibold text-white transition-all duration-300"
                       aria-label="Cerrar sesión"
                     >
                       <FiLogOut className="h-5 w-5" aria-hidden="true" />
