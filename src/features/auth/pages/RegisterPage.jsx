@@ -16,43 +16,45 @@ import {
 } from "react-icons/fi";
 import { ROUTES } from "@/app/routes";
 import { usePageSeo } from "@/app/usePageSeo";
+import { cn } from "@/shared/utils/cn";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import {
+  FUERZA_MINIMA,
+  RegisterSchema,
+  fuerzaDeContrasena,
+} from "@/features/auth/schemas";
 
 const RegisterPage = () => {
   usePageSeo(ROUTES.register);
   const navigate = useNavigate();
   const location = useLocation();
-  const { register, login } = useAuth();
+  const { register: registrarCuenta, login } = useAuth();
 
-  const [formData, setFormData] = useState({
-    usuario: "",
-    correo: "",
-    nombre: "",
-    contrasena: "",
-    confirmarContrasena: "",
+  const {
+    register,
+    handleSubmit,
+    watch,
+    formState: { errors, isSubmitting },
+  } = useForm({
+    resolver: zodResolver(RegisterSchema),
+    defaultValues: {
+      usuario: "",
+      correo: "",
+      nombre: "",
+      contrasena: "",
+      confirmarContrasena: "",
+      terms: false,
+    },
   });
 
-  const [errors, setErrors] = useState({});
-  const [isLoading, setIsLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [message, setMessage] = useState("");
-  const [passwordStrength, setPasswordStrength] = useState(0);
-  const [acceptedTerms, setAcceptedTerms] = useState(false);
 
-  useEffect(() => {
-    if (!formData.contrasena) {
-      setPasswordStrength(0);
-      return;
-    }
-
-    let strength = 0;
-    if (formData.contrasena.length >= 6) strength += 25;
-    if (/[A-Z]/.test(formData.contrasena)) strength += 25;
-    if (/[0-9]/.test(formData.contrasena)) strength += 25;
-    if (/[^A-Za-z0-9]/.test(formData.contrasena)) strength += 25;
-
-    setPasswordStrength(strength);
-  }, [formData.contrasena]);
+  // Derivada en el render, no guardada en estado (regla 2.5).
+  const contrasenaEscrita = watch("contrasena");
+  const passwordStrength = fuerzaDeContrasena(contrasenaEscrita);
 
   // Si se llega desde una página legal con state { fromRegister: true }, ir arriba y enfocar el título
   useEffect(() => {
@@ -61,88 +63,22 @@ const RegisterPage = () => {
     }
   }, [location.state]);
 
-  const handleInputChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-
-    if (errors[name]) {
-      setErrors((prev) => ({
-        ...prev,
-        [name]: "",
-      }));
-    }
-  };
-
-  const validateForm = () => {
-    const newErrors = {};
-
-    if (!formData.usuario.trim()) {
-      newErrors.usuario = "El usuario es requerido";
-    } else if (formData.usuario.length < 3) {
-      newErrors.usuario = "El usuario debe tener al menos 3 caracteres";
-    } else if (!/^[a-zA-Z0-9_]+$/.test(formData.usuario)) {
-      newErrors.usuario =
-        "El usuario solo puede contener letras, números y guiones bajos";
-    }
-
-    if (!formData.correo.trim()) {
-      newErrors.correo = "El email es requerido";
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.correo)) {
-      newErrors.correo = "El email no es válido";
-    }
-
-    if (!formData.contrasena) {
-      newErrors.contrasena = "La contraseña es requerida";
-    } else if (formData.contrasena.length < 6) {
-      newErrors.contrasena = "La contraseña debe tener al menos 6 caracteres";
-    } else if (passwordStrength < 75) {
-      newErrors.contrasena = "La contraseña es demasiado débil";
-    }
-
-    if (!formData.confirmarContrasena) {
-      newErrors.confirmarContrasena = "Confirma tu contraseña";
-    } else if (formData.contrasena !== formData.confirmarContrasena) {
-      newErrors.confirmarContrasena = "Las contraseñas no coinciden";
-    }
-
-    if (!acceptedTerms) {
-      newErrors.terms = "Debes aceptar los términos y condiciones";
-    }
-
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-
-    if (!validateForm()) {
-      return;
-    }
-
-    setIsLoading(true);
+  const enviar = async (valores) => {
     setMessage("");
 
     try {
-      const { confirmarContrasena, nombre, usuario, correo, contrasena } =
-        formData;
+      const { usuario, correo, contrasena, nombre } = valores;
       const dataToSend = { usuario, correo, contrasena };
-      if (nombre && String(nombre).trim() !== "") {
-        dataToSend.nombre = String(nombre).trim();
+      if (nombre) {
+        dataToSend.nombre = nombre;
       }
 
-      await register(dataToSend);
+      await registrarCuenta(dataToSend);
 
       setMessage("Registro exitoso. Intentando iniciar sesión...");
 
       try {
-        const resp = await login({
-          usuario: formData.usuario,
-          contrasena: formData.contrasena,
-        });
+        const resp = await login({ usuario, contrasena });
         const rol = resp?.usuario?.rol;
         if (rol === "admin") {
           navigate(ROUTES.admin, { replace: true });
@@ -152,7 +88,7 @@ const RegisterPage = () => {
             state: { message: "¡Bienvenido! Tu cuenta fue creada." },
           });
         }
-      } catch (loginErr) {
+      } catch {
         navigate(ROUTES.home, {
           replace: true,
           state: {
@@ -169,8 +105,6 @@ const RegisterPage = () => {
       } else {
         setMessage("Error al crear la cuenta. Intenta de nuevo.");
       }
-    } finally {
-      setIsLoading(false);
     }
   };
 
@@ -180,15 +114,15 @@ const RegisterPage = () => {
     message.includes("Bienvenido");
 
   const getPasswordStrengthColor = () => {
-    if (passwordStrength >= 75) return "bg-success-bg";
+    if (passwordStrength >= FUERZA_MINIMA) return "bg-success-bg";
     if (passwordStrength >= 50) return "bg-warning-bg";
     if (passwordStrength >= 25) return "bg-warning-bg";
     return "bg-destructive-bg";
   };
 
   const getPasswordStrengthText = () => {
-    if (!formData.contrasena) return "";
-    if (passwordStrength >= 75) return "Fuerte";
+    if (!contrasenaEscrita) return "";
+    if (passwordStrength >= FUERZA_MINIMA) return "Fuerte";
     if (passwordStrength >= 50) return "Moderada";
     if (passwordStrength >= 25) return "Débil";
     return "Muy débil";
@@ -303,7 +237,11 @@ const RegisterPage = () => {
                   </div>
                 )}
 
-                <form onSubmit={handleSubmit} className="space-y-5">
+                <form
+                  onSubmit={handleSubmit(enviar)}
+                  noValidate
+                  className="space-y-5"
+                >
                   {/* Campos en grid de 2 columnas para desktop */}
                   <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     {/* Columna izquierda */}
@@ -322,16 +260,15 @@ const RegisterPage = () => {
                         <input
                           id="usuario"
                           type="text"
-                          name="usuario"
-                          value={formData.usuario}
-                          onChange={handleInputChange}
-                          className={`w-full rounded-card border px-4 py-3 transition-all duration-300 focus:border-accent focus:ring-2 focus:ring-accent/30 ${
+                          {...register("usuario")}
+                          className={cn(
+                            "w-full rounded-card border px-4 py-3 transition-all duration-300 focus:border-accent focus:ring-2 focus:ring-accent/30",
                             errors.usuario
                               ? "border-destructive/25 bg-destructive/10"
-                              : "border-border-subtle hover:border-border-subtle"
-                          }`}
+                              : "border-border-subtle hover:border-border-subtle",
+                          )}
                           placeholder="Ej: juan_perez"
-                          disabled={isLoading}
+                          disabled={isSubmitting}
                           aria-invalid={Boolean(errors.usuario)}
                           aria-describedby={
                             errors.usuario ? "usuario-error" : undefined
@@ -343,7 +280,7 @@ const RegisterPage = () => {
                             className="mt-2 flex items-center gap-2 text-sm text-destructive"
                           >
                             <FiAlertCircle className="h-4 w-4" />
-                            {errors.usuario}
+                            {errors.usuario.message}
                           </p>
                         )}
                       </div>
@@ -362,16 +299,15 @@ const RegisterPage = () => {
                         <input
                           id="correo"
                           type="email"
-                          name="correo"
-                          value={formData.correo}
-                          onChange={handleInputChange}
-                          className={`w-full rounded-card border px-4 py-3 transition-all duration-300 focus:border-accent focus:ring-2 focus:ring-accent/30 ${
+                          {...register("correo")}
+                          className={cn(
+                            "w-full rounded-card border px-4 py-3 transition-all duration-300 focus:border-accent focus:ring-2 focus:ring-accent/30",
                             errors.correo
                               ? "border-destructive/25 bg-destructive/10"
-                              : "border-border-subtle hover:border-border-subtle"
-                          }`}
+                              : "border-border-subtle hover:border-border-subtle",
+                          )}
                           placeholder="tu@email.com"
-                          disabled={isLoading}
+                          disabled={isSubmitting}
                           aria-invalid={Boolean(errors.correo)}
                           aria-describedby={
                             errors.correo ? "correo-error" : undefined
@@ -383,7 +319,7 @@ const RegisterPage = () => {
                             className="mt-2 flex items-center gap-2 text-sm text-destructive"
                           >
                             <FiAlertCircle className="h-4 w-4" />
-                            {errors.correo}
+                            {errors.correo.message}
                           </p>
                         )}
                       </div>
@@ -406,16 +342,15 @@ const RegisterPage = () => {
                           <input
                             id="contrasena"
                             type={showPassword ? "text" : "password"}
-                            name="contrasena"
-                            value={formData.contrasena}
-                            onChange={handleInputChange}
-                            className={`w-full rounded-card border px-4 py-3 pr-12 transition-all duration-300 focus:border-accent focus:ring-2 focus:ring-accent/30 ${
+                            {...register("contrasena")}
+                            className={cn(
+                              "w-full rounded-card border px-4 py-3 pr-12 transition-all duration-300 focus:border-accent focus:ring-2 focus:ring-accent/30",
                               errors.contrasena
                                 ? "border-destructive/25 bg-destructive/10"
-                                : "border-border-subtle hover:border-border-subtle"
-                            }`}
+                                : "border-border-subtle hover:border-border-subtle",
+                            )}
                             placeholder="Mínimo 6 caracteres"
-                            disabled={isLoading}
+                            disabled={isSubmitting}
                             aria-invalid={Boolean(errors.contrasena)}
                             aria-describedby={
                               errors.contrasena ? "contrasena-error" : undefined
@@ -425,7 +360,7 @@ const RegisterPage = () => {
                             type="button"
                             onClick={() => setShowPassword(!showPassword)}
                             className="absolute top-1/2 right-3 -translate-y-1/2 transform text-muted transition-colors hover:text-muted"
-                            disabled={isLoading}
+                            disabled={isSubmitting}
                             aria-label={
                               showPassword
                                 ? "Ocultar contraseña"
@@ -441,7 +376,7 @@ const RegisterPage = () => {
                         </div>
 
                         {/* Indicador de fuerza de contraseña */}
-                        {formData.contrasena && (
+                        {contrasenaEscrita && (
                           <div className="mt-2" aria-live="polite">
                             <div
                               className="mb-1 h-1.5 w-full rounded-full bg-divider"
@@ -467,7 +402,7 @@ const RegisterPage = () => {
                             className="mt-2 flex items-center gap-2 text-sm text-destructive"
                           >
                             <FiAlertCircle className="h-4 w-4" />
-                            {errors.contrasena}
+                            {errors.contrasena.message}
                           </p>
                         )}
                       </div>
@@ -487,16 +422,15 @@ const RegisterPage = () => {
                           <input
                             id="confirmarContrasena"
                             type={showConfirmPassword ? "text" : "password"}
-                            name="confirmarContrasena"
-                            value={formData.confirmarContrasena}
-                            onChange={handleInputChange}
-                            className={`w-full rounded-card border px-4 py-3 pr-12 transition-all duration-300 focus:border-accent focus:ring-2 focus:ring-accent/30 ${
+                            {...register("confirmarContrasena")}
+                            className={cn(
+                              "w-full rounded-card border px-4 py-3 pr-12 transition-all duration-300 focus:border-accent focus:ring-2 focus:ring-accent/30",
                               errors.confirmarContrasena
                                 ? "border-destructive/25 bg-destructive/10"
-                                : "border-border-subtle hover:border-border-subtle"
-                            }`}
+                                : "border-border-subtle hover:border-border-subtle",
+                            )}
                             placeholder="Confirma tu contraseña"
-                            disabled={isLoading}
+                            disabled={isSubmitting}
                             aria-invalid={Boolean(errors.confirmarContrasena)}
                             aria-describedby={
                               errors.confirmarContrasena
@@ -510,7 +444,7 @@ const RegisterPage = () => {
                               setShowConfirmPassword(!showConfirmPassword)
                             }
                             className="absolute top-1/2 right-3 -translate-y-1/2 transform text-muted transition-colors hover:text-muted"
-                            disabled={isLoading}
+                            disabled={isSubmitting}
                             aria-label={
                               showConfirmPassword
                                 ? "Ocultar contraseña"
@@ -530,7 +464,7 @@ const RegisterPage = () => {
                             className="mt-2 flex items-center gap-2 text-sm text-destructive"
                           >
                             <FiAlertCircle className="h-4 w-4" />
-                            {errors.confirmarContrasena}
+                            {errors.confirmarContrasena.message}
                           </p>
                         )}
                       </div>
@@ -551,12 +485,10 @@ const RegisterPage = () => {
                     <input
                       id="nombre"
                       type="text"
-                      name="nombre"
-                      value={formData.nombre}
-                      onChange={handleInputChange}
+                      {...register("nombre")}
                       className="w-full rounded-card border border-border-subtle px-4 py-3 transition-all duration-300 hover:border-border-subtle focus:border-accent focus:ring-2 focus:ring-accent/30"
                       placeholder="Ej: Juan Pérez"
-                      disabled={isLoading}
+                      disabled={isSubmitting}
                     />
                   </div>
 
@@ -565,10 +497,8 @@ const RegisterPage = () => {
                     <div className="flex h-5 items-center">
                       <input
                         id="terms"
-                        name="terms"
                         type="checkbox"
-                        checked={acceptedTerms}
-                        onChange={(e) => setAcceptedTerms(e.target.checked)}
+                        {...register("terms")}
                         className="h-4 w-4 rounded-control border-border-subtle text-accent focus:ring-accent/30"
                         aria-invalid={Boolean(errors.terms)}
                         aria-describedby={
@@ -605,7 +535,7 @@ const RegisterPage = () => {
                           className="mt-1 flex items-center gap-2 text-sm text-destructive"
                         >
                           <FiAlertCircle className="h-4 w-4" />
-                          {errors.terms}
+                          {errors.terms.message}
                         </p>
                       )}
                     </div>
@@ -614,11 +544,11 @@ const RegisterPage = () => {
                   {/* Botón Submit */}
                   <button
                     type="submit"
-                    disabled={isLoading}
-                    aria-busy={isLoading}
+                    disabled={isSubmitting}
+                    aria-busy={isSubmitting}
                     className="group w-full transform rounded-card bg-accent-bg px-6 py-3.5 font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:from-indigo-700 hover:to-purple-700 disabled:transform-none disabled:cursor-not-allowed disabled:opacity-50"
                   >
-                    {isLoading ? (
+                    {isSubmitting ? (
                       <div className="flex items-center justify-center gap-2">
                         <div
                           className="h-5 w-5 animate-spin rounded-full border-2 border-white border-t-transparent"
