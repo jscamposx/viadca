@@ -199,21 +199,20 @@ curl -A facebookexternalhit https://www.viadca.app/paquetes/<codigo> | grep "og:
 
 ## 10. Estado actual
 
-**Fases 1 a 7 completadas.** Siguiente: fase 8, datos (TanStack Query y
-esquemas Zod).
+**Fases 1 a 8 completadas.** Siguiente: fase 9 (estado en URL, formularios con
+React Hook Form + Zod, descomposición de `AdminPackagesPage` / `usePackageForm`
+y cierre de la migración a TypeScript estricto).
 
 Deuda conocida, con dueño asignado por fase:
 
-- **`pnpm lint` falla con 124 errores y 27 warnings, y es preexistente**
-  (en `main` eran 155 y 28). Son casi todos `no-unused-vars`, parámetros de
-  `catch` sin usar y `no-prototype-builtins`. **La puerta de cada fase es
-  "sin errores nuevos", no "cero errores"**; la migración a TypeScript
-  (fase 7) los saca a flote de todos modos.
-  Ojo con la cuenta: 15 de los que parecían errores eran falsos positivos del
-  propio config, que no incluía `eslint-plugin-react` y por tanto no sabía
-  que `<Foo />` usa la variable `Foo`. Se activó `react/jsx-uses-vars` en la
-  fase 3; el apaño `varsIgnorePattern: "^[A-Z_]"` sigue ahí y la fase 7 debe
-  poder quitarlo.
+- **`pnpm lint` falla con 101 errores y 33 warnings, y es preexistente**
+  (en `main` eran 155 y 28; al cerrar la fase 7 eran 124). Son casi todos
+  `no-unused-vars`, parámetros de `catch` sin usar y `no-prototype-builtins`.
+  **La puerta de cada fase es "sin errores nuevos", no "cero errores"**; la
+  migración final a TypeScript (fase 9) los cierra todos.
+  En la fase 8 entraron `@tanstack/eslint-plugin-query` (`flat/recommended`) y
+  `no-restricted-imports` sobre `axios` y `axiosConfig` fuera de
+  `src/shared/api/**`, ambos en **error** y con cero infracciones.
 - **`server-og.js` no puede ejecutarse**: importa `express` y `node-fetch`, y
   **ninguno de los dos está declarado como dependencia**; tampoco hay script
   `start`. Es código muerto, no un camino de servido vivo, aunque
@@ -289,11 +288,22 @@ sin comprobarse hasta que les toca reescribirse. La fase 9 quita `allowJs`.
 TypeScript 7 retiró `baseUrl`, así que `paths` se resuelve relativo al
 tsconfig.
 
-### Pruebas
+### Pruebas y capa de datos
 
 Alcance deliberadamente estrecho: las superficies puras donde un fallo es
-silencioso. Hoy, los conflictos de `cn()` y el invariante sitemap ⊆
-`ROUTES`. `pnpm verify` encadena lint, typecheck, test y build.
+silencioso. Hoy, 20 pruebas en 4 suites:
+
+- Conflictos de `cn()` con tokens propios (`src/shared/utils/cn.test.js`).
+- Invariante `SITEMAP_ROUTES ⊆ ROUTES` (`src/app/routes.test.js`).
+- Validación permisiva `parseResponse`, esquemas Zod en español
+  (`PaqueteSchema`, `MayoristaSchema`, `UsuarioSchema`, `ColaEstadoSchema`,
+  `ContactoSchema`), `desempaquetarPaginado` y `mensajeDeError`
+  (`src/shared/api/parseResponse.test.js`).
+- `AuthProvider` sobre `useProfileQuery` + `useAuthSessionStore` (Zustand) bajo
+  `StrictMode`: visita anónima sin golpear `/usuarios/profile`, deduplicación,
+  login/logout y limpieza ante `401` (`src/app/AuthContext.test.jsx`).
+
+`pnpm verify` encadena lint, typecheck, test y build.
 
 `cn()` usa `extendTailwindMerge` con nuestras escalas propias de radio y
 sombra. Sin declararlas, `cn("rounded-card", "rounded-full")` devuelve las

@@ -19,7 +19,7 @@ import LightboxModal from "@/shared/components/ui/LightboxModal";
 import { AnimatedSection } from "@/shared/hooks/useScrollAnimations";
 import Footer from "@/app/layout/Footer";
 import TrustBar from "@/shared/components/ui/TrustBar";
-import ExpandableContent from "@/shared/components/ui/ExpandableContent.jsx";
+import ExpandableContent from "@/shared/components/ui/ExpandableContent";
 import {
   FiMapPin,
   FiCalendar,

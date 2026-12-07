@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { useContactActions } from "@/shared/hooks/useContactActions"; // nuevo hook para unificar lógica
-import OptimizedImage from "@/shared/components/ui/OptimizedImage.jsx";
+import OptimizedImage from "@/shared/components/ui/OptimizedImage";
 import { ROUTES } from "@/app/routes";
 
 const Footer = ({ contactInfo, contactLoading }) => {

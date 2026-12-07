@@ -1,5 +1,5 @@
 import { useState, useCallback, useRef } from "react";
-import { cloudinaryService } from "@/shared/services/cloudinaryService.js";
+import { cloudinaryService } from "@/shared/services/cloudinaryService";
 
 export const useCloudinary = () => {
   const [isUploading, setIsUploading] = useState(false);

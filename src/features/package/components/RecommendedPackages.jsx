@@ -1,7 +1,7 @@
 import React, { useMemo } from "react";
 import { Link } from "react-router-dom";
 import { usePublicPackages } from "@/features/package/hooks/usePublicPackages";
-import OptimizedImage from "@/shared/components/ui/OptimizedImage.jsx";
+import OptimizedImage from "@/shared/components/ui/OptimizedImage";
 import { formatPrecio, sanitizeMoneda } from "@/shared/utils/priceUtils";
 import {
   AnimatedSection,

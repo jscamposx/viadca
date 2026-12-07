@@ -7,8 +7,8 @@ import {
   FiAlertCircle,
   FiLoader,
 } from "react-icons/fi";
-import { cloudinaryService } from "@/shared/services/cloudinaryService.js";
-import OptimizedImage from "./OptimizedImage.jsx";
+import { cloudinaryService } from "@/shared/services/cloudinaryService";
+import OptimizedImage from "./OptimizedImage";
 import { cn } from "@/shared/utils/cn";
 
 /**

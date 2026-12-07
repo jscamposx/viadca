@@ -21,7 +21,7 @@ import BasicInfoForm from "@/features/admin/components/BasicInfoForm";
 import PricingForm from "@/features/admin/components/PricingForm";
 import LocationSelector from "@/features/admin/components/LocationSelector";
 import DestinationImageManager from "@/features/admin/components/DestinationImageManager";
-import HotelFinder from "@/features/admin/components/HotelFinder.jsx";
+import HotelFinder from "@/features/admin/components/HotelFinder";
 import MayoristasForm from "@/features/admin/components/MayoristasForm";
 import ConfigurationForm from "@/features/admin/components/ConfigurationForm";
 import UsuariosVisibilidadForm from "@/features/admin/components/UsuariosVisibilidadForm";

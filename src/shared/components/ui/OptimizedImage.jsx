@@ -8,8 +8,8 @@ import React, {
 import {
   getImageUrl,
   getResponsiveImageUrls,
-} from "@/shared/utils/imageUtils.js";
-import { cloudinaryService } from "@/shared/services/cloudinaryService.js";
+} from "@/shared/utils/imageUtils";
+import { cloudinaryService } from "@/shared/services/cloudinaryService";
 import { cn } from "@/shared/utils/cn";
 
 /**

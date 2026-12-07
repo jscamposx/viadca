@@ -25,7 +25,7 @@ import {
 // Import Cloudinary (named + default fallback al final para robustez en dev hot reload)
 import cloudinaryDefault, {
   cloudinaryService as cloudinaryNamed,
-} from "@/shared/services/cloudinaryService.js";
+} from "@/shared/services/cloudinaryService";
 import { ROUTES } from "@/app/routes";
 
 const isUUID = (str) =>
