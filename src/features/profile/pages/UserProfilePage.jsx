@@ -20,6 +20,10 @@ import authService from "@/shared/api/authService";
 import PageTransition from "@/shared/components/ui/PageTransition";
 import { ROUTES } from "@/app/routes";
 import { usePageSeo } from "@/app/usePageSeo";
+import { cn } from "@/shared/utils/cn";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { ProfileFormSchema } from "@/features/profile/schemas";
 
 const UserProfilePage = () => {
   usePageSeo(ROUTES.profile);
@@ -28,22 +32,32 @@ const UserProfilePage = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
+  // El perfil llega del backend con tres nombres posibles para lo mismo.
+  const nombreGuardado =
+    user?.nombre || user?.nombre_completo || user?.nombreCompleto || "";
+  const correoGuardado = user?.correo || user?.email || "";
+
+  const {
+    register: campo,
+    handleSubmit,
+    reset,
+    formState: { errors, isSubmitting },
+  } = useForm({
+    resolver: zodResolver(ProfileFormSchema),
+    defaultValues: { nombre: "", correo: "" },
+  });
+
   const [isEditing, setIsEditing] = useState(false);
-  const [formData, setFormData] = useState({ nombre: "", correo: "" });
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState(null);
   const [pwdLoading, setPwdLoading] = useState(false);
 
-  // Inicializar datos
+  // Los valores llegan despues del primer render, cuando responde la API.
   useEffect(() => {
     if (user) {
-      setFormData({
-        nombre:
-          user.nombre || user.nombre_completo || user.nombreCompleto || "",
-        correo: user.correo || user.email || "",
-      });
+      reset({ nombre: nombreGuardado, correo: correoGuardado });
     }
-  }, [user]);
+  }, [user, nombreGuardado, correoGuardado, reset]);
 
   const isInitialLoading = !user;
   const isVerified = Boolean(
@@ -66,30 +80,20 @@ const UserProfilePage = () => {
     navigate(ROUTES.home, { replace: true });
   };
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  const enviar = async ({ nombre, correo }) => {
     if (isInitialLoading) return;
-    setLoading(true);
     setMessage(null);
     try {
-      const prevNombre =
-        user?.nombre || user?.nombre_completo || user?.nombreCompleto || "";
-      const prevCorreo = user?.correo || user?.email || "";
-
-      if (formData.nombre === prevNombre && formData.correo === prevCorreo) {
+      if (nombre === nombreGuardado && correo === correoGuardado) {
         setMessage({ type: "info", text: "No hay cambios para guardar" });
         setIsEditing(false);
         return;
       }
 
+      // Solo se manda lo que cambio: el PATCH es parcial.
       const updateData = {};
-      if (formData.nombre !== prevNombre) updateData.nombre = formData.nombre;
-      if (formData.correo !== prevCorreo) updateData.email = formData.correo;
+      if (nombre !== nombreGuardado) updateData.nombre = nombre;
+      if (correo !== correoGuardado) updateData.email = correo;
 
       await authService.updateProfile(updateData);
       await updateProfile();
@@ -101,8 +105,6 @@ const UserProfilePage = () => {
         type: "error",
         text: error.response?.data?.message || "Error al actualizar el perfil",
       });
-    } finally {
-      setLoading(false);
     }
   };
 
@@ -135,7 +137,7 @@ const UserProfilePage = () => {
         type: "success",
         text: "Datos sincronizados correctamente.",
       });
-    } catch (e) {
+    } catch {
       setMessage({ type: "error", text: "No se pudo sincronizar el perfil." });
     } finally {
       setLoading(false);
@@ -143,11 +145,7 @@ const UserProfilePage = () => {
   };
 
   const handleCancel = () => {
-    setFormData({
-      nombre:
-        user?.nombre || user?.nombre_completo || user?.nombreCompleto || "",
-      correo: user?.correo || user?.email || "",
-    });
+    reset({ nombre: nombreGuardado, correo: correoGuardado });
     setIsEditing(false);
     setMessage(null);
   };
@@ -191,7 +189,7 @@ const UserProfilePage = () => {
                 onClick={handleBack}
                 className="group mb-4 flex items-center gap-2 text-sm font-medium text-accent transition-colors hover:text-white"
               >
-                <div className="border-accent/25 rounded-full border p-1 transition-colors group-hover:border-white">
+                <div className="rounded-full border border-accent/25 p-1 transition-colors group-hover:border-white">
                   <FiArrowLeft />
                 </div>
                 Volver
@@ -263,7 +261,7 @@ const UserProfilePage = () => {
                 className="mt-4 flex w-full items-center justify-center gap-2 rounded-card border border-border-subtle bg-card p-3 text-sm font-medium text-muted transition-all hover:bg-window hover:text-accent"
               >
                 <FiRefreshCw
-                  className={`h-4 w-4 ${loading ? "animate-spin" : ""}`}
+                  className={cn("h-4 w-4", loading && "animate-spin")}
                 />
                 Sincronizar datos
               </button>
@@ -298,7 +296,7 @@ const UserProfilePage = () => {
                   )}
                 </div>
 
-                <form onSubmit={handleSubmit}>
+                <form onSubmit={handleSubmit(enviar)} noValidate>
                   <div className="mb-6 grid grid-cols-1 gap-8 md:grid-cols-2">
                     {/* Input: Nombre */}
                     <div className="space-y-2">
@@ -312,15 +310,13 @@ const UserProfilePage = () => {
                         <input
                           id={`${fieldId}-nombre`}
                           type="text"
-                          name="nombre"
-                          value={formData.nombre}
-                          onChange={handleChange}
+                          {...campo("nombre")}
                           className="w-full border-b-2 border-border-subtle bg-transparent px-0 py-2 text-base font-bold text-fg placeholder-muted transition-colors outline-none focus:border-accent"
                           placeholder="Tu Nombre"
                         />
                       ) : (
                         <div className="border-b border-transparent py-2 text-base font-bold text-fg">
-                          {formData.nombre || "Sin nombre"}
+                          {nombreGuardado || "Sin nombre"}
                         </div>
                       )}
                     </div>
@@ -337,15 +333,27 @@ const UserProfilePage = () => {
                         <input
                           id={`${fieldId}-correo`}
                           type="email"
-                          name="correo"
-                          value={formData.correo}
-                          onChange={handleChange}
+                          {...campo("correo")}
                           className="w-full border-b-2 border-border-subtle bg-transparent px-0 py-2 text-base font-bold text-fg placeholder-muted transition-colors outline-none focus:border-accent"
+                          aria-invalid={Boolean(errors.correo)}
+                          aria-describedby={
+                            errors.correo
+                              ? `${fieldId}-correo-error`
+                              : undefined
+                          }
                         />
                       ) : (
                         <div className="border-b border-transparent py-2 text-base font-bold text-fg">
-                          {formData.correo}
+                          {correoGuardado}
                         </div>
+                      )}
+                      {isEditing && errors.correo && (
+                        <p
+                          id={`${fieldId}-correo-error`}
+                          className="text-sm font-medium text-destructive"
+                        >
+                          {errors.correo.message}
+                        </p>
                       )}
                     </div>
                   </div>
@@ -393,10 +401,10 @@ const UserProfilePage = () => {
                         </button>
                         <button
                           type="submit"
-                          disabled={loading}
+                          disabled={isSubmitting}
                           className="flex items-center gap-2 rounded-control bg-accent-bg px-6 py-2 text-sm font-bold text-white transition-all hover:bg-accent-bg disabled:opacity-70"
                         >
-                          {loading ? "Guardando..." : "Guardar Cambios"}
+                          {isSubmitting ? "Guardando..." : "Guardar Cambios"}
                         </button>
                       </motion.div>
                     )}

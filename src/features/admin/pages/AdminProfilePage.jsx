@@ -15,53 +15,50 @@ import {
 import { motion, AnimatePresence } from "framer-motion";
 import { useAuth } from "@/app/AuthContext";
 import authService from "@/shared/api/authService";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { ProfileFormSchema } from "@/features/profile";
 
 const AdminProfilePage = () => {
   const fieldId = useId();
   const { user, updateProfile } = useAuth();
-  const [isEditing, setIsEditing] = useState(false);
-  const [formData, setFormData] = useState({
-    nombre: "",
-    correo: "",
+  // El perfil llega del backend con dos nombres posibles para lo mismo.
+  const nombreGuardado = user?.nombre || user?.nombre_completo || "";
+  const correoGuardado = user?.correo || user?.email || "";
+
+  const {
+    register: campo,
+    handleSubmit,
+    reset,
+    formState: { errors, isSubmitting },
+  } = useForm({
+    resolver: zodResolver(ProfileFormSchema),
+    defaultValues: { nombre: "", correo: "" },
   });
-  const [loading, setLoading] = useState(false);
+
+  const [isEditing, setIsEditing] = useState(false);
   const [message, setMessage] = useState(null);
   const [pwdLoading, setPwdLoading] = useState(false);
   const [pwdMsg, setPwdMsg] = useState(null);
 
+  // Los valores llegan despues del primer render, cuando responde la API.
   useEffect(() => {
     if (user) {
-      setFormData({
-        nombre: user.nombre || user.nombre_completo || "",
-        correo: user.correo || user.email || "",
-      });
+      reset({ nombre: nombreGuardado, correo: correoGuardado });
     }
-  }, [user]);
+  }, [user, nombreGuardado, correoGuardado, reset]);
 
   const isInitialLoading = !user;
 
-  const handleInputChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  const enviar = async ({ nombre, correo }) => {
     if (isInitialLoading) return;
-    setLoading(true);
     setMessage(null);
 
     try {
+      // Solo se manda lo que cambio: el PATCH es parcial.
       const updateData = {};
-      if (formData.nombre !== (user?.nombre || user?.nombre_completo || "")) {
-        updateData.nombre = formData.nombre;
-      }
-      if (formData.correo !== (user?.correo || user?.email || "")) {
-        updateData.email = formData.correo;
-      }
+      if (nombre !== nombreGuardado) updateData.nombre = nombre;
+      if (correo !== correoGuardado) updateData.email = correo;
 
       if (Object.keys(updateData).length === 0) {
         setMessage({ type: "info", text: "Sin cambios para guardar." });
@@ -82,16 +79,11 @@ const AdminProfilePage = () => {
         type: "error",
         text: error.response?.data?.message || "Error al actualizar.",
       });
-    } finally {
-      setLoading(false);
     }
   };
 
   const handleCancel = () => {
-    setFormData({
-      nombre: user?.nombre || user?.nombre_completo || "",
-      correo: user?.correo || user?.email || "",
-    });
+    reset({ nombre: nombreGuardado, correo: correoGuardado });
     setIsEditing(false);
     setMessage(null);
   };
@@ -287,7 +279,11 @@ const AdminProfilePage = () => {
                 )}
               </div>
 
-              <form onSubmit={handleSubmit} className="relative z-10">
+              <form
+                onSubmit={handleSubmit(enviar)}
+                noValidate
+                className="relative z-10"
+              >
                 <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
                   {/* Input Nombre */}
                   <div className="space-y-2">
@@ -306,17 +302,21 @@ const AdminProfilePage = () => {
                         <input
                           id={`${fieldId}-nombre`}
                           type="text"
-                          name="nombre"
-                          value={formData.nombre}
-                          onChange={handleInputChange}
-                          disabled={loading}
-                          className="focus:ring-accent/30 w-full rounded-card border-2 border-border-subtle bg-window/50 py-3.5 pr-4 pl-12 font-medium text-fg transition-all outline-none focus:border-accent focus:bg-card focus:ring-4"
+                          {...campo("nombre")}
+                          disabled={isSubmitting}
+                          className="w-full rounded-card border-2 border-border-subtle bg-window/50 py-3.5 pr-4 pl-12 font-medium text-fg transition-all outline-none focus:border-accent focus:bg-card focus:ring-4 focus:ring-accent/30"
                           placeholder="Ej. Juan Pérez"
+                          aria-invalid={Boolean(errors.nombre)}
+                          aria-describedby={
+                            errors.nombre
+                              ? `${fieldId}-nombre-error`
+                              : undefined
+                          }
                         />
                       </div>
                     ) : (
                       <div className="border-b border-border-subtle px-1 py-3 text-lg font-bold text-fg">
-                        {formData.nombre}
+                        {nombreGuardado}
                       </div>
                     )}
                   </div>
@@ -338,23 +338,35 @@ const AdminProfilePage = () => {
                         <input
                           id={`${fieldId}-correo`}
                           type="email"
-                          name="correo"
-                          value={formData.correo}
-                          onChange={handleInputChange}
-                          disabled={loading}
-                          className="focus:ring-accent/30 w-full rounded-card border-2 border-border-subtle bg-window/50 py-3.5 pr-4 pl-12 font-medium text-fg transition-all outline-none focus:border-accent focus:bg-card focus:ring-4"
+                          {...campo("correo")}
+                          disabled={isSubmitting}
+                          className="w-full rounded-card border-2 border-border-subtle bg-window/50 py-3.5 pr-4 pl-12 font-medium text-fg transition-all outline-none focus:border-accent focus:bg-card focus:ring-4 focus:ring-accent/30"
                           placeholder="ejemplo@correo.com"
+                          aria-invalid={Boolean(errors.correo)}
+                          aria-describedby={
+                            errors.correo
+                              ? `${fieldId}-correo-error`
+                              : undefined
+                          }
                         />
                       </div>
                     ) : (
                       <div className="flex items-center gap-2 border-b border-border-subtle px-1 py-3 text-lg font-bold text-fg">
-                        {formData.correo}
+                        {correoGuardado}
                         {!isVerified && (
                           <span className="rounded-control bg-warning/10 px-2 py-0.5 text-xs font-bold text-warning">
                             Sin verificar
                           </span>
                         )}
                       </div>
+                    )}
+                    {isEditing && errors.correo && (
+                      <p
+                        id={`${fieldId}-correo-error`}
+                        className="ml-1 text-sm font-medium text-destructive"
+                      >
+                        {errors.correo.message}
+                      </p>
                     )}
                   </div>
 
@@ -424,11 +436,10 @@ const AdminProfilePage = () => {
                     </button>
                     <button
                       type="submit"
-                      disabled={loading}
-                      // Color sólido índigo
-                      className="disabled: flex items-center gap-2 rounded-card bg-accent-bg px-8 py-2.5 text-sm font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-accent-bg disabled:transform-none disabled:opacity-70"
+                      disabled={isSubmitting}
+                      className="flex items-center gap-2 rounded-card bg-accent-bg px-8 py-2.5 text-sm font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-accent-bg disabled:transform-none disabled:opacity-70"
                     >
-                      {loading ? (
+                      {isSubmitting ? (
                         <>
                           <div className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
                           Guardando...

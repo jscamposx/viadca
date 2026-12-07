@@ -17,19 +17,30 @@ import { getImageUrl } from "@/shared/utils/imageUtils";
 import OptimizedImage from "@/shared/components/ui/OptimizedImage";
 import { toPackage } from "@/app/routes";
 import { Link } from "react-router-dom";
+import { cn } from "@/shared/utils/cn";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { BuscarPaqueteSchema } from "@/features/admin/schemas";
 
 /**
  * Panel para buscar paquetes por su código URL y generar una lista temporal
  * utilizable para exportar datos (por ejemplo hacia Excel externo). No altera el backend.
  */
 export default function PackageLookupPanel() {
-  const [codigo, setCodigo] = useState("");
+  const {
+    register: campo,
+    handleSubmit,
+    reset,
+    watch,
+  } = useForm({
+    resolver: zodResolver(BuscarPaqueteSchema),
+    defaultValues: { codigo: "" },
+  });
+  const escrito = watch("codigo").trim();
+
   const [items, setItems] = useState([]); // {data, loading, error}
-  // Estado mínimo: sin exportaciones masivas ni CSV
   const [isFetching, setIsFetching] = useState(false);
   const [error, setError] = useState(null);
-  // Resolución silenciosa de ID (bandera interna opcional)
-  const [resolvingId, setResolvingId] = useState(false); // TODO: podría eliminarse si no se requiere feedback interno
   const { notify } = useNotifications();
   const STORAGE_KEY = "cotizador_paquetes";
 
@@ -57,20 +68,8 @@ export default function PackageLookupPanel() {
     }
   }, [items]);
 
-  const handleAdd = async (e) => {
-    e.preventDefault();
-    // Permitir pegar URL completa y extraer último segmento
-    let trimmed = codigo.trim();
-    if (/^https?:\/\//i.test(trimmed)) {
-      try {
-        const urlObj = new URL(trimmed);
-        const parts = urlObj.pathname.split("/").filter(Boolean);
-        trimmed = parts[parts.length - 1] || trimmed;
-      } catch (_) {
-        // si falla, seguimos con el texto original
-      }
-    }
-    if (!trimmed) return;
+  // `codigo` ya viene con la URL reducida a su ultimo segmento.
+  const agregar = async ({ codigo: trimmed }) => {
     // evitar duplicados por código URL
     if (items.some((i) => i.data?.codigo_url === trimmed)) {
       setError("Ya agregado");
@@ -105,7 +104,7 @@ export default function PackageLookupPanel() {
         { id: Date.now(), data: normalized, addedAt: new Date().toISOString() },
       ]);
       notify.success("Paquete añadido a la lista");
-      setCodigo("");
+      reset();
     } catch (err) {
       console.error(err);
       const msg =
@@ -126,7 +125,9 @@ export default function PackageLookupPanel() {
     setItems([]);
     try {
       window.localStorage.removeItem(STORAGE_KEY);
-    } catch (_) {}
+    } catch {
+      // Si el navegador no deja escribir, la lista ya se vacio en memoria.
+    }
     notify.info("Lista vaciada");
   };
 
@@ -146,6 +147,28 @@ export default function PackageLookupPanel() {
       .replace(/[^a-z0-9]+/g, "-")
       .replace(/^-+|-+$/g, "")
       .substring(0, 80) || "cotizacion";
+
+  const resolveIdFromAdmin = async (codigoUrl) => {
+    if (!codigoUrl) return null;
+    try {
+      const resp = await getPaquetes(1, 20, codigoUrl);
+      const list = resp?.data?.data || resp?.data || [];
+      if (Array.isArray(list)) {
+        // buscar coincidencia exacta en cualquier forma del código
+        const found = list.find((p) =>
+          [p.codigo, p.codigo_url, p.codigoUrl].some(
+            (c) =>
+              c && String(c).toLowerCase() === String(codigoUrl).toLowerCase(),
+          ),
+        );
+        return found?.id || found?._id || null;
+      }
+      return null;
+    } catch (e) {
+      console.warn("No se pudo resolver ID vía admin", e);
+      return null;
+    }
+  };
 
   const handleExportSingle = async (rawId, codigoRef, itemId) => {
     let paqueteId = rawId || null;
@@ -201,51 +224,6 @@ export default function PackageLookupPanel() {
     );
   };
 
-  const resolveIdFromAdmin = async (codigoUrl) => {
-    if (!codigoUrl) return null;
-    setResolvingId(true);
-    try {
-      const resp = await getPaquetes(1, 20, codigoUrl);
-      const list = resp?.data?.data || resp?.data || [];
-      if (Array.isArray(list)) {
-        // buscar coincidencia exacta en cualquier forma del código
-        const found = list.find((p) =>
-          [p.codigo, p.codigo_url, p.codigoUrl].some(
-            (c) =>
-              c && String(c).toLowerCase() === String(codigoUrl).toLowerCase(),
-          ),
-        );
-        return found?.id || found?._id || null;
-      }
-      return null;
-    } catch (e) {
-      console.warn("No se pudo resolver ID vía admin", e);
-      return null;
-    } finally {
-      setResolvingId(false);
-    }
-  };
-
-  const handleResolveMissingId = async (itemId) => {
-    // Mantener función (ahora silenciosa) para futura resolución automática
-    const idx = items.findIndex((i) => i.id === itemId);
-    if (idx === -1) return;
-    const current = items[idx];
-    const codigoRef =
-      current?.data?.codigo_url ||
-      current?.data?.codigoUrl ||
-      current?.data?.codigo;
-    if (!codigoRef) return;
-    const newId = await resolveIdFromAdmin(codigoRef);
-    if (newId) {
-      setItems((prev) =>
-        prev.map((it) =>
-          it.id === itemId ? { ...it, data: { ...it.data, id: newId } } : it,
-        ),
-      );
-    }
-  };
-
   // Se eliminaron: exportación masiva y generación de CSV para versión simplificada
 
   return (
@@ -267,25 +245,24 @@ export default function PackageLookupPanel() {
         </p>
       </div>
       <form
-        onSubmit={handleAdd}
+        onSubmit={handleSubmit(agregar)}
         className="mb-6 flex flex-col gap-3 sm:flex-row"
       >
         <div className="relative flex-1">
           <FiLink className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted" />
           <input
             type="text"
-            value={codigo}
-            onChange={(e) => setCodigo(e.target.value)}
+            {...campo("codigo")}
             placeholder="ej: WMYv0 o aventura-en-costa-rica"
             className="w-full rounded-card border border-white/60 bg-white/70 py-3 pr-3 pl-9 text-sm backdrop-blur-md placeholder:text-muted focus:border-accent focus:ring-2 focus:ring-accent/30"
           />
         </div>
         <button
           type="submit"
-          disabled={isFetching || !codigo.trim()}
+          disabled={isFetching || !escrito}
           className="focus-ring-custom relative inline-flex items-center justify-center gap-2 rounded-card bg-accent-bg px-5 py-3 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:from-blue-600 hover:via-indigo-500 hover:to-purple-600 disabled:opacity-50"
         >
-          <FiSearch className={`h-4 w-4 ${isFetching ? "animate-spin" : ""}`} />
+          <FiSearch className={cn("h-4 w-4", isFetching && "animate-spin")} />
           Añadir
           <span className="absolute inset-0 rounded-card opacity-0 transition-opacity group-hover:opacity-100" />
         </button>
@@ -396,7 +373,7 @@ export default function PackageLookupPanel() {
                     </td>
                     <td className="px-4 py-2">
                       <span
-                        className={`rounded-full border px-2 py-1 text-xs font-medium backdrop-blur-sm ${p.activo ? "bg-success/10 border-success/25 text-success" : "border-border-subtle bg-divider/70 text-muted"}`}
+                        className={`rounded-full border px-2 py-1 text-xs font-medium backdrop-blur-sm ${p.activo ? "border-success/25 bg-success/10 text-success" : "border-border-subtle bg-divider/70 text-muted"}`}
                       >
                         {p.activo ? "Activo" : "Inactivo"}
                       </span>

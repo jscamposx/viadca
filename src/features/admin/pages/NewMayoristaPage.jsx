@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import {
   useMayorista,
@@ -16,6 +16,10 @@ import {
   FiX,
 } from "react-icons/fi";
 import { ROUTES } from "@/app/routes";
+import { cn } from "@/shared/utils/cn";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { MayoristaFormSchema } from "@/features/admin/schemas";
 
 const NewMayoristaPage = () => {
   const navigate = useNavigate();
@@ -28,13 +32,19 @@ const NewMayoristaPage = () => {
     error: mayoristaError,
   } = useMayorista(isEditing ? id : null);
 
-  const [formData, setFormData] = useState({
-    nombre: "",
-    tipo_producto: "",
+  const {
+    register: campo,
+    handleSubmit,
+    reset,
+    watch,
+    formState: { errors, isSubmitting },
+  } = useForm({
+    resolver: zodResolver(MayoristaFormSchema),
+    defaultValues: { nombre: "", tipo_producto: "" },
   });
 
-  const [errors, setErrors] = useState({});
-  const [isLoading, setIsLoading] = useState(false);
+  const nombreEscrito = watch("nombre").trim();
+  const tipoElegido = watch("tipo_producto");
 
   const tiposProducto = [
     "Circuito",
@@ -47,14 +57,15 @@ const NewMayoristaPage = () => {
     "Crucero",
   ];
 
+  // Los valores llegan despues del primer render, cuando responde la API.
   useEffect(() => {
     if (mayoristaActual) {
-      setFormData({
+      reset({
         nombre: mayoristaActual.nombre || "",
         tipo_producto: mayoristaActual.tipo_producto || "",
       });
     }
-  }, [mayoristaActual]);
+  }, [mayoristaActual, reset]);
 
   useEffect(() => {
     if (isEditing && mayoristaError) {
@@ -62,53 +73,9 @@ const NewMayoristaPage = () => {
     }
   }, [isEditing, mayoristaError, navigate]);
 
-  const handleInputChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-
-    if (errors[name]) {
-      setErrors((prev) => ({
-        ...prev,
-        [name]: "",
-      }));
-    }
-  };
-
-  const validateForm = () => {
-    const newErrors = {};
-
-    if (!formData.nombre.trim()) {
-      newErrors.nombre = "El nombre es obligatorio";
-    } else if (formData.nombre.trim().length < 2) {
-      newErrors.nombre = "El nombre debe tener al menos 2 caracteres";
-    }
-
-    if (!formData.tipo_producto) {
-      newErrors.tipo_producto = "El tipo de producto es obligatorio";
-    }
-
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-
-    if (!validateForm()) {
-      return;
-    }
-
-    setIsLoading(true);
-
+  // Zod ya recorto el nombre, asi que los valores validados son el payload.
+  const enviar = async (mayoristData) => {
     try {
-      const mayoristData = {
-        nombre: formData.nombre.trim(),
-        tipo_producto: formData.tipo_producto,
-      };
-
       let opPromise;
       if (isEditing) {
         opPromise = updateMayorista(id, mayoristData);
@@ -134,8 +101,6 @@ const NewMayoristaPage = () => {
       if (import.meta.env.DEV) {
         console.error("❌ Error al guardar mayorista:", error);
       }
-    } finally {
-      setIsLoading(false);
     }
   };
 
@@ -182,7 +147,11 @@ const NewMayoristaPage = () => {
 
         {/* Formulario mejorado */}
         <div className="overflow-hidden rounded-card border border-border-subtle bg-gradient-to-br from-white via-gray-50 to-white">
-          <form onSubmit={handleSubmit} className="divide-y divide-divider">
+          <form
+            onSubmit={handleSubmit(enviar)}
+            noValidate
+            className="divide-y divide-divider"
+          >
             {/* Header del formulario con gradiente */}
             <div className="border-b border-border-subtle bg-accent/10 p-4 sm:p-6">
               <div className="flex items-center gap-3 sm:gap-4">
@@ -220,19 +189,18 @@ const NewMayoristaPage = () => {
                     <input
                       type="text"
                       id="nombre"
-                      name="nombre"
-                      value={formData.nombre}
-                      onChange={handleInputChange}
-                      className={`focus:ring-accent/30 w-full rounded-card border-2 px-6 py-4 text-base font-medium placeholder-muted transition-all duration-300 focus:border-accent focus:ring-4 ${
+                      {...campo("nombre")}
+                      className={cn(
+                        "w-full rounded-card border-2 px-6 py-4 text-base font-medium placeholder-muted transition-all duration-300 focus:border-accent focus:ring-4 focus:ring-accent/30",
                         errors.nombre
-                          ? "focus:ring-destructive/30 border-destructive/25 bg-destructive/10 focus:border-destructive"
-                          : formData.nombre.trim()
-                            ? "focus:ring-success/30 border-success/25 bg-success/10 focus:border-success"
-                            : "border-border-subtle bg-window hover:border-border-subtle hover:bg-card"
-                      }`}
+                          ? "border-destructive/25 bg-destructive/10 focus:border-destructive focus:ring-destructive/30"
+                          : nombreEscrito
+                            ? "border-success/25 bg-success/10 focus:border-success focus:ring-success/30"
+                            : "border-border-subtle bg-window hover:border-border-subtle hover:bg-card",
+                      )}
                       placeholder="Ej: Agencia de Viajes Central"
                     />
-                    {formData.nombre.trim() && !errors.nombre && (
+                    {nombreEscrito && !errors.nombre && (
                       <div className="absolute top-1/2 right-4 -translate-y-1/2 transform">
                         <div className="rounded-full bg-success-bg p-1">
                           <FiCheckCircle className="h-4 w-4 text-white" />
@@ -251,7 +219,7 @@ const NewMayoristaPage = () => {
                     <div className="mt-3 rounded-card border-2 border-destructive/25 bg-destructive/10 p-4">
                       <p className="flex items-center gap-3 text-sm font-semibold text-destructive">
                         <FiAlertCircle className="h-5 w-5" />
-                        {errors.nombre}
+                        {errors.nombre.message}
                       </p>
                     </div>
                   )}
@@ -273,16 +241,15 @@ const NewMayoristaPage = () => {
                   <div className="group relative">
                     <select
                       id="tipo_producto"
-                      name="tipo_producto"
-                      value={formData.tipo_producto}
-                      onChange={handleInputChange}
-                      className={`focus:ring-accent/30 w-full cursor-pointer appearance-none rounded-card border-2 px-6 py-4 text-base font-medium transition-all duration-300 focus:border-accent focus:ring-4 ${
+                      {...campo("tipo_producto")}
+                      className={cn(
+                        "w-full cursor-pointer appearance-none rounded-card border-2 px-6 py-4 text-base font-medium transition-all duration-300 focus:border-accent focus:ring-4 focus:ring-accent/30",
                         errors.tipo_producto
-                          ? "focus:ring-destructive/30 border-destructive/25 bg-destructive/10 focus:border-destructive"
-                          : formData.tipo_producto
-                            ? "focus:ring-success/30 border-success/25 bg-success/10 focus:border-success"
-                            : "border-border-subtle bg-window hover:border-border-subtle hover:bg-card"
-                      }`}
+                          ? "border-destructive/25 bg-destructive/10 focus:border-destructive focus:ring-destructive/30"
+                          : tipoElegido
+                            ? "border-success/25 bg-success/10 focus:border-success focus:ring-success/30"
+                            : "border-border-subtle bg-window hover:border-border-subtle hover:bg-card",
+                      )}
                     >
                       <option value="">Selecciona un tipo de producto</option>
                       {tiposProducto.map((tipo) => (
@@ -304,7 +271,7 @@ const NewMayoristaPage = () => {
                         />
                       </svg>
                     </div>
-                    {formData.tipo_producto && !errors.tipo_producto && (
+                    {tipoElegido && !errors.tipo_producto && (
                       <div className="absolute top-1/2 right-12 -translate-y-1/2 transform">
                         <div className="rounded-full bg-success-bg p-1">
                           <FiCheckCircle className="h-4 w-4 text-white" />
@@ -316,7 +283,7 @@ const NewMayoristaPage = () => {
                     <div className="mt-3 rounded-card border-2 border-destructive/25 bg-destructive/10 p-4">
                       <p className="flex items-center gap-3 text-sm font-semibold text-destructive">
                         <FiAlertCircle className="h-5 w-5" />
-                        {errors.tipo_producto}
+                        {errors.tipo_producto.message}
                       </p>
                     </div>
                   )}
@@ -331,17 +298,17 @@ const NewMayoristaPage = () => {
                   type="button"
                   onClick={handleCancel}
                   className="group flex transform items-center justify-center gap-2 rounded-card border-2 border-border-subtle px-4 py-3 text-sm font-semibold text-fg transition-all duration-300 hover:-translate-y-1 hover:border-border-subtle hover:bg-card sm:gap-3 sm:rounded-card sm:px-6 sm:py-4 sm:text-base"
-                  disabled={isLoading}
+                  disabled={isSubmitting}
                 >
                   <FiX className="h-4 w-4 transition-transform duration-300 group-hover:rotate-90 sm:h-5 sm:w-5" />
                   <span>Cancelar</span>
                 </button>
                 <button
                   type="submit"
-                  disabled={isLoading}
+                  disabled={isSubmitting}
                   className="group flex transform items-center justify-center gap-2 rounded-card bg-accent-bg px-6 py-3 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:from-purple-700 hover:to-indigo-800 disabled:cursor-not-allowed disabled:opacity-50 sm:gap-3 sm:rounded-card sm:px-8 sm:py-4 sm:text-base"
                 >
-                  {isLoading ? (
+                  {isSubmitting ? (
                     <>
                       <div className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent sm:h-5 sm:w-5"></div>
                       <span>
