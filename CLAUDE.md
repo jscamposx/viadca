@@ -199,14 +199,20 @@ curl -A facebookexternalhit https://www.viadca.app/paquetes/<codigo> | grep "og:
 
 ## 10. Estado actual
 
-**Fases 1 a 8 completadas.** Siguiente: fase 9 (estado en URL, formularios con
-React Hook Form + Zod, descomposición de `AdminPackagesPage` / `usePackageForm`
-y cierre de la migración a TypeScript estricto).
+**Fases 1 a 8 completadas. Fase 9 empezada:** `src/shared/api` y
+`src/shared/utils` ya están en TypeScript (37 `.ts`, con los tipos del
+dominio derivados de 16 esquemas Zod por `z.infer`, no escritos a mano).
+
+Queda de la fase 9: estado en URL, formularios con React Hook Form + Zod,
+descomposición de `AdminPackagesPage` (2.030 líneas) y `usePackageForm`
+(1.775), y convertir los 51 `.js` y 133 `.jsx` restantes para poder quitar
+`allowJs` y encender `typescript-eslint` con comprobación de tipos.
 
 Deuda conocida, con dueño asignado por fase:
 
-- **`pnpm lint` falla con 101 errores y 33 warnings, y es preexistente**
-  (en `main` eran 155 y 28; al cerrar la fase 7 eran 124). Son casi todos
+- **`pnpm lint` falla con 85 errores y 33 warnings, y es preexistente**
+  (en `main` eran 155 y 28; al cerrar la fase 7 eran 124 y la 8, 101; la
+  migración a TypeScript cierra unos 16 por carpeta convertida). Son casi todos
   `no-unused-vars`, parámetros de `catch` sin usar y `no-prototype-builtins`.
   **La puerta de cada fase es "sin errores nuevos", no "cero errores"**; la
   migración final a TypeScript (fase 9) los cierra todos.
