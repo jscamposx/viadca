@@ -13,33 +13,33 @@ import {
 } from "react-icons/fi";
 import { ROUTES } from "@/app/routes";
 import { usePageSeo } from "@/app/usePageSeo";
+import { cn } from "@/shared/utils/cn";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { ForgotPasswordSchema } from "@/features/auth/schemas";
 
 const ForgotPasswordPage = () => {
   usePageSeo(ROUTES.forgotPassword);
   const { forgotPassword } = useAuth();
 
-  const [email, setEmail] = useState("");
-  const [isLoading, setIsLoading] = useState(false);
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors, isSubmitting },
+  } = useForm({
+    resolver: zodResolver(ForgotPasswordSchema),
+    defaultValues: { email: "" },
+  });
+
   const [message, setMessage] = useState("");
   const [isSuccess, setIsSuccess] = useState(false);
-  const [error, setError] = useState("");
+  // Error que viene del servidor; los del formulario los lleva RHF.
+  const [serverError, setServerError] = useState("");
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-
-    if (!email.trim()) {
-      setError("El email es requerido");
-      return;
-    }
-
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setError("El email no es válido");
-      return;
-    }
-
-    setIsLoading(true);
+  const enviar = async ({ email }) => {
     setMessage("");
-    setError("");
+    setServerError("");
 
     try {
       const response = await forgotPassword(email);
@@ -49,20 +49,10 @@ const ForgotPasswordPage = () => {
           "Se ha enviado un enlace de recuperación a tu email",
       );
     } catch (error) {
-      if (error.response?.data?.message) {
-        setError(error.response.data.message);
-      } else {
-        setError("Error al enviar el email de recuperación. Intenta de nuevo.");
-      }
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  const handleEmailChange = (e) => {
-    setEmail(e.target.value);
-    if (error) {
-      setError("");
+      setServerError(
+        error.response?.data?.message ||
+          "Error al enviar el email de recuperación. Intenta de nuevo.",
+      );
     }
   };
 
@@ -170,7 +160,7 @@ const ForgotPasswordPage = () => {
                   <button
                     onClick={() => {
                       setIsSuccess(false);
-                      setEmail("");
+                      reset();
                       setMessage("");
                     }}
                     className="w-full text-center font-medium text-success transition-colors hover:text-success"
@@ -303,19 +293,23 @@ const ForgotPasswordPage = () => {
                   </p>
                 </div>
 
-                {/* Mensaje de error */}
-                {error && (
+                {/* Mensaje de error del servidor */}
+                {serverError && (
                   <div
                     className="mb-6 flex items-start gap-3 rounded-card border border-destructive/25 bg-destructive/10 p-4 text-destructive"
                     role="alert"
                     aria-live="assertive"
                   >
                     <FiAlertCircle className="mt-0.5 h-5 w-5 flex-shrink-0" />
-                    <span className="text-sm font-medium">{error}</span>
+                    <span className="text-sm font-medium">{serverError}</span>
                   </div>
                 )}
 
-                <form onSubmit={handleSubmit} className="space-y-6">
+                <form
+                  onSubmit={handleSubmit(enviar)}
+                  className="space-y-6"
+                  noValidate
+                >
                   {/* Campo Email */}
                   <div>
                     <label
@@ -331,27 +325,28 @@ const ForgotPasswordPage = () => {
                       <input
                         id="email"
                         type="email"
-                        value={email}
-                        onChange={handleEmailChange}
-                        className={`w-full rounded-card border py-3.5 pr-4 pl-11 transition-all duration-300 focus:border-accent focus:ring-2 focus:ring-accent/30 ${
-                          error
+                        {...register("email")}
+                        className={cn(
+                          "w-full rounded-card border py-3.5 pr-4 pl-11 transition-all duration-300 focus:border-accent focus:ring-2 focus:ring-accent/30",
+                          errors.email
                             ? "border-destructive/25 bg-destructive/10"
-                            : "border-border-subtle hover:border-border-subtle"
-                        }`}
+                            : "border-border-subtle hover:border-border-subtle",
+                        )}
                         placeholder="usuario@ejemplo.com"
-                        disabled={isLoading}
-                        required
-                        aria-invalid={Boolean(error)}
-                        aria-describedby={error ? "email-error" : undefined}
+                        disabled={isSubmitting}
+                        aria-invalid={Boolean(errors.email)}
+                        aria-describedby={
+                          errors.email ? "email-error" : undefined
+                        }
                       />
                     </div>
-                    {error && (
+                    {errors.email && (
                       <p
                         id="email-error"
                         className="mt-2 flex items-center gap-2 text-sm text-destructive"
                       >
                         <FiAlertCircle className="h-4 w-4" />
-                        {error}
+                        {errors.email.message}
                       </p>
                     )}
                   </div>
@@ -359,12 +354,12 @@ const ForgotPasswordPage = () => {
                   {/* Botón de Envío */}
                   <button
                     type="submit"
-                    disabled={isLoading}
-                    aria-busy={isLoading}
+                    disabled={isSubmitting}
+                    aria-busy={isSubmitting}
                     className="group w-full transform rounded-card bg-accent-bg px-6 py-3.5 font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:from-indigo-700 hover:to-purple-700 disabled:transform-none disabled:cursor-not-allowed disabled:opacity-70"
                   >
                     <div className="flex items-center justify-center gap-3">
-                      {isLoading ? (
+                      {isSubmitting ? (
                         <>
                           <div
                             className="h-5 w-5 animate-spin rounded-full border-2 border-white border-t-transparent"

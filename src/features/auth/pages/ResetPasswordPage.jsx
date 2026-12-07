@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useSearchParams, Link, useNavigate } from "react-router-dom";
 import { useAuth } from "@/app/AuthContext";
 import PageTransition from "@/shared/components/ui/PageTransition";
@@ -14,6 +14,10 @@ import {
 } from "react-icons/fi";
 import { ROUTES } from "@/app/routes";
 import { usePageSeo } from "@/app/usePageSeo";
+import { cn } from "@/shared/utils/cn";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { ResetPasswordSchema } from "@/features/auth/schemas";
 
 const ResetPasswordPage = () => {
   usePageSeo(ROUTES.resetPassword);
@@ -21,13 +25,15 @@ const ResetPasswordPage = () => {
   const navigate = useNavigate();
   const { resetPassword } = useAuth();
 
-  const [formData, setFormData] = useState({
-    password: "",
-    confirmPassword: "",
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm({
+    resolver: zodResolver(ResetPasswordSchema),
+    defaultValues: { password: "", confirmPassword: "" },
   });
 
-  const [errors, setErrors] = useState({});
-  const [isLoading, setIsLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [message, setMessage] = useState("");
@@ -35,66 +41,15 @@ const ResetPasswordPage = () => {
 
   const token = searchParams.get("token");
 
-  useEffect(() => {
-    if (!token) {
-      setMessage("Token de recuperación no válido o expirado");
-    }
-  }, [token]);
+  const enviar = async ({ password }) => {
+    // Sin token no se llega hasta aqui: la vista de enlace invalido
+    // retorna antes de montar el formulario.
+    if (!token) return;
 
-  const handleInputChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-
-    // Limpiar error del campo
-    if (errors[name]) {
-      setErrors((prev) => ({
-        ...prev,
-        [name]: "",
-      }));
-    }
-  };
-
-  const validateForm = () => {
-    const newErrors = {};
-
-    // Validar contraseña
-    if (!formData.password) {
-      newErrors.password = "La contraseña es requerida";
-    } else if (formData.password.length < 6) {
-      newErrors.password = "La contraseña debe tener al menos 6 caracteres";
-    }
-
-    // Validar confirmación de contraseña
-    if (!formData.confirmPassword) {
-      newErrors.confirmPassword = "Confirma tu contraseña";
-    } else if (formData.password !== formData.confirmPassword) {
-      newErrors.confirmPassword = "Las contraseñas no coinciden";
-    }
-
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-
-    if (!token) {
-      setMessage("Token de recuperación no válido");
-      return;
-    }
-
-    if (!validateForm()) {
-      return;
-    }
-
-    setIsLoading(true);
     setMessage("");
 
     try {
-      const response = await resetPassword(token, formData.password);
+      const response = await resetPassword(token, password);
       setIsSuccess(true);
       setMessage(response.message || "Contraseña restablecida correctamente");
 
@@ -115,8 +70,6 @@ const ResetPasswordPage = () => {
       } else {
         setMessage("Error al restablecer la contraseña. Intenta de nuevo.");
       }
-    } finally {
-      setIsLoading(false);
     }
   };
 
@@ -327,7 +280,11 @@ const ResetPasswordPage = () => {
                 </div>
               )}
 
-              <form onSubmit={handleSubmit} className="space-y-5">
+              <form
+                onSubmit={handleSubmit(enviar)}
+                className="space-y-5"
+                noValidate
+              >
                 {/* Campo Nueva Contraseña */}
                 <div>
                   <label
@@ -346,18 +303,16 @@ const ResetPasswordPage = () => {
                     <input
                       type={showPassword ? "text" : "password"}
                       id="password"
-                      name="password"
-                      value={formData.password}
-                      onChange={handleInputChange}
-                      className={`focus:ring-accent/30 w-full rounded-control border px-4 py-3 pr-12 transition-all duration-300 focus:border-accent focus:ring-4 ${
+                      {...register("password")}
+                      className={cn(
+                        "w-full rounded-control border px-4 py-3 pr-12 transition-all duration-300 focus:border-accent focus:ring-4 focus:ring-accent/30",
                         errors.password
-                          ? "focus:ring-destructive/30 border-destructive/25 bg-destructive/10 focus:border-destructive"
-                          : "border-border-subtle bg-window hover:bg-card"
-                      }`}
+                          ? "border-destructive/25 bg-destructive/10 focus:border-destructive focus:ring-destructive/30"
+                          : "border-border-subtle bg-window hover:bg-card",
+                      )}
                       placeholder="Mínimo 6 caracteres"
-                      disabled={isLoading}
+                      disabled={isSubmitting}
                       autoComplete="new-password"
-                      required
                       aria-invalid={Boolean(errors.password)}
                       aria-describedby={
                         errors.password ? "password-error" : undefined
@@ -367,7 +322,7 @@ const ResetPasswordPage = () => {
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
                       className="absolute top-1/2 right-3 -translate-y-1/2 transform text-muted transition-colors hover:text-muted"
-                      disabled={isLoading}
+                      disabled={isSubmitting}
                       aria-label={
                         showPassword
                           ? "Ocultar contraseña"
@@ -389,7 +344,7 @@ const ResetPasswordPage = () => {
                       role="alert"
                     >
                       <FiAlertCircle className="h-4 w-4" aria-hidden="true" />
-                      {errors.password}
+                      {errors.password.message}
                     </p>
                   )}
                 </div>
@@ -412,18 +367,16 @@ const ResetPasswordPage = () => {
                     <input
                       type={showConfirmPassword ? "text" : "password"}
                       id="confirmPassword"
-                      name="confirmPassword"
-                      value={formData.confirmPassword}
-                      onChange={handleInputChange}
-                      className={`focus:ring-accent/30 w-full rounded-control border px-4 py-3 pr-12 transition-all duration-300 focus:border-accent focus:ring-4 ${
+                      {...register("confirmPassword")}
+                      className={cn(
+                        "w-full rounded-control border px-4 py-3 pr-12 transition-all duration-300 focus:border-accent focus:ring-4 focus:ring-accent/30",
                         errors.confirmPassword
-                          ? "focus:ring-destructive/30 border-destructive/25 bg-destructive/10 focus:border-destructive"
-                          : "border-border-subtle bg-window hover:bg-card"
-                      }`}
+                          ? "border-destructive/25 bg-destructive/10 focus:border-destructive focus:ring-destructive/30"
+                          : "border-border-subtle bg-window hover:bg-card",
+                      )}
                       placeholder="Confirma tu nueva contraseña"
-                      disabled={isLoading}
+                      disabled={isSubmitting}
                       autoComplete="new-password"
-                      required
                       aria-invalid={Boolean(errors.confirmPassword)}
                       aria-describedby={
                         errors.confirmPassword
@@ -437,7 +390,7 @@ const ResetPasswordPage = () => {
                         setShowConfirmPassword(!showConfirmPassword)
                       }
                       className="absolute top-1/2 right-3 -translate-y-1/2 transform text-muted transition-colors hover:text-muted"
-                      disabled={isLoading}
+                      disabled={isSubmitting}
                       aria-label={
                         showConfirmPassword
                           ? "Ocultar confirmación"
@@ -459,7 +412,7 @@ const ResetPasswordPage = () => {
                       role="alert"
                     >
                       <FiAlertCircle className="h-4 w-4" aria-hidden="true" />
-                      {errors.confirmPassword}
+                      {errors.confirmPassword.message}
                     </p>
                   )}
                 </div>
@@ -489,11 +442,11 @@ const ResetPasswordPage = () => {
                 {/* Botón Submit */}
                 <button
                   type="submit"
-                  disabled={isLoading}
+                  disabled={isSubmitting}
                   className="w-full transform rounded-control bg-accent-bg px-6 py-3 font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:from-indigo-700 hover:to-blue-700 disabled:transform-none disabled:cursor-not-allowed disabled:opacity-50"
-                  aria-busy={isLoading}
+                  aria-busy={isSubmitting}
                 >
-                  {isLoading ? (
+                  {isSubmitting ? (
                     <div className="flex items-center justify-center gap-2">
                       <div
                         className="h-5 w-5 animate-spin rounded-full border-2 border-white border-t-transparent"

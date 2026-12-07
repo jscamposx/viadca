@@ -51,10 +51,10 @@ describe("ForgotPasswordSchema", () => {
 
   it("rechaza vacio y mal formado por separado", () => {
     expect(errorDe(ForgotPasswordSchema, { email: "" }, "email")).toBe(
-      "El correo es requerido",
+      "El email es requerido",
     );
     expect(errorDe(ForgotPasswordSchema, { email: "ana@" }, "email")).toBe(
-      "Introduce un correo válido",
+      "El email no es válido",
     );
   });
 });

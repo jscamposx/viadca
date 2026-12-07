@@ -18,8 +18,8 @@ export const ForgotPasswordSchema = z.object({
   email: z
     .string()
     .trim()
-    .min(1, "El correo es requerido")
-    .email("Introduce un correo válido"),
+    .min(1, "El email es requerido")
+    .email("El email no es válido"),
 });
 
 export const ResetPasswordSchema = z
