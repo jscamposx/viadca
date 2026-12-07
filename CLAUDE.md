@@ -203,10 +203,15 @@ curl -A facebookexternalhit https://www.viadca.app/paquetes/<codigo> | grep "og:
 `src/shared/utils` ya están en TypeScript (37 `.ts`, con los tipos del
 dominio derivados de 16 esquemas Zod por `z.infer`, no escritos a mano).
 
-Queda de la fase 9: estado en URL, formularios con React Hook Form + Zod,
-descomposición de `AdminPackagesPage` (2.030 líneas) y `usePackageForm`
-(1.775), y convertir los 51 `.js` y 133 `.jsx` restantes para poder quitar
-`allowJs` y encender `typescript-eslint` con comprobación de tipos.
+**Los nueve formularios ya están en React Hook Form + Zod** menos
+`PackageForm`, que va con la descomposición de `usePackageForm`. Los
+esquemas viven en `features/<dominio>/schemas.ts` (auth, admin, profile),
+con 91 pruebas en 9 suites.
+
+Queda de la fase 9: descomposición de `AdminPackagesPage` (2.030 líneas) y
+`usePackageForm` (1.775), el filtro de precio `{min,max}`, y convertir los
+`.js` y `.jsx` restantes para poder quitar `allowJs` y encender
+`typescript-eslint` con comprobación de tipos.
 
 Deuda conocida, con dueño asignado por fase:
 
@@ -349,6 +354,40 @@ refleja el estado real: **error** para las siete que ya pasan limpias,
 Ojo con `label-has-associated-control`: lleva `depth: 4` a propósito. Con
 el 2 por defecto marca como "sin texto accesible" etiquetas que sí lo
 tienen, solo que dentro de un `<div><span>`.
+
+### La puerta de la fase 4 no estaba cerrada (resuelto en la fase 9)
+
+La fase 4 declaró "cero usos de `indigo`, `purple` y `gray`" y no era
+cierto: la medición fue sobre los atributos `className`, y eso deja fuera
+los degradados guardados en **mapas de datos** (`gradient: "from-blue-500
+to-indigo-600"` en `TrustBar`, `DestinationsPage`, `VerifyEmailPage`) y
+las paradas en **estado** (`hover:from-indigo-700`). Quedaban 97 usos.
+
+Al cerrarlo salieron tres defectos que el barrido había creado:
+
+1. **67 clases con doble opacidad** (`bg-accent/10/80`, de
+   `bg-emerald-100/80`). Tailwind no parsea el doble modificador y
+   **descarta la clase entera**: esos elementos perdieron fondo, borde o
+   anillo de foco.
+2. **145 paradas de degradado huérfanas**: se quitó el `bg-gradient-to-*`
+   y se dejaron los `hover:from-*`. No pintan nada y generaban 14,5 kb de
+   CSS.
+3. **Directivas de degradado sin ninguna parada**, porque el campo
+   interpolado quedó en `""`. `VerifyEmailPage` tenía dos botones sin
+   fondo con texto blanco, y `PapeleraItemCard` tarjetas sin fondo.
+
+Y un patrón de modo oscuro: `from-white via-gray-50 to-white`. `white` es
+un literal, no un token, así que ~20 superficies del panel salían
+**blancas en oscuro**. Lo mismo la onda del pie, con tres hex claros fijos.
+
+**Al medir una puerta de color, mide también los mapas de datos y los
+prefijos de estado, no solo los `className` literales.**
+
+Pendiente de la misma familia: `RecommendedPackages` sigue claro en
+oscuro, y quedan degradados vivos con colores fuera de paleta (`emerald`,
+`fuchsia`, `cyan`, `amber`) que no son rampas retiradas pero sí
+contradicen "un solo acento". El panel no se verificó a ojo en los dos
+temas por falta de credenciales.
 
 ### Nota sobre el barrido de la fase 4
 
