@@ -223,11 +223,11 @@ const NewMayoristaPage = () => {
                       name="nombre"
                       value={formData.nombre}
                       onChange={handleInputChange}
-                      className={`focus:ring-accent/30/30 w-full rounded-card border-2 px-6 py-4 text-base font-medium placeholder-muted transition-all duration-300 focus:border-accent focus:ring-4 ${
+                      className={`focus:ring-accent/30 w-full rounded-card border-2 px-6 py-4 text-base font-medium placeholder-muted transition-all duration-300 focus:border-accent focus:ring-4 ${
                         errors.nombre
-                          ? "focus:ring-destructive/30/30 border-destructive/25 bg-destructive/10 focus:border-destructive"
+                          ? "focus:ring-destructive/30 border-destructive/25 bg-destructive/10 focus:border-destructive"
                           : formData.nombre.trim()
-                            ? "focus:ring-success/30/30 border-success/25 bg-success/10 focus:border-success"
+                            ? "focus:ring-success/30 border-success/25 bg-success/10 focus:border-success"
                             : "border-border-subtle bg-window hover:border-border-subtle hover:bg-card"
                       }`}
                       placeholder="Ej: Agencia de Viajes Central"
@@ -276,11 +276,11 @@ const NewMayoristaPage = () => {
                       name="tipo_producto"
                       value={formData.tipo_producto}
                       onChange={handleInputChange}
-                      className={`focus:ring-accent/30/30 w-full cursor-pointer appearance-none rounded-card border-2 px-6 py-4 text-base font-medium transition-all duration-300 focus:border-accent focus:ring-4 ${
+                      className={`focus:ring-accent/30 w-full cursor-pointer appearance-none rounded-card border-2 px-6 py-4 text-base font-medium transition-all duration-300 focus:border-accent focus:ring-4 ${
                         errors.tipo_producto
-                          ? "focus:ring-destructive/30/30 border-destructive/25 bg-destructive/10 focus:border-destructive"
+                          ? "focus:ring-destructive/30 border-destructive/25 bg-destructive/10 focus:border-destructive"
                           : formData.tipo_producto
-                            ? "focus:ring-success/30/30 border-success/25 bg-success/10 focus:border-success"
+                            ? "focus:ring-success/30 border-success/25 bg-success/10 focus:border-success"
                             : "border-border-subtle bg-window hover:border-border-subtle hover:bg-card"
                       }`}
                     >

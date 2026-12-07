@@ -162,7 +162,7 @@ const CookiesPage = () => {
                     cookies en cualquier momento.
                   </p>
 
-                  <div className="bg-accent/10/50 rounded-card border border-accent/25 p-5">
+                  <div className="bg-accent/10 rounded-card border border-accent/25 p-5">
                     <h3 className="mb-2 flex items-center gap-2 text-sm font-semibold text-accent">
                       <FiCheck className="text-accent" /> Recomendación
                     </h3>

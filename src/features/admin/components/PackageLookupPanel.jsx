@@ -396,7 +396,7 @@ export default function PackageLookupPanel() {
                     </td>
                     <td className="px-4 py-2">
                       <span
-                        className={`rounded-full border px-2 py-1 text-xs font-medium backdrop-blur-sm ${p.activo ? "bg-success/10/80 border-success/25 text-success" : "border-border-subtle bg-divider/70 text-muted"}`}
+                        className={`rounded-full border px-2 py-1 text-xs font-medium backdrop-blur-sm ${p.activo ? "bg-success/10 border-success/25 text-success" : "border-border-subtle bg-divider/70 text-muted"}`}
                       >
                         {p.activo ? "Activo" : "Inactivo"}
                       </span>

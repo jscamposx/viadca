@@ -200,7 +200,7 @@ function AccessDeniedMessage() {
         <div className="absolute -bottom-40 -left-40 h-80 w-80 rounded-full bg-accent-bg blur-3xl"></div>
       </div>
 
-      <div className="border-destructive/25/50 relative z-10 w-full max-w-lg rounded-card border bg-white/90 p-8 text-center backdrop-blur-xl">
+      <div className="border-destructive/25 relative z-10 w-full max-w-lg rounded-card border bg-white/90 p-8 text-center backdrop-blur-xl">
         {/* Icono de acceso denegado */}
         <div className="relative mx-auto mb-6 flex h-24 w-24 items-center justify-center rounded-full bg-destructive/10">
           <div className="absolute inset-0 animate-ping rounded-full bg-destructive-bg/10"></div>
@@ -261,9 +261,9 @@ function AccessDeniedMessage() {
 function Badge({ children, variant = "default", icon: Icon }) {
   const variants = {
     default: "bg-divider/80 text-fg border-border-subtle/50",
-    success: "bg-success/10/80 text-success border-success/25/50",
-    warning: "bg-warning/10/80 text-warning border-warning/25/50",
-    info: "bg-accent/10/80 text-accent border-accent/25/50",
+    success: "bg-success/10 text-success border-success/25",
+    warning: "bg-warning/10 text-warning border-warning/25",
+    info: "bg-accent/10 text-accent border-accent/25",
     gradient:
       // Fondo blanco para máxima legibilidad sobre el hero
       "bg-white/90 text-fg border-border-subtle/60",
@@ -552,10 +552,10 @@ function PackageViewPage() {
                     onClick={() => setIsLiked(!isLiked)}
                     className={`group flex min-h-[44px] min-w-[44px] items-center justify-center rounded-card p-3 transition-all duration-300 ${
                       isLiked
-                        ? "bg-destructive/10/80 scale-110 text-destructive"
+                        ? "bg-destructive/10 scale-110 text-destructive"
                         : scrollY > 100
-                          ? "hover:bg-destructive/10/80 bg-divider/80 text-muted hover:text-destructive"
-                          : "hover:bg-destructive/10/80 bg-white/90 text-muted hover:text-destructive"
+                          ? "hover:bg-destructive/10 bg-divider/80 text-muted hover:text-destructive"
+                          : "hover:bg-destructive/10 bg-white/90 text-muted hover:text-destructive"
                     }`}
                     aria-label={
                       isLiked ? "Quitar de favoritos" : "Agregar a favoritos"
@@ -576,8 +576,8 @@ function PackageViewPage() {
                     onClick={handleShare}
                     className={`group flex min-h-[44px] min-w-[44px] items-center justify-center rounded-card p-3 transition-all duration-300 ${
                       scrollY > 100
-                        ? "hover:bg-accent/10/80 bg-divider/80 text-muted hover:text-accent"
-                        : "hover:bg-accent/10/80 bg-white/90 text-muted hover:text-accent"
+                        ? "hover:bg-accent/10 bg-divider/80 text-muted hover:text-accent"
+                        : "hover:bg-accent/10 bg-white/90 text-muted hover:text-accent"
                     }`}
                     aria-label="Compartir paquete"
                   >
@@ -635,7 +635,7 @@ function PackageViewPage() {
 
                 <div className="flex justify-center pt-4 md:pt-6">
                   <button
-                    className="group focus-visible:ring-accent/30/60 relative overflow-hidden rounded-card bg-accent-bg px-9 py-4 text-lg font-semibold tracking-wide text-white transition-all duration-300 focus:outline-none focus-visible:ring-4 active:scale-[0.97]"
+                    className="group focus-visible:ring-accent/30 relative overflow-hidden rounded-card bg-accent-bg px-9 py-4 text-lg font-semibold tracking-wide text-white transition-all duration-300 focus:outline-none focus-visible:ring-4 active:scale-[0.97]"
                     aria-label="Reservar aventura para este paquete turístico"
                     onClick={() => {
                       const codigo = paquete.codigo || url;
@@ -780,7 +780,7 @@ function PackageViewPage() {
                           Explora todos los destinos de tu aventura
                         </p>
                         {paquete?.destinos && paquete.destinos.length > 1 && (
-                          <div className="bg-accent/10/70 mt-3 rounded-control border border-accent/25 px-3 py-2">
+                          <div className="bg-accent/10 mt-3 rounded-control border border-accent/25 px-3 py-2">
                             <span className="text-sm font-medium text-accent">
                               Ruta:{" "}
                               {paquete.destinos
@@ -1046,7 +1046,7 @@ function PackageViewPage() {
 
                         {paquete.anticipo &&
                           parseFloat(paquete.anticipo) > 0 && (
-                            <div className="border-accent/25/80 mb-6 flex flex-wrap items-center gap-4 rounded-card border bg-accent/10 p-3.5">
+                            <div className="border-accent/25 mb-6 flex flex-wrap items-center gap-4 rounded-card border bg-accent/10 p-3.5">
                               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-control bg-accent-bg text-white ring-4 ring-white/40">
                                 <FiDollarSign className="h-7 w-7 drop-shadow" />
                               </div>
@@ -1120,7 +1120,7 @@ function PackageViewPage() {
                         )}
 
                         <button
-                          className="focus-visible:ring-accent/30/50 relative mb-5 w-full overflow-hidden rounded-card bg-accent-bg px-5 py-3.5 font-semibold text-white transition-all duration-300 hover:scale-[1.015] hover:from-blue-700 hover:via-indigo-700 hover:to-violet-700 focus:outline-none focus-visible:ring-4 active:scale-[0.98]"
+                          className="focus-visible:ring-accent/30 relative mb-5 w-full overflow-hidden rounded-card bg-accent-bg px-5 py-3.5 font-semibold text-white transition-all duration-300 hover:scale-[1.015] hover:from-blue-700 hover:via-indigo-700 hover:to-violet-700 focus:outline-none focus-visible:ring-4 active:scale-[0.98]"
                           aria-label="Reservar aventura para este paquete turístico"
                           onClick={() => {
                             const codigo = paquete.codigo || url;

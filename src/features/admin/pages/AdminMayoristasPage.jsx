@@ -400,7 +400,7 @@ const AdminMayoristasPage = () => {
               <input
                 type="text"
                 placeholder="Buscar por nombre, clave o tipo de producto..."
-                className="duración-200 bg-accent/10/50 w-full rounded-control border border-accent/25 py-3 pr-3 pl-10 text-sm font-medium transition-all focus:border-accent focus:ring-2 focus:ring-accent/30 sm:rounded-card sm:py-4 sm:pr-4 sm:pl-12"
+                className="duración-200 bg-accent/10 w-full rounded-control border border-accent/25 py-3 pr-3 pl-10 text-sm font-medium transition-all focus:border-accent focus:ring-2 focus:ring-accent/30 sm:rounded-card sm:py-4 sm:pr-4 sm:pl-12"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
               />

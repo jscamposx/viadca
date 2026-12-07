@@ -99,7 +99,7 @@ const PackageInfo = ({ paquete }) => {
           title="Duración Total"
           value={`${paquete.duracion_dias} días`}
           subtitle={`${Math.max((paquete.duracion_dias || 1) - 1, 0)} noches`}
-          colorClass="hover:bg-accent/10/30"
+          colorClass="hover:bg-accent/10"
           gradientClass="bg-accent-bg"
           index={0}
         />
@@ -132,7 +132,7 @@ const PackageInfo = ({ paquete }) => {
               <span>Precio final del paquete</span>
             )
           }
-          colorClass="hover:bg-warning/10/30"
+          colorClass="hover:bg-warning/10"
           gradientClass="bg-warning-bg"
           index={1}
         />
@@ -142,7 +142,7 @@ const PackageInfo = ({ paquete }) => {
           title="Fecha de Inicio"
           value={formatDate(paquete.fecha_inicio)}
           subtitle="Salida estimada"
-          colorClass="hover:bg-success/10/30"
+          colorClass="hover:bg-success/10"
           gradientClass="bg-success-bg"
           index={2}
         />
@@ -152,7 +152,7 @@ const PackageInfo = ({ paquete }) => {
           title="Fecha de Fin"
           value={formatDate(paquete.fecha_fin)}
           subtitle="Regreso estimado"
-          colorClass="hover:bg-accent/10/30"
+          colorClass="hover:bg-accent/10"
           gradientClass="bg-accent-bg"
           index={3}
         />
@@ -200,7 +200,7 @@ const PackageInfo = ({ paquete }) => {
         </div>
       )}
 
-      <div className="bg-warning/10/70 rounded-card border border-warning/25 p-4 md:rounded-card md:p-6">
+      <div className="bg-warning/10 rounded-card border border-warning/25 p-4 md:rounded-card md:p-6">
         <div className="flex items-start gap-2.5 md:gap-3">
           <div className="mt-0.5 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-warning/10 md:mt-1 md:h-8 md:w-8">
             <FiAlertTriangle className="h-3.5 w-3.5 text-warning md:h-4 md:w-4" />

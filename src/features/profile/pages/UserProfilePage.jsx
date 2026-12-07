@@ -191,7 +191,7 @@ const UserProfilePage = () => {
                 onClick={handleBack}
                 className="group mb-4 flex items-center gap-2 text-sm font-medium text-accent transition-colors hover:text-white"
               >
-                <div className="border-accent/25/30 rounded-full border p-1 transition-colors group-hover:border-white">
+                <div className="border-accent/25 rounded-full border p-1 transition-colors group-hover:border-white">
                   <FiArrowLeft />
                 </div>
                 Volver

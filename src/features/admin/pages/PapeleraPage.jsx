@@ -223,7 +223,7 @@ const PapeleraPage = () => {
                 </div>
                 <input
                   placeholder="Buscar por nombre..."
-                  className="bg-accent/10/50 w-full rounded-card border border-accent/25 py-3 pr-4 pl-10 text-sm font-medium focus:border-accent focus:ring-2 focus:ring-accent/30"
+                  className="bg-accent/10 w-full rounded-card border border-accent/25 py-3 pr-4 pl-10 text-sm font-medium focus:border-accent focus:ring-2 focus:ring-accent/30"
                   value={searchTerm}
                   onChange={(e) => {
                     setSearchTerm(e.target.value);

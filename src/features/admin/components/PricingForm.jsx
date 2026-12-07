@@ -710,7 +710,7 @@ const PricingForm = ({ formData, onFormChange, errors = {} }) => {
             {/* Sección de desglose */}
             <div className="space-y-3">
               {calculations.personas && calculations.precioPorPersona && (
-                <div className="border-accent/25/30 rounded-card border bg-accent-bg/20 p-4 backdrop-blur-sm">
+                <div className="border-accent/25 rounded-card border bg-accent-bg/20 p-4 backdrop-blur-sm">
                   <p className="flex items-start gap-2 text-xs leading-relaxed text-accent">
                     <FiUsers className="mt-0.5 h-4 w-4 flex-shrink-0" />
                     <span>

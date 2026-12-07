@@ -197,7 +197,7 @@ const UserCard = ({
             >
               <div className="rounded-card bg-accent-bg p-0.5">
                 <div className="overflow-hidden rounded-card border border-white/50 bg-white/90 backdrop-blur-xl">
-                  <div className="border-accent/25/60 flex items-center justify-between border-b px-3 py-2">
+                  <div className="border-accent/25 flex items-center justify-between border-b px-3 py-2">
                     <span className="text-[11px] font-semibold tracking-wide text-accent">
                       Cambiar rol
                     </span>
@@ -224,7 +224,7 @@ const UserCard = ({
                             setRoleMenuOpen(false);
                           }}
                           disabled={user.rol === role}
-                          className={`group flex w-full items-start gap-3 px-3 py-2 text-left text-xs transition-all sm:text-sm ${user.rol === role ? "bg-accent/10/70 cursor-default text-accent" : "text-fg hover:bg-accent/10"}`}
+                          className={`group flex w-full items-start gap-3 px-3 py-2 text-left text-xs transition-all sm:text-sm ${user.rol === role ? "bg-accent/10 cursor-default text-accent" : "text-fg hover:bg-accent/10"}`}
                         >
                           <span
                             className={`mt-0.5 ${user.rol === role ? "text-accent" : "text-accent transition-transform group-hover:scale-110"}`}

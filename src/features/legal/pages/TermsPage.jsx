@@ -184,7 +184,7 @@ const TermsPage = () => {
                     Es tu responsabilidad contar con pasaporte vigente, visas y
                     vacunas necesarias.
                   </p>
-                  <div className="bg-accent/10/50 flex items-start gap-3 rounded-control border border-accent/25 p-3 text-sm text-accent">
+                  <div className="bg-accent/10 flex items-start gap-3 rounded-control border border-accent/25 p-3 text-sm text-accent">
                     <FiAlertCircle className="mt-0.5 shrink-0" />
                     <span>
                       Recomendación: Verifica los requisitos migratorios al

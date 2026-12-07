@@ -181,7 +181,7 @@ const PrivacyPage = () => {
 
               {/* --- BLOQUE 3: SEGURIDAD (Ya no es negro) --- */}
               {/* Cambiado a un fondo azul muy claro para diferenciarlo sin ser agresivo */}
-              <div className="bg-accent/10/50 relative overflow-hidden border-b border-accent/25 p-6 md:rounded-card md:border md:border-accent/25 md:p-10">
+              <div className="bg-accent/10 relative overflow-hidden border-b border-accent/25 p-6 md:rounded-card md:border md:border-accent/25 md:p-10">
                 <div className="relative z-10">
                   <div className="mb-8 flex items-center gap-3">
                     <div className="flex h-10 w-10 items-center justify-center rounded-card bg-accent/10 text-xl text-accent">

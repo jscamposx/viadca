@@ -57,9 +57,9 @@ const PapeleraItemCard = ({
     <div
       className={`group flex h-auto flex-col overflow-hidden rounded-card border bg-card transition-all duration-300 ${
         isCritical
-          ? "bg-destructive/10/80 border-destructive/25"
+          ? "bg-destructive/10 border-destructive/25"
           : isUrgent
-            ? "bg-warning/10/80 border-warning/25"
+            ? "bg-warning/10 border-warning/25"
             : `border-border-subtle ${colors.bg}`
       } `}
     >

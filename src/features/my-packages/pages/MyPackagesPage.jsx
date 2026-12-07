@@ -257,7 +257,7 @@ const MyPackagesPage = () => {
           {/* Error */}
           {error && !loading && (
             <div className="mx-auto max-w-2xl">
-              <div className="border-destructive/25/50 rounded-card border bg-card p-8 text-center md:p-10">
+              <div className="border-destructive/25 rounded-card border bg-card p-8 text-center md:p-10">
                 <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-destructive/10">
                   <FiAlertCircle className="h-8 w-8 text-destructive" />
                 </div>

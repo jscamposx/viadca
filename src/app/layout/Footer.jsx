@@ -19,9 +19,9 @@ const Footer = ({ contactInfo, contactLoading }) => {
     >
       {/* Decorative Elements */}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        <div className="bg-accent/10/40 absolute -top-20 -left-32 h-64 w-64 rounded-full blur-3xl" />
-        <div className="bg-warning/10/30 absolute top-1/4 -right-20 h-80 w-80 rounded-full blur-3xl" />
-        <div className="bg-accent/10/20 absolute bottom-20 left-1/3 h-48 w-48 rounded-full blur-2xl" />
+        <div className="bg-accent/10 absolute -top-20 -left-32 h-64 w-64 rounded-full blur-3xl" />
+        <div className="bg-warning/10 absolute top-1/4 -right-20 h-80 w-80 rounded-full blur-3xl" />
+        <div className="bg-accent/10 absolute bottom-20 left-1/3 h-48 w-48 rounded-full blur-2xl" />
 
         {/* Geometric patterns */}
         <div className="absolute top-10 left-10 opacity-10" aria-hidden="true">

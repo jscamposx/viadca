@@ -310,7 +310,7 @@ const AdminProfilePage = () => {
                           value={formData.nombre}
                           onChange={handleInputChange}
                           disabled={loading}
-                          className="focus:ring-accent/30/50 w-full rounded-card border-2 border-border-subtle bg-window/50 py-3.5 pr-4 pl-12 font-medium text-fg transition-all outline-none focus:border-accent focus:bg-card focus:ring-4"
+                          className="focus:ring-accent/30 w-full rounded-card border-2 border-border-subtle bg-window/50 py-3.5 pr-4 pl-12 font-medium text-fg transition-all outline-none focus:border-accent focus:bg-card focus:ring-4"
                           placeholder="Ej. Juan Pérez"
                         />
                       </div>
@@ -342,7 +342,7 @@ const AdminProfilePage = () => {
                           value={formData.correo}
                           onChange={handleInputChange}
                           disabled={loading}
-                          className="focus:ring-accent/30/50 w-full rounded-card border-2 border-border-subtle bg-window/50 py-3.5 pr-4 pl-12 font-medium text-fg transition-all outline-none focus:border-accent focus:bg-card focus:ring-4"
+                          className="focus:ring-accent/30 w-full rounded-card border-2 border-border-subtle bg-window/50 py-3.5 pr-4 pl-12 font-medium text-fg transition-all outline-none focus:border-accent focus:bg-card focus:ring-4"
                           placeholder="ejemplo@correo.com"
                         />
                       </div>

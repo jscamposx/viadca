@@ -293,7 +293,7 @@ const AddMoreTile = ({ batchCount, remainingCount, onClick }) => {
       type="button"
       onClick={onClick}
       aria-label={`Cargar ${batchCount} imágenes adicionales. ${remainingCount} restantes.`}
-      className="group focus-visible:ring-accent/30/50 relative aspect-square cursor-pointer overflow-hidden rounded-card border-2 border-border-subtle bg-card transition-all duration-300 hover:scale-105 hover:border-border-subtle focus:outline-none focus-visible:ring-4"
+      className="group focus-visible:ring-accent/30 relative aspect-square cursor-pointer overflow-hidden rounded-card border-2 border-border-subtle bg-card transition-all duration-300 hover:scale-105 hover:border-border-subtle focus:outline-none focus-visible:ring-4"
       style={{ transformStyle: "preserve-3d" }}
     >
       {/* Badge superior izquierdo similar a numeración */}
@@ -1004,7 +1004,7 @@ const DestinationImageManager = ({
     <div
       className={`rounded-card transition-all duration-300 ${
         isDragging
-          ? "bg-accent/10/50 border-4 border-dashed border-accent backdrop-blur-sm"
+          ? "bg-accent/10 border-4 border-dashed border-accent backdrop-blur-sm"
           : "border-2 border-transparent"
       }`}
       onDragEnter={handleContainerDragOver}
@@ -1019,7 +1019,7 @@ const DestinationImageManager = ({
         </div>
       )}
       {isDragging && (
-        <div className="bg-accent/10/80 absolute inset-0 z-50 flex items-center justify-center rounded-card backdrop-blur-sm">
+        <div className="bg-accent/10 absolute inset-0 z-50 flex items-center justify-center rounded-card backdrop-blur-sm">
           <div className="flex items-center gap-3 rounded-card bg-accent-bg px-6 py-4 text-white">
             <FiUpload className="h-6 w-6" />
             <div>

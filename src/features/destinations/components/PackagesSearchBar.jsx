@@ -12,7 +12,7 @@ const PackagesSearchBar = ({ value, onChange, onOpenFilters }) => {
           value={value}
           onChange={(e) => onChange?.(e.target.value)}
           placeholder="Buscar destinos, ciudades..."
-          className="focus:ring-accent/30/20 w-full rounded-card border border-border-subtle bg-card py-3.5 pr-4 pl-12 text-sm text-fg transition-all outline-none placeholder:text-muted focus:border-accent focus:ring-2"
+          className="focus:ring-accent/30 w-full rounded-card border border-border-subtle bg-card py-3.5 pr-4 pl-12 text-sm text-fg transition-all outline-none placeholder:text-muted focus:border-accent focus:ring-2"
           aria-label="Buscar paquetes por destino"
         />
       </div>

@@ -712,7 +712,7 @@ const AdminPaquetes = () => {
               <input
                 type="text"
                 placeholder="Buscar por título, precio o destino..."
-                className="duración-200 bg-accent/10/50 w-full rounded-control border border-accent/25 py-3 pr-3 pl-10 text-sm font-medium transition-all focus:border-accent focus:ring-2 focus:ring-accent/30 sm:rounded-card sm:py-4 sm:pr-4 sm:pl-12"
+                className="duración-200 bg-accent/10 w-full rounded-control border border-accent/25 py-3 pr-3 pl-10 text-sm font-medium transition-all focus:border-accent focus:ring-2 focus:ring-accent/30 sm:rounded-card sm:py-4 sm:pr-4 sm:pl-12"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
               />
@@ -1555,7 +1555,7 @@ const AdminPaquetes = () => {
                         disabled={!!favoritoLoading[paquete.id]}
                         className={`group/fav relative flex items-center justify-center rounded-card border p-2 text-xs font-semibold transition-all duration-300 focus:ring-2 focus:ring-warning/30 focus:ring-offset-2 focus:outline-none ${
                           paquete.favorito
-                            ? "bg-warning/10/95 border-warning/25 text-warning hover:bg-warning/10"
+                            ? "bg-warning/10 border-warning/25 text-warning hover:bg-warning/10"
                             : "border-border-subtle bg-white/90 text-muted hover:bg-warning/10 hover:text-warning"
                         } ${favoritoLoading[paquete.id] ? "cursor-not-allowed opacity-50" : "cursor-pointer hover:scale-105 active:scale-95"}`}
                         title={
@@ -1579,7 +1579,7 @@ const AdminPaquetes = () => {
                         />
                         <span className="sr-only">Toggle favorito</span>
                         <span
-                          className={`ring-warning/30/40 absolute inset-0 animate-ping rounded-card ring-2 ${
+                          className={`ring-warning/30 absolute inset-0 animate-ping rounded-card ring-2 ${
                             paquete.favorito
                               ? "opacity-70"
                               : "opacity-0 group-hover/fav:opacity-40"
@@ -1694,7 +1694,7 @@ const AdminPaquetes = () => {
                           </div>
                         </div>
                         {paquete.favorito && (
-                          <div className="ring-warning/30/60 relative col-span-1 cursor-pointer overflow-hidden rounded-control bg-warning/10 p-2 text-center ring-1 transition-all duration-200 hover:scale-105 hover:bg-warning/10 sm:rounded-card sm:p-3">
+                          <div className="ring-warning/30 relative col-span-1 cursor-pointer overflow-hidden rounded-control bg-warning/10 p-2 text-center ring-1 transition-all duration-200 hover:scale-105 hover:bg-warning/10 sm:rounded-card sm:p-3">
                             <FiStar className="mx-auto mb-1 h-3 w-3 text-warning sm:h-4 sm:w-4" />
                             <div className="text-[10px] font-medium tracking-wide text-warning uppercase">
                               Fav

@@ -349,9 +349,9 @@ const ResetPasswordPage = () => {
                       name="password"
                       value={formData.password}
                       onChange={handleInputChange}
-                      className={`focus:ring-accent/30/20 w-full rounded-control border px-4 py-3 pr-12 transition-all duration-300 focus:border-accent focus:ring-4 ${
+                      className={`focus:ring-accent/30 w-full rounded-control border px-4 py-3 pr-12 transition-all duration-300 focus:border-accent focus:ring-4 ${
                         errors.password
-                          ? "focus:ring-destructive/30/20 border-destructive/25 bg-destructive/10 focus:border-destructive"
+                          ? "focus:ring-destructive/30 border-destructive/25 bg-destructive/10 focus:border-destructive"
                           : "border-border-subtle bg-window hover:bg-card"
                       }`}
                       placeholder="Mínimo 6 caracteres"
@@ -415,9 +415,9 @@ const ResetPasswordPage = () => {
                       name="confirmPassword"
                       value={formData.confirmPassword}
                       onChange={handleInputChange}
-                      className={`focus:ring-accent/30/20 w-full rounded-control border px-4 py-3 pr-12 transition-all duration-300 focus:border-accent focus:ring-4 ${
+                      className={`focus:ring-accent/30 w-full rounded-control border px-4 py-3 pr-12 transition-all duration-300 focus:border-accent focus:ring-4 ${
                         errors.confirmPassword
-                          ? "focus:ring-destructive/30/20 border-destructive/25 bg-destructive/10 focus:border-destructive"
+                          ? "focus:ring-destructive/30 border-destructive/25 bg-destructive/10 focus:border-destructive"
                           : "border-border-subtle bg-window hover:bg-card"
                       }`}
                       placeholder="Confirma tu nueva contraseña"

@@ -78,7 +78,7 @@ const PackageSkeleton = () => {
                 <div className="skeleton-shimmer mb-3 h-8 w-40 rounded-control bg-divider" />
                 <div className="skeleton-shimmer mb-1.5 h-6 w-28 rounded-control bg-divider" />
                 <div className="skeleton-shimmer h-4 w-20 rounded-control bg-divider" />
-                <div className="bg-accent/10/50 mt-6 h-12 w-full rounded-card motion-safe:animate-pulse" />
+                <div className="bg-accent/10 mt-6 h-12 w-full rounded-card motion-safe:animate-pulse" />
                 <div className="mt-4 grid grid-cols-2 gap-3">
                   <div className="skeleton-shimmer h-10 rounded-control bg-divider" />
                   <div className="skeleton-shimmer h-10 rounded-control bg-divider" />
