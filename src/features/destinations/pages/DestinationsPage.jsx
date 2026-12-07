@@ -17,6 +17,7 @@ import Footer from "@/app/layout/Footer";
 import { useContactInfo } from "@/shared/hooks/useContactInfo";
 import { ROUTES } from "@/app/routes";
 import { usePageSeo } from "@/app/usePageSeo";
+import { useUrlFilterObject, useUrlParam } from "@/shared/hooks/useUrlState";
 
 const PackageCard = ({ paquete }) => {
   const img =
@@ -240,13 +241,27 @@ const PackageCard = ({ paquete }) => {
   );
 };
 
+/** Forma de los filtros en la query. */
+const ESQUEMA_FILTROS = {
+  tipos: "lista",
+  continentes: "lista",
+  minPrecio: "numero",
+  maxPrecio: "numero",
+  minDuracion: "numero",
+  maxDuracion: "numero",
+};
+
 const DestinationsPage = () => {
   usePageSeo(ROUTES.packages);
   const { paquetes: data, loading, error } = usePublicPackages();
-  const [search, setSearch] = useState("");
+  // Búsqueda, categoría y filtros viven en la URL (regla 2.2): así la vista
+  // sobrevive a una recarga, el botón de atrás la deshace y se puede
+  // compartir por enlace, que en un buscador de viajes es medio producto.
+  const [search, setSearch] = useUrlParam("q", "");
+  const [activeCategory, setActiveCategory] = useUrlParam("cat", "todos");
+  const [filters, setFilters] = useUrlFilterObject(ESQUEMA_FILTROS);
+  // El cajón de filtros es estado de interfaz, no de la vista: no va a la URL.
   const [filtersOpen, setFiltersOpen] = useState(false);
-  const [filters, setFilters] = useState({});
-  const [activeCategory, setActiveCategory] = useState("todos");
 
   const categories = useMemo(
     () => [

@@ -1,0 +1,117 @@
+import { describe, expect, it } from "vitest";
+import { act, renderHook } from "@testing-library/react";
+import { MemoryRouter, useLocation } from "react-router-dom";
+import { useUrlFilterObject, useUrlFilters, useUrlParam } from "./useUrlState";
+
+const envolver = (inicial = "/") =>
+  function Wrapper({ children }) {
+    return <MemoryRouter initialEntries={[inicial]}>{children}</MemoryRouter>;
+  };
+
+describe("useUrlParam", () => {
+  it("lee el valor por defecto cuando la query esta vacia", () => {
+    const { result } = renderHook(() => useUrlParam("page", 1), {
+      wrapper: envolver(),
+    });
+    expect(result.current[0]).toBe(1);
+  });
+
+  it("lee y convierte el tipo del valor por defecto", () => {
+    const { result } = renderHook(() => useUrlParam("page", 1), {
+      wrapper: envolver("/?page=4"),
+    });
+    expect(result.current[0]).toBe(4);
+  });
+
+  it("cae al valor por defecto si el numero no es valido", () => {
+    const { result } = renderHook(() => useUrlParam("page", 1), {
+      wrapper: envolver("/?page=abc"),
+    });
+    expect(result.current[0]).toBe(1);
+  });
+
+  it("escribe en la URL", () => {
+    const { result } = renderHook(
+      () => ({ param: useUrlParam("q", ""), loc: useLocation() }),
+      { wrapper: envolver() },
+    );
+    act(() => result.current.param[1]("cancun"));
+    expect(result.current.loc.search).toBe("?q=cancun");
+  });
+
+  it("NO escribe el valor por defecto, para no tener dos URLs por vista", () => {
+    const { result } = renderHook(
+      () => ({ param: useUrlParam("page", 1), loc: useLocation() }),
+      { wrapper: envolver("/?page=3") },
+    );
+    act(() => result.current.param[1](1));
+    expect(result.current.loc.search).toBe("");
+  });
+});
+
+describe("useUrlFilters", () => {
+  const CLAVES = ["estado", "mayorista"];
+
+  it("solo devuelve los filtros puestos", () => {
+    const { result } = renderHook(() => useUrlFilters(CLAVES), {
+      wrapper: envolver("/?estado=activo&otro=x"),
+    });
+    expect(result.current.filtros).toEqual({ estado: "activo" });
+    expect(result.current.numeroDeFiltros).toBe(1);
+    expect(result.current.hayFiltros).toBe(true);
+  });
+
+  it("cambiar un filtro vuelve a la primera pagina", () => {
+    const { result } = renderHook(
+      () => ({ f: useUrlFilters(CLAVES), loc: useLocation() }),
+      { wrapper: envolver("/?page=7") },
+    );
+    act(() => result.current.f.asignarFiltro("estado", "activo"));
+    expect(result.current.loc.search).toContain("estado=activo");
+    expect(result.current.loc.search).not.toContain("page");
+  });
+
+  it("limpiar quita solo sus claves y deja las ajenas", () => {
+    const { result } = renderHook(
+      () => ({ f: useUrlFilters(CLAVES), loc: useLocation() }),
+      { wrapper: envolver("/?estado=activo&mayorista=abc&q=playa") },
+    );
+    act(() => result.current.f.limpiarFiltros());
+    expect(result.current.loc.search).toBe("?q=playa");
+    expect(result.current.f.hayFiltros).toBe(false);
+  });
+});
+
+describe("useUrlFilterObject", () => {
+  const ESQUEMA = { tipos: "lista", continentes: "lista", minPrecio: "numero" };
+
+  it("lee listas separadas por comas y numeros", () => {
+    const { result } = renderHook(() => useUrlFilterObject(ESQUEMA), {
+      wrapper: envolver("/?tipos=playa,crucero&minPrecio=5000"),
+    });
+    expect(result.current[0]).toEqual({
+      tipos: ["playa", "crucero"],
+      minPrecio: 5000,
+    });
+  });
+
+  it("omite las claves vacias en vez de escribirlas", () => {
+    const { result } = renderHook(
+      () => ({ f: useUrlFilterObject(ESQUEMA), loc: useLocation() }),
+      { wrapper: envolver() },
+    );
+    act(() => result.current.f[1]({ tipos: [], minPrecio: null }));
+    expect(result.current.loc.search).toBe("");
+  });
+
+  it("serializa un array como lista separada por comas", () => {
+    const { result } = renderHook(
+      () => ({ f: useUrlFilterObject(ESQUEMA), loc: useLocation() }),
+      { wrapper: envolver() },
+    );
+    act(() => result.current.f[1]({ tipos: ["playa", "crucero"] }));
+    expect(decodeURIComponent(result.current.loc.search)).toContain(
+      "tipos=playa,crucero",
+    );
+  });
+});
