@@ -14,6 +14,9 @@ import {
 } from "react-icons/fi";
 import { ROUTES } from "@/app/routes";
 import { usePageSeo } from "@/app/usePageSeo";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { LoginSchema } from "@/features/auth/schemas";
 
 const LoginPage = () => {
   usePageSeo(ROUTES.login);
@@ -21,13 +24,15 @@ const LoginPage = () => {
   const location = useLocation();
   const { login, user } = useAuth();
 
-  const [formData, setFormData] = useState({
-    usuario: "",
-    contrasena: "",
+  const {
+    register,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = useForm({
+    resolver: zodResolver(LoginSchema),
+    defaultValues: { usuario: "", contrasena: "" },
   });
 
-  const [errors, setErrors] = useState({});
-  const [isLoading, setIsLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [message, setMessage] = useState("");
   const [loginSuccess, setLoginSuccess] = useState(false);
@@ -61,49 +66,11 @@ const LoginPage = () => {
     }
   }, [user, loginSuccess, navigate]);
 
-  const handleInputChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
-
-    // Limpiar error del campo
-    if (errors[name]) {
-      setErrors((prev) => ({
-        ...prev,
-        [name]: "",
-      }));
-    }
-  };
-
-  const validateForm = () => {
-    const newErrors = {};
-
-    if (!formData.usuario.trim()) {
-      newErrors.usuario = "El usuario es requerido";
-    }
-
-    if (!formData.contrasena) {
-      newErrors.contrasena = "La contraseña es requerida";
-    }
-
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-
-    if (!validateForm()) {
-      return;
-    }
-
-    setIsLoading(true);
+  const enviar = async (valores) => {
     setMessage("");
 
     try {
-      const response = await login(formData);
+      await login(valores);
       setLoginSuccess(true);
     } catch (error) {
       const status = error?.response?.status;
@@ -129,8 +96,6 @@ const LoginPage = () => {
       } else {
         setMessage("Error al iniciar sesión. Intenta de nuevo.");
       }
-    } finally {
-      setIsLoading(false);
     }
   };
 
@@ -143,7 +108,7 @@ const LoginPage = () => {
     displayMessage.includes("verificación") ||
     displayMessage.includes("éxito") ||
     displayMessage.includes("Bienvenido");
-  const isDisabled = isLoading || cooldown > 0;
+  const isDisabled = isSubmitting || cooldown > 0;
 
   return (
     <PageTransition>
@@ -255,7 +220,7 @@ const LoginPage = () => {
                   </div>
                 )}
 
-                <form onSubmit={handleSubmit} className="space-y-6">
+                <form onSubmit={handleSubmit(enviar)} className="space-y-6">
                   {/* Campo Usuario */}
                   <div>
                     <label
@@ -272,10 +237,9 @@ const LoginPage = () => {
                         id="usuario"
                         type="text"
                         name="usuario"
-                        value={formData.usuario}
-                        onChange={handleInputChange}
+                        {...register("usuario")}
                         className={`w-full rounded-card border py-3.5 pr-4 pl-11 transition-all duration-300 focus:border-accent focus:ring-2 focus:ring-accent/30 ${
-                          errors.usuario
+                          errors.usuario?.message
                             ? "border-destructive/25 bg-destructive/10"
                             : "border-border-subtle hover:border-border-subtle"
                         }`}
@@ -283,17 +247,17 @@ const LoginPage = () => {
                         disabled={isDisabled}
                         aria-invalid={Boolean(errors.usuario)}
                         aria-describedby={
-                          errors.usuario ? "usuario-error" : undefined
+                          errors.usuario?.message ? "usuario-error" : undefined
                         }
                       />
                     </div>
-                    {errors.usuario && (
+                    {errors.usuario?.message && (
                       <p
                         id="usuario-error"
                         className="mt-2 flex items-center gap-2 text-sm text-destructive"
                       >
                         <FiAlertCircle className="h-4 w-4" />
-                        {errors.usuario}
+                        {errors.usuario?.message}
                       </p>
                     )}
                   </div>
@@ -314,10 +278,9 @@ const LoginPage = () => {
                         id="contrasena"
                         type={showPassword ? "text" : "password"}
                         name="contrasena"
-                        value={formData.contrasena}
-                        onChange={handleInputChange}
+                        {...register("contrasena")}
                         className={`w-full rounded-card border py-3.5 pr-11 pl-11 transition-all duration-300 focus:border-accent focus:ring-2 focus:ring-accent/30 ${
-                          errors.contrasena
+                          errors.contrasena?.message
                             ? "border-destructive/25 bg-destructive/10"
                             : "border-border-subtle hover:border-border-subtle"
                         }`}
@@ -325,7 +288,9 @@ const LoginPage = () => {
                         disabled={isDisabled}
                         aria-invalid={Boolean(errors.contrasena)}
                         aria-describedby={
-                          errors.contrasena ? "contrasena-error" : undefined
+                          errors.contrasena?.message
+                            ? "contrasena-error"
+                            : undefined
                         }
                       />
                       <button
@@ -346,13 +311,13 @@ const LoginPage = () => {
                         )}
                       </button>
                     </div>
-                    {errors.contrasena && (
+                    {errors.contrasena?.message && (
                       <p
                         id="contrasena-error"
                         className="mt-2 flex items-center gap-2 text-sm text-destructive"
                       >
                         <FiAlertCircle className="h-4 w-4" />
-                        {errors.contrasena}
+                        {errors.contrasena?.message}
                       </p>
                     )}
                   </div>
@@ -385,11 +350,11 @@ const LoginPage = () => {
                   <button
                     type="submit"
                     disabled={isDisabled}
-                    aria-busy={isLoading}
+                    aria-busy={isSubmitting}
                     className="group w-full transform rounded-card bg-accent-bg px-6 py-3.5 font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:from-indigo-700 hover:to-purple-700 disabled:transform-none disabled:cursor-not-allowed disabled:opacity-70"
                   >
                     <div className="flex items-center justify-center gap-3">
-                      {isLoading ? (
+                      {isSubmitting ? (
                         <>
                           <div
                             className="h-5 w-5 animate-spin rounded-full border-2 border-white border-t-transparent"
