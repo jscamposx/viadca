@@ -162,7 +162,7 @@ const Logos = ({ logos: logosProp }) => {
       id="socios"
       ref={sectionRef}
       aria-labelledby="logos-heading"
-      className="relative scroll-mt-32 overflow-hidden bg-gradient-to-b from-gray-50 to-white px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20" // overflow-hidden importante en la sección o contenedor
+      className="relative scroll-mt-32 overflow-hidden bg-window px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20" // overflow-hidden importante en la sección o contenedor
       role="region"
     >
       <div className="mx-auto max-w-375">

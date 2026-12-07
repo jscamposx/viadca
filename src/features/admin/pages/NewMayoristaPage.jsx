@@ -123,7 +123,7 @@ const NewMayoristaPage = () => {
     <div className="min-h-screen bg-window p-2 sm:p-4 lg:p-6">
       <div className="mx-auto w-full max-w-4xl">
         {/* Header mejorado */}
-        <div className="mb-4 rounded-card border border-accent/25 bg-gradient-to-br from-white via-purple-50 to-white p-4 sm:mb-6 sm:p-6">
+        <div className="mb-4 rounded-card border border-accent/25 bg-card p-4 sm:mb-6 sm:p-6">
           <div className="flex items-center gap-3 sm:gap-4">
             <button
               onClick={handleCancel}
@@ -146,7 +146,7 @@ const NewMayoristaPage = () => {
         </div>
 
         {/* Formulario mejorado */}
-        <div className="overflow-hidden rounded-card border border-border-subtle bg-gradient-to-br from-white via-gray-50 to-white">
+        <div className="overflow-hidden rounded-card border border-border-subtle bg-card">
           <form
             onSubmit={handleSubmit(enviar)}
             noValidate

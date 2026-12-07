@@ -1,4 +1,5 @@
 import React from "react";
+import { cn } from "@/shared/utils/cn";
 import { Link } from "react-router-dom";
 import {
   FiTrash2,
@@ -30,19 +31,19 @@ const PapeleraItemCard = ({
   // Determinar colores según tipo de elemento
   const typeColors = {
     paquete: {
-      bg: "",
+      bg: "bg-accent/10",
       text: "text-accent",
       border: "border-accent/25",
       badge: "bg-accent-bg/90",
     },
     mayorista: {
-      bg: "",
+      bg: "bg-success/10",
       text: "text-success",
       border: "border-success/25",
       badge: "bg-success-bg/90",
     },
     usuario: {
-      bg: "",
+      bg: "bg-warning/10",
       text: "text-warning",
       border: "border-warning/25",
       badge: "bg-warning-bg/90",
@@ -88,7 +89,10 @@ const PapeleraItemCard = ({
               className="h-full w-full object-cover transition-all duration-500 group-hover:scale-105"
               fallback={
                 <div
-                  className={`h-full w-full bg-gradient-to-br ${colors.bg} flex items-center justify-center`}
+                  className={cn(
+                    "flex h-full w-full items-center justify-center",
+                    colors.bg,
+                  )}
                 >
                   <FiPackage className="h-14 w-14 text-accent opacity-80" />
                 </div>
@@ -96,7 +100,10 @@ const PapeleraItemCard = ({
             />
           ) : (
             <div
-              className={`flex h-full w-full items-center justify-center bg-gradient-to-br ${colors.bg}`}
+              className={cn(
+                "flex h-full w-full items-center justify-center",
+                colors.bg,
+              )}
             >
               {item.type === "paquete" ? (
                 <FiPackage className="h-14 w-14 text-accent opacity-80" />

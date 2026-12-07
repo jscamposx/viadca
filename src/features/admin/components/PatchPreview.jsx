@@ -241,7 +241,7 @@ const PatchPreview = ({ patchPayload, onToggle }) => {
                 return (
                   <div
                     key={fieldName}
-                    className="group flex flex-col gap-1 rounded-control border border-border-subtle bg-gradient-to-br from-white via-gray-50 to-white p-2 transition-all duration-300"
+                    className="group flex flex-col gap-1 rounded-control border border-border-subtle bg-card p-2 transition-all duration-300"
                   >
                     <div className="flex items-center justify-between">
                       <span className="flex items-center gap-1 text-[11px] font-semibold tracking-wide text-fg sm:text-xs">
@@ -255,7 +255,7 @@ const PatchPreview = ({ patchPayload, onToggle }) => {
                       </span>
                       <span className="h-2 w-2 rounded-full bg-warning/10 transition-transform group-hover:scale-125"></span>
                     </div>
-                    <div className="group-hover:border-warning/25 group-hover:bg-warning/10 rounded-control border border-border-subtle bg-window/70 px-2 py-1.5 text-[11px] font-medium break-words text-muted sm:text-xs">
+                    <div className="rounded-control border border-border-subtle bg-window/70 px-2 py-1.5 text-[11px] font-medium break-words text-muted group-hover:border-warning/25 group-hover:bg-warning/10 sm:text-xs">
                       {displayValue}
                     </div>
                   </div>
@@ -264,7 +264,7 @@ const PatchPreview = ({ patchPayload, onToggle }) => {
             </div>
 
             {changeCount > 0 && (
-              <div className="border-warning/25 border-t bg-warning/10 p-3 sm:p-3">
+              <div className="border-t border-warning/25 bg-warning/10 p-3 sm:p-3">
                 <p className="flex items-center gap-1 text-[11px] font-medium text-warning sm:text-xs">
                   <FiInfo className="h-3 w-3" />
                   {changeCount} campo{changeCount !== 1 ? "s" : ""} con cambios

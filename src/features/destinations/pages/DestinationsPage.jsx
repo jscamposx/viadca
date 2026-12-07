@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useMemo } from "react";
+import { cn } from "@/shared/utils/cn";
 import { createPortal } from "react-dom";
 import DestinationsHero from "@/features/destinations/components/DestinationsHero";
 import PackagesSearchBar from "@/features/destinations/components/PackagesSearchBar";
@@ -94,21 +95,21 @@ const PackageCard = ({ paquete }) => {
         label: "Circuito",
         icon: '<path d="M416 320h-96c-17.6 0-32-14.4-32-32s14.4-32 32-32h96s96-107 96-160-43-96-96-96-96 43-96 96c0 25.5 22.2 63.4 45.3 96H320c-52.9 0-96 43.1-96 96s43.1 96 96 96h96c17.6 0 32 14.4 32 32s-14.4 32-32 32H185.5c-16 24.8-33.8 47.7-47.3 64H416c52.9 0 96-43.1 96-96s-43.1-96-96-96zm0-256c17.7 0 32 14.3 32 32s-14.3 32-32 32-32-14.3-32-32 14.3-32 32-32zM96 256c-53 0-96 43-96 96s43 96 96 96 96-43 96-96-43-96-96-96z"></path>',
         viewBox: "0 0 512 512",
-        gradient: "from-amber-500 to-orange-600",
+        fondo: "bg-accent-bg",
       };
     } else if (tipoLower.includes("paquete")) {
       return {
         label: "Paquete",
         icon: '<line x1="16.5" y1="9.4" x2="7.5" y2="4.21"></line><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line>',
         viewBox: "0 0 24 24",
-        gradient: "from-blue-500 to-indigo-600",
+        fondo: "bg-accent-bg",
       };
     } else {
       return {
         label: tipo || "Paquete",
         icon: '<line x1="16.5" y1="9.4" x2="7.5" y2="4.21"></line><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line>',
         viewBox: "0 0 24 24",
-        gradient: "from-blue-500 to-indigo-600",
+        fondo: "bg-accent-bg",
       };
     }
   };
@@ -141,7 +142,10 @@ const PackageCard = ({ paquete }) => {
         <div className="absolute top-3 right-3 flex flex-col items-end gap-2">
           {tipoPaquete ? (
             <span
-              className={`bg-gradient-to-r ${tipoConfig.gradient} flex items-center gap-1 rounded-full border border-white/20 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur-sm`}
+              className={cn(
+                tipoConfig.fondo,
+                "flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold text-white",
+              )}
             >
               <svg
                 stroke="currentColor"

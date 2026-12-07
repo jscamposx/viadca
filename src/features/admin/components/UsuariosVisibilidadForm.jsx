@@ -246,7 +246,7 @@ const UsuariosVisibilidadForm = ({ formData, onFormChange }) => {
 
       {/* Selector de usuarios autorizados - Solo visible si es PRIVADO */}
       {tipoAcceso === "privado" && (
-        <div className="rounded-card border-2 border-accent/25 bg-gradient-to-br from-purple-50 via-white to-indigo-50 p-4 sm:rounded-card sm:p-6">
+        <div className="rounded-card border-2 border-accent/25 bg-card p-4 sm:rounded-card sm:p-6">
           {/* Header con contador */}
           <div className="mb-4 flex items-center justify-between">
             <div className="flex items-center gap-3">

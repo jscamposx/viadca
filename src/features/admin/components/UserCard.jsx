@@ -153,7 +153,7 @@ const UserCard = ({
                       {displayUsername}
                     </span>
                     {isUsernameTruncated && (
-                      <span className="pointer-events-none absolute inset-y-0 right-0 w-6 bg-gradient-to-l from-purple-50 via-purple-50/80 to-transparent"></span>
+                      <span className="pointer-events-none absolute inset-y-0 right-0 w-6 bg-gradient-to-l from-card via-card/80 to-transparent"></span>
                     )}
                   </span>
                   {user.id === currentUser?.id && (

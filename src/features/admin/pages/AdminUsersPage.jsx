@@ -393,7 +393,7 @@ const AdminUsersPage = () => {
         />
 
         {/* Contenedor principal unificado */}
-        <div className="mb-4 rounded-card border border-white/40 bg-gradient-to-br from-white/95 via-purple-50/30 to-blue-50/30 p-3 backdrop-blur-sm sm:mb-6 sm:rounded-card sm:p-4 lg:p-6">
+        <div className="mb-4 rounded-card border border-border-subtle bg-card p-3 backdrop-blur-sm sm:mb-6 sm:rounded-card sm:p-4 lg:p-6">
           <div className="space-y-3 sm:space-y-4">
             {/* Búsqueda principal */}
             <div className="relative">
@@ -660,7 +660,7 @@ const AdminUsersPage = () => {
 
           {/* Filtros avanzados */}
           {isFiltersOpen && (
-            <div className="mt-3 rounded-control bg-gradient-to-br from-white via-purple-50/40 to-blue-50/40 p-3 sm:mt-4 sm:rounded-card sm:p-4 lg:rounded-card lg:p-6">
+            <div className="mt-3 rounded-control bg-card p-3 sm:mt-4 sm:rounded-card sm:p-4 lg:rounded-card lg:p-6">
               <div className="mb-3 flex items-center justify-between sm:mb-4 lg:mb-6">
                 <h3 className="text-sm font-semibold text-fg sm:text-base lg:text-xl">
                   Filtros avanzados
@@ -784,7 +784,7 @@ const AdminUsersPage = () => {
 
         {/* Filtros Rápidos - Mejorado para móvil */}
         <section
-          className="mb-4 rounded-card border border-border-subtle bg-gradient-to-r from-white via-gray-50 to-white p-3 sm:mb-6 sm:rounded-card sm:p-4 lg:p-5"
+          className="mb-4 rounded-card border border-border-subtle bg-card p-3 sm:mb-6 sm:rounded-card sm:p-4 lg:p-5"
           aria-labelledby="filtros-rapidos-usuarios"
         >
           <div className="space-y-3 sm:space-y-4">
@@ -1000,7 +1000,7 @@ const AdminUsersPage = () => {
             </>
           ) : (
             // Estado vacío (solo cuando ya se inicializó y no hay resultados)
-            <div className="rounded-card border border-border-subtle bg-gradient-to-br from-white via-gray-50 to-white p-6 text-center sm:rounded-card sm:p-8 lg:p-12">
+            <div className="rounded-card border border-border-subtle bg-card p-6 text-center sm:rounded-card sm:p-8 lg:p-12">
               <div className="mx-auto max-w-md">
                 {/* Icono central con animación */}
                 <div className="relative mb-4 inline-flex h-20 w-20 items-center justify-center rounded-full bg-accent/10 text-accent sm:mb-6 sm:h-24 sm:w-24">

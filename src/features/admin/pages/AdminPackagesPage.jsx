@@ -702,7 +702,7 @@ const AdminPaquetes = () => {
           }
         />
 
-        <div className="mb-4 rounded-card border border-white/40 bg-gradient-to-br from-white/95 via-purple-50/30 to-blue-50/30 p-3 backdrop-blur-sm sm:mb-6 sm:rounded-card sm:p-4 lg:p-6">
+        <div className="mb-4 rounded-card border border-border-subtle bg-card p-3 backdrop-blur-sm sm:mb-6 sm:rounded-card sm:p-4 lg:p-6">
           <div className="space-y-3 sm:space-y-4">
             {/* Barra de búsqueda */}
             <div className="relative">
@@ -966,7 +966,7 @@ const AdminPaquetes = () => {
 
           {/* Filtros avanzados ahora anidados dentro del contenedor principal */}
           {isFiltersOpen && (
-            <div className="mt-3 rounded-control bg-gradient-to-br from-white via-purple-50/40 to-blue-50/40 p-3 sm:mt-4 sm:rounded-card sm:p-4 lg:rounded-card lg:p-6">
+            <div className="mt-3 rounded-control bg-card p-3 sm:mt-4 sm:rounded-card sm:p-4 lg:rounded-card lg:p-6">
               <div className="mb-3 flex items-center justify-between sm:mb-4 lg:mb-6">
                 <h3 className="text-sm font-semibold text-fg sm:text-base lg:text-xl">
                   Filtros avanzados
@@ -1122,7 +1122,7 @@ const AdminPaquetes = () => {
 
         {/* Filtros Rápidos - sección separada, consistente con otras páginas */}
         <section
-          className="mb-4 rounded-card border border-border-subtle bg-gradient-to-r from-white via-gray-50 to-white p-3 sm:mb-6 sm:rounded-card sm:p-4 lg:p-5"
+          className="mb-4 rounded-card border border-border-subtle bg-card p-3 sm:mb-6 sm:rounded-card sm:p-4 lg:p-5"
           aria-labelledby="filtros-rapidos-paquetes"
         >
           <div className="space-y-3 sm:space-y-4">
@@ -1847,7 +1847,7 @@ const AdminPaquetes = () => {
             })}
           </div>
         ) : (
-          <div className="rounded-card border border-border-subtle bg-gradient-to-br from-white via-gray-50 to-white p-6 text-center sm:rounded-card sm:p-8 lg:p-12">
+          <div className="rounded-card border border-border-subtle bg-card p-6 text-center sm:rounded-card sm:p-8 lg:p-12">
             <div className="mx-auto max-w-md">
               <div className="relative mb-4 inline-flex h-20 w-20 items-center justify-center rounded-full bg-accent/10 text-accent sm:mb-6 sm:h-24 sm:w-24">
                 <FiPackage className="h-10 w-10 sm:h-12 sm:w-12" />

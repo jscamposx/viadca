@@ -57,7 +57,7 @@ const Pagination = ({
 
           {/* Páginas */}
           <div
-            className="scrollbar-thin scrollbar-thumb-gray-300 flex max-w-full gap-1 overflow-x-auto px-1"
+            className="scrollbar-thin flex max-w-full gap-1 overflow-x-auto px-1"
             aria-label="Lista de páginas"
           >
             {/* Primera */}

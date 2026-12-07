@@ -49,7 +49,7 @@ const Itinerary = ({ itinerario = [] }) => {
 
   if (!itinerario || itinerario.length === 0) {
     return (
-      <div className="rounded-card border border-border-subtle bg-gradient-to-br from-gray-50 to-white p-6 sm:p-8">
+      <div className="rounded-card border border-border-subtle bg-card p-6 sm:p-8">
         <div className="py-8 text-center">
           <div className="mb-4 inline-flex h-16 w-16 items-center justify-center rounded-full bg-divider">
             <FiCalendar className="h-8 w-8 text-muted" />

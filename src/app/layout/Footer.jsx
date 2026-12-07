@@ -19,9 +19,9 @@ const Footer = ({ contactInfo, contactLoading }) => {
     >
       {/* Decorative Elements */}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        <div className="bg-accent/10 absolute -top-20 -left-32 h-64 w-64 rounded-full blur-3xl" />
-        <div className="bg-warning/10 absolute top-1/4 -right-20 h-80 w-80 rounded-full blur-3xl" />
-        <div className="bg-accent/10 absolute bottom-20 left-1/3 h-48 w-48 rounded-full blur-2xl" />
+        <div className="absolute -top-20 -left-32 h-64 w-64 rounded-full bg-accent/10 blur-3xl" />
+        <div className="absolute top-1/4 -right-20 h-80 w-80 rounded-full bg-warning/10 blur-3xl" />
+        <div className="absolute bottom-20 left-1/3 h-48 w-48 rounded-full bg-accent/10 blur-2xl" />
 
         {/* Geometric patterns */}
         <div className="absolute top-10 left-10 opacity-10" aria-hidden="true">
@@ -53,30 +53,19 @@ const Footer = ({ contactInfo, contactLoading }) => {
 
       {/* Wave divider */}
       <div className="absolute -top-[1px] left-0 w-full" aria-hidden="true">
+        {/* La onda tapa la union con lo de arriba, asi que se pinta del
+            color de la ventana: en oscuro, un degradado de tres claros fijos
+            dejaba una franja luminosa sobre el pie. */}
         <svg
-          className="h-16 w-full"
+          className="h-16 w-full text-window"
           viewBox="0 0 1440 64"
           preserveAspectRatio="none"
           fill="none"
         >
           <path
             d="M0 32L60 29.3C120 26.7 240 21.3 360 24C480 26.7 600 37.3 720 40C840 42.7 960 37.3 1080 29.3C1200 21.3 1320 10.7 1380 5.3L1440 0V64H1380C1320 64 1200 64 1080 64C960 64 840 64 720 64C600 64 480 64 360 64C240 64 120 64 60 64H0V32Z"
-            fill="url(#footerGradient)"
+            fill="currentColor"
           />
-          <defs>
-            <linearGradient
-              id="footerGradient"
-              x1="0"
-              x2="1440"
-              y1="0"
-              y2="0"
-              gradientUnits="userSpaceOnUse"
-            >
-              <stop stopColor="#f8fafc" />
-              <stop offset="0.5" stopColor="#eff6ff" />
-              <stop offset="1" stopColor="#fef7ed" />
-            </linearGradient>
-          </defs>
         </svg>
       </div>
 
@@ -174,7 +163,7 @@ const Footer = ({ contactInfo, contactLoading }) => {
                       href={contactInfo.instagram}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="group relative flex h-11 w-11 items-center justify-center rounded-card border border-accent/25 bg-accent-bg bg-card transition-all duration-300 hover:scale-110 hover:bg-gradient-to-br hover:from-purple-600 hover:to-pink-600 focus-visible:ring-2 focus-visible:ring-accent/30 focus-visible:ring-offset-2 focus-visible:outline-none"
+                      className="group relative flex h-11 w-11 items-center justify-center rounded-card border border-accent/25 bg-card transition-all duration-300 hover:scale-110 hover:bg-accent-bg focus-visible:ring-2 focus-visible:ring-accent/30 focus-visible:ring-offset-2 focus-visible:outline-none"
                       aria-label="Instagram de Viadca"
                     >
                       <svg

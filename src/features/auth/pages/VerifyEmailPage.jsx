@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { cn } from "@/shared/utils/cn";
 import { useSearchParams, Link } from "react-router-dom";
 import { useAuth } from "@/app/AuthContext";
 import PageTransition from "@/shared/components/ui/PageTransition";
@@ -61,12 +62,9 @@ const VerifyEmailPage = () => {
               aria-hidden="true"
             />
           ),
-          bg: "",
-          card: "border-accent/25 bg-card",
           text: "text-accent",
           title: "Verificando Email",
-          button: "",
-          gradient: "from-indigo-600 to-blue-600",
+          banda: "bg-accent-bg",
         };
       case "success":
         return {
@@ -76,12 +74,9 @@ const VerifyEmailPage = () => {
               aria-hidden="true"
             />
           ),
-          bg: "",
-          card: "border-success/25 bg-card",
           text: "text-success",
           title: "¡Email Verificado!",
-          button: "",
-          gradient: "from-green-600 to-emerald-600",
+          banda: "bg-success-bg",
         };
       case "error":
         return {
@@ -91,22 +86,16 @@ const VerifyEmailPage = () => {
               aria-hidden="true"
             />
           ),
-          bg: "",
-          card: "border-destructive/25 bg-card",
           text: "text-destructive",
           title: "Error de Verificación",
-          button: "",
-          gradient: "from-red-600 to-rose-600",
+          banda: "bg-destructive-bg",
         };
       default:
         return {
           icon: <FiMail className="h-16 w-16 text-muted" aria-hidden="true" />,
-          bg: "",
-          card: "border-border-subtle bg-card",
           text: "text-muted",
           title: "Verificación de Email",
-          button: "",
-          gradient: "from-gray-600 to-slate-600",
+          banda: "bg-fg",
         };
     }
   };
@@ -190,9 +179,7 @@ const VerifyEmailPage = () => {
               className={`overflow-hidden rounded-card border border-border-subtle bg-card`}
             >
               {/* Cabecera con gradiente */}
-              <div
-                className={`bg-gradient-to-r ${statusConfig.gradient} px-6 py-6 sm:px-8`}
-              >
+              <div className={cn(statusConfig.banda, "px-6 py-6 sm:px-8")}>
                 <div className="mb-4 flex items-center justify-center">
                   <div className="rounded-full bg-white/20 p-3">
                     <FiUserCheck
@@ -204,7 +191,10 @@ const VerifyEmailPage = () => {
                 <h1 className="text-center text-2xl font-bold text-white">
                   {statusConfig.title}
                 </h1>
-                <p className="mt-1 text-center text-accent">
+                {/* Va sobre la banda de color del estado, que cambia de rojo
+                    a verde a azul: el unico color legible en las tres es el
+                    blanco, como el titulo de encima. */}
+                <p className="mt-1 text-center text-white/80">
                   {status === "loading"
                     ? "Estamos procesando tu verificación"
                     : status === "success"
@@ -234,7 +224,7 @@ const VerifyEmailPage = () => {
                   <div className="space-y-4">
                     <Link
                       to={ROUTES.login}
-                      className={`inline-block w-full bg-gradient-to-r ${statusConfig.button} transform rounded-card px-6 py-3.5 text-center font-semibold text-white transition-all duration-300 hover:-translate-y-0.5`}
+                      className="inline-block w-full transform rounded-card bg-accent-bg px-6 py-3.5 text-center font-semibold text-white transition-all duration-300 hover:-translate-y-0.5"
                     >
                       Iniciar Sesión
                     </Link>
@@ -254,7 +244,7 @@ const VerifyEmailPage = () => {
                     <div className="flex flex-col gap-4">
                       <Link
                         to={ROUTES.register}
-                        className={`bg-gradient-to-r text-center ${statusConfig.button} rounded-card px-6 py-3.5 font-semibold text-white transition-all duration-300`}
+                        className="rounded-card bg-accent-bg px-6 py-3.5 text-center font-semibold text-white transition-all duration-300"
                       >
                         Registrarse de Nuevo
                       </Link>

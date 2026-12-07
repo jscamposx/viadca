@@ -290,7 +290,7 @@ const PapeleraPage = () => {
             ))}
           </div>
         ) : totalItems === 0 ? (
-          <div className="rounded-card border border-border-subtle bg-gradient-to-br from-white via-gray-50 to-white p-8 text-center">
+          <div className="rounded-card border border-border-subtle bg-card p-8 text-center">
             <div className="mx-auto max-w-md">
               <div className="relative mb-5 inline-flex h-20 w-20 items-center justify-center rounded-full bg-accent/10 text-accent">
                 <FiTrash2 className="h-10 w-10" />
