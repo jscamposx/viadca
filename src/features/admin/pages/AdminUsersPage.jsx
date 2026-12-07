@@ -38,6 +38,7 @@ import {
   FiPlus,
 } from "react-icons/fi";
 import AdminHeaderCard from "@/features/admin/components/AdminHeaderCard";
+import { useUrlParam } from "@/shared/hooks/useUrlState";
 
 const AdminUsersPage = () => {
   const fieldId = useId();
@@ -66,10 +67,15 @@ const AdminUsersPage = () => {
     isInitialized, // <-- añadido
   } = useUsers();
 
-  const [searchTerm, setSearchTerm] = useState("");
+  // Búsqueda y filtros en la URL (regla 2.2): un filtrado del panel se
+  // puede recargar, deshacer con atrás y pasar a otro administrador.
+  const [searchTerm, setSearchTerm] = useUrlParam("q", "");
   const deferredSearch = useDeferredValue(searchTerm);
-  const [roleFilter, setRoleFilter] = useState("todos");
-  const [verificationFilter, setVerificationFilter] = useState("todos");
+  const [roleFilter, setRoleFilter] = useUrlParam("rol", "todos");
+  const [verificationFilter, setVerificationFilter] = useUrlParam(
+    "verificacion",
+    "todos",
+  );
   const [sortConfig, setSortConfig] = useState({
     key: "usuario",
     direction: "asc",

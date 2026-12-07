@@ -49,6 +49,7 @@ import {
   clearOperation,
 } from "@/features/admin/utils/operationBus";
 import { ROUTES, toPackage } from "@/app/routes";
+import { useUrlParam } from "@/shared/hooks/useUrlState";
 
 const AdminPaquetes = () => {
   const fieldId = useId();
@@ -75,7 +76,9 @@ const AdminPaquetes = () => {
     setFilters,
   } = usePaginatedPackages();
   const { mayoristas, loading: mayoristasLoading } = useAllMayoristas();
-  const [searchTerm, setSearchTerm] = useState("");
+  // Búsqueda y filtros simples en la URL (regla 2.2). El de precio es un
+  // objeto {min,max} y se cablea con la descomposición de esta página.
+  const [searchTerm, setSearchTerm] = useUrlParam("q", "");
   const deferredSearchTerm = useDeferredValue(searchTerm);
   const [filteredPaquetes, setFilteredPaquetes] = useState([]);
 
@@ -86,11 +89,14 @@ const AdminPaquetes = () => {
   });
 
   const [priceFilter, setPriceFilter] = useState({ min: "", max: "" });
-  const [durationFilter, setDurationFilter] = useState("");
-  const [mayoristaFilter, setMayoristaFilter] = useState("");
-  const [statusFilter, setStatusFilter] = useState("");
-  const [tipoProductoFilter, setTipoProductoFilter] = useState("");
-  const [favoritoFilter, setFavoritoFilter] = useState(false); // nuevo filtro favoritos
+  const [durationFilter, setDurationFilter] = useUrlParam("duracion", "");
+  const [mayoristaFilter, setMayoristaFilter] = useUrlParam("mayorista", "");
+  const [statusFilter, setStatusFilter] = useUrlParam("estado", "");
+  const [tipoProductoFilter, setTipoProductoFilter] = useUrlParam(
+    "producto",
+    "",
+  );
+  const [favoritoFilter, setFavoritoFilter] = useUrlParam("favoritos", false);
   const [isFiltersOpen, setIsFiltersOpen] = useState(false);
   const [isSortMenuOpen, setIsSortMenuOpen] = useState(false);
   const [confirmDialog, setConfirmDialog] = useState({

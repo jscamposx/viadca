@@ -30,6 +30,7 @@ import {
   clearOperation,
 } from "@/features/admin/utils/operationBus";
 import { ROUTES } from "@/app/routes";
+import { useUrlParam } from "@/shared/hooks/useUrlState";
 
 const AdminMayoristasPage = () => {
   const fieldId = useId();
@@ -53,7 +54,8 @@ const AdminMayoristasPage = () => {
     search,
     setSearch,
   } = useMayoristas();
-  const [searchTerm, setSearchTerm] = useState("");
+  // Búsqueda en la URL (regla 2.2).
+  const [searchTerm, setSearchTerm] = useUrlParam("q", "");
   const deferredSearchTerm = useDeferredValue(searchTerm);
   const [sortConfig, setSortConfig] = useState({
     key: "nombre",
@@ -74,8 +76,12 @@ const AdminMayoristasPage = () => {
   // Carga inicial: mientras el hook indica loading y aún no hay datos cargados
   const isInitialLoading =
     loading && (!Array.isArray(mayoristas) || mayoristas.length === 0);
-  const [tipoFilter, setTipoFilter] = useState("");
-  const [tipoProductoFilter, setTipoProductoFilter] = useState(""); // '' = todos, 'Crucero', 'Circuito', 'Paquete', 'Hotel'
+  const [tipoFilter, setTipoFilter] = useUrlParam("tipo", "");
+  // '' = todos, 'Crucero', 'Circuito', 'Paquete', 'Hotel'
+  const [tipoProductoFilter, setTipoProductoFilter] = useUrlParam(
+    "producto",
+    "",
+  );
   const [isFiltersOpen, setIsFiltersOpen] = useState(false);
   // Gestionar operación pendiente (bloque restaurado dentro de useEffect)
   useEffect(() => {

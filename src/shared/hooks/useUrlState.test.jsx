@@ -30,6 +30,22 @@ describe("useUrlParam", () => {
     expect(result.current[0]).toBe(1);
   });
 
+  it("lee booleanos", () => {
+    const { result } = renderHook(() => useUrlParam("favoritos", false), {
+      wrapper: envolver("/?favoritos=true"),
+    });
+    expect(result.current[0]).toBe(true);
+  });
+
+  it("al volver un booleano a false lo quita de la URL", () => {
+    const { result } = renderHook(
+      () => ({ param: useUrlParam("favoritos", false), loc: useLocation() }),
+      { wrapper: envolver("/?favoritos=true") },
+    );
+    act(() => result.current.param[1](false));
+    expect(result.current.loc.search).toBe("");
+  });
+
   it("escribe en la URL", () => {
     const { result } = renderHook(
       () => ({ param: useUrlParam("q", ""), loc: useLocation() }),
