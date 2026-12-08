@@ -72,7 +72,7 @@ const getBadgeConfig = (rawType) => {
   if (map[key]) return map[key];
   return {
     label: rawType,
-    className: "text-white bg-fg",
+    className: "bg-fg text-window",
     icon: <FiGlobe className="h-3 w-3" aria-hidden="true" />,
   };
 };
@@ -146,7 +146,7 @@ const DestinationCard = React.memo(function DestinationCard({
           )}
         </div>
         <div className="absolute bottom-2 left-2 translate-y-2 transform opacity-0 transition-all duration-500 md:group-hover:translate-y-0 md:group-hover:opacity-100">
-          <span className="flex items-center gap-1.5 rounded-control border border-white/30 bg-white/90 px-2 py-1 text-[11px] font-medium text-fg shadow backdrop-blur-sm">
+          <span className="flex items-center gap-1.5 rounded-control border border-border-subtle bg-card px-2 py-1 text-[11px] font-medium text-fg shadow">
             <FiMapPin className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
             {destinoPrincipal}
           </span>
@@ -296,7 +296,7 @@ export default function RecommendedPackages({ currentCodigoUrl, currentId }) {
   return (
     <section
       ref={sectionRef}
-      className="bg-gradient-to-b from-white to-slate-50 px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20"
+      className="bg-window px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20"
     >
       <div className="mx-auto max-w-7xl">
         <AnimatedSection

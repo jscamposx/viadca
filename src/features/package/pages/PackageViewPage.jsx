@@ -65,7 +65,7 @@ function ErrorMessage({ message, onRetry }) {
         <div className="absolute -bottom-40 -left-40 h-80 w-80 rounded-full bg-accent-bg blur-3xl"></div>
       </div>
 
-      <div className="relative z-10 w-full max-w-lg rounded-card border border-white/20 bg-white/80 p-8 text-center backdrop-blur-xl">
+      <div className="relative z-10 w-full max-w-lg rounded-card border border-border-subtle bg-card p-8 text-center">
         <div className="relative mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-card bg-destructive/10">
           <svg
             aria-hidden="true"
@@ -112,7 +112,7 @@ function NotFoundMessage() {
         <div className="absolute -bottom-40 -left-40 h-80 w-80 rounded-full bg-accent-bg blur-3xl"></div>
       </div>
 
-      <div className="relative z-10 w-full max-w-lg rounded-card border border-white/20 bg-white/80 p-8 text-center backdrop-blur-xl">
+      <div className="relative z-10 w-full max-w-lg rounded-card border border-border-subtle bg-card p-8 text-center">
         <div className="relative mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-card bg-window">
           <svg
             aria-hidden="true"
@@ -160,7 +160,7 @@ function InactivePackageMessage() {
         <div className="absolute -bottom-40 -left-40 h-80 w-80 rounded-full bg-warning-bg blur-3xl"></div>
       </div>
 
-      <div className="relative z-10 w-full max-w-lg rounded-card border border-white/30 bg-white/85 p-8 text-center backdrop-blur-xl">
+      <div className="relative z-10 w-full max-w-lg rounded-card border border-border-subtle bg-card p-8 text-center">
         <div className="relative mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-card bg-warning/10">
           <FiInfo
             className="relative z-10 h-10 w-10 text-warning"
@@ -200,7 +200,7 @@ function AccessDeniedMessage() {
         <div className="absolute -bottom-40 -left-40 h-80 w-80 rounded-full bg-accent-bg blur-3xl"></div>
       </div>
 
-      <div className="relative z-10 w-full max-w-lg rounded-card border border-destructive/25 bg-white/90 p-8 text-center backdrop-blur-xl">
+      <div className="relative z-10 w-full max-w-lg rounded-card border border-destructive/25 bg-card p-8 text-center">
         {/* Icono de acceso denegado */}
         <div className="relative mx-auto mb-6 flex h-24 w-24 items-center justify-center rounded-full bg-destructive/10">
           <div className="absolute inset-0 animate-ping rounded-full bg-destructive-bg/10"></div>
@@ -498,7 +498,7 @@ function PackageViewPage() {
 
   return (
     <>
-      <PageTransition className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-blue-50">
+      <PageTransition className="min-h-screen bg-window">
         {/* Toast global para acciones de contacto */}
         <ToastPortal />
 
@@ -622,13 +622,13 @@ function PackageViewPage() {
 
             <div className="relative z-10 mx-auto max-w-5xl px-4 text-center text-white">
               <div className="space-y-6 sm:space-y-7">
-                <h1 className="drop- text-4xl leading-[1.1] font-extrabold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">
+                <h1 className="text-4xl leading-[1.1] font-extrabold tracking-tight drop-shadow-lg sm:text-5xl md:text-6xl lg:text-7xl">
                   <span className="[text-wrap:balance] text-white">
                     {paquete.titulo}
                   </span>
                 </h1>
 
-                <p className="backdrop-blur-sm/30 mx-auto max-w-3xl text-base leading-relaxed font-medium text-accent/90 sm:text-xl md:text-2xl">
+                <p className="mx-auto max-w-3xl text-base leading-relaxed font-medium text-white/90 drop-shadow-md sm:text-xl md:text-2xl">
                   Descubre una experiencia única que combina aventura, cultura y
                   momentos inolvidables
                 </p>
@@ -714,7 +714,7 @@ function PackageViewPage() {
             <div className="grid grid-cols-1 gap-8 xl:grid-cols-4">
               <div className="space-y-8 xl:col-span-3">
                 <AnimatedSection animation="fadeInUp" stagger={100}>
-                  <section className="focus-within: rounded-card border border-border-subtle/70 bg-white/90 p-6 backdrop-blur transition-all duration-300 hover:border-border-subtle/80 md:p-7">
+                  <section className="focus-within: rounded-card border border-border-subtle/70 bg-card p-6 backdrop-blur transition-all duration-300 hover:border-border-subtle/80 md:p-7">
                     <div className="mb-4 flex items-start gap-5">
                       <div className="flex h-14 w-14 items-center justify-center rounded-card bg-accent-bg">
                         <FiInfo className="h-7 w-7 text-white" />
@@ -737,7 +737,7 @@ function PackageViewPage() {
                   paquete.destinos[0]?.destino_lat &&
                   paquete.destinos[0]?.destino_lng && (
                     <AnimatedSection animation="fadeInUp" delay={150}>
-                      <section className="rounded-card border border-border-subtle/70 bg-white/90 p-6 backdrop-blur transition-all duration-300 hover:border-border-subtle/80 md:p-7">
+                      <section className="rounded-card border border-border-subtle/70 bg-card p-6 backdrop-blur transition-all duration-300 hover:border-border-subtle/80 md:p-7">
                         <div className="mb-4 flex items-start gap-5">
                           <div className="flex h-14 w-14 items-center justify-center rounded-card bg-warning-bg">
                             <FiSun className="h-7 w-7 text-white" />
@@ -767,7 +767,7 @@ function PackageViewPage() {
                   )}
 
                 <AnimatedSection animation="fadeInUp" delay={200}>
-                  <section className="rounded-card border border-border-subtle/70 bg-white/90 p-6 backdrop-blur transition-all duration-300 hover:border-border-subtle/80 md:p-7">
+                  <section className="rounded-card border border-border-subtle/70 bg-card p-6 backdrop-blur transition-all duration-300 hover:border-border-subtle/80 md:p-7">
                     <div className="mb-5 flex items-start gap-5">
                       <div className="flex h-14 w-14 items-center justify-center rounded-card bg-accent-bg">
                         <FiMapPin className="h-7 w-7 text-white" />
@@ -800,7 +800,7 @@ function PackageViewPage() {
 
                 {paquete.itinerarios && paquete.itinerarios.length > 0 && (
                   <AnimatedSection animation="fadeInUp" delay={250}>
-                    <section className="rounded-card border border-border-subtle/70 bg-white/90 p-6 backdrop-blur transition-all duration-300 hover:border-border-subtle/80 md:p-7">
+                    <section className="rounded-card border border-border-subtle/70 bg-card p-6 backdrop-blur transition-all duration-300 hover:border-border-subtle/80 md:p-7">
                       <div className="mb-4 flex items-start gap-5">
                         <div className="flex h-14 w-14 items-center justify-center rounded-card bg-success-bg">
                           <FiCalendar className="h-7 w-7 text-white" />
@@ -822,7 +822,7 @@ function PackageViewPage() {
 
                 {paquete.hotel && (
                   <AnimatedSection animation="fadeInUp" delay={300}>
-                    <section className="rounded-card border border-border-subtle/70 bg-white/90 p-6 backdrop-blur transition-all duration-300 hover:border-border-subtle/80 md:p-7">
+                    <section className="rounded-card border border-border-subtle/70 bg-card p-6 backdrop-blur transition-all duration-300 hover:border-border-subtle/80 md:p-7">
                       <div className="mb-4 flex items-start gap-5">
                         <div className="flex h-14 w-14 items-center justify-center rounded-card bg-warning-bg">
                           <FiHome className="h-7 w-7 text-white" />
@@ -848,7 +848,7 @@ function PackageViewPage() {
                 <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
                   {paquete.notas && (
                     <AnimatedSection animation="fadeInUp" delay={100}>
-                      <section className="group flex h-full flex-col rounded-card border border-white/20 bg-white/80 p-6 backdrop-blur-xl transition-all duration-500">
+                      <section className="group flex h-full flex-col rounded-card border border-border-subtle bg-card p-6 transition-all duration-500">
                         <div className="mb-6 flex items-center gap-4">
                           <div className="flex h-12 w-12 items-center justify-center rounded-card bg-warning-bg transition-transform duration-300 md:group-hover:scale-110">
                             <FiInfo className="h-6 w-6 text-white" />
@@ -879,7 +879,7 @@ function PackageViewPage() {
 
                   {paquete.requisitos && (
                     <AnimatedSection animation="fadeInUp" delay={150}>
-                      <section className="group flex h-full flex-col rounded-card border border-white/20 bg-white/80 p-6 backdrop-blur-xl transition-all duration-500">
+                      <section className="group flex h-full flex-col rounded-card border border-border-subtle bg-card p-6 transition-all duration-500">
                         <div className="mb-6 flex items-center gap-4">
                           <div className="flex h-12 w-12 items-center justify-center rounded-card bg-accent-bg transition-transform duration-300 md:group-hover:scale-110">
                             <FiCheckSquare className="h-6 w-6 text-white" />
@@ -903,7 +903,7 @@ function PackageViewPage() {
 
                   {paquete.incluye && (
                     <AnimatedSection animation="fadeInUp" delay={200}>
-                      <section className="group rounded-card border border-white/20 bg-white/80 p-6 backdrop-blur-xl transition-all duration-500">
+                      <section className="group rounded-card border border-border-subtle bg-card p-6 transition-all duration-500">
                         <div className="mb-6 flex items-center gap-4">
                           <div className="flex h-12 w-12 items-center justify-center rounded-card bg-success-bg transition-transform duration-300 md:group-hover:scale-110">
                             <FiCheckSquare className="h-6 w-6 text-white" />
@@ -934,10 +934,10 @@ function PackageViewPage() {
 
                   {paquete.no_incluye && (
                     <AnimatedSection animation="fadeInUp" delay={250}>
-                      <section className="group flex h-full flex-col rounded-card border border-white/20 bg-white/80 p-6 backdrop-blur-xl transition-all duration-500">
+                      <section className="group flex h-full flex-col rounded-card border border-border-subtle bg-card p-6 transition-all duration-500">
                         <div className="mb-6 flex items-center gap-4">
                           <div className="flex h-12 w-12 items-center justify-center rounded-card bg-fg transition-transform duration-300 md:group-hover:scale-110">
-                            <FiX className="h-6 w-6 text-white" />
+                            <FiX className="h-6 w-6 text-window" />
                           </div>
                           <div>
                             <h3 className="text-xl font-bold text-fg sm:text-2xl">
@@ -969,7 +969,7 @@ function PackageViewPage() {
                 <div className="sticky top-24 space-y-6 lg:space-y-7">
                   <AnimatedSection animation="fadeInUp" delay={150}>
                     <div className="group relative rounded-card bg-accent/10 p-[2px] transition-all duration-500">
-                      <div className="h-full w-full rounded-card border border-white/40 bg-white/95 p-5 backdrop-blur lg:p-6 xl:p-7">
+                      <div className="h-full w-full rounded-card border border-border-subtle bg-card p-5 backdrop-blur lg:p-6 xl:p-7">
                         <div className="mb-6 max-w-full space-y-4 overflow-x-hidden text-center">
                           {paquete.descuento &&
                           parseFloat(paquete.descuento) > 0 ? (

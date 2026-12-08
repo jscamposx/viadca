@@ -171,7 +171,7 @@ const Logos = ({ logos: logosProp }) => {
           animation="scaleInPremium"
           delay={200}
           forceVisible={sectionVisible}
-          className="relative overflow-hidden rounded-card border border-border-subtle/50 bg-white/70 backdrop-blur supports-[backdrop-filter]:bg-white/50"
+          className="relative overflow-hidden rounded-card border border-border-subtle/50 bg-card backdrop-blur supports-[backdrop-filter]:bg-card"
           aria-live="polite"
           ref={containerRef}
           onMouseEnter={() => setPaused(true)}
@@ -182,11 +182,11 @@ const Logos = ({ logos: logosProp }) => {
         >
           {/* Sombras de desvanecimiento laterales */}
           <div
-            className="pointer-events-none absolute top-0 left-0 z-10 h-full w-16 bg-gradient-to-r from-white to-transparent sm:w-24 lg:w-32"
+            className="pointer-events-none absolute top-0 left-0 z-10 h-full w-16 bg-gradient-to-r from-window to-transparent sm:w-24 lg:w-32"
             aria-hidden="true"
           />
           <div
-            className="pointer-events-none absolute top-0 right-0 z-10 h-full w-16 bg-gradient-to-l from-white to-transparent sm:w-24 lg:w-32"
+            className="pointer-events-none absolute top-0 right-0 z-10 h-full w-16 bg-gradient-to-l from-window to-transparent sm:w-24 lg:w-32"
             aria-hidden="true"
           />
 

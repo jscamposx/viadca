@@ -173,7 +173,7 @@ const UserProfilePage = () => {
     <PageTransition>
       <main
         id="main-content"
-        className="relative min-h-screen bg-[#f8fafc] pb-12 font-sans"
+        className="relative min-h-screen bg-window pb-12 font-sans"
       >
         {/* --- BANNER SUPERIOR (Diseño Solicitado) --- */}
         <div className="absolute top-0 left-0 z-0 h-72 w-full bg-accent-bg">

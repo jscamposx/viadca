@@ -53,10 +53,10 @@ const DestinationsHero = () => {
         <AnimatedSection animation="fadeUpPremium" delay={200}>
           {/* Título principal */}
           <h1 className="mb-5 text-[2.25rem] leading-[1.1] font-bold sm:mb-6 sm:text-5xl sm:leading-tight md:text-6xl lg:mb-8 lg:text-7xl xl:text-8xl">
-            <span className="drop- mb-2 block text-white sm:mb-3">
+            <span className="mb-2 block text-white drop-shadow-lg sm:mb-3">
               Descubre tu próximo
             </span>
-            <span className="drop- block text-accent-on-image">
+            <span className="block text-accent-on-image drop-shadow-lg">
               destino soñado
             </span>
           </h1>

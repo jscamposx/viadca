@@ -155,7 +155,7 @@ const NewMayoristaPage = () => {
             {/* Header del formulario con gradiente */}
             <div className="border-b border-border-subtle bg-accent/10 p-4 sm:p-6">
               <div className="flex items-center gap-3 sm:gap-4">
-                <div className="rounded-card border border-white/50 bg-white/80 p-2 backdrop-blur-sm sm:p-3">
+                <div className="rounded-card border border-border-subtle bg-card p-2 sm:p-3">
                   <FiType className="text-lg text-accent sm:text-xl" />
                 </div>
                 <div>

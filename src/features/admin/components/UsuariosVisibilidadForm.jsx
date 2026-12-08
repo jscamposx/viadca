@@ -416,7 +416,7 @@ const UsuariosVisibilidadForm = ({ formData, onFormChange }) => {
       )}
 
       {/* Toggle para estado del paquete - Diseño mejorado */}
-      <div className="rounded-card border border-border-subtle bg-gradient-to-br from-slate-50 to-white p-4 sm:rounded-card sm:p-6">
+      <div className="rounded-card border border-border-subtle bg-card p-4 sm:rounded-card sm:p-6">
         <div className="mb-4 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div

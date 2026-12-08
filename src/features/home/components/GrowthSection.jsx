@@ -80,11 +80,11 @@ const GrowthSection = () => {
                       </p>
 
                       <div className="block w-full lg:hidden">
-                        <div className="flex items-center justify-center rounded-card bg-[#EAF0F6] p-8">
+                        <div className="flex items-center justify-center rounded-card bg-window p-8">
                           <img
                             src={item.image}
                             alt={item.title}
-                            className="drop- h-auto max-h-75 w-full object-cover"
+                            className="h-auto max-h-75 w-full object-cover"
                           />
                         </div>
                       </div>
@@ -97,7 +97,7 @@ const GrowthSection = () => {
 
           <div className="sticky top-12 hidden lg:col-span-7 lg:block">
             <div
-              className="max-w-216relative mx-auto flex w-full items-center justify-center overflow-hidden rounded-card bg-[#EAF0F6] p-12 lg:mx-0"
+              className="max-w-216relative mx-auto flex w-full items-center justify-center overflow-hidden rounded-card bg-window p-12 lg:mx-0"
               style={{ aspectRatio: "864 / 692" }}
             >
               {GROWTH_DATA.map((item) => (
@@ -108,7 +108,7 @@ const GrowthSection = () => {
                   <img
                     src={item.image}
                     alt={item.title}
-                    className="drop- h-full w-full object-cover"
+                    className="h-full w-full object-cover"
                   />
                 </div>
               ))}

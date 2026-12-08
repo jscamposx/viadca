@@ -88,7 +88,7 @@ const Footer = ({ contactInfo, contactLoading }) => {
                   width={200}
                   height={64}
                   sizes="(max-width:640px) 160px, 180px"
-                  className="drop- h-16 w-auto transition-transform duration-300 hover:scale-105"
+                  className="h-16 w-auto transition-transform duration-300 hover:scale-105"
                   placeholder={false}
                   lazy={true}
                   fetchPriority="low"
@@ -237,7 +237,7 @@ const Footer = ({ contactInfo, contactLoading }) => {
               ) : (
                 <div className="space-y-4">
                   {contactInfo.direccion && (
-                    <div className="group flex items-start gap-4 rounded-control p-3 transition-all duration-300 hover:bg-white/60">
+                    <div className="group flex items-start gap-4 rounded-control p-3 transition-all duration-300 hover:bg-card">
                       <div
                         className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-control bg-accent/10 transition-colors duration-300 group-hover:bg-accent/10"
                         aria-hidden="true"
@@ -274,7 +274,7 @@ const Footer = ({ contactInfo, contactLoading }) => {
                   )}
 
                   {contactInfo.telefono && (
-                    <div className="group flex items-start gap-4 rounded-control p-3 transition-all duration-300 hover:bg-white/60">
+                    <div className="group flex items-start gap-4 rounded-control p-3 transition-all duration-300 hover:bg-card">
                       <div
                         className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-control bg-success/10 transition-colors duration-300 group-hover:bg-success/10"
                         aria-hidden="true"
@@ -313,7 +313,7 @@ const Footer = ({ contactInfo, contactLoading }) => {
                   )}
 
                   {contactInfo.whatsapp && (
-                    <div className="group flex items-start gap-4 rounded-control p-3 transition-all duration-300 hover:bg-white/60">
+                    <div className="group flex items-start gap-4 rounded-control p-3 transition-all duration-300 hover:bg-card">
                       <div
                         className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-control bg-success/10 transition-colors duration-300 group-hover:bg-success/10"
                         aria-hidden="true"
@@ -343,7 +343,7 @@ const Footer = ({ contactInfo, contactLoading }) => {
                   )}
 
                   {contactInfo.email && (
-                    <div className="group flex items-start gap-4 rounded-control p-3 transition-all duration-300 hover:bg-white/60">
+                    <div className="group flex items-start gap-4 rounded-control p-3 transition-all duration-300 hover:bg-card">
                       <div
                         className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-control bg-accent/10 transition-colors duration-300 group-hover:bg-accent/10"
                         aria-hidden="true"
@@ -377,7 +377,7 @@ const Footer = ({ contactInfo, contactLoading }) => {
                   )}
 
                   {contactInfo.horario && (
-                    <div className="group flex items-start gap-4 rounded-control p-3 transition-all duration-300 hover:bg-white/60">
+                    <div className="group flex items-start gap-4 rounded-control p-3 transition-all duration-300 hover:bg-card">
                       <div
                         className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-control bg-warning/10 transition-colors duration-300 group-hover:bg-warning/10"
                         aria-hidden="true"
@@ -437,7 +437,7 @@ const Footer = ({ contactInfo, contactLoading }) => {
                 </div>
               </div>
 
-              <div className="mt-4 rounded-card border border-white/80 bg-white/60 p-4 backdrop-blur-sm">
+              <div className="mt-4 rounded-card border border-border-subtle bg-card p-4">
                 <p className="text-sm leading-relaxed text-fg">
                   {contactInfo.direccion
                     ? `Nos encontramos en ${contactInfo.direccion}. Te esperamos para planificar tu próxima aventura.`

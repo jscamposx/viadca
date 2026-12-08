@@ -11,10 +11,10 @@ const PackageSkeleton = () => {
         {/* Centered title/subtitle/CTA placeholders */}
         <div className="relative z-10 flex h-full items-center justify-center px-4">
           <div className="mx-auto w-full max-w-4xl space-y-5 text-center sm:space-y-6">
-            <div className="skeleton-shimmer mx-auto h-8 w-3/4 rounded-card bg-white/70 sm:h-10 md:h-12" />
-            <div className="skeleton-shimmer mx-auto h-4 w-2/3 rounded-control bg-white/60 sm:h-5" />
+            <div className="skeleton-shimmer mx-auto h-8 w-3/4 rounded-card bg-card sm:h-10 md:h-12" />
+            <div className="skeleton-shimmer mx-auto h-4 w-2/3 rounded-control bg-card sm:h-5" />
             <div className="pt-4 md:pt-6">
-              <div className="skeleton-shimmer mx-auto h-12 w-44 rounded-card bg-white/80 shadow sm:h-14 sm:w-56" />
+              <div className="skeleton-shimmer mx-auto h-12 w-44 rounded-card bg-card shadow sm:h-14 sm:w-56" />
             </div>
           </div>
         </div>
@@ -78,7 +78,7 @@ const PackageSkeleton = () => {
                 <div className="skeleton-shimmer mb-3 h-8 w-40 rounded-control bg-divider" />
                 <div className="skeleton-shimmer mb-1.5 h-6 w-28 rounded-control bg-divider" />
                 <div className="skeleton-shimmer h-4 w-20 rounded-control bg-divider" />
-                <div className="bg-accent/10 mt-6 h-12 w-full rounded-card motion-safe:animate-pulse" />
+                <div className="mt-6 h-12 w-full rounded-card bg-accent/10 motion-safe:animate-pulse" />
                 <div className="mt-4 grid grid-cols-2 gap-3">
                   <div className="skeleton-shimmer h-10 rounded-control bg-divider" />
                   <div className="skeleton-shimmer h-10 rounded-control bg-divider" />

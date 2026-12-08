@@ -40,7 +40,7 @@ export default function AdminHeaderCard({
             </h1>
           </div>
           {loading ? (
-            <div className="mx-auto mt-1 h-4 w-60 max-w-full animate-pulse rounded-control bg-white/50 sm:mx-0" />
+            <div className="mx-auto mt-1 h-4 w-60 max-w-full animate-pulse rounded-control bg-card sm:mx-0" />
           ) : description ? (
             <p className="mx-auto max-w-2xl text-sm text-muted/90 sm:mx-0 sm:text-base">
               {description}

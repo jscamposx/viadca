@@ -95,7 +95,7 @@ const VerifyEmailPage = () => {
           icon: <FiMail className="h-16 w-16 text-muted" aria-hidden="true" />,
           text: "text-muted",
           title: "Verificación de Email",
-          banda: "bg-fg",
+          banda: "bg-accent-bg",
         };
     }
   };

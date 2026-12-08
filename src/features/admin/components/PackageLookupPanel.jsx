@@ -254,7 +254,7 @@ export default function PackageLookupPanel() {
             type="text"
             {...campo("codigo")}
             placeholder="ej: WMYv0 o aventura-en-costa-rica"
-            className="w-full rounded-card border border-white/60 bg-white/70 py-3 pr-3 pl-9 text-sm backdrop-blur-md placeholder:text-muted focus:border-accent focus:ring-2 focus:ring-accent/30"
+            className="w-full rounded-card border border-border-subtle bg-card py-3 pr-3 pl-9 text-sm placeholder:text-muted focus:border-accent focus:ring-2 focus:ring-accent/30"
           />
         </div>
         <button
@@ -287,10 +287,10 @@ export default function PackageLookupPanel() {
         </div>
       )}
       {items.length > 0 && (
-        <div className="-mx-4 overflow-x-auto rounded-card border border-white/50 bg-white/60 backdrop-blur-md sm:mx-0">
+        <div className="-mx-4 overflow-x-auto rounded-card border border-border-subtle bg-card sm:mx-0">
           <table className="min-w-full text-sm">
             <thead className="text-fg">
-              <tr className="border-b border-white/60 bg-gradient-to-r from-white/80 to-white/50">
+              <tr className="border-b border-border-subtle bg-window">
                 <th className="px-4 py-2 text-left font-semibold">
                   Código URL
                 </th>
@@ -314,7 +314,7 @@ export default function PackageLookupPanel() {
                 return (
                   <tr
                     key={item.id}
-                    className="border-b border-white/50 transition-colors last:border-b-0 hover:bg-white/70"
+                    className="border-b border-border-subtle transition-colors last:border-b-0 hover:bg-card"
                   >
                     <td className="px-4 py-2">
                       {showCodigo ? (

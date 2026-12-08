@@ -46,7 +46,7 @@ const UsuariosAutorizadosSelector = ({
 
   if (loading) {
     return (
-      <div className="rounded-card border border-border-subtle bg-gradient-to-br from-slate-50 to-white p-4 sm:rounded-card sm:p-6">
+      <div className="rounded-card border border-border-subtle bg-card p-4 sm:rounded-card sm:p-6">
         <div className="flex items-center justify-center py-8">
           <div className="h-8 w-8 animate-spin rounded-full border-b-2 border-accent"></div>
           <span className="ml-3 text-muted">Cargando usuarios...</span>
@@ -57,7 +57,7 @@ const UsuariosAutorizadosSelector = ({
 
   if (error) {
     return (
-      <div className="rounded-card border border-destructive/25 bg-gradient-to-br from-slate-50 to-white p-4 sm:rounded-card sm:p-6">
+      <div className="rounded-card border border-destructive/25 bg-card p-4 sm:rounded-card sm:p-6">
         <div className="flex items-center gap-3 text-destructive">
           <FiAlertCircle className="h-5 w-5 flex-shrink-0" />
           <p className="text-sm">{error}</p>
@@ -67,7 +67,7 @@ const UsuariosAutorizadosSelector = ({
   }
 
   return (
-    <div className="rounded-card border border-border-subtle bg-gradient-to-br from-slate-50 to-white p-4 sm:rounded-card sm:p-6">
+    <div className="rounded-card border border-border-subtle bg-card p-4 sm:rounded-card sm:p-6">
       <h4 className="mb-4 flex items-center gap-2 text-base font-semibold text-fg sm:mb-6 sm:gap-3 sm:text-lg">
         <div className="rounded-control bg-accent/10 p-1.5 sm:p-2">
           <FiUsers className="h-4 w-4 text-accent sm:h-5 sm:w-5" />

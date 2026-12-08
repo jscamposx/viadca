@@ -88,7 +88,7 @@ const IndicatorCard = ({
   <div
     className={`flex items-center gap-3 rounded-card p-4 backdrop-blur-sm ${tone}`}
   >
-    <div className="flex h-10 w-10 items-center justify-center rounded-control bg-white/70">
+    <div className="flex h-10 w-10 items-center justify-center rounded-control bg-card">
       <Icon className="h-5 w-5 text-muted" />
     </div>
     <div className="min-w-0">
@@ -162,7 +162,7 @@ const QueueStatusPanel = ({
             type="button"
             onClick={onRefresh}
             disabled={loading}
-            className="inline-flex items-center gap-2 rounded-card border border-white/60 bg-white/70 px-4 py-2 text-sm font-semibold text-accent transition hover:bg-white/90 disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-card border border-border-subtle bg-card px-4 py-2 text-sm font-semibold text-accent transition hover:bg-card disabled:opacity-60"
           >
             <FiRefreshCw
               className={`h-4 w-4 ${loading ? "animate-spin" : ""}`}
@@ -177,7 +177,7 @@ const QueueStatusPanel = ({
           {Array.from({ length: 4 }).map((_, idx) => (
             <div
               key={idx}
-              className="animate-pulse space-y-3 rounded-card border border-border-subtle bg-white/60 p-4"
+              className="animate-pulse space-y-3 rounded-card border border-border-subtle bg-card p-4"
             >
               <div className="h-10 w-10 rounded-control bg-divider" />
               <div className="h-3 w-1/2 rounded-control bg-divider" />
@@ -227,7 +227,7 @@ const QueueStatusPanel = ({
           {pendingSample.length === 0 ? (
             <EmptyState message="No hay tareas en espera actualmente." />
           ) : (
-            <div className="overflow-hidden rounded-card border border-border-subtle bg-white/70">
+            <div className="overflow-hidden rounded-card border border-border-subtle bg-card">
               <table className="min-w-full divide-y divide-divider text-sm">
                 <thead className="bg-window/80">
                   <tr className="text-left text-xs tracking-wide text-muted uppercase">

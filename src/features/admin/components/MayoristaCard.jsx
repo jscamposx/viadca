@@ -18,7 +18,7 @@ const MayoristaCard = ({ mayorista, onDelete }) => {
               {mayorista.nombre}
             </h3>
             <div className="mt-1 flex items-center gap-2">
-              <span className="inline-flex items-center rounded-control bg-white/80 px-2.5 py-1 text-xs font-medium text-accent">
+              <span className="inline-flex items-center rounded-control bg-card px-2.5 py-1 text-xs font-medium text-accent">
                 {mayorista.clave}
               </span>
             </div>

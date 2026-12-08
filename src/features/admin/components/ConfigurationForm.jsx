@@ -29,7 +29,7 @@ const ConfigurationForm = ({ formData, onFormChange, isEdit = false }) => {
       {/* Header con icono animado */}
       <div className="text-center">
         <div className="group mb-3 inline-flex h-12 w-12 items-center justify-center rounded-card bg-fg sm:mb-4 sm:h-16 sm:w-16 sm:rounded-card">
-          <FiSettings className="h-6 w-6 text-white transition-transform duration-300 group-hover:rotate-180 sm:h-8 sm:w-8" />
+          <FiSettings className="h-6 w-6 text-window transition-transform duration-300 group-hover:rotate-180 sm:h-8 sm:w-8" />
         </div>
         <h3 className="mb-2 text-xl font-bold text-fg sm:text-2xl">
           Notas Adicionales
@@ -40,7 +40,7 @@ const ConfigurationForm = ({ formData, onFormChange, isEdit = false }) => {
       </div>
 
       {/* Notas adicionales */}
-      <div className="rounded-card border border-border-subtle bg-gradient-to-br from-slate-50 to-white p-4 sm:rounded-card sm:p-6">
+      <div className="rounded-card border border-border-subtle bg-card p-4 sm:rounded-card sm:p-6">
         <h4 className="mb-4 flex items-center gap-2 text-base font-semibold text-fg sm:mb-6 sm:gap-3 sm:text-lg">
           <div className="rounded-control bg-divider p-1.5 sm:p-2">
             <FiFileText className="h-4 w-4 text-muted sm:h-5 sm:w-5" />

@@ -183,7 +183,7 @@ const PackageCard = ({ paquete }) => {
 
         {/* Location badge - appears on hover */}
         <div className="absolute bottom-2 left-2 translate-y-2 transform opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
-          <span className="flex items-center gap-1.5 rounded-control border border-white/30 bg-white/90 px-2 py-1 text-[11px] font-medium text-fg shadow backdrop-blur-sm">
+          <span className="flex items-center gap-1.5 rounded-control border border-border-subtle bg-card px-2 py-1 text-[11px] font-medium text-fg shadow">
             <FiMapPin className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
             {destinoPrincipal}
           </span>
@@ -460,7 +460,7 @@ const DestinationsPage = () => {
       <PageTransition>
         <main
           id="main-content"
-          className="flex min-h-screen flex-col bg-gradient-to-br from-slate-50 via-white to-blue-50/20"
+          className="flex min-h-screen flex-col bg-window"
         >
           {/* Hero Section */}
           <DestinationsHero />

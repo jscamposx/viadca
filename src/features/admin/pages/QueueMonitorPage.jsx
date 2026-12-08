@@ -78,7 +78,7 @@ const QueueMonitorPage = () => {
               </p>
             </div>
             {activeTab === TABS.STATUS && (
-              <div className="inline-flex items-center gap-2 rounded-card border border-white/60 bg-white/70 px-3 py-2 text-xs text-muted">
+              <div className="inline-flex items-center gap-2 rounded-card border border-border-subtle bg-card px-3 py-2 text-xs text-muted">
                 <FiClock className="h-4 w-4" />
                 <span>{`Actualización automática cada ${Math.round((pollInterval || 1000) / 1000)}s`}</span>
                 {isStale && (

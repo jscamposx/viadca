@@ -196,7 +196,7 @@ const MyPackagesPage = () => {
 
   return (
     <PageTransition>
-      <div className="flex min-h-screen flex-col bg-gradient-to-b from-slate-50 via-white to-blue-50/20">
+      <div className="flex min-h-screen flex-col bg-window">
         <UnifiedNav contactInfo={contactInfo} />
 
         <main className="container mx-auto max-w-7xl flex-grow px-4 pt-24 pb-12 sm:px-6 md:pt-28 md:pb-16 lg:px-8">
@@ -500,7 +500,7 @@ const PackageCard = ({ paquete, isAdmin }) => {
 
         {/* Bottom Info Overlay */}
         <div className="absolute right-0 bottom-0 left-0 z-10 p-4">
-          <h3 className="drop- line-clamp-2 text-xl font-bold text-white md:text-2xl">
+          <h3 className="line-clamp-2 text-xl font-bold text-white drop-shadow-lg md:text-2xl">
             {paquete?.titulo}
           </h3>
         </div>

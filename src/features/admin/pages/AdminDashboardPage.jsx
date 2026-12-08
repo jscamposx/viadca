@@ -54,7 +54,7 @@ const StatCard = ({
   animate = true,
 }) => (
   <div
-    className={`group inner-glow stat-refresh-shimmer relative flex items-center gap-4 rounded-card border border-white/60 bg-white/70 p-4 backdrop-blur-md transition-all duration-500 hover:-translate-y-0.5 ${refreshing ? "stat-refreshing" : ""}`}
+    className={`group inner-glow stat-refresh-shimmer relative flex items-center gap-4 rounded-card border border-border-subtle bg-card p-4 transition-all duration-500 hover:-translate-y-0.5 ${refreshing ? "stat-refreshing" : ""}`}
   >
     <div
       className={`rounded-control p-2.5 ${accent || "bg-accent/10 text-accent"} transition-transform duration-300 group-hover:scale-110`}
@@ -76,7 +76,7 @@ const StatCard = ({
 const QuickLink = ({ to, icon: Icon, title, desc, color }) => (
   <Link
     to={to}
-    className="group focus-ring-custom relative flex items-center gap-3 rounded-card border border-white/40 bg-white/60 px-4 py-3 backdrop-blur-md transition-all hover:bg-white/80 focus:outline-none"
+    className="group focus-ring-custom relative flex items-center gap-3 rounded-card border border-border-subtle bg-card px-4 py-3 transition-all hover:bg-card focus:outline-none"
   >
     <div
       className={`rounded-control p-2 text-white shadow ${color || "bg-accent-bg"} transition-transform duration-300 group-hover:scale-110`}
@@ -174,7 +174,7 @@ const AdminDashboard = () => {
                 disabled={effectiveLoading}
                 aria-label="Actualizar"
                 title="Actualizar"
-                className="group focus-ring-custom relative flex items-center justify-center gap-2 rounded-card border border-white/60 bg-white/70 px-5 py-3 text-sm font-semibold whitespace-nowrap text-fg transition-all hover:bg-white/90 hover:shadow disabled:opacity-50 sm:text-base"
+                className="group focus-ring-custom relative flex items-center justify-center gap-2 rounded-card border border-border-subtle bg-card px-5 py-3 text-sm font-semibold whitespace-nowrap text-fg transition-all hover:bg-card hover:shadow disabled:opacity-50 sm:text-base"
               >
                 <FiRefreshCw
                   className={`h-5 w-5 ${effectiveLoading ? "animate-spin" : "transition-transform duration-700 group-hover:rotate-180"}`}

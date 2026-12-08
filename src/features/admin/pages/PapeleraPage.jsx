@@ -215,7 +215,7 @@ const PapeleraPage = () => {
 
         {/* Controles básicos */}
         {(!safeStats.isEmpty || isLoading) && (
-          <div className="mb-6 rounded-card border border-white/60 bg-white/80 p-4 backdrop-blur-sm sm:rounded-card">
+          <div className="mb-6 rounded-card border border-border-subtle bg-card p-4 sm:rounded-card">
             <div className="flex flex-col gap-4">
               <div className="relative">
                 <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4">

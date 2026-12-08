@@ -3,7 +3,7 @@ import React from "react";
 const AlphaIndex = ({ letters, onJump, active }) => {
   return (
     <nav
-      className="fixed top-1/2 right-4 z-30 hidden -translate-y-1/2 flex-col gap-1 rounded-card border border-border-subtle bg-white/70 p-2 shadow backdrop-blur xl:flex"
+      className="fixed top-1/2 right-4 z-30 hidden -translate-y-1/2 flex-col gap-1 rounded-card border border-border-subtle bg-card p-2 shadow backdrop-blur xl:flex"
       aria-label="Índice alfabético destinos"
     >
       {letters.map((l) => (

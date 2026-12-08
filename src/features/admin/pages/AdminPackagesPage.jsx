@@ -1535,7 +1535,7 @@ const AdminPaquetes = () => {
                       />
                     ) : (
                       <div className="flex h-full w-full flex-col items-center justify-center bg-accent/10 p-4 text-muted sm:p-6">
-                        <div className="mb-3 flex h-16 w-16 items-center justify-center rounded-card border-2 border-dashed border-border-subtle bg-white/80 backdrop-blur-sm sm:mb-4 sm:h-20 sm:w-20 sm:rounded-card">
+                        <div className="mb-3 flex h-16 w-16 items-center justify-center rounded-card border-2 border-dashed border-border-subtle bg-card sm:mb-4 sm:h-20 sm:w-20 sm:rounded-card">
                           <FiMapPin className="h-8 w-8 text-muted sm:h-10 sm:w-10" />
                         </div>
                         <span className="text-center text-xs font-medium text-muted sm:text-sm">
@@ -1596,7 +1596,7 @@ const AdminPaquetes = () => {
                       className="absolute right-2 bottom-2 z-20 sm:right-3 sm:bottom-3"
                       title={`Moneda: ${moneda}`}
                     >
-                      <div className="flex items-center gap-1.5 rounded-card border border-border-subtle/70 bg-white/90 px-2.5 py-1.5 backdrop-blur-md sm:gap-2 sm:px-4 sm:py-2">
+                      <div className="flex items-center gap-1.5 rounded-card border border-border-subtle/70 bg-card px-2.5 py-1.5 sm:gap-2 sm:px-4 sm:py-2">
                         <span className="text-[11px] font-bold tracking-tight text-accent sm:text-sm">
                           {precioTotalFormatted}
                         </span>
@@ -1630,7 +1630,7 @@ const AdminPaquetes = () => {
                     {/* Clave mayorista */}
                     {paquete.clave_mayorista && (
                       <div className="absolute bottom-2 left-2 sm:bottom-4 sm:left-4">
-                        <div className="rounded-control border border-border-subtle bg-white/90 px-2 py-1 text-xs font-semibold text-fg backdrop-blur-sm sm:rounded-card sm:px-3 sm:py-1.5">
+                        <div className="rounded-control border border-border-subtle bg-card px-2 py-1 text-xs font-semibold text-fg sm:rounded-card sm:px-3 sm:py-1.5">
                           {paquete.clave_mayorista}
                         </div>
                       </div>

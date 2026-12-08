@@ -215,8 +215,8 @@ const NuevoPaquete = () => {
 
   return (
     <>
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-white to-slate-50">
-        <div className="sticky top-0 z-50 border-b border-border-subtle/60 bg-white/80 backdrop-blur-xl">
+      <div className="min-h-screen bg-window">
+        <div className="sticky top-0 z-50 border-b border-border-subtle/60 bg-card">
           <div className="mx-auto max-w-7xl px-3 sm:px-4 lg:px-6 xl:px-8">
             <div className="grid h-14 grid-cols-3 items-center sm:h-16 lg:h-20">
               {/* Sección izquierda - Botón atrás y título */}
@@ -546,7 +546,7 @@ const NuevoPaquete = () => {
                           </p>
                         </div>
 
-                        <div className="rounded-card border border-border-subtle bg-gradient-to-br from-slate-50 to-white p-4 sm:rounded-card sm:p-6">
+                        <div className="rounded-card border border-border-subtle bg-card p-4 sm:rounded-card sm:p-6">
                           <label
                             htmlFor={`${fieldId}-itinerario_texto`}
                             className="mb-3 block text-sm font-medium text-fg"

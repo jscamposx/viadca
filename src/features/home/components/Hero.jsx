@@ -288,7 +288,7 @@ const Hero = () => {
                   onClick={() => setActiveTab(key)}
                   className={`inline-flex h-10 cursor-pointer items-center justify-center rounded-full border px-3 text-[11px] leading-none font-semibold whitespace-nowrap transition-all duration-200 sm:px-4 sm:text-sm ${
                     activeTab === key
-                      ? "border-fg bg-fg text-white"
+                      ? "border-fg bg-fg text-window"
                       : "border-border-subtle bg-card text-fg hover:border-border-subtle"
                   }`}
                 >
@@ -345,7 +345,7 @@ const Hero = () => {
         >
           <div
             ref={videoInnerRef}
-            className="relative h-full w-full overflow-hidden rounded-card bg-fg lg:h-[80vh] lg:w-[85%]"
+            className="relative h-full w-full overflow-hidden rounded-card bg-black lg:h-[80vh] lg:w-[85%]"
           >
             <video
               key={activeTab}
@@ -373,7 +373,7 @@ const Hero = () => {
               ref={textRef}
               className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center p-4 text-center opacity-0"
             >
-              <h2 className="drop- font-serif text-3xl leading-tight font-bold text-white lg:text-6xl">
+              <h2 className="font-serif text-3xl leading-tight font-bold text-white drop-shadow-lg lg:text-6xl">
                 Planea tu siguiente viaje <br /> con Viadca.
               </h2>
             </div>

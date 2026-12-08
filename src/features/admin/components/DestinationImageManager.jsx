@@ -232,7 +232,7 @@ const ImageTile = ({
     </div>
 
     <div className="absolute right-3 bottom-3 left-3 z-20 translate-y-2 transform opacity-0 transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100">
-      <div className="flex items-center justify-between gap-2 rounded-control bg-white/90 px-3 py-1.5 text-xs font-medium text-fg backdrop-blur-sm">
+      <div className="flex items-center justify-between gap-2 rounded-control bg-card px-3 py-1.5 text-xs font-medium text-fg">
         <div className="flex items-center gap-2">
           <FiMove className="h-3 w-3" />
           Arrastra para reordenar
@@ -293,7 +293,7 @@ const AddMoreTile = ({ batchCount, remainingCount, onClick }) => {
       type="button"
       onClick={onClick}
       aria-label={`Cargar ${batchCount} imágenes adicionales. ${remainingCount} restantes.`}
-      className="group focus-visible:ring-accent/30 relative aspect-square cursor-pointer overflow-hidden rounded-card border-2 border-border-subtle bg-card transition-all duration-300 hover:scale-105 hover:border-border-subtle focus:outline-none focus-visible:ring-4"
+      className="group relative aspect-square cursor-pointer overflow-hidden rounded-card border-2 border-border-subtle bg-card transition-all duration-300 hover:scale-105 hover:border-border-subtle focus:outline-none focus-visible:ring-4 focus-visible:ring-accent/30"
       style={{ transformStyle: "preserve-3d" }}
     >
       {/* Badge superior izquierdo similar a numeración */}
@@ -1004,7 +1004,7 @@ const DestinationImageManager = ({
     <div
       className={`rounded-card transition-all duration-300 ${
         isDragging
-          ? "bg-accent/10 border-4 border-dashed border-accent backdrop-blur-sm"
+          ? "border-4 border-dashed border-accent bg-accent/10 backdrop-blur-sm"
           : "border-2 border-transparent"
       }`}
       onDragEnter={handleContainerDragOver}
@@ -1019,7 +1019,7 @@ const DestinationImageManager = ({
         </div>
       )}
       {isDragging && (
-        <div className="bg-accent/10 absolute inset-0 z-50 flex items-center justify-center rounded-card backdrop-blur-sm">
+        <div className="absolute inset-0 z-50 flex items-center justify-center rounded-card bg-accent/10 backdrop-blur-sm">
           <div className="flex items-center gap-3 rounded-card bg-accent-bg px-6 py-4 text-white">
             <FiUpload className="h-6 w-6" />
             <div>

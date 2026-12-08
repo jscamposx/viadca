@@ -30,7 +30,7 @@ class ErrorBoundary extends React.Component {
     if (this.state.hasError) {
       return (
         <div className="flex min-h-screen flex-col items-center justify-center bg-accent/10 px-6 text-center">
-          <div className="max-w-md rounded-card border border-accent/25 bg-white/80 p-8 backdrop-blur">
+          <div className="max-w-md rounded-card border border-accent/25 bg-card p-8 backdrop-blur">
             <h1 className="mb-3 text-2xl font-bold text-fg">
               Ha ocurrido un error
             </h1>
@@ -53,7 +53,7 @@ class ErrorBoundary extends React.Component {
               </button>
             </div>
             {process.env.NODE_ENV !== "production" && this.state.error && (
-              <pre className="mt-6 max-h-40 overflow-auto rounded-control border border-border-subtle bg-fg/90 p-3 text-left text-xs whitespace-pre-wrap text-destructive">
+              <pre className="mt-6 max-h-40 overflow-auto rounded-control border border-border-subtle bg-window p-3 text-left text-xs whitespace-pre-wrap text-destructive">
                 {this.state.error?.toString()}
               </pre>
             )}
