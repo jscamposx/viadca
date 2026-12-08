@@ -383,11 +383,47 @@ un literal, no un token, así que ~20 superficies del panel salían
 **Al medir una puerta de color, mide también los mapas de datos y los
 prefijos de estado, no solo los `className` literales.**
 
-Pendiente de la misma familia: `RecommendedPackages` sigue claro en
-oscuro, y quedan degradados vivos con colores fuera de paleta (`emerald`,
-`fuchsia`, `cyan`, `amber`) que no son rampas retiradas pero sí
-contradicen "un solo acento". El panel no se verificó a ojo en los dos
-temas por falta de credenciales.
+Pendiente de la misma familia: quedan degradados vivos con colores fuera
+de paleta (`emerald`, `fuchsia`, `cyan`, `amber`) que no son rampas
+retiradas pero sí contradicen "un solo acento".
+
+### El modo oscuro se mide sobre el DOM, no por grep
+
+Cerrar lo anterior dejó claro que buscar clases sospechosas no sirve como
+medición: encuentra lo que ya sospechabas y calla sobre lo demás. El
+método que sí funciona es **un detector de luminancia recorriendo el DOM
+real con el tema oscuro puesto**, ruta por ruta y contra un build de
+producción. Da una lista verificable en vez de una lista de corazonadas,
+y además **confirma lo que ya está bien**, que es la mitad del valor.
+
+Dos trampas del detector, las dos sufridas:
+
+- **Ignorar el alfa da falsos positivos.** `bg-card` en oscuro es
+  `rgba(255,255,255,.08)`; medido sin componer contra el fondo sale
+  luminancia 1,00, es decir blanco puro. Hay que componer.
+- **Un contenedor claro tapado por un `<video>` o una foto no es un
+  defecto.** El buzón del héroe es el caso. Cada hallazgo se confirma
+  leyendo el código antes de tocarlo.
+
+Lo que encontró, ya corregido: cinco páginas enteras blancas en oscuro
+por un envoltorio `from-slate-50 via-white to-blue-50`
+(`DestinationsPage`, `MyPackagesPage`, `PackageViewPage`,
+`NewPackagePage`, `RecommendedPackages`); 60 superficies de vidrio
+`bg-white/50`–`/95` con `backdrop-blur`, que pasan a `bg-card` (se
+conservan las `bg-white/<=30` sobre foto o video, donde el velo claro es
+intencional); 16 paradas de degradado en `white` literal; 9 `bg-fg` con
+`text-white` encima; 3 hex fijos; y 9 clases `drop-` truncadas que el
+barrido scriptado de la fase 4 había dejado a medias.
+
+**Verificado en los dos temas**: `/`, `/paquetes`, detalle de paquete,
+`/contacto`, `/preguntas-frecuentes`, `/terminos`, `/privacidad`,
+`/iniciar-sesion`, `/registro`.
+
+**Sin verificar, a propósito**: el panel de admin, porque no hay
+credenciales en este entorno. Sus archivos entraron en el barrido de
+tokens, pero eso es la corrección, no la comprobación. Y el fondo de los
+mosaicos de Leaflet sigue claro en oscuro (`rgb(221,221,221)`): lo pinta
+la librería, no es una clase de Tailwind.
 
 ### Nota sobre el barrido de la fase 4
 
