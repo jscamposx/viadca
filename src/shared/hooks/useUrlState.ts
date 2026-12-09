@@ -15,6 +15,39 @@ import { useSearchParams } from "react-router-dom";
 
 type Primitivo = string | number | boolean;
 
+/**
+ * Escrituras encadenadas dentro del mismo manejador.
+ *
+ * `setSearchParams` no es un `setState`: por dentro llama a `navigate`, y
+ * la función que se le pasa recibe los parámetros **del render actual**,
+ * no los de la escritura anterior. Así que
+ *
+ *     limpiar() { setBusqueda(""); setEstado(""); setMayorista(""); }
+ *
+ * dejaba solo la última: las dos primeras partían de la misma base y la
+ * tercera las sobrescribía. En la práctica "Limpiar filtros" no limpiaba
+ * y los botones de filtro rápido perdían la mitad de lo que ponían.
+ *
+ * El acumulador compone todas las escrituras de un mismo tick sobre la
+ * misma `URLSearchParams` y se vacía en el siguiente microtask, que es
+ * justo el final del manejador.
+ */
+let acumulado: URLSearchParams | null = null;
+
+const componer = (
+  actuales: URLSearchParams,
+  aplicar: (q: URLSearchParams) => void,
+): URLSearchParams => {
+  if (!acumulado) {
+    acumulado = new URLSearchParams(actuales);
+    queueMicrotask(() => {
+      acumulado = null;
+    });
+  }
+  aplicar(acumulado);
+  return new URLSearchParams(acumulado);
+};
+
 /** Un valor suelto en la query, con su valor por defecto fuera de la URL. */
 export function useUrlParam<T extends Primitivo>(
   clave: string,
@@ -35,22 +68,18 @@ export function useUrlParam<T extends Primitivo>(
 
   const asignar = useCallback(
     (nuevo: T) => {
-      setParams(
-        (prev) => {
-          const siguiente = new URLSearchParams(prev);
-          // El valor por defecto no se escribe: mantiene la URL limpia y
-          // evita dos direcciones distintas para la misma vista.
-          if (nuevo === porDefecto || nuevo === "" || nuevo === null) {
-            siguiente.delete(clave);
-          } else {
-            siguiente.set(clave, String(nuevo));
-          }
-          return siguiente;
-        },
-        { replace: true },
-      );
+      const siguiente = componer(params, (q) => {
+        // El valor por defecto no se escribe: mantiene la URL limpia y
+        // evita dos direcciones distintas para la misma vista.
+        if (nuevo === porDefecto || nuevo === "" || nuevo === null) {
+          q.delete(clave);
+        } else {
+          q.set(clave, String(nuevo));
+        }
+      });
+      setParams(siguiente, { replace: true });
     },
-    [setParams, clave, porDefecto],
+    [params, setParams, clave, porDefecto],
   );
 
   return [valor, asignar];
@@ -74,33 +103,25 @@ export function useUrlFilters(claves: readonly string[]) {
 
   const asignarFiltro = useCallback(
     (clave: string, valor: string | null | undefined) => {
-      setParams(
-        (prev) => {
-          const siguiente = new URLSearchParams(prev);
-          if (!valor) siguiente.delete(clave);
-          else siguiente.set(clave, valor);
-          // Cambiar un filtro siempre devuelve a la primera página: si no,
-          // te quedas en la 7 de un resultado que ahora tiene 2.
-          siguiente.delete("page");
-          return siguiente;
-        },
-        { replace: true },
-      );
+      const siguiente = componer(params, (q) => {
+        if (!valor) q.delete(clave);
+        else q.set(clave, valor);
+        // Cambiar un filtro siempre devuelve a la primera página: si no,
+        // te quedas en la 7 de un resultado que ahora tiene 2.
+        q.delete("page");
+      });
+      setParams(siguiente, { replace: true });
     },
-    [setParams],
+    [params, setParams],
   );
 
   const limpiarFiltros = useCallback(() => {
-    setParams(
-      (prev) => {
-        const siguiente = new URLSearchParams(prev);
-        for (const k of claves) siguiente.delete(k);
-        siguiente.delete("page");
-        return siguiente;
-      },
-      { replace: true },
-    );
-  }, [setParams, claves]);
+    const siguiente = componer(params, (q) => {
+      for (const k of claves) q.delete(k);
+      q.delete("page");
+    });
+    setParams(siguiente, { replace: true });
+  }, [params, setParams, claves]);
 
   return {
     filtros,
@@ -139,23 +160,19 @@ export function useUrlFilterObject<T extends EsquemaFiltro>(esquema: T) {
 
   const asignar = useCallback(
     (siguientes: Record<string, unknown>) => {
-      setParams(
-        (prev) => {
-          const q = new URLSearchParams(prev);
-          for (const clave of Object.keys(esquema)) {
-            const v = siguientes[clave];
-            const vacio =
-              v == null || v === "" || (Array.isArray(v) && v.length === 0);
-            if (vacio) q.delete(clave);
-            else q.set(clave, Array.isArray(v) ? v.join(",") : String(v));
-          }
-          q.delete("page");
-          return q;
-        },
-        { replace: true },
-      );
+      const resultado = componer(params, (q) => {
+        for (const clave of Object.keys(esquema)) {
+          const v = siguientes[clave];
+          const vacio =
+            v == null || v === "" || (Array.isArray(v) && v.length === 0);
+          if (vacio) q.delete(clave);
+          else q.set(clave, Array.isArray(v) ? v.join(",") : String(v));
+        }
+        q.delete("page");
+      });
+      setParams(resultado, { replace: true });
     },
-    [setParams, esquema],
+    [params, setParams, esquema],
   );
 
   return [valores, asignar] as const;

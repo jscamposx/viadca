@@ -55,6 +55,43 @@ describe("useUrlParam", () => {
     expect(result.current.loc.search).toBe("?q=cancun");
   });
 
+  it("dos escrituras en el mismo manejador sobreviven las dos", () => {
+    // Regresion: `setSearchParams` resuelve su funcion contra los params
+    // del render, no contra la escritura anterior, asi que la primera se
+    // perdia. Rompia "Limpiar filtros" en las tres listas del panel.
+    const { result } = renderHook(
+      () => ({
+        a: useUrlParam("a", ""),
+        b: useUrlParam("b", ""),
+        loc: useLocation(),
+      }),
+      { wrapper: envolver() },
+    );
+    act(() => {
+      result.current.a[1]("uno");
+      result.current.b[1]("dos");
+    });
+    expect(result.current.loc.search).toBe("?a=uno&b=dos");
+  });
+
+  it("limpiar varios a la vez los quita todos", () => {
+    const { result } = renderHook(
+      () => ({
+        a: useUrlParam("a", ""),
+        b: useUrlParam("b", ""),
+        c: useUrlParam("c", ""),
+        loc: useLocation(),
+      }),
+      { wrapper: envolver("/?a=1&b=2&c=3") },
+    );
+    act(() => {
+      result.current.a[1]("");
+      result.current.b[1]("");
+      result.current.c[1]("");
+    });
+    expect(result.current.loc.search).toBe("");
+  });
+
   it("NO escribe el valor por defecto, para no tener dos URLs por vista", () => {
     const { result } = renderHook(
       () => ({ param: useUrlParam("page", 1), loc: useLocation() }),
