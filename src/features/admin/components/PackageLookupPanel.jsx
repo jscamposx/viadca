@@ -21,6 +21,7 @@ import { cn } from "@/shared/utils/cn";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { BuscarPaqueteSchema } from "@/features/admin/schemas";
+import { descargarBlob, slugify } from "@/shared/utils/downloadUtils";
 
 /**
  * Panel para buscar paquetes por su código URL y generar una lista temporal
@@ -139,15 +140,6 @@ export default function PackageLookupPanel() {
     }
   };
 
-  const slugify = (str = "") =>
-    String(str)
-      .normalize("NFD")
-      .replace(/\p{Diacritic}/gu, "")
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-+|-+$/g, "")
-      .substring(0, 80) || "cotizacion";
-
   const resolveIdFromAdmin = async (codigoUrl) => {
     if (!codigoUrl) return null;
     try {
@@ -200,18 +192,12 @@ export default function PackageLookupPanel() {
     const target = items.find((i) => i.id === itemId) || {};
     const data = target.data || {};
     const titulo = data.titulo || codigoRef || paqueteId;
-    const fileSlug = slugify(titulo);
+    const fileSlug = slugify(titulo, "cotizacion");
 
     await notify.operation(
       async () => {
         const resp = await exportToExcel(paqueteId);
-        const url = window.URL.createObjectURL(new Blob([resp.data]));
-        const link = document.createElement("a");
-        link.href = url;
-        link.setAttribute("download", `cotizacion-${fileSlug}.xlsx`);
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
+        descargarBlob(resp.data, `cotizacion-${fileSlug}.xlsx`);
       },
       {
         loadingMessage: "Generando archivo Excel...",
