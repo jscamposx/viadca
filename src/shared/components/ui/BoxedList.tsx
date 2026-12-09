@@ -42,7 +42,7 @@ export const BoxedListRow = <T extends ElementType = "div">({
   interactive,
   ...props
 }: BoxedListRowProps<T>) => {
-  const Tag = (as ?? "div") as ElementType;
+  const Tag: ElementType = as ?? "div";
   const esInteractiva = interactive ?? Tag !== "div";
 
   return (

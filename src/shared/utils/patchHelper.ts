@@ -1,3 +1,4 @@
+import { aTexto } from "./aTexto";
 import { isNewImage, type ImageLikeObject } from "./imageUtils";
 import { sanitizeMoneda } from "./priceUtils";
 import { formatDateForBackend } from "./dateHelpers";
@@ -226,7 +227,7 @@ export const preparePatchPayload = (
 
 const toOptionalFloat = (value: unknown): number | null => {
   if (value === null || value === undefined || value === "") return null;
-  const parsed = parseFloat(String(value));
+  const parsed = parseFloat(aTexto(value));
   return Number.isNaN(parsed) ? null : parsed;
 };
 
@@ -339,8 +340,8 @@ const hasDestinationChanges = (
   if (originalAdditional.length !== currentAdditionalRaw.length) return true;
   return !originalAdditional.every((orig: AnyRecord, idx: number) => {
     const curr = currentAdditionalRaw[idx];
+    if (!curr) return false;
     return (
-      Boolean(curr) &&
       orig.ciudad === curr.ciudad &&
       orig.estado === curr.estado &&
       orig.pais === curr.pais &&
@@ -356,20 +357,21 @@ const buildDestinosPayload = (formData: AnyRecord): AnyRecord[] => {
   ): { ciudad: string; estado: string | null; pais: string | null } => {
     if (!display) return { ciudad: "", estado: null, pais: null };
     const parts = display.split(",").map((p) => p.trim());
+    const en = (i: number) => parts[i] ?? null;
     if (parts.length === 1) {
       return {
-        ciudad: parts[0],
+        ciudad: parts[0] ?? "",
         estado: null,
         pais: formData.destino_pais || null,
       };
     }
     if (parts.length === 2) {
-      return { ciudad: parts[0], estado: null, pais: parts[1] };
+      return { ciudad: parts[0] ?? "", estado: null, pais: en(1) };
     }
     return {
-      ciudad: parts[0],
-      estado: parts[1],
-      pais: parts[parts.length - 1],
+      ciudad: parts[0] ?? "",
+      estado: en(1),
+      pais: en(parts.length - 1),
     };
   };
 
@@ -451,6 +453,7 @@ export const analyzeImageChanges = (
   ) {
     const exactMatch = originalImages.every((origImg, index) => {
       const currImg = currentImages[index];
+      if (!currImg) return false;
       return (
         origImg.id === currImg.id &&
         origImg.contenido === currImg.originalContent &&

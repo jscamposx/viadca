@@ -287,7 +287,7 @@ export function usePackageSubmit({
         if (esEdicion) await actualizar(soloErrores);
         else await crear(soloErrores);
 
-        navigate(ROUTES.adminPackages, {
+        void navigate(ROUTES.adminPackages, {
           state: {
             showNotification: true,
             notificationType: "success",

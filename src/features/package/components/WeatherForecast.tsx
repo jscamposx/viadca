@@ -29,7 +29,7 @@ const WeatherForecast = ({
   } = useWeatherForecast(lat, lon);
 
   const handleRefresh = () => {
-    refetch();
+    void refetch();
   };
 
   if (error) {
@@ -100,7 +100,7 @@ const WeatherForecast = ({
                   </div>
                   <div>
                     <p className="text-base font-semibold text-fg capitalize sm:text-lg">
-                      {currentWeather.weather[0].description}
+                      {currentWeather.weather[0]?.description}
                     </p>
                     <p className="text-xs text-muted sm:text-sm">
                       Sensación térmica:{" "}
@@ -109,8 +109,8 @@ const WeatherForecast = ({
                   </div>
                 </div>
                 <img
-                  src={`https://openweathermap.org/img/wn/${currentWeather.weather[0].icon}@4x.png`}
-                  alt={currentWeather.weather[0].description}
+                  src={`https://openweathermap.org/img/wn/${currentWeather.weather[0]?.icon}@4x.png`}
+                  alt={currentWeather.weather[0]?.description ?? "El tiempo"}
                   className="h-16 w-16 sm:h-20 sm:w-20"
                 />
               </div>

@@ -50,9 +50,7 @@ const AdminMayoristasPage = () => {
     totalPages,
     totalItems,
     goToPage,
-    setItemsPerPage,
     // búsqueda backend
-    search,
     setSearch,
   } = useMayoristas();
   // Búsqueda en la URL (regla 2.2).
@@ -169,7 +167,7 @@ const AdminMayoristasPage = () => {
             }
           }
         };
-        poll();
+        void poll();
       }
       // Limpiar el state de la navegación para evitar reprocesos
       setTimeout(() => {

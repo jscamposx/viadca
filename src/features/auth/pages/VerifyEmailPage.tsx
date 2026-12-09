@@ -52,7 +52,7 @@ const VerifyEmailPage = () => {
       }
     };
 
-    handleVerification();
+    void handleVerification();
   }, [token, verifyEmail]);
 
   const getStatusConfig = () => {

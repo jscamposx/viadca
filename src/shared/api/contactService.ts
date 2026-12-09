@@ -1,4 +1,5 @@
 import api from "./axiosConfig";
+import { aTexto } from "@/shared/utils/aTexto";
 
 const CONTACT_FIELDS = [
   "telefono",
@@ -45,7 +46,7 @@ const toNullIfEmpty = (v: unknown): string | null => {
     const t = v.trim();
     return t === "" ? null : t;
   }
-  return String(v);
+  return aTexto(v) || null;
 };
 
 const contactService = {

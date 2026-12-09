@@ -3,6 +3,7 @@ import {
   uploadMultipleImagesFallback,
   uploadSingleImageFallback,
 } from "@/shared/api/uploadFallbackApi";
+import { aTexto } from "@/shared/utils/aTexto";
 
 // Nota: No exponer API_SECRET en frontend. Usamos unsigned preset.
 
@@ -52,7 +53,7 @@ type ErrorDeCloudinary = {
 };
 
 const mensajeDe = (error: unknown): string =>
-  error instanceof Error ? error.message : String(error ?? "");
+  error instanceof Error ? error.message : aTexto(error);
 
 class CloudinaryService {
   cloudName: string;

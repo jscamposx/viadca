@@ -59,7 +59,7 @@ export const hardDeleteTrashItem = async (
     const res = await apiClient.delete(`/admin/mayoristas/${itemId}/hard`);
     return res.data;
   }
-  throw new Error(`Tipo de elemento desconocido: ${itemType}`);
+  throw new Error(`Tipo de elemento desconocido: ${String(itemType)}`);
 };
 
 export const emptyTrashAll = async () => {

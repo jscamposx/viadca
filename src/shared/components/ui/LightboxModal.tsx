@@ -87,24 +87,26 @@ export default function LightboxModal({
     };
 
     const onTouchStart = (e: TouchEvent) => {
-      if (e.touches.length === 1) {
-        startX = e.touches[0].clientX;
-        startY = e.touches[0].clientY;
+      const [dedo1, dedo2] = e.touches;
+      if (e.touches.length === 1 && dedo1) {
+        startX = dedo1.clientX;
+        startY = dedo1.clientY;
         isSwiping = true;
         moved = false;
         panRef.current.dragging = scale > 1; // solo pan cuando zoom>1
         panRef.current.x = translate.x;
         panRef.current.y = translate.y;
-      } else if (e.touches.length === 2) {
+      } else if (dedo1 && dedo2) {
         pinchRef.current.active = true;
-        pinchRef.current.dist = getDistance(e.touches[0], e.touches[1]);
+        pinchRef.current.dist = getDistance(dedo1, dedo2);
         pinchRef.current.startScale = scale;
       }
     };
 
     const onTouchMove = (e: TouchEvent) => {
-      if (pinchRef.current.active && e.touches.length === 2) {
-        const newDist = getDistance(e.touches[0], e.touches[1]);
+      const [dedo1, dedo2] = e.touches;
+      if (pinchRef.current.active && dedo1 && dedo2) {
+        const newDist = getDistance(dedo1, dedo2);
         const newScale = Math.min(
           3,
           Math.max(
@@ -117,9 +119,9 @@ export default function LightboxModal({
         return;
       }
 
-      if (!isSwiping || e.touches.length !== 1) return;
-      const dx = e.touches[0].clientX - startX;
-      const dy = e.touches[0].clientY - startY;
+      if (!isSwiping || e.touches.length !== 1 || !dedo1) return;
+      const dx = dedo1.clientX - startX;
+      const dy = dedo1.clientY - startY;
 
       if (scale > 1 && panRef.current.dragging) {
         setTranslate({ x: panRef.current.x + dx, y: panRef.current.y + dy });
@@ -138,13 +140,14 @@ export default function LightboxModal({
         pinchRef.current.active = false;
       }
 
-      if (!moved && e.changedTouches.length === 1) {
+      const soltado = e.changedTouches[0];
+      if (!moved && e.changedTouches.length === 1 && soltado) {
         // Double tap para zoom toggle
         const now = Date.now();
         const last = lastTouchRef.current;
         const dt = now - last.t;
-        const x = e.changedTouches[0].clientX;
-        const y = e.changedTouches[0].clientY;
+        const x = soltado.clientX;
+        const y = soltado.clientY;
         if (dt < 250) {
           const nextScale = scale > 1 ? 1 : 2;
           setScale(nextScale);
@@ -157,9 +160,10 @@ export default function LightboxModal({
         isSwiping &&
         !pinchRef.current.active &&
         scale === 1 &&
-        e.changedTouches.length === 1
+        e.changedTouches.length === 1 &&
+        soltado
       ) {
-        const dx = e.changedTouches[0].clientX - startX;
+        const dx = soltado.clientX - startX;
         if (Math.abs(dx) > 50) {
           if (dx < 0) goNext();
           else goPrev();

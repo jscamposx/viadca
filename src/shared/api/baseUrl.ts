@@ -11,7 +11,7 @@ export function resolveApiBase(options: ResolveApiBaseOptions = {}): string {
 
   const viteEnv: Record<string, unknown> =
     typeof import.meta !== "undefined" && import.meta.env
-      ? (import.meta.env as unknown as Record<string, unknown>)
+      ? import.meta.env
       : {};
   const globalProcess = (
     globalThis as unknown as {

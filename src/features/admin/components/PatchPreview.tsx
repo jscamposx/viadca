@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { aTexto } from "@/shared/utils/aTexto";
 import {
   FiInfo,
   FiX,
@@ -101,7 +102,7 @@ const PatchPreview = ({
     if (fieldName === "personas") {
       if (value === null || value === undefined || value === "")
         return "Sin especificar";
-      const val = parseInt(String(value), 10);
+      const val = parseInt(aTexto(value), 10);
       if (Number.isNaN(val) || val <= 0) return "Sin especificar";
       return `${val} viajero${val !== 1 ? "s" : ""}`;
     }
@@ -125,7 +126,7 @@ const PatchPreview = ({
 
     if (value === null || value === undefined) return "Sin especificar";
 
-    return String(value);
+    return aTexto(value, "Sin especificar");
   };
 
   // Construir lista procesada con metadata

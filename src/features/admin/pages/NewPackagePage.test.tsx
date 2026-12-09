@@ -102,7 +102,7 @@ const titulo = () =>
 // Cada sección sale dos veces: la lista lateral y la de móvil. Las dos
 // hacen lo mismo, así que vale la primera.
 const seccion = (nombre: string) =>
-  screen.getAllByRole("button", { name: new RegExp(nombre) })[0];
+  screen.getAllByRole("button", { name: new RegExp(nombre) })[0]!;
 
 beforeEach(() => {
   vi.clearAllMocks();
@@ -136,7 +136,7 @@ describe("NewPackagePage", () => {
     fireEvent.submit(titulo().closest("form")!);
 
     await vi.waitFor(() => expect(actualizarPaquete).toHaveBeenCalledTimes(1));
-    const [id, payload] = actualizarPaquete.mock.calls[0];
+    const [id, payload] = actualizarPaquete.mock.calls[0]!;
     expect(id).toBe("pkg-1");
     expect(payload.titulo).toBe("Cancún en oferta");
     expect(Object.keys(payload)).not.toContain("precio_total");

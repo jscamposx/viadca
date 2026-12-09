@@ -518,8 +518,8 @@ function PackageViewPage() {
                   <span className="max-w-[10rem] truncate sm:max-w-[16rem]">
                     {paquete.destinos && paquete.destinos.length > 0
                       ? paquete.destinos.length === 1
-                        ? paquete.destinos[0].ciudad ||
-                          paquete.destinos[0].destino
+                        ? paquete.destinos[0]?.ciudad ||
+                          paquete.destinos[0]?.destino
                         : `${paquete.destinos.length} destinos`
                       : "Destino"}
                   </span>
@@ -616,7 +616,7 @@ function PackageViewPage() {
                     className="group relative overflow-hidden rounded-card bg-accent-bg px-9 py-4 text-lg font-semibold tracking-wide text-white transition-all duration-300 focus:outline-none focus-visible:ring-4 focus-visible:ring-accent/30 active:scale-[0.97]"
                     aria-label="Reservar aventura para este paquete turístico"
                     onClick={() => {
-                      const codigo = paquete.codigo || url;
+                      const codigo = paquete.codigoUrl || url;
                       const currentUrl = window.location.href;
                       const msg = `Hola, me interesa el viaje "${paquete.titulo}" (código ${codigo}).\n¿Podrían compartir más detalles sobre itinerario, disponibilidad y lo que incluye?\nURL: ${currentUrl}\nGracias.`;
                       openWhatsApp(msg);
@@ -1097,7 +1097,7 @@ function PackageViewPage() {
                           className="relative mb-5 w-full overflow-hidden rounded-card bg-accent-bg px-5 py-3.5 font-semibold text-white transition-all duration-300 hover:scale-[1.015] focus:outline-none focus-visible:ring-4 focus-visible:ring-accent/30 active:scale-[0.98]"
                           aria-label="Reservar aventura para este paquete turístico"
                           onClick={() => {
-                            const codigo = paquete.codigo || url;
+                            const codigo = paquete.codigoUrl || url;
                             const currentUrl = window.location.href;
                             const msg = `Hola, me interesa el viaje "${paquete.titulo}" (código ${codigo}).\n¿Podrían compartir más detalles sobre itinerario, disponibilidad y lo que incluye?\nURL: ${currentUrl}\nGracias.`;
                             openWhatsApp(msg);
@@ -1125,7 +1125,7 @@ function PackageViewPage() {
                           </a>
                           <button
                             onClick={() => {
-                              const codigo = paquete.codigo || url;
+                              const codigo = paquete.codigoUrl || url;
                               const currentUrl = window.location.href;
                               const msg = `Hola, me interesa el viaje "${paquete.titulo}" (código ${codigo}).\n¿Podrían compartir más detalles sobre itinerario, disponibilidad y lo que incluye?\nURL: ${currentUrl}\nGracias.`;
                               openWhatsApp(msg);

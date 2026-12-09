@@ -1,5 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useEffect, useMemo, useState } from "react";
 import {
   FiSave,
   FiRefreshCw,
@@ -120,7 +119,6 @@ const fieldMeta: MetaDeCampo[] = [
 ];
 
 const AdminConfigPage = () => {
-  const navigate = useNavigate();
   const {
     contacto,
     loading,

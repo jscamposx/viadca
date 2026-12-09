@@ -37,7 +37,13 @@ export const usePapelera = () => {
     })),
   });
 
-  const [paquetesQuery, mayoristasQuery, usuariosQuery] = consultas;
+  // `TIPOS` tiene tres elementos, asi que las tres consultas existen; el
+  // tipo de `useQueries` no lo sabe.
+  const [paquetesQuery, mayoristasQuery, usuariosQuery] = consultas as [
+    (typeof consultas)[number],
+    (typeof consultas)[number],
+    (typeof consultas)[number],
+  ];
 
   const paquetesEliminados = useMemo(
     () => paquetesQuery.data ?? [],
@@ -61,10 +67,10 @@ export const usePapelera = () => {
 
   const invalidarPapelera = useCallback(
     (itemType?: TipoElementoPapelera) => {
-      queryClient.invalidateQueries({ queryKey: queryKeys.papelera.all });
+      void queryClient.invalidateQueries({ queryKey: queryKeys.papelera.all });
       const claveDominio = itemType ? CLAVE_DOMINIO[itemType] : null;
       if (claveDominio) {
-        queryClient.invalidateQueries({ queryKey: claveDominio });
+        void queryClient.invalidateQueries({ queryKey: claveDominio });
       }
     },
     [queryClient],

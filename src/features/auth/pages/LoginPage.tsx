@@ -62,9 +62,9 @@ const LoginPage = () => {
   useEffect(() => {
     if (loginSuccess && user) {
       if (user.rol === "admin") {
-        navigate(ROUTES.admin, { replace: true });
+        void navigate(ROUTES.admin, { replace: true });
       } else {
-        navigate(ROUTES.home, {
+        void navigate(ROUTES.home, {
           replace: true,
           state: { message: "¡Bienvenido!" },
         });

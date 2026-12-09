@@ -68,8 +68,12 @@ const PackageInfo = ({ paquete }: { paquete: PaqueteDetallado }) => {
     if (!dateString) return "Por confirmar";
 
     // Parsear la fecha como UTC para evitar desfases de zona horaria
-    const [year, month, day] = dateString.split("T")[0].split("-");
-    const d = new Date(parseInt(year), parseInt(month) - 1, parseInt(day));
+    const [year, month, day] = (dateString.split("T")[0] ?? "").split("-");
+    const d = new Date(
+      parseInt(year ?? ""),
+      parseInt(month ?? "") - 1,
+      parseInt(day ?? ""),
+    );
 
     if (isNaN(d.getTime())) return "Por confirmar";
 

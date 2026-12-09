@@ -77,8 +77,8 @@ export const useMayoristas = (initialPage = 1, initialLimit = 6) => {
   });
 
   const invalidar = useCallback(() => {
-    queryClient.invalidateQueries({ queryKey: queryKeys.mayoristas.all });
-    queryClient.invalidateQueries({ queryKey: queryKeys.papelera.all });
+    void queryClient.invalidateQueries({ queryKey: queryKeys.mayoristas.all });
+    void queryClient.invalidateQueries({ queryKey: queryKeys.papelera.all });
   }, [queryClient]);
 
   const crear = useMutation({

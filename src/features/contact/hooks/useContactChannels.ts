@@ -2,6 +2,7 @@ import { FiMail, FiPhone } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
 import { useContactInfo } from "@/shared/hooks/useContactInfo";
 import { useContactActions } from "@/shared/hooks/useContactActions";
+import { aTexto } from "@/shared/utils/aTexto";
 import type { CanalDeContacto, FilaDeHorario } from "../contactTypes";
 
 const DURANGO = { lat: 24.0277, lng: -104.6532 };
@@ -23,7 +24,7 @@ const leerCoordenadas = (direccion?: string) => {
 const leerHorarios = (horario?: unknown): FilaDeHorario[] => {
   if (!horario) return HORARIO_POR_DEFECTO;
   if (typeof horario !== "string")
-    return [{ dia: "Horario", horario: String(horario) }];
+    return [{ dia: "Horario", horario: aTexto(horario) }];
   return horario
     .split("\n")
     .filter((l) => l.trim())

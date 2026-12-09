@@ -70,7 +70,7 @@ const NewMayoristaPage = () => {
 
   useEffect(() => {
     if (isEditing && mayoristaError) {
-      navigate(ROUTES.adminWholesalers);
+      void navigate(ROUTES.adminWholesalers);
     }
   }, [isEditing, mayoristaError, navigate]);
 
@@ -90,7 +90,7 @@ const NewMayoristaPage = () => {
       const opKey = `mayorista:${isEditing ? "update" : "create"}:${Date.now()}`;
       setOperation(opKey, opPromise);
 
-      navigate(ROUTES.adminWholesalers, {
+      void navigate(ROUTES.adminWholesalers, {
         state: {
           pendingOperation: true,
           operationType: isEditing ? "update" : "create",
@@ -106,7 +106,7 @@ const NewMayoristaPage = () => {
   };
 
   const handleCancel = () => {
-    navigate(ROUTES.adminWholesalers);
+    void navigate(ROUTES.adminWholesalers);
   };
 
   if (isLoadingData) {

@@ -5,6 +5,7 @@ import type {
   Merge,
 } from "react-hook-form";
 import { cn } from "@/shared/utils/cn";
+import { aTexto } from "@/shared/utils/aTexto";
 
 /** Lo que da React Hook Form en `errors.<campo>`, anidados incluidos. */
 type ErrorDeFormulario =
@@ -32,7 +33,7 @@ const FieldError = ({
   error?.message ? (
     <p className={cn("mt-1 text-xs text-destructive", className)}>
       {children}
-      {String(error.message)}
+      {aTexto(error.message)}
     </p>
   ) : null;
 

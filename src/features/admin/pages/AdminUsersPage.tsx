@@ -20,14 +20,8 @@ import {
   FiUsers,
   FiSearch,
   FiFilter,
-  FiMoreVertical,
-  FiTrash2,
-  FiRotateCcw,
-  FiAlertTriangle,
   FiShield,
   FiUser,
-  FiMail,
-  FiCalendar,
   FiRefreshCw,
   FiTrendingUp,
   FiCheckCircle,
@@ -35,7 +29,6 @@ import {
   FiX,
   FiArrowUp,
   FiArrowDown,
-  FiPlus,
 } from "react-icons/fi";
 import AdminHeaderCard from "@/features/admin/components/AdminHeaderCard";
 import type {
@@ -53,10 +46,7 @@ const AdminUsersPage = () => {
   const { notify } = useNotifications();
   const {
     users,
-    stats,
     loading,
-    error,
-    fetchUsers,
     fetchStats,
     updateUserRole,
     deleteUser,
@@ -67,7 +57,6 @@ const AdminUsersPage = () => {
     totalPages,
     totalItems,
     goToPage,
-    setItemsPerPage,
     // búsqueda backend
     search,
     setSearch,
@@ -92,7 +81,6 @@ const AdminUsersPage = () => {
   });
   const [isFiltersOpen, setIsFiltersOpen] = useState(false);
   const [isSortMenuOpen, setIsSortMenuOpen] = useState(false);
-  const [selectedUser, setSelectedUser] = useState<UsuarioDeAdmin | null>(null);
   const [confirmDialog, setConfirmDialog] = useState<DialogoDeUsuario>({
     isOpen: false,
     type: "",
@@ -170,18 +158,6 @@ const AdminUsersPage = () => {
     return false; // por defecto no verificado
   };
 
-  // Estadísticas efectivas con datos calculados localmente si no hay stats del backend
-  const effectiveStats = stats || {
-    total: users.length,
-    porRol: users.reduce<Record<string, number>>((acc, user) => {
-      const rol = user.rol || "sin-rol";
-      acc[rol] = (acc[rol] || 0) + 1;
-      return acc;
-    }, {}),
-    verificados: users.filter(isUserVerified).length,
-    pendientes: users.filter((user) => !isUserVerified(user)).length,
-  };
-
   // Calcular contadores específicos para garantizar que siempre tengan valores
   const adminCount = users.filter((user) => user.rol === "admin").length;
   const preAuthCount = users.filter(
@@ -238,9 +214,7 @@ const AdminUsersPage = () => {
         if (key === "fechaCreacion") {
           const fecha = (u: UsuarioDeAdmin) =>
             new Date(
-              (u.fecha_creacion || u.fechaCreacion || u.created_at || 0) as
-                | string
-                | number,
+              u.fecha_creacion || u.fechaCreacion || u.created_at || 0,
             ).getTime();
           return (fecha(a) - fecha(b)) * signo;
         }
@@ -258,7 +232,7 @@ const AdminUsersPage = () => {
       }
 
       await notify.operation(
-        () => updateUserRole(confirmDialog.user!.id!, confirmDialog.newRole!),
+        () => updateUserRole(confirmDialog.user!.id, confirmDialog.newRole!),
         {
           loadingMessage: `Actualizando rol de "${confirmDialog.user.usuario}" a ${confirmDialog.newRole}...`,
           successMessage: `Rol de "${confirmDialog.user.usuario}" actualizado a ${confirmDialog.newRole}`,
@@ -271,7 +245,7 @@ const AdminUsersPage = () => {
 
       setConfirmDialog({ isOpen: false, type: "", user: null, newRole: null });
       // Actualizar estadísticas después del cambio
-      fetchStats();
+      void fetchStats();
     } catch (error) {
       console.error("Error al cambiar el rol del usuario:", error);
       // El error ya se maneja en notify.operation
@@ -297,7 +271,7 @@ const AdminUsersPage = () => {
       // Cerrar diálogo y limpiar selección
       setConfirmDialog({ isOpen: false, type: "", user: null, newRole: null });
       // Actualizar estadísticas porque cambia el total
-      fetchStats();
+      void fetchStats();
     } catch (e) {
       console.error("Error en handleDeleteUser:", e);
     }
@@ -962,7 +936,6 @@ const AdminUsersPage = () => {
                       currentUser={currentUser}
                       handleRoleChange={handleRoleChange}
                       setConfirmDialog={setConfirmDialog}
-                      loading={loading}
                     />
                   ))}
                 </div>
@@ -1088,12 +1061,12 @@ const AdminUsersPage = () => {
             }
             onConfirm={() => {
               if (confirmDialog.type === "delete") {
-                handleDeleteUser(confirmDialog.user?.id);
+                void handleDeleteUser(confirmDialog.user?.id);
               } else if (
                 confirmDialog.type === "role-admin" ||
                 confirmDialog.type === "role-change"
               ) {
-                confirmRoleChange();
+                void confirmRoleChange();
               }
             }}
             title={

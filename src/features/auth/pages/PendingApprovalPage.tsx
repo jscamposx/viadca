@@ -26,7 +26,7 @@ const PendingApprovalPage = () => {
 
   useEffect(() => {
     if (user && user.rol === "admin") {
-      navigate(ROUTES.admin, { replace: true });
+      void navigate(ROUTES.admin, { replace: true });
     }
   }, [user, navigate]);
 
@@ -39,7 +39,7 @@ const PendingApprovalPage = () => {
   };
 
   const handleLogout = () => {
-    logout();
+    void logout();
   };
 
   return (

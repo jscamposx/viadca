@@ -169,7 +169,7 @@ export const getResponsiveImageUrls = (
       let version: string | null = null;
       try {
         const versionMatch = urlOrImage.match(/\/image\/upload\/[^]*?(v\d+)\//);
-        version = versionMatch ? versionMatch[1] : null;
+        version = versionMatch?.[1] ?? null;
       } catch {
         // usar valores nulos por defecto
       }

@@ -9,7 +9,6 @@ import {
   FiCalendar,
   FiInfo,
   FiFileText,
-  FiTag,
   FiDollarSign,
   FiUsers,
   FiSettings,
@@ -18,7 +17,6 @@ import {
 } from "react-icons/fi";
 import { usePackage } from "@/features/package";
 import type { FormEvent, ReactNode } from "react";
-import type { HotelDePaquete } from "@/features/package";
 import type { ErrorDeValidacion } from "@/features/admin/hooks/usePackageSubmit";
 
 /** Las nueve secciones del formulario, en el orden en que se recorren. */
@@ -80,15 +78,6 @@ const NuevoPaquete = () => {
     currentPatchPayload,
   } = usePackageForm(paquete);
 
-  const handleHotelSelectedWrapper = async (hotel: HotelDePaquete | null) => {
-    try {
-      await handleHotelSelected(hotel);
-    } catch (error) {
-      console.error("Error seleccionando hotel:", error);
-      // Notificaciones deshabilitadas en esta página
-    }
-  };
-
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
@@ -101,11 +90,11 @@ const NuevoPaquete = () => {
         true, // backgroundMode = true
       );
 
-      if (result && result.operation) {
+      if (result && "operation" in result) {
         const opKey = `package:${result.isEdit ? "update" : "create"}:${Date.now()}`;
         setOperation(opKey, result.operation);
 
-        navigate(ROUTES.adminPackages, {
+        void navigate(ROUTES.adminPackages, {
           state: {
             pendingOperation: true,
             operationType: result.isEdit ? "update" : "create",
@@ -255,10 +244,6 @@ const NuevoPaquete = () => {
                   currentPatchPayload &&
                   (() => {
                     // Replicar la lógica de PatchPreview: filtrar campos sin valor significativo
-                    const monedaTmp =
-                      currentPatchPayload?.moneda ||
-                      currentPatchPayload?.currency ||
-                      "MXN";
                     const isMeaningfulPrice = (value: unknown) => {
                       if (value === null || value === undefined || value === "")
                         return false;
@@ -524,7 +509,7 @@ const NuevoPaquete = () => {
                       {activeSection === "hotel" && (
                         <HotelFinder
                           destination={destination}
-                          onHotelSelect={handleHotelSelectedWrapper}
+                          onHotelSelect={handleHotelSelected}
                           selectedHotel={formData.hotel}
                         />
                       )}

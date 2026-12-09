@@ -3,6 +3,7 @@ import { reverseGeocode } from "@/shared/services/geocodingService";
 import type {
   DatosDeFormularioDePaquete,
   DestinoAdicional,
+  DestinoAdicionalDetallado,
 } from "@/features/admin/packageFormTypes";
 
 /**
@@ -10,7 +11,11 @@ import type {
  *
  * `destino_<n>` apunta al enésimo destino secundario.
  */
-export type ModoDeSeleccion = "destino" | "origen" | "nuevo_destino" | string;
+export type ModoDeSeleccion =
+  | "destino"
+  | "origen"
+  | "nuevo_destino"
+  | `destino_${number}`;
 
 /** Un lugar ya normalizado, venga de Google o de OSM. */
 export type LugarNormalizado = {
@@ -288,7 +293,8 @@ export function usePackageDestinations({
         nombres[indice] = destino;
 
         const detallados = [...(prev.additionalDestinationsDetailed || [])];
-        const anterior = detallados[indice] || {};
+        const anterior: Partial<DestinoAdicionalDetallado> =
+          detallados[indice] ?? {};
         const ciudad =
           destino.city ||
           destino.ciudad ||

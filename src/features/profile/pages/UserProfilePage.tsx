@@ -1,4 +1,4 @@
-import React, { useId, useEffect, useState } from "react";
+import { useId, useEffect, useState } from "react";
 import {
   FiUser,
   FiEdit3,
@@ -93,14 +93,14 @@ const UserProfilePage = () => {
     const fromState = location.state?.from;
     const referrer = document.referrer;
     if (fromState && typeof fromState === "string") {
-      navigate(fromState, { replace: true });
+      void navigate(fromState, { replace: true });
       return;
     }
     if (referrer && new URL(referrer).origin === window.location.origin) {
-      navigate(-1);
+      void navigate(-1);
       return;
     }
-    navigate(ROUTES.home, { replace: true });
+    void navigate(ROUTES.home, { replace: true });
   };
 
   const enviar = async ({ nombre, correo }: ProfileFormInput) => {

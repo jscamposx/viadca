@@ -133,7 +133,7 @@ describe("AdminPackagesPage", () => {
     expect(screen.getByText(/Precio:/)).toBeInTheDocument();
   });
 
-  it("ordenar manda sortBy y sortOrder al backend, y cicla ASC -> DESC", async () => {
+  it("ordenar manda sortBy y sortOrder al backend, y cicla ASC -> DESC", () => {
     montar();
 
     const rapidos = screen.getByRole("region", { name: /Filtros Rápidos/i });
@@ -148,7 +148,7 @@ describe("AdminPackagesPage", () => {
     );
   });
 
-  it("el estado traduce a `activo` booleano para el backend", async () => {
+  it("el estado traduce a `activo` booleano para el backend", () => {
     montar();
 
     fireEvent.click(screen.getByRole("button", { name: "Paquetes inactivos" }));
@@ -157,11 +157,11 @@ describe("AdminPackagesPage", () => {
     );
   });
 
-  it("el mayorista viaja por nombre, no por id", async () => {
+  it("el mayorista viaja por nombre, no por id", () => {
     montar();
 
     const chips = screen.getAllByRole("button", { name: /Mayorista Dos/ });
-    fireEvent.click(chips[0]);
+    fireEvent.click(chips[0]!);
     expect(setFilters).toHaveBeenLastCalledWith(
       expect.objectContaining({ mayorista: "Mayorista Dos" }),
     );

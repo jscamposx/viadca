@@ -98,7 +98,7 @@ describe("paqueteAFormulario", () => {
       ],
     });
     expect(f.additionalDestinations).toHaveLength(1);
-    expect(f.additionalDestinations[0].name).toBe("Roma");
+    expect(f.additionalDestinations[0]!.name).toBe("Roma");
     expect(f.destino_ciudad).toBe("Madrid");
   });
 
@@ -109,10 +109,10 @@ describe("paqueteAFormulario", () => {
         { tipo: "url", contenido: "https://externa/b.jpg" },
       ],
     });
-    expect(f.imagenes[0].isUploaded).toBe(true);
-    expect(f.imagenes[0].url).toBe("https://x/a.jpg");
-    expect(f.imagenes[1].isUploaded).toBe(false);
-    expect(f.imagenes[1].url).toBe("https://externa/b.jpg");
+    expect(f.imagenes[0]!.isUploaded).toBe(true);
+    expect(f.imagenes[0]!.url).toBe("https://x/a.jpg");
+    expect(f.imagenes[1]!.isUploaded).toBe(false);
+    expect(f.imagenes[1]!.url).toBe("https://externa/b.jpg");
   });
 
   it("deriva tipoAcceso de esPublico cuando el backend no lo manda", () => {
@@ -133,7 +133,7 @@ describe("paqueteOriginalParaPatch", () => {
   it("es una copia profunda: tocar el formulario no mueve el original", () => {
     const paquete = { titulo: "X", destinos: [{ ciudad: "Madrid" }] };
     const copia = paqueteOriginalParaPatch(paquete);
-    copia.destinos[0].ciudad = "Roma";
-    expect(paquete.destinos[0].ciudad).toBe("Madrid");
+    copia.destinos[0]!.ciudad = "Roma";
+    expect(paquete.destinos[0]!.ciudad).toBe("Madrid");
   });
 });

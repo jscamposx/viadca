@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import api from "@/shared/api";
 import { desempaquetarLista } from "@/shared/api/parseResponse";
 import { queryKeys } from "@/shared/api/queryKeys";
+import { aTexto } from "@/shared/utils/aTexto";
 import type { HotelDePaquete, ImagenDePaquete } from "@/features/package";
 
 /**
@@ -31,8 +32,7 @@ type FilaDeHotel = {
 };
 
 const slugifyName = (str?: unknown) =>
-  (str || "")
-    .toString()
+  aTexto(str)
     .toLowerCase()
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
@@ -42,12 +42,13 @@ const slugifyName = (str?: unknown) =>
 const agruparHotelesCustom = (lista: FilaDeHotel[] = []) => {
   const groups = new Map<string, HotelPersonalizado>();
   lista.forEach((item, idx) => {
-    const h = (item.hotel || item) as Record<string, unknown>;
-    const key = String(
-      h.placeId ||
-        h.place_id ||
-        (h.nombre ? `name:${slugifyName(h.nombre)}` : h.id || `custom-${idx}`),
-    );
+    const h = item.hotel || item;
+    const key =
+      aTexto(h.placeId) ||
+      aTexto(h.place_id) ||
+      (h.nombre
+        ? `name:${slugifyName(h.nombre)}`
+        : aTexto(h.id) || `custom-${idx}`);
     const normalizedHotel: HotelPersonalizado = {
       id: (h.id as string | number) || `custom-${idx}`,
       place_id: (h.placeId || h.place_id || null) as string | null,
@@ -85,9 +86,9 @@ export const useCustomHotels = () => {
     queryKey: queryKeys.paquetes.hotelesCustom,
     queryFn: async () =>
       agruparHotelesCustom(
-        desempaquetarLista(
+        desempaquetarLista<FilaDeHotel>(
           await api.packages.getCustomHotelsFull(),
-        ) as FilaDeHotel[],
+        ),
       ),
     staleTime: 5 * 60_000,
   });

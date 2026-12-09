@@ -1,4 +1,3 @@
-import React from "react";
 import { ArrowRight } from "lucide-react";
 import { useContactActions } from "@/shared/hooks/useContactActions";
 

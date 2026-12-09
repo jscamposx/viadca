@@ -69,8 +69,8 @@ export const useUsers = (initialPage = 1, initialLimit = 10) => {
   });
 
   const invalidar = useCallback(() => {
-    queryClient.invalidateQueries({ queryKey: queryKeys.usuarios.all });
-    queryClient.invalidateQueries({ queryKey: queryKeys.papelera.all });
+    void queryClient.invalidateQueries({ queryKey: queryKeys.usuarios.all });
+    void queryClient.invalidateQueries({ queryKey: queryKeys.papelera.all });
   }, [queryClient]);
 
   const cambiarRol = useMutation({

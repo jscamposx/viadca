@@ -1,5 +1,6 @@
-import React, { useEffect, useState, useMemo } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { cn } from "@/shared/utils/cn";
+import { aTexto } from "@/shared/utils/aTexto";
 import { createPortal } from "react-dom";
 import DestinationsHero from "@/features/destinations/components/DestinationsHero";
 import PackagesSearchBar from "@/features/destinations/components/PackagesSearchBar";
@@ -275,8 +276,8 @@ const DestinationsPage = () => {
     if (q) {
       base = base.filter((p) => {
         const titulo = (p?.titulo || "").toLowerCase();
-        const legacy = String(
-          p?.destino || p?.destinos_nombres || "",
+        const legacy = (
+          aTexto(p?.destino) || aTexto(p?.destinos_nombres)
         ).toLowerCase();
         const destinosTxt = Array.isArray(p?.destinos)
           ? p.destinos
@@ -308,18 +309,18 @@ const DestinationsPage = () => {
       );
     if (filters.tipos?.length) {
       base = base.filter((p) => {
-        const tipo = String(
-          p?.tipo_producto ||
-            p?.tipo ||
-            (p.mayoristas_tipos as string[] | undefined)?.[0] ||
-            "",
+        const tipo = (
+          aTexto(p?.tipo_producto) ||
+          aTexto(p?.tipo) ||
+          (p.mayoristas_tipos as string[] | undefined)?.[0] ||
+          ""
         ).toLowerCase();
         return filters.tipos?.some((t) => tipo.includes(t.toLowerCase()));
       });
     }
     if (filters.continentes?.length) {
       base = base.filter((p) =>
-        filters.continentes?.includes(String(p?.continente ?? "")),
+        filters.continentes?.includes(aTexto(p?.continente)),
       );
     }
     switch (activeCategory) {

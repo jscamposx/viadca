@@ -73,7 +73,7 @@ describe("construirDestinos", () => {
       ],
     });
     expect(destinos).toHaveLength(2);
-    expect(destinos[1].ciudad).toBe("Mérida");
+    expect(destinos[1]!.ciudad).toBe("Mérida");
   });
 
   it("hereda el país del destino principal cuando el secundario no lo trae", () => {
@@ -83,7 +83,7 @@ describe("construirDestinos", () => {
         { ciudad: "Mérida", lat: 20.96, lng: -89.62 },
       ],
     });
-    expect(destinos[1].pais).toBe("México");
+    expect(destinos[1]!.pais).toBe("México");
   });
 
   it("avisa del primer destino sin país, que el backend rechaza", () => {
@@ -111,8 +111,8 @@ describe("construirDestinos", () => {
     // lo que se escribe en la base y no toca a esta descomposicion.
     // La rama solo se usa si no hay destinos detallados, que hoy no pasa:
     // tanto el mapeo de edicion como anadir un destino los rellenan.
-    expect(destinos[1].ciudad).toBe("Roma, Italia");
-    expect(destinos[1].pais).toBe("Italia");
+    expect(destinos[1]!.ciudad).toBe("Roma, Italia");
+    expect(destinos[1]!.pais).toBe("Italia");
   });
 });
 

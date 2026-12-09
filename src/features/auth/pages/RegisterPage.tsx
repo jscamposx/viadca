@@ -84,15 +84,15 @@ const RegisterPage = () => {
         const resp = await login({ usuario, contrasena });
         const rol = resp?.usuario?.rol;
         if (rol === "admin") {
-          navigate(ROUTES.admin, { replace: true });
+          void navigate(ROUTES.admin, { replace: true });
         } else {
-          navigate(ROUTES.home, {
+          void navigate(ROUTES.home, {
             replace: true,
             state: { message: "¡Bienvenido! Tu cuenta fue creada." },
           });
         }
       } catch {
-        navigate(ROUTES.home, {
+        void navigate(ROUTES.home, {
           replace: true,
           state: {
             message:

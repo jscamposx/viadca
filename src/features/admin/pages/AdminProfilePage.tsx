@@ -1,4 +1,4 @@
-import React, { useId, useState, useEffect } from "react";
+import { useId, useState, useEffect } from "react";
 import {
   FiUser,
   FiMail,
@@ -117,7 +117,7 @@ const AdminProfilePage = () => {
     if (!name) return "U";
     const words = name.trim().split(" ");
     return words.length === 1
-      ? words[0].charAt(0).toUpperCase()
+      ? (words[0] ?? "").charAt(0).toUpperCase()
       : words
           .slice(0, 2)
           .map((w) => w.charAt(0))

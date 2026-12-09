@@ -107,7 +107,7 @@ const NavMobileUser = ({
           <button
             type="button"
             onClick={() => {
-              onLogout();
+              void onLogout();
               onNavigate?.();
             }}
             className={navRowVariants({ danger: true })}

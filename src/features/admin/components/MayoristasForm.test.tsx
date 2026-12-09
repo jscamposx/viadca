@@ -69,7 +69,7 @@ describe("MayoristasForm", () => {
 
   it("enseña marcado lo que ya traía el paquete", () => {
     montarSubformulario(<MayoristasForm />, {
-      mayoristas: [MAYORISTAS[0]],
+      mayoristas: [MAYORISTAS[0]!],
       mayoristasIds: ["m1"],
     });
 

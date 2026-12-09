@@ -135,7 +135,7 @@ const NavUserMenu = ({
             type="button"
             role="menuitem"
             onClick={() => {
-              onLogout();
+              void onLogout();
               cerrar();
             }}
             className={navRowVariants({ danger: true })}

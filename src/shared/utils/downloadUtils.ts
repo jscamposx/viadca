@@ -7,8 +7,10 @@
  */
 
 /** Texto a nombre de archivo seguro. Vacío o sin letras cae al respaldo. */
+import { aTexto } from "./aTexto";
+
 export const slugify = (texto: unknown, respaldo = "archivo"): string =>
-  String(texto ?? "")
+  aTexto(texto)
     .normalize("NFD")
     .replace(/\p{Diacritic}/gu, "")
     .toLowerCase()

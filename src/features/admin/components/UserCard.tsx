@@ -20,28 +20,16 @@ const UserCard = ({
   currentUser,
   handleRoleChange,
   setConfirmDialog,
-  loading,
 }: {
   user: UsuarioDeAdmin;
   currentUser?: UsuarioDeAdmin | null;
   handleRoleChange: (user: UsuarioDeAdmin, rol: string) => void;
   setConfirmDialog: (dialogo: DialogoDeUsuario) => void;
-  loading?: boolean;
 }) => {
   // Referencias (menú eliminado)
   const menuRef = useRef<HTMLDivElement | null>(null);
   const menuBtnRef = useRef<HTMLButtonElement | null>(null);
   const [roleMenuOpen, setRoleMenuOpen] = useState(false);
-
-  // Helpers UI
-  const getInitials = (name?: string | null) => {
-    if (!name) return "U";
-    const parts = String(name).trim().split(" ").filter(Boolean);
-    if (parts.length === 1) return (parts[0] ?? "").charAt(0).toUpperCase();
-    return (
-      (parts[0] ?? "").charAt(0) + (parts[1] ? parts[1].charAt(0) : "")
-    ).toUpperCase();
-  };
 
   const getRoleLabel = (role?: string | null) => {
     switch (role) {

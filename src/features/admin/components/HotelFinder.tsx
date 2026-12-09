@@ -1,8 +1,8 @@
-import { useId, useState, useEffect, useCallback, useRef } from "react";
+import { useId, useState, useEffect, useRef } from "react";
 import StarRating from "./StarRating";
 import { getImageUrl } from "@/shared/utils/imageUtils";
-import OptimizedImage from "@/shared/components/ui/OptimizedImage";
 import { useCustomHotels } from "@/features/admin/hooks/useCustomHotels";
+import { aTexto } from "@/shared/utils/aTexto";
 import type { PaqueteDelHotel } from "@/features/admin/hooks/useCustomHotels";
 import type { HotelDePaquete } from "@/features/package";
 import type { ImagenDeFormulario } from "@/features/admin/utils/packageImages";
@@ -52,7 +52,6 @@ const HotelFinder = ({
   const fieldId = useId();
   const [allHotels, setAllHotels] = useState<HotelDelBuscador[]>([]);
   const { customHotels, loadingCustom } = useCustomHotels();
-  const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [currentPage, setCurrentPage] = useState(0);
   const [searchTerm, setSearchTerm] = useState("");
@@ -74,8 +73,7 @@ const HotelFinder = ({
 
   // Utilidad local para normalizar nombres (dedupe por nombre cuando no hay placeId)
   const slugifyName = (str?: unknown) =>
-    (str || "")
-      .toString()
+    aTexto(str)
       .toLowerCase()
       .normalize("NFD")
       .replace(/[\u0300-\u036f]/g, "")
@@ -94,8 +92,8 @@ const HotelFinder = ({
       return;
     }
 
-    // Caso 1: No hay hoteles cargados y no estamos cargando - agregar el hotel seleccionado inmediatamente
-    if (allHotels.length === 0 && !loading) {
+    // Caso 1: no hay hoteles cargados - agregar el seleccionado ya
+    if (allHotels.length === 0) {
       console.log(
         "🎯 Inicializando con hotel seleccionado para edición:",
         selectedHotel.nombre,
@@ -136,18 +134,13 @@ const HotelFinder = ({
       } else {
         console.log("ℹ️ Hotel ya existe en la lista:", selectedHotel.nombre);
       }
-    } else if (loading) {
-      console.log(
-        "🔄 Esperando que se carguen los hoteles para verificar duplicados",
-      );
     }
   }, [
     selectedHotel?.id,
     selectedHotel?.place_id,
     selectedHotel?.nombre,
     allHotels.length,
-    loading,
-  ]); // Agregar loading como dependencia
+  ]);
 
   const itemsPerPage = 3;
 
@@ -213,7 +206,7 @@ const HotelFinder = ({
     setAllHotels([]);
   }, [destination]);
 
-  const handleSelectHotel = async (hotel: HotelDelBuscador) => {
+  const handleSelectHotel = (hotel: HotelDelBuscador) => {
     // Verificar si el hotel ya está seleccionado usando la función utilitaria
     if (selectedHotel) {
       const isSameHotel = hotelExistsInList(hotel, [selectedHotel]);
@@ -507,22 +500,7 @@ const HotelFinder = ({
 
             {/* Estados de carga y error mejorados */}
             <div className="mb-6">
-              {loading ? (
-                <div className="rounded-control border border-accent/25 bg-accent/10 p-8 text-center">
-                  <div className="relative mb-4">
-                    <div className="mx-auto h-12 w-12">
-                      <div className="absolute inset-0 animate-ping rounded-full border-4 border-accent/25"></div>
-                      <div className="relative h-12 w-12 animate-spin rounded-full border-4 border-accent border-t-transparent"></div>
-                    </div>
-                  </div>
-                  <h4 className="text-md mb-1 font-medium text-accent">
-                    Buscando hoteles
-                  </h4>
-                  <p className="text-sm text-accent">
-                    Encontrando opciones cerca de {destination?.name}...
-                  </p>
-                </div>
-              ) : error && !isManualFormVisible ? (
+              {error && !isManualFormVisible ? (
                 <div className="rounded-control border border-destructive/25 bg-destructive/10 p-6">
                   <div className="flex items-start gap-3">
                     <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-control bg-destructive/10">
@@ -775,8 +753,8 @@ const HotelFinder = ({
                                   <p className="text-[11px] text-muted">
                                     {hotel.paquetes.length === 1 ? (
                                       <>
-                                        Paquete: {hotel.paquetes[0].titulo} (
-                                        {hotel.paquetes[0].codigoUrl})
+                                        Paquete: {hotel.paquetes[0]?.titulo} (
+                                        {hotel.paquetes[0]?.codigoUrl})
                                       </>
                                     ) : (
                                       <>

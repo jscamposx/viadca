@@ -38,8 +38,8 @@ const AdminNav = ({
   const { logout, user } = useAuth();
 
   const cerrarSesion = () => {
-    logout();
-    navigate(ROUTES.login);
+    void logout();
+    void navigate(ROUTES.login);
   };
 
   const Marca = ({ className }: { className?: string }) => (

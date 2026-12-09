@@ -28,7 +28,7 @@ const ProtectedRoute = ({
     triedOnceRef.current = true;
 
     let mounted = true;
-    (async () => {
+    void (async () => {
       try {
         setChecking(true);
         await updateProfile();

@@ -69,7 +69,7 @@ export function usePendingPackageOperation(
       const mensaje = s.notificationMessage as string;
       if (esTipoDeAviso(tipo)) notify[tipo](mensaje);
       else notify.info(mensaje);
-      if (s.shouldRefresh && refetch) refetch();
+      if (s.shouldRefresh && refetch) void refetch();
     }
 
     if (haySegundoPlano) {
@@ -165,7 +165,7 @@ export function usePendingPackageOperation(
           else terminarMal(err);
         }
       };
-      sondear();
+      void sondear();
     }
 
     limpiarEstado();

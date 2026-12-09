@@ -293,7 +293,7 @@ describe("usePackageForm", () => {
       1,
     );
     expect(
-      result.current.formData.additionalDestinationsDetailed[0].ciudad,
+      result.current.formData.additionalDestinationsDetailed[0]!.ciudad,
     ).toBe("Tulum");
   });
 

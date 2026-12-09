@@ -1,4 +1,3 @@
-import React from "react";
 import { useLocation } from "react-router-dom";
 import UnifiedNav from "@/app/layout/UnifiedNav";
 import PageTransition from "@/shared/components/ui/PageTransition";

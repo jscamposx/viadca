@@ -571,7 +571,7 @@ const DestinationImageManager = ({
       (!initialImages || initialImages.length === 0) &&
       !isInitialized
     ) {
-      fetchImagesFromPexels(destination);
+      void fetchImagesFromPexels(destination);
     } else if (
       !destination?.name &&
       (!initialImages || initialImages.length === 0)
@@ -625,6 +625,7 @@ const DestinationImageManager = ({
 
     for (let i = 0; i < fileArray.length; i++) {
       const file = fileArray[i];
+      if (!file) continue;
       const index = i;
 
       // Validar tipo y tamaño
@@ -690,7 +691,9 @@ const DestinationImageManager = ({
         try {
           const ph = placeholderEntries[index];
           if (ph?.url?.startsWith("blob:")) URL.revokeObjectURL(ph.url);
-        } catch (_) {}
+        } catch {
+          // Revocar un objectURL que ya no existe no es un fallo.
+        }
         successes.push(finalEntry);
         console.log("🧩 Reemplazando placeholder por imagen final", {
           tempId: placeholderEntries[index]?.id,
@@ -802,7 +805,8 @@ const DestinationImageManager = ({
     const newFailures: SubidaFallida[] = [];
     const newSuccesses: ImagenDelGestor[] = [];
     for (let i = 0; i < retriable.length; i++) {
-      const { file } = retriable[i];
+      const file = retriable[i]?.file;
+      if (!file) continue;
       // Marcar en UI como re-subiendo
       setImages((prev) =>
         prev.map((img) =>
@@ -892,7 +896,7 @@ const DestinationImageManager = ({
   };
 
   const handleFileUpload = (event: ChangeEvent<HTMLInputElement>) => {
-    handleFiles(event.target.files);
+    void handleFiles(event.target.files);
   };
 
   const handleRemoveImage = (id?: string | number) => {
@@ -969,6 +973,7 @@ const DestinationImageManager = ({
     if (draggedIndex !== null && draggedIndex !== dropIndex) {
       const newImages = [...images];
       const draggedImage = newImages[draggedIndex];
+      if (!draggedImage) return;
 
       newImages.splice(draggedIndex, 1);
       newImages.splice(dropIndex, 0, draggedImage);
@@ -1015,7 +1020,7 @@ const DestinationImageManager = ({
       e.preventDefault();
       e.stopPropagation();
       setIsDragging(false);
-      handleFiles(e.dataTransfer.files);
+      void handleFiles(e.dataTransfer.files);
       e.dataTransfer.clearData();
     } else if (draggedIndex === null) {
       e.preventDefault();

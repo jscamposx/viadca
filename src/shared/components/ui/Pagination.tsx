@@ -68,7 +68,7 @@ const Pagination = ({
             aria-label="Lista de páginas"
           >
             {/* Primera */}
-            {visiblePages[0] > 1 && (
+            {(visiblePages[0] ?? 1) > 1 && (
               <>
                 <button
                   type="button"
@@ -77,7 +77,7 @@ const Pagination = ({
                 >
                   1
                 </button>
-                {visiblePages[0] > 2 && (
+                {(visiblePages[0] ?? 1) > 2 && (
                   <span className="px-1.5 py-1.5 text-xs text-muted select-none sm:text-sm">
                     …
                   </span>
@@ -103,9 +103,11 @@ const Pagination = ({
             ))}
 
             {/* Última */}
-            {visiblePages[visiblePages.length - 1] < totalPages && (
+            {(visiblePages[visiblePages.length - 1] ?? totalPages) <
+              totalPages && (
               <>
-                {visiblePages[visiblePages.length - 1] < totalPages - 1 && (
+                {(visiblePages[visiblePages.length - 1] ?? totalPages) <
+                  totalPages - 1 && (
                   <span className="px-1.5 py-1.5 text-xs text-muted select-none sm:text-sm">
                     …
                   </span>

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { aTexto } from "@/shared/utils/aTexto";
 import { isValidISODate } from "@/shared/utils/dateHelpers";
 
 /**
@@ -89,7 +90,7 @@ type Fallar = (mensaje: string) => void;
 type Comprobacion = (valor: unknown, fallar: Fallar) => void;
 
 const vacio = (v: unknown) =>
-  v === null || v === undefined || String(v).trim() === "";
+  v === null || v === undefined || aTexto(v).trim() === "";
 
 const texto =
   (vacioMsg: string, tope: number, topeMsg: string): Comprobacion =>
@@ -114,9 +115,9 @@ const fecha =
 const precio: Comprobacion = (v, fallar) => {
   if (v === null || v === undefined || v === "") {
     fallar("El precio total es obligatorio");
-  } else if (!Number.isFinite(Number.parseFloat(String(v)))) {
+  } else if (!Number.isFinite(Number.parseFloat(aTexto(v)))) {
     fallar("El precio total debe ser un número");
-  } else if (!(Number.parseFloat(String(v)) > 0)) {
+  } else if (!(Number.parseFloat(aTexto(v)) > 0)) {
     fallar("El precio total debe ser un número positivo");
   }
 };

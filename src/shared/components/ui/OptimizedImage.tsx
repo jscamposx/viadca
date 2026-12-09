@@ -176,7 +176,7 @@ const OptimizedImage = ({
           const versionMatch = effectiveSrc.match(
             /\/image\/upload\/[^]*?(v\d+)\//,
           );
-          version = versionMatch ? versionMatch[1] : null;
+          version = versionMatch?.[1] ?? null;
         } catch {
           // Silencioso; fallback sin versión
         }
@@ -306,7 +306,7 @@ const OptimizedImage = ({
       if (node && typeof IntersectionObserver !== "undefined") {
         const observer = new IntersectionObserver(
           ([entry]) => {
-            if (entry.isIntersecting) {
+            if (entry?.isIntersecting) {
               setIsInView(true);
               observer.disconnect();
             }

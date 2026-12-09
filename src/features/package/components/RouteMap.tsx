@@ -126,7 +126,7 @@ const RouteMap = ({ paquete }: { paquete?: PaqueteDetallado | null }) => {
   useEffect(() => {
     // Carga diferida del CSS de Leaflet sólo cuando el mapa se monta
     let cancelled = false;
-    (async () => {
+    void (async () => {
       try {
         await import("leaflet/dist/leaflet.css");
       } catch (e) {
@@ -180,7 +180,7 @@ const RouteMap = ({ paquete }: { paquete?: PaqueteDetallado | null }) => {
 
   // Si no hay coordenadas válidas, intentar obtener del primer destino del paquete
   if (destinosConCoordenadas.length === 0 && paquete?.destinos?.length) {
-    const primerDestino = paquete.destinos[0];
+    const primerDestino = paquete.destinos[0] ?? {};
 
     // Intentar diferentes campos de coordenadas
     const lat =

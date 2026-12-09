@@ -18,6 +18,7 @@ import OptimizedImage from "@/shared/components/ui/OptimizedImage";
 import { toPackage } from "@/app/routes";
 import { Link } from "react-router-dom";
 import { cn } from "@/shared/utils/cn";
+import { aTexto } from "@/shared/utils/aTexto";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { BuscarPaqueteSchema } from "@/features/admin/schemas";
@@ -162,7 +163,7 @@ export default function PackageLookupPanel() {
 
   const handleCopyField = async (value?: unknown) => {
     try {
-      await navigator.clipboard.writeText(String(value || ""));
+      await navigator.clipboard.writeText(aTexto(value));
     } catch (e) {
       console.warn("No se pudo copiar", e);
     }

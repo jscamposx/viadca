@@ -63,7 +63,7 @@ const ResetPasswordPage = () => {
 
       // Redirigir después de un momento
       setTimeout(() => {
-        navigate(ROUTES.login, {
+        void navigate(ROUTES.login, {
           state: {
             message:
               "Contraseña restablecida. Puedes iniciar sesión con tu nueva contraseña.",

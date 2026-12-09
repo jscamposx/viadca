@@ -1,4 +1,3 @@
-import React from "react";
 import { Link } from "react-router-dom";
 import PageTransition from "@/shared/components/ui/PageTransition";
 import UnifiedNav from "@/app/layout/UnifiedNav";

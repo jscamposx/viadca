@@ -74,35 +74,26 @@ const sharedRules = {
 export default defineConfig([
   globalIgnores(["dist"]),
   ...tanstackQuery.configs["flat/recommended"],
+  // Lo unico que queda en JavaScript son los dos scripts de Node de la
+  // raiz: el generador del sitemap y el prerenderer de OG. Corren fuera
+  // del navegador, asi que llevan sus globales, no las del DOM.
   {
-    files: ["**/*.{js,jsx}"],
-    extends: [
-      js.configs.recommended,
-      reactHooks.configs["recommended-latest"],
-      reactRefresh.configs.vite,
-      eslintConfigPrettier,
-    ],
+    files: ["*.js", "scripts/**/*.js"],
+    extends: [js.configs.recommended, eslintConfigPrettier],
     languageOptions: {
-      ecmaVersion: 2020,
-      globals: globals.browser,
-      parserOptions: {
-        ecmaVersion: "latest",
-        ecmaFeatures: { jsx: true },
-        sourceType: "module",
-      },
+      ecmaVersion: "latest",
+      globals: globals.node,
+      sourceType: "module",
     },
-    plugins: { react, "jsx-a11y": jsxA11y, boundaries },
-    settings: sharedBoundariesSettings,
     rules: {
-      ...sharedRules,
-      "no-unused-vars": ["error", { varsIgnorePattern: "^[A-Z_]" }],
+      "no-unused-vars": ["error", { varsIgnorePattern: "^_" }],
     },
   },
   {
     files: ["**/*.{ts,tsx}"],
     extends: [
       js.configs.recommended,
-      ...tseslint.configs.recommended,
+      ...tseslint.configs.recommendedTypeChecked,
       reactHooks.configs["recommended-latest"],
       reactRefresh.configs.vite,
       eslintConfigPrettier,
@@ -113,6 +104,8 @@ export default defineConfig([
       parserOptions: {
         ecmaFeatures: { jsx: true },
         sourceType: "module",
+        projectService: true,
+        tsconfigRootDir: import.meta.dirname,
       },
     },
     plugins: { react, "jsx-a11y": jsxA11y, boundaries },
@@ -128,6 +121,32 @@ export default defineConfig([
         },
       ],
       "@typescript-eslint/no-explicit-any": "warn",
+
+      /* `recommendedTypeChecked` entra con la familia `no-unsafe-*` en
+         aviso, no en error, y es deliberado: son 287 hallazgos y casi
+         todos nacen del mismo sitio —el borde de la API, donde
+         `parseResponse` devuelve el dato crudo casteado a proposito
+         (excepcion 7 de CLAUDE.md)—. Cerrarlos de verdad es endurecer
+         los esquemas Zod, no poner `as` por encima. Las que si quedan en
+         error son las de promesas, que son las que producen fallos
+         reales: una promesa sin `await` que se pierde, o un `onClick`
+         asincrono cuyo rechazo nadie recoge. */
+      "@typescript-eslint/no-unsafe-assignment": "warn",
+      "@typescript-eslint/no-unsafe-member-access": "warn",
+      "@typescript-eslint/no-unsafe-call": "warn",
+      "@typescript-eslint/no-unsafe-return": "warn",
+      "@typescript-eslint/no-unsafe-argument": "warn",
+
+      /* `checksVoidReturn.attributes` apagado es la configuracion que
+         typescript-eslint documenta para React: un `onClick={async …}` y
+         el `onSubmit={handleSubmit(enviar)}` de React Hook Form —que
+         devuelve una promesa por diseño— son los 49 hallazgos, y ninguno
+         es un fallo. Lo que si queda vigilado es pasar una promesa donde
+         se espera un valor, que es lo que rompe de verdad. */
+      "@typescript-eslint/no-misused-promises": [
+        "error",
+        { checksVoidReturn: { attributes: false } },
+      ],
     },
   },
   // Regla 2.1: prohibido usar axios o axiosConfig fuera de la capa shared/api.
@@ -162,8 +181,16 @@ export default defineConfig([
     },
   },
   // Los barrels de feature exportan tanto componentes como hooks por diseño.
+  // `main.tsx` es el punto de entrada, no un módulo que se recargue en
+  // caliente, y `useScrollAnimations` expone sus dos hooks junto al
+  // `AnimatedSection` que los usa: separarlos dejaría un archivo de tres
+  // líneas.
   {
-    files: ["**/index.{js,jsx,ts,tsx}"],
+    files: [
+      "**/index.{js,jsx,ts,tsx}",
+      "src/main.tsx",
+      "src/shared/hooks/useScrollAnimations.tsx",
+    ],
     rules: {
       "react-refresh/only-export-components": "off",
     },

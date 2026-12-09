@@ -18,7 +18,8 @@ export const crearQueryClient = () =>
       queries: {
         staleTime: 60_000,
         refetchOnWindowFocus: false,
-        retry: (intentos, error) => estadoDeError(error) !== 401 && intentos < 1,
+        retry: (intentos, error) =>
+          estadoDeError(error) !== 401 && intentos < 1,
       },
       mutations: { retry: false },
     },

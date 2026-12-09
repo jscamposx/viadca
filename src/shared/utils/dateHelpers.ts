@@ -7,7 +7,7 @@ export const formatDateForBackend = (date?: Date | string | null): string => {
 
   try {
     if (typeof date === "string" && date.includes("T")) {
-      return date.split("T")[0];
+      return date.split("T")[0] ?? "";
     }
 
     if (date instanceof Date) {
@@ -30,7 +30,7 @@ export const formatDateForInput = (dateString?: string | null): string => {
 
   try {
     if (dateString.includes("T")) {
-      return dateString.split("T")[0];
+      return dateString.split("T")[0] ?? "";
     }
 
     if (/^\d{4}-\d{2}-\d{2}$/.test(dateString)) {
@@ -39,7 +39,7 @@ export const formatDateForInput = (dateString?: string | null): string => {
 
     const date = new Date(dateString);
     if (!isNaN(date.getTime())) {
-      return date.toISOString().split("T")[0];
+      return date.toISOString().split("T")[0] ?? "";
     }
 
     return "";

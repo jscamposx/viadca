@@ -17,7 +17,7 @@ export function reportarDesviacion(nombre: string, error: unknown): void {
   if (import.meta.env.DEV) {
     const detalle =
       error && typeof error === "object" && "issues" in error
-        ? (error as { issues: unknown }).issues
+        ? error.issues
         : error;
     console.warn(
       `[api] La respuesta de "${nombre}" no casa con su esquema.`,

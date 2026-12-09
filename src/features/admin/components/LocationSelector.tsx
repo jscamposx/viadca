@@ -270,9 +270,7 @@ const LocationSelector = ({
     setSelectionMode("destino");
   };
 
-  const handlePlaceSelected = async (
-    place: PuntoDelMapa & Partial<LugarElegido>,
-  ) => {
+  const handlePlaceSelected = (place: PuntoDelMapa & Partial<LugarElegido>) => {
     if (selectionMode === "nuevo_destino") {
       const { lat, lng, name, displayName, city, state } = place;
       if (lat && lng) {
@@ -387,7 +385,7 @@ const LocationSelector = ({
 
   const handleMarkerDragEnd = (
     locationData: ArrastreDeMarcador,
-    type: "origin" | "destination" | "newDestination" | string,
+    type: "origin" | "destination" | "newDestination",
   ) => {
     if (type === "origin") {
       onPlaceSelected({
