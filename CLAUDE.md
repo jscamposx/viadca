@@ -278,6 +278,22 @@ Deuda conocida, con dueño asignado por fase:
   `README_SEO.md` lo documenta como activo. Decidir: cablearlo (declarar las
   deps + script `start`) o borrarlo. Mientras no se decida, las vistas previas
   en WhatsApp las sirven solo las etiquetas OG estáticas de `index.html`.
+- **Contraste: `text-white` sobre `bg-success-bg` y `bg-warning-bg` son
+  42 sitios en 33 archivos, y ninguno pasa.** Medido contra los tokens
+  reales: blanco sobre `#2ec27e` da **2,3:1** y sobre `#e5a50a` da
+  **2,16:1**, cuando el mínimo es 4,5:1. Lo encontró el detector de
+  contraste recorriendo `/paquetes` en claro —ocho insignias "Activo",
+  una por tarjeta—.
+  **El sistema ya declara el par correcto y nadie lo usa**:
+  `--vd-success-fg` y `--vd-warning-fg` son `#1d1d20`, que dan 7,31:1 y
+  7,78:1. El arreglo es cambiar `text-white` por `text-success-fg` /
+  `text-warning-fg` en esos 42 sitios; no hay que tocar ningún token.
+  `bg-destructive-bg` con blanco sí pasa (6,11:1), así que esa se queda.
+  Es residuo del barrido de la fase 4: mapeó los fondos y dejó el
+  `text-white` que venía con ellos. La puerta de contraste de la fase 5
+  se midió sobre los tokens, no sobre los pares fondo/texto que el JSX
+  compone de verdad — el mismo error de método que la puerta de color de
+  la fase 4.
 - **`/admin/usuarios` no enseña nunca el error de carga.** `useUsers`
   devuelve `error` y la página no lo renderizaba: si la petición falla, el
   administrador ve el estado vacío ("no hay usuarios") en vez de un
@@ -373,6 +389,10 @@ tres tipos de papelera). En las pruebas sí va `!`, porque el
    muertas de esta fase: `user.nombre` (la clave real es
    `nombre_completo`), `user.email` (es `correo`) y `paquete.codigo` (es
    `codigoUrl`). El `||` de respaldo las tapaba todas.
+   Ojo con el alcance: la de `paquete.codigo` **no cambiaba nada en
+   pantalla**, porque el respaldo era el parámetro de la ruta y en
+   `/paquetes/:url` ese parámetro _es_ el `codigoUrl`. Era una lectura
+   muerta, no un mensaje equivocado.
 
 **Lo que la migración encontró y arregló**, que no es poco para un
 cambio "sin cambio de comportamiento": un clic en el mapa para poner
@@ -610,6 +630,19 @@ barrido scriptado de la fase 4 había dejado a medias.
 **Verificado en los dos temas**: `/`, `/paquetes`, detalle de paquete,
 `/contacto`, `/preguntas-frecuentes`, `/terminos`, `/privacidad`,
 `/iniciar-sesion`, `/registro`.
+
+Re-corrido al cerrar la fase 9, contra `pnpm preview`, con el detector
+compuesto y su espejo (superficie oscura con texto oscuro en claro): las
+nueve rutas más `/cookies` y una URL inventada salen limpias en oscuro.
+Las tres superficies claras de `/` son píldoras blancas con texto
+`#242424` —botones invertidos a propósito—, y la única de la ficha de
+paquete es el contenedor de Leaflet, que ya estaba anotado. En claro
+salió lo de `text-white` sobre `bg-success-bg`, arriba.
+
+Verificado de paso: una visita anónima con el almacenamiento limpio hace
+**cero** llamadas a `/usuarios/profile`. Los 401 que aparecen en consola
+vienen de un marcador de sesión viejo en `localStorage`, y son la
+limpieza funcionando, no una regresión.
 
 **Sin verificar, a propósito**: el panel de admin, porque no hay
 credenciales en este entorno. Sus archivos entraron en el barrido de
