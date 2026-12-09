@@ -206,16 +206,24 @@ dominio derivados de 16 esquemas Zod por `z.infer`, no escritos a mano).
 **Los nueve formularios ya están en React Hook Form + Zod** menos
 `PackageForm`, que va con la descomposición de `usePackageForm`. Los
 esquemas viven en `features/<dominio>/schemas.ts` (auth, admin, profile),
-con 91 pruebas en 9 suites.
+con 99 pruebas en 10 suites.
 
-Queda de la fase 9: descomposición de `AdminPackagesPage` (2.030 líneas) y
-`usePackageForm` (1.775), el filtro de precio `{min,max}`, y convertir los
-`.js` y `.jsx` restantes para poder quitar `allowJs` y encender
-`typescript-eslint` con comprobación de tipos.
+**`AdminPackagesPage` ya está descompuesta**: 2.062 líneas → 250 de
+ensamblaje, repartidas en cuatro hooks (`usePackageFilters`,
+`usePackageActions`, `usePackageExport`, `usePendingPackageOperation`) y
+nueve componentes `Package*`. El filtro de precio ya va a la URL
+(`precioMin`/`precioMax`), aunque **se sigue aplicando en el cliente**
+porque el backend no lo soporta: con otro filtro puesto `getPaquetes`
+manda `noPagination=true` y entonces filtra sobre todo, y sin ninguno
+solo sobre la página visible.
+
+Queda de la fase 9: descomposición de `usePackageForm` (1.775 líneas) y
+convertir los `.js` y `.jsx` restantes para poder quitar `allowJs` y
+encender `typescript-eslint` con comprobación de tipos.
 
 Deuda conocida, con dueño asignado por fase:
 
-- **`pnpm lint` falla con 85 errores y 33 warnings, y es preexistente**
+- **`pnpm lint` falla con 68 errores y 31 warnings, y es preexistente**
   (en `main` eran 155 y 28; al cerrar la fase 7 eran 124 y la 8, 101; la
   migración a TypeScript cierra unos 16 por carpeta convertida). Son casi todos
   `no-unused-vars`, parámetros de `catch` sin usar y `no-prototype-builtins`.
@@ -315,6 +323,15 @@ silencioso. Hoy, 20 pruebas en 4 suites:
   login/logout y limpieza ante `401` (`src/app/AuthContext.test.jsx`).
 
 `pnpm verify` encadena lint, typecheck, test y build.
+
+**Escribir dos parámetros de URL en el mismo manejador necesita que
+pasen por `useUrlState`.** `setSearchParams` no es un `setState`: llama a
+`navigate`, y la función que recibe parte de los parámetros _del render_,
+no de la escritura anterior. Dos `setX("")` seguidos dejaban solo el
+último — por eso "Limpiar filtros" no limpiaba en las tres listas del
+panel. El hook ahora compone todas las escrituras de un mismo tick sobre
+la misma `URLSearchParams`; si algún día se escribe la query a mano con
+`useSearchParams`, el problema vuelve.
 
 `cn()` usa `extendTailwindMerge` con nuestras escalas propias de radio y
 sombra. Sin declararlas, `cn("rounded-card", "rounded-full")` devuelve las
