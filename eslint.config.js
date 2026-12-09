@@ -179,6 +179,30 @@ export default defineConfig([
       ],
     },
   },
+  // Sistema de diseño: Inter, una sola familia. `font-serif` no está
+  // declarado en `@theme`, así que resuelve al de Tailwind
+  // (`ui-serif, Georgia, Cambria, "Times New Roman", …`) y mete una
+  // segunda tipografía en silencio. Eran seis titulares de la home. Si
+  // algún día se quiere un serif de display, se declara el token y se
+  // quita esta regla, que es una decisión deliberada y no un descuido.
+  {
+    files: ["src/**/*.{ts,tsx}"],
+    rules: {
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector: "Literal[value=/\\bfont-serif\\b/]",
+          message:
+            "El sistema de diseño es Inter, una sola familia: `font-serif` resuelve a Georgia/Times. Quita la clase y hereda `--default-font-family`.",
+        },
+        {
+          selector: "TemplateElement[value.raw=/\\bfont-serif\\b/]",
+          message:
+            "El sistema de diseño es Inter, una sola familia: `font-serif` resuelve a Georgia/Times. Quita la clase y hereda `--default-font-family`.",
+        },
+      ],
+    },
+  },
   // Los barrels de feature exportan tanto componentes como hooks por diseño.
   // `main.tsx` es el punto de entrada, no un módulo que se recargue en
   // caliente, y `useScrollAnimations` expone sus dos hooks junto al

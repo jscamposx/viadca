@@ -106,6 +106,9 @@ vende viajes, no es un diálogo de escritorio.
 - **Inter, una sola familia** (la de Zorin). Se carga por `<link>` en
   `index.html`. No hay serif de display: si algún día se quiere uno para el
   héroe público, es una decisión deliberada y aparte.
+  **Lo vigila `no-restricted-syntax` en error**: `font-serif` no está
+  declarado en el `@theme`, así que resolvería a Georgia/Times sin avisar.
+  Para añadir un serif hay que declarar el token y quitar esa regla.
 - Claro y oscuro por `prefers-color-scheme`, con `color-scheme: light dark`.
 
 ---
@@ -712,6 +715,22 @@ semánticamente raro (ya se corrigió el CTA de WhatsApp de la página de
 términos, que había quedado en ámbar). `bg-warning-bg` aparece en 21
 archivos y la mayoría son avisos legítimos.
 
-Pendiente de decisión: el `<h1>` del héroe sigue en `font-serif`, que sí
-renderiza. Pasarlo a Inter es lo que pide el idioma de una sola tipografía,
-pero es un cambio visible en la página principal.
+**El serif de la home ya no está**, y no era solo el `<h1>` del héroe:
+eran **seis titulares** (`Hero` ×3, `GetStartedSection`, `GrowthSection`,
+`Reviews`). `font-serif` no está declarado en el `@theme`, así que
+resolvía al de Tailwind —`ui-serif, Georgia, Cambria, "Times New Roman"`—
+y metía una segunda tipografía en silencio, tres líneas debajo del
+comentario que dice "una sola familia, sin serif de display". Al quitar
+la clase heredan `--default-font-family`, que es Inter.
+Se comprobó en el DOM que los ocho titulares de 28 px para arriba
+computan a `Inter` y que `document.fonts.check` da verdadero para la
+combinación exacta de peso y tamaño —es decir, Inter se está usando de
+verdad, no es un respaldo silencioso—, en claro, en oscuro y a 375 px,
+sin desbordes. El `-tracking-[2.7px]` del héroe estaba afinado para el
+serif y en Inter sigue leyéndose bien, así que no se tocó.
+**La regla la sostiene ahora el linter**, no la revisión:
+`no-restricted-syntax` marca `font-serif` en un literal o en una
+plantilla, en **error**. Se verificó que dispara reintroduciendo la clase
+en `Reviews` antes de dar el cambio por bueno. Si algún día se quiere un
+serif de display, se declara el token y se quita esa regla: una decisión
+deliberada, no un descuido.

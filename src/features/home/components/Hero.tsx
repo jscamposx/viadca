@@ -252,7 +252,7 @@ const Hero = () => {
           </span>
         </div>
         <div className="max-w-307.5mt-2 mb-8 w-full md:mt-4 md:mb-12">
-          <h1 className="text-center font-serif text-[42px] leading-[1.05] font-medium tracking-tight text-fg md:text-[90px] md:leading-none md:-tracking-[2.7px]">
+          <h1 className="text-center text-[42px] leading-[1.05] font-medium tracking-tight text-fg md:text-[90px] md:leading-none md:-tracking-[2.7px]">
             Vive experiencias únicas <br /> y viaja tranquilo con Viadca
           </h1>
         </div>
@@ -314,7 +314,7 @@ const Hero = () => {
             <div className="mb-4 hidden h-px w-full bg-divider lg:mb-8 lg:block"></div>
 
             <div className="space-y-4 lg:space-y-6">
-              <h2 className="font-serif text-3xl leading-tight font-bold text-fg lg:text-5xl">
+              <h2 className="text-3xl leading-tight font-bold text-fg lg:text-5xl">
                 {currentContent.title}
               </h2>
               <p className="text-base leading-relaxed text-muted lg:text-lg">
@@ -389,7 +389,7 @@ const Hero = () => {
               ref={textRef}
               className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center p-4 text-center opacity-0"
             >
-              <h2 className="font-serif text-3xl leading-tight font-bold text-white drop-shadow-lg lg:text-6xl">
+              <h2 className="text-3xl leading-tight font-bold text-white drop-shadow-lg lg:text-6xl">
                 Planea tu siguiente viaje <br /> con Viadca.
               </h2>
             </div>

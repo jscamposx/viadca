@@ -79,7 +79,7 @@ const Reviews = () => {
             </p>
             <h2
               id="reviews-heading"
-              className="font-serif text-4xl leading-[1.05] font-medium tracking-tight text-fg md:text-[56px]"
+              className="text-4xl leading-[1.05] font-medium tracking-tight text-fg md:text-[56px]"
             >
               Lo que dicen nuestros clientes.
             </h2>

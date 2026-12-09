@@ -10,7 +10,7 @@ const GetStartedSection = () => {
       <section className="w-full border-t border-border-subtle bg-card px-6 py-24 md:px-12 md:py-40">
         <div className="mx-auto flex max-w-375 flex-col items-start justify-between gap-12 md:flex-row md:items-end">
           <div className="max-w-4xl">
-            <h2 className="mb-4 font-serif text-6xl leading-[0.9] font-medium tracking-tight text-fg md:text-[100px]">
+            <h2 className="mb-4 text-6xl leading-[0.9] font-medium tracking-tight text-fg md:text-[100px]">
               Planea tu viaje con Viadca
             </h2>
             <p className="max-w-3xl text-lg text-muted md:text-xl">
