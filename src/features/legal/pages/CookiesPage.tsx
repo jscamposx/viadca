@@ -34,10 +34,7 @@ const CookiesPage = () => {
 
   return (
     <>
-      <UnifiedNav
-        transparentOnTop={false}
-        hideNavLinks={true}
-      />
+      <UnifiedNav transparentOnTop={false} hideNavLinks={true} />
       <PageTransition>
         <div className="flex min-h-screen flex-col bg-card font-sans selection:bg-accent/10 selection:text-accent md:bg-window">
           {/* --- HERO SECTION --- */}
@@ -161,7 +158,7 @@ const CookiesPage = () => {
                     cookies en cualquier momento.
                   </p>
 
-                  <div className="bg-accent/10 rounded-card border border-accent/25 p-5">
+                  <div className="rounded-card border border-accent/25 bg-accent/10 p-5">
                     <h3 className="mb-2 flex items-center gap-2 text-sm font-semibold text-accent">
                       <FiCheck className="text-accent" /> Recomendación
                     </h3>

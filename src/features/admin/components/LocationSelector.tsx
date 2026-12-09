@@ -27,7 +27,16 @@ import type {
   DatosDeFormularioDePaquete,
   DestinoAdicional,
 } from "@/features/admin/packageFormTypes";
-import type { ModoDeSeleccion } from "@/features/admin/hooks/usePackageDestinations";
+import type {
+  ModoDeSeleccion,
+  usePackageDestinations,
+} from "@/features/admin/hooks/usePackageDestinations";
+
+/**
+ * Los callbacks del widget son, literalmente, los del hook: tomar sus
+ * tipos de ahi evita que las dos firmas se separen.
+ */
+type Destinos = ReturnType<typeof usePackageDestinations>;
 import type { LugarElegido } from "./LocationSearch";
 
 /** Un punto del mapa, con nombre si se pudo geocodificar. */
@@ -190,7 +199,7 @@ const LocationSelector = ({
   onMapClick?: (latLng: { lat: number; lng: number }) => void;
   origin?: PuntoDelMapa | null;
   destination?: PuntoDelMapa | null;
-  onPlaceSelected: (lugar: PuntoDelMapa) => void;
+  onPlaceSelected: Destinos["handlePlaceSelected"];
   searchValue: string;
   onSearchValueChange: (valor: string) => void;
   selectionMode: ModoDeSeleccion;
@@ -198,7 +207,7 @@ const LocationSelector = ({
   additionalDestinations?: DestinoAdicional[];
   onAddDestination?: (destino: DestinoAdicional) => boolean | void;
   onRemoveDestination?: (indice: number) => void;
-  onUpdateDestination?: (indice: number, destino: PuntoDelMapa) => void;
+  onUpdateDestination?: Destinos["handleUpdateDestination"];
 }) => {
   // No registra campos: las coordenadas las escribe el mapa por sus
   // callbacks. Mira los errores porque es donde toca enseñar que falta

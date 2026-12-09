@@ -20,6 +20,7 @@ import { cn } from "@/shared/utils/cn";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { MayoristaFormSchema } from "@/features/admin/schemas";
+import type { MayoristaFormInput } from "@/features/admin/schemas";
 
 const NewMayoristaPage = () => {
   const navigate = useNavigate();
@@ -30,7 +31,7 @@ const NewMayoristaPage = () => {
     mayorista: mayoristaActual,
     loading: isLoadingData,
     error: mayoristaError,
-  } = useMayorista(isEditing ? id : null);
+  } = useMayorista(isEditing ? id : undefined);
 
   const {
     register: campo,
@@ -74,11 +75,11 @@ const NewMayoristaPage = () => {
   }, [isEditing, mayoristaError, navigate]);
 
   // Zod ya recorto el nombre, asi que los valores validados son el payload.
-  const enviar = async (mayoristData) => {
+  const enviar = async (mayoristData: MayoristaFormInput) => {
     try {
       let opPromise;
       if (isEditing) {
-        opPromise = updateMayorista(id, mayoristData);
+        opPromise = updateMayorista(id!, mayoristData);
       } else {
         opPromise = createMayorista(mayoristData);
       }

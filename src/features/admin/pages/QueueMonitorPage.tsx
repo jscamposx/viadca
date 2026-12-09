@@ -5,16 +5,20 @@ import QueueHistoryTable from "@/features/admin/components/QueueHistoryTable";
 import QueueStatsCards from "@/features/admin/components/QueueStatsCards";
 import TaskDetailModal from "@/features/admin/components/TaskDetailModal";
 import useQueueStatus from "@/features/admin/hooks/useQueueStatus";
+import type { ComponentType } from "react";
+import type { ColaTarea } from "@/shared/api/schemas";
 
 const TABS = {
   STATUS: "status",
   HISTORY: "history",
   STATS: "stats",
-};
+} as const;
+
+type IdDePestana = (typeof TABS)[keyof typeof TABS];
 
 const QueueMonitorPage = () => {
-  const [activeTab, setActiveTab] = useState(TABS.STATUS);
-  const [selectedTask, setSelectedTask] = useState(null);
+  const [activeTab, setActiveTab] = useState<IdDePestana>(TABS.STATUS);
+  const [selectedTask, setSelectedTask] = useState<ColaTarea | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const {
@@ -28,7 +32,7 @@ const QueueMonitorPage = () => {
     isStale,
   } = useQueueStatus({ pollInterval: 8000 });
 
-  const handleViewDetails = (task) => {
+  const handleViewDetails = (task: ColaTarea) => {
     setSelectedTask(task);
     setIsModalOpen(true);
   };
@@ -38,7 +42,17 @@ const QueueMonitorPage = () => {
     setSelectedTask(null);
   };
 
-  const TabButton = ({ tab, icon: Icon, label, count }) => {
+  const TabButton = ({
+    tab,
+    icon: Icon,
+    label,
+    count,
+  }: {
+    tab: IdDePestana;
+    icon: ComponentType<{ className?: string }>;
+    label: string;
+    count?: number | null;
+  }) => {
     const isActive = activeTab === tab;
     return (
       <button

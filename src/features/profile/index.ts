@@ -9,3 +9,4 @@
 export { default as UserProfilePage } from "./pages/UserProfilePage";
 // El formulario de identidad del panel es el mismo; usa este esquema.
 export { ProfileFormSchema } from "./schemas";
+export type { ProfileFormInput } from "./schemas";

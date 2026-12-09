@@ -1,12 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import type { UsuarioDeAdmin } from "@/features/admin/adminTypes";
+import type {
+  DialogoDeUsuario,
+  UsuarioDeAdmin,
+} from "@/features/admin/adminTypes";
 
 /** El dialogo de confirmacion que abre la tarjeta. */
-type DialogoDeUsuario = {
-  isOpen: boolean;
-  type: "delete";
-  user: UsuarioDeAdmin;
-};
 import {
   FiUser,
   FiMoreVertical,

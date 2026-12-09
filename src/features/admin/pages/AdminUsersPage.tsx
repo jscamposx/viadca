@@ -38,6 +38,13 @@ import {
   FiPlus,
 } from "react-icons/fi";
 import AdminHeaderCard from "@/features/admin/components/AdminHeaderCard";
+import type {
+  DialogoDeUsuario,
+  UsuarioDeAdmin,
+} from "@/features/admin/adminTypes";
+
+/** Los campos por los que se puede ordenar la lista de usuarios. */
+type CampoDeOrden = "usuario" | "correo" | "rol" | "fechaCreacion";
 import { useUrlParam } from "@/shared/hooks/useUrlState";
 
 const AdminUsersPage = () => {
@@ -76,15 +83,17 @@ const AdminUsersPage = () => {
     "verificacion",
     "todos",
   );
-  const [sortConfig, setSortConfig] = useState({
+  const [sortConfig, setSortConfig] = useState<{
+    key: CampoDeOrden;
+    direction: "asc" | "desc";
+  }>({
     key: "usuario",
     direction: "asc",
   });
   const [isFiltersOpen, setIsFiltersOpen] = useState(false);
   const [isSortMenuOpen, setIsSortMenuOpen] = useState(false);
-  const [selectedUser, setSelectedUser] = useState(null);
-  const [showActionMenu, setShowActionMenu] = useState(null);
-  const [confirmDialog, setConfirmDialog] = useState({
+  const [selectedUser, setSelectedUser] = useState<UsuarioDeAdmin | null>(null);
+  const [confirmDialog, setConfirmDialog] = useState<DialogoDeUsuario>({
     isOpen: false,
     type: "",
     user: null,
@@ -105,7 +114,7 @@ const AdminUsersPage = () => {
   };
 
   // Función para manejar ordenamiento
-  const handleSort = (key) => {
+  const handleSort = (key: CampoDeOrden) => {
     setSortConfig((prev) => ({
       key,
       direction: prev.key === key && prev.direction === "asc" ? "desc" : "asc",
@@ -114,12 +123,15 @@ const AdminUsersPage = () => {
   };
 
   // Función para verificar si el usuario está verificado (unificada y robusta)
-  const isUserVerified = (user) => {
+  const isUserVerified = (user?: UsuarioDeAdmin | null) => {
     if (!user || typeof user !== "object") return false;
 
-    const truthy = (val) => [true, "true", 1, "1"].includes(val);
-    const falsy = (val) =>
-      [false, "false", 0, "0", null, undefined, ""].includes(val);
+    const truthy = (val: unknown) =>
+      ([true, "true", 1, "1"] as unknown[]).includes(val);
+    const falsy = (val: unknown) =>
+      ([false, "false", 0, "0", null, undefined, ""] as unknown[]).includes(
+        val,
+      );
 
     // Campos booleanos / flags posibles
     const booleanFlags = [
@@ -161,7 +173,7 @@ const AdminUsersPage = () => {
   // Estadísticas efectivas con datos calculados localmente si no hay stats del backend
   const effectiveStats = stats || {
     total: users.length,
-    porRol: users.reduce((acc, user) => {
+    porRol: users.reduce<Record<string, number>>((acc, user) => {
       const rol = user.rol || "sin-rol";
       acc[rol] = (acc[rol] || 0) + 1;
       return acc;
@@ -222,26 +234,18 @@ const AdminUsersPage = () => {
       })
       .sort((a, b) => {
         const { key, direction } = sortConfig;
-        let aVal = a[key];
-        let bVal = b[key];
-
+        const signo = direction === "asc" ? 1 : -1;
         if (key === "fechaCreacion") {
-          aVal = new Date(
-            a.fecha_creacion || a.fechaCreacion || a.created_at || 0,
-          );
-          bVal = new Date(
-            b.fecha_creacion || b.fechaCreacion || b.created_at || 0,
-          );
+          const fecha = (u: UsuarioDeAdmin) =>
+            new Date(
+              (u.fecha_creacion || u.fechaCreacion || u.created_at || 0) as
+                | string
+                | number,
+            ).getTime();
+          return (fecha(a) - fecha(b)) * signo;
         }
-
-        if (!(aVal instanceof Date)) {
-          aVal = String(aVal || "").toLowerCase();
-          bVal = String(bVal || "").toLowerCase();
-        }
-
-        if (aVal < bVal) return direction === "asc" ? -1 : 1;
-        if (aVal > bVal) return direction === "asc" ? 1 : -1;
-        return 0;
+        const texto = (u: UsuarioDeAdmin) => String(u[key] ?? "").toLowerCase();
+        return texto(a).localeCompare(texto(b)) * signo;
       });
 
     return list;
@@ -254,7 +258,7 @@ const AdminUsersPage = () => {
       }
 
       await notify.operation(
-        () => updateUserRole(confirmDialog.user.id, confirmDialog.newRole),
+        () => updateUserRole(confirmDialog.user!.id!, confirmDialog.newRole!),
         {
           loadingMessage: `Actualizando rol de "${confirmDialog.user.usuario}" a ${confirmDialog.newRole}...`,
           successMessage: `Rol de "${confirmDialog.user.usuario}" actualizado a ${confirmDialog.newRole}`,
@@ -266,7 +270,6 @@ const AdminUsersPage = () => {
       );
 
       setConfirmDialog({ isOpen: false, type: "", user: null, newRole: null });
-      setShowActionMenu(null);
       // Actualizar estadísticas después del cambio
       fetchStats();
     } catch (error) {
@@ -276,7 +279,7 @@ const AdminUsersPage = () => {
   };
 
   // Eliminación (soft delete) de usuario con notificaciones unificadas
-  const handleDeleteUser = async (id) => {
+  const handleDeleteUser = async (id?: string | number) => {
     if (!id) {
       console.error("handleDeleteUser: id inválido", id);
       notify.error("ID de usuario inválido", { title: "Error" });
@@ -293,7 +296,6 @@ const AdminUsersPage = () => {
       });
       // Cerrar diálogo y limpiar selección
       setConfirmDialog({ isOpen: false, type: "", user: null, newRole: null });
-      setShowActionMenu(null);
       // Actualizar estadísticas porque cambia el total
       fetchStats();
     } catch (e) {
@@ -301,7 +303,7 @@ const AdminUsersPage = () => {
     }
   };
 
-  const handleRoleChange = (user, newRole) => {
+  const handleRoleChange = (user: UsuarioDeAdmin, newRole: string) => {
     // Validación de datos
     if (!user || !user.id) {
       console.error("Usuario inválido o sin ID:", user);
@@ -332,28 +334,6 @@ const AdminUsersPage = () => {
       user,
       newRole,
     });
-  };
-
-  const getRoleColor = (role) => {
-    switch (role) {
-      case "admin":
-        return "bg-destructive/10 text-destructive border-destructive/25";
-      case "pre-autorizado":
-        return "bg-warning/10 text-warning border-warning/25";
-      default:
-        return "bg-accent/10 text-accent border-accent/25";
-    }
-  };
-
-  const getRoleIcon = (role) => {
-    switch (role) {
-      case "admin":
-        return <FiShield className="h-3 w-3" />;
-      case "pre-autorizado":
-        return <FiUsers className="h-3 w-3" />;
-      default:
-        return <FiUser className="h-3 w-3" />;
-    }
   };
 
   useEffect(() => {
@@ -731,7 +711,10 @@ const AdminUsersPage = () => {
                     value={`${sortConfig.key}-${sortConfig.direction}`}
                     onChange={(e) => {
                       const [key, direction] = e.target.value.split("-");
-                      setSortConfig({ key, direction });
+                      setSortConfig({
+                        key: key as CampoDeOrden,
+                        direction: direction === "desc" ? "desc" : "asc",
+                      });
                     }}
                     className="w-full rounded-control border border-border-subtle px-3 py-2.5 text-sm focus:border-transparent focus:ring-2 focus:ring-accent/30 lg:rounded-card lg:py-3 lg:text-base"
                   >
@@ -977,8 +960,6 @@ const AdminUsersPage = () => {
                       key={user.id}
                       user={user}
                       currentUser={currentUser}
-                      showActionMenu={showActionMenu}
-                      setShowActionMenu={setShowActionMenu}
                       handleRoleChange={handleRoleChange}
                       setConfirmDialog={setConfirmDialog}
                       loading={loading}
@@ -1107,7 +1088,7 @@ const AdminUsersPage = () => {
             }
             onConfirm={() => {
               if (confirmDialog.type === "delete") {
-                handleDeleteUser(confirmDialog.user.id);
+                handleDeleteUser(confirmDialog.user?.id);
               } else if (
                 confirmDialog.type === "role-admin" ||
                 confirmDialog.type === "role-change"
@@ -1144,7 +1125,7 @@ const AdminUsersPage = () => {
                   ? "info"
                   : "danger"
             }
-            itemName={confirmDialog.user?.usuario}
+            itemName={confirmDialog.user?.usuario ?? undefined}
           />
         </Suspense>
       </div>

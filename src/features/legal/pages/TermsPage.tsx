@@ -35,10 +35,7 @@ const TermsPage = () => {
 
   return (
     <>
-      <UnifiedNav
-        transparentOnTop={false}
-        hideNavLinks={true}
-      />
+      <UnifiedNav transparentOnTop={false} hideNavLinks={true} />
       <PageTransition>
         <div className="flex min-h-screen flex-col bg-card font-sans selection:bg-warning/10 selection:text-warning md:bg-window">
           {/* --- HERO SECTION --- */}
@@ -183,7 +180,7 @@ const TermsPage = () => {
                     Es tu responsabilidad contar con pasaporte vigente, visas y
                     vacunas necesarias.
                   </p>
-                  <div className="bg-accent/10 flex items-start gap-3 rounded-control border border-accent/25 p-3 text-sm text-accent">
+                  <div className="flex items-start gap-3 rounded-control border border-accent/25 bg-accent/10 p-3 text-sm text-accent">
                     <FiAlertCircle className="mt-0.5 shrink-0" />
                     <span>
                       Recomendación: Verifica los requisitos migratorios al

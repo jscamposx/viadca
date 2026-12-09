@@ -7,6 +7,7 @@ import Pagination from "@/shared/components/ui/Pagination";
 import usePapelera from "@/features/admin/hooks/usePapelera";
 import AdminHeaderCard from "@/features/admin/components/AdminHeaderCard";
 import { ROUTES } from "@/app/routes";
+import type { ElementoDePapelera } from "@/features/admin/adminTypes";
 
 const PapeleraItemCard = lazy(
   () => import("@/features/admin/components/PapeleraItemCard"),
@@ -32,12 +33,21 @@ const PapeleraPage = () => {
   // UI state
   const [searchTerm, setSearchTerm] = useState("");
   const [typeFilter, setTypeFilter] = useState("todos");
-  const [sortConfig, setSortConfig] = useState({
+  const [sortConfig, setSortConfig] = useState<{
+    key: "eliminadoEn" | "name" | "type";
+    direction: "asc" | "desc";
+  }>({
     key: "eliminadoEn",
     direction: "desc",
   });
   const [currentPage, setCurrentPage] = useState(1);
-  const [confirmDialog, setConfirmDialog] = useState({
+  const [confirmDialog, setConfirmDialog] = useState<{
+    isOpen: boolean;
+    type: "" | "restore" | "hardDelete" | "emptyTrash";
+    itemId: string | number | null;
+    itemName: string;
+    itemType: string;
+  }>({
     isOpen: false,
     type: "",
     itemId: null,
@@ -62,18 +72,14 @@ const PapeleraPage = () => {
     // sort
     items = [...items].sort((a, b) => {
       const { key, direction } = sortConfig;
-      let av = a[key];
-      let bv = b[key];
+      const signo = direction === "asc" ? 1 : -1;
       if (key === "eliminadoEn") {
-        av = av ? new Date(av).getTime() : 0;
-        bv = bv ? new Date(bv).getTime() : 0;
-      } else {
-        av = (av || "").toString().toLowerCase();
-        bv = (bv || "").toString().toLowerCase();
+        const fecha = (valor?: string | null) =>
+          valor ? new Date(valor).getTime() : 0;
+        return (fecha(a.eliminadoEn) - fecha(b.eliminadoEn)) * signo;
       }
-      if (av < bv) return direction === "asc" ? -1 : 1;
-      if (av > bv) return direction === "asc" ? 1 : -1;
-      return 0;
+      const texto = (valor?: string | null) => (valor ?? "").toLowerCase();
+      return texto(a[key]).localeCompare(texto(b[key])) * signo;
     });
     return items;
   }, [allItems, typeFilter, searchTerm, sortConfig]);
@@ -86,7 +92,10 @@ const PapeleraPage = () => {
   );
 
   // Helpers
-  const openConfirmDialog = (type, item) => {
+  const openConfirmDialog = (
+    type: "restore" | "hardDelete" | "emptyTrash",
+    item?: ElementoDePapelera,
+  ) => {
     setConfirmDialog({
       isOpen: true,
       type,
@@ -98,10 +107,10 @@ const PapeleraPage = () => {
   const closeConfirmDialog = () =>
     setConfirmDialog((d) => ({ ...d, isOpen: false }));
 
-  const handleRestore = async (item) => {
+  const handleRestore = async (item: ElementoDePapelera) => {
     await notify.operation(
       async () => {
-        const ok = await restoreItem(item.id, item.type);
+        const ok = await restoreItem(item.id!, item.type);
         if (!ok) throw new Error("No se pudo restaurar");
       },
       {
@@ -116,10 +125,10 @@ const PapeleraPage = () => {
     closeConfirmDialog();
   };
 
-  const handleHardDelete = async (item) => {
+  const handleHardDelete = async (item: ElementoDePapelera) => {
     await notify.operation(
       async () => {
-        const ok = await hardDeleteItem(item.id, item.type);
+        const ok = await hardDeleteItem(item.id!, item.type);
         if (!ok) throw new Error("No se pudo eliminar");
       },
       {
@@ -160,8 +169,9 @@ const PapeleraPage = () => {
     if (confirmDialog.type === "hardDelete") return handleHardDelete(item);
   };
 
-  const formatDate = (d) => (d ? new Date(d).toLocaleDateString("es-ES") : "");
-  const getDaysUntilPermanentDelete = (deletedAt) => {
+  const formatDate = (d?: string | null) =>
+    d ? new Date(d).toLocaleDateString("es-ES") : "";
+  const getDaysUntilPermanentDelete = (deletedAt?: string | null) => {
     if (!deletedAt) return null;
     const del = new Date(deletedAt).getTime();
     const deadline = del + 14 * 86400000; // 14 días
@@ -170,7 +180,7 @@ const PapeleraPage = () => {
   };
 
   // Sort toggle helper
-  const toggleSort = (key) => {
+  const toggleSort = (key: "eliminadoEn" | "name" | "type") => {
     setSortConfig((prev) => {
       if (prev.key === key) {
         return { key, direction: prev.direction === "asc" ? "desc" : "asc" };
@@ -191,9 +201,9 @@ const PapeleraPage = () => {
           actions={
             <>
               <button
-                onClick={() => loadDeletedData(true)}
+                onClick={() => loadDeletedData()}
                 disabled={isLoading}
-                className={`group relative flex items-center justify-center gap-2 rounded-card px-4 py-3 text-sm font-semibold whitespace-nowrap transition-all sm:text-base ${isLoading ? "border border-border-subtle bg-divider text-muted" : "border border-white/60 bg-white/70 text-fg hover:bg-white/90 hover:shadow"}`}
+                className={`group relative flex items-center justify-center gap-2 rounded-card px-4 py-3 text-sm font-semibold whitespace-nowrap transition-all sm:text-base ${isLoading ? "border border-border-subtle bg-divider text-muted" : "border border-border-subtle bg-card text-fg hover:bg-window"}`}
               >
                 <FiRefreshCw
                   className={`h-4 w-4 sm:h-5 sm:w-5 ${isLoading ? "animate-spin" : "transition-transform duration-700 group-hover:rotate-180"}`}

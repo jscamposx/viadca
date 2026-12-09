@@ -1,6 +1,7 @@
 import { useCallback, useDeferredValue, useEffect, useMemo } from "react";
 import { useUrlParam } from "@/shared/hooks/useUrlState";
 import type { Mayorista, Paquete } from "@/shared/api/schemas";
+import type { FiltrosDePaquete } from "@/features/package";
 
 /** Los cuatro campos por los que se puede ordenar la lista del panel. */
 export const CAMPOS_ORDENABLES = [
@@ -26,7 +27,7 @@ interface Opciones {
   /** Búsqueda global del backend. */
   setSearch: (valor: string) => void;
   /** Filtros que viajan al backend. */
-  setFilters: (filtros: Record<string, unknown>) => void;
+  setFilters: (filtros?: FiltrosDePaquete | null) => void;
 }
 
 /**
@@ -113,7 +114,7 @@ export function usePackageFilters({
   }, [mayorista, mayoristas]);
 
   useEffect(() => {
-    const filtros: Record<string, unknown> = {};
+    const filtros: FiltrosDePaquete = {};
     if (estado) filtros.activo = estado === "activo";
     if (soloFavoritos) filtros.favorito = true;
     if (nombreDeMayorista) filtros.mayorista = nombreDeMayorista;

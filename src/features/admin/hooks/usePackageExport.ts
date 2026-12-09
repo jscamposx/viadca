@@ -29,7 +29,8 @@ export function usePackageExport(paquetes: Paquete[] | null | undefined) {
   );
 
   const abrir = useCallback(
-    (paqueteId: string | number) => {
+    (paqueteId?: string | number | null) => {
+      if (paqueteId === undefined || paqueteId === null) return;
       setDialogo({
         abierto: true,
         paqueteId,

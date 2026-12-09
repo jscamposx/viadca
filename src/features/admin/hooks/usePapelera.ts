@@ -4,6 +4,7 @@ import api from "@/shared/api";
 import { mensajeDeError } from "@/shared/api/parseResponse";
 import { queryKeys } from "@/shared/api/queryKeys";
 import type { IdEntidad } from "@/shared/api/queryKeys";
+import type { ElementoDePapelera } from "@/features/admin/adminTypes";
 import type {
   TipoColeccionPapelera,
   TipoElementoPapelera,
@@ -32,7 +33,7 @@ export const usePapelera = () => {
   const consultas = useQueries({
     queries: TIPOS.map((tipo) => ({
       queryKey: queryKeys.papelera.tipo(tipo),
-      queryFn: () => api.trash.getDeletedByType(tipo),
+      queryFn: () => api.trash.getDeletedByType<ElementoDePapelera>(tipo),
     })),
   });
 
@@ -151,22 +152,22 @@ export const usePapelera = () => {
     };
   }, [paquetesEliminados, mayoristasEliminados, usuariosEliminados]);
 
-  const getAllItems = useCallback(() => {
-    const paquetes = paquetesEliminados.map((p) => ({
+  const getAllItems = useCallback((): ElementoDePapelera[] => {
+    const paquetes: ElementoDePapelera[] = paquetesEliminados.map((p) => ({
       ...p,
       type: "paquete",
       name: p.titulo,
       eliminadoEn: p.eliminadoEn || p.eliminado_en,
     }));
 
-    const mayoristas = mayoristasEliminados.map((m) => ({
+    const mayoristas: ElementoDePapelera[] = mayoristasEliminados.map((m) => ({
       ...m,
       type: "mayorista",
       name: m.nombre,
       eliminadoEn: m.eliminadoEn || m.eliminado_en,
     }));
 
-    const usuarios = usuariosEliminados.map((u) => ({
+    const usuarios: ElementoDePapelera[] = usuariosEliminados.map((u) => ({
       ...u,
       type: "usuario",
       name: u.usuario,

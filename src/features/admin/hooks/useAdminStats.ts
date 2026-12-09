@@ -30,6 +30,9 @@ export const usePaquetesStats = () => {
 export const useAdminDashboardStats = ({
   paquetes = [],
   mayoristas = [],
+}: {
+  paquetes?: { activo?: boolean }[];
+  mayoristas?: unknown[];
 } = {}) => {
   const paquetesQuery = useQuery({
     queryKey: queryKeys.paquetes.stats,
@@ -69,8 +72,7 @@ export const useAdminDashboardStats = ({
       ? {
           total: paquetes.length,
           paquetes: paquetes.length,
-          activos: paquetes.filter((p: { activo?: boolean }) => p?.activo)
-            .length,
+          activos: paquetes.filter((p) => p?.activo).length,
           inactivos: 0,
         }
       : { total: null, paquetes: null, activos: null, inactivos: null };

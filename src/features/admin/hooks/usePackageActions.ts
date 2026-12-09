@@ -35,9 +35,13 @@ export function usePackageActions({ setPaquetes, refetch }: Opciones) {
     Record<string, boolean>
   >({});
 
-  const pedirBorrado = useCallback((paqueteId: IdPaquete, titulo: string) => {
-    setBorrado({ abierto: true, paqueteId, titulo });
-  }, []);
+  const pedirBorrado = useCallback(
+    (paqueteId?: IdPaquete, titulo?: string | null) => {
+      if (paqueteId === undefined) return;
+      setBorrado({ abierto: true, paqueteId, titulo: titulo ?? "" });
+    },
+    [],
+  );
 
   const cancelarBorrado = useCallback(() => setBorrado(CERRADO), []);
 

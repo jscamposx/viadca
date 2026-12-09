@@ -17,10 +17,17 @@ import {
 } from "react-icons/fi";
 import PackageLookupPanel from "@/features/admin/components/PackageLookupPanel";
 import { ROUTES } from "@/app/routes";
+import type { ComponentType } from "react";
 
-const AnimatedNumber = ({ value, duration = 600 }) => {
+const AnimatedNumber = ({
+  value,
+  duration = 600,
+}: {
+  value: number;
+  duration?: number;
+}) => {
   const [display, setDisplay] = useState(value);
-  const startRef = useRef(null);
+  const startRef = useRef<number | null>(null);
   const fromRef = useRef(value);
   const valueRef = useRef(value);
   useEffect(() => {
@@ -30,9 +37,9 @@ const AnimatedNumber = ({ value, duration = 600 }) => {
     fromRef.current = from;
     valueRef.current = to;
     startRef.current = null;
-    let frame;
-    const step = (ts) => {
-      if (!startRef.current) startRef.current = ts;
+    let frame = 0;
+    const step = (ts: number) => {
+      startRef.current ??= ts;
       const progress = Math.min(1, (ts - startRef.current) / duration);
       const eased = 1 - Math.pow(1 - progress, 3); // easeOutCubic
       const current = Math.round(from + (to - from) * eased);
@@ -52,6 +59,13 @@ const StatCard = ({
   accent,
   refreshing,
   animate = true,
+}: {
+  icon: ComponentType<{ className?: string }>;
+  label: string;
+  value: number;
+  accent?: string;
+  refreshing?: boolean;
+  animate?: boolean;
 }) => (
   <div
     className={`group inner-glow stat-refresh-shimmer relative flex items-center gap-4 rounded-card border border-border-subtle bg-card p-4 transition-all duration-500 hover:-translate-y-0.5 ${refreshing ? "stat-refreshing" : ""}`}
@@ -73,7 +87,19 @@ const StatCard = ({
   </div>
 );
 
-const QuickLink = ({ to, icon: Icon, title, desc, color }) => (
+const QuickLink = ({
+  to,
+  icon: Icon,
+  title,
+  desc,
+  color,
+}: {
+  to: string;
+  icon: ComponentType<{ className?: string }>;
+  title: string;
+  desc: string;
+  color?: string;
+}) => (
   <Link
     to={to}
     className="group focus-ring-custom relative flex items-center gap-3 rounded-card border border-border-subtle bg-card px-4 py-3 transition-all hover:bg-card focus:outline-none"

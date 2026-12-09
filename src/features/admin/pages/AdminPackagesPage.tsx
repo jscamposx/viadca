@@ -69,7 +69,7 @@ const AdminPackagesPage = () => {
           <button
             type="button"
             className="transform rounded-control bg-destructive-bg px-4 py-2 font-medium text-white transition hover:-translate-y-0.5"
-            onClick={() => refetch(true)}
+            onClick={() => refetch()}
           >
             Intentar de nuevo
           </button>
@@ -195,7 +195,9 @@ const AdminPackagesPage = () => {
               <PackageCard
                 key={paquete.id}
                 paquete={paquete}
-                favoritoCargando={!!acciones.favoritoCargando[paquete.id]}
+                favoritoCargando={
+                  !!acciones.favoritoCargando[String(paquete.id)]
+                }
                 onAlternarFavorito={acciones.alternarFavorito}
                 onExportar={exportacion.abrir}
                 onEliminar={acciones.pedirBorrado}

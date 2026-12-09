@@ -37,10 +37,7 @@ const PrivacyPage = () => {
 
   return (
     <>
-      <UnifiedNav
-        transparentOnTop={false}
-        hideNavLinks={true}
-      />
+      <UnifiedNav transparentOnTop={false} hideNavLinks={true} />
       <PageTransition>
         <div className="flex min-h-screen flex-col bg-card font-sans selection:bg-accent/10 selection:text-accent md:bg-window">
           {/* --- HERO SECTION --- */}
@@ -180,7 +177,7 @@ const PrivacyPage = () => {
 
               {/* --- BLOQUE 3: SEGURIDAD (Ya no es negro) --- */}
               {/* Cambiado a un fondo azul muy claro para diferenciarlo sin ser agresivo */}
-              <div className="bg-accent/10 relative overflow-hidden border-b border-accent/25 p-6 md:rounded-card md:border md:border-accent/25 md:p-10">
+              <div className="relative overflow-hidden border-b border-accent/25 bg-accent/10 p-6 md:rounded-card md:border md:border-accent/25 md:p-10">
                 <div className="relative z-10">
                   <div className="mb-8 flex items-center gap-3">
                     <div className="flex h-10 w-10 items-center justify-center rounded-card bg-accent/10 text-xl text-accent">

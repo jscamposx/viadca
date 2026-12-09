@@ -18,6 +18,19 @@ import {
   FiEye,
 } from "react-icons/fi";
 import { useContactAdmin } from "@/features/admin/hooks/useContactAdmin";
+import type { ComponentType } from "react";
+
+/** Los nueve campos del contacto, que son las claves de `EMPTY`. */
+type CampoDeContacto = keyof typeof EMPTY;
+
+type MetaDeCampo = {
+  key: CampoDeContacto;
+  label: string;
+  icon: ComponentType<{ className?: string }>;
+  type: string;
+  placeholder: string;
+  group: "contacto" | "redes";
+};
 
 const EMPTY = {
   telefono: "",
@@ -31,7 +44,7 @@ const EMPTY = {
   youtube: "",
 };
 
-const fieldMeta = [
+const fieldMeta: MetaDeCampo[] = [
   {
     key: "telefono",
     label: "Teléfono",
@@ -117,9 +130,12 @@ const AdminConfigPage = () => {
     updatePartial,
     refetch,
   } = useContactAdmin();
-  const [data, setData] = useState(EMPTY);
-  const [initial, setInitial] = useState(EMPTY);
-  const [message, setMessage] = useState({ text: "", type: "" });
+  const [data, setData] = useState<typeof EMPTY>(EMPTY);
+  const [initial, setInitial] = useState<typeof EMPTY>(EMPTY);
+  const [message, setMessage] = useState<{
+    text: string;
+    type: "" | "error" | "success";
+  }>({ text: "", type: "" });
 
   useEffect(() => {
     if (!contacto) return;
@@ -146,16 +162,16 @@ const AdminConfigPage = () => {
     await refetch();
   };
 
-  const handleChange = (key, value) => {
+  const handleChange = (key: CampoDeContacto, value: string) => {
     setData((prev) => ({ ...prev, [key]: value }));
   };
 
-  const getDiff = (next, prev) => {
-    const diff = {};
-    Object.keys(next).forEach((k) => {
-      const a = (prev[k] ?? "").trim();
-      const b = (next[k] ?? "").trim();
-      if (a !== b) diff[k] = next[k];
+  const getDiff = (next: typeof EMPTY, prev: typeof EMPTY) => {
+    const diff: Partial<typeof EMPTY> = {};
+    (Object.keys(next) as CampoDeContacto[]).forEach((k) => {
+      if ((prev[k] ?? "").trim() !== (next[k] ?? "").trim()) {
+        diff[k] = next[k];
+      }
     });
     return diff;
   };
@@ -198,11 +214,10 @@ const AdminConfigPage = () => {
   };
 
   // Agrupar campos por categoría
-  const groupedFields = fieldMeta.reduce((acc, field) => {
-    if (!acc[field.group]) acc[field.group] = [];
-    acc[field.group].push(field);
-    return acc;
-  }, {});
+  const groupedFields = {
+    contacto: fieldMeta.filter((f) => f.group === "contacto"),
+    redes: fieldMeta.filter((f) => f.group === "redes"),
+  };
 
   return (
     <div className="min-h-screen bg-window p-4 sm:p-6 lg:p-8">
@@ -227,7 +242,7 @@ const AdminConfigPage = () => {
             {/* Botones: mejor responsive en móvil */}
             <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap sm:justify-center sm:gap-3">
               <button
-                onClick={() => fetchData(true)}
+                onClick={() => fetchData()}
                 disabled={loading || saving}
                 className="col-span-1 flex w-full items-center justify-center gap-2 rounded-control bg-divider px-3 py-2.5 text-sm text-fg transition-colors hover:bg-divider disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto sm:px-4 sm:text-base"
               >

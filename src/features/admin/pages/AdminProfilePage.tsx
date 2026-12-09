@@ -18,13 +18,17 @@ import authService from "@/shared/api/authService";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ProfileFormSchema } from "@/features/profile";
+import type { ProfileFormInput } from "@/features/profile";
+import { mensajeDeError } from "@/shared/api/parseResponse";
+
+type MensajeDeEstado = { type: "success" | "error" | "info"; text: string };
 
 const AdminProfilePage = () => {
   const fieldId = useId();
   const { user, updateProfile } = useAuth();
   // El perfil llega del backend con dos nombres posibles para lo mismo.
-  const nombreGuardado = user?.nombre || user?.nombre_completo || "";
-  const correoGuardado = user?.correo || user?.email || "";
+  const nombreGuardado = user?.nombre_completo || "";
+  const correoGuardado = user?.correo || "";
 
   const {
     register: campo,
@@ -37,9 +41,9 @@ const AdminProfilePage = () => {
   });
 
   const [isEditing, setIsEditing] = useState(false);
-  const [message, setMessage] = useState(null);
+  const [message, setMessage] = useState<MensajeDeEstado | null>(null);
   const [pwdLoading, setPwdLoading] = useState(false);
-  const [pwdMsg, setPwdMsg] = useState(null);
+  const [pwdMsg, setPwdMsg] = useState<MensajeDeEstado | null>(null);
 
   // Los valores llegan despues del primer render, cuando responde la API.
   useEffect(() => {
@@ -50,13 +54,13 @@ const AdminProfilePage = () => {
 
   const isInitialLoading = !user;
 
-  const enviar = async ({ nombre, correo }) => {
+  const enviar = async ({ nombre, correo }: ProfileFormInput) => {
     if (isInitialLoading) return;
     setMessage(null);
 
     try {
       // Solo se manda lo que cambio: el PATCH es parcial.
-      const updateData = {};
+      const updateData: Record<string, string> = {};
       if (nombre !== nombreGuardado) updateData.nombre = nombre;
       if (correo !== correoGuardado) updateData.email = correo;
 
@@ -77,7 +81,7 @@ const AdminProfilePage = () => {
     } catch (error) {
       setMessage({
         type: "error",
-        text: error.response?.data?.message || "Error al actualizar.",
+        text: mensajeDeError(error, "Error al actualizar.") ?? "",
       });
     }
   };
@@ -93,7 +97,7 @@ const AdminProfilePage = () => {
     setPwdLoading(true);
     setPwdMsg(null);
     try {
-      await authService.forgotPassword(user.correo || user.email);
+      await authService.forgotPassword(user.correo ?? "");
       setPwdMsg({
         type: "success",
         text: "Correo de restablecimiento enviado. Revisa tu bandeja.",
@@ -101,7 +105,7 @@ const AdminProfilePage = () => {
     } catch (err) {
       setPwdMsg({
         type: "error",
-        text: err.response?.data?.message || "Error al enviar el correo.",
+        text: mensajeDeError(err, "Error al enviar el correo.") ?? "",
       });
     } finally {
       setPwdLoading(false);
@@ -109,7 +113,7 @@ const AdminProfilePage = () => {
   };
 
   // --- Helpers ---
-  const getInitials = (name) => {
+  const getInitials = (name?: string | null) => {
     if (!name) return "U";
     const words = name.trim().split(" ");
     return words.length === 1
@@ -122,7 +126,7 @@ const AdminProfilePage = () => {
   };
 
   // Helper modificado para usar colores sólidos en lugar de gradientes
-  const getRoleStyle = (role) => {
+  const getRoleStyle = (role?: string | null) => {
     switch (role) {
       case "admin":
         return {
@@ -145,7 +149,7 @@ const AdminProfilePage = () => {
     }
   };
 
-  const formatDate = (dateString) => {
+  const formatDate = (dateString?: string | null) => {
     if (!dateString) return "Reciente";
     try {
       return new Date(dateString).toLocaleDateString("es-ES", {
@@ -191,13 +195,11 @@ const AdminProfilePage = () => {
                 <div
                   className={`relative z-10 h-28 w-28 rounded-full ${roleStyle.solidBg} mb-5 flex items-center justify-center border-[5px] border-white text-4xl font-bold text-white`}
                 >
-                  {getInitials(
-                    user?.nombre || user?.nombre_completo || user?.usuario,
-                  )}
+                  {getInitials(user?.nombre_completo || user?.usuario)}
                 </div>
 
                 <h2 className="relative z-10 text-center text-2xl font-bold text-fg">
-                  {user?.nombre || user?.nombre_completo || "Usuario"}
+                  {user?.nombre_completo || "Usuario"}
                 </h2>
                 <p className="relative z-10 mt-1 text-sm font-medium text-muted">
                   @{user?.usuario}
@@ -243,7 +245,12 @@ const AdminProfilePage = () => {
                     Registro
                   </span>
                   <span className="text-sm font-bold text-fg">
-                    {formatDate(user?.creadoEn || user?.createdAt)}
+                    {formatDate(
+                      (user?.creadoEn || user?.createdAt) as
+                        | string
+                        | null
+                        | undefined,
+                    )}
                   </span>
                 </div>
               </div>

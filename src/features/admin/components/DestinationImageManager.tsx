@@ -15,26 +15,20 @@ import { safeCreateGeocoder } from "@/shared/utils/mapsUtils";
 import OptimizedImage from "@/shared/components/ui/OptimizedImage";
 import { mensajeDeError } from "@/shared/api/parseResponse";
 import type { ChangeEvent, DragEvent } from "react";
+import type { ImagenDeFormulario } from "@/features/admin/utils/packageImages";
 
 /**
  * Una imagen del gestor, en cualquiera de sus tres vidas: recien elegida
  * del disco (`file`), subiendose a Cloudinary (`status`), o ya guardada
  * (`cloudinary_url`).
  */
-type ImagenDelGestor = {
-  id: string;
-  url?: string | null;
-  tipo?: string | null;
+type ImagenDelGestor = ImagenDeFormulario & {
+  id?: string | number;
+  /** De donde salio: "pexels", "user_upload", "google_places". */
   source?: string | null;
-  file?: File | null;
-  isUploaded?: boolean;
   status?: "idle" | "uploading" | "success" | "error";
   uploadProgress?: number | null;
   errorReason?: string | null;
-  cloudinary_url?: string | null;
-  cloudinary_public_id?: string | null;
-  nombre?: string | null;
-  orden?: number;
 };
 
 /** Una subida que no entro, para poder reintentarla. */
@@ -135,7 +129,7 @@ const ImageTile = ({
 }: {
   image: ImagenDelGestor;
   index: number;
-  onRemove: (id: string) => void;
+  onRemove: (id?: string | number) => void;
   onDragStart: (e: DragEvent<HTMLDivElement>, indice: number) => void;
   onDragEnd: () => void;
   onDragOver: (e: DragEvent<HTMLDivElement>, indice: number) => void;
@@ -901,7 +895,7 @@ const DestinationImageManager = ({
     handleFiles(event.target.files);
   };
 
-  const handleRemoveImage = (id: string) => {
+  const handleRemoveImage = (id?: string | number) => {
     const newImages = images.filter((img) => img.id !== id);
     // No eliminamos de allAvailableImages para que no reaparezca al agregar más
     // Solo quitamos de la vista actual. Si queremos también removerlo de la lista total:

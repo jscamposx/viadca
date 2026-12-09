@@ -17,6 +17,21 @@ import {
   FiChevronRight,
 } from "react-icons/fi";
 import { usePackage } from "@/features/package";
+import type { FormEvent, ReactNode } from "react";
+import type { HotelDePaquete } from "@/features/package";
+import type { ErrorDeValidacion } from "@/features/admin/hooks/usePackageSubmit";
+
+/** Las nueve secciones del formulario, en el orden en que se recorren. */
+type IdDeSeccion =
+  | "basicos"
+  | "precios"
+  | "ubicaciones"
+  | "imagenes"
+  | "hotel"
+  | "mayoristas"
+  | "itinerario"
+  | "usuarios"
+  | "configuracion";
 import { usePackageForm } from "@/features/admin/hooks/usePackageForm";
 import BasicInfoForm from "@/features/admin/components/BasicInfoForm";
 import PricingForm from "@/features/admin/components/PricingForm";
@@ -38,10 +53,10 @@ const NuevoPaquete = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [activeSection, setActiveSection] = useState("basicos");
+  const [activeSection, setActiveSection] = useState<IdDeSeccion>("basicos");
   // La lista que se enseña arriba. Los campos se marcan solos: cada
   // subformulario lee su error de React Hook Form.
-  const [validationErrors, setValidationErrors] = useState([]);
+  const [validationErrors, setValidationErrors] = useState<string[]>([]);
 
   const { paquete, loading, error } = usePackage(id, true);
 
@@ -65,7 +80,7 @@ const NuevoPaquete = () => {
     currentPatchPayload,
   } = usePackageForm(paquete);
 
-  const handleHotelSelectedWrapper = async (hotel) => {
+  const handleHotelSelectedWrapper = async (hotel: HotelDePaquete | null) => {
     try {
       await handleHotelSelected(hotel);
     } catch (error) {
@@ -74,7 +89,7 @@ const NuevoPaquete = () => {
     }
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
     setValidationErrors([]);
@@ -108,9 +123,13 @@ const NuevoPaquete = () => {
     } catch (err) {
       console.error("Error inesperado en el envío del paquete:", err);
       // Mostrar banner compacto de validación si aplica
-      if (err?.isValidationError && Array.isArray(err.validationErrors)) {
+      const validacion = err as ErrorDeValidacion | null;
+      if (
+        validacion?.isValidationError &&
+        Array.isArray(validacion.validationErrors)
+      ) {
         setActiveSection("basicos");
-        setValidationErrors(err.validationErrors);
+        setValidationErrors(validacion.validationErrors);
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
     } finally {
@@ -118,7 +137,7 @@ const NuevoPaquete = () => {
     }
   };
 
-  const sectionIcons = {
+  const sectionIcons: Record<IdDeSeccion, ReactNode> = {
     basicos: <FiInfo className="h-5 w-5" />,
     precios: <FiDollarSign className="h-5 w-5" />,
     ubicaciones: <FiMapPin className="h-5 w-5" />,
@@ -130,60 +149,51 @@ const NuevoPaquete = () => {
     configuracion: <FiSettings className="h-5 w-5" />,
   };
 
-  const sections = [
+  const sections: { id: IdDeSeccion; label: string; description: string }[] = [
     {
       id: "basicos",
       label: "Básicos",
       description: "Título y fechas",
-      color: "blue",
     },
     {
       id: "precios",
       label: "Precios",
       description: "Costos y descuentos",
-      color: "emerald",
     },
     {
       id: "ubicaciones",
       label: "Ubicaciones",
       description: "Origen y destinos",
-      color: "purple",
     },
     {
       id: "imagenes",
       label: "Imágenes",
       description: "Fotos del destino",
-      color: "orange",
     },
     {
       id: "hotel",
       label: "Hotel",
       description: "Hospedaje incluido",
-      color: "teal",
     },
     {
       id: "mayoristas",
       label: "Mayoristas",
       description: "Socios distribuidores",
-      color: "indigo",
     },
     {
       id: "itinerario",
       label: "Itinerario",
       description: "Plan de viaje",
-      color: "rose",
     },
     {
       id: "usuarios",
       label: "Usuarios",
       description: "Visibilidad y acceso",
-      color: "purple",
     },
     {
       id: "configuracion",
       label: "Notas",
       description: "Información adicional",
-      color: "gray",
     },
   ];
 
@@ -191,12 +201,13 @@ const NuevoPaquete = () => {
     return sections.findIndex((s) => s.id === activeSection);
   };
 
-  const navigateToSection = (direction) => {
+  const navigateToSection = (direction: "next" | "prev") => {
     const currentIndex = getCurrentSectionIndex();
     const newIndex = direction === "next" ? currentIndex + 1 : currentIndex - 1;
 
-    if (newIndex >= 0 && newIndex < sections.length) {
-      setActiveSection(sections[newIndex].id);
+    const siguiente = sections[newIndex];
+    if (siguiente) {
+      setActiveSection(siguiente.id);
     }
   };
 
@@ -248,14 +259,14 @@ const NuevoPaquete = () => {
                       currentPatchPayload?.moneda ||
                       currentPatchPayload?.currency ||
                       "MXN";
-                    const isMeaningfulPrice = (value) => {
+                    const isMeaningfulPrice = (value: unknown) => {
                       if (value === null || value === undefined || value === "")
                         return false;
                       if (typeof value === "number" && isNaN(value))
                         return false;
                       return true;
                     };
-                    const isSkippable = (field, value) => {
+                    const isSkippable = (field: string, value: unknown) => {
                       // Campos de precio / monetarios vacíos
                       if (
                         (field.includes("precio") ||

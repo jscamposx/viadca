@@ -23,7 +23,7 @@ export type LugarNormalizado = {
 };
 
 /** Lo que devuelve el buscador: Google Places o la forma de OSM. */
-type LugarCrudo = {
+export type LugarCrudo = {
   geometry?: {
     location?: {
       lat?: number | (() => number);

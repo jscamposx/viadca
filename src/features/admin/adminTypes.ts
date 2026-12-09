@@ -81,10 +81,28 @@ export type EstadisticasDePaquetes = PaquetesStats & {
  * `usePapelera` los junta en una lista y les pone `type` y `name` para
  * que una sola tarjeta sirva para los tres.
  */
+/**
+ * El dialogo de confirmacion de `/admin/usuarios`.
+ *
+ * Es el mismo objeto para las tres acciones: borrar, cambiar el rol y
+ * ascender a administrador, que pide una confirmacion mas fuerte.
+ * `user` es nulo mientras esta cerrado.
+ */
+export type DialogoDeUsuario = {
+  isOpen: boolean;
+  type: "" | "delete" | "role-change" | "role-admin";
+  user: UsuarioDeAdmin | null;
+  newRole?: string | null;
+};
+
 export type ElementoDePapelera = {
   id?: string | number;
   type: "paquete" | "mayorista" | "usuario";
+  /** El nombre a enseñar: `titulo`, `nombre` o `usuario`, segun el tipo. */
   name?: string | null;
+  titulo?: string | null;
+  nombre?: string | null;
+  usuario?: string | null;
   eliminadoEn?: string | null;
   eliminado_en?: string | null;
   // Lo que solo trae un paquete.

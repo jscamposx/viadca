@@ -42,8 +42,8 @@ const PAQUETE = {
 vi.mock("@/shared/api", () => ({
   default: {
     packages: {
-      updatePaquete: (...args) => actualizarPaquete(...args),
-      createPaquete: (...args) => crearPaquete(...args),
+      updatePaquete: (...args: unknown[]) => actualizarPaquete(...args),
+      createPaquete: (...args: unknown[]) => crearPaquete(...args),
     },
   },
 }));
@@ -101,7 +101,7 @@ const titulo = () =>
 
 // Cada sección sale dos veces: la lista lateral y la de móvil. Las dos
 // hacen lo mismo, así que vale la primera.
-const seccion = (nombre) =>
+const seccion = (nombre: string) =>
   screen.getAllByRole("button", { name: new RegExp(nombre) })[0];
 
 beforeEach(() => {
@@ -133,7 +133,7 @@ describe("NewPackagePage", () => {
     fireEvent.change(titulo(), { target: { value: "Cancún en oferta" } });
     // El botón de guardar solo sale en la última sección, así que se
     // envía el formulario, que es lo que ese botón hace.
-    fireEvent.submit(titulo().closest("form"));
+    fireEvent.submit(titulo().closest("form")!);
 
     await vi.waitFor(() => expect(actualizarPaquete).toHaveBeenCalledTimes(1));
     const [id, payload] = actualizarPaquete.mock.calls[0];

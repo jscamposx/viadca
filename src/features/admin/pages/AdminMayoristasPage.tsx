@@ -30,12 +30,13 @@ import {
   clearOperation,
 } from "@/features/admin/utils/operationBus";
 import { ROUTES } from "@/app/routes";
+import { mensajeDeError } from "@/shared/api/parseResponse";
 import { useUrlParam } from "@/shared/hooks/useUrlState";
 
 const AdminMayoristasPage = () => {
   const fieldId = useId();
   const location = useLocation();
-  const processedLocationKey = useRef(null);
+  const processedLocationKey = useRef<string | null>(null);
   const { notify } = useNotifications();
   const {
     mayoristas,
@@ -57,22 +58,25 @@ const AdminMayoristasPage = () => {
   // Búsqueda en la URL (regla 2.2).
   const [searchTerm, setSearchTerm] = useUrlParam("q", "");
   const deferredSearchTerm = useDeferredValue(searchTerm);
-  const [sortConfig, setSortConfig] = useState({
+  const [sortConfig, setSortConfig] = useState<{
+    key: "nombre" | "clave" | "tipo_producto";
+    direction: "asc" | "desc";
+  }>({
     key: "nombre",
     direction: "asc",
   });
   // Estados añadidos tras refactor de header que se habían perdido
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [isSortMenuOpen, setIsSortMenuOpen] = useState(false);
-  const [confirmDialog, setConfirmDialog] = useState({
+  const [confirmDialog, setConfirmDialog] = useState<{
+    isOpen: boolean;
+    mayoristaId: string | number | null;
+    mayoristaName: string;
+  }>({
     isOpen: false,
     mayoristaId: null,
     mayoristaName: "",
   });
-  // Stats (placeholder). Si existe endpoint futuro se puede poblar aquí.
-  const [stats, setStats] = useState(null);
-  const [statsLoading, setStatsLoading] = useState(false);
-
   // Carga inicial: mientras el hook indica loading y aún no hay datos cargados
   const isInitialLoading =
     loading && (!Array.isArray(mayoristas) || mayoristas.length === 0);
@@ -121,11 +125,11 @@ const AdminMayoristasPage = () => {
           },
         );
 
-      const doneError = (err) =>
+      const doneError = (err: unknown) =>
         notify.updateLoadingNotification(
           loadingId,
           "error",
-          `Error: ${err?.response?.data?.message || err?.message || "Ocurrió un error"}`,
+          `Error: ${mensajeDeError(err, "Ocurrió un error")}`,
           {
             title:
               operationType === "update"
@@ -139,7 +143,7 @@ const AdminMayoristasPage = () => {
       if (promise && typeof promise.then === "function") {
         promise
           .then(async () => {
-            await refetch(true);
+            await refetch();
             doneSuccess();
           })
           .catch((err) => {
@@ -155,7 +159,7 @@ const AdminMayoristasPage = () => {
         const INTERVAL = 1500;
         const poll = async () => {
           try {
-            await refetch(true);
+            await refetch();
             doneSuccess();
           } catch (err) {
             if (Date.now() - start < MAX_WAIT) {
@@ -179,24 +183,30 @@ const AdminMayoristasPage = () => {
     setSearch(deferredSearchTerm);
   }, [deferredSearchTerm, setSearch]);
 
-  const handleDelete = useCallback((mayoristaId, mayoristaName) => {
-    setConfirmDialog({
-      isOpen: true,
-      mayoristaId: mayoristaId,
-      mayoristaName: mayoristaName,
-    });
-  }, []);
+  const handleDelete = useCallback(
+    (mayoristaId: string | number, mayoristaName: string) => {
+      setConfirmDialog({
+        isOpen: true,
+        mayoristaId,
+        mayoristaName,
+      });
+    },
+    [],
+  );
 
   const confirmDelete = async () => {
     try {
-      await notify.operation(() => deleteMayorista(confirmDialog.mayoristaId), {
-        loadingMessage: `Moviendo "${confirmDialog.mayoristaName}" a la papelera...`,
-        successMessage: `"${confirmDialog.mayoristaName}" movido a la papelera. Puedes restaurarlo desde la sección de papelera.`,
-        errorMessage: "Error al mover el mayorista a la papelera",
-        loadingTitle: "Eliminando mayorista",
-        successTitle: "Mayorista eliminado",
-        errorTitle: "Error al eliminar",
-      });
+      await notify.operation(
+        () => deleteMayorista(confirmDialog.mayoristaId!),
+        {
+          loadingMessage: `Moviendo "${confirmDialog.mayoristaName}" a la papelera...`,
+          successMessage: `"${confirmDialog.mayoristaName}" movido a la papelera. Puedes restaurarlo desde la sección de papelera.`,
+          errorMessage: "Error al mover el mayorista a la papelera",
+          loadingTitle: "Eliminando mayorista",
+          successTitle: "Mayorista eliminado",
+          errorTitle: "Error al eliminar",
+        },
+      );
     } catch (error) {
       console.error("Error al eliminar mayorista:", error);
       // El error ya se maneja en notify.operation
@@ -213,8 +223,8 @@ const AdminMayoristasPage = () => {
     });
   };
 
-  const handleSort = (key) => {
-    let direction = "asc";
+  const handleSort = (key: "nombre" | "clave" | "tipo_producto") => {
+    let direction: "asc" | "desc" = "asc";
     if (sortConfig.key === key && sortConfig.direction === "asc") {
       direction = "desc";
     }
@@ -233,7 +243,7 @@ const AdminMayoristasPage = () => {
   const handleRefresh = async () => {
     try {
       setIsRefreshing(true);
-      await refetch(true);
+      await refetch();
       // Notificaciones removidas para el botón de actualizar
     } catch (e) {
       // Silenciar notificaciones en errores de actualización; solo registrar en consola
@@ -267,21 +277,11 @@ const AdminMayoristasPage = () => {
 
     if (sortConfig.key) {
       filtered.sort((a, b) => {
-        let aValue = a[sortConfig.key];
-        let bValue = b[sortConfig.key];
-
-        if (typeof aValue === "string") {
-          aValue = aValue.toLowerCase();
-          bValue = bValue.toLowerCase();
-        }
-
-        if (aValue < bValue) {
-          return sortConfig.direction === "asc" ? -1 : 1;
-        }
-        if (aValue > bValue) {
-          return sortConfig.direction === "asc" ? 1 : -1;
-        }
-        return 0;
+        const texto = (valor?: string | null) => (valor ?? "").toLowerCase();
+        const orden = texto(a[sortConfig.key]).localeCompare(
+          texto(b[sortConfig.key]),
+        );
+        return sortConfig.direction === "asc" ? orden : -orden;
       });
     }
 
@@ -450,15 +450,7 @@ const AdminMayoristasPage = () => {
                     <span className="text-xs font-medium">Mayoristas</span>
                   </div>
                   <div className="mt-1 text-2xl leading-none font-extrabold">
-                    {statsLoading ? (
-                      <div className="h-7 w-8 animate-pulse rounded-control bg-white/30" />
-                    ) : (
-                      (stats?.total ??
-                      stats?.mayoristas ??
-                      totalItems ??
-                      mayoristas?.length ??
-                      0)
-                    )}
+                    {totalItems ?? mayoristas?.length ?? 0}
                   </div>
                 </div>
 
@@ -473,11 +465,7 @@ const AdminMayoristasPage = () => {
                     </span>
                   </div>
                   <div className="mt-1 text-2xl leading-none font-extrabold">
-                    {statsLoading ? (
-                      <div className="h-7 w-8 animate-pulse rounded-control bg-white/30" />
-                    ) : (
-                      (stats?.tipos ?? 0)
-                    )}
+                    {tiposUnicos.length}
                   </div>
                 </div>
               </div>
@@ -518,28 +506,14 @@ const AdminMayoristasPage = () => {
                   <div className="flex items-center gap-2 rounded-card bg-accent-bg px-4 py-2.5 text-sm font-medium text-white">
                     <div className="h-2 w-2 rounded-full bg-card"></div>
                     <span className="font-bold">
-                      {statsLoading ? (
-                        <span className="inline-block h-4 w-6 animate-pulse rounded-control bg-white/40" />
-                      ) : (
-                        (stats?.total ??
-                        stats?.mayoristas ??
-                        totalItems ??
-                        mayoristas?.length ??
-                        0)
-                      )}
+                      {totalItems ?? mayoristas?.length ?? 0}
                     </span>
                     <span>mayoristas</span>
                   </div>
 
                   <div className="flex items-center gap-2 rounded-card bg-success-bg px-4 py-2.5 text-sm font-medium text-white">
                     <FiTag className="h-4 w-4" />
-                    <span className="font-bold">
-                      {statsLoading ? (
-                        <span className="inline-block h-4 w-6 animate-pulse rounded-control bg-white/40" />
-                      ) : (
-                        (stats?.tipos ?? 0)
-                      )}
-                    </span>
+                    <span className="font-bold">{tiposUnicos.length}</span>
                     <span>tipos</span>
                   </div>
                 </div>
@@ -636,7 +610,7 @@ const AdminMayoristasPage = () => {
                   >
                     <option value="">Todos los tipos</option>
                     {tiposUnicos.map((tipo) => (
-                      <option key={tipo} value={tipo}>
+                      <option key={tipo} value={tipo ?? ""}>
                         {tipo}
                       </option>
                     ))}
