@@ -1,10 +1,11 @@
+import type { ReactNode } from "react";
 import { describe, expect, it } from "vitest";
 import { act, renderHook } from "@testing-library/react";
 import { MemoryRouter, useLocation } from "react-router-dom";
 import { useUrlFilterObject, useUrlFilters, useUrlParam } from "./useUrlState";
 
 const envolver = (inicial = "/") =>
-  function Wrapper({ children }) {
+  function Wrapper({ children }: { children?: ReactNode }) {
     return <MemoryRouter initialEntries={[inicial]}>{children}</MemoryRouter>;
   };
 
@@ -136,7 +137,11 @@ describe("useUrlFilters", () => {
 });
 
 describe("useUrlFilterObject", () => {
-  const ESQUEMA = { tipos: "lista", continentes: "lista", minPrecio: "numero" };
+  const ESQUEMA = {
+    tipos: "lista",
+    continentes: "lista",
+    minPrecio: "numero",
+  } as const;
 
   it("lee listas separadas por comas y numeros", () => {
     const { result } = renderHook(() => useUrlFilterObject(ESQUEMA), {

@@ -1,29 +1,33 @@
-import React, { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
+import type { ReactNode } from "react";
 
 /**
  * ExpandableContent
  * - Limita la altura del contenido y muestra un botón "Ver más/Ver menos" para expandir/contraer.
  * - Útil para mantener tarjetas con alturas consistentes.
  *
- * Props:
- * - children: contenido a renderizar
- * - collapsedHeight: número en px (por defecto 192)
- * - className: clases adicionales para el contenedor
- * - buttonPosition: "right" | "center" (por defecto "right")
- * - labels: { more: string, less: string }
  */
+export type ExpandableContentProps = {
+  children?: ReactNode;
+  /** Altura máxima en px mientras está contraído. */
+  collapsedHeight?: number;
+  className?: string;
+  buttonPosition?: "right" | "center";
+  labels?: { more: string; less: string };
+};
+
 export default function ExpandableContent({
   children,
   collapsedHeight = 192,
   className = "",
   buttonPosition = "right",
   labels = { more: "Ver más", less: "Ver menos" },
-}) {
+}: ExpandableContentProps) {
   const [expanded, setExpanded] = useState(false);
   const [canExpand, setCanExpand] = useState(false);
   const internalId = useId();
   const contentId = `expandable-${internalId}`;
-  const contentRef = useRef(null);
+  const contentRef = useRef<HTMLDivElement>(null);
 
   const btnAlign =
     buttonPosition === "center" ? "justify-center" : "justify-end";
@@ -44,11 +48,7 @@ export default function ExpandableContent({
     ro.observe(el);
     // Chequeo inicial
     check();
-    return () => {
-      try {
-        ro.disconnect();
-      } catch {}
-    };
+    return () => ro.disconnect();
   }, [collapsedHeight, expanded, children]);
 
   return (

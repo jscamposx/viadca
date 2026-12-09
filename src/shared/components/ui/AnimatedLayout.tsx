@@ -1,7 +1,8 @@
+import type { ReactNode } from "react";
 import { useLocation } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
 
-const AnimatedLayout = ({ children }) => {
+const AnimatedLayout = ({ children }: { children?: ReactNode }) => {
   const location = useLocation();
 
   return (

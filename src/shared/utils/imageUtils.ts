@@ -10,7 +10,6 @@ export interface ImageTransformOptions {
   format?: string;
   crop?: string;
   version?: string | null;
-  originalExtension?: string | null;
   [key: string]: unknown;
 }
 
@@ -68,14 +67,11 @@ export const getImageUrl = (
     try {
       const versionMatch = url.match(/\/image\/upload\/[^]*?(v\d+)\//);
       const version = versionMatch ? versionMatch[1] : null;
-      const extMatch = url.match(/\.([a-zA-Z0-9]{3,4})(?:$|[?#])/);
-      const originalExtension = extMatch ? `.${extMatch[1]}` : null;
       const publicId = cloudinaryService.extractPublicId(url);
       if (publicId) {
         return cloudinaryService.getOptimizedImageUrl(publicId, {
           ...options,
           version,
-          originalExtension,
         });
       }
       return url;
@@ -135,8 +131,7 @@ export const processImageUrls = (
       return getImageUrl(img, options);
     }
 
-    const url =
-      img && typeof img === "object" ? img.url || img.contenido : img;
+    const url = img && typeof img === "object" ? img.url || img.contenido : img;
     return getImageUrl(url, options);
   });
 };
@@ -165,12 +160,9 @@ export const getResponsiveImageUrls = (
     const publicId = cloudinaryService.extractPublicId(urlOrImage);
     if (publicId) {
       let version: string | null = null;
-      let originalExtension: string | null = null;
       try {
         const versionMatch = urlOrImage.match(/\/image\/upload\/[^]*?(v\d+)\//);
         version = versionMatch ? versionMatch[1] : null;
-        const extMatch = urlOrImage.match(/\.([a-zA-Z0-9]{3,4})(?:$|[?#])/);
-        originalExtension = extMatch ? `.${extMatch[1]}` : null;
       } catch {
         // usar valores nulos por defecto
       }
@@ -181,34 +173,29 @@ export const getResponsiveImageUrls = (
           crop: "thumb",
           quality: 80,
           version,
-          originalExtension,
         }),
         small: cloudinaryService.getOptimizedImageUrl(publicId, {
           width: 400,
           height: 300,
           quality: 85,
           version,
-          originalExtension,
         }),
         medium: cloudinaryService.getOptimizedImageUrl(publicId, {
           width: 800,
           height: 600,
           quality: 90,
           version,
-          originalExtension,
         }),
         large: cloudinaryService.getOptimizedImageUrl(publicId, {
           width: 1200,
           height: 900,
           quality: 90,
           version,
-          originalExtension,
         }),
         original: cloudinaryService.getOptimizedImageUrl(publicId, {
           quality: "auto",
           format: "auto",
           version,
-          originalExtension,
         }),
       };
     }
@@ -249,7 +236,8 @@ export const normalizeImageUrl = (
 export const isNewImage = (image?: ImageLikeObject | null): boolean => {
   if (!image) return false;
 
-  const idStr = image.id !== undefined && image.id !== null ? String(image.id) : "";
+  const idStr =
+    image.id !== undefined && image.id !== null ? String(image.id) : "";
   if (!idStr || idStr.includes("temp-") || idStr.includes("new-")) {
     return true;
   }
@@ -277,7 +265,8 @@ export const isNewImage = (image?: ImageLikeObject | null): boolean => {
 export const isExistingImage = (image?: ImageLikeObject | null): boolean => {
   if (!image) return false;
 
-  const idStr = image.id !== undefined && image.id !== null ? String(image.id) : "";
+  const idStr =
+    image.id !== undefined && image.id !== null ? String(image.id) : "";
 
   const hasValidId =
     Boolean(idStr) &&

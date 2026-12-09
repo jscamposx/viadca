@@ -7,9 +7,9 @@ export const useContactActions = () => {
 
   // Estado del toast y helpers
   const [toast, setToast] = useState({ visible: false, message: "" });
-  const toastTimerRef = useRef(null);
+  const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const showToast = useCallback((message) => {
+  const showToast = useCallback((message: string) => {
     setToast({ visible: true, message });
     if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
     toastTimerRef.current = setTimeout(() => {
@@ -18,13 +18,13 @@ export const useContactActions = () => {
   }, []);
 
   const isMobileDevice = useCallback(() => {
-    const ua = navigator.userAgent || navigator.vendor || window.opera;
+    const ua = navigator.userAgent || navigator.vendor || "";
     return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
       ua,
     );
   }, []);
 
-  const copyPhoneToClipboard = useCallback(async (toCopy) => {
+  const copyPhoneToClipboard = useCallback(async (toCopy: string) => {
     if (!toCopy) return false;
     try {
       if (navigator.clipboard?.writeText) {
@@ -45,7 +45,7 @@ export const useContactActions = () => {
   }, []);
 
   const openWhatsApp = useCallback(
-    (customMessage) => {
+    (customMessage?: unknown) => {
       try {
         const raw = contactInfo?.whatsapp || "";
         const phone = raw.replace(/[^\d]/g, ""); // Solo dígitos
@@ -73,7 +73,7 @@ export const useContactActions = () => {
   }, [contactInfo]);
 
   const onPhoneClick = useCallback(
-    async (e) => {
+    async (e?: { preventDefault?: () => void }) => {
       const raw = contactInfo?.telefono || "";
       const phoneTel = raw.replace(/[^0-9+]/g, "");
       const mobile = isMobileDevice();

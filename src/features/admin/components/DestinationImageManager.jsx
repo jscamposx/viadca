@@ -14,7 +14,6 @@ import {
 import api from "@/shared/api";
 import { cloudinaryService } from "@/shared/services/cloudinaryService";
 import { safeCreateGeocoder } from "@/shared/utils/mapsUtils";
-import CloudinaryImageUploader from "@/shared/components/ui/CloudinaryImageUploader";
 import OptimizedImage from "@/shared/components/ui/OptimizedImage";
 
 // Helper para extraer componentes de dirección de Google y construir jerarquía

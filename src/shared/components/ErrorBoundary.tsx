@@ -1,22 +1,28 @@
 import React from "react";
+import type { ErrorInfo, ReactNode } from "react";
+
+type ErrorBoundaryProps = { children?: ReactNode };
+type ErrorBoundaryState = { hasError: boolean; error: unknown };
 
 /**
  * ErrorBoundary: captura errores de render, ciclo de vida y descendientes.
  * Uso: envolver la parte alta de la app (Routes) para mostrar un fallback limpio.
  */
-class ErrorBoundary extends React.Component {
-  constructor(props) {
+class ErrorBoundary extends React.Component<
+  ErrorBoundaryProps,
+  ErrorBoundaryState
+> {
+  constructor(props: ErrorBoundaryProps) {
     super(props);
     this.state = { hasError: false, error: null };
   }
 
-  static getDerivedStateFromError(error) {
+  static getDerivedStateFromError(error: unknown): ErrorBoundaryState {
     return { hasError: true, error };
   }
 
-  componentDidCatch(error, info) {
-    if (process.env.NODE_ENV !== "production") {
-      // eslint-disable-next-line no-console
+  componentDidCatch(error: unknown, info: ErrorInfo) {
+    if (import.meta.env.DEV) {
       console.error("[ErrorBoundary]", error, info);
     }
   }
@@ -52,9 +58,9 @@ class ErrorBoundary extends React.Component {
                 Recargar
               </button>
             </div>
-            {process.env.NODE_ENV !== "production" && this.state.error && (
+            {import.meta.env.DEV && Boolean(this.state.error) && (
               <pre className="mt-6 max-h-40 overflow-auto rounded-control border border-border-subtle bg-window p-3 text-left text-xs whitespace-pre-wrap text-destructive">
-                {this.state.error?.toString()}
+                {String(this.state.error)}
               </pre>
             )}
           </div>

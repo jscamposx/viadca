@@ -1,5 +1,14 @@
 import { motion } from "framer-motion";
+import type { ComponentType, ReactNode } from "react";
+import type { HTMLMotionProps } from "framer-motion";
 import { cn } from "@/shared/utils/cn";
+
+export type AnimatedInputProps = HTMLMotionProps<"input"> & {
+  label?: ReactNode;
+  error?: ReactNode;
+  icon?: ComponentType<{ className?: string }>;
+  delay?: number;
+};
 
 const AnimatedInput = ({
   label,
@@ -8,7 +17,7 @@ const AnimatedInput = ({
   className = "",
   delay = 0,
   ...props
-}) => {
+}: AnimatedInputProps) => {
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}

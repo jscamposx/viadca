@@ -1,5 +1,12 @@
-import React from "react";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
+
+export type PaginationProps = {
+  currentPage: number;
+  totalPages: number;
+  totalItems?: number;
+  itemsPerPage: number;
+  onPageChange: (pagina: number) => void;
+};
 
 const Pagination = ({
   currentPage,
@@ -7,11 +14,11 @@ const Pagination = ({
   totalItems,
   itemsPerPage,
   onPageChange,
-}) => {
+}: PaginationProps) => {
   if (totalPages <= 1) return null;
 
   const getVisiblePages = () => {
-    const visiblePages = [];
+    const visiblePages: number[] = [];
     const maxVisible = 5;
     if (totalPages <= maxVisible) {
       for (let i = 1; i <= totalPages; i++) visiblePages.push(i);

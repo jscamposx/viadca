@@ -16,6 +16,7 @@ import {
   UsuariosStatsSchema,
 } from "@/shared/api/schemas/usuario";
 import { queryKeys } from "@/shared/api/queryKeys";
+import type { IdEntidad } from "@/shared/api/queryKeys";
 
 /**
  * Usuarios del panel: listado paginado, estadísticas y mutaciones.
@@ -73,16 +74,17 @@ export const useUsers = (initialPage = 1, initialLimit = 10) => {
   }, [queryClient]);
 
   const cambiarRol = useMutation({
-    mutationFn: ({ id, role }) => authService.updateUserRole(id, role),
+    mutationFn: ({ id, role }: { id: IdEntidad; role: string }) =>
+      authService.updateUserRole(id, role),
     onSuccess: invalidar,
   });
 
   const borrar = useMutation({
-    mutationFn: (id) => authService.softDeleteUser(id),
+    mutationFn: (id: IdEntidad) => authService.softDeleteUser(id),
     onSuccess: invalidar,
   });
 
-  const setSearch = useCallback((q) => {
+  const setSearch = useCallback((q?: string | null) => {
     const siguiente = q || "";
     setSearchState((prev) => {
       if (prev === siguiente) return prev;
@@ -91,10 +93,10 @@ export const useUsers = (initialPage = 1, initialLimit = 10) => {
     });
   }, []);
 
-  const goToPage = useCallback((n) => setPage(Math.max(1, n)), []);
+  const goToPage = useCallback((n: number) => setPage(Math.max(1, n)), []);
   const nextPage = useCallback(() => setPage((p) => p + 1), []);
   const prevPage = useCallback(() => setPage((p) => Math.max(1, p - 1)), []);
-  const setItemsPerPage = useCallback((n) => {
+  const setItemsPerPage = useCallback((n: number) => {
     setLimit(n);
     setPage(1);
   }, []);
@@ -113,9 +115,10 @@ export const useUsers = (initialPage = 1, initialLimit = 10) => {
     totalItems: listadoData?.totalItems ?? 0,
     fetchUsers,
     fetchStats,
-    getUserById: (id) => authService.getUserById(id),
-    updateUserRole: (id, role) => cambiarRol.mutateAsync({ id, role }),
-    deleteUser: (id) => borrar.mutateAsync(id),
+    getUserById: (id: IdEntidad) => authService.getUserById(id),
+    updateUserRole: (id: IdEntidad, role: string) =>
+      cambiarRol.mutateAsync({ id, role }),
+    deleteUser: (id: IdEntidad) => borrar.mutateAsync(id),
     refresh: invalidar,
     goToPage,
     nextPage,

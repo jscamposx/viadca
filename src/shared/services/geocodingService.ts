@@ -1,10 +1,37 @@
 const NOMINATIM_BASE = "https://nominatim.openstreetmap.org";
-const SEARCH_CACHE = new Map();
-const REVERSE_CACHE = new Map();
+
+/** Un lugar de Nominatim, ya normalizado para esta app. */
+export type LugarEncontrado = {
+  lat: number;
+  lng: number;
+  displayName: string;
+  country: string;
+  state: string;
+  city: string;
+  municipality: string;
+  placeId?: number | string;
+};
+
+/** Lo que devuelve la geocodificación inversa: un lugar sin `placeId`. */
+export type LugarInverso = Omit<LugarEncontrado, "placeId">;
+
+/** Un resultado crudo de Nominatim, antes de normalizarlo. */
+type ItemNominatim = {
+  lat?: string;
+  lon?: string;
+  display_name?: string;
+  place_id?: number | string;
+  address?: Record<string, string | undefined>;
+};
+
+type EnCache<T> = { data: T; timestamp: number };
+
+const SEARCH_CACHE = new Map<string, EnCache<LugarEncontrado[]>>();
+const REVERSE_CACHE = new Map<string, EnCache<LugarInverso>>();
 const CACHE_TTL = 300000;
 
-const transliterate = (text) => {
-  const cyrillicToLatin = {
+const transliterate = (text: string) => {
+  const cyrillicToLatin: Record<string, string> = {
     А: "A",
     Б: "B",
     В: "V",
@@ -76,7 +103,7 @@ const transliterate = (text) => {
   return text.replace(/[А-Яа-яЁё]/g, (char) => cyrillicToLatin[char] || char);
 };
 
-const cleanCache = (cache) => {
+const cleanCache = (cache: Map<string, { timestamp: number }>) => {
   const now = Date.now();
   for (const [key, value] of cache.entries()) {
     if (now - value.timestamp > CACHE_TTL) {
@@ -85,7 +112,10 @@ const cleanCache = (cache) => {
   }
 };
 
-export const searchLocations = async (query, countrycode = null) => {
+export const searchLocations = async (
+  query: string,
+  countrycode: string | null = null,
+): Promise<LugarEncontrado[]> => {
   if (!query || query.trim().length < 2) return [];
 
   const cacheKey = `search:${query}:${countrycode || "all"}`;
@@ -118,13 +148,13 @@ export const searchLocations = async (query, countrycode = null) => {
     if (!response.ok) throw new Error("Search failed");
 
     const data = await response.json();
-    const results = data.map((item) => {
+    const results: LugarEncontrado[] = data.map((item: ItemNominatim) => {
       const addr = item.address || {};
       const displayName = transliterate(item.display_name || "");
 
       return {
-        lat: parseFloat(item.lat),
-        lng: parseFloat(item.lon),
+        lat: parseFloat(item.lat ?? ""),
+        lng: parseFloat(item.lon ?? ""),
         displayName,
         country: addr.country || "",
         state: addr.state || addr.region || "",
@@ -142,7 +172,11 @@ export const searchLocations = async (query, countrycode = null) => {
   }
 };
 
-export const reverseGeocode = async (lat, lng, returnObject = false) => {
+export const reverseGeocode = async (
+  lat: number,
+  lng: number,
+  returnObject = false,
+) => {
   if (!lat || !lng) return returnObject ? null : "";
 
   const cacheKey = `reverse:${lat.toFixed(6)},${lng.toFixed(6)}`;
@@ -174,7 +208,7 @@ export const reverseGeocode = async (lat, lng, returnObject = false) => {
     const addr = data.address || {};
     const displayName = transliterate(data.display_name || "");
 
-    const result = {
+    const result: LugarInverso = {
       lat,
       lng,
       displayName,

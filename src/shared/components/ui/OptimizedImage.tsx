@@ -1,14 +1,7 @@
-import React, {
-  useState,
-  useCallback,
-  useMemo,
-  useRef,
-  useEffect,
-} from "react";
-import {
-  getImageUrl,
-  getResponsiveImageUrls,
-} from "@/shared/utils/imageUtils";
+import { useState, useCallback, useMemo, useRef, useEffect } from "react";
+import type { ComponentPropsWithoutRef, SyntheticEvent } from "react";
+import { getImageUrl, getResponsiveImageUrls } from "@/shared/utils/imageUtils";
+import type { ImageSource } from "@/shared/utils/imageUtils";
 import { cloudinaryService } from "@/shared/services/cloudinaryService";
 import { cn } from "@/shared/utils/cn";
 
@@ -16,6 +9,31 @@ import { cn } from "@/shared/utils/cn";
  * Componente optimizado para mostrar imágenes con soporte completo para Cloudinary
  * Incluye lazy loading, imágenes responsivas, placeholder y manejo de errores
  */
+export type OptimizedImageProps = Omit<
+  ComponentPropsWithoutRef<"img">,
+  "src" | "alt" | "width" | "height" | "sizes" | "onLoad" | "onError"
+> & {
+  /** Una URL, un public_id de Cloudinary o el registro de imagen del dominio. */
+  src?: ImageSource;
+  alt: string;
+  width?: number | "auto";
+  height?: number | "auto";
+  quality?: number | "auto";
+  format?: string;
+  crop?: string;
+  gravity?: string;
+  lazy?: boolean;
+  responsive?: boolean;
+  placeholder?: boolean;
+  sizes?: string;
+  onLoad?: (e: SyntheticEvent<HTMLImageElement>) => void;
+  onError?: (e: SyntheticEvent<HTMLImageElement>) => void;
+  priority?: boolean;
+  placeholderFallback?: string;
+  /** Desactivar la transición evita retrasar el LCP. */
+  fadeIn?: boolean;
+};
+
 const OptimizedImage = ({
   src,
   // `alt` es obligatorio: con un valor por defecto, ESLint no puede ver que
@@ -38,7 +56,7 @@ const OptimizedImage = ({
   placeholderFallback,
   fadeIn = true, // NUEVO: permite desactivar la transición (evitar retrasar LCP)
   ...props
-}) => {
+}: OptimizedImageProps) => {
   const [isLoaded, setIsLoaded] = useState(false);
   const [hasError, setHasError] = useState(false);
   const [triedOriginal, setTriedOriginal] = useState(false);
@@ -153,19 +171,16 @@ const OptimizedImage = ({
       const publicId = cloudinaryService.extractPublicId(effectiveSrc);
       if (publicId) {
         // Extraer versión y extensión para evitar 404 cuando el derivado necesita esos datos
-        let version = null;
-        let originalExtension = null;
+        let version: string | null = null;
         try {
           const versionMatch = effectiveSrc.match(
             /\/image\/upload\/[^]*?(v\d+)\//,
           );
           version = versionMatch ? versionMatch[1] : null;
-          const extMatch = effectiveSrc.match(/\.([a-zA-Z0-9]{3,4})(?:$|[?#])/);
-          originalExtension = extMatch ? `.${extMatch[1]}` : null;
-        } catch (e) {
+        } catch {
           // Silencioso; fallback sin versión
         }
-        const enrichedBase = { ...baseOptions, version, originalExtension };
+        const enrichedBase = { ...baseOptions, version };
         return cloudinaryService.generateSrcSet(publicId, enrichedBase);
       }
     }
@@ -174,14 +189,14 @@ const OptimizedImage = ({
     if (responsiveUrls) {
       return Object.entries(responsiveUrls)
         .map(([size, url]) => {
-          const sizeMap = {
+          const sizeMap: Record<string, string> = {
             thumbnail: "150w",
             small: "400w",
             medium: "800w",
             large: "1200w",
             original: "1600w",
           };
-          return `${url} ${sizeMap[size] || "800w"}`;
+          return `${url} ${sizeMap[size] ?? "800w"}`;
         })
         .join(", ");
     }
@@ -202,7 +217,7 @@ const OptimizedImage = ({
 
   // Manejadores de eventos
   const handleLoad = useCallback(
-    (e) => {
+    (e: SyntheticEvent<HTMLImageElement>) => {
       setIsLoaded(true);
       setHasError(false);
       onLoad?.(e);
@@ -211,10 +226,11 @@ const OptimizedImage = ({
   );
 
   const handleError = useCallback(
-    (e) => {
+    (e: SyntheticEvent<HTMLImageElement>) => {
       // Detectar 404 en Cloudinary con patrón de fallback para prevenir loops silenciosos
-      if (e?.target?.src) {
-        const url = e.target.src;
+      const objetivo = e?.target as HTMLImageElement | null;
+      if (objetivo?.src) {
+        const url = objetivo.src;
         if (url.includes("/image/upload") && !triedOriginal) {
           console.warn(
             "⚠️ Falla de carga Cloudinary (primera fase). Intentando original:",
@@ -284,7 +300,7 @@ const OptimizedImage = ({
 
   // Intersection Observer para lazy loading
   const imgRef = useCallback(
-    (node) => {
+    (node: HTMLImageElement | null) => {
       if (!lazy || isInView) return;
 
       if (node && typeof IntersectionObserver !== "undefined") {
@@ -319,16 +335,8 @@ const OptimizedImage = ({
     return `data:image/svg+xml;base64,${btoa(unescape(encodeURIComponent(svg)))}`;
   }, [placeholder, placeholderFallback, width, height]);
 
-  // URL de error
-  const errorUrl = useMemo(() => {
-    const w = width || 600;
-    const h = height || 400;
-    const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${h}' viewBox='0 0 ${w} ${h}'><rect fill='%23fee2e2' width='100%' height='100%'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='14' fill='%23b91c1c'>Error</text></svg>`;
-    return `data:image/svg+xml;base64,${btoa(unescape(encodeURIComponent(svg)))}`;
-  }, [width, height]);
-
   // Helper para clases de fade únicamente cuando se desea
-  const buildImgClass = (loaded) => {
+  const buildImgClass = (loaded: boolean) => {
     if (!fadeIn) return className; // sin transición
     return cn(
       "transition-opacity duration-300",
@@ -387,7 +395,7 @@ const OptimizedImage = ({
             />
           </svg>
           <span className="text-sm">Error al cargar imagen</span>
-          {process.env.NODE_ENV === "development" && (
+          {import.meta.env.DEV && (
             <span className="mt-1 block max-w-[180px] text-[10px] break-all text-muted">
               {typeof src === "string" ? src : JSON.stringify(src)}
             </span>
@@ -412,7 +420,7 @@ const OptimizedImage = ({
           aria-hidden="true"
         />
         <img
-          src={processedUrl}
+          src={processedUrl ?? undefined}
           alt={alt}
           className={buildImgClass(isLoaded)}
           width={width}
@@ -434,7 +442,7 @@ const OptimizedImage = ({
   // Imagen principal
   return (
     <img
-      src={processedUrl}
+      src={processedUrl ?? undefined}
       alt={alt}
       className={buildImgClass(isLoaded)}
       width={width}
@@ -451,8 +459,17 @@ const OptimizedImage = ({
   );
 };
 
+/** Props de los envoltorios: `alt` lo ponen ellos, y `size` solo el avatar. */
+type EnvoltorioProps = Omit<OptimizedImageProps, "alt"> & { alt?: string };
+
 // Componente específico para imágenes de perfil/avatar
-export const AvatarImage = ({ src, size = 40, alt = "Avatar", ...props }) => (
+export const AvatarImage = ({
+  src,
+  size = 40,
+  alt = "Avatar",
+  className,
+  ...props
+}: EnvoltorioProps & { size?: number }) => (
   <OptimizedImage
     src={src}
     alt={alt}
@@ -462,13 +479,18 @@ export const AvatarImage = ({ src, size = 40, alt = "Avatar", ...props }) => (
     gravity="face"
     quality="auto"
     format="auto"
-    className={`rounded-full object-cover ${props.className || ""}`}
+    className={cn("rounded-full object-cover", className)}
     {...props}
   />
 );
 
 // Componente específico para thumbnails
-export const ThumbnailImage = ({ src, alt = "Thumbnail", ...props }) => (
+export const ThumbnailImage = ({
+  src,
+  alt = "Thumbnail",
+  className,
+  ...props
+}: EnvoltorioProps) => (
   <OptimizedImage
     src={src}
     alt={alt}
@@ -477,7 +499,7 @@ export const ThumbnailImage = ({ src, alt = "Thumbnail", ...props }) => (
     crop="thumb"
     quality={80}
     format="auto"
-    className={`rounded-control object-cover ${props.className || ""}`}
+    className={cn("rounded-control object-cover", className)}
     {...props}
   />
 );
@@ -487,8 +509,9 @@ export const HeroImage = ({
   src,
   alt = "Hero image",
   fadeIn = false,
+  className,
   ...props
-}) => (
+}: EnvoltorioProps) => (
   <OptimizedImage
     src={src}
     alt={alt}
@@ -497,7 +520,7 @@ export const HeroImage = ({
     quality="auto"
     format="auto"
     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 70vw"
-    className={`h-64 w-full object-cover md:h-96 ${props.className || ""}`}
+    className={cn("h-64 w-full object-cover md:h-96", className)}
     priority
     placeholder={false}
     fadeIn={fadeIn}
@@ -506,7 +529,12 @@ export const HeroImage = ({
 );
 
 // Componente específico para galerías
-export const GalleryImage = ({ src, alt = "Gallery image", ...props }) => (
+export const GalleryImage = ({
+  src,
+  alt = "Gallery image",
+  className,
+  ...props
+}: EnvoltorioProps) => (
   <OptimizedImage
     src={src}
     alt={alt}
@@ -516,7 +544,10 @@ export const GalleryImage = ({ src, alt = "Gallery image", ...props }) => (
     quality={85}
     format="auto"
     responsive
-    className={`rounded-control object-cover transition-transform duration-300 hover:scale-105 ${props.className || ""}`}
+    className={cn(
+      "rounded-control object-cover transition-transform duration-300 hover:scale-105",
+      className,
+    )}
     {...props}
   />
 );

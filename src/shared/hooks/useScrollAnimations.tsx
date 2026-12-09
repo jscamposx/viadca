@@ -1,9 +1,17 @@
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import type { CSSProperties, ComponentPropsWithoutRef, ReactNode } from "react";
 import { cn } from "@/shared/utils/cn";
 
+export type OpcionesDeRevelado = {
+  threshold?: number;
+  rootMargin?: string;
+  delay?: number;
+  triggerOnce?: boolean;
+};
+
 // Hook simple para animaciones de scroll
-function useScrollAnimation(options = {}) {
-  const elementRef = useRef(null);
+function useScrollAnimation(options: OpcionesDeRevelado = {}) {
+  const elementRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
 
   const isMobile =
@@ -48,12 +56,14 @@ function useScrollAnimation(options = {}) {
     };
   }, [threshold, rootMargin, delay, triggerOnce, isVisible]);
 
-  return [elementRef, isVisible];
+  // `as const` para que el par se desestructure como [ref, visible] y no
+  // como un array de la unión de los dos.
+  return [elementRef, isVisible] as const;
 }
 
 // Nuevo hook para disparar TODAS las animaciones internas de una sección al verse cualquier parte de la misma
-function useSectionReveal(options = {}) {
-  const sectionRef = useRef(null);
+function useSectionReveal(options: OpcionesDeRevelado = {}) {
+  const sectionRef = useRef<HTMLElement>(null);
   const [isSectionVisible, setIsSectionVisible] = useState(false);
   const { threshold = 0.05, rootMargin = "0px 0px -10% 0px" } = options;
 
@@ -78,7 +88,7 @@ function useSectionReveal(options = {}) {
     };
   }, [threshold, rootMargin, isSectionVisible]);
 
-  return [sectionRef, isSectionVisible];
+  return [sectionRef, isSectionVisible] as const;
 }
 
 // Hook para detectar preferencia de movimiento reducido
@@ -171,6 +181,19 @@ const animationClasses = {
   },
 };
 
+export type AnimatedSectionProps = ComponentPropsWithoutRef<"div"> & {
+  children?: ReactNode;
+  animation?: keyof typeof animationClasses;
+  delay?: number;
+  /** Fuerza la animación cuando la sección ya está visible. */
+  forceVisible?: boolean;
+  triggerOnce?: boolean;
+  /** Tamaño del escalonado en ms. */
+  stagger?: number;
+  /** Índice del item, para el escalonado. */
+  index?: number;
+};
+
 // Componente wrapper para animaciones
 function AnimatedSection({
   children,
@@ -182,7 +205,7 @@ function AnimatedSection({
   stagger, // nuevo: tamaño del escalonado en ms
   index = 0, // nuevo: índice del item para escalonado
   ...props
-}) {
+}: AnimatedSectionProps) {
   const reducedMotion = usePrefersReducedMotion();
   const isMobile =
     typeof window !== "undefined" &&
@@ -191,7 +214,7 @@ function AnimatedSection({
   const [ref, isVisible] = useScrollAnimation({ delay, triggerOnce });
   const animClasses = animationClasses[animation] || animationClasses.fadeInUp;
   const show = reducedMotion ? true : forceVisible || isVisible;
-  const style = {};
+  const style: CSSProperties = {};
   if (!reducedMotion && stagger && show) {
     const cap = isMobile ? 300 : 900;
     const totalDelay = index * stagger;

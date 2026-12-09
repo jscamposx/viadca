@@ -1,4 +1,5 @@
 import * as RadixDialog from "@radix-ui/react-dialog";
+import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { FiX } from "react-icons/fi";
 import { cn } from "@/shared/utils/cn";
 import Button from "./Button";
@@ -11,11 +12,26 @@ import Button from "./Button";
  * y marca el resto de la página como inerte para lectores de pantalla.
  * El estilo sigue siendo nuestro: Radix no trae CSS.
  */
-export const Dialog = ({ open, onOpenChange, children }) => (
+export type DialogProps = {
+  open?: boolean;
+  onOpenChange?: (abierto: boolean) => void;
+  children?: ReactNode;
+};
+
+export const Dialog = ({ open, onOpenChange, children }: DialogProps) => (
   <RadixDialog.Root open={open} onOpenChange={onOpenChange}>
     {children}
   </RadixDialog.Root>
 );
+
+export type DialogContentProps = ComponentPropsWithoutRef<
+  typeof RadixDialog.Content
+> & {
+  /** Para lectores de pantalla: Radix exige un título accesible. */
+  title?: ReactNode;
+  description?: ReactNode;
+  showClose?: boolean;
+};
 
 export const DialogContent = ({
   className,
@@ -24,7 +40,7 @@ export const DialogContent = ({
   showClose = true,
   children,
   ...props
-}) => (
+}: DialogContentProps) => (
   <RadixDialog.Portal>
     <RadixDialog.Overlay className="fixed inset-0 z-[2000] bg-black/50" />
     <RadixDialog.Content

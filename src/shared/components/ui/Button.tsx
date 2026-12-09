@@ -1,8 +1,13 @@
 import { forwardRef } from "react";
+import type { ComponentPropsWithoutRef } from "react";
+import type { VariantProps } from "class-variance-authority";
 import { cn } from "@/shared/utils/cn";
 import { buttonVariants } from "./variants";
 
-const Button = forwardRef(
+export type ButtonProps = ComponentPropsWithoutRef<"button"> &
+  VariantProps<typeof buttonVariants>;
+
+const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant, size, pill, type = "button", ...props }, ref) => (
     <button
       ref={ref}

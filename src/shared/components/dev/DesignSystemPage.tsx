@@ -17,8 +17,16 @@ const SURFACES = [
   ["headerbar", "bg-headerbar"],
   ["card", "bg-card"],
 ];
-const TONES = ["neutral", "accent", "destructive", "warning", "success"];
-const VARIANTS = ["default", "suggested", "destructive", "flat"];
+// `as const` para que cada entrada conserve su literal: así `tone={t}` y
+// `variant={v}` encajan con lo que cva declara en vez de ser `string`.
+const TONES = [
+  "neutral",
+  "accent",
+  "destructive",
+  "warning",
+  "success",
+] as const;
+const VARIANTS = ["default", "suggested", "destructive", "flat"] as const;
 
 /**
  * Escaparate del sistema de diseño. Solo en desarrollo (ver App.jsx): es la

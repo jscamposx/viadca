@@ -14,7 +14,35 @@ import { useLocation } from "react-router-dom";
  *   jsonLd: [{ ...schemaOrgObject }]
  * })
  */
-export function useSEO(config = {}) {
+/** Una etiqueta `<meta>` completa, para las que no son un par simple. */
+export type MetaExtra = {
+  property?: string;
+  name?: string;
+  content?: string;
+};
+
+export type ConfigSEO = {
+  title?: string;
+  siteName?: string;
+  description?: string;
+  keywords?: string | string[];
+  canonical?: string;
+  robots?: string;
+  googlebot?: string;
+  og?: Record<string, string | undefined>;
+  ogExtra?: MetaExtra[];
+  twitter?: Record<string, string | undefined>;
+  twitterExtra?: MetaExtra[];
+  jsonLd?: unknown;
+  noindex?: boolean;
+  themeColor?: string;
+  author?: string;
+  publisher?: string;
+  locale?: string;
+  addHreflangEsMx?: boolean;
+};
+
+export function useSEO(config: ConfigSEO = {}) {
   const location = useLocation();
 
   useEffect(() => {
@@ -46,9 +74,13 @@ export function useSEO(config = {}) {
       document.title = fullTitle;
     }
 
-    const ensureMeta = (attrName, attrValue, content) => {
+    const ensureMeta = (
+      attrName: string,
+      attrValue: string,
+      content?: string | null,
+    ) => {
       if (!content) return null;
-      let selector = `meta[${attrName}='${attrValue}']`;
+      const selector = `meta[${attrName}='${attrValue}']`;
       let el = document.head.querySelector(selector);
       if (!el) {
         el = document.createElement("meta");
@@ -124,7 +156,9 @@ export function useSEO(config = {}) {
     // Open Graph extra (propiedades completas como product:price:amount)
     if (Array.isArray(ogExtra)) {
       ogExtra
-        .filter((m) => m && m.property && m.content)
+        .filter((m): m is { property: string; content: string } =>
+          Boolean(m?.property && m?.content),
+        )
         .forEach(({ property, content }) => {
           ensureMeta("property", property, content);
         });
@@ -143,7 +177,9 @@ export function useSEO(config = {}) {
 
     if (Array.isArray(twitterExtra)) {
       twitterExtra
-        .filter((m) => m && m.name && m.content)
+        .filter((m): m is { name: string; content: string } =>
+          Boolean(m?.name && m?.content),
+        )
         .forEach(({ name, content }) => {
           ensureMeta("name", name, content);
         });

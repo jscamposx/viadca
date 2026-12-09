@@ -16,6 +16,19 @@ import { useSearchParams } from "react-router-dom";
 type Primitivo = string | number | boolean;
 
 /**
+ * El valor por defecto fija el tipo del parámetro, pero no debe fijar su
+ * literal: `useUrlParam("q", "")` tiene que aceptar cualquier cadena en el
+ * setter, no solo `""`.
+ */
+type Ensanchado<T> = T extends string
+  ? string
+  : T extends number
+    ? number
+    : T extends boolean
+      ? boolean
+      : T;
+
+/**
  * Escrituras encadenadas dentro del mismo manejador.
  *
  * `setSearchParams` no es un `setState`: por dentro llama a `navigate`, y
@@ -52,22 +65,24 @@ const componer = (
 export function useUrlParam<T extends Primitivo>(
   clave: string,
   porDefecto: T,
-): [T, (valor: T) => void] {
+): [Ensanchado<T>, (valor: Ensanchado<T>) => void] {
   const [params, setParams] = useSearchParams();
 
   const valor = useMemo(() => {
     const crudo = params.get(clave);
-    if (crudo === null) return porDefecto;
+    if (crudo === null) return porDefecto as Ensanchado<T>;
     if (typeof porDefecto === "number") {
       const n = Number(crudo);
-      return (Number.isFinite(n) ? n : porDefecto) as T;
+      return (Number.isFinite(n) ? n : porDefecto) as Ensanchado<T>;
     }
-    if (typeof porDefecto === "boolean") return (crudo === "true") as T;
-    return crudo as T;
+    if (typeof porDefecto === "boolean") {
+      return (crudo === "true") as Ensanchado<T>;
+    }
+    return crudo as Ensanchado<T>;
   }, [params, clave, porDefecto]);
 
   const asignar = useCallback(
-    (nuevo: T) => {
+    (nuevo: Ensanchado<T>) => {
       const siguiente = componer(params, (q) => {
         // El valor por defecto no se escribe: mantiene la URL limpia y
         // evita dos direcciones distintas para la misma vista.

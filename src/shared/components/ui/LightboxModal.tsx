@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import type { MouseEvent as ReactMouseEvent } from "react";
 import { createPortal } from "react-dom";
 import { FiX, FiChevronLeft, FiChevronRight } from "react-icons/fi";
 
@@ -9,17 +10,26 @@ import { FiX, FiChevronLeft, FiChevronRight } from "react-icons/fi";
 // - isOpen: boolean
 // - onClose: () => void
 // - onIndexChange?: (index: number) => void
+export type LightboxModalProps = {
+  /** URLs ya resueltas. */
+  images?: string[];
+  startIndex?: number;
+  isOpen?: boolean;
+  onClose?: () => void;
+  onIndexChange?: (index: number) => void;
+};
+
 export default function LightboxModal({
   images = [],
   startIndex = 0,
   isOpen = false,
   onClose,
   onIndexChange,
-}) {
+}: LightboxModalProps) {
   const [index, setIndex] = useState(startIndex);
-  const backdropRef = useRef(null);
-  const imgWrapperRef = useRef(null);
-  const imgRef = useRef(null);
+  const backdropRef = useRef<HTMLDivElement>(null);
+  const imgWrapperRef = useRef<HTMLDivElement>(null);
+  const imgRef = useRef<HTMLImageElement>(null);
   const [scale, setScale] = useState(1);
   const [translate, setTranslate] = useState({ x: 0, y: 0 });
   const lastTouchRef = useRef({ t: 0, x: 0, y: 0 });
@@ -29,7 +39,7 @@ export default function LightboxModal({
   useEffect(() => {
     if (!isOpen) return;
 
-    const onKeyDown = (e) => {
+    const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose?.();
       if (e.key === "ArrowRight") goNext();
       if (e.key === "ArrowLeft") goPrev();
@@ -55,7 +65,7 @@ export default function LightboxModal({
   const goPrev = () => setIndex((i) => (i - 1 + images.length) % images.length);
   const goNext = () => setIndex((i) => (i + 1) % images.length);
 
-  const onBackdropClick = (e) => {
+  const onBackdropClick = (e: ReactMouseEvent<HTMLDivElement>) => {
     if (e.target === backdropRef.current) onClose?.();
   };
 
@@ -70,13 +80,13 @@ export default function LightboxModal({
     let isSwiping = false;
     let moved = false;
 
-    const getDistance = (t1, t2) => {
+    const getDistance = (t1: Touch, t2: Touch) => {
       const dx = t1.clientX - t2.clientX;
       const dy = t1.clientY - t2.clientY;
       return Math.sqrt(dx * dx + dy * dy);
     };
 
-    const onTouchStart = (e) => {
+    const onTouchStart = (e: TouchEvent) => {
       if (e.touches.length === 1) {
         startX = e.touches[0].clientX;
         startY = e.touches[0].clientY;
@@ -92,7 +102,7 @@ export default function LightboxModal({
       }
     };
 
-    const onTouchMove = (e) => {
+    const onTouchMove = (e: TouchEvent) => {
       if (pinchRef.current.active && e.touches.length === 2) {
         const newDist = getDistance(e.touches[0], e.touches[1]);
         const newScale = Math.min(
@@ -123,7 +133,7 @@ export default function LightboxModal({
       }
     };
 
-    const onTouchEnd = (e) => {
+    const onTouchEnd = (e: TouchEvent) => {
       if (pinchRef.current.active && e.touches.length < 2) {
         pinchRef.current.active = false;
       }

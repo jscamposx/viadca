@@ -6,7 +6,58 @@ import {
 
 // Nota: No exponer API_SECRET en frontend. Usamos unsigned preset.
 
+/** Las transformaciones que acepta `getOptimizedImageUrl`. */
+export type OpcionesDeImagen = {
+  width?: number | string | null;
+  height?: number | string | null;
+  quality?: number | string | null;
+  format?: string | null;
+  crop?: string | null;
+  gravity?: string | null;
+  radius?: number | string | null;
+  effect?: string | null;
+  overlay?: string | null;
+  /** Para preservar la versión cuando el origen era una URL completa. */
+  version?: string | null;
+};
+
+/** Lo que devuelve una subida directa a Cloudinary. */
+export type ImagenSubida = {
+  url: string;
+  secure_url: string;
+  public_id: string;
+  format?: string;
+  bytes?: number;
+  width?: number;
+  height?: number;
+  direct?: boolean;
+};
+
+/** El registro de imagen del dominio, tal como lo manda el backend. */
+export type ImagenDeDominio = {
+  tipo?: string | null;
+  contenido?: string | null;
+  cloudinary_public_id?: string | null;
+  cloudinary_url?: string | null;
+};
+
+type ResultadoDeLote =
+  | { status: "fulfilled"; value: ImagenSubida }
+  | { status: "rejected"; reason: unknown };
+
+/** El cuerpo de error de Cloudinary, que puede venir de dos formas. */
+type ErrorDeCloudinary = {
+  error?: { message?: string };
+  message?: string;
+};
+
+const mensajeDe = (error: unknown): string =>
+  error instanceof Error ? error.message : String(error ?? "");
+
 class CloudinaryService {
+  cloudName: string;
+  baseUrl: string;
+
   constructor() {
     this.cloudName = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME || "dsh8njsiu"; // Usar variable de entorno
     this.baseUrl = `https://res.cloudinary.com/${this.cloudName}`;
@@ -17,7 +68,7 @@ class CloudinaryService {
     });
   }
 
-  async uploadImage(file, folder = "viajes_app") {
+  async uploadImage(file: File, folder = "viajes_app"): Promise<ImagenSubida> {
     const preset = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET;
     if (preset) {
       try {
@@ -31,22 +82,24 @@ class CloudinaryService {
         const res = await fetch(cloudUrl, { method: "POST", body: formData });
         if (!res.ok) {
           let bodySnippet = "";
-          let errorJson = null;
+          let errorJson: ErrorDeCloudinary | null = null;
           try {
             const clone = res.clone();
-            errorJson = await clone.json();
+            errorJson = (await clone.json()) as ErrorDeCloudinary;
             bodySnippet = JSON.stringify(errorJson).slice(0, 400);
-          } catch (_) {
+          } catch {
             try {
               const text = await res.text();
               bodySnippet = text.slice(0, 400);
-            } catch (__) {}
+            } catch {
+              // Sin cuerpo legible: queda el status, que ya va en el mensaje.
+            }
           }
           const cloudinaryMsg =
             errorJson?.error?.message || errorJson?.message || bodySnippet;
           const errMsg = `Cloudinary direct upload failed ${res.status}${cloudinaryMsg ? `: ${cloudinaryMsg}` : ""}`;
 
-          const guidance = [];
+          const guidance: string[] = [];
           if (res.status === 400) {
             // Heurísticas comunes de fallo 400
             if (/upload preset/i.test(cloudinaryMsg || "")) {
@@ -125,12 +178,9 @@ class CloudinaryService {
           direct: true,
         };
       } catch (e) {
-        if (e.message?.includes("(verifica upload_preset")) {
+        if (mensajeDe(e).includes("(verifica upload_preset")) {
           // Error de configuración: no tiene sentido fallback
-          console.error(
-            "❌ Upload directo falló por configuración:",
-            e.message,
-          );
+          console.error("❌ Upload directo falló por configuración:", e);
           throw e;
         }
         console.log(
@@ -143,20 +193,24 @@ class CloudinaryService {
       const formData = new FormData();
       formData.append("file", file);
       formData.append("folder", folder);
-      return await uploadSingleImageFallback(formData);
+      return (await uploadSingleImageFallback(formData)) as ImagenSubida;
     } catch (error) {
       console.error("Error subiendo imagen (fallback backend):", error);
       throw error;
     }
   }
 
-  async uploadMultipleImages(files, folder = "viajes_app") {
+  async uploadMultipleImages(
+    files: File[] | FileList,
+    folder = "viajes_app",
+  ): Promise<ResultadoDeLote[]> {
+    const lista = Array.from(files);
     const preset = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET;
     if (preset) {
-      const results = [];
-      for (let i = 0; i < files.length; i++) {
+      const results: ResultadoDeLote[] = [];
+      for (const file of lista) {
         try {
-          const r = await this.uploadImage(files[i], folder);
+          const r = await this.uploadImage(file, folder);
           results.push({ status: "fulfilled", value: r });
         } catch (e) {
           results.push({ status: "rejected", reason: e });
@@ -167,16 +221,18 @@ class CloudinaryService {
     // Fallback endpoint backend multi
     try {
       const formData = new FormData();
-      Array.from(files).forEach((file) => formData.append("files", file));
+      lista.forEach((file) => formData.append("files", file));
       formData.append("folder", folder);
-      return await uploadMultipleImagesFallback(formData);
+      return (await uploadMultipleImagesFallback(
+        formData,
+      )) as ResultadoDeLote[];
     } catch (error) {
       console.error("Error subiendo múltiples imágenes (fallback):", error);
       throw error;
     }
   }
 
-  async deleteImage(publicId) {
+  async deleteImage(publicId: string) {
     try {
       return await deleteUploadedImageFallback(publicId);
     } catch (error) {
@@ -185,7 +241,10 @@ class CloudinaryService {
     }
   }
 
-  getOptimizedImageUrl(publicId, options = {}) {
+  getOptimizedImageUrl(
+    publicId?: string | null,
+    options: OpcionesDeImagen = {},
+  ): string {
     if (!publicId) return "https://via.placeholder.com/600x400?text=Sin+Imagen";
 
     const {
@@ -198,11 +257,10 @@ class CloudinaryService {
       radius = null,
       effect = null,
       overlay = null,
-      // Nuevos: permitir preservar versión original si el origen era una URL completa
       version = null, // e.g. v1759833582
     } = options;
 
-    let transformations = [];
+    const transformations: string[] = [];
 
     // Manejo individual de width/height para evitar transformaciones inválidas
     const hasWidth = width !== undefined && width !== null && width !== "auto";
@@ -238,7 +296,7 @@ class CloudinaryService {
     return `${this.baseUrl}/image/upload${transformationString}${versionSegment}/${publicId}`;
   }
 
-  getResponsiveImageUrls(publicId) {
+  getResponsiveImageUrls(publicId?: string | null) {
     if (!publicId) {
       const placeholder = "https://via.placeholder.com/";
       return {
@@ -279,7 +337,10 @@ class CloudinaryService {
     };
   }
 
-  processImageUrl(image, options = {}) {
+  processImageUrl(
+    image?: ImagenDeDominio | null,
+    options: OpcionesDeImagen = {},
+  ): string {
     if (!image) return "https://via.placeholder.com/600x400?text=Sin+Imagen";
 
     const { tipo, contenido, cloudinary_public_id, cloudinary_url } = image;
@@ -301,11 +362,14 @@ class CloudinaryService {
     return "https://via.placeholder.com/600x400?text=Imagen+No+Disponible";
   }
 
-  processImageUrls(images = [], options = {}) {
+  processImageUrls(
+    images: ImagenDeDominio[] = [],
+    options: OpcionesDeImagen = {},
+  ) {
     return images.map((img) => this.processImageUrl(img, options));
   }
 
-  validateImageFile(file) {
+  validateImageFile(file?: File | null): boolean {
     if (!file) return false;
 
     const allowedTypes = [
@@ -321,7 +385,10 @@ class CloudinaryService {
     return allowedTypes.includes(file.type) && file.size <= maxSize;
   }
 
-  async resizeImage(file, options = {}) {
+  async resizeImage(
+    file: File,
+    options: { maxWidth?: number; maxHeight?: number; quality?: number } = {},
+  ): Promise<File> {
     const { maxWidth = 1920, maxHeight = 1080, quality = 0.8 } = options;
 
     return new Promise((resolve) => {
@@ -345,15 +412,20 @@ class CloudinaryService {
         canvas.width = width;
         canvas.height = height;
 
-        ctx.drawImage(img, 0, 0, width, height);
+        ctx?.drawImage(img, 0, 0, width, height);
 
         canvas.toBlob(
           (blob) => {
-            const resizedFile = new File([blob], file.name, {
-              type: file.type,
-              lastModified: Date.now(),
-            });
-            resolve(resizedFile);
+            // Sin blob no hay nada que redimensionar: se devuelve el
+            // original, que es lo que el llamador espera recibir.
+            resolve(
+              blob
+                ? new File([blob], file.name, {
+                    type: file.type,
+                    lastModified: Date.now(),
+                  })
+                : file,
+            );
           },
           file.type,
           quality,
@@ -364,7 +436,7 @@ class CloudinaryService {
     });
   }
 
-  extractPublicId(url) {
+  extractPublicId(url?: string | null): string | null {
     if (!url || !url.includes("cloudinary.com")) return null;
 
     try {
@@ -380,7 +452,8 @@ class CloudinaryService {
 
       // 3) El primer segmento antes del primer '/' puede ser transformaciones si contiene 'w_' 'h_' 'c_' etc.
       const segments = afterVersion.split("/");
-      if (segments.length === 0) return null;
+      const first = segments[0];
+      if (!first) return null;
 
       const transformationIndicators = [
         "w_",
@@ -393,7 +466,6 @@ class CloudinaryService {
         "r_",
         "dpr_",
       ]; // comunes
-      const first = segments[0];
       const looksLikeTransformation = transformationIndicators.some(
         (t) => first.includes(t) || first.startsWith(t),
       );
@@ -402,7 +474,8 @@ class CloudinaryService {
       }
 
       // Si el siguiente segmento es una versión (v1234567890), eliminarlo para obtener sólo el public_id real
-      if (segments.length > 0 && /^v\d+$/.test(segments[0])) {
+      const siguiente = segments[0];
+      if (siguiente && /^v\d+$/.test(siguiente)) {
         segments.shift();
       }
 
@@ -416,7 +489,10 @@ class CloudinaryService {
     }
   }
 
-  generateSrcSet(publicId, baseOptions = {}) {
+  generateSrcSet(
+    publicId?: string | null,
+    baseOptions: OpcionesDeImagen = {},
+  ): string {
     if (!publicId) return "";
 
     const sizes = [400, 800, 1200, 1600];
@@ -434,7 +510,7 @@ class CloudinaryService {
 
     return sizes
       .map((size) => {
-        const opts = { ...baseOptions, width: size };
+        const opts: OpcionesDeImagen = { ...baseOptions, width: size };
         if (aspect) {
           opts.height = Math.max(1, Math.round(size * aspect));
         } else {
