@@ -67,7 +67,7 @@ const VerifyEmailPage = () => {
           ),
           text: "text-accent",
           title: "Verificando Email",
-          banda: "bg-accent-bg",
+          banda: "bg-accent-bg text-accent-fg",
         };
       case "success":
         return {
@@ -79,7 +79,7 @@ const VerifyEmailPage = () => {
           ),
           text: "text-success",
           title: "¡Email Verificado!",
-          banda: "bg-success-bg",
+          banda: "bg-success-bg text-success-fg",
         };
       case "error":
         return {
@@ -91,14 +91,14 @@ const VerifyEmailPage = () => {
           ),
           text: "text-destructive",
           title: "Error de Verificación",
-          banda: "bg-destructive-bg",
+          banda: "bg-destructive-bg text-destructive-fg",
         };
       default:
         return {
           icon: <FiMail className="h-16 w-16 text-muted" aria-hidden="true" />,
           text: "text-muted",
           title: "Verificación de Email",
-          banda: "bg-accent-bg",
+          banda: "bg-accent-bg text-accent-fg",
         };
     }
   };
@@ -129,14 +129,14 @@ const VerifyEmailPage = () => {
             <div>
               <div className="mb-6">
                 <div className="text-3xl font-bold">VIADCA</div>
-                <div className="text-sm text-accent">by Zafiro Tours</div>
+                <div className="text-sm text-accent-fg">by Zafiro Tours</div>
               </div>
 
               <div className="mt-12 max-w-md lg:mt-16">
                 <h2 className="mb-4 text-3xl font-bold md:text-4xl">
                   Verificación de cuenta
                 </h2>
-                <p className="text-accent opacity-90">
+                <p className="text-accent-fg opacity-90">
                   Estamos verificando tu dirección de email para garantizar la
                   seguridad de tu cuenta y activar todas las funciones
                   disponibles.
@@ -145,11 +145,11 @@ const VerifyEmailPage = () => {
             </div>
 
             <div className="flex flex-col gap-3">
-              <div className="flex items-center gap-2 text-accent">
+              <div className="flex items-center gap-2 text-accent-fg">
                 <FiShield className="h-5 w-5" aria-hidden="true" />
                 <span>Protección de datos garantizada</span>
               </div>
-              <div className="flex items-center gap-2 text-accent">
+              <div className="flex items-center gap-2 text-accent-fg">
                 <div
                   className="h-3 w-3 animate-pulse rounded-full bg-success/10"
                   aria-hidden="true"
@@ -185,19 +185,18 @@ const VerifyEmailPage = () => {
               <div className={cn(statusConfig.banda, "px-6 py-6 sm:px-8")}>
                 <div className="mb-4 flex items-center justify-center">
                   <div className="rounded-full bg-white/20 p-3">
-                    <FiUserCheck
-                      className="h-8 w-8 text-white"
-                      aria-hidden="true"
-                    />
+                    <FiUserCheck className="h-8 w-8" aria-hidden="true" />
                   </div>
                 </div>
-                <h1 className="text-center text-2xl font-bold text-white">
+                <h1 className="text-center text-2xl font-bold">
                   {statusConfig.title}
                 </h1>
-                {/* Va sobre la banda de color del estado, que cambia de rojo
-                    a verde a azul: el unico color legible en las tres es el
-                    blanco, como el titulo de encima. */}
-                <p className="mt-1 text-center text-white/80">
+                {/* Hereda el primer plano de la banda, que cambia con el
+                    estado: cada banda declara su par fondo/texto, porque el
+                    blanco solo pasa sobre el rojo y el azul, no sobre el
+                    verde (2,3:1). La jerarquia la da el tamano, no un alfa:
+                    atenuar este parrafo lo baja de 4,5:1 sobre el verde. */}
+                <p className="mt-1 text-center">
                   {status === "loading"
                     ? "Estamos procesando tu verificación"
                     : status === "success"

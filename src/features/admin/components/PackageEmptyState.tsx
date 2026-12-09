@@ -78,25 +78,25 @@ const PackageEmptyState = ({
               </span>
             )}
             {estado && (
-              <span className="rounded-control bg-success-bg px-2 py-1 text-xs font-medium text-white sm:rounded-card sm:px-3 sm:py-2">
+              <span className="rounded-control bg-success-bg px-2 py-1 text-xs font-medium text-success-fg sm:rounded-card sm:px-3 sm:py-2">
                 <span className="hidden sm:inline">Estado: </span>
                 {estado === "activo" ? "Activos" : "Inactivos"}
               </span>
             )}
             {tipoProducto && (
-              <span className="rounded-control bg-success-bg px-2 py-1 text-xs font-medium text-white sm:rounded-card sm:px-3 sm:py-2">
+              <span className="rounded-control bg-success-bg px-2 py-1 text-xs font-medium text-success-fg sm:rounded-card sm:px-3 sm:py-2">
                 <span className="hidden sm:inline">Tipo: </span>
                 {tipoProducto}
               </span>
             )}
             {(precioMin || precioMax) && (
-              <span className="rounded-control bg-warning-bg px-2 py-1 text-xs font-medium text-white sm:rounded-card sm:px-3 sm:py-2">
+              <span className="rounded-control bg-warning-bg px-2 py-1 text-xs font-medium text-warning-fg sm:rounded-card sm:px-3 sm:py-2">
                 <span className="hidden sm:inline">Precio: </span>$
                 {precioMin || "0"} - ${precioMax || "∞"}
               </span>
             )}
             {soloFavoritos && (
-              <span className="flex items-center gap-1 rounded-control bg-warning-bg px-2 py-1 text-xs font-medium text-warning sm:rounded-card sm:px-3 sm:py-2">
+              <span className="flex items-center gap-1 rounded-control bg-warning-bg px-2 py-1 text-xs font-medium text-warning-fg sm:rounded-card sm:px-3 sm:py-2">
                 <FiStar className="h-3 w-3" /> Favoritos
               </span>
             )}

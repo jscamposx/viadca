@@ -60,7 +60,7 @@ const PackageExportDialog = ({
             <button
               type="button"
               onClick={() => onExportar("excel")}
-              className="group flex transform flex-col items-center justify-center gap-2 rounded-card bg-success-bg px-4 py-4 font-semibold text-white transition-all duration-300 hover:scale-105"
+              className="group flex transform flex-col items-center justify-center gap-2 rounded-card bg-success-bg px-4 py-4 font-semibold text-success-fg transition-all duration-300 hover:scale-105"
             >
               <FiDownload className="h-8 w-8 transition-all group-hover:translate-y-1 group-hover:scale-110" />
               <span className="text-sm">Datos Excel</span>

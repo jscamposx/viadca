@@ -415,7 +415,7 @@ const AdminUsersPage = () => {
                   </div>
                 </div>
                 <div
-                  className="rounded-card bg-warning-bg p-3 text-white"
+                  className="rounded-card bg-warning-bg p-3 text-warning-fg"
                   aria-label="Pre-autorizados"
                 >
                   <div className="flex items-center gap-2">
@@ -451,7 +451,7 @@ const AdminUsersPage = () => {
                   </div>
                 </div>
                 <div
-                  className="rounded-card bg-success-bg p-3 text-white"
+                  className="rounded-card bg-success-bg p-3 text-success-fg"
                   aria-label="Verificados"
                 >
                   <div className="flex items-center gap-2">
@@ -515,7 +515,7 @@ const AdminUsersPage = () => {
                     <span className="hidden sm:inline">administradores</span>
                     <span className="sm:hidden">admin</span>
                   </div>
-                  <div className="flex items-center gap-2 rounded-card bg-warning-bg px-3 py-2.5 text-xs font-medium text-white lg:px-4 lg:text-sm">
+                  <div className="flex items-center gap-2 rounded-card bg-warning-bg px-3 py-2.5 text-xs font-medium text-warning-fg lg:px-4 lg:text-sm">
                     <div className="h-2 w-2 animate-pulse rounded-full bg-card"></div>
                     {isInitialLoading ? (
                       <div className="h-5 w-6 animate-pulse rounded-control bg-white/30" />
@@ -539,7 +539,7 @@ const AdminUsersPage = () => {
                     <span className="hidden sm:inline">usuarios</span>
                     <span className="sm:hidden">users</span>
                   </div>
-                  <div className="flex items-center gap-2 rounded-card bg-success-bg px-3 py-2.5 text-xs font-medium text-white lg:px-4 lg:text-sm">
+                  <div className="flex items-center gap-2 rounded-card bg-success-bg px-3 py-2.5 text-xs font-medium text-success-fg lg:px-4 lg:text-sm">
                     <FiCheckCircle className="h-3 w-3 lg:h-4 lg:w-4" />
                     {isInitialLoading ? (
                       <div className="h-5 w-6 animate-pulse rounded-control bg-white/30" />
@@ -818,7 +818,7 @@ const AdminUsersPage = () => {
                 aria-label="Mostrar solo usuarios pre-autorizados"
                 className={`group relative rounded-control px-3 py-2 text-xs font-medium transition-all duration-200 sm:rounded-card sm:px-4 sm:py-2.5 sm:text-sm ${
                   roleFilter === "pre-autorizado"
-                    ? "bg-warning-bg text-white"
+                    ? "bg-warning-bg text-warning-fg"
                     : "border border-border-subtle bg-card text-muted hover:border-warning/25 hover:bg-warning/10 hover:text-warning"
                 }`}
               >
@@ -870,7 +870,7 @@ const AdminUsersPage = () => {
                   aria-label="Mostrar solo usuarios verificados"
                   className={`rounded-control px-3 py-2 text-xs font-medium transition-all duration-200 sm:rounded-card sm:px-4 sm:py-2.5 sm:text-sm ${
                     verificationFilter === "verificado"
-                      ? "bg-success-bg text-white"
+                      ? "bg-success-bg text-success-fg"
                       : "border border-border-subtle bg-card text-muted hover:border-success/25 hover:bg-success/10 hover:text-success"
                   }`}
                 >
@@ -889,7 +889,7 @@ const AdminUsersPage = () => {
                   aria-label="Mostrar solo usuarios no verificados"
                   className={`rounded-control px-3 py-2 text-xs font-medium transition-all duration-200 sm:rounded-card sm:px-4 sm:py-2.5 sm:text-sm ${
                     verificationFilter === "pendiente"
-                      ? "bg-warning-bg text-white"
+                      ? "bg-warning-bg text-warning-fg"
                       : "border border-border-subtle bg-card text-muted hover:border-warning/25 hover:bg-warning/10 hover:text-warning"
                   }`}
                 >
@@ -993,7 +993,7 @@ const AdminUsersPage = () => {
                         </span>
                       )}
                       {roleFilter !== "todos" && (
-                        <span className="rounded-control bg-warning-bg px-2 py-1 text-xs font-medium text-white sm:rounded-card sm:px-3 sm:py-2">
+                        <span className="rounded-control bg-warning-bg px-2 py-1 text-xs font-medium text-warning-fg sm:rounded-card sm:px-3 sm:py-2">
                           <span className="hidden sm:inline">Rol: </span>
                           {roleFilter}
                         </span>

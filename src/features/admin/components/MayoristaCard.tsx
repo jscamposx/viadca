@@ -104,7 +104,7 @@ const MayoristaCard = ({
             {/* Mover a papelera */}
             <button
               onClick={() => onDelete?.(mayorista.id, mayorista.nombre)}
-              className="group/eliminar flex transform items-center justify-center gap-2 rounded-card bg-warning-bg px-4 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:scale-105"
+              className="group/eliminar flex transform items-center justify-center gap-2 rounded-card bg-warning-bg px-4 py-2.5 text-sm font-semibold text-warning-fg transition-all duration-300 hover:-translate-y-1 hover:scale-105"
               title="Mover a papelera"
             >
               <FiTrash2 className="h-4 w-4 transition-all duration-300 group-hover/eliminar:scale-125 group-hover/eliminar:rotate-12" />

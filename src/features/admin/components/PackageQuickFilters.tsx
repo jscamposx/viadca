@@ -114,7 +114,7 @@ const PackageQuickFilters = ({
           aria-label="Paquetes activos"
           className={`rounded-control px-3 py-2 text-xs font-medium transition-all duration-200 sm:rounded-card sm:px-4 sm:py-2.5 sm:text-sm ${
             estado === "activo"
-              ? "bg-success-bg text-white"
+              ? "bg-success-bg text-success-fg"
               : "border border-border-subtle bg-card text-muted hover:border-success/25 hover:bg-success/10 hover:text-success"
           }`}
         >

@@ -97,15 +97,15 @@ const UserCard = ({
     };
   }, [roleMenuOpen]);
 
-  // Color del fondo del icono según el rol
-  const getRoleIconBg = (role?: string | null) => {
+  // Par fondo/texto del icono según el rol
+  const getRoleIconColors = (role?: string | null) => {
     switch (role) {
       case "admin":
-        return "bg-destructive-bg";
+        return "bg-destructive-bg text-destructive-fg";
       case "pre-autorizado":
-        return "bg-warning-bg";
+        return "bg-warning-bg text-warning-fg";
       default:
-        return "bg-accent-bg";
+        return "bg-accent-bg text-accent-fg";
     }
   };
 
@@ -139,9 +139,9 @@ const UserCard = ({
           <div className="flex items-center gap-4">
             {/* Avatar / Ícono */}
             <div
-              className={`${getRoleIconBg(user.rol)} flex items-center justify-center rounded-card p-3 transition-all duration-300 sm:p-4`}
+              className={`${getRoleIconColors(user.rol)} flex items-center justify-center rounded-card p-3 transition-all duration-300 sm:p-4`}
             >
-              <FiUser className="h-6 w-6 text-white sm:h-7 sm:w-7" />
+              <FiUser className="h-6 w-6 sm:h-7 sm:w-7" />
             </div>
             <div className="min-w-0 flex-1">
               {/* Ajuste de truncado: estructura flex con min-w-0 para evitar encimado */}
@@ -326,7 +326,7 @@ const UserCard = ({
                 onClick={() =>
                   setConfirmDialog({ isOpen: true, type: "delete", user })
                 }
-                className="flex w-full items-center justify-center gap-2 rounded-card bg-warning-bg px-4 py-2.5 text-sm font-semibold text-white transition-all duration-300 focus:ring-2 focus:ring-destructive/30 focus:outline-none"
+                className="flex w-full items-center justify-center gap-2 rounded-card bg-warning-bg px-4 py-2.5 text-sm font-semibold text-warning-fg transition-all duration-300 focus:ring-2 focus:ring-destructive/30 focus:outline-none"
                 title="Eliminar usuario"
               >
                 <FiTrash2 className="h-4 w-4" />

@@ -3,7 +3,7 @@
 # Los tres primeros compilan binarios nativos y los necesitan.
 # core-js solo imprime un mensaje de donaciones en su postinstall.
 allowBuilds:
-  '@swc/core': true
-  '@tailwindcss/oxide': true
+  "@swc/core": true
+  "@tailwindcss/oxide": true
   esbuild: true
   core-js: false

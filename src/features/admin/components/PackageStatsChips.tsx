@@ -62,7 +62,7 @@ const PackageStatsChips = ({
         <span>paquetes</span>
       </div>
 
-      <div className="flex items-center gap-2 rounded-card bg-success-bg px-4 py-2.5 text-sm font-medium text-white">
+      <div className="flex items-center gap-2 rounded-card bg-success-bg px-4 py-2.5 text-sm font-medium text-success-fg">
         <div className="h-2 w-2 animate-pulse rounded-full bg-card"></div>
         <Numero cargando={cargando} ancho="w-6">
           {stats?.activos ?? 0}

@@ -213,7 +213,7 @@ const PapeleraPage = () => {
               {!safeStats.isEmpty && (
                 <button
                   onClick={() => openConfirmDialog("emptyTrash")}
-                  className="group relative flex transform items-center justify-center gap-2 rounded-card bg-warning-bg px-5 py-3 text-sm font-semibold whitespace-nowrap text-white transition-all duration-300 ease-in-out hover:-translate-y-0.5 sm:text-base"
+                  className="group relative flex transform items-center justify-center gap-2 rounded-card bg-warning-bg px-5 py-3 text-sm font-semibold whitespace-nowrap text-warning-fg transition-all duration-300 ease-in-out hover:-translate-y-0.5 sm:text-base"
                 >
                   <FiTrash2 className="h-4 w-4 sm:h-5 sm:w-5" />
                   <span>Vaciar papelera</span>

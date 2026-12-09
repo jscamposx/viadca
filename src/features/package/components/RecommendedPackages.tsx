@@ -35,13 +35,13 @@ const getBadgeConfig = (rawType?: unknown): InsigniaDeTipo => {
   const key = typeof rawType === "string" ? rawType.trim().toLowerCase() : null;
   const base: InsigniaDeTipo = {
     label: typeof rawType === "string" && rawType ? rawType : "Activo",
-    className: "text-white bg-success-bg",
+    className: "text-success-fg bg-success-bg",
     icon: <FiPackage className="h-3 w-3" aria-hidden="true" />,
   };
   const map = {
     circuito: {
       label: "Circuito",
-      className: "text-white bg-warning-bg",
+      className: "text-warning-fg bg-warning-bg",
       icon: <FaRoute className="h-3 w-3" aria-hidden="true" />,
     },
     paquete: {
@@ -61,12 +61,12 @@ const getBadgeConfig = (rawType?: unknown): InsigniaDeTipo => {
     },
     traslado: {
       label: "Traslado",
-      className: "text-white bg-success-bg",
+      className: "text-success-fg bg-success-bg",
       icon: <FiPackage className="h-3 w-3" aria-hidden="true" />,
     },
     excursion: {
       label: "Excursión",
-      className: "text-white bg-success-bg",
+      className: "text-success-fg bg-success-bg",
       icon: <FiMapPin className="h-3 w-3" aria-hidden="true" />,
     },
     combinado: {
@@ -158,7 +158,7 @@ const DestinationCard = React.memo(function DestinationCard({
               {badge.label}
             </span>
           ) : (
-            <span className="flex items-center gap-1 rounded-full border border-white/20 bg-success-bg px-2.5 py-1 text-xs font-semibold text-white backdrop-blur-sm">
+            <span className="flex items-center gap-1 rounded-full border border-white/20 bg-success-bg px-2.5 py-1 text-xs font-semibold text-success-fg backdrop-blur-sm">
               Activo
             </span>
           )}

@@ -172,8 +172,7 @@ export default defineConfig([
           patterns: [
             {
               group: ["**/axiosConfig", "**/axiosConfig.*"],
-              message:
-                "axiosConfig es interno de src/shared/api/ (regla 2.1).",
+              message: "axiosConfig es interno de src/shared/api/ (regla 2.1).",
             },
           ],
         },

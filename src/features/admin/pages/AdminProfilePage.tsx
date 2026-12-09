@@ -132,19 +132,21 @@ const AdminProfilePage = () => {
         return {
           badgeBg: "bg-destructive/10",
           badgeText: "text-destructive",
-          solidBg: "bg-destructive-bg", // Color sólido para el avatar
+          // Par fondo/texto sólido del avatar: el blanco solo llega a 4,5:1
+          // sobre el rojo, no sobre el ámbar.
+          solidBg: "bg-destructive-bg text-destructive-fg",
         };
       case "pre-autorizado":
         return {
           badgeBg: "bg-warning/10",
           badgeText: "text-warning",
-          solidBg: "bg-warning-bg",
+          solidBg: "bg-warning-bg text-warning-fg",
         };
       default:
         return {
           badgeBg: "bg-accent/10",
           badgeText: "text-accent",
-          solidBg: "bg-accent-bg",
+          solidBg: "bg-accent-bg text-accent-fg",
         };
     }
   };
@@ -193,7 +195,7 @@ const AdminProfilePage = () => {
               <div className="relative flex flex-col items-center border-b border-border-subtle bg-window/80 p-8">
                 {/* Avatar con color sólido */}
                 <div
-                  className={`relative z-10 h-28 w-28 rounded-full ${roleStyle.solidBg} mb-5 flex items-center justify-center border-[5px] border-white text-4xl font-bold text-white`}
+                  className={`relative z-10 h-28 w-28 rounded-full ${roleStyle.solidBg} mb-5 flex items-center justify-center border-[5px] border-white text-4xl font-bold`}
                 >
                   {getInitials(user?.nombre_completo || user?.usuario)}
                 </div>

@@ -453,7 +453,7 @@ const AdminMayoristasPage = () => {
                 </div>
 
                 <div
-                  className="rounded-card bg-success-bg p-3 text-white"
+                  className="rounded-card bg-success-bg p-3 text-success-fg"
                   aria-label="Tipos de producto"
                 >
                   <div className="flex items-center gap-2">
@@ -509,7 +509,7 @@ const AdminMayoristasPage = () => {
                     <span>mayoristas</span>
                   </div>
 
-                  <div className="flex items-center gap-2 rounded-card bg-success-bg px-4 py-2.5 text-sm font-medium text-white">
+                  <div className="flex items-center gap-2 rounded-card bg-success-bg px-4 py-2.5 text-sm font-medium text-success-fg">
                     <FiTag className="h-4 w-4" />
                     <span className="font-bold">{tiposUnicos.length}</span>
                     <span>tipos</span>
@@ -949,7 +949,7 @@ const AdminMayoristasPage = () => {
                       </span>
                     )}
                     {tipoFilter && (
-                      <span className="rounded-control bg-success-bg px-2 py-1 text-xs font-medium text-white sm:rounded-card sm:px-3 sm:py-2">
+                      <span className="rounded-control bg-success-bg px-2 py-1 text-xs font-medium text-success-fg sm:rounded-card sm:px-3 sm:py-2">
                         <span className="hidden sm:inline">Tipo: </span>
                         {tipoFilter}
                       </span>

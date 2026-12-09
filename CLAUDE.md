@@ -278,22 +278,37 @@ Deuda conocida, con dueño asignado por fase:
   `README_SEO.md` lo documenta como activo. Decidir: cablearlo (declarar las
   deps + script `start`) o borrarlo. Mientras no se decida, las vistas previas
   en WhatsApp las sirven solo las etiquetas OG estáticas de `index.html`.
-- **Contraste: `text-white` sobre `bg-success-bg` y `bg-warning-bg` son
-  42 sitios en 33 archivos, y ninguno pasa.** Medido contra los tokens
-  reales: blanco sobre `#2ec27e` da **2,3:1** y sobre `#e5a50a` da
-  **2,16:1**, cuando el mínimo es 4,5:1. Lo encontró el detector de
-  contraste recorriendo `/paquetes` en claro —ocho insignias "Activo",
-  una por tarjeta—.
-  **El sistema ya declara el par correcto y nadie lo usa**:
-  `--vd-success-fg` y `--vd-warning-fg` son `#1d1d20`, que dan 7,31:1 y
-  7,78:1. El arreglo es cambiar `text-white` por `text-success-fg` /
-  `text-warning-fg` en esos 42 sitios; no hay que tocar ningún token.
-  `bg-destructive-bg` con blanco sí pasa (6,11:1), así que esa se queda.
-  Es residuo del barrido de la fase 4: mapeó los fondos y dejó el
-  `text-white` que venía con ellos. La puerta de contraste de la fase 5
-  se midió sobre los tokens, no sobre los pares fondo/texto que el JSX
-  compone de verdad — el mismo error de método que la puerta de color de
-  la fase 4.
+- **Contraste sobre superficies sólidas: cerrado, y era más grande que
+  los 42 sitios que el primer grep contó.** El grep buscaba `text-white`
+  y un `bg-*-bg` en la **misma línea**, que es el mismo error de método
+  que la puerta de color de la fase 4: deja fuera el par que se compone
+  por un ternario, por un prop, por un mapa de datos o a través de
+  líneas. El barrido por **subárbol con sangría** encontró el resto.
+  Son 32 archivos y los pares medidos eran:
+  blanco sobre `#2ec27e` **2,3:1**, blanco sobre `#e5a50a` **2,16:1**,
+  `text-warning` (`#a66800`) sobre `#e5a50a` **2,9:1**, `text-success`
+  (`#1b7f52`) sobre `#0b4fa3` **1,87:1**, y el peor de todos:
+  **`text-accent` sobre `bg-accent-bg` da 1,00:1**, porque en claro
+  `--vd-accent` y `--vd-accent-bg` son los dos `#0b4fa3`. Eso eran tres
+  textos **invisibles** en el panel de `/iniciar-sesion` y en los de
+  `/registro`, `/verificar-email` y las dos de contraseña, más el banner
+  de resumen de `PricingForm`.
+  **El patrón del arreglo: el par fondo/texto viaja junto.** Donde el
+  fondo lo elige un ternario, un prop (`fondo` de `TarjetaMovil`,
+  `color` de `QuickLink`), un mapa (`badge` de `PapeleraItemCard`,
+  `banda` de `VerifyEmailPage`, `solidBg` de `AdminProfilePage`) o una
+  función (`getRoleIconColors` de `UserCard`), **el token de texto va en
+  la misma cadena que el de fondo**, no en una clase suelta del
+  contenedor. Así no se puede volver a desincronizar.
+  No se tocó ningún token: `--vd-success-fg` / `--vd-warning-fg`
+  (`#1d1d20`) y `--vd-accent-fg` (`#ffffff`) ya estaban declarados.
+  `bg-destructive-bg` con blanco siempre pasó (6,11:1).
+  **Verificado midiendo los 15 pares que el código compone hoy**, contra
+  el CSS del build y en los dos temas: todos pasan, el más justo es
+  `bg-accent-bg` con blanco en oscuro (4,92:1). Como control se midieron
+  los tres pares retirados en la misma pasada, y siguen dando 2,3 / 2,16
+  / 1,00 — así se sabe que el cero no es un cero falso. En el DOM real,
+  el panel de `/iniciar-sesion` pasa de 1,00:1 a **7,89:1**.
 - **`/admin/usuarios` no enseña nunca el error de carga.** `useUsers`
   devuelve `error` y la página no lo renderizaba: si la petición falla, el
   administrador ve el estado vacío ("no hay usuarios") en vez de un
@@ -608,14 +623,44 @@ real con el tema oscuro puesto**, ruta por ruta y contra un build de
 producción. Da una lista verificable en vez de una lista de corazonadas,
 y además **confirma lo que ya está bien**, que es la mitad del valor.
 
-Dos trampas del detector, las dos sufridas:
+Cinco trampas del detector, las cinco sufridas:
 
 - **Ignorar el alfa da falsos positivos.** `bg-card` en oscuro es
   `rgba(255,255,255,.08)`; medido sin componer contra el fondo sale
   luminancia 1,00, es decir blanco puro. Hay que componer.
 - **Un contenedor claro tapado por un `<video>` o una foto no es un
   defecto.** El buzón del héroe es el caso. Cada hallazgo se confirma
-  leyendo el código antes de tocarlo.
+  leyendo el código antes de tocarlo. En el detector eso es: si la
+  cadena de ancestros no llega a un fondo **opaco**, no se cuenta.
+- **Parsear solo `rgb()`/`rgba()` deja ciego al alfa de Tailwind 4.**
+  `bg-success-bg/90` se computa como `oklab(0.72 -0.14 0.06 / 0.9)`, no
+  como `rgba(...)`. Un parser de `rgba` devuelve `null`, el detector lo
+  toma por "sin fondo" y compone contra el ancestro: falso pase o falso
+  fallo, en silencio. **La salida es pintar en un `<canvas>` 1×1**: el
+  canvas parsea `oklab`, `color-mix` y lo que venga, y hace el
+  compositing exacto sin matemáticas propias.
+- **`html`, `body` y `#root` son transparentes en esta app.** El fondo
+  oscuro lo pinta un envoltorio interno, así que un detector que empieza
+  la pila en blanco mide todo el tema oscuro contra blanco. Para medir un
+  par aislado hay que montarlo sobre `bg-window`, que sí es opaco en los
+  dos temas (`#fafafa` / `#242424`).
+- **Medir a mitad de una animación da `cr = 1` en masa.** Con
+  `AnimatePresence` en transición, o con un `AnimatedSection` que aún no
+  ha entrado, un ancestro está a `opacity: 0`: el primer plano compone
+  exactamente al fondo y salen decenas de "fallos" con `fg === bg`. Hay
+  que acumular la opacidad de **todos** los ancestros y saltar lo que no
+  esté a 1, saltar lo que tenga `animationName`, y recorrer la página en
+  scroll antes de medir para que los reveals hayan entrado. Y no vale
+  navegar con `pushState` + `popstate`: las rutas con chunk perezoso
+  quedan a medio montar y se miden 0 elementos sin que se note.
+
+**Y la medición no cubre todo lo que parece.** Sin backend, `/paquetes`
+cae en su estado de error: las insignias "Activo" no se pintan, así que
+ahí el detector mide 31 elementos y ninguna insignia. Cuando el DOM no
+se puede alcanzar, la verificación que queda es medir **los pares que el
+código compone** contra el CSS del build —con los pares retirados en la
+misma pasada, como control— y comprobar por lectura que cada sitio usa
+el par. Eso sí cubre el panel de admin, que no tiene credenciales aquí.
 
 Lo que encontró, ya corregido: cinco páginas enteras blancas en oscuro
 por un envoltorio `from-slate-50 via-white to-blue-50`
@@ -637,7 +682,15 @@ nueve rutas más `/cookies` y una URL inventada salen limpias en oscuro.
 Las tres superficies claras de `/` son píldoras blancas con texto
 `#242424` —botones invertidos a propósito—, y la única de la ficha de
 paquete es el contenedor de Leaflet, que ya estaba anotado. En claro
-salió lo de `text-white` sobre `bg-success-bg`, arriba.
+salió lo de los pares fondo/texto sobre superficie sólida, **ya
+cerrado** (ver arriba).
+
+El espejo en claro, además, se había corrido solo a un ancho. Los
+paneles laterales de auth son `md:flex`: por debajo de 768 px están en
+`display: none` y el detector los salta, que es por lo que los tres
+textos invisibles de `/iniciar-sesion` no salieron en su día. **Medir en
+los dos temas no basta: hay que medir también en los dos lados de cada
+breakpoint que esconde superficie.**
 
 Verificado de paso: una visita anónima con el almacenamiento limpio hace
 **cero** llamadas a `/usuarios/profile`. Los 401 que aparecen en consola

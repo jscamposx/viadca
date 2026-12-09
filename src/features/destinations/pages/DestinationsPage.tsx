@@ -153,7 +153,7 @@ const PackageCard = ({ paquete }: { paquete: PaqueteDeCatalogo }) => {
               {tipoConfig.label}
             </span>
           ) : (
-            <span className="flex items-center gap-1 rounded-full border border-white/20 bg-success-bg px-2.5 py-1 text-xs font-semibold text-white backdrop-blur-sm">
+            <span className="flex items-center gap-1 rounded-full border border-white/20 bg-success-bg px-2.5 py-1 text-xs font-semibold text-success-fg backdrop-blur-sm">
               <svg
                 stroke="currentColor"
                 fill="currentColor"
@@ -534,7 +534,7 @@ const DestinationsPage = () => {
                   >
                     {isDescuentos && (
                       <div className="mb-8 text-center">
-                        <div className="inline-flex animate-pulse items-center gap-2 rounded-full bg-warning-bg px-6 py-2.5 text-sm font-bold text-white">
+                        <div className="inline-flex animate-pulse items-center gap-2 rounded-full bg-warning-bg px-6 py-2.5 text-sm font-bold text-warning-fg">
                           <svg
                             className="h-5 w-5"
                             fill="currentColor"

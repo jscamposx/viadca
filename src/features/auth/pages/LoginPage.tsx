@@ -141,14 +141,14 @@ const LoginPage = () => {
             <div>
               <div className="mb-6">
                 <div className="text-3xl font-bold">VIADCA</div>
-                <div className="text-sm text-accent">by Zafiro Tours</div>
+                <div className="text-sm text-accent-fg">by Zafiro Tours</div>
               </div>
 
               <div className="mt-16 max-w-md">
                 <h2 className="mb-4 text-3xl font-bold md:text-4xl">
                   Descubre el mundo con nosotros
                 </h2>
-                <p className="text-accent opacity-90">
+                <p className="text-accent-fg opacity-90">
                   Accede a tu cuenta para gestionar tus reservas, ver tus viajes
                   próximos y descubrir nuevas experiencias.
                 </p>
@@ -156,7 +156,7 @@ const LoginPage = () => {
             </div>
 
             <div>
-              <div className="flex items-center gap-2 text-sm text-accent">
+              <div className="flex items-center gap-2 text-sm text-accent-fg">
                 <div className="h-3 w-3 animate-pulse rounded-full bg-success/10"></div>
                 <span>+50,000 viajeros satisfechos</span>
               </div>

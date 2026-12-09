@@ -43,19 +43,19 @@ const PapeleraItemCard = ({
       bg: "bg-accent/10",
       text: "text-accent",
       border: "border-accent/25",
-      badge: "bg-accent-bg/90",
+      badge: "bg-accent-bg/90 text-accent-fg",
     },
     mayorista: {
       bg: "bg-success/10",
       text: "text-success",
       border: "border-success/25",
-      badge: "bg-success-bg/90",
+      badge: "bg-success-bg/90 text-success-fg",
     },
     usuario: {
       bg: "bg-warning/10",
       text: "text-warning",
       border: "border-warning/25",
-      badge: "bg-warning-bg/90",
+      badge: "bg-warning-bg/90 text-warning-fg",
     },
   };
   const colors = typeColors[item.type] || typeColors.usuario;
@@ -78,7 +78,7 @@ const PapeleraItemCard = ({
         {/* Badge de urgencia */}
         {isUrgent && (
           <div
-            className={`absolute top-3 left-3 z-10 flex items-center gap-1 rounded-control px-3 py-1.5 text-xs font-bold text-white ${isCritical ? "animate-pulse bg-destructive-bg" : "bg-warning-bg"} `}
+            className={`absolute top-3 left-3 z-10 flex items-center gap-1 rounded-control px-3 py-1.5 text-xs font-bold ${isCritical ? "animate-pulse bg-destructive-bg text-destructive-fg" : "bg-warning-bg text-warning-fg"} `}
           >
             <FiAlertTriangle className="h-4 w-4" />
             <span>
@@ -117,7 +117,7 @@ const PapeleraItemCard = ({
           {/* Badge de tipo */}
           <div className="absolute top-3 right-3">
             <span
-              className={`rounded-control px-3 py-1.5 text-xs font-semibold text-white ${colors.badge} `}
+              className={`rounded-control px-3 py-1.5 text-xs font-semibold ${colors.badge} `}
             >
               {item.type === "paquete"
                 ? "Paquete"
@@ -271,7 +271,7 @@ const PapeleraItemCard = ({
               type="button"
               aria-label={`Restaurar ${item.name}`}
               onClick={() => onRestore(item)}
-              className="flex items-center justify-center gap-2 rounded-card bg-success-bg px-4 py-2.5 text-sm font-semibold text-white transition-all hover:bg-success-bg focus-visible:ring-2 focus-visible:ring-success/30 focus-visible:outline-none sm:py-3"
+              className="flex items-center justify-center gap-2 rounded-card bg-success-bg px-4 py-2.5 text-sm font-semibold text-success-fg transition-all hover:bg-success-bg focus-visible:ring-2 focus-visible:ring-success/30 focus-visible:outline-none sm:py-3"
             >
               <FiRotateCcw className="h-4 w-4" />
               Restaurar

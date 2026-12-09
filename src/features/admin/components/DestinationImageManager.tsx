@@ -155,8 +155,10 @@ const ImageTile = ({
     }}
   >
     <div
-      className={`absolute ${index === 0 ? "bottom-3 left-3" : "top-3 left-3"} z-20 flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold text-white transition-all duration-200 ${
-        index === 0 ? "glow-effect bg-warning-bg" : "bg-fg"
+      className={`absolute ${index === 0 ? "bottom-3 left-3" : "top-3 left-3"} z-20 flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-bold transition-all duration-200 ${
+        index === 0
+          ? "glow-effect bg-warning-bg text-warning-fg"
+          : "bg-fg text-white"
       }`}
     >
       {index === 0 && <FiStar className="h-3 w-3" />}#{index + 1}
@@ -264,8 +266,10 @@ const ImageTile = ({
 
     <div className="absolute right-3 bottom-3 z-20 opacity-0 transition-all duration-200 group-hover:opacity-100">
       <div
-        className={`rounded-full p-1.5 text-white ${
-          image.isUploaded ? "bg-success-bg/80" : "bg-accent-bg/80"
+        className={`rounded-full p-1.5 ${
+          image.isUploaded
+            ? "bg-success-bg/80 text-success-fg"
+            : "bg-accent-bg/80 text-accent-fg"
         }`}
       >
         {image.status === "uploading" && (
@@ -1111,7 +1115,7 @@ const DestinationImageManager = ({
                   <button
                     type="button"
                     onClick={() => fetchImagesFromPexels(destination)}
-                    className="flex w-full items-center justify-center gap-2 rounded-card bg-success-bg px-6 py-3 font-semibold text-white transition-all duration-200 hover:scale-105 hover:bg-success-bg disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100 sm:w-auto"
+                    className="flex w-full items-center justify-center gap-2 rounded-card bg-success-bg px-6 py-3 font-semibold text-success-fg transition-all duration-200 hover:scale-105 hover:bg-success-bg disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100 sm:w-auto"
                     disabled={status === "loading"}
                   >
                     <FiSearch className="h-4 w-4" />
@@ -1202,7 +1206,7 @@ const DestinationImageManager = ({
             <button
               type="button"
               onClick={retryFailedUploads}
-              className="mt-4 inline-flex items-center gap-2 rounded-control bg-warning-bg px-4 py-2 text-sm font-medium text-white shadow transition hover:bg-warning-bg focus:ring-2 focus:ring-warning/30 focus:ring-offset-1 focus:outline-none"
+              className="mt-4 inline-flex items-center gap-2 rounded-control bg-warning-bg px-4 py-2 text-sm font-medium text-warning-fg shadow transition hover:bg-warning-bg focus:ring-2 focus:ring-warning/30 focus:ring-offset-1 focus:outline-none"
             >
               Reintentar fallidas ({failedUploads.length})
             </button>

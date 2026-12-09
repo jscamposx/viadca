@@ -113,7 +113,7 @@ const ResetPasswordPage = () => {
               <h1 className="text-center text-2xl font-bold text-white">
                 Enlace No Válido
               </h1>
-              <p className="mt-1 text-center text-destructive">
+              <p className="mt-1 text-center text-destructive-fg">
                 El enlace de recuperación no es válido o ha expirado
               </p>
             </div>
@@ -183,19 +183,16 @@ const ResetPasswordPage = () => {
           {/* Tarjeta de éxito */}
           <div className="overflow-hidden rounded-card border border-border-subtle bg-card">
             {/* Cabecera con gradiente */}
-            <div className="bg-success-bg px-6 py-6 sm:px-8">
+            <div className="bg-success-bg px-6 py-6 text-success-fg sm:px-8">
               <div className="mb-4 flex items-center justify-center">
                 <div className="rounded-full bg-white/20 p-3">
-                  <FiCheckCircle
-                    className="h-8 w-8 text-white"
-                    aria-hidden="true"
-                  />
+                  <FiCheckCircle className="h-8 w-8" aria-hidden="true" />
                 </div>
               </div>
-              <h1 className="text-center text-2xl font-bold text-white">
+              <h1 className="text-center text-2xl font-bold">
                 ¡Contraseña Restablecida!
               </h1>
-              <p className="mt-1 text-center text-success">
+              <p className="mt-1 text-center">
                 Tu nueva contraseña ha sido guardada
               </p>
             </div>
@@ -213,7 +210,7 @@ const ResetPasswordPage = () => {
 
                 <Link
                   to={ROUTES.login}
-                  className="inline-block w-full transform rounded-control bg-success-bg px-6 py-3 font-semibold text-white transition-all duration-300 hover:-translate-y-0.5"
+                  className="inline-block w-full transform rounded-control bg-success-bg px-6 py-3 font-semibold text-success-fg transition-all duration-300 hover:-translate-y-0.5"
                 >
                   Iniciar Sesión
                 </Link>
@@ -267,7 +264,7 @@ const ResetPasswordPage = () => {
               <h1 className="text-center text-2xl font-bold text-white">
                 Restablecer Contraseña
               </h1>
-              <p className="mt-1 text-center text-accent">
+              <p className="mt-1 text-center text-accent-fg">
                 Crea una nueva contraseña segura
               </p>
             </div>
@@ -277,7 +274,7 @@ const ResetPasswordPage = () => {
               {/* Mensaje de estado */}
               {message && (
                 <div
-                  className="mb-6 flex items-start gap-3 rounded-card border border-destructive/25 bg-destructive/10 p-4 text-destructive"
+                  className="mb-6 flex items-start gap-3 rounded-card border border-destructive/25 bg-destructive/10 p-4 text-destructive-fg"
                   role="alert"
                   aria-live="assertive"
                 >

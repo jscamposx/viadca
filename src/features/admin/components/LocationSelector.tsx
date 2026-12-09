@@ -535,7 +535,7 @@ const LocationSelector = ({
               <button
                 type="button"
                 onClick={handleConfirmNewDestination}
-                className="flex flex-1 items-center justify-center gap-2 rounded-control bg-success-bg px-3 py-2 text-xs font-medium text-white transition-colors hover:bg-success-bg sm:flex-initial sm:px-4 sm:text-sm"
+                className="flex flex-1 items-center justify-center gap-2 rounded-control bg-success-bg px-3 py-2 text-xs font-medium text-success-fg transition-colors hover:bg-success-bg sm:flex-initial sm:px-4 sm:text-sm"
               >
                 <FiCheck className="h-3 w-3 sm:h-4 sm:w-4" />
                 Confirmar

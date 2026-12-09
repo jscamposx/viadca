@@ -606,24 +606,24 @@ const PricingForm = () => {
             {/* Sección de métricas - mejor responsive */}
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
               <div className="space-y-1">
-                <p className="flex items-center gap-1 text-xs font-semibold tracking-wide text-accent uppercase">
+                <p className="flex items-center gap-1 text-xs font-semibold tracking-wide text-accent-fg/80 uppercase">
                   <FiDollarSign className="h-3.5 w-3.5" />
                   Precio Final
                 </p>
-                <p className="text-2xl font-bold text-white sm:text-3xl">
+                <p className="text-2xl font-bold text-accent-fg sm:text-3xl">
                   {formatCurrency(calculations.precioFinal)}
                 </p>
               </div>
 
               {calculations.montoDescuento > 0 && (
                 <div className="space-y-1">
-                  <p className="flex items-center gap-1 text-xs font-semibold tracking-wide text-success uppercase">
+                  <p className="flex items-center gap-1 text-xs font-semibold tracking-wide text-accent-fg/80 uppercase">
                     <FiTrendingDown className="h-3.5 w-3.5" />
                     Descuento
                   </p>
-                  <p className="text-lg font-bold text-success sm:text-xl">
+                  <p className="text-lg font-bold text-accent-fg sm:text-xl">
                     - {formatCurrency(calculations.montoDescuento)}
-                    <span className="ml-2 text-sm text-success">
+                    <span className="ml-2 text-sm text-accent-fg">
                       ({calculations.porcentajeDescuento}%)
                     </span>
                   </p>
@@ -632,13 +632,13 @@ const PricingForm = () => {
 
               {calculations.anticipo > 0 && (
                 <div className="space-y-1">
-                  <p className="flex items-center gap-1 text-xs font-semibold tracking-wide text-success uppercase">
+                  <p className="flex items-center gap-1 text-xs font-semibold tracking-wide text-accent-fg/80 uppercase">
                     <FiCreditCard className="h-3.5 w-3.5" />
                     Anticipo
                   </p>
-                  <p className="text-lg font-bold text-success sm:text-xl">
+                  <p className="text-lg font-bold text-accent-fg sm:text-xl">
                     {formatCurrency(calculations.anticipo)}
-                    <span className="ml-2 text-sm text-success">
+                    <span className="ml-2 text-sm text-accent-fg">
                       ({calculations.porcentajeAnticipo}%)
                     </span>
                   </p>
@@ -650,15 +650,15 @@ const PricingForm = () => {
             <div className="space-y-3">
               {calculations.personas && calculations.precioPorPersona && (
                 <div className="rounded-card border border-accent/25 bg-accent-bg/20 p-4 backdrop-blur-sm">
-                  <p className="flex items-start gap-2 text-xs leading-relaxed text-accent">
+                  <p className="flex items-start gap-2 text-xs leading-relaxed text-accent-fg/80">
                     <FiUsers className="mt-0.5 h-4 w-4 flex-shrink-0" />
                     <span>
                       Equivale a{" "}
-                      <span className="font-bold text-white">
+                      <span className="font-bold text-accent-fg">
                         {formatCurrency(calculations.precioPorPersona)}
                       </span>{" "}
                       por persona para{" "}
-                      <span className="font-bold text-white">
+                      <span className="font-bold text-accent-fg">
                         {calculations.personas}
                       </span>{" "}
                       viajero{calculations.personas > 1 ? "s" : ""}.
@@ -673,24 +673,24 @@ const PricingForm = () => {
                   pintaba nunca, por mucho que se llenaran los dos campos. */}
               {(calculations.vuelo > 0 || calculations.hospedaje > 0) && (
                 <div className="rounded-card border border-white/20 bg-white/10 p-4 backdrop-blur-sm">
-                  <p className="mb-2 text-xs font-semibold tracking-wide text-accent uppercase">
+                  <p className="mb-2 text-xs font-semibold tracking-wide text-accent-fg/80 uppercase">
                     Desglose de Servicios
                   </p>
                   <div className="space-y-1.5">
                     {calculations.vuelo > 0 && (
                       <div className="flex items-center justify-between text-xs">
-                        <span className="flex items-center gap-1.5 text-accent">
+                        <span className="flex items-center gap-1.5 text-accent-fg/80">
                           <FiPackage className="h-3.5 w-3.5" />
                           Vuelo
                         </span>
-                        <span className="font-semibold text-white">
+                        <span className="font-semibold text-accent-fg">
                           {formatCurrency(calculations.vuelo)}
                         </span>
                       </div>
                     )}
                     {calculations.hospedaje > 0 && (
                       <div className="flex items-center justify-between text-xs">
-                        <span className="flex items-center gap-1.5 text-accent">
+                        <span className="flex items-center gap-1.5 text-accent-fg/80">
                           <svg
                             className="h-3.5 w-3.5"
                             fill="none"
@@ -706,7 +706,7 @@ const PricingForm = () => {
                           </svg>
                           Hospedaje
                         </span>
-                        <span className="font-semibold text-white">
+                        <span className="font-semibold text-accent-fg">
                           {formatCurrency(calculations.hospedaje)}
                         </span>
                       </div>

@@ -62,18 +62,18 @@ const PendingApprovalPage = () => {
             </div>
           </div>
 
-          <div className="relative z-10 flex h-full flex-col justify-between p-10 text-white lg:p-12">
+          <div className="relative z-10 flex h-full flex-col justify-between p-10 text-warning-fg lg:p-12">
             <div>
               <div className="mb-6">
                 <div className="text-3xl font-bold">VIADCA</div>
-                <div className="text-sm text-warning">by Zafiro Tours</div>
+                <div className="text-sm text-warning-fg">by Zafiro Tours</div>
               </div>
 
               <div className="mt-12 max-w-md lg:mt-16">
                 <h2 className="mb-4 text-3xl font-bold md:text-4xl">
                   Aprobación Pendiente
                 </h2>
-                <p className="text-warning opacity-90">
+                <p className="text-warning-fg opacity-90">
                   Estamos revisando tu solicitud para garantizar que cumples con
                   todos los requisitos necesarios para acceder al panel
                   administrativo.
@@ -82,11 +82,11 @@ const PendingApprovalPage = () => {
             </div>
 
             <div className="flex flex-col gap-3">
-              <div className="flex items-center gap-2 text-warning">
+              <div className="flex items-center gap-2 text-warning-fg">
                 <FiShield className="h-5 w-5" aria-hidden="true" />
                 <span>Proceso de verificación seguro</span>
               </div>
-              <div className="flex items-center gap-2 text-warning">
+              <div className="flex items-center gap-2 text-warning-fg">
                 <div
                   className="h-3 w-3 animate-pulse rounded-full bg-success/10"
                   aria-hidden="true"
@@ -117,19 +117,16 @@ const PendingApprovalPage = () => {
             {/* Tarjeta principal */}
             <div className="overflow-hidden rounded-card border border-warning/25 bg-card">
               {/* Cabecera con gradiente */}
-              <div className="bg-warning-bg px-6 py-6 text-center sm:px-8">
+              <div className="bg-warning-bg px-6 py-6 text-center text-warning-fg sm:px-8">
                 <div className="mb-4 flex items-center justify-center">
                   <div className="rounded-full bg-white/20 p-3">
-                    <FiClock
-                      className="h-8 w-8 text-white"
-                      aria-hidden="true"
-                    />
+                    <FiClock className="h-8 w-8" aria-hidden="true" />
                   </div>
                 </div>
-                <h1 className="mb-2 text-2xl font-bold text-white">
+                <h1 className="mb-2 text-2xl font-bold">
                   Cuenta Pendiente de Aprobación
                 </h1>
-                <p className="text-center text-warning">
+                <p className="text-center">
                   Tu registro está siendo revisado por nuestro equipo
                 </p>
               </div>
@@ -141,7 +138,7 @@ const PendingApprovalPage = () => {
                   <div className="mb-4 flex items-center gap-3">
                     <div className="rounded-control bg-warning-bg p-2">
                       <FiUser
-                        className="h-5 w-5 text-white"
+                        className="h-5 w-5 text-warning-fg"
                         aria-hidden="true"
                       />
                     </div>
@@ -294,7 +291,7 @@ const PendingApprovalPage = () => {
                       <div className="z-10">
                         <div className="flex h-8 w-8 items-center justify-center rounded-full bg-success-bg">
                           <FiCheckCircle
-                            className="h-4 w-4 text-white"
+                            className="h-4 w-4 text-success-fg"
                             aria-hidden="true"
                           />
                         </div>
@@ -302,7 +299,7 @@ const PendingApprovalPage = () => {
                       <div className="z-10">
                         <div className="flex h-8 w-8 items-center justify-center rounded-full bg-success-bg">
                           <FiCheckCircle
-                            className="h-4 w-4 text-white"
+                            className="h-4 w-4 text-success-fg"
                             aria-hidden="true"
                           />
                         </div>

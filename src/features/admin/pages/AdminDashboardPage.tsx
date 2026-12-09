@@ -98,6 +98,7 @@ const QuickLink = ({
   icon: ComponentType<{ className?: string }>;
   title: string;
   desc: string;
+  /** Par fondo/texto, p. ej. `bg-success-bg text-success-fg`. */
   color?: string;
 }) => (
   <Link
@@ -105,7 +106,7 @@ const QuickLink = ({
     className="group focus-ring-custom relative flex items-center gap-3 rounded-card border border-border-subtle bg-card px-4 py-3 transition-all hover:bg-card focus:outline-none"
   >
     <div
-      className={`rounded-control p-2 text-white shadow ${color || "bg-accent-bg"} transition-transform duration-300 group-hover:scale-110`}
+      className={`rounded-control p-2 shadow ${color || "bg-accent-bg text-accent-fg"} transition-transform duration-300 group-hover:scale-110`}
     >
       <Icon className="h-4 w-4" />
     </div>
@@ -287,28 +288,28 @@ const AdminDashboard = () => {
               icon={FiPlus}
               title="Nuevo Paquete"
               desc="Crear oferta"
-              color="bg-accent-bg"
+              color="bg-accent-bg text-accent-fg"
             />
             <QuickLink
               to={ROUTES.adminWholesalers}
               icon={FiUsers}
               title="Mayoristas"
               desc="Proveedores"
-              color="bg-success-bg"
+              color="bg-success-bg text-success-fg"
             />
             <QuickLink
               to={ROUTES.adminWholesalerNew}
               icon={FiUserPlus}
               title="Nuevo Mayorista"
               desc="Registrar"
-              color="bg-success-bg"
+              color="bg-success-bg text-success-fg"
             />
             <QuickLink
               to={ROUTES.adminUsers}
               icon={FiUsers}
               title="Usuarios"
               desc="Cuentas y roles"
-              color="bg-accent-bg"
+              color="bg-accent-bg text-accent-fg"
             />
             <QuickLink
               to={ROUTES.home}

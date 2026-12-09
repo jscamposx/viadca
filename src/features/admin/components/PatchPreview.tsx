@@ -213,7 +213,7 @@ const PatchPreview = ({
           onClick={() => setIsVisible(!isVisible)}
           className={`flex items-center gap-2 rounded-card border-2 px-4 py-3 text-sm font-medium transition-all duration-300 sm:px-5 sm:py-3 sm:text-base ${
             changeCount > 0
-              ? "animate-pulse border-warning bg-warning-bg text-white hover:bg-warning-bg"
+              ? "animate-pulse border-warning bg-warning-bg text-warning-fg hover:bg-warning-bg"
               : "border-border-subtle bg-card text-muted hover:bg-window"
           }`}
         >

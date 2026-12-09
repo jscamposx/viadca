@@ -23,14 +23,12 @@ const TarjetaMovil = ({
 }: {
   etiqueta: string;
   icono: ComponentType<{ className?: string }>;
+  /** Par fondo/texto, p. ej. `bg-success-bg text-success-fg`. */
   fondo: string;
   valor: ReactNode;
   cargando?: boolean;
 }) => (
-  <div
-    className={cn("rounded-card p-3 text-white", fondo)}
-    aria-label={etiqueta}
-  >
+  <div className={cn("rounded-card p-3", fondo)} aria-label={etiqueta}>
     <div className="flex items-center gap-2">
       <Icono className="h-4 w-4 opacity-95" />
       <span className="text-xs font-medium">{etiqueta}</span>
@@ -125,14 +123,14 @@ const PackageToolbar = ({
           <TarjetaMovil
             etiqueta="Paquetes"
             icono={FiPackage}
-            fondo="bg-accent-bg"
+            fondo="bg-accent-bg text-accent-fg"
             cargando={cargandoTotales}
             valor={(stats?.total ?? stats?.paquetes) || 0}
           />
           <TarjetaMovil
             etiqueta="Activos"
             icono={FiCheckCircle}
-            fondo="bg-success-bg"
+            fondo="bg-success-bg text-success-fg"
             cargando={cargandoTotales}
             valor={stats?.activos ?? 0}
           />

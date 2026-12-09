@@ -77,18 +77,18 @@ const ForgotPasswordPage = () => {
             </div>
           </div>
 
-          <div className="relative z-10 flex h-full flex-col justify-between p-12 text-white">
+          <div className="relative z-10 flex h-full flex-col justify-between p-12 text-success-fg">
             <div>
               <div className="mb-6">
                 <div className="text-3xl font-bold">VIADCA</div>
-                <div className="text-sm text-success">by Zafiro Tours</div>
+                <div className="text-sm text-success-fg">by Zafiro Tours</div>
               </div>
 
               <div className="mt-16 max-w-md">
                 <h2 className="mb-4 text-3xl font-bold md:text-4xl">
                   Seguridad ante todo
                 </h2>
-                <p className="text-success opacity-90">
+                <p className="text-success-fg opacity-90">
                   Protegemos tus datos y te ayudamos a recuperar el acceso a tu
                   cuenta de forma segura.
                 </p>
@@ -96,7 +96,7 @@ const ForgotPasswordPage = () => {
             </div>
 
             <div>
-              <div className="flex items-center gap-2 text-sm text-success">
+              <div className="flex items-center gap-2 text-sm text-success-fg">
                 <div className="h-3 w-3 animate-pulse rounded-full bg-card"></div>
                 <span>+50,000 viajeros protegidos</span>
               </div>
@@ -111,7 +111,7 @@ const ForgotPasswordPage = () => {
             <div className="mb-6 text-center md:hidden">
               <div className="mb-4 flex justify-center">
                 <div className="inline-flex rounded-full bg-success-bg p-3">
-                  <FiCheckCircle className="h-8 w-8 text-white" />
+                  <FiCheckCircle className="h-8 w-8 text-success-fg" />
                 </div>
               </div>
               <h1 className="mb-1 text-2xl font-bold text-fg">
@@ -155,7 +155,7 @@ const ForgotPasswordPage = () => {
                 <div className="space-y-6">
                   <Link
                     to={ROUTES.login}
-                    className="inline-block w-full transform rounded-card bg-success-bg px-6 py-3.5 text-center font-semibold text-white transition-all duration-300 hover:-translate-y-0.5"
+                    className="inline-block w-full transform rounded-card bg-success-bg px-6 py-3.5 text-center font-semibold text-success-fg transition-all duration-300 hover:-translate-y-0.5"
                   >
                     Volver al Login
                   </Link>
@@ -233,14 +233,14 @@ const ForgotPasswordPage = () => {
             <div>
               <div className="mb-6">
                 <div className="text-3xl font-bold">VIADCA</div>
-                <div className="text-sm text-accent">by Zafiro Tours</div>
+                <div className="text-sm text-accent-fg">by Zafiro Tours</div>
               </div>
 
               <div className="mt-16 max-w-md">
                 <h2 className="mb-4 text-3xl font-bold md:text-4xl">
                   Recupera tu acceso
                 </h2>
-                <p className="text-accent opacity-90">
+                <p className="text-accent-fg opacity-90">
                   Te ayudaremos a restablecer tu contraseña de forma segura y
                   rápida.
                 </p>
@@ -248,7 +248,7 @@ const ForgotPasswordPage = () => {
             </div>
 
             <div>
-              <div className="flex items-center gap-2 text-sm text-accent">
+              <div className="flex items-center gap-2 text-sm text-accent-fg">
                 <div className="h-3 w-3 animate-pulse rounded-full bg-success/10"></div>
                 <span>Sistema de seguridad certificado</span>
               </div>

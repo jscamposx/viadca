@@ -204,7 +204,7 @@ const NewMayoristaPage = () => {
                     {nombreEscrito && !errors.nombre && (
                       <div className="absolute top-1/2 right-4 -translate-y-1/2 transform">
                         <div className="rounded-full bg-success-bg p-1">
-                          <FiCheckCircle className="h-4 w-4 text-white" />
+                          <FiCheckCircle className="h-4 w-4 text-success-fg" />
                         </div>
                       </div>
                     )}
@@ -275,7 +275,7 @@ const NewMayoristaPage = () => {
                     {tipoElegido && !errors.tipo_producto && (
                       <div className="absolute top-1/2 right-12 -translate-y-1/2 transform">
                         <div className="rounded-full bg-success-bg p-1">
-                          <FiCheckCircle className="h-4 w-4 text-white" />
+                          <FiCheckCircle className="h-4 w-4 text-success-fg" />
                         </div>
                       </div>
                     )}

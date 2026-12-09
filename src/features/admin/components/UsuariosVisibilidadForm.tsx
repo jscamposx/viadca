@@ -95,7 +95,7 @@ const UsuariosVisibilidadForm = () => {
             }`}
           >
             {tipoAcceso === "publico" && (
-              <div className="absolute -top-2 -right-2 rounded-full bg-success-bg p-1.5 text-white">
+              <div className="absolute -top-2 -right-2 rounded-full bg-success-bg p-1.5 text-success-fg">
                 <FiCheck className="h-4 w-4" />
               </div>
             )}
@@ -105,7 +105,7 @@ const UsuariosVisibilidadForm = () => {
                 className={`w-fit rounded-card p-3 ${tipoAcceso === "publico" ? "bg-success-bg" : "bg-success/10"}`}
               >
                 <FiGlobe
-                  className={`h-6 w-6 ${tipoAcceso === "publico" ? "text-white" : "text-success"}`}
+                  className={`h-6 w-6 ${tipoAcceso === "publico" ? "text-success-fg" : "text-success"}`}
                 />
               </div>
 
@@ -412,10 +412,12 @@ const UsuariosVisibilidadForm = () => {
           <div className="flex items-center gap-3">
             <div
               className={`rounded-card p-2.5 transition-all duration-300 ${
-                activo ? "bg-success-bg" : "bg-divider"
+                activo
+                  ? "bg-success-bg text-success-fg"
+                  : "bg-divider text-muted"
               }`}
             >
-              <FiPackage className="h-5 w-5 text-white" />
+              <FiPackage className="h-5 w-5" />
             </div>
             <div>
               <h4 className="text-base font-bold text-fg sm:text-lg">

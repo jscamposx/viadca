@@ -718,7 +718,7 @@ function PackageViewPage() {
                       <section className="rounded-card border border-border-subtle/70 bg-card p-6 backdrop-blur transition-all duration-300 hover:border-border-subtle/80 md:p-7">
                         <div className="mb-4 flex items-start gap-5">
                           <div className="flex h-14 w-14 items-center justify-center rounded-card bg-warning-bg">
-                            <FiSun className="h-7 w-7 text-white" />
+                            <FiSun className="h-7 w-7 text-warning-fg" />
                           </div>
                           <div className="flex-1">
                             <h2 className="text-2xl leading-tight font-bold text-fg sm:text-3xl">
@@ -777,7 +777,7 @@ function PackageViewPage() {
                     <section className="rounded-card border border-border-subtle/70 bg-card p-6 backdrop-blur transition-all duration-300 hover:border-border-subtle/80 md:p-7">
                       <div className="mb-4 flex items-start gap-5">
                         <div className="flex h-14 w-14 items-center justify-center rounded-card bg-success-bg">
-                          <FiCalendar className="h-7 w-7 text-white" />
+                          <FiCalendar className="h-7 w-7 text-success-fg" />
                         </div>
                         <div className="flex-1">
                           <h2 className="text-2xl leading-tight font-bold text-fg sm:text-3xl">
@@ -799,7 +799,7 @@ function PackageViewPage() {
                     <section className="rounded-card border border-border-subtle/70 bg-card p-6 backdrop-blur transition-all duration-300 hover:border-border-subtle/80 md:p-7">
                       <div className="mb-4 flex items-start gap-5">
                         <div className="flex h-14 w-14 items-center justify-center rounded-card bg-warning-bg">
-                          <FiHome className="h-7 w-7 text-white" />
+                          <FiHome className="h-7 w-7 text-warning-fg" />
                         </div>
                         <div className="flex-1">
                           <h2 className="text-2xl leading-tight font-bold text-fg sm:text-3xl">
@@ -825,7 +825,7 @@ function PackageViewPage() {
                       <section className="group flex h-full flex-col rounded-card border border-border-subtle bg-card p-6 transition-all duration-500">
                         <div className="mb-6 flex items-center gap-4">
                           <div className="flex h-12 w-12 items-center justify-center rounded-card bg-warning-bg transition-transform duration-300 md:group-hover:scale-110">
-                            <FiInfo className="h-6 w-6 text-white" />
+                            <FiInfo className="h-6 w-6 text-warning-fg" />
                           </div>
                           <div>
                             <h3 className="text-xl font-bold text-fg sm:text-2xl">
@@ -880,7 +880,7 @@ function PackageViewPage() {
                       <section className="group rounded-card border border-border-subtle bg-card p-6 transition-all duration-500">
                         <div className="mb-6 flex items-center gap-4">
                           <div className="flex h-12 w-12 items-center justify-center rounded-card bg-success-bg transition-transform duration-300 md:group-hover:scale-110">
-                            <FiCheckSquare className="h-6 w-6 text-white" />
+                            <FiCheckSquare className="h-6 w-6 text-success-fg" />
                           </div>
                           <div>
                             <h3 className="text-xl font-bold text-fg sm:text-2xl">

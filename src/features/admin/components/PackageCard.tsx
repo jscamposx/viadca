@@ -130,7 +130,7 @@ const PackageCard = ({
           <div
             className={`rounded-control border px-2 py-1 text-xs font-semibold backdrop-blur-sm sm:rounded-card sm:px-3 sm:py-1.5 ${
               paquete.activo
-                ? "border-success bg-success-bg text-white"
+                ? "border-success bg-success-bg text-success-fg"
                 : "border-destructive bg-destructive-bg text-white"
             }`}
           >
@@ -333,7 +333,7 @@ const PackageCard = ({
             {/* Exportar */}
             <button
               onClick={() => onExportar(paquete.id)}
-              className="group/exportar flex transform items-center justify-center gap-1 rounded-control bg-success-bg px-2 py-2.5 text-xs font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:scale-105 sm:gap-2 sm:rounded-card sm:px-4 sm:py-3 sm:text-sm"
+              className="group/exportar flex transform items-center justify-center gap-1 rounded-control bg-success-bg px-2 py-2.5 text-xs font-semibold text-success-fg transition-all duration-300 hover:-translate-y-1 hover:scale-105 sm:gap-2 sm:rounded-card sm:px-4 sm:py-3 sm:text-sm"
               title="Exportar a Excel"
             >
               <FiDownload className="h-3 w-3 transition-all duration-300 group-hover/exportar:translate-y-2 group-hover/exportar:scale-125 group-hover/exportar:text-success sm:h-4 sm:w-4" />
@@ -346,7 +346,7 @@ const PackageCard = ({
             {/* Mover a papelera */}
             <button
               onClick={() => onEliminar(paquete.id, paquete.titulo)}
-              className="group/eliminar flex transform items-center justify-center gap-1 rounded-control bg-warning-bg px-2 py-2.5 text-xs font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:scale-105 sm:gap-2 sm:rounded-card sm:px-4 sm:py-3 sm:text-sm"
+              className="group/eliminar flex transform items-center justify-center gap-1 rounded-control bg-warning-bg px-2 py-2.5 text-xs font-semibold text-warning-fg transition-all duration-300 hover:-translate-y-1 hover:scale-105 sm:gap-2 sm:rounded-card sm:px-4 sm:py-3 sm:text-sm"
               title="Mover a papelera"
             >
               <FiTrash2 className="h-3 w-3 transition-all duration-300 group-hover/eliminar:scale-125 group-hover/eliminar:-rotate-12 group-hover/eliminar:text-warning sm:h-4 sm:w-4" />

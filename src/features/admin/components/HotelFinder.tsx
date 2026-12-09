@@ -634,7 +634,7 @@ const HotelFinder = ({
                                     Personalizado
                                   </span>
                                 ) : (
-                                  <span className="flex items-center gap-1 rounded-full bg-success-bg px-2 py-1 text-xs font-medium text-white">
+                                  <span className="flex items-center gap-1 rounded-full bg-success-bg px-2 py-1 text-xs font-medium text-success-fg">
                                     <svg
                                       className="h-3 w-3"
                                       fill="none"
@@ -661,7 +661,7 @@ const HotelFinder = ({
 
                               {/* Badge de selección */}
                               {isSelected && (
-                                <div className="absolute top-3 right-3 flex items-center gap-1 rounded-full bg-success-bg px-2 py-1 text-xs font-medium text-white">
+                                <div className="absolute top-3 right-3 flex items-center gap-1 rounded-full bg-success-bg px-2 py-1 text-xs font-medium text-success-fg">
                                   <svg
                                     className="h-3 w-3"
                                     fill="none"
@@ -704,7 +704,7 @@ const HotelFinder = ({
 
                               {/* Indicador de calidad */}
                               {Number(hotel.estrellas ?? 0) >= 4.5 && (
-                                <div className="absolute right-3 bottom-3 flex items-center gap-1 rounded-control bg-warning-bg px-2 py-1 text-xs text-white">
+                                <div className="absolute right-3 bottom-3 flex items-center gap-1 rounded-control bg-warning-bg px-2 py-1 text-xs text-warning-fg">
                                   <svg
                                     className="h-3 w-3"
                                     fill="currentColor"
@@ -804,10 +804,10 @@ const HotelFinder = ({
                               type="button"
                               aria-pressed={isSelected}
                               onClick={() => handleSelectHotel(hotel)}
-                              className={`flex w-full items-center justify-center gap-2 rounded-control px-3 py-2 font-medium text-white transition-all duration-200 ${
+                              className={`flex w-full items-center justify-center gap-2 rounded-control px-3 py-2 font-medium transition-all duration-200 ${
                                 isSelected
-                                  ? "bg-success-bg hover:bg-success-bg"
-                                  : "bg-accent-bg hover:bg-accent-bg"
+                                  ? "bg-success-bg text-success-fg hover:bg-success-bg"
+                                  : "bg-accent-bg text-accent-fg hover:bg-accent-bg"
                               } ${isLoadingHotelImages ? "cursor-wait opacity-75" : ""}`}
                               disabled={isLoadingHotelImages}
                             >
