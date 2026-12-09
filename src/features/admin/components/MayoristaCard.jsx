@@ -85,11 +85,11 @@ const MayoristaCard = ({ mayorista, onDelete }) => {
             {/* Editar */}
             <Link
               to={`/admin/mayoristas/editar/${mayorista.id}`}
-              className="grupo/editar flex transform items-center justify-center gap-2 rounded-card bg-accent-bg px-4 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:scale-105"
+              className="group/editar flex transform items-center justify-center gap-2 rounded-card bg-accent-bg px-4 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:scale-105"
               title="Editar mayorista"
             >
-              <FiEdit2 className="grupo-hover/editar:scale-110 grupo-hover/editar:rotate-45 h-4 w-4 transition-all duration-300" />
-              <span className="grupo-hover/editar:tracking-wide transition-all duration-200">
+              <FiEdit2 className="h-4 w-4 transition-all duration-300 group-hover/editar:scale-110 group-hover/editar:rotate-45" />
+              <span className="transition-all duration-200 group-hover/editar:tracking-wide">
                 Editar
               </span>
             </Link>
@@ -97,11 +97,11 @@ const MayoristaCard = ({ mayorista, onDelete }) => {
             {/* Mover a papelera */}
             <button
               onClick={() => onDelete?.(mayorista.id, mayorista.nombre)}
-              className="grupo/eliminar flex transform items-center justify-center gap-2 rounded-card bg-warning-bg px-4 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:scale-105"
+              className="group/eliminar flex transform items-center justify-center gap-2 rounded-card bg-warning-bg px-4 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:scale-105"
               title="Mover a papelera"
             >
-              <FiTrash2 className="grupo-hover/eliminar:scale-125 grupo-hover/eliminar:rotate-12 h-4 w-4 transition-all duration-300" />
-              <span className="grupo-hover/eliminar:font-bold transition-all duration-200">
+              <FiTrash2 className="h-4 w-4 transition-all duration-300 group-hover/eliminar:scale-125 group-hover/eliminar:rotate-12" />
+              <span className="transition-all duration-200 group-hover/eliminar:font-bold">
                 Eliminar
               </span>
             </button>

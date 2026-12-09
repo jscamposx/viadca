@@ -712,7 +712,7 @@ const AdminPaquetes = () => {
               <input
                 type="text"
                 placeholder="Buscar por título, precio o destino..."
-                className="duración-200 w-full rounded-control border border-accent/25 bg-accent/10 py-3 pr-3 pl-10 text-sm font-medium transition-all focus:border-accent focus:ring-2 focus:ring-accent/30 sm:rounded-card sm:py-4 sm:pr-4 sm:pl-12"
+                className="w-full rounded-control border border-accent/25 bg-accent/10 py-3 pr-3 pl-10 text-sm font-medium transition-all duration-200 focus:border-accent focus:ring-2 focus:ring-accent/30 sm:rounded-card sm:py-4 sm:pr-4 sm:pl-12"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
               />
@@ -1650,7 +1650,7 @@ const AdminPaquetes = () => {
                       <div className="mb-3 grid grid-cols-3 gap-1.5 sm:mb-4 sm:grid-cols-4 sm:gap-2">
                         {paquete.fecha_inicio && (
                           <div className="cursor-pointer rounded-control bg-accent/10 p-2 text-center transition-all duration-200 hover:scale-105 hover:bg-accent/10 sm:rounded-card sm:p-3">
-                            <FiCalendar className="duración-200 mx-auto mb-1 h-3 w-3 text-accent transition-transform sm:h-4 sm:w-4" />
+                            <FiCalendar className="mx-auto mb-1 h-3 w-3 text-accent transition-transform duration-200 sm:h-4 sm:w-4" />
                             <div className="text-xs font-medium text-accent">
                               {new Date(
                                 paquete.fecha_inicio,
@@ -1665,7 +1665,7 @@ const AdminPaquetes = () => {
                         {paquete.mayoristas &&
                           paquete.mayoristas.length > 0 && (
                             <div className="cursor-pointer rounded-control bg-accent/10 p-2 text-center transition-all duration-200 hover:scale-105 hover:bg-accent/10 sm:rounded-card sm:p-3">
-                              <FiUsers className="duración-200 mx-auto mb-1 h-3 w-3 text-accent transition-transform sm:h-4 sm:w-4" />
+                              <FiUsers className="mx-auto mb-1 h-3 w-3 text-accent transition-transform duration-200 sm:h-4 sm:w-4" />
                               <div className="text-xs font-medium text-accent">
                                 {paquete.mayoristas.length}{" "}
                                 <span className="hidden sm:inline">mayor.</span>
@@ -1675,7 +1675,7 @@ const AdminPaquetes = () => {
 
                         {paquete.destinos && paquete.destinos.length > 0 && (
                           <div className="cursor-pointer rounded-control bg-success/10 p-2 text-center transition-all duration-200 hover:scale-105 hover:bg-success/10 sm:rounded-card sm:p-3">
-                            <FiMapPin className="duración-200 mx-auto mb-1 h-3 w-3 text-success transition-transform sm:h-4 sm:w-4" />
+                            <FiMapPin className="mx-auto mb-1 h-3 w-3 text-success transition-transform duration-200 sm:h-4 sm:w-4" />
                             <div className="text-xs font-medium text-success">
                               {paquete.destinos.length}{" "}
                               <span className="hidden sm:inline">dest.</span>
@@ -1688,7 +1688,7 @@ const AdminPaquetes = () => {
                           className="cursor-pointer rounded-control bg-warning/10 p-2 text-center transition-all duration-200 hover:scale-105 hover:bg-warning/10 sm:rounded-card sm:p-3"
                           title={`Moneda: ${sanitizeMoneda(paquete?.moneda)}`}
                         >
-                          <FiDollarSign className="duración-200 mx-auto mb-1 h-3 w-3 text-warning transition-transform sm:h-4 sm:w-4" />
+                          <FiDollarSign className="mx-auto mb-1 h-3 w-3 text-warning transition-transform duration-200 sm:h-4 sm:w-4" />
                           <div className="text-xs font-medium tracking-wide text-warning uppercase">
                             {sanitizeMoneda(paquete?.moneda)}
                           </div>
@@ -1786,11 +1786,11 @@ const AdminPaquetes = () => {
                           to={toPackage(paquete.url)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="grupo/vista-previa flex transform items-center justify-center gap-1 rounded-control border border-border-subtle bg-window px-2 py-2.5 text-xs font-semibold text-fg transition-all duration-300 hover:-translate-y-1 hover:scale-105 hover:text-accent sm:gap-2 sm:rounded-card sm:px-4 sm:py-3 sm:text-sm"
+                          className="group/vista-previa flex transform items-center justify-center gap-1 rounded-control border border-border-subtle bg-window px-2 py-2.5 text-xs font-semibold text-fg transition-all duration-300 hover:-translate-y-1 hover:scale-105 hover:text-accent sm:gap-2 sm:rounded-card sm:px-4 sm:py-3 sm:text-sm"
                           title="Vista previa del paquete"
                         >
-                          <FiEye className="grupo-hover/vista-previa:scale-125 grupo-hover/vista-previa:text-accent h-3 w-3 transition-all duration-300 sm:h-4 sm:w-4" />
-                          <span className="grupo-hover/vista-previa:font-bold hidden transition-all duration-200 sm:inline">
+                          <FiEye className="h-3 w-3 transition-all duration-300 group-hover/vista-previa:scale-125 group-hover/vista-previa:text-accent sm:h-4 sm:w-4" />
+                          <span className="hidden transition-all duration-200 group-hover/vista-previa:font-bold sm:inline">
                             Vista previa
                           </span>
                           <span className="sm:hidden">Ver</span>
@@ -1799,11 +1799,11 @@ const AdminPaquetes = () => {
                         {/* Editar */}
                         <Link
                           to={`/admin/paquetes/editar/${paquete.id}`}
-                          className="grupo/editar flex transform items-center justify-center gap-1 rounded-control bg-accent-bg px-2 py-2.5 text-xs font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:scale-105 sm:gap-2 sm:rounded-card sm:px-4 sm:py-3 sm:text-sm"
+                          className="group/editar flex transform items-center justify-center gap-1 rounded-control bg-accent-bg px-2 py-2.5 text-xs font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:scale-105 sm:gap-2 sm:rounded-card sm:px-4 sm:py-3 sm:text-sm"
                           title="Editar paquete"
                         >
-                          <FiEdit2 className="grupo-hover/editar:scale-110 grupo-hover/editar:rotate-45 grupo-hover/editar:text-warning h-3 w-3 transition-all duration-300 sm:h-4 sm:w-4" />
-                          <span className="grupo-hover/editar:tracking-wide hidden transition-all duration-200 sm:inline">
+                          <FiEdit2 className="h-3 w-3 transition-all duration-300 group-hover/editar:scale-110 group-hover/editar:rotate-45 group-hover/editar:text-warning sm:h-4 sm:w-4" />
+                          <span className="hidden transition-all duration-200 group-hover/editar:tracking-wide sm:inline">
                             Editar
                           </span>
                           <span className="sm:hidden">Editar</span>
@@ -1815,11 +1815,11 @@ const AdminPaquetes = () => {
                         {/* Exportar */}
                         <button
                           onClick={() => handleExport(paquete.id)}
-                          className="grupo/exportar flex transform items-center justify-center gap-1 rounded-control bg-success-bg px-2 py-2.5 text-xs font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:scale-105 sm:gap-2 sm:rounded-card sm:px-4 sm:py-3 sm:text-sm"
+                          className="group/exportar flex transform items-center justify-center gap-1 rounded-control bg-success-bg px-2 py-2.5 text-xs font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:scale-105 sm:gap-2 sm:rounded-card sm:px-4 sm:py-3 sm:text-sm"
                           title="Exportar a Excel"
                         >
-                          <FiDownload className="grupo-hover/exportar:scale-125 grupo-hover/exportar:translate-y-2 grupo-hover/exportar:text-success h-3 w-3 transition-all duration-300 sm:h-4 sm:w-4" />
-                          <span className="grupo-hover/exportar:font-bold grupo-hover/exportar:text-success hidden transition-all duration-200 sm:inline">
+                          <FiDownload className="h-3 w-3 transition-all duration-300 group-hover/exportar:translate-y-2 group-hover/exportar:scale-125 group-hover/exportar:text-success sm:h-4 sm:w-4" />
+                          <span className="hidden transition-all duration-200 group-hover/exportar:font-bold group-hover/exportar:text-success sm:inline">
                             Exportar
                           </span>
                           <span className="sm:hidden">Excel</span>
@@ -1830,11 +1830,11 @@ const AdminPaquetes = () => {
                           onClick={() =>
                             handleDelete(paquete.id, paquete.titulo)
                           }
-                          className="grupo/eliminar flex transform items-center justify-center gap-1 rounded-control bg-warning-bg px-2 py-2.5 text-xs font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:scale-105 sm:gap-2 sm:rounded-card sm:px-4 sm:py-3 sm:text-sm"
+                          className="group/eliminar flex transform items-center justify-center gap-1 rounded-control bg-warning-bg px-2 py-2.5 text-xs font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:scale-105 sm:gap-2 sm:rounded-card sm:px-4 sm:py-3 sm:text-sm"
                           title="Mover a papelera"
                         >
-                          <FiTrash2 className="grupo-hover/eliminar:scale-125 grupo-hover/eliminar:-rotate-12 grupo-hover/eliminar:text-warning h-3 w-3 transition-all duration-300 sm:h-4 sm:w-4" />
-                          <span className="grupo-hover/eliminar:font-bold hidden transition-all duration-200 sm:inline">
+                          <FiTrash2 className="h-3 w-3 transition-all duration-300 group-hover/eliminar:scale-125 group-hover/eliminar:-rotate-12 group-hover/eliminar:text-warning sm:h-4 sm:w-4" />
+                          <span className="hidden transition-all duration-200 group-hover/eliminar:font-bold sm:inline">
                             Eliminar
                           </span>
                           <span className="sm:hidden">Eliminar</span>
@@ -1905,19 +1905,19 @@ const AdminPaquetes = () => {
                       </span>
                     )}
                     {tipoProductoFilter && (
-                      <span className="sm:rounded-XL rounded-control bg-success-bg px-2 py-1 text-xs font-medium text-white sm:px-3 sm:py-2">
+                      <span className="rounded-control bg-success-bg px-2 py-1 text-xs font-medium text-white sm:rounded-card sm:px-3 sm:py-2">
                         <span className="hidden sm:inline">Tipo: </span>
                         {tipoProductoFilter}
                       </span>
                     )}
                     {(priceFilter.min || priceFilter.max) && (
-                      <span className="sm:rounded-XL rounded-control bg-warning-bg px-2 py-1 text-xs font-medium text-white sm:px-3 sm:py-2">
+                      <span className="rounded-control bg-warning-bg px-2 py-1 text-xs font-medium text-white sm:rounded-card sm:px-3 sm:py-2">
                         <span className="hidden sm:inline">Precio: </span>$
                         {priceFilter.min || "0"} - ${priceFilter.max || "∞"}
                       </span>
                     )}
                     {favoritoFilter && (
-                      <span className="sm:rounded-XL flex items-center gap-1 rounded-control bg-warning-bg px-2 py-1 text-xs font-medium text-warning sm:px-3 sm:py-2">
+                      <span className="flex items-center gap-1 rounded-control bg-warning-bg px-2 py-1 text-xs font-medium text-warning sm:rounded-card sm:px-3 sm:py-2">
                         <FiStar className="h-3 w-3" /> Favoritos
                       </span>
                     )}
@@ -1929,10 +1929,10 @@ const AdminPaquetes = () => {
               <div className="flex flex-col justify-center gap-3 sm:flex-row sm:gap-4">
                 <button
                   onClick={clearFilters}
-                  className="group duración-300 transform rounded-card border border-border-subtle bg-window px-4 py-2.5 text-sm font-semibold text-fg transition-all hover:-translate-y-1 sm:rounded-card sm:px-6 sm:py-3 sm:text-base"
+                  className="group transform rounded-card border border-border-subtle bg-window px-4 py-2.5 text-sm font-semibold text-fg transition-all duration-300 hover:-translate-y-1 sm:rounded-card sm:px-6 sm:py-3 sm:text-base"
                 >
                   <span className="flex items-center justify-center gap-2">
-                    <FiX className="duración-200 h-4 w-4 transition-transform group-hover:rotate-90" />
+                    <FiX className="h-4 w-4 transition-transform duration-200 group-hover:rotate-90" />
                     <span className="hidden sm:inline">Limpiar filtros</span>
                     <span className="sm:hidden">Limpiar</span>
                   </span>
@@ -1940,10 +1940,10 @@ const AdminPaquetes = () => {
 
                 <Link
                   to={ROUTES.adminPackageNew}
-                  className="group duración-300 transform rounded-card bg-accent-bg px-4 py-2.5 text-sm font-semibold text-white transition-all hover:-translate-y-1 sm:rounded-card sm:px-6 sm:py-3 sm:text-base"
+                  className="group transform rounded-card bg-accent-bg px-4 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-1 sm:rounded-card sm:px-6 sm:py-3 sm:text-base"
                 >
                   <span className="flex items-center justify-center gap-2">
-                    <FiPlus className="duración-200 h-4 w-4 transition-transform group-hover:rotate-90" />
+                    <FiPlus className="h-4 w-4 transition-transform duration-200 group-hover:rotate-90" />
                     <span className="hidden sm:inline">
                       Crear nuevo paquete
                     </span>
