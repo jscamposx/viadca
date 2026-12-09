@@ -204,9 +204,11 @@ curl -A facebookexternalhit https://www.viadca.app/paquetes/<codigo> | grep "og:
 dominio derivados de 16 esquemas Zod por `z.infer`, no escritos a mano).
 
 **Los nueve formularios ya están en React Hook Form + Zod** menos
-`PackageForm`, que va con la descomposición de `usePackageForm`. Los
-esquemas viven en `features/<dominio>/schemas.ts` (auth, admin, profile),
-con 99 pruebas en 10 suites.
+`PackageForm`: su validación ya es Zod (`PaqueteFormSchema`), pero sus
+nueve subcomponentes siguen tomando `formData` + `onChange` en vez de
+estar conectados a RHF. Los esquemas viven en
+`features/<dominio>/schemas.ts` (auth, admin, profile), con 158 pruebas
+en 13 suites.
 
 **`AdminPackagesPage` ya está descompuesta**: 2.062 líneas → 250 de
 ensamblaje, repartidas en cuatro hooks (`usePackageFilters`,
@@ -217,13 +219,20 @@ porque el backend no lo soporta: con otro filtro puesto `getPaquetes`
 manda `noPagination=true` y entonces filtra sobre todo, y sin ninguno
 solo sobre la página visible.
 
-Queda de la fase 9: descomposición de `usePackageForm` (1.775 líneas) y
+**`usePackageForm` ya está descompuesta**: 1.775 líneas → 102 de
+composición, en tres hooks (`usePackageDestinations`, `useHotelImages`,
+`usePackageSubmit`) y tres módulos puros (`packageFormMapper`,
+`packagePayload`, `packageImages`). La forma que devuelve el hook —las 19
+claves— no cambió, por el mismo motivo que `useAuth()` (excepción 8).
+
+Queda de la fase 9: conectar los nueve subcomponentes de `PackageForm` a
+RHF (hoy toman `formData` + `onChange`; la validación ya es Zod) y
 convertir los `.js` y `.jsx` restantes para poder quitar `allowJs` y
 encender `typescript-eslint` con comprobación de tipos.
 
 Deuda conocida, con dueño asignado por fase:
 
-- **`pnpm lint` falla con 68 errores y 31 warnings, y es preexistente**
+- **`pnpm lint` falla con 61 errores y 30 warnings, y es preexistente**
   (en `main` eran 155 y 28; al cerrar la fase 7 eran 124 y la 8, 101; la
   migración a TypeScript cierra unos 16 por carpeta convertida). Son casi todos
   `no-unused-vars`, parámetros de `catch` sin usar y `no-prototype-builtins`.
@@ -310,7 +319,8 @@ tsconfig.
 ### Pruebas y capa de datos
 
 Alcance deliberadamente estrecho: las superficies puras donde un fallo es
-silencioso. Hoy, 20 pruebas en 4 suites:
+silencioso, más dos suites de costura donde no hay otra forma de
+verificar. Hoy, 158 pruebas en 13 suites:
 
 - Conflictos de `cn()` con tokens propios (`src/shared/utils/cn.test.js`).
 - Invariante `SITEMAP_ROUTES ⊆ ROUTES` (`src/app/routes.test.js`).
@@ -322,6 +332,21 @@ silencioso. Hoy, 20 pruebas en 4 suites:
   `StrictMode`: visita anónima sin golpear `/usuarios/profile`, deduplicación,
   login/logout y limpieza ante `401` (`src/app/AuthContext.test.jsx`).
 
+- Los esquemas Zod de los nueve formularios, un caso por rama de fallo.
+- El formulario de paquete, en los dos sentidos: `packageFormMapper`
+  (backend → formulario), `packagePayload` (formulario → backend) y
+  `PaqueteFormSchema`.
+- `usePackageForm` compuesta bajo `StrictMode`, con la API y Cloudinary
+  mockeados: que crear mande el payload que el backend espera y que
+  editar mande solo el campo que cambió.
+- `AdminPackagesPage` renderizada con los hooks de datos mockeados.
+
+**Las dos últimas existen porque no hay credenciales de admin en este
+entorno**: el panel no se puede recorrer a mano, así que montar la página
+y el hook con datos falsos es la única verificación que queda. No es
+cobertura, es la sustituta de los puntos 8 y 9 del smoke manual. Atraparon
+cuatro roturas reales antes de pasar.
+
 `pnpm verify` encadena lint, typecheck, test y build.
 
 **Escribir dos parámetros de URL en el mismo manejador necesita que
@@ -332,6 +357,18 @@ no de la escritura anterior. Dos `setX("")` seguidos dejaban solo el
 panel. El hook ahora compone todas las escrituras de un mismo tick sobre
 la misma `URLSearchParams`; si algún día se escribe la query a mano con
 `useSearchParams`, el problema vuelve.
+
+**`PaqueteFormSchema` valida el objeto entero en un `superRefine`**, no
+da un tipo Zod a cada campo, y es a propósito. Los valores vienen de
+`<input>`: un campo puede ser cadena, número, `null` o estar ausente, y
+las tres últimas cosas significan "vacío". Con un tipo por campo
+—`z.string()`, una unión, incluso `z.unknown()`— una clave ausente falla
+en el tipo **antes** de llegar a la comprobación, y el administrador lee
+"Invalid input: expected nonoptional" en lugar de "La fecha de inicio es
+obligatoria". Y los `.refine()` encadenados corren todos en Zod 4, así
+que un precio vacío sacaba tres mensajes donde la validación a mano
+sacaba uno. **Si añades un campo, va a la lista de comprobaciones, no al
+`z.looseObject({})`.**
 
 `cn()` usa `extendTailwindMerge` con nuestras escalas propias de radio y
 sombra. Sin declararlas, `cn("rounded-card", "rounded-full")` devuelve las
