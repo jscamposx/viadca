@@ -104,10 +104,7 @@ const Home = () => {
 
   return (
     <>
-      <UnifiedNav
-        transparentOnTop={false}
-        hideNavLinks
-      />
+      <UnifiedNav transparentOnTop={false} hideNavLinks />
       <PageTransition disableAnimations>
         <main
           id="main-content"

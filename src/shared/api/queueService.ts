@@ -19,9 +19,7 @@ export interface QueueStatsFilters {
   [key: string]: unknown;
 }
 
-const getQueueStatus = async ({
-  signal,
-}: { signal?: AbortSignal } = {}) => {
+const getQueueStatus = async ({ signal }: { signal?: AbortSignal } = {}) => {
   const res = await apiClient.get("/admin/queue/status", { signal });
   return res.data;
 };

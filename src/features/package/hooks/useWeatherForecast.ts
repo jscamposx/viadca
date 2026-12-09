@@ -4,12 +4,53 @@ import api from "@/shared/api";
 import { mensajeDeError } from "@/shared/api/parseResponse";
 import { queryKeys } from "@/shared/api/queryKeys";
 
-const agruparPronosticoPorDia = (list = []) => {
-  const dailyData = {};
+/** Una condición de OpenWeather, tal como la pinta la tarjeta. */
+export type CondicionDelClima = {
+  main?: string;
+  description?: string;
+  icon?: string;
+};
+
+/** Una lectura cada tres horas del pronóstico de OpenWeather. */
+export type LecturaDelClima = {
+  dt: number;
+  main: { temp: number; humidity: number; pressure: number };
+  weather: CondicionDelClima[];
+  wind?: { speed?: number };
+};
+
+/** Un día ya agrupado, que es lo que consume `WeatherForecast`. */
+export type DiaDePronostico = {
+  date: Date;
+  day: string;
+  dayNumber: number;
+  minTemp: number;
+  maxTemp: number;
+  avgTemp: number;
+  weather?: CondicionDelClima;
+  humidity: number;
+  windSpeed: number;
+  pressure: number;
+};
+
+type AcumuladoDelDia = {
+  date: Date;
+  temps: number[];
+  weathers: (CondicionDelClima | undefined)[];
+  timestamps: number[];
+  humidity: number[];
+  windSpeed: number[];
+  pressure: number[];
+};
+
+const agruparPronosticoPorDia = (
+  list: LecturaDelClima[] = [],
+): DiaDePronostico[] => {
+  const dailyData: Record<string, AcumuladoDelDia> = {};
 
   list.forEach((reading) => {
     const date = new Date(reading.dt * 1000);
-    const dayKey = date.toISOString().split("T")[0];
+    const dayKey = date.toISOString().split("T")[0] ?? "";
 
     if (!dailyData[dayKey]) {
       dailyData[dayKey] = {
@@ -23,12 +64,13 @@ const agruparPronosticoPorDia = (list = []) => {
       };
     }
 
-    dailyData[dayKey].temps.push(reading.main.temp);
-    dailyData[dayKey].weathers.push(reading.weather[0]);
-    dailyData[dayKey].timestamps.push(reading.dt);
-    dailyData[dayKey].humidity.push(reading.main.humidity);
-    dailyData[dayKey].windSpeed.push(reading.wind?.speed || 0);
-    dailyData[dayKey].pressure.push(reading.main.pressure);
+    const dia = dailyData[dayKey];
+    dia.temps.push(reading.main.temp);
+    dia.weathers.push(reading.weather[0]);
+    dia.timestamps.push(reading.dt);
+    dia.humidity.push(reading.main.humidity);
+    dia.windSpeed.push(reading.wind?.speed || 0);
+    dia.pressure.push(reading.main.pressure);
   });
 
   return Object.values(dailyData).map((day) => {
@@ -61,7 +103,10 @@ const agruparPronosticoPorDia = (list = []) => {
 };
 
 /** Clima actual y pronóstico a 5 días para unas coordenadas. */
-export const useWeatherForecast = (lat, lon) => {
+export const useWeatherForecast = (
+  lat?: number | string | null,
+  lon?: number | string | null,
+) => {
   const habilitado = Boolean(lat && lon);
 
   const {
@@ -74,9 +119,10 @@ export const useWeatherForecast = (lat, lon) => {
   } = useQuery({
     queryKey: queryKeys.clima(lat, lon),
     queryFn: async ({ signal }) => {
+      // `enabled` ya garantiza que hay coordenadas cuando esto corre.
       const { forecastList, currentWeather } = await api.weather.getWeatherData(
-        lat,
-        lon,
+        lat as number | string,
+        lon as number | string,
         signal,
       );
       return {

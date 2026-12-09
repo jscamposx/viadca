@@ -12,3 +12,13 @@ export { useAllPackages } from "./hooks/useAllPackages";
 export { usePaginatedPackages } from "./hooks/usePaginatedPackages";
 export { usePublicPackages } from "./hooks/usePublicPackages";
 export { useMisPaquetes } from "./hooks/useMisPaquetes";
+export type {
+  CamposDeCatalogo,
+  DestinoDePaquete,
+  DiaDeItinerario,
+  HotelDePaquete,
+  ImagenDePaquete,
+  MayoristaDePaquete,
+  PaqueteDeCatalogo,
+  PaqueteDetallado,
+} from "./packageTypes";

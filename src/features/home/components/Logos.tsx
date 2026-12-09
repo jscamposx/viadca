@@ -5,7 +5,16 @@ import {
   useSectionReveal,
 } from "@/shared/hooks/useScrollAnimations";
 
-const defaultLogos = [
+/** Un logo de la marquesina. */
+export type LogoDeMarquesina = {
+  src: string;
+  alt: string;
+  h: string;
+  width: number;
+  height: number;
+};
+
+const defaultLogos: LogoDeMarquesina[] = [
   {
     src: "/HomePage/logo1.avif",
     alt: "Partner 1",
@@ -64,13 +73,15 @@ const defaultLogos = [
   },
 ];
 
-const Logos = ({ logos: logosProp }) => {
-  const containerRef = React.useRef(null);
-  const trackRef = React.useRef(null);
-  const firstSeqRef = React.useRef(null);
+const Logos = ({ logos: logosProp }: { logos?: LogoDeMarquesina[] }) => {
+  // No hay `containerRef`: estaba declarado, pasado como `ref` a
+  // `AnimatedSection` y nunca leido. En React 19 `ref` es una prop normal, asi
+  // que ademas pisaba el ref del observador de scroll del propio componente.
+  const trackRef = React.useRef<HTMLDivElement>(null);
+  const firstSeqRef = React.useRef<HTMLUListElement>(null);
   const offsetRef = React.useRef(0);
   const lastTimeRef = React.useRef(0);
-  const rafIdRef = React.useRef(null);
+  const rafIdRef = React.useRef<number | null>(null);
   const [seqWidth, setSeqWidth] = React.useState(0);
   const [paused, setPaused] = React.useState(false);
 
@@ -94,8 +105,8 @@ const Logos = ({ logos: logosProp }) => {
     const measure = () => setSeqWidth(el.scrollWidth || el.offsetWidth || 0);
     measure();
 
-    let ro;
-    if ("ResizeObserver" in window) {
+    let ro: ResizeObserver | undefined;
+    if (typeof ResizeObserver !== "undefined") {
       ro = new ResizeObserver(measure);
       ro.observe(el);
     } else {
@@ -121,7 +132,7 @@ const Logos = ({ logos: logosProp }) => {
 
     const speed = 60; // px/segundo
 
-    const tick = (now) => {
+    const tick = (now: number) => {
       if (!trackRef.current || !seqWidth) {
         lastTimeRef.current = now;
         rafIdRef.current = requestAnimationFrame(tick);
@@ -173,7 +184,6 @@ const Logos = ({ logos: logosProp }) => {
           forceVisible={sectionVisible}
           className="relative overflow-hidden rounded-card border border-border-subtle/50 bg-card backdrop-blur supports-[backdrop-filter]:bg-card"
           aria-live="polite"
-          ref={containerRef}
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
           onFocus={() => setPaused(true)}
@@ -204,7 +214,7 @@ const Logos = ({ logos: logosProp }) => {
                 className="flex w-max shrink-0 items-center"
                 role="list"
               >
-                {seq.map((logo, idx) => (
+                {seq.map((logo: LogoDeMarquesina, idx: number) => (
                   <li
                     key={`logo-${sIdx}-${idx}`}
                     // CAMBIO 2: Añadimos padding-right (pr) aquí.
@@ -213,11 +223,7 @@ const Logos = ({ logos: logosProp }) => {
                     className="shrink-0 pr-16 sm:pr-20 lg:pr-24"
                   >
                     <div
-                      className={`${"flex items-center justify-center"} ${
-                        logo.boxed
-                          ? "rounded-card border border-border-subtle bg-white/90 p-6 backdrop-blur"
-                          : ""
-                      }`}
+                      className="flex items-center justify-center"
                       role="img"
                       aria-label={logo.alt}
                     >

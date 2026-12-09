@@ -18,6 +18,10 @@ export const DestinoSchema = z.looseObject({
   orden: z.number().nullable().optional(),
   lat: numeroOCadena,
   lng: numeroOCadena,
+  // Los nombres con prefijo son los que escribe el formulario de paquete y
+  // los que lee el mapa; el backend devuelve unos u otros segun el endpoint.
+  destino_lat: numeroOCadena,
+  destino_lng: numeroOCadena,
 });
 
 export const PaqueteSchema = z.looseObject({

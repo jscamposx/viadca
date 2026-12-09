@@ -9,8 +9,15 @@ import {
   FiThermometer,
 } from "react-icons/fi";
 import { useWeatherForecast } from "@/features/package/hooks/useWeatherForecast";
+import type { DiaDePronostico } from "@/features/package/hooks/useWeatherForecast";
 
-const WeatherForecast = ({ lat, lon = "Ubicación Actual" }) => {
+const WeatherForecast = ({
+  lat,
+  lon,
+}: {
+  lat?: number | string | null;
+  lon?: number | string | null;
+}) => {
   const {
     forecast,
     currentWeather,
@@ -97,7 +104,7 @@ const WeatherForecast = ({ lat, lon = "Ubicación Actual" }) => {
                     </p>
                     <p className="text-xs text-muted sm:text-sm">
                       Sensación térmica:{" "}
-                      {Math.round(currentWeather.main.feels_like)}°C
+                      {Math.round(currentWeather.main.feels_like ?? 0)}°C
                     </p>
                   </div>
                 </div>
@@ -118,13 +125,13 @@ const WeatherForecast = ({ lat, lon = "Ubicación Actual" }) => {
                 <div className="flex items-center gap-1.5 sm:gap-2">
                   <FiWind className="h-3 w-3 flex-shrink-0 text-muted sm:h-4 sm:w-4" />
                   <span className="text-xs text-muted sm:text-sm">
-                    {Math.round(currentWeather.wind.speed)} m/s
+                    {Math.round(currentWeather.wind?.speed ?? 0)} m/s
                   </span>
                 </div>
                 <div className="flex items-center gap-1.5 sm:gap-2">
                   <FiEye className="h-3 w-3 flex-shrink-0 text-muted sm:h-4 sm:w-4" />
                   <span className="text-xs text-muted sm:text-sm">
-                    {Math.round(currentWeather.visibility / 1000)} km
+                    {Math.round((currentWeather.visibility ?? 0) / 1000)} km
                   </span>
                 </div>
                 <div className="flex items-center gap-1.5 sm:gap-2">
@@ -152,7 +159,13 @@ const WeatherForecast = ({ lat, lon = "Ubicación Actual" }) => {
   );
 };
 
-const DayForecast = ({ day, isToday }) => {
+const DayForecast = ({
+  day,
+  isToday,
+}: {
+  day: DiaDePronostico;
+  isToday?: boolean;
+}) => {
   const [isExpanded, setIsExpanded] = useState(false);
 
   return (
@@ -180,8 +193,8 @@ const DayForecast = ({ day, isToday }) => {
 
         <div className="mb-2 flex justify-center sm:mb-3">
           <img
-            src={`https://openweathermap.org/img/wn/${day.weather.icon}@2x.png`}
-            alt={day.weather.description}
+            src={`https://openweathermap.org/img/wn/${day.weather?.icon}@2x.png`}
+            alt={day.weather?.description ?? "Icono del clima"}
             className="h-10 w-10 sm:h-12 sm:w-12"
             loading="lazy"
           />
@@ -190,7 +203,7 @@ const DayForecast = ({ day, isToday }) => {
         <p
           className={`mb-2 text-center text-xs capitalize sm:mb-3 ${isToday ? "text-accent" : "text-muted"} px-1 leading-tight`}
         >
-          {day.weather.description}
+          {day.weather?.description}
         </p>
 
         <div className="mb-2 flex justify-center space-x-2 sm:space-x-3">

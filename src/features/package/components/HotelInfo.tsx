@@ -2,14 +2,15 @@ import ImageCarousel from "./ImageCarousel";
 import { useState } from "react";
 import LightboxModal from "@/shared/components/ui/LightboxModal";
 import { FiStar } from "react-icons/fi";
+import type { HotelDePaquete } from "@/features/package/packageTypes";
 
-const Star = ({ filled }) => (
+const Star = ({ filled }: { filled: boolean }) => (
   <FiStar
     className={`h-5 w-5 ${filled ? "fill-current text-warning" : "text-muted"}`}
   />
 );
 
-const StarRatingDisplay = ({ rating }) => {
+const StarRatingDisplay = ({ rating }: { rating: number }) => {
   return (
     <div className="flex">
       {[...Array(5)].map((_, index) => (
@@ -19,20 +20,22 @@ const StarRatingDisplay = ({ rating }) => {
   );
 };
 
-const HotelInfo = ({ hotel }) => {
+const HotelInfo = ({ hotel }: { hotel?: HotelDePaquete | null }) => {
+  const [open, setOpen] = useState(false);
+  const [index, setIndex] = useState(0);
+
+  // El corte va despues de los hooks: estaba antes, asi que al llegar el
+  // hotel cambiaba el numero de hooks del componente entre dos renders.
   if (!hotel) {
     return null;
   }
-
-  const [open, setOpen] = useState(false);
-  const [index, setIndex] = useState(0);
 
   return (
     <div className="flex h-full flex-col">
       <div>
         <h3 className="text-lg font-semibold text-fg">{hotel.nombre}</h3>
         <div className="my-2 flex items-center">
-          <StarRatingDisplay rating={hotel.estrellas} />
+          <StarRatingDisplay rating={Number(hotel.estrellas ?? 0)} />
           <span className="ml-2 text-sm text-muted">
             {hotel.estrellas} estrellas
           </span>
@@ -51,7 +54,7 @@ const HotelInfo = ({ hotel }) => {
           emptyStateDescription="Las imágenes del hotel no están disponibles"
           enableSnap={true}
           onRequestFullscreen={() => setOpen(true)}
-          onSlideChange={(i) => setIndex(i)}
+          onSlideChange={(i: number) => setIndex(i)}
         />
       </div>
 

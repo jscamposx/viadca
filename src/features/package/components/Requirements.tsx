@@ -1,8 +1,8 @@
 import { FiCheckSquare } from "react-icons/fi";
 import ExpandableContent from "@/shared/components/ui/ExpandableContent";
 
-const Requirements = ({ requisitos }) => {
-  const procesarRequisitos = (reqs) => {
+const Requirements = ({ requisitos }: { requisitos?: unknown }) => {
+  const procesarRequisitos = (reqs: unknown): string[] => {
     if (Array.isArray(reqs)) {
       return reqs;
     }

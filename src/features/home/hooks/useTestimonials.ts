@@ -13,16 +13,32 @@ export const FALLBACK_REVIEWS = [
   },
 ];
 
-const normalizarTestimonios = (data) => {
+/** Un testimonio ya normalizado para la home. */
+export type Testimonio = {
+  id: string;
+  name: string;
+  role: string;
+  quote: string;
+  score: number;
+  avatar?: string;
+};
+
+const normalizarTestimonios = (data: unknown): Testimonio[] => {
   if (!Array.isArray(data) || data.length === 0) return FALLBACK_REVIEWS;
-  return data.map((item, idx) => ({
-    id: item.name || `rev-${idx}`,
-    name: item.name || "Cliente",
-    role: item.location || "",
-    quote: item.quote || "",
-    score: 5,
-    avatar: item.avatar,
-  }));
+  return (data as Record<string, unknown>[]).map((item, idx) => {
+    const cadena = (clave: string) => {
+      const valor = item[clave];
+      return typeof valor === "string" && valor ? valor : "";
+    };
+    return {
+      id: cadena("name") || `rev-${idx}`,
+      name: cadena("name") || "Cliente",
+      role: cadena("location"),
+      quote: cadena("quote"),
+      score: 5,
+      avatar: cadena("avatar") || undefined,
+    };
+  });
 };
 
 /** Testimonios estáticos de clientes. */

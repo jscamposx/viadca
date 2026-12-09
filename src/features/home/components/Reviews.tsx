@@ -8,8 +8,8 @@ import { useTestimonials } from "@/features/home/hooks/useTestimonials";
 gsap.registerPlugin(ScrollTrigger);
 
 const Reviews = () => {
-  const containerRef = useRef(null);
-  const trackRef = useRef(null);
+  const containerRef = useRef<HTMLElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
   const reviews = useTestimonials();
 
   useGSAP(
@@ -33,7 +33,7 @@ const Reviews = () => {
     { scope: containerRef },
   );
 
-  const renderStars = (score) => {
+  const renderStars = (score: number) => {
     const redondeado = Math.round(score);
 
     return Array.from({ length: 5 }, (_, i) => (
@@ -52,7 +52,7 @@ const Reviews = () => {
     return `${first}${second}`.toUpperCase();
   };
 
-  const scroll = (direction) => {
+  const scroll = (direction: "left" | "right") => {
     const node = trackRef.current;
     if (!node) return;
     const cardWidth = 360;

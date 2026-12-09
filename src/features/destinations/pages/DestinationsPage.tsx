@@ -19,28 +19,9 @@ import { useContactInfo } from "@/shared/hooks/useContactInfo";
 import { ROUTES } from "@/app/routes";
 import { usePageSeo } from "@/app/usePageSeo";
 import { useUrlFilterObject, useUrlParam } from "@/shared/hooks/useUrlState";
-import type { Paquete } from "@/shared/api/schemas/paquete";
+import type { PaqueteDeCatalogo } from "@/features/package";
 
-/**
- * La ficha tal como la lee el listado.
- *
- * `PaqueteSchema` es un `looseObject` y esta página consulta campos que no
- * declara porque no son del paquete en sí, sino de cómo el backend los
- * agrega para el catálogo. Van aquí, explícitos, en vez de como `any`.
- */
-type PaqueteDeListado = Paquete & {
-  tipo_producto?: string | null;
-  tipo?: string | null;
-  mayoristas_tipos?: string[] | null;
-  continente?: string | null;
-  reservas?: number | null;
-  precio_descuento?: number | string | null;
-  en_oferta?: boolean | null;
-  destino_pais?: string | null;
-  destinos_nombres?: string | null;
-};
-
-const PackageCard = ({ paquete }: { paquete: PaqueteDeListado }) => {
+const PackageCard = ({ paquete }: { paquete: PaqueteDeCatalogo }) => {
   const img =
     paquete?.primera_imagen ||
     "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80&auto=format&fit=crop";
@@ -367,7 +348,7 @@ const DestinationsPage = () => {
   }, [data, filters, activeCategory, search]);
 
   // Helper para extraer país robustamente
-  const getCountry = (p: PaqueteDeListado) => {
+  const getCountry = (p: PaqueteDeCatalogo) => {
     const tryStr = (val: unknown) =>
       val && typeof val === "string" ? val.trim() : "";
     const d0 = p?.destinos?.[0] || {};

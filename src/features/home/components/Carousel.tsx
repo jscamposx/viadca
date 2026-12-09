@@ -1,10 +1,28 @@
-import React, { useMemo, useRef } from "react";
-import { ArrowLeft, ArrowRight, ArrowRightLeft } from "lucide-react";
+import { useMemo, useRef } from "react";
+import type { ReactNode } from "react";
+import { Link } from "react-router-dom";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { usePublicPackages } from "@/features/package";
+import { toPackage } from "@/app/routes";
+import { cn } from "@/shared/utils/cn";
 
-const FALLBACK_ROUTES = [
+/** Una tarjeta del carrusel, ya normalizada. */
+type RutaDelCarrusel = {
+  id: string;
+  title: string;
+  cityFrom?: string;
+  cityTo?: string;
+  dates: string;
+  price: string;
+  image: string;
+  alt: string;
+  /** El codigo con el que se arma el enlace; sin el, la tarjeta no enlaza. */
+  codigo?: string;
+};
+
+const FALLBACK_ROUTES: RutaDelCarrusel[] = [
   {
     id: "placeholder-1",
     title: "Escápate al Caribe",
@@ -34,67 +52,106 @@ const FALLBACK_ROUTES = [
   },
 ];
 
-const normalizePackages = (raw = []) => {
-  const pool = Array.isArray(raw) ? raw : [];
+/**
+ * La ficha cruda del listado.
+ *
+ * El carrusel lee hasta seis nombres alternativos por dato (`destino` /
+ * `ciudad` / `pais` / `lugar`…) porque el cable no estaba fijado cuando se
+ * escribio. Por eso el indice es laxo y se lee con `texto`, que es lo que
+ * antes hacian las cadenas de `||`.
+ */
+type FichaCruda = Record<string, unknown>;
+
+/** La primera de varias claves que traiga un valor util, ya como cadena. */
+const texto = (p: FichaCruda, ...claves: string[]) => {
+  for (const clave of claves) {
+    const valor = p[clave];
+    if (typeof valor === "string" && valor.trim()) return valor;
+    if (typeof valor === "number") return String(valor);
+  }
+  return "";
+};
+
+const normalizePackages = (raw: unknown): RutaDelCarrusel[] => {
+  const pool = (Array.isArray(raw) ? raw : []) as FichaCruda[];
   if (!pool.length) return FALLBACK_ROUTES;
 
-  const pickImage = (p) =>
-    p?.primera_imagen ||
-    p?.imagen_principal ||
-    p?.imagenDestacada ||
-    p?.portada ||
-    p?.cover ||
-    (Array.isArray(p?.imagenes) ? p.imagenes[0] : null) ||
-    "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=900&auto=format&fit=crop";
+  const pickImage = (p: FichaCruda) => {
+    const galeria = p.imagenes;
+    const primera = Array.isArray(galeria) ? texto({ v: galeria[0] }, "v") : "";
+    return (
+      texto(
+        p,
+        "primera_imagen",
+        "imagen_principal",
+        "imagenDestacada",
+        "portada",
+        "cover",
+      ) ||
+      primera ||
+      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=900&auto=format&fit=crop"
+    );
+  };
 
   return pool
-    .filter((p) => p?.activo !== false)
+    .filter((p) => p.activo !== false)
     .map((p, idx) => {
       const destino =
-        p?.destino ||
-        p?.ciudad ||
-        p?.pais ||
-        p?.lugar ||
-        p?.titulo ||
-        p?.title ||
+        texto(p, "destino", "ciudad", "pais", "lugar", "titulo", "title") ||
         "Destino";
-      const origen = p?.origen || p?.ciudadSalida || "Durango";
-      const price =
-        p?.precioDesde ?? p?.precio_total ?? p?.precio ?? p?.price ?? null;
-      const currency = p?.moneda || p?.currency || "MXN";
-      const fechaSalida = p?.fechaSalida || p?.fechaInicio;
-      const fechaFin = p?.fechaFin;
+      const origen = texto(p, "origen", "ciudadSalida") || "Durango";
+      const price = texto(p, "precioDesde", "precio_total", "precio", "price");
+      const currency = texto(p, "moneda", "currency") || "MXN";
+      const fechaSalida = texto(p, "fechaSalida", "fechaInicio");
+      const fechaFin = texto(p, "fechaFin");
       const dates = fechaSalida
         ? fechaFin
           ? `${fechaSalida} - ${fechaFin}`
-          : `${fechaSalida}`
+          : fechaSalida
         : "Próximas salidas";
-      const title = p?.titulo || p?.title || destino || "Paquete";
 
       return {
-        id: p?.id || p?._id || p?.codigoUrl || p?.slug || `pkg-${idx}`,
-        title,
+        id: texto(p, "id", "_id", "codigoUrl", "slug") || `pkg-${idx}`,
+        title: texto(p, "titulo", "title") || destino,
         cityFrom: origen,
         cityTo: destino,
         dates,
         price: price ? `${currency} ${price}` : "Cotiza",
         image: pickImage(p),
         alt: `Viaje a ${destino}`,
-        href: p?.codigoUrl
-          ? `/paquetes/${p.codigoUrl}`
-          : p?.slug
-            ? `/paquetes/${p.slug}`
-            : p?.id
-              ? `/paquetes/${p.id}`
-              : null,
+        codigo: texto(p, "codigoUrl", "slug", "id") || undefined,
       };
-    })
-    .filter(Boolean);
+    });
 };
 
+const CLASES_DE_TARJETA =
+  "route-card group w-[85vw] flex-none snap-center sm:w-[320px]";
+
+/**
+ * La tarjeta enlaza solo si el paquete trae codigo.
+ *
+ * Antes era un `<a href>` con `target="_blank"` a una ruta propia (reglas
+ * 5.1 y 5.2) y un `preventDefault` para las tarjetas de relleno, que son
+ * las que no tienen a donde ir.
+ */
+const CardWrapper = ({
+  codigo,
+  children,
+}: {
+  codigo?: string;
+  children: ReactNode;
+}) =>
+  codigo ? (
+    <Link to={toPackage(codigo)} className={cn(CLASES_DE_TARJETA, "block")}>
+      {children}
+    </Link>
+  ) : (
+    <div className={CLASES_DE_TARJETA}>{children}</div>
+  );
+
 const Carousel = () => {
-  const containerRef = useRef(null);
-  const carouselRef = useRef(null);
+  const containerRef = useRef<HTMLElement>(null);
+  const carouselRef = useRef<HTMLDivElement>(null);
   const { paquetes } = usePublicPackages({ page: 1, limit: 12 });
   const routes = useMemo(() => {
     const normalized = normalizePackages(paquetes);
@@ -115,7 +172,7 @@ const Carousel = () => {
     { scope: containerRef },
   );
 
-  const scroll = (direction) => {
+  const scroll = (direction: "left" | "right") => {
     if (carouselRef.current) {
       const cardWidth = 320;
       const gap = 24;
@@ -166,18 +223,7 @@ const Carousel = () => {
             className="scrollbar-hide flex snap-x snap-proximity gap-4 overflow-x-auto scroll-smooth px-2 pb-8 sm:gap-6"
           >
             {routes.map((route, index) => (
-              <a
-                key={route.id}
-                href={route.href || "#"}
-                target={route.href ? "_blank" : undefined}
-                rel={route.href ? "noreferrer" : undefined}
-                onClick={(e) => {
-                  if (!route.href) {
-                    e.preventDefault();
-                  }
-                }}
-                className="route-card group w-[85vw] flex-none cursor-pointer snap-center sm:w-[320px]"
-              >
+              <CardWrapper key={route.id} codigo={route.codigo}>
                 <div className="relative mb-5 aspect-3/4 overflow-hidden rounded-card bg-divider transition-shadow duration-300">
                   <img
                     src={route.image}
@@ -210,7 +256,7 @@ const Carousel = () => {
                     <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                   </div>
                 </div>
-              </a>
+              </CardWrapper>
             ))}
           </div>
         </div>

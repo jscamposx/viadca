@@ -1,5 +1,7 @@
 import { FiDollarSign, FiCalendar, FiAlertTriangle } from "react-icons/fi";
+import type { ReactNode } from "react";
 import { formatPrecio, sanitizeMoneda } from "@/shared/utils/priceUtils";
+import type { PaqueteDetallado } from "@/features/package/packageTypes";
 
 const InfoCard = ({
   icon,
@@ -9,6 +11,14 @@ const InfoCard = ({
   colorClass,
   gradientClass,
   index,
+}: {
+  icon: ReactNode;
+  title: string;
+  value: ReactNode;
+  subtitle?: ReactNode;
+  colorClass?: string;
+  gradientClass?: string;
+  index: number;
 }) => (
   <div
     className={`group relative overflow-hidden rounded-card border border-border-subtle/50 bg-card backdrop-blur-sm transition-all duration-300 md:rounded-card ${colorClass}`}
@@ -49,12 +59,12 @@ const InfoCard = ({
   </div>
 );
 
-const PackageInfo = ({ paquete }) => {
+const PackageInfo = ({ paquete }: { paquete: PaqueteDetallado }) => {
   const moneda = sanitizeMoneda(paquete.moneda);
-  const personasValue = parseInt(paquete?.personas, 10);
+  const personasValue = parseInt(String(paquete?.personas ?? ""), 10);
   const personasValidas = !isNaN(personasValue) && personasValue > 0;
 
-  const formatDate = (dateString) => {
+  const formatDate = (dateString?: string | null) => {
     if (!dateString) return "Por confirmar";
 
     // Parsear la fecha como UTC para evitar desfases de zona horaria
@@ -72,10 +82,11 @@ const PackageInfo = ({ paquete }) => {
 
   const precioTotalFormatted = formatPrecio(paquete?.precio_total, moneda);
   const hasPrecioVuelo =
-    paquete?.precio_vuelo != null && parseFloat(paquete.precio_vuelo) > 0;
+    paquete?.precio_vuelo != null &&
+    parseFloat(String(paquete.precio_vuelo)) > 0;
   const hasPrecioHospedaje =
     paquete?.precio_hospedaje != null &&
-    parseFloat(paquete.precio_hospedaje) > 0;
+    parseFloat(String(paquete.precio_hospedaje)) > 0;
   const precioVueloFormatted = hasPrecioVuelo
     ? formatPrecio(paquete.precio_vuelo, moneda)
     : null;
@@ -85,7 +96,8 @@ const PackageInfo = ({ paquete }) => {
   const precioPorPersonaFormatted =
     personasValidas && paquete?.precio_total
       ? formatPrecio(
-          (parseFloat(paquete?.precio_total) || 0) / personasValue,
+          (parseFloat(String(paquete?.precio_total ?? "")) || 0) /
+            personasValue,
           moneda,
         )
       : null;
@@ -98,7 +110,7 @@ const PackageInfo = ({ paquete }) => {
           icon={<FiCalendar className="h-6 w-6 md:h-7 md:w-7" />}
           title="Duración Total"
           value={`${paquete.duracion_dias} días`}
-          subtitle={`${Math.max((paquete.duracion_dias || 1) - 1, 0)} noches`}
+          subtitle={`${Math.max(Number(paquete.duracion_dias || 1) - 1, 0)} noches`}
           colorClass="hover:bg-accent/10"
           gradientClass="bg-accent-bg"
           index={0}

@@ -1,4 +1,4 @@
-import React, { useRef, useState, useEffect } from "react";
+import { useRef, useState, useEffect } from "react";
 import { Plus, X } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -6,7 +6,17 @@ import { useGSAP } from "@gsap/react";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const FEATURES_DATA = [
+/** Un bloque de la seccion, con el detalle que abre su modal. */
+type Caracteristica = {
+  id: string;
+  title: string;
+  description: string;
+  image: string;
+  alt: string;
+  modalDetails?: { headline: string; text: string }[];
+};
+
+const FEATURES_DATA: Caracteristica[] = [
   {
     id: "tailor",
     title: "Viajes a tu medida",
@@ -97,10 +107,16 @@ const FEATURES_DATA = [
   },
 ];
 
-const FeatureModal = ({ feature, onClose }) => {
-  const containerRef = useRef(null);
-  const backdropRef = useRef(null);
-  const modalRef = useRef(null);
+const FeatureModal = ({
+  feature,
+  onClose,
+}: {
+  feature: Caracteristica;
+  onClose: () => void;
+}) => {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const backdropRef = useRef<HTMLButtonElement>(null);
+  const modalRef = useRef<HTMLDivElement>(null);
   const isClosing = useRef(false);
 
   useGSAP(
@@ -189,11 +205,13 @@ const FeatureModal = ({ feature, onClose }) => {
 
 const Features = () => {
   const containerRef = useRef(null);
-  const [selectedFeature, setSelectedFeature] = useState(null);
+  const [selectedFeature, setSelectedFeature] = useState<Caracteristica | null>(
+    null,
+  );
 
   useGSAP(
     () => {
-      const rows = gsap.utils.toArray(".feature-card");
+      const rows = gsap.utils.toArray<HTMLElement>(".feature-card");
       rows.forEach((row) => {
         gsap.fromTo(
           row,

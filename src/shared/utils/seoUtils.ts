@@ -459,7 +459,7 @@ export const generatePackageJsonLd = (
 export const generatePackageOG = (
   paquete?: SeoPaqueteInput | null,
   _url?: string,
-): Record<string, unknown> => {
+): Record<string, string | undefined> => {
   if (!paquete) return {};
 
   const destinos =
@@ -495,10 +495,6 @@ export const generatePackageOG = (
     "image:width": "1200",
     "image:height": "630",
     updated_time: updated,
-    product: {
-      price_amount: paquete.precio_total,
-      price_currency: sanitizeMoneda(paquete.moneda) || "MXN",
-    },
   };
 };
 

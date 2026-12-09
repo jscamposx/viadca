@@ -34,9 +34,7 @@ export const getPaquetes = (
   Object.entries(filters).forEach(([key, value]) => {
     if (value !== undefined && value !== null && value !== "") {
       params[key] =
-        typeof value === "boolean"
-          ? String(value)
-          : (value as string | number);
+        typeof value === "boolean" ? String(value) : (value as string | number);
     }
   });
 
@@ -79,11 +77,7 @@ export const getListadoPublico = async () => {
   return res;
 };
 
-export const getMisPaquetes = async (
-  page = 1,
-  limit = 12,
-  search?: string,
-) => {
+export const getMisPaquetes = async (page = 1, limit = 12, search?: string) => {
   const res = await apiClient.get("/paquetes/mis-paquetes", {
     params: buildPaginatedParams({ page, limit, search }),
   });

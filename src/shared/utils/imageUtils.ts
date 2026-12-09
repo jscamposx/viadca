@@ -13,19 +13,26 @@ export interface ImageTransformOptions {
   [key: string]: unknown;
 }
 
+/**
+ * Una imagen, venga del backend, de Cloudinary o de un `<input type=file>`.
+ *
+ * Los campos admiten `null` porque el backend los manda asi cuando no
+ * aplican; una columna vacia de Postgres llega como `null`, no ausente.
+ */
 export interface ImageLikeObject {
   id?: string | number;
-  orden?: number;
-  tipo?: string;
-  url?: string;
-  contenido?: string;
-  ruta?: string;
-  nombre?: string;
-  cloudinary_public_id?: string;
-  cloudinary_url?: string;
-  mime_type?: string;
+  orden?: number | null;
+  tipo?: string | null;
+  url?: string | null;
+  contenido?: string | null;
+  ruta?: string | null;
+  nombre?: string | null;
+  alt?: string | null;
+  cloudinary_public_id?: string | null;
+  cloudinary_url?: string | null;
+  mime_type?: string | null;
   file?: File | null;
-  originalContent?: string;
+  originalContent?: string | null;
   isUploaded?: boolean;
   [key: string]: unknown;
 }

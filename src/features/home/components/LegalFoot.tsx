@@ -108,7 +108,7 @@ const LegalFoot = () => {
           {LEGAL_CONTENT.column2.map((item, idx) => (
             <React.Fragment key={item.id}>
               {idx > 0 && " "}
-              {item.content || item.text}
+              {item.content}
             </React.Fragment>
           ))}
         </p>

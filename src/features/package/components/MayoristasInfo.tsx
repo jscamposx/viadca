@@ -1,7 +1,9 @@
 import { FiUsers, FiPackage, FiTag } from "react-icons/fi";
+import type { MayoristaDePaquete } from "@/features/package/packageTypes";
 
-const MayoristaCard = ({ mayorista }) => {
-  const getTipoIcon = (tipo) => {
+const MayoristaCard = ({ mayorista }: { mayorista: MayoristaDePaquete }) => {
+  const tipo = mayorista.tipo_producto ?? "";
+  const getTipoIcon = (tipo: string) => {
     switch (tipo.toLowerCase()) {
       case "circuito":
         return <FiPackage className="h-5 w-5" />;
@@ -12,7 +14,7 @@ const MayoristaCard = ({ mayorista }) => {
     }
   };
 
-  const getTipoColor = (tipo) => {
+  const getTipoColor = (tipo: string) => {
     switch (tipo.toLowerCase()) {
       case "circuito":
         return "bg-accent/10 text-accent border-accent/25";
@@ -41,9 +43,9 @@ const MayoristaCard = ({ mayorista }) => {
 
       <div className="flex items-center justify-between">
         <div
-          className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm font-medium ${getTipoColor(mayorista.tipo_producto)}`}
+          className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm font-medium ${getTipoColor(tipo)}`}
         >
-          {getTipoIcon(mayorista.tipo_producto)}
+          {getTipoIcon(tipo)}
           <span>{mayorista.tipo_producto}</span>
         </div>
       </div>
@@ -51,7 +53,11 @@ const MayoristaCard = ({ mayorista }) => {
   );
 };
 
-const MayoristasInfo = ({ mayoristas = [] }) => {
+const MayoristasInfo = ({
+  mayoristas = [],
+}: {
+  mayoristas?: MayoristaDePaquete[] | null;
+}) => {
   if (!mayoristas || mayoristas.length === 0) {
     return null;
   }
@@ -66,8 +72,8 @@ const MayoristasInfo = ({ mayoristas = [] }) => {
       </div>
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        {mayoristas.map((mayorista) => (
-          <MayoristaCard key={mayorista.id} mayorista={mayorista} />
+        {mayoristas.map((mayorista, idx) => (
+          <MayoristaCard key={mayorista.id ?? idx} mayorista={mayorista} />
         ))}
       </div>
 

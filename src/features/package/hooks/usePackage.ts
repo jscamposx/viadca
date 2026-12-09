@@ -1,8 +1,13 @@
 import { useQuery } from "@tanstack/react-query";
 import api from "@/shared/api";
-import { mensajeDeError, parseResponse } from "@/shared/api/parseResponse";
+import {
+  estadoDeError,
+  mensajeDeError,
+  parseResponse,
+} from "@/shared/api/parseResponse";
 import { PaqueteSchema } from "@/shared/api/schemas/paquete";
 import { queryKeys } from "@/shared/api/queryKeys";
+import type { PaqueteDetallado } from "@/features/package/packageTypes";
 
 /**
  * Detalle de un paquete, por URL amigable o por id.
@@ -11,7 +16,10 @@ import { queryKeys } from "@/shared/api/queryKeys";
  * de datos y acabó con un solo consumidor —este— mientras los otros trece
  * hooks reimplementaban lo mismo por su cuenta.
  */
-export const usePackage = (identifier, isId = false) => {
+export const usePackage = (
+  identifier?: string | number | null,
+  isId = false,
+) => {
   const {
     data: paquete,
     isPending,
@@ -21,9 +29,11 @@ export const usePackage = (identifier, isId = false) => {
       isId ? `id:${identifier}` : identifier,
     ),
     queryFn: async () => {
+      // `enabled` ya garantiza que hay identificador cuando esto corre.
+      const id = identifier as string | number;
       const resultado = isId
-        ? await api.packages.getPaqueteById(identifier)
-        : await api.packages.getPaqueteByUrl(identifier);
+        ? await api.packages.getPaqueteById(id)
+        : await api.packages.getPaqueteByUrl(String(id));
       if (!resultado) return null;
       return parseResponse("paquete.detalle", PaqueteSchema, resultado);
     },
@@ -31,12 +41,15 @@ export const usePackage = (identifier, isId = false) => {
   });
 
   return {
-    paquete: paquete ?? null,
+    // El endpoint de detalle trae el hotel, el itinerario, la galeria y los
+    // mayoristas anidados; `PaqueteSchema` solo declara lo que comparte con
+    // el listado, asi que la forma completa la dice `PaqueteDetallado`.
+    paquete: (paquete ?? null) as PaqueteDetallado | null,
     loading: Boolean(identifier) && isPending,
     error: mensajeDeError(error, "Error al cargar el paquete"),
     // Antes esto olfateaba el 403 de tres formas distintas porque nadie
     // confiaba en la forma del error. Query siempre entrega el error de
     // axios tal cual, así que basta con mirar la respuesta antes de formatear.
-    accessDenied: error?.response?.status === 403,
+    accessDenied: estadoDeError(error) === 403,
   };
 };

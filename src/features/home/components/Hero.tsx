@@ -13,6 +13,17 @@ import { ROUTES } from "@/app/routes";
 
 gsap.registerPlugin(ScrollTrigger);
 
+/** Un bloque de contenido del héroe, uno por pestaña. */
+type ContenidoDelHeroe = {
+  label: string;
+  title: string;
+  desc: string;
+  features: string[];
+  videoMp4: string;
+  /** Hay pestañas sin webm: solo se emite la fuente cuando existe. */
+  videoWebm: string | null;
+};
+
 const contentData = {
   mexico: {
     label: "México",
@@ -64,8 +75,11 @@ const contentData = {
   },
 };
 
+/** Las pestañas que existen, derivadas del propio contenido. */
+type ClaveDePestana = keyof typeof contentData;
+
 const Hero = () => {
-  const [activeTab, setActiveTab] = useState("mexico");
+  const [activeTab, setActiveTab] = useState<ClaveDePestana>("mexico");
   const containerRef = useRef(null);
   const rightSideWrapperRef = useRef(null);
   const videoInnerRef = useRef(null);
@@ -227,12 +241,12 @@ const Hero = () => {
     { scope: containerRef },
   );
 
-  const currentContent = contentData[activeTab];
+  const currentContent: ContenidoDelHeroe = contentData[activeTab];
 
   return (
     <div className="w-full overflow-x-hidden bg-card pt-30">
       <section className="relative mx-auto flex w-full max-w-375 flex-col items-center justify-center px-6 pt-4 pb-12 md:pt-10 md:pb-20">
-        <div className="`max-w-177 mb-4 flex w-full justify-center md:mb-0">
+        <div className="mb-4 flex w-full max-w-177 justify-center md:mb-0">
           <span className="block text-center text-[15px] font-bold tracking-wide text-fg uppercase md:text-[28px] md:-tracking-[0.14px]">
             Agencia de viajes
           </span>
@@ -282,7 +296,7 @@ const Hero = () => {
           >
             {/* TABS */}
             <div className="no-scrollbar mask-gradient -mx-2 mb-4 flex min-h-[56px] items-center gap-2 overflow-x-auto px-2 pb-3 lg:mb-8 lg:flex-wrap lg:pb-0">
-              {Object.keys(contentData).map((key) => (
+              {(Object.keys(contentData) as ClaveDePestana[]).map((key) => (
                 <button
                   key={key}
                   onClick={() => setActiveTab(key)}
@@ -312,17 +326,19 @@ const Hero = () => {
                   Te ayudamos con:
                 </p>
                 <ul className="space-y-2">
-                  {currentContent.features.map((item, index) => (
-                    <li
-                      key={index}
-                      className="flex items-start text-base font-medium text-fg"
-                    >
-                      <div className="mt-1 mr-3 shrink-0 rounded-full bg-fg p-0.5">
-                        <Check className="h-3 w-3 text-white" />
-                      </div>
-                      {item}
-                    </li>
-                  ))}
+                  {currentContent.features.map(
+                    (item: string, index: number) => (
+                      <li
+                        key={index}
+                        className="flex items-start text-base font-medium text-fg"
+                      >
+                        <div className="mt-1 mr-3 shrink-0 rounded-full bg-fg p-0.5">
+                          <Check className="h-3 w-3 text-white" />
+                        </div>
+                        {item}
+                      </li>
+                    ),
+                  )}
                 </ul>
               </div>
 

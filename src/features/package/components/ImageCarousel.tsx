@@ -8,11 +8,19 @@ import {
   FiEye,
   FiMaximize,
 } from "react-icons/fi";
-import { FaHandPointer } from "react-icons/fa";
+import type { ImagenDePaquete } from "@/features/package/packageTypes";
 
 const API_URL = import.meta.env.VITE_API_BASE_URL;
 
-const CustomArrow = ({ direction, onClick, isVisible }) => {
+const CustomArrow = ({
+  direction,
+  onClick,
+  isVisible,
+}: {
+  direction: "prev" | "next";
+  onClick: () => void;
+  isVisible?: boolean;
+}) => {
   const isPrev = direction === "prev";
 
   if (!isVisible) return null;
@@ -43,25 +51,12 @@ const CustomArrow = ({ direction, onClick, isVisible }) => {
   );
 };
 
-const ImageOverlay = () => {
-  return null;
-};
-
-const CustomIndicator = ({ isSelected, index, onClick }) => (
-  <button
-    onClick={onClick}
-    className={`mx-1 rounded-full border-2 transition-all duration-300 ${
-      isSelected
-        ? "h-3 w-8 border-white bg-card"
-        : "h-3 w-3 border-white/50 bg-white/50 hover:bg-white/70"
-    }`}
-    aria-label={`Ir a imagen ${index + 1}`}
-  />
-);
-
 const EmptyState = ({
   title = "Sin imágenes",
   description = "Las imágenes de este destino se cargarán próximamente",
+}: {
+  title?: string;
+  description?: string;
 }) => (
   <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-window">
     <div className="absolute inset-0 opacity-10">
@@ -93,10 +88,21 @@ const ImageCarousel = ({
   onSlideChange, // (index: number)
   disableMobileSwipe = false, // si true, en mobile se desactiva swipe horizontal y flechas
   showLoadingOverlay = true, // permite ocultar overlay de carga cuando el contenedor ya usa skeleton
+}: {
+  imagenes?: ImagenDePaquete[] | null;
+  emptyStateTitle?: string;
+  emptyStateDescription?: string;
+  enableSnap?: boolean;
+  onRequestFullscreen?: (urls: string[], startIndex: number) => void;
+  onSlideChange?: (index: number) => void;
+  disableMobileSwipe?: boolean;
+  showLoadingOverlay?: boolean;
 }) => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
-  const [invalidImages, setInvalidImages] = useState(new Set());
+  const [invalidImages, setInvalidImages] = useState(
+    new Set<string | number>(),
+  );
   const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
@@ -107,11 +113,11 @@ const ImageCarousel = ({
     return () => mq?.removeEventListener?.("change", update);
   }, []);
 
-  const handleImageError = (imageId) => {
+  const handleImageError = (imageId: string | number) => {
     setInvalidImages((prev) => new Set([...prev, imageId]));
   };
 
-  const getOptimizedImageUrl = (imagen) => {
+  const getOptimizedImageUrl = (imagen?: ImagenDePaquete | null) => {
     if (!imagen) return "";
 
     if (imagen.contenido && imagen.contenido.startsWith("data:")) {
@@ -163,7 +169,7 @@ const ImageCarousel = ({
         if (!imagen) return false;
 
         const imageId =
-          imagen.id || imagen.nombre || imagen.url || imagen.contenido;
+          imagen.id || imagen.nombre || imagen.url || imagen.contenido || "";
         if (invalidImages.has(imageId)) return false;
 
         const hasValidUrl =

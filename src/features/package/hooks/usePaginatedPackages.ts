@@ -12,6 +12,10 @@ import {
 } from "@/shared/api/parseResponse";
 import { ListaPaquetesSchema } from "@/shared/api/schemas/paquete";
 import { queryKeys } from "@/shared/api/queryKeys";
+import type { Paquete } from "@/shared/api/schemas/paquete";
+
+/** Los filtros que el panel manda al backend, tal como viajan por la query. */
+export type FiltrosDePaquete = Record<string, string | number | boolean>;
 
 /**
  * Paquetes paginados, con búsqueda y filtros.
@@ -28,7 +32,7 @@ export const usePaginatedPackages = (initialPage = 1, initialLimit = 6) => {
   const [page, setPage] = useState(initialPage);
   const [limit, setLimit] = useState(initialLimit);
   const [search, setSearchState] = useState("");
-  const [filters, setFiltersState] = useState({});
+  const [filters, setFiltersState] = useState<FiltrosDePaquete>({});
 
   const queryKey = queryKeys.paquetes.paginados({
     page,
@@ -69,13 +73,18 @@ export const usePaginatedPackages = (initialPage = 1, initialLimit = 6) => {
    * en la caché de Query, que es donde vive el dato.
    */
   const setPaquetes = useCallback(
-    (actualizar) => {
-      queryClient.setQueryData(queryKey, (prev) => {
-        if (!prev) return prev;
-        const siguiente =
-          typeof actualizar === "function" ? actualizar(prev.data) : actualizar;
-        return { ...prev, data: siguiente };
-      });
+    (actualizar: Paquete[] | ((previos: Paquete[]) => Paquete[])) => {
+      queryClient.setQueryData(
+        queryKey,
+        (prev: { data: Paquete[] } | undefined) => {
+          if (!prev) return prev;
+          const siguiente =
+            typeof actualizar === "function"
+              ? actualizar(prev.data)
+              : actualizar;
+          return { ...prev, data: siguiente };
+        },
+      );
     },
     [queryClient, queryKey],
   );
@@ -84,7 +93,7 @@ export const usePaginatedPackages = (initialPage = 1, initialLimit = 6) => {
   // `setFilters` en las dependencias de un `useEffect` y envía `{}` cuando el
   // usuario limpia filtros. Si no fuera estable entraría en bucle infinito, y
   // si hiciera `{ ...prev, ...f }` nunca limpiaría las claves anteriores.
-  const setSearch = useCallback((q) => {
+  const setSearch = useCallback((q?: string | null) => {
     const siguiente = q || "";
     setSearchState((prev) => {
       if (prev === siguiente) return prev;
@@ -93,7 +102,7 @@ export const usePaginatedPackages = (initialPage = 1, initialLimit = 6) => {
     });
   }, []);
 
-  const setFilters = useCallback((nuevosFiltros) => {
+  const setFilters = useCallback((nuevosFiltros?: FiltrosDePaquete | null) => {
     const siguientes = nuevosFiltros || {};
     setFiltersState((prev) => {
       if (JSON.stringify(prev) === JSON.stringify(siguientes)) return prev;
@@ -102,10 +111,10 @@ export const usePaginatedPackages = (initialPage = 1, initialLimit = 6) => {
     });
   }, []);
 
-  const goToPage = useCallback((n) => setPage(Math.max(1, n)), []);
+  const goToPage = useCallback((n: number) => setPage(Math.max(1, n)), []);
   const nextPage = useCallback(() => setPage((p) => p + 1), []);
   const prevPage = useCallback(() => setPage((p) => Math.max(1, p - 1)), []);
-  const setItemsPerPage = useCallback((n) => {
+  const setItemsPerPage = useCallback((n: number) => {
     setLimit(n);
     setPage(1);
   }, []);

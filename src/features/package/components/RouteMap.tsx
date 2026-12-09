@@ -7,9 +7,14 @@ import {
   Polyline,
 } from "react-leaflet";
 import L from "leaflet";
+import type { LatLngExpression, LatLngTuple } from "leaflet";
 import { FiMapPin, FiRefreshCw, FiExternalLink } from "react-icons/fi";
+import type { PaqueteDetallado } from "@/features/package/packageTypes";
 
-delete L.Icon.Default.prototype._getIconUrl;
+// Leaflet resuelve las rutas de sus iconos con esta propiedad privada, que sus
+// tipos no declaran. Borrarla es el procedimiento documentado para servirlos
+// desde un CDN en vez del bundle.
+delete (L.Icon.Default.prototype as { _getIconUrl?: unknown })._getIconUrl;
 L.Icon.Default.mergeOptions({
   iconRetinaUrl:
     "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon-2x.png",
@@ -19,7 +24,7 @@ L.Icon.Default.mergeOptions({
     "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-shadow.png",
 });
 
-const createCustomIcon = (color, destino, index) => {
+const createCustomIcon = (color: string, destino: string, index: number) => {
   return L.divIcon({
     className: "location-marker",
     html: `<div 
@@ -52,18 +57,30 @@ const createCustomIcon = (color, destino, index) => {
   });
 };
 
-const RouteMap = ({ paquete }) => {
+/** Un destino ya normalizado, con las coordenadas como las trae el backend. */
+type DestinoEnMapa = {
+  label: string;
+  destino_lat: number | string | null;
+  destino_lng: number | string | null;
+  descripcion?: string | null;
+};
+
+const RouteMap = ({ paquete }: { paquete?: PaqueteDetallado | null }) => {
   const [mapKey, setMapKey] = useState(0);
   const MAPTILER_KEY = import.meta.env.VITE_MAPTILER_KEY;
   const ES_TILE_URL = import.meta.env.VITE_ES_TILE_URL; // Permite inyectar un tile provider en español
 
   // Centro de México por defecto (Ciudad de México)
-  const MEXICO_CENTER = [23.6345, -102.5528]; // Centro geográfico de México
+  const MEXICO_CENTER: LatLngTuple = [23.6345, -102.5528]; // Centro geográfico de México
 
   // Función para validar si las coordenadas son válidas (cualquier ubicación mundial)
-  const isValidCoordinate = (lat, lng) => {
-    const latitude = parseFloat(lat);
-    const longitude = parseFloat(lng);
+  const isValidCoordinate = (
+    lat?: number | string | null,
+    lng?: number | string | null,
+  ) => {
+    if (lat == null || lng == null) return false;
+    const latitude = parseFloat(String(lat));
+    const longitude = parseFloat(String(lng));
 
     if (isNaN(latitude) || isNaN(longitude)) return false;
 
@@ -90,14 +107,19 @@ const RouteMap = ({ paquete }) => {
     tileMaxZoom = 20;
   }
 
-  const destinos = (paquete?.destinos || []).map((d) => {
-    const label = d.ciudad || d.destino || d.nombre || "";
+  const destinos: DestinoEnMapa[] = (paquete?.destinos || []).map((d) => {
+    const suelto = d as Record<string, unknown>;
+    const cadena = (clave: string) => {
+      const valor = suelto[clave];
+      return typeof valor === "string" && valor ? valor : "";
+    };
+    const label = d.ciudad || d.destino || cadena("nombre") || "";
     const composed = [d.ciudad, d.estado, d.pais].filter(Boolean).join(", ");
     return {
       label: composed || label,
-      destino_lat: d.destino_lat || d.lat || d.latitude || null,
-      destino_lng: d.destino_lng || d.lng || d.longitude || null,
-      descripcion: d.descripcion,
+      destino_lat: d.destino_lat || d.lat || cadena("latitude") || null,
+      destino_lng: d.destino_lng || d.lng || cadena("longitude") || null,
+      descripcion: cadena("descripcion"),
     };
   });
 
@@ -124,7 +146,8 @@ const RouteMap = ({ paquete }) => {
     const timer = setTimeout(() => {
       const locationPins = document.querySelectorAll(".location-pin");
 
-      locationPins.forEach((pin) => {
+      locationPins.forEach((nodo) => {
+        const pin = nodo as HTMLElement;
         const location = pin.getAttribute("data-location");
         const index = pin.getAttribute("data-index");
 
@@ -156,20 +179,14 @@ const RouteMap = ({ paquete }) => {
   );
 
   // Si no hay coordenadas válidas, intentar obtener del primer destino del paquete
-  if (destinosConCoordenadas.length === 0 && paquete?.destinos?.length > 0) {
+  if (destinosConCoordenadas.length === 0 && paquete?.destinos?.length) {
     const primerDestino = paquete.destinos[0];
 
     // Intentar diferentes campos de coordenadas
     const lat =
-      primerDestino.destino_lat ||
-      primerDestino.lat ||
-      primerDestino.latitude ||
-      paquete.destino_lat;
+      primerDestino.destino_lat || primerDestino.lat || paquete.destino_lat;
     const lng =
-      primerDestino.destino_lng ||
-      primerDestino.lng ||
-      primerDestino.longitude ||
-      paquete.destino_lng;
+      primerDestino.destino_lng || primerDestino.lng || paquete.destino_lng;
 
     if (lat && lng && isValidCoordinate(lat, lng)) {
       const label =
@@ -183,7 +200,7 @@ const RouteMap = ({ paquete }) => {
         label,
         destino_lat: lat,
         destino_lng: lng,
-        descripcion: primerDestino.descripcion || "",
+        descripcion: "",
       });
     }
   }
@@ -204,24 +221,24 @@ const RouteMap = ({ paquete }) => {
     );
   }
 
-  const calculateMapCenter = () => {
+  const calculateMapCenter = (): LatLngTuple => {
     if (destinosConCoordenadas.length === 0) {
       return MEXICO_CENTER; // Siempre mostrar México si no hay coordenadas válidas
     }
 
     if (destinosConCoordenadas.length === 1) {
       return [
-        parseFloat(destinosConCoordenadas[0].destino_lat),
-        parseFloat(destinosConCoordenadas[0].destino_lng),
+        parseFloat(String(destinosConCoordenadas[0]?.destino_lat)),
+        parseFloat(String(destinosConCoordenadas[0]?.destino_lng)),
       ];
     }
 
     const latSum = destinosConCoordenadas.reduce(
-      (sum, dest) => sum + parseFloat(dest.destino_lat),
+      (sum, dest) => sum + parseFloat(String(dest.destino_lat)),
       0,
     );
     const lngSum = destinosConCoordenadas.reduce(
-      (sum, dest) => sum + parseFloat(dest.destino_lng),
+      (sum, dest) => sum + parseFloat(String(dest.destino_lng)),
       0,
     );
 
@@ -241,10 +258,10 @@ const RouteMap = ({ paquete }) => {
     }
 
     const lats = destinosConCoordenadas.map((dest) =>
-      parseFloat(dest.destino_lat),
+      parseFloat(String(dest.destino_lat)),
     );
     const lngs = destinosConCoordenadas.map((dest) =>
-      parseFloat(dest.destino_lng),
+      parseFloat(String(dest.destino_lng)),
     );
 
     const latRange = Math.max(...lats) - Math.min(...lats);
@@ -267,8 +284,8 @@ const RouteMap = ({ paquete }) => {
     if (destinosConCoordenadas.length === 1) {
       // Un solo destino: abrir ubicación directa
       const dest = destinosConCoordenadas[0];
-      const lat = parseFloat(dest.destino_lat);
-      const lng = parseFloat(dest.destino_lng);
+      const lat = parseFloat(String(dest?.destino_lat));
+      const lng = parseFloat(String(dest?.destino_lng));
       const url = `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
       window.open(url, "_blank", "noopener,noreferrer");
     } else {
@@ -278,10 +295,13 @@ const RouteMap = ({ paquete }) => {
         destinosConCoordenadas[destinosConCoordenadas.length - 1];
       const waypoints = destinosConCoordenadas
         .slice(1, -1)
-        .map((d) => `${parseFloat(d.destino_lat)},${parseFloat(d.destino_lng)}`)
+        .map(
+          (d) =>
+            `${parseFloat(String(d.destino_lat))},${parseFloat(String(d.destino_lng))}`,
+        )
         .join("|");
 
-      let url = `https://www.google.com/maps/dir/?api=1&origin=${parseFloat(origin.destino_lat)},${parseFloat(origin.destino_lng)}&destination=${parseFloat(destination.destino_lat)},${parseFloat(destination.destino_lng)}`;
+      let url = `https://www.google.com/maps/dir/?api=1&origin=${parseFloat(String(origin?.destino_lat))},${parseFloat(String(origin?.destino_lng))}&destination=${parseFloat(String(destination?.destino_lat))},${parseFloat(String(destination?.destino_lng))}`;
 
       if (waypoints) {
         url += `&waypoints=${waypoints}`;
@@ -294,10 +314,12 @@ const RouteMap = ({ paquete }) => {
   const mapCenter = calculateMapCenter();
   const mapZoom = calculateZoom();
 
-  const routeCoordinates = destinosConCoordenadas.map((dest) => [
-    parseFloat(dest.destino_lat),
-    parseFloat(dest.destino_lng),
-  ]);
+  const routeCoordinates: LatLngExpression[] = destinosConCoordenadas.map(
+    (dest) => [
+      parseFloat(String(dest.destino_lat)),
+      parseFloat(String(dest.destino_lng)),
+    ],
+  );
 
   return (
     <div className="relative h-full">
@@ -316,8 +338,8 @@ const RouteMap = ({ paquete }) => {
         />
 
         {destinosConCoordenadas.map((dest, index) => {
-          const lat = parseFloat(dest.destino_lat);
-          const lng = parseFloat(dest.destino_lng);
+          const lat = parseFloat(String(dest.destino_lat));
+          const lng = parseFloat(String(dest.destino_lng));
           const customIcon = createCustomIcon("#3b82f6", dest.label, index);
 
           return (

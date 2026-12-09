@@ -16,7 +16,17 @@ import { queryKeys } from "@/shared/api/queryKeys";
  * trae el listado público completo para filtrar en cliente (`/paquetes` y
  * recomendados comparten exactamente la misma caché).
  */
-export const usePublicPackages = ({ page, limit, search } = {}) => {
+export type OpcionesDePaquetesPublicos = {
+  page?: number;
+  limit?: number;
+  search?: string;
+};
+
+export const usePublicPackages = ({
+  page,
+  limit,
+  search,
+}: OpcionesDePaquetesPublicos = {}) => {
   const {
     data,
     isPending,

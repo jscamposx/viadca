@@ -16,13 +16,25 @@ import {
   FiPlus,
 } from "react-icons/fi";
 import { FaShip, FaRoute } from "react-icons/fa";
-import { ROUTES } from "@/app/routes";
+import type { ReactNode } from "react";
+import { ROUTES, toPackage } from "@/app/routes";
+import type {
+  DestinoDePaquete,
+  PaqueteDetallado,
+} from "@/features/package/packageTypes";
 
 // Badge config (copiado del Home para mantener consistencia visual)
-const getBadgeConfig = (rawType) => {
+/** La insignia de tipo de producto de una tarjeta. */
+type InsigniaDeTipo = {
+  label: string;
+  className: string;
+  icon: ReactNode;
+};
+
+const getBadgeConfig = (rawType?: unknown): InsigniaDeTipo => {
   const key = typeof rawType === "string" ? rawType.trim().toLowerCase() : null;
-  const base = {
-    label: rawType || "Activo",
+  const base: InsigniaDeTipo = {
+    label: typeof rawType === "string" && rawType ? rawType : "Activo",
     className: "text-white bg-success-bg",
     icon: <FiPackage className="h-3 w-3" aria-hidden="true" />,
   };
@@ -68,10 +80,13 @@ const getBadgeConfig = (rawType) => {
       icon: <FaShip className="h-3 w-3" aria-hidden="true" />,
     },
   };
+  const conocido = key
+    ? (map as Record<string, InsigniaDeTipo | undefined>)[key]
+    : undefined;
   if (!key) return base;
-  if (map[key]) return map[key];
+  if (conocido) return conocido;
   return {
-    label: rawType,
+    label: String(rawType),
     className: "bg-fg text-window",
     icon: <FiGlobe className="h-3 w-3" aria-hidden="true" />,
   };
@@ -80,6 +95,9 @@ const getBadgeConfig = (rawType) => {
 const DestinationCard = React.memo(function DestinationCard({
   p,
   compact = false,
+}: {
+  p: PaqueteDetallado;
+  compact?: boolean;
 }) {
   const img =
     p?.primera_imagen ||
@@ -89,11 +107,11 @@ const DestinationCard = React.memo(function DestinationCard({
   const duracion = p?.duracion_dias ? `${p.duracion_dias} días` : "";
   const firstDest =
     Array.isArray(p?.destinos) && p.destinos.length > 0 ? p.destinos[0] : null;
-  const computeDestino = (dest) => {
+  const computeDestino = (dest?: DestinoDePaquete | null) => {
     if (!dest) return "";
-    const estado = (dest.estado || "").trim();
-    const ciudad = (dest.ciudad || dest.destino || "").trim();
-    const pais = (dest.pais || "").trim();
+    const estado = String(dest.estado || "").trim();
+    const ciudad = String(dest.ciudad || dest.destino || "").trim();
+    const pais = String(dest.pais || "").trim();
     if (estado && ciudad && estado.toLowerCase() !== ciudad.toLowerCase())
       return `${estado}, ${ciudad}`;
     if (estado) return estado;
@@ -103,7 +121,7 @@ const DestinationCard = React.memo(function DestinationCard({
   };
   const destinoPrincipal =
     computeDestino(firstDest) || p?.destino || p?.destinos_nombres || "Destino";
-  const url = `/paquetes/${p?.codigoUrl}`;
+  const url = toPackage(p?.codigoUrl ?? "");
   const rawType =
     Array.isArray(p?.mayoristas_tipos) && p.mayoristas_tipos.length > 0
       ? p.mayoristas_tipos[0]
@@ -247,7 +265,13 @@ const MoreDestinationsCard = ({ compact = false }) => (
   </Link>
 );
 
-export default function RecommendedPackages({ currentCodigoUrl, currentId }) {
+export default function RecommendedPackages({
+  currentCodigoUrl,
+  currentId,
+}: {
+  currentCodigoUrl?: string | null;
+  currentId?: string | number | null;
+}) {
   const { paquetes: list, loading, error } = usePublicPackages();
   const [sectionRef, sectionVisible] = useSectionReveal({ threshold: 0.15 });
 
@@ -257,7 +281,7 @@ export default function RecommendedPackages({ currentCodigoUrl, currentId }) {
     const activos = (Array.isArray(list) ? list : []).filter(
       (p) => p?.activo !== false,
     );
-    const normalize = (v) =>
+    const normalize = (v?: unknown) =>
       typeof v === "string" ? decodeURIComponent(v).trim().toLowerCase() : "";
     const currentCode = normalize(currentCodigoUrl);
 

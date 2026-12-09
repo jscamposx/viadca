@@ -12,6 +12,7 @@ import {
 import { RecommendedPackages } from "@/features/package/components";
 import WeatherForecast from "@/features/package/components/WeatherForecast";
 import PackageSkeleton from "@/features/package/components/PackageSkeleton";
+import type { ConfigSEO } from "@/shared/hooks/useSEO";
 import { useContactActions } from "@/shared/hooks/useContactActions";
 import { useContactInfo } from "@/shared/hooks/useContactInfo";
 import PageTransition from "@/shared/components/ui/PageTransition";
@@ -28,14 +29,11 @@ import {
   FiHeart,
   FiShare2,
   FiHome,
-  FiStar,
   FiX,
   FiInfo,
   FiDollarSign,
   FiArrowLeft,
   FiPhone,
-  FiClock,
-  FiUsers,
   FiShield,
   FiAward,
 } from "react-icons/fi";
@@ -54,7 +52,13 @@ import {
 
 // LoadingSpinner removido: el skeleton es el \"único\" loading visual
 
-function ErrorMessage({ message, onRetry }) {
+function ErrorMessage({
+  message,
+  onRetry,
+}: {
+  message?: string;
+  onRetry?: () => void;
+}) {
   return (
     <div
       role="alert"
@@ -258,29 +262,6 @@ function AccessDeniedMessage() {
   );
 }
 
-function Badge({ children, variant = "default", icon: Icon }) {
-  const variants = {
-    default: "bg-divider/80 text-fg border-border-subtle/50",
-    success: "bg-success/10 text-success border-success/25",
-    warning: "bg-warning/10 text-warning border-warning/25",
-    info: "bg-accent/10 text-accent border-accent/25",
-    gradient:
-      // Fondo blanco para máxima legibilidad sobre el hero
-      "bg-white/90 text-fg border-border-subtle/60",
-  };
-
-  return (
-    <span
-      className={`inline-flex items-center rounded-full border px-4 py-2 text-sm font-medium backdrop-blur-sm transition-all duration-300 hover:scale-105 ${variants[variant]}`}
-    >
-      {Icon && (
-        <Icon aria-hidden="true" className="mr-2 h-4 w-4 flex-shrink-0" />
-      )}
-      <span className="truncate">{children}</span>
-    </span>
-  );
-}
-
 function PackageViewPage() {
   const { url } = useParams();
   const { paquete, loading, error, accessDenied } = usePackage(url);
@@ -295,7 +276,7 @@ function PackageViewPage() {
   const { contactInfo, loading: contactLoading } = useContactInfo();
 
   // Preparar config SEO SIEMPRE antes de returns condicionales
-  let seoConfig;
+  let seoConfig: ConfigSEO;
   if (paquete) {
     seoConfig = {
       title: generateSEOTitle(paquete),
@@ -344,7 +325,11 @@ function PackageViewPage() {
   }, []);
 
   const isMobile = () => {
-    if (navigator.userAgentData?.mobile) {
+    // `userAgentData` es Chromium y aun no esta en los tipos del DOM.
+    const ua = navigator as Navigator & {
+      userAgentData?: { mobile?: boolean };
+    };
+    if (ua.userAgentData?.mobile) {
       return true;
     }
     return /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
@@ -356,7 +341,7 @@ function PackageViewPage() {
     if (!paquete) return;
 
     const shareData = {
-      title: paquete.titulo,
+      title: paquete.titulo ?? "Viadca Viajes",
       text: `¡Echa un vistazo a este increíble paquete de viaje: ${paquete.titulo}!`,
       url: window.location.href,
     };
@@ -365,7 +350,7 @@ function PackageViewPage() {
       try {
         await navigator.share(shareData);
       } catch (err) {
-        if (err.name !== "AbortError") {
+        if ((err as Error)?.name !== "AbortError") {
           // Silenciado: error al usar la API de compartir
         }
       }
@@ -380,7 +365,7 @@ function PackageViewPage() {
         } else {
           throw new Error("Clipboard API no disponible");
         }
-      } catch (err) {
+      } catch {
         // Fallback con input temporal
         try {
           const tmp = document.createElement("input");
@@ -390,7 +375,7 @@ function PackageViewPage() {
           document.execCommand("copy");
           document.body.removeChild(tmp);
           copied = true;
-        } catch (e) {
+        } catch {
           // Silenciado: error al copiar enlace en fallback
         }
       }
@@ -420,7 +405,7 @@ function PackageViewPage() {
           }
           window.history.back();
           return;
-        } catch (err) {
+        } catch {
           window.history.back();
           return;
         }
@@ -440,13 +425,7 @@ function PackageViewPage() {
     );
   if (accessDenied) return <AccessDeniedMessage />;
   if (error) {
-    // Extraer el mensaje del error
-    const errorMessage =
-      error?.message ||
-      error?.response?.data?.message ||
-      (typeof error === "string"
-        ? error
-        : "Ocurrió un error al cargar el paquete.");
+    const errorMessage = error || "Ocurrió un error al cargar el paquete.";
 
     return (
       <ErrorMessage
@@ -462,26 +441,28 @@ function PackageViewPage() {
   const moneda = sanitizeMoneda(paquete?.moneda);
   const precioTotalFormatted = formatPrecio(paquete?.precio_total, moneda);
   const precioOriginalFormatted = formatPrecio(
-    (parseFloat(paquete?.precio_total) || 0) +
-      (parseFloat(paquete?.descuento) || 0),
+    (parseFloat(String(paquete?.precio_total ?? "")) || 0) +
+      (parseFloat(String(paquete?.descuento ?? "")) || 0),
     moneda,
   );
-  const personasValue = parseInt(paquete?.personas, 10);
+  const personasValue = parseInt(String(paquete?.personas ?? ""), 10);
   const personasValidas = !isNaN(personasValue) && personasValue > 0;
   const precioPorPersonaFormatted =
     personasValidas && paquete?.precio_total
       ? formatPrecio(
-          (parseFloat(paquete?.precio_total) || 0) / personasValue,
+          (parseFloat(String(paquete?.precio_total ?? "")) || 0) /
+            personasValue,
           moneda,
         )
       : null;
 
   // Desglose opcional: vuelo / hospedaje (nuevos campos del backend)
   const hasPrecioVuelo =
-    paquete?.precio_vuelo != null && parseFloat(paquete.precio_vuelo) > 0;
+    paquete?.precio_vuelo != null &&
+    parseFloat(String(paquete.precio_vuelo)) > 0;
   const hasPrecioHospedaje =
     paquete?.precio_hospedaje != null &&
-    parseFloat(paquete.precio_hospedaje) > 0;
+    parseFloat(String(paquete.precio_hospedaje)) > 0;
   const precioVueloFormatted = hasPrecioVuelo
     ? formatPrecio(paquete.precio_vuelo, moneda)
     : null;
@@ -492,9 +473,6 @@ function PackageViewPage() {
   // Preparar textos y detección de “contenido largo” para acordeones en móvil
   const incluyeText = (paquete?.incluye || "").toString().trim();
   const noIncluyeText = (paquete?.no_incluye || "").toString().trim();
-  const isLongText = (t) => t.length > 240 || t.split(/\r?\n/).length > 4;
-  const incluyeHasMore = isLongText(incluyeText);
-  const noIncluyeHasMore = isLongText(noIncluyeText);
 
   return (
     <>
@@ -757,10 +735,6 @@ function PackageViewPage() {
                         <WeatherForecast
                           lat={paquete.destinos[0].destino_lat}
                           lon={paquete.destinos[0].destino_lng}
-                          cityName={
-                            paquete.destinos[0].ciudad ||
-                            paquete.destinos[0].destino
-                          }
                         />
                       </section>
                     </AnimatedSection>
@@ -972,7 +946,7 @@ function PackageViewPage() {
                       <div className="h-full w-full rounded-card border border-border-subtle bg-card p-5 backdrop-blur lg:p-6 xl:p-7">
                         <div className="mb-6 max-w-full space-y-4 overflow-x-hidden text-center">
                           {paquete.descuento &&
-                          parseFloat(paquete.descuento) > 0 ? (
+                          parseFloat(String(paquete.descuento)) > 0 ? (
                             <>
                               <div className="inline-flex max-w-full animate-[fadeIn_0.6s_ease] flex-wrap items-baseline justify-center gap-x-2">
                                 <span className="text-base leading-snug font-medium tracking-wide text-muted/80 line-through sm:text-lg">
@@ -1045,7 +1019,7 @@ function PackageViewPage() {
                         </div>
 
                         {paquete.anticipo &&
-                          parseFloat(paquete.anticipo) > 0 && (
+                          parseFloat(String(paquete.anticipo)) > 0 && (
                             <div className="mb-6 flex flex-wrap items-center gap-4 rounded-card border border-accent/25 bg-accent/10 p-3.5">
                               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-control bg-accent-bg text-white ring-4 ring-white/40">
                                 <FiDollarSign className="h-7 w-7 drop-shadow" />
@@ -1194,11 +1168,7 @@ function PackageViewPage() {
         <TrustBar />
 
         {/* Footer del sitio (mismo del Home) */}
-        <Footer
-          contactInfo={contactInfo}
-          contactLoading={contactLoading}
-          currentYear={new Date().getFullYear()}
-        />
+        <Footer contactInfo={contactInfo} contactLoading={contactLoading} />
 
         {/* CTA pegajosa en móviles eliminada por preferencia de diseño */}
       </PageTransition>

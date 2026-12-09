@@ -1,15 +1,14 @@
 import { useState } from "react";
-import {
-  FiCalendar,
-  FiClock,
-  FiMapPin,
-  FiChevronDown,
-  FiChevronUp,
-} from "react-icons/fi";
+import { FiCalendar, FiChevronDown, FiChevronUp } from "react-icons/fi";
+import type { DiaDeItinerario } from "@/features/package/packageTypes";
 
-const Itinerary = ({ itinerario = [] }) => {
+const Itinerary = ({
+  itinerario = [],
+}: {
+  itinerario?: DiaDeItinerario[] | null;
+}) => {
   // Normalizar datos: convertir itinerario a formato consistente
-  const normalizedItinerario = itinerario.map((item, index) => ({
+  const normalizedItinerario = (itinerario ?? []).map((item, index) => ({
     id: item.id || index,
     dia_numero: item.dia_numero || item.dia || index + 1,
     descripcion: item.descripcion || "",
@@ -19,12 +18,14 @@ const Itinerary = ({ itinerario = [] }) => {
   const totalItems = normalizedItinerario.length;
 
   // Inicializar visibleItems con el mínimo entre itemsPerPage y el total de días
-  const [expandedItems, setExpandedItems] = useState(new Set());
+  const [expandedItems, setExpandedItems] = useState(
+    new Set<string | number>(),
+  );
   const [visibleItems, setVisibleItems] = useState(
     Math.min(itemsPerPage, totalItems),
   );
 
-  const toggleExpanded = (id) => {
+  const toggleExpanded = (id: string | number) => {
     setExpandedItems((prev) => {
       const newSet = new Set(prev);
       if (newSet.has(id)) {
