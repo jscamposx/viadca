@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
+import type { DependencyList, RefObject } from "react";
+import type { SectionLink, UsuarioVisible } from "./navTypes";
 
 /** Progreso de scroll y si la cabecera ya se despegó del top. */
 export function useNavScroll() {
@@ -39,7 +41,10 @@ export function useNavScroll() {
  * Mide la cabecera y publica su alto como --unified-nav-height, que usan los
  * anclajes de sección para no quedar tapados.
  */
-export function useHeaderHeight(ref, deps) {
+export function useHeaderHeight(
+  ref: RefObject<HTMLElement | null>,
+  deps: DependencyList,
+) {
   const [headerHeight, setHeaderHeight] = useState(0);
 
   useEffect(() => {
@@ -52,21 +57,26 @@ export function useHeaderHeight(ref, deps) {
     const root = document.documentElement;
     if (!root) return;
     root.style.setProperty("--unified-nav-height", `${headerHeight || 0}px`);
-    return () => root.style.removeProperty("--unified-nav-height");
+    return () => {
+      root.style.removeProperty("--unified-nav-height");
+    };
   }, [headerHeight]);
 
   return headerHeight;
 }
 
 /** Scroll spy: qué sección está activa según su scroll-margin-top. */
-export function useActiveSection(sectionLinks, headerHeight) {
-  const [activeSectionId, setActiveSectionId] = useState(null);
+export function useActiveSection(
+  sectionLinks: SectionLink[] | undefined,
+  headerHeight: number,
+) {
+  const [activeSectionId, setActiveSectionId] = useState<string | null>(null);
   const hasSectionNav = sectionLinks && sectionLinks.length > 0;
 
   useEffect(() => {
     if (!hasSectionNav) return;
-    const ids = sectionLinks.map((s) => s.id);
-    const scrollMarginTop = (el) => {
+    const ids = (sectionLinks ?? []).map((s) => s.id);
+    const scrollMarginTop = (el: Element) => {
       try {
         const smt = parseFloat(getComputedStyle(el).scrollMarginTop || "0");
         return Number.isNaN(smt) ? 0 : smt;
@@ -75,7 +85,7 @@ export function useActiveSection(sectionLinks, headerHeight) {
       }
     };
     const onScroll = () => {
-      let current = ids[0];
+      let current = ids[0] ?? null;
       for (const id of ids) {
         const el = document.getElementById(id);
         if (!el) continue;
@@ -94,11 +104,15 @@ export function useActiveSection(sectionLinks, headerHeight) {
 }
 
 /** Cierra algo al hacer clic fuera de cualquiera de las refs dadas. */
-export function useClickOutside(refs, onOutside, enabled) {
+export function useClickOutside(
+  refs: RefObject<HTMLElement | null>[],
+  onOutside: () => void,
+  enabled: boolean,
+) {
   useEffect(() => {
     if (!enabled) return;
-    const onClick = (e) => {
-      const dentro = refs.some((r) => r.current?.contains(e.target));
+    const onClick = (e: MouseEvent) => {
+      const dentro = refs.some((r) => r.current?.contains(e.target as Node));
       if (!dentro) onOutside();
     };
     document.addEventListener("mousedown", onClick);
@@ -107,7 +121,7 @@ export function useClickOutside(refs, onOutside, enabled) {
 }
 
 /** Nombre, correo e inicial a mostrar, con los fallbacks que ya existían. */
-export function useDisplayUser(user) {
+export function useDisplayUser(user: UsuarioVisible) {
   const displayName = useMemo(() => {
     if (!user) return "Usuario";
     return (
@@ -131,8 +145,8 @@ export function useDisplayUser(user) {
  * Desplaza hasta una sección delegando el offset en su scroll-margin-top, y
  * si la sección no lo define, lo calcula a partir del alto de la cabecera.
  */
-export function useScrollToSection(headerHeight) {
-  return (id) => {
+export function useScrollToSection(headerHeight: number) {
+  return (id: string) => {
     const el = document.getElementById(id);
     if (!el) return;
     try {

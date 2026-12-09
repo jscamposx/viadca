@@ -11,6 +11,7 @@ import { cn } from "@/shared/utils/cn";
 import { Badge, Divider } from "@/shared/components/ui";
 import { navRowVariants, userButtonVariants } from "./navVariants";
 import NavAuthButtons from "./NavAuthButtons";
+import type { DatosUsuarioNav, RefDeElemento } from "./navTypes";
 
 /**
  * Área de usuario en escritorio: botón + popover, o los accesos de entrar y
@@ -20,6 +21,14 @@ import NavAuthButtons from "./NavAuthButtons";
  * shadow-popover), no la tarjeta con, barra de degradado superior
  * y un color de hover distinto por fila que tenía antes.
  */
+export type NavUserMenuProps = DatosUsuarioNav & {
+  abierto: boolean;
+  setAbierto: (abierto: boolean) => void;
+  onImage?: boolean;
+  botonRef: RefDeElemento<HTMLButtonElement>;
+  popoverRef: RefDeElemento<HTMLDivElement>;
+};
+
 const NavUserMenu = ({
   autenticado,
   esAdmin,
@@ -32,7 +41,7 @@ const NavUserMenu = ({
   onImage,
   botonRef,
   popoverRef,
-}) => {
+}: NavUserMenuProps) => {
   if (!autenticado) return <NavAuthButtons onImage={onImage} />;
 
   const cerrar = () => setAbierto(false);

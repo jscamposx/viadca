@@ -61,15 +61,18 @@ export const ASCII_ALIASES = {
 };
 
 /** Builders para las rutas con parámetros. */
-export const toPackage = (url) => `/paquetes/${url}`;
-export const toAdminPackageEdit = (id) => `/admin/paquetes/editar/${id}`;
-export const toAdminWholesalerEdit = (id) => `/admin/mayoristas/editar/${id}`;
+export const toPackage = (url: string) => `/paquetes/${url}`;
+export const toAdminPackageEdit = (id: string | number) =>
+  `/admin/paquetes/editar/${id}`;
+export const toAdminWholesalerEdit = (id: string | number) =>
+  `/admin/mayoristas/editar/${id}`;
 
 /**
  * Rutas hijas de /admin, relativas, tal y como las necesita <Route>.
  * Derivadas de ROUTES para que no puedan desincronizarse.
  */
-export const adminChildPath = (route) => route.replace(`${ROUTES.admin}/`, "");
+export const adminChildPath = (route: string) =>
+  route.replace(`${ROUTES.admin}/`, "");
 
 /** Lo que el sitemap publica: solo páginas públicas e indexables. */
 export const SITEMAP_ROUTES = [

@@ -1,9 +1,18 @@
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "@/app/AuthContext";
 import { useEffect, useRef, useState } from "react";
+import type { ReactElement } from "react";
 import { ROUTES } from "@/app/routes";
 
-const ProtectedRoute = ({ children, requiredRole = null }) => {
+export type ProtectedRouteProps = {
+  children: ReactElement;
+  requiredRole?: string | null;
+};
+
+const ProtectedRoute = ({
+  children,
+  requiredRole = null,
+}: ProtectedRouteProps) => {
   const { user, loading, isAuthenticated, updateProfile } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
@@ -23,7 +32,7 @@ const ProtectedRoute = ({ children, requiredRole = null }) => {
       try {
         setChecking(true);
         await updateProfile();
-      } catch (_) {
+      } catch {
         // Ignorar errores (401 esperado si no hay sesión)
       } finally {
         if (mounted) setChecking(false);

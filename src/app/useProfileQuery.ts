@@ -19,7 +19,13 @@ export const obtenerPerfilValidado = async () =>
  * usuario en `localStorage.auth_user`: Query deduplica peticiones concurrentes
  * y soporta el doble montaje de StrictMode de serie.
  */
-export const useProfileQuery = ({ enabled, onUnauthorized }) => {
+export const useProfileQuery = ({
+  enabled,
+  onUnauthorized,
+}: {
+  enabled?: boolean;
+  onUnauthorized?: () => void;
+}) => {
   const consulta = useQuery({
     queryKey: queryKeys.usuarios.perfil,
     queryFn: obtenerPerfilValidado,

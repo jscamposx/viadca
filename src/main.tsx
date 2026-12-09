@@ -10,7 +10,7 @@ function Root() {
   const [forceMotion, setForceMotion] = useState(false);
 
   useEffect(() => {
-    const handler = (e) => {
+    const handler = (e: KeyboardEvent) => {
       // Ctrl+Alt+M para alternar animaciones aun con prefers-reduced-motion
       if (e.ctrlKey && e.altKey && e.key.toLowerCase() === "m") {
         setForceMotion((v) => !v);
@@ -40,7 +40,10 @@ function Root() {
   );
 }
 
-createRoot(document.getElementById("root")).render(
+const contenedor = document.getElementById("root");
+if (!contenedor) throw new Error("Falta el nodo #root en index.html");
+
+createRoot(contenedor).render(
   <StrictMode>
     <Root />
   </StrictMode>,

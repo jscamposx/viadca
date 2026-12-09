@@ -1,10 +1,19 @@
-import React from "react";
 import { Link } from "react-router-dom";
 import { useContactActions } from "@/shared/hooks/useContactActions"; // nuevo hook para unificar lógica
 import OptimizedImage from "@/shared/components/ui/OptimizedImage";
 import { ROUTES } from "@/app/routes";
+import type { Contacto } from "@/shared/api/schemas/contacto";
 
-const Footer = ({ contactInfo, contactLoading }) => {
+export type FooterProps = {
+  /**
+   * Siempre llega: `useContactInfo` devuelve `data ?? CONTACTO_POR_DEFECTO`,
+   * así que el pie no tiene que defenderse de un objeto ausente.
+   */
+  contactInfo: Contacto;
+  contactLoading?: boolean;
+};
+
+const Footer = ({ contactInfo, contactLoading }: FooterProps) => {
   const { openWhatsApp, getPhoneHref, onPhoneClick, ToastPortal } =
     useContactActions();
   const whatsappFooterMsg = "Hola, me gustaría planificar un viaje con Viadca.";

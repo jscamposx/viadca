@@ -1,3 +1,4 @@
+import type { ConfigSEO } from "@/shared/hooks/useSEO";
 import { ROUTES } from "./routes";
 
 export const SITE_URL = "https://www.viadca.app";
@@ -12,7 +13,7 @@ export const SITE_URL = "https://www.viadca.app";
  * `noindex` para lo que no debe aparecer en Google: cuentas, formularios de
  * sesión y todo el panel de administración.
  */
-export const PAGE_SEO = {
+export const PAGE_SEO: Record<string, ConfigSEO> = {
   [ROUTES.packages]: {
     title: "Paquetes de viaje desde Durango | Viadca Viajes",
     description:

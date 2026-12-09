@@ -23,7 +23,7 @@ const leerSesionInicial = () => {
   }
 };
 
-const escribirMarcaSesion = (activa) => {
+const escribirMarcaSesion = (activa: boolean) => {
   if (typeof window === "undefined") return;
   try {
     if (activa) {
@@ -43,7 +43,14 @@ const escribirMarcaSesion = (activa) => {
  * sesión activa para no golpear `/usuarios/profile` con 401 en visitas anónimas.
  * El perfil del usuario es estado de servidor y vive en TanStack Query.
  */
-export const useAuthSessionStore = create((set) => ({
+export type AuthSessionStore = {
+  hasSession: boolean;
+  iniciarSesion: () => void;
+  cerrarSesion: () => void;
+  sincronizarDesdeStorage: () => void;
+};
+
+export const useAuthSessionStore = create<AuthSessionStore>((set) => ({
   hasSession: leerSesionInicial(),
   iniciarSesion: () => {
     escribirMarcaSesion(true);

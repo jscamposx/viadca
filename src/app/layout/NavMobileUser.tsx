@@ -10,8 +10,13 @@ import {
 import { ROUTES } from "@/app/routes";
 import { Badge } from "@/shared/components/ui";
 import { navRowVariants } from "./navVariants";
+import type { DatosUsuarioNav } from "./navTypes";
 
 /** Zona de cuenta dentro del panel móvil. */
+export type NavMobileUserProps = DatosUsuarioNav & {
+  onNavigate?: () => void;
+};
+
 const NavMobileUser = ({
   autenticado,
   esAdmin,
@@ -20,7 +25,7 @@ const NavMobileUser = ({
   userInitial,
   onNavigate,
   onLogout,
-}) => {
+}: NavMobileUserProps) => {
   if (!autenticado) {
     return (
       <ul className="space-y-1">
@@ -103,7 +108,7 @@ const NavMobileUser = ({
             type="button"
             onClick={() => {
               onLogout();
-              onNavigate();
+              onNavigate?.();
             }}
             className={navRowVariants({ danger: true })}
           >

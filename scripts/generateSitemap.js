@@ -1,8 +1,11 @@
 import fs from "fs";
 import path from "path";
-// La lista sale de routes.js para que no pueda desincronizarse del router:
+// La lista sale de routes.ts para que no pueda desincronizarse del router:
 // antes publicaba /destinos y /aviso-privacidad, dos rutas que no existian.
-import { SITEMAP_ROUTES } from "../src/app/routes.js";
+// Se importa el .ts directamente: Node >= 23.6 quita los tipos de serie
+// (>= 22.6 con --experimental-strip-types). `routes.ts` no exporta tipos,
+// asi que no hace falta nada mas.
+import { SITEMAP_ROUTES } from "../src/app/routes.ts";
 
 /**
  * Script para generar sitemap.xml dinámico con paquetes

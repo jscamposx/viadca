@@ -1,6 +1,8 @@
 import { StrictMode } from "react";
+import type { ReactNode } from "react";
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { QueryClientProvider } from "@tanstack/react-query";
+import type { QueryClient } from "@tanstack/react-query";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import authService from "@/shared/api/authService";
 import { crearQueryClient } from "@/app/providers/queryClient";
@@ -19,8 +21,8 @@ vi.mock("@/shared/api/authService", () => ({
   },
 }));
 
-const crearWrapper = (queryClient) => {
-  const Wrapper = ({ children }) => (
+const crearWrapper = (queryClient: QueryClient) => {
+  const Wrapper = ({ children }: { children?: ReactNode }) => (
     <StrictMode>
       <QueryClientProvider client={queryClient}>
         <AuthProvider>{children}</AuthProvider>
@@ -53,7 +55,7 @@ describe("AuthProvider (Query + Zustand)", () => {
     window.localStorage.setItem("auth_user", JSON.stringify({ id: 1 }));
     useAuthSessionStore.getState().sincronizarDesdeStorage();
 
-    authService.getProfile.mockResolvedValue({
+    vi.mocked(authService.getProfile).mockResolvedValue({
       id: 1,
       usuario: "admin_viadca",
       rol: "admin",
@@ -75,13 +77,15 @@ describe("AuthProvider (Query + Zustand)", () => {
   });
 
   it("puebla sesión en login y limpia caché y bandera en logout", async () => {
-    authService.login.mockResolvedValue({ access_token: "tok-test" });
-    authService.getProfile.mockResolvedValue({
+    vi.mocked(authService.login).mockResolvedValue({
+      access_token: "tok-test",
+    });
+    vi.mocked(authService.getProfile).mockResolvedValue({
       id: 9,
       usuario: "cliente1",
       rol: "usuario",
     });
-    authService.logout.mockResolvedValue({});
+    vi.mocked(authService.logout).mockResolvedValue({});
 
     const client = crearQueryClient();
     const { result } = renderHook(() => useAuth(), {
@@ -106,7 +110,7 @@ describe("AuthProvider (Query + Zustand)", () => {
 
   it("limpia la sesión automáticamente si /usuarios/profile falla con 401", async () => {
     useAuthSessionStore.getState().iniciarSesion();
-    authService.getProfile.mockRejectedValue({
+    vi.mocked(authService.getProfile).mockRejectedValue({
       response: { status: 401 },
     });
 

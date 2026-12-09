@@ -4,7 +4,7 @@ import { cn } from "@/shared/utils/cn";
 import { buttonVariants } from "@/shared/components/ui";
 
 /** Accesos de entrar y registrarse cuando no hay sesión (escritorio). */
-const NavAuthButtons = ({ onImage }) => (
+const NavAuthButtons = ({ onImage }: { onImage?: boolean }) => (
   <div className="hidden shrink-0 items-center gap-2 lg:flex">
     <Link
       to={ROUTES.login}

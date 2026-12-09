@@ -1,4 +1,5 @@
 import { useSEO } from "@/shared/hooks/useSEO";
+import type { ConfigSEO } from "@/shared/hooks/useSEO";
 import { PAGE_SEO, SITE_URL } from "./seo";
 
 /**
@@ -11,7 +12,7 @@ import { PAGE_SEO, SITE_URL } from "./seo";
  *
  * La canónica se deriva de la propia ruta, así que no puede desincronizarse.
  */
-export function usePageSeo(route, overrides = {}) {
+export function usePageSeo(route: string, overrides: ConfigSEO = {}) {
   const meta = PAGE_SEO[route] ?? {};
   useSEO({
     canonical: `${SITE_URL}${route}`,

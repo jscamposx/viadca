@@ -1,10 +1,20 @@
 import { Link } from "react-router-dom";
 import { navLinkVariants } from "./navVariants";
+import type { NavLink, SectionLink } from "./navTypes";
 
 /**
  * Enlaces de la barra en escritorio. Sirve para los dos modos que tenía el
  * componente original: enlaces de ruta, o anclas a secciones de la página.
  */
+export type NavLinksProps = {
+  links: NavLink[];
+  sectionLinks?: SectionLink[];
+  activeSectionId?: string | null;
+  currentPath?: string;
+  onImage?: boolean;
+  onSectionClick?: (id: string) => void;
+};
+
 const NavLinks = ({
   links,
   sectionLinks,
@@ -12,10 +22,8 @@ const NavLinks = ({
   currentPath,
   onImage,
   onSectionClick,
-}) => {
-  const usaSecciones = sectionLinks?.length > 0;
-
-  if (usaSecciones) {
+}: NavLinksProps) => {
+  if (sectionLinks?.length) {
     return (
       <ul className="hidden min-w-0 flex-1 items-center justify-center gap-1 lg:flex">
         {sectionLinks.map((l) => {
@@ -24,7 +32,7 @@ const NavLinks = ({
             <li key={l.id}>
               <button
                 type="button"
-                onClick={() => onSectionClick(l.id)}
+                onClick={() => onSectionClick?.(l.id)}
                 aria-current={active ? "location" : undefined}
                 className={navLinkVariants({ active, onImage })}
               >

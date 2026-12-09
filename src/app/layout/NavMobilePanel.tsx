@@ -4,8 +4,9 @@ import { ROUTES } from "@/app/routes";
 import { Divider } from "@/shared/components/ui";
 import { navRowVariants } from "./navVariants";
 import NavMobileUser from "./NavMobileUser";
+import type { DatosUsuarioNav, NavLink, SectionLink } from "./navTypes";
 
-const ICONOS = {
+const ICONOS: Record<string, React.ComponentType<{ className?: string }>> = {
   [ROUTES.home]: FiHome,
   [ROUTES.packages]: FiPackage,
   [ROUTES.faq]: FiHelpCircle,
@@ -15,6 +16,17 @@ const ICONOS = {
  * Panel de navegación en móvil: filas planas al estilo boxed list, en vez de
  * las tarjetas con sombra, degradado y escalado al hover que había antes.
  */
+export type NavMobilePanelProps = DatosUsuarioNav & {
+  abierto: boolean;
+  links: NavLink[];
+  sectionLinks?: SectionLink[];
+  activeSectionId?: string | null;
+  currentPath?: string;
+  hideNavLinks?: boolean;
+  onSectionClick?: (id: string) => void;
+  onNavigate?: () => void;
+};
+
 const NavMobilePanel = ({
   abierto,
   links,
@@ -25,9 +37,10 @@ const NavMobilePanel = ({
   onSectionClick,
   onNavigate,
   ...usuario
-}) => {
+}: NavMobilePanelProps) => {
   if (!abierto) return null;
-  const usaSecciones = sectionLinks?.length > 0;
+  const usaSecciones = Boolean(sectionLinks?.length);
+  const secciones = sectionLinks ?? [];
 
   return (
     <nav
@@ -39,13 +52,13 @@ const NavMobilePanel = ({
       {!hideNavLinks && (
         <ul className="space-y-1">
           {usaSecciones
-            ? sectionLinks.map((l) => (
+            ? secciones.map((l) => (
                 <li key={l.id}>
                   <button
                     type="button"
                     onClick={() => {
-                      onSectionClick(l.id);
-                      onNavigate();
+                      onSectionClick?.(l.id);
+                      onNavigate?.();
                     }}
                     aria-current={
                       activeSectionId === l.id ? "location" : undefined

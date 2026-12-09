@@ -1,12 +1,37 @@
 import { createContext, useCallback, useContext, useMemo } from "react";
+import type { ReactNode } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import authService from "@/shared/api/authService";
+import type { LoginCredentials } from "@/shared/api/authService";
+import type { Usuario } from "@/shared/api/schemas/usuario";
 import { queryKeys } from "@/shared/api/queryKeys";
 import { clearAccessToken, setAccessToken } from "@/shared/api/tokenManager";
 import { useAuthSessionStore } from "./authSessionStore";
 import { obtenerPerfilValidado, useProfileQuery } from "./useProfileQuery";
 
-const AuthContext = createContext(null);
+/**
+ * La forma que ven los 17 consumidores de `useAuth()`. Es API pública
+ * (excepción §7.8 de CLAUDE.md): cambiarla toca todos a la vez.
+ */
+export type AuthContextValue = {
+  user: Usuario | null;
+  loading: boolean;
+  isProfileLoaded: boolean;
+  login: (credentials: LoginCredentials) => Promise<{ usuario: Usuario }>;
+  register: (userData: Record<string, unknown>) => Promise<unknown>;
+  logout: () => Promise<void>;
+  verifyEmail: (token: string) => Promise<unknown>;
+  forgotPassword: (email: string) => Promise<unknown>;
+  resetPassword: (token: string, newPassword: string) => Promise<unknown>;
+  updateProfile: () => Promise<Usuario>;
+  safeUpdateProfile: () => Promise<Usuario | null>;
+  isAuthenticated: () => boolean;
+  isAdmin: () => boolean;
+  isPreAuthorized: () => boolean;
+  hasRole: (role: string) => boolean;
+};
+
+const AuthContext = createContext<AuthContextValue | null>(null);
 
 // `useAuth` es la costura pública de 17 consumidores (excepción §7.8 de CLAUDE.md).
 // eslint-disable-next-line react-refresh/only-export-components
@@ -18,7 +43,7 @@ export const useAuth = () => {
   return context;
 };
 
-export const AuthProvider = ({ children }) => {
+export const AuthProvider = ({ children }: { children?: ReactNode }) => {
   const queryClient = useQueryClient();
   const hasSession = useAuthSessionStore((s) => s.hasSession);
   const iniciarSesion = useAuthSessionStore((s) => s.iniciarSesion);
@@ -63,7 +88,7 @@ export const AuthProvider = ({ children }) => {
   }, [updateProfile]);
 
   const login = useCallback(
-    async (credentials) => {
+    async (credentials: LoginCredentials) => {
       const loginRes = await authService.login(credentials);
       if (loginRes?.access_token) {
         setAccessToken(loginRes.access_token);
@@ -75,7 +100,7 @@ export const AuthProvider = ({ children }) => {
   );
 
   const register = useCallback(
-    async (userData) => authService.register(userData),
+    async (userData: Record<string, unknown>) => authService.register(userData),
     [],
   );
 
@@ -88,15 +113,16 @@ export const AuthProvider = ({ children }) => {
   }, [clearAuth]);
 
   const verifyEmail = useCallback(
-    async (token) => authService.verifyEmail(token),
+    async (token: string) => authService.verifyEmail(token),
     [],
   );
   const forgotPassword = useCallback(
-    async (email) => authService.forgotPassword(email),
+    async (email: string) => authService.forgotPassword(email),
     [],
   );
   const resetPassword = useCallback(
-    async (token, newPassword) => authService.resetPassword(token, newPassword),
+    async (token: string, newPassword: string) =>
+      authService.resetPassword(token, newPassword),
     [],
   );
 
@@ -106,9 +132,9 @@ export const AuthProvider = ({ children }) => {
     () => user?.rol === "pre-autorizado",
     [user],
   );
-  const hasRole = useCallback((role) => user?.rol === role, [user]);
+  const hasRole = useCallback((role: string) => user?.rol === role, [user]);
 
-  const value = useMemo(
+  const value = useMemo<AuthContextValue>(
     () => ({
       user,
       loading,
