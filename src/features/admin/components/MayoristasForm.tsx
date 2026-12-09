@@ -126,7 +126,7 @@ const MayoristasForm = () => {
       <div className="grid min-h-[120px] grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
         {loading &&
           mayoristas.length === 0 &&
-          [...Array(limit)].map((_, i) => (
+          Array.from({ length: limit }, (_, i) => (
             <div
               key={i}
               className="h-32 animate-pulse rounded-card border-2 border-border-subtle bg-card p-5"

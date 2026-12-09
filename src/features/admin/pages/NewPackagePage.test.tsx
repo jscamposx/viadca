@@ -13,8 +13,9 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
  * de admin en este entorno.
  */
 
-const actualizarPaquete = vi.fn();
-const crearPaquete = vi.fn();
+type Payload = Record<string, unknown>;
+const actualizarPaquete = vi.fn<(id: string, payload: Payload) => unknown>();
+const crearPaquete = vi.fn<(payload: Payload) => unknown>();
 
 const PAQUETE = {
   id: "pkg-1",
@@ -42,8 +43,9 @@ const PAQUETE = {
 vi.mock("@/shared/api", () => ({
   default: {
     packages: {
-      updatePaquete: (...args: unknown[]) => actualizarPaquete(...args),
-      createPaquete: (...args: unknown[]) => crearPaquete(...args),
+      updatePaquete: (id: string, payload: Payload) =>
+        actualizarPaquete(id, payload),
+      createPaquete: (payload: Payload) => crearPaquete(payload),
     },
   },
 }));

@@ -23,6 +23,7 @@ import {
   mensajeDeError,
 } from "@/shared/api/parseResponse";
 import type { LoginInput } from "@/features/auth/schemas";
+import { textoDeEstado } from "@/shared/utils/estadoDeRuta";
 
 const LoginPage = () => {
   usePageSeo(ROUTES.login);
@@ -53,9 +54,8 @@ const LoginPage = () => {
 
   // Verificar si hay mensaje de éxito
   useEffect(() => {
-    if (location.state?.message) {
-      setMessage(location.state.message);
-    }
+    const mensaje = textoDeEstado(location.state, "message");
+    if (mensaje) setMessage(mensaje);
   }, [location.state]);
 
   // Manejar redirección después del login exitoso

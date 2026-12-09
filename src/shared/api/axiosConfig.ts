@@ -41,7 +41,7 @@ apiClient.interceptors.request.use(
         url: config.url,
         baseURL: config.baseURL,
         fullURL: `${config.baseURL}${config.url}`,
-        data: config.data,
+        data: config.data as unknown,
         headers: sanitizedHeaders,
         withCredentials: config.withCredentials,
       });

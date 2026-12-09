@@ -61,8 +61,8 @@ const contactService = {
     }
 
     contactoInFlight = api
-      .get("/contacto", { params: { _ts: Date.now() } })
-      .then((res) => normalize(res.data))
+      .get<unknown>("/contacto", { params: { _ts: Date.now() } })
+      .then((res) => normalize(esRegistro(res.data) ? res.data : {}))
       .then((data) => {
         contactoCache = data;
         return data;

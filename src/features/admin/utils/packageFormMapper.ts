@@ -10,6 +10,7 @@ import type {
   ImagenDePaquete,
   PaqueteDetallado,
 } from "@/features/package";
+import { clonarPorJson } from "@/shared/utils/jsonSeguro";
 
 /**
  * Traducción entre el paquete que manda el backend y el formulario.
@@ -224,10 +225,8 @@ export const paqueteAFormulario = (
  * así; si no, cada guardado vería un cambio donde no lo hay.
  */
 export const paqueteOriginalParaPatch = (paquete: PaqueteDetallado) =>
-  JSON.parse(
-    JSON.stringify({
-      ...paquete,
-      itinerario_texto:
-        itinerarioATexto(paquete.itinerarios) || paquete.itinerario_texto || "",
-    }),
-  );
+  clonarPorJson({
+    ...paquete,
+    itinerario_texto:
+      itinerarioATexto(paquete.itinerarios) || paquete.itinerario_texto || "",
+  });

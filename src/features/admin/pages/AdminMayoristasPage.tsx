@@ -32,6 +32,7 @@ import {
 import { ROUTES } from "@/app/routes";
 import { mensajeDeError } from "@/shared/api/parseResponse";
 import { useUrlParam } from "@/shared/hooks/useUrlState";
+import { banderaDeEstado, textoDeEstado } from "@/shared/utils/estadoDeRuta";
 
 const AdminMayoristasPage = () => {
   const fieldId = useId();
@@ -88,10 +89,15 @@ const AdminMayoristasPage = () => {
   // Gestionar operación pendiente (bloque restaurado dentro de useEffect)
   useEffect(() => {
     if (
-      location.state?.pendingOperation &&
+      banderaDeEstado(location.state, "pendingOperation") &&
       location.key !== processedLocationKey.current
     ) {
-      const { operationType, mayoristaName, opKey } = location.state;
+      // `location.state` es `any` en react-router: lo que viaje ahi lo puso
+      // un `navigate(..., { state })` cualquiera, y nada garantiza su forma.
+      const operationType = textoDeEstado(location.state, "operationType");
+      const mayoristaName =
+        textoDeEstado(location.state, "mayoristaName") ?? "El mayorista";
+      const opKey = textoDeEstado(location.state, "opKey");
       processedLocationKey.current = location.key;
 
       const loadingId = notify.loading(
@@ -174,7 +180,7 @@ const AdminMayoristasPage = () => {
         window.history.replaceState({}, document.title);
       }, 100);
     }
-  }, [location.state?.pendingOperation, location.key, refetch, notify]);
+  }, [location.state, location.key, refetch, notify]);
 
   // Sincronizar búsqueda local con el hook (backend)
   useEffect(() => {

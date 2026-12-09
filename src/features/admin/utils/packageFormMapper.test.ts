@@ -133,7 +133,7 @@ describe("paqueteOriginalParaPatch", () => {
   it("es una copia profunda: tocar el formulario no mueve el original", () => {
     const paquete = { titulo: "X", destinos: [{ ciudad: "Madrid" }] };
     const copia = paqueteOriginalParaPatch(paquete);
-    copia.destinos[0]!.ciudad = "Roma";
+    copia.destinos![0]!.ciudad = "Roma";
     expect(paquete.destinos[0]!.ciudad).toBe("Madrid");
   });
 });

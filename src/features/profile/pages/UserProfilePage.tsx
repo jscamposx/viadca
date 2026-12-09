@@ -24,6 +24,7 @@ import { ProfileFormSchema } from "@/features/profile/schemas";
 import type { ProfileFormInput } from "@/features/profile/schemas";
 import { mensajeDeError } from "@/shared/api/parseResponse";
 import type { Usuario } from "@/shared/api/schemas/usuario";
+import { textoDeEstado } from "@/shared/utils/estadoDeRuta";
 
 /** Lo que se le enseña al administrador tras guardar. */
 type MensajeDeEstado = { type: "success" | "error" | "info"; text: string };
@@ -90,9 +91,9 @@ const UserProfilePage = () => {
   // --- HANDLERS ---
 
   const handleBack = () => {
-    const fromState = location.state?.from;
+    const fromState = textoDeEstado(location.state, "from");
     const referrer = document.referrer;
-    if (fromState && typeof fromState === "string") {
+    if (fromState) {
       void navigate(fromState, { replace: true });
       return;
     }

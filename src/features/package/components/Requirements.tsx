@@ -1,10 +1,14 @@
 import { FiCheckSquare } from "react-icons/fi";
+import { aTexto } from "@/shared/utils/aTexto";
 import ExpandableContent from "@/shared/components/ui/ExpandableContent";
 
 const Requirements = ({ requisitos }: { requisitos?: unknown }) => {
   const procesarRequisitos = (reqs: unknown): string[] => {
     if (Array.isArray(reqs)) {
-      return reqs;
+      // Un elemento que no es texto llegaba tal cual a React: un objeto
+      // reventaba el render y un numero se pintaba sin mas. `aTexto` lo
+      // normaliza y los vacios se descartan, igual que en la rama de texto.
+      return reqs.map((r) => aTexto(r)).filter((r) => r.length > 0);
     }
     if (typeof reqs === "string") {
       if (reqs.includes("\n") || reqs.includes("•") || reqs.includes("-")) {

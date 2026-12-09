@@ -26,6 +26,7 @@ import { BuscarPaqueteSchema } from "@/features/admin/schemas";
 import { descargarBlob, slugify } from "@/shared/utils/downloadUtils";
 import { mensajeDeError } from "@/shared/api/parseResponse";
 import type { PaqueteDetallado } from "@/features/package";
+import { parsearJson } from "@/shared/utils/jsonSeguro";
 
 /**
  * Un paquete tal como lo trae el cotizador.
@@ -78,8 +79,8 @@ export default function PackageLookupPanel() {
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY);
       if (raw) {
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) setItems(parsed);
+        const parsed = parsearJson(raw);
+        if (Array.isArray(parsed)) setItems(parsed as ElementoDeCotizador[]);
       }
     } catch (e) {
       if (import.meta.env.DEV)

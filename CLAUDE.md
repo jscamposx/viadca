@@ -240,21 +240,33 @@ comprobación de tipos (`recommendedTypeChecked` + `projectService`).
 
 Dos cosas que conviene saber de esa configuración:
 
-- **La familia `no-unsafe-*` entra en aviso, no en error**, y es
-  deliberado. **Pero la razón que estaba escrita aquí era falsa en un
-  tercio.** Decía que los 287 nacían "casi todos" del borde de la API y
-  que cerrarlos era endurecer los esquemas Zod. Medido por archivo:
-  **98 de los 287 —el 34%— estaban en `patchHelper.ts`**, que no valida
-  ninguna respuesta. Ahí se comparan dos objetos del formulario clave por
-  clave, y los 98 salían de **un solo `any`**: `AnyRecord =
-Record<string, any>`. Ningún esquema Zod los habría tocado.
-  Ya están cerrados (ver abajo). Quedan **186**, y para esos sí vale la
-  descripción: `cloudinaryService` (28), `packagesService` (22),
-  `geocodingService` (21), `authService` (19) y consumidores que leen de
-  los tipos laxos. Dos de esos cuatro no son el backend propio sino APIs
-  de terceros, así que "endurecer los esquemas Zod" ahí significa
-  escribir esquemas que hoy no existen. Las de promesas sí quedan en
-  **error**, que son las que producen fallos reales.
+- **La familia `no-unsafe-*` está en error, y ya no queda ninguno.**
+  Eran **287**. La nota que estaba escrita aquí decía que nacían "casi
+  todos" del borde de la API y que cerrarlos era endurecer los esquemas
+  Zod. **Medido, eso era falso en los dos tercios.** Un `any` no se
+  queda en el borde: entra por un sitio y sale por todos. Los cinco
+  sitios eran:
+  **`Record<string, any>`** en `patchHelper` (98, el 34%, un archivo que
+  no valida ninguna respuesta); **`AxiosResponse<any>`** en los
+  servicios, que es `apiClient.get(...)` sin genérico (66);
+  **`response.json()`**, que el DOM tipa `Promise<any>`, en
+  `cloudinaryService`, `geocodingService`, `pexelsService` y
+  `weatherService` (57 — y ahí "endurecer los esquemas Zod" significaba
+  **escribirlos**, porque no existía ninguno); **React Hook Form sin
+  genéricos**, donde `useController({ name })` y `useWatch({ control })`
+  caen en `FieldValues` y devuelven `any` (14); y una cola de
+  `location.state` del router, `JSON.parse`, `[...Array(n)]`, `new Map()`
+  y tres variables `VITE_*` usadas sin declarar en `vite-env.d.ts` (52).
+  Las cinco están cerradas con un lector que estrecha —`esRegistro`,
+  `aTexto`, `textoDeEstado`, `parsearJson`, `aNumeroDeFormulario`— o con
+  el genérico que faltaba. **Ni un `as` nuevo** salvo los dos de
+  `jsonSeguro.ts`, que son `any → unknown` y por eso
+  `no-unnecessary-type-assertion` los acepta.
+  `parseResponse` sigue devolviendo el dato crudo casteado cuando el
+  esquema falla (excepción 7), y eso nunca fue un `any`: es
+  `z.output<TSchema>`.
+  **Se verificó que la regla dispara en error** con una sonda que se
+  borró después.
 - **`no-misused-promises` corre con `checksVoidReturn.attributes`
   apagado**, que es lo que typescript-eslint documenta para React: un
   `onClick={async …}` y el `onSubmit={handleSubmit(enviar)}` de React
@@ -275,6 +287,48 @@ el `Promise.reject` del interceptor de axios se quedan con un
 `src/shared/utils/aTexto.ts` existe porque 18 sitios hacían
 `String(x || "")` sobre un `unknown` del borde de la API: si llega un
 objeto, eso pinta `"[object Object]"` en la pantalla.
+
+**Los cinco lectores que cerraron la familia `no-unsafe-*`.** Todos
+siguen la misma regla: _lo que no es lo esperado cuenta como vacío_.
+
+| Lector                                        | Dónde                                | Qué estrecha                                         |
+| --------------------------------------------- | ------------------------------------ | ---------------------------------------------------- |
+| `aTexto`                                      | `shared/utils/aTexto.ts`             | un `unknown` a texto                                 |
+| `esRegistro` / `comoArray` / `comoRegistros`  | `shared/utils/esRegistro.ts`         | un `unknown` a objeto o lista                        |
+| `textoDeEstado` / `banderaDeEstado`           | `shared/utils/estadoDeRuta.ts`       | el `state` de react-router                           |
+| `parsearJson` / `clonarPorJson`               | `shared/utils/jsonSeguro.ts`         | `JSON.parse`, que la librería estándar declara `any` |
+| `aNumeroDeFormulario` / `aEnteroDeFormulario` | `features/admin/packageFormTypes.ts` | un campo de dinero o cantidad a número               |
+
+Dos cosas de los dos últimos que no son obvias:
+
+- **`aNumeroDeFormulario` lleva un `|| "0"` que no es decorativo.**
+  Reproduce el `parseFloat(valor || 0)` que estaba repartido por
+  `PricingForm`: vacío y `null` dan **0**, y un texto que no es número da
+  **`NaN`**, que es con lo que ramifican los `isNaN` de alrededor. Sin
+  ese `|| "0"`, `null` daría `NaN` y el precio final se quedaría vacío.
+- **`useNumericField` restringe su `name`** a las claves del formulario
+  que de verdad son numéricas. Antes era un `string` cualquiera y nada
+  impedía `useNumericField("titulo")`. La coincidencia se pide en los dos
+  sentidos a propósito: con un `extends NumeroDeFormulario` a secas
+  entrarían los campos de texto, porque `string | null` sí es asignable a
+  `number | string | null`.
+
+**Tres defectos que el tipado destapó en esta pasada**, además de los dos
+de `patchHelper`:
+
+1. **`Requirements` pasaba a React lo que llegara.** Si `requisitos` era
+   una lista con un objeto dentro, ese objeto iba directo al render. Pasa
+   por `aTexto` y los vacíos se descartan, igual que ya hacía la rama de
+   texto.
+2. **`cloudinaryService` daba por hechos `secure_url` y `public_id`.** El
+   tipo `ImagenSubida` los declara obligatorios y nada los comprobaba:
+   un 200 sin ellos devolvía `undefined` como si fuera una URL. Ahora
+   lanza.
+3. **`HotelFinder` tenía una rama inalcanzable.** La clave del mapa de
+   hoteles era ``h.place_id || `name:${slug}` || h.id``, y ese `|| h.id`
+   no se alcanza nunca, porque `` `name:…` `` es siempre una cadena no
+   vacía. Lo señaló el compilador al tipar el `new Map()`. La clave
+   estaba además escrita igual en dos bucles.
 
 ### `patchHelper` sin `any`: 98 avisos, y dos defectos debajo
 
@@ -319,11 +373,11 @@ un valor que no es número pasando por `String()` y de ahí a `parseFloat`.
 Deuda conocida, con dueño asignado por fase:
 
 - **`pnpm lint` ya da cero errores** (155 en `main` → 124 al cerrar la
-  fase 7 → 101 en la 8 → 59 al empezar la 9 → **0**). Quedan **199
-  avisos**: 186 de la familia `no-unsafe-*` (ver arriba) y 13 de
-  `react-hooks/exhaustive-deps`. **Los 11 de `jsx-a11y` ya no están**, ni
-  los 98 de `patchHelper`: las dos deudas se cerraron y las once reglas
-  de `jsx-a11y` corren en error.
+  fase 7 → 101 en la 8 → 59 al empezar la 9 → **0**). Quedan **12
+  avisos**, todos de `react-hooks/exhaustive-deps`. **Las tres deudas de
+  linter se cerraron**: los 11 de `jsx-a11y`, los 98 de `patchHelper` y
+  los 287 de `no-unsafe-*` (300 avisos → 12). Las once reglas de
+  `jsx-a11y` y las cinco de `no-unsafe-*` corren en **error**.
   **El plan decía "quitar los overrides de `max-lines` por archivo" y no
   había ninguno que quitar**: esa regla nunca se configuró.
   En la fase 8 entraron `@tanstack/eslint-plugin-query` (`flat/recommended`) y

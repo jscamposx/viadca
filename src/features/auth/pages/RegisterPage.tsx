@@ -26,6 +26,7 @@ import {
 } from "@/features/auth/schemas";
 import type { RegisterInput } from "@/features/auth/schemas";
 import { estadoDeError, mensajeDeError } from "@/shared/api/parseResponse";
+import { banderaDeEstado } from "@/shared/utils/estadoDeRuta";
 
 const RegisterPage = () => {
   usePageSeo(ROUTES.register);
@@ -60,7 +61,7 @@ const RegisterPage = () => {
 
   // Si se llega desde una página legal con state { fromRegister: true }, ir arriba y enfocar el título
   useEffect(() => {
-    if (location.state?.fromRegisterBack) {
+    if (banderaDeEstado(location.state, "fromRegisterBack")) {
       window.scrollTo({ top: 0, left: 0, behavior: "auto" });
     }
   }, [location.state]);

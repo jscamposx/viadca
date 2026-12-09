@@ -13,7 +13,7 @@ const Star = ({ filled }: { filled: boolean }) => (
 const StarRatingDisplay = ({ rating }: { rating: number }) => {
   return (
     <div className="flex">
-      {[...Array(5)].map((_, index) => (
+      {Array.from({ length: 5 }, (_, index) => (
         <Star key={index} filled={index < rating} />
       ))}
     </div>

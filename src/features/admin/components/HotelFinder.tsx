@@ -341,16 +341,20 @@ const HotelFinder = ({
     sourceHotels = customHotels;
   } else {
     // Combinar sin duplicados, priorizando custom sobre google/manual
-    const map = new Map();
+    const map = new Map<string | number, HotelDelBuscador>();
+    // La clave estaba escrita igual en los dos bucles, y acababa en
+    // `|| h.id`: una rama inalcanzable, porque `name:...` es siempre una
+    // cadena no vacia. Al tipar el Map el compilador lo señalo.
+    const clave = (h: HotelDelBuscador): string | number =>
+      h.place_id || `name:${slugifyName(h.nombre)}`;
     // Primero custom
     for (const h of customHotels) {
-      const key = h.place_id || `name:${slugifyName(h.nombre)}` || h.id;
-      map.set(key, h);
+      map.set(clave(h), h);
     }
     // Luego Google/otros si no existen
     for (const h of allHotels) {
-      const key = h.place_id || `name:${slugifyName(h.nombre)}` || h.id;
-      if (!map.has(key)) map.set(key, h);
+      const k = clave(h);
+      if (!map.has(k)) map.set(k, h);
     }
     sourceHotels = Array.from(map.values());
   }

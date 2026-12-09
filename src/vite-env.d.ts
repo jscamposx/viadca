@@ -10,6 +10,12 @@ interface ImportMetaEnv {
   readonly VITE_OPENWEATHER_API_KEY?: string;
   readonly VITE_PEXELS_API_KEY?: string;
   readonly VITE_GOOGLE_MAPS_API_KEY?: string;
+  // Sin declarar eran `any`, y ese `any` salia por `import.meta.env` a
+  // `RouteMap` y a `uploadFallbackApi`. Declararlas es la raiz: `vite/client`
+  // tipa `ImportMetaEnv` con una firma de indice `any` para lo no declarado.
+  readonly VITE_MAPTILER_KEY?: string;
+  readonly VITE_ES_TILE_URL?: string;
+  readonly VITE_BACKEND_URL?: string;
   readonly NODE_ENV?: string;
 }
 

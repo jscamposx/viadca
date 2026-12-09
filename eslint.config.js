@@ -140,20 +140,23 @@ export default defineConfig([
       ],
       "@typescript-eslint/no-explicit-any": "warn",
 
-      /* `recommendedTypeChecked` entra con la familia `no-unsafe-*` en
-         aviso, no en error, y es deliberado: son 287 hallazgos y casi
-         todos nacen del mismo sitio —el borde de la API, donde
-         `parseResponse` devuelve el dato crudo casteado a proposito
-         (excepcion 7 de CLAUDE.md)—. Cerrarlos de verdad es endurecer
-         los esquemas Zod, no poner `as` por encima. Las que si quedan en
-         error son las de promesas, que son las que producen fallos
-         reales: una promesa sin `await` que se pierde, o un `onClick`
-         asincrono cuyo rechazo nadie recoge. */
-      "@typescript-eslint/no-unsafe-assignment": "warn",
-      "@typescript-eslint/no-unsafe-member-access": "warn",
-      "@typescript-eslint/no-unsafe-call": "warn",
-      "@typescript-eslint/no-unsafe-return": "warn",
-      "@typescript-eslint/no-unsafe-argument": "warn",
+      /* La familia `no-unsafe-*` sube a error: eran 287 hallazgos y
+         ahora son cero.
+         Suben juntas porque lo que las cerro fue cerrar los cinco sitios
+         por donde un `any` entraba a la app, no poner `as` por encima:
+         `Record<string, any>` en `patchHelper`, `AxiosResponse<any>` en
+         los servicios, `response.json()` en los de terceros,
+         `location.state` del router, `JSON.parse` y `useController` sin
+         generico. Sin esto, cada uno volveria a abrirse en silencio: el
+         `any` de un borde no se queda en el borde.
+         `parseResponse` sigue devolviendo el dato crudo casteado cuando
+         el esquema falla (excepcion 7), y eso no es un `any`: es
+         `z.output<TSchema>`. */
+      "@typescript-eslint/no-unsafe-assignment": "error",
+      "@typescript-eslint/no-unsafe-member-access": "error",
+      "@typescript-eslint/no-unsafe-call": "error",
+      "@typescript-eslint/no-unsafe-return": "error",
+      "@typescript-eslint/no-unsafe-argument": "error",
 
       /* `checksVoidReturn.attributes` apagado es la configuracion que
          typescript-eslint documenta para React: un `onClick={async …}` y

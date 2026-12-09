@@ -18,6 +18,7 @@ import {
 import PackageLookupPanel from "@/features/admin/components/PackageLookupPanel";
 import { ROUTES } from "@/app/routes";
 import type { ComponentType } from "react";
+import { parsearJson } from "@/shared/utils/jsonSeguro";
 
 const AnimatedNumber = ({
   value,
@@ -172,7 +173,7 @@ const AdminDashboard = () => {
     try {
       const raw = window.localStorage.getItem("cotizador_paquetes");
       if (!raw) return 0;
-      const arr = JSON.parse(raw);
+      const arr = parsearJson(raw);
       return Array.isArray(arr) ? arr.length : 0;
     } catch {
       return 0;
