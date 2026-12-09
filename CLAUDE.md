@@ -203,12 +203,9 @@ curl -A facebookexternalhit https://www.viadca.app/paquetes/<codigo> | grep "og:
 `src/shared/utils` ya están en TypeScript (37 `.ts`, con los tipos del
 dominio derivados de 16 esquemas Zod por `z.infer`, no escritos a mano).
 
-**Los nueve formularios ya están en React Hook Form + Zod** menos
-`PackageForm`: su validación ya es Zod (`PaqueteFormSchema`), pero sus
-nueve subcomponentes siguen tomando `formData` + `onChange` en vez de
-estar conectados a RHF. Los esquemas viven en
-`features/<dominio>/schemas.ts` (auth, admin, profile), con 158 pruebas
-en 13 suites.
+**Todos los formularios están en React Hook Form + Zod**, el de paquete
+incluido. Los esquemas viven en `features/<dominio>/schemas.ts` (auth,
+admin, profile), con 179 pruebas en 18 suites.
 
 **`AdminPackagesPage` ya está descompuesta**: 2.062 líneas → 250 de
 ensamblaje, repartidas en cuatro hooks (`usePackageFilters`,
@@ -219,20 +216,22 @@ porque el backend no lo soporta: con otro filtro puesto `getPaquetes`
 manda `noPagination=true` y entonces filtra sobre todo, y sin ninguno
 solo sobre la página visible.
 
-**`usePackageForm` ya está descompuesta**: 1.775 líneas → 102 de
+**`usePackageForm` ya está descompuesta**: 1.775 líneas → 148 de
 composición, en tres hooks (`usePackageDestinations`, `useHotelImages`,
 `usePackageSubmit`) y tres módulos puros (`packageFormMapper`,
-`packagePayload`, `packageImages`). La forma que devuelve el hook —las 19
-claves— no cambió, por el mismo motivo que `useAuth()` (excepción 8).
+`packagePayload`, `packageImages`). Sigue devolviendo 19 claves: `form`
+entró donde salió `handleFormChange`.
 
-Queda de la fase 9: conectar los nueve subcomponentes de `PackageForm` a
-RHF (hoy toman `formData` + `onChange`; la validación ya es Zod) y
-convertir los `.js` y `.jsx` restantes para poder quitar `allowJs` y
-encender `typescript-eslint` con comprobación de tipos.
+**Los subformularios del paquete ya están conectados a RHF** — ver
+"El formulario de paquete en RHF" más abajo.
+
+Queda de la fase 9: convertir los `.js` y `.jsx` restantes para poder
+quitar `allowJs` y encender `typescript-eslint` con comprobación de
+tipos.
 
 Deuda conocida, con dueño asignado por fase:
 
-- **`pnpm lint` falla con 61 errores y 30 warnings, y es preexistente**
+- **`pnpm lint` falla con 59 errores y 28 warnings, y es preexistente**
   (en `main` eran 155 y 28; al cerrar la fase 7 eran 124 y la 8, 101; la
   migración a TypeScript cierra unos 16 por carpeta convertida). Son casi todos
   `no-unused-vars`, parámetros de `catch` sin usar y `no-prototype-builtins`.
@@ -319,8 +318,8 @@ tsconfig.
 ### Pruebas y capa de datos
 
 Alcance deliberadamente estrecho: las superficies puras donde un fallo es
-silencioso, más dos suites de costura donde no hay otra forma de
-verificar. Hoy, 158 pruebas en 13 suites:
+silencioso, más las suites de costura donde no hay otra forma de
+verificar. Hoy, 179 pruebas en 18 suites:
 
 - Conflictos de `cn()` con tokens propios (`src/shared/utils/cn.test.js`).
 - Invariante `SITEMAP_ROUTES ⊆ ROUTES` (`src/app/routes.test.js`).
@@ -340,12 +339,22 @@ verificar. Hoy, 158 pruebas en 13 suites:
   mockeados: que crear mande el payload que el backend espera y que
   editar mande solo el campo que cambió.
 - `AdminPackagesPage` renderizada con los hooks de datos mockeados.
+- Los cuatro subformularios del paquete que escriben campos
+  (`BasicInfoForm`, `PricingForm`, `MayoristasForm`,
+  `UsuariosVisibilidadForm`), montados sobre el mismo React Hook Form
+  que les da el hook. El anfitrión está en `src/test/packageFormHarness`
+  y no copiado en cada suite: si el `mode` del formulario cambia, las
+  pruebas tienen que cambiar con él y eso se ve en un archivo.
+- `NewPackagePage` renderizada entera en modo edición. Es la única que
+  comprueba el `FormProvider`: si estuviera mal puesto, cada
+  subformulario reventaría en `useFormContext()` y no lo vería ni el
+  linter, ni `tsc`, ni el build.
 
-**Las dos últimas existen porque no hay credenciales de admin en este
-entorno**: el panel no se puede recorrer a mano, así que montar la página
-y el hook con datos falsos es la única verificación que queda. No es
-cobertura, es la sustituta de los puntos 8 y 9 del smoke manual. Atraparon
-cuatro roturas reales antes de pasar.
+**Las de admin existen porque no hay credenciales en este entorno**: el
+panel no se puede recorrer a mano, así que montar la página y el hook con
+datos falsos es la única verificación que queda. No es cobertura, es la
+sustituta de los puntos 8 y 9 del smoke manual. Atraparon cuatro roturas
+reales antes de pasar.
 
 `pnpm verify` encadena lint, typecheck, test y build.
 
@@ -370,6 +379,62 @@ que un precio vacío sacaba tres mensajes donde la validación a mano
 sacaba uno. **Si añades un campo, va a la lista de comprobaciones, no al
 `z.looseObject({})`.**
 
+### El formulario de paquete en RHF
+
+`usePackageForm` crea el `useForm` con `zodResolver(PaqueteFormSchema)` y
+`mode: "onTouched"`, y lo reparte con `FormProvider` desde
+`NewPackagePage`. Cada subformulario lo toma con `useFormContext`. Cinco
+cosas que conviene saber antes de tocarlo:
+
+1. **Tres de los ocho componentes no registran campos y está bien.**
+   `LocationSelector`, `DestinationImageManager` y `HotelFinder` son
+   widgets: el mapa, el subidor de Cloudinary y el buscador de hoteles
+   escriben por callback (`onMapClick`, `onImagesChange`,
+   `onHotelSelect`), no hay un `<input>` por campo que registrar.
+   `LocationSelector` sí mira `formState.errors` para enseñar que falta
+   elegir el origen o el destino, que antes solo salía en el banner.
+2. **El campo que se teclea en precios no es el que se guarda.** El
+   administrador escribe el total **antes** de descuento, que se guarda
+   en `precio_original`; lo que viaja al backend es `precio_total`, el
+   precio **final**. `precio_original` no va en el payload: existe para
+   que el formulario no tenga que reconstruirlo al reabrir un paquete, y
+   `packageFormMapper` ya lo rellena. La derivación es un efecto de un
+   solo sentido en `PricingForm`; antes eran dos `useState` locales
+   sincronizados con `formData` **en los dos sentidos**, con guardas de
+   igualdad para no entrar en bucle.
+3. **Un descuento mayor que el total ya no se recorta por detrás.** Se
+   avisa en rojo, el precio final queda vacío y la validación para el
+   alta. Antes el valor guardado se recortaba al total mientras el input
+   enseñaba lo tecleado; eso era lo que permitía escribir el descuento
+   antes del total, y ahora eso funciona sin el recorte. En edición
+   `PaqueteEdicionSchema` no exige el precio, así que ahí un PATCH sí
+   puede llevar un descuento mayor que el total: es un estado que la
+   pantalla marca en rojo.
+4. **Qué se marca al salir del campo y qué solo al guardar.** Por campo
+   —`titulo`, `fecha_inicio`, `fecha_fin`, `personas`— porque hay un
+   input registrado que corresponde 1 a 1 con la comprobación del
+   esquema. Solo al guardar: `precio_total` (es derivado; se valida en
+   cuanto se toca el total o el descuento) y las cuatro coordenadas (las
+   escribe el mapa). `usePackageForm` pinta esos campos desde el mismo
+   `validationMap` que alimenta el banner, así que el input y la lista
+   nunca dicen cosas distintas.
+5. **Los `<input>` llevan `required` y el `<form>` lleva `noValidate`.**
+   El atributo se queda por lo que anuncia a un lector de pantalla, pero
+   la validación nativa se apaga: si no, el navegador bloquea el envío
+   con su propio globo y los mensajes de Zod no llegan a verse nunca.
+
+Los campos de dinero no son un `register` pelado: se enseñan con
+separador de miles y se guardan crudos, y eso es `useNumericField`
+(`useController` con un formateador por sentido). Estaba copiado cinco
+veces entre `formatNumber` y `handleNumericChange`.
+
+Con esto se borraron cinco archivos muertos de la familia del formulario,
+sin un solo importador: `PackageForm.jsx` (378 líneas — el predecesor de
+los subformularios, no su padre), `UsuariosAutorizadosSelector.jsx` (224,
+lo reemplazó `UsuariosVisibilidadForm`), `ItineraryEditor.jsx` (97, lo
+reemplazó el itinerario de texto libre), `ImagesSummary.jsx` (69) y
+`GooglePlacesSearch.jsx` (3, un reexport de `LocationSearch`).
+
 `cn()` usa `extendTailwindMerge` con nuestras escalas propias de radio y
 sombra. Sin declararlas, `cn("rounded-card", "rounded-full")` devuelve las
 dos clases: twMerge no las ve en conflicto. **Si añades un token de una
@@ -393,13 +458,14 @@ Sigue pendiente: el teléfono real (`+52 618 453 7278`) en el JSON-LD de
 `LocalBusiness` de `index.html`, y los fallbacks obsoletos de
 `useContactInfo`.
 
-### Deuda de accesibilidad que queda (14 avisos)
+### Deuda de accesibilidad que queda (13 avisos)
 
 - **11 clics sobre imágenes dentro de visores** (`LightboxModal`,
   `ImageCarousel`, `OptimizedImage`, `DestinationImageManager`) y la zona de
   arrastre de `CloudinaryImageUploader`. En todos hay otra vía por teclado,
   pero la imagen en sí no es alcanzable.
-- **3 `<label>` lejos de su control** en `HotelFinder` y `PackageForm`.
+- **2 `<label>` lejos de su control** en `HotelFinder`. El tercero estaba
+  en `PackageForm`, que se borró por muerto.
 
 Las reglas de `jsx-a11y` están en `eslint.config.js` con el nivel que
 refleja el estado real: **error** para las siete que ya pasan limpias,
