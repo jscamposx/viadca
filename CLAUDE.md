@@ -214,7 +214,7 @@ corren en Node, no en el navegador.
 
 **Todos los formularios están en React Hook Form + Zod**, el de paquete
 incluido. Los esquemas viven en `features/<dominio>/schemas.ts` (auth,
-admin, profile), con 179 pruebas en 18 suites.
+admin, profile), con 188 pruebas en 19 suites.
 
 **`AdminPackagesPage` ya está descompuesta**: 2.062 líneas → 250 de
 ensamblaje, repartidas en cuatro hooks (`usePackageFilters`,
@@ -270,10 +270,11 @@ objeto, eso pinta `"[object Object]"` en la pantalla.
 Deuda conocida, con dueño asignado por fase:
 
 - **`pnpm lint` ya da cero errores** (155 en `main` → 124 al cerrar la
-  fase 7 → 101 en la 8 → 59 al empezar la 9 → **0**). Quedan **311
+  fase 7 → 101 en la 8 → 59 al empezar la 9 → **0**). Quedan **300
   avisos**: 287 de la familia `no-unsafe-*` (ver arriba: el borde de la
-  API), 13 de `react-hooks/exhaustive-deps` y 11 de `jsx-a11y`, que son
-  la deuda de accesibilidad listada más abajo.
+  API) y 13 de `react-hooks/exhaustive-deps`. **Los 11 de `jsx-a11y` ya
+  no están**: esa deuda se cerró y sus once reglas corren en error (ver
+  más abajo).
   **El plan decía "quitar los overrides de `max-lines` por archivo" y no
   había ninguno que quitar**: esa regla nunca se configuró.
   En la fase 8 entraron `@tanstack/eslint-plugin-query` (`flat/recommended`) y
@@ -510,7 +511,7 @@ código inalcanzable (la integración retirada de Google Places en
 
 Alcance deliberadamente estrecho: las superficies puras donde un fallo es
 silencioso, más las suites de costura donde no hay otra forma de
-verificar. Hoy, 179 pruebas en 18 suites:
+verificar. Hoy, 188 pruebas en 19 suites:
 
 - Conflictos de `cn()` con tokens propios (`src/shared/utils/cn.test.js`).
 - Invariante `SITEMAP_ROUTES ⊆ ROUTES` (`src/app/routes.test.js`).
@@ -530,6 +531,9 @@ verificar. Hoy, 179 pruebas en 18 suites:
   mockeados: que crear mande el payload que el backend espera y que
   editar mande solo el campo que cambió.
 - `AdminPackagesPage` renderizada con los hooks de datos mockeados.
+- `LightboxModal`, por la misma razón que las de admin: vive en la ficha
+  de un paquete y sin API no se puede abrir a mano. Fija con qué se
+  cierra y con qué se amplía, y que **pulsar la imagen no cierra**.
 - Los cuatro subformularios del paquete que escriben campos
   (`BasicInfoForm`, `PricingForm`, `MayoristasForm`,
   `UsuariosVisibilidadForm`), montados sobre el mismo React Hook Form
@@ -651,22 +655,85 @@ El teléfono real (`+52 618 453 7278`) ya está en el `telephone` del
 parseando**: un JSON-LD roto es peor que uno incompleto, porque Google
 descarta el bloque entero.
 
-### Deuda de accesibilidad que queda (13 avisos)
+### Deuda de accesibilidad: cerrada, y eran 11, no 13
 
-- **11 clics sobre imágenes dentro de visores** (`LightboxModal`,
-  `ImageCarousel`, `OptimizedImage`, `DestinationImageManager`) y la zona de
-  arrastre de `CloudinaryImageUploader`. En todos hay otra vía por teclado,
-  pero la imagen en sí no es alcanzable.
-- **2 `<label>` lejos de su control** en `HotelFinder`. El tercero estaba
-  en `PackageForm`, que se borró por muerto.
+**Las once reglas de `jsx-a11y` están ahora en error**, y el linter da
+cero. La nota anterior decía "13 avisos" sumando a mano "11 clics + 2
+`<label>`"; medido, el total era **11 en 9 sitios**. También listaba la
+zona de arrastre de `CloudinaryImageUploader`, que no dispara ninguna
+regla. Contar de memoria otra vez.
 
-Las reglas de `jsx-a11y` están en `eslint.config.js` con el nivel que
-refleja el estado real: **error** para las siete que ya pasan limpias,
-**warning** para las dos familias con deuda. Cuando se cierren, suben.
+**Cuatro de los once no eran defectos.** `no-noninteractive-element-interactions`
+trae por defecto la familia `image` de `jsx-ast-utils`, es decir `onLoad`
+y `onError`. En un `<img>` esas dos no son interacciones: son su ciclo de
+carga, la forma nativa de saber si la imagen llegó. La regla lleva ahora
+un `handlers` explícito sin esa familia, y eso es lo que le permite subir
+a error diciendo lo que de verdad quiere decir. **Se verificó que el caso
+sigue sin disparar** y que los otros cuatro sí, con un archivo de prueba
+que se borró después.
+
+El resto sí eran gaps, y el patrón del arreglo fue el mismo en todos:
+**separar el atajo de ratón de la vía accesible, en vez de añadir un
+`onKeyDown` al lado del `onClick`.**
+
+- **`role="presentation"` es la salida que las reglas aceptan**
+  —comprobado, no supuesto— y es honesta cuando el clic solo duplica un
+  control que ya existe y es alcanzable. Se usa en el fondo del visor
+  (`LightboxModal`), en el envoltorio del slide de `ImageCarousel` y en
+  las dos superficies de arrastre de `DestinationImageManager`.
+- **Nunca sobre el `<img>`**: un elemento presentacional pierde su `alt`.
+  El handler sube al envoltorio y la imagen conserva su descripción.
+- **Y nunca envolviendo la imagen en un `<button>`**, que es lo que
+  pediría la lectura rápida: `react-responsive-carousel` clona los slides
+  y los deja todos en el DOM, así que serían cinco paradas de tabulador
+  **invisibles**. La vía de teclado ya existía ahí: el botón "Ver a
+  pantalla completa", que abre el visor en el slide actual.
+
+Dos sitios no tenían vía de teclado y **hubo que crearla**, porque marcar
+presentacional lo que no tiene alternativa es tapar el agujero:
+
+1. **El zoom del visor era solo doble clic.** Ahora hay un botón de
+   ampliar/restablecer en la barra, con `aria-pressed`, y el doble clic
+   sigue funcionando contra la misma función.
+2. **Reordenar las imágenes de un paquete era solo arrastrar.** El orden
+   no es decorativo: la primera imagen es la portada. Cada tarjeta lleva
+   dos botones de mover, y el reordenado salió de `handleDrop` a un
+   `moverImagen(desde, hasta)` que comparten los dos. Las capas de
+   controles que solo salían con `group-hover` llevan ahora también
+   `group-focus-within`: sin eso los botones nuevos existen, el tabulador
+   llega y **no se ven**.
+
+Los dos `<label>` de `HotelFinder` no etiquetaban nada: eran títulos de
+campo. Pasan a `<span>`, que es lo que son. El de "Calificación", además,
+**decía algo distinto a lo que oía un lector de pantalla** ("Valoración",
+el valor por defecto del `<legend>` de `StarRating`); ahora se le pasa
+`label="Calificación"` y coinciden.
+
+**El visor se verificó en dos capas, porque no se puede recorrer a mano
+aquí** (vive en la ficha de un paquete y la API no responde):
+`LightboxModal.test.tsx` fija el comportamiento —Escape, el botón Cerrar,
+que el fondo cierra, que **la imagen no cierra**, el zoom por botón y por
+doble clic, y las flechas—; y el apilado se midió con
+`elementFromPoint` sobre el DOM real volcado contra el CSS del build.
+
+**Ese apilado es la parte que no se podía razonar a ojo.** El envoltorio
+de la imagen es un hijo flex **estático**, y un estático pinta por debajo
+de cualquier posicionado con `z-auto`: el fondo `absolute inset-0` habría
+tapado la foto y un clic sobre ella habría cerrado el visor. Funciona
+porque **`z-index` sí aplica a un flex item aunque sea `position:
+static`**. Y los botones necesitan un `z` por encima del envoltorio, no
+por estética: se midió que **solapan** su caja —el de Cerrar en
+escritorio, y la barra de navegación móvil a 375 px, donde el envoltorio
+llega a 751 px y la barra empieza en 738—. Quedan tres capas explícitas:
+fondo `z-0`, imagen `z-10`, controles `z-20`.
 
 Ojo con `label-has-associated-control`: lleva `depth: 4` a propósito. Con
 el 2 por defecto marca como "sin texto accesible" etiquetas que sí lo
 tienen, solo que dentro de un `<div><span>`.
+
+Lo que **no** cubre este cierre, y sigue abierto: `LightboxModal` no
+tiene focus trap ni restituye el foco al cerrar. No lo marca ninguna
+regla de `jsx-a11y`, y la fase 5 sí llevó los otros diálogos a Radix.
 
 ### La puerta de la fase 4 no estaba cerrada (resuelto en la fase 9)
 

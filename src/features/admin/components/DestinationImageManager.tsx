@@ -8,6 +8,8 @@ import {
   FiStar,
   FiInfo,
   FiPlus,
+  FiChevronLeft,
+  FiChevronRight,
 } from "react-icons/fi";
 import api from "@/shared/api";
 import { cloudinaryService } from "@/shared/services/cloudinaryService";
@@ -118,7 +120,9 @@ const Spinner = () => (
 const ImageTile = ({
   image,
   index,
+  total,
   onRemove,
+  onMove,
   onDragStart,
   onDragEnd,
   onDragOver,
@@ -129,7 +133,9 @@ const ImageTile = ({
 }: {
   image: ImagenDelGestor;
   index: number;
+  total: number;
   onRemove: (id?: string | number) => void;
+  onMove: (desde: number, hasta: number) => void;
   onDragStart: (e: DragEvent<HTMLDivElement>, indice: number) => void;
   onDragEnd: () => void;
   onDragOver: (e: DragEvent<HTMLDivElement>, indice: number) => void;
@@ -139,6 +145,7 @@ const ImageTile = ({
   draggedIndex: number | null;
 }) => (
   <div
+    role="presentation"
     draggable
     onDragStart={(e) => onDragStart(e, index)}
     onDragEnd={onDragEnd}
@@ -215,9 +222,9 @@ const ImageTile = ({
       )}
     </div>
 
-    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 transition-all duration-300 group-hover:opacity-100" />
+    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 transition-all duration-300 group-focus-within:opacity-100 group-hover:opacity-100" />
 
-    <div className="absolute top-3 right-3 z-20 scale-75 transform opacity-0 transition-all duration-200 group-hover:scale-100 group-hover:opacity-100">
+    <div className="absolute top-3 right-3 z-20 scale-75 transform opacity-0 transition-all duration-200 group-focus-within:scale-100 group-focus-within:opacity-100 group-hover:scale-100 group-hover:opacity-100">
       <button
         type="button" // Evita submit accidental del formulario
         onClick={(e) => {
@@ -231,11 +238,34 @@ const ImageTile = ({
       </button>
     </div>
 
-    <div className="absolute right-3 bottom-3 left-3 z-20 translate-y-2 transform opacity-0 transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100">
+    <div className="absolute right-3 bottom-3 left-3 z-20 translate-y-2 transform opacity-0 transition-all duration-200 group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:translate-y-0 group-hover:opacity-100">
       <div className="flex items-center justify-between gap-2 rounded-control bg-card px-3 py-1.5 text-xs font-medium text-fg">
-        <div className="flex items-center gap-2">
-          <FiMove className="h-3 w-3" />
-          Arrastra para reordenar
+        <div className="flex items-center gap-1">
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              onMove(index, index - 1);
+            }}
+            disabled={index === 0}
+            aria-label={`Mover a la posición ${index}`}
+            className="rounded-control p-1 text-fg transition-colors hover:bg-accent/10 disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            <FiChevronLeft className="h-4 w-4" />
+          </button>
+          <FiMove className="h-3 w-3 text-muted" aria-hidden="true" />
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              onMove(index, index + 1);
+            }}
+            disabled={index === total - 1}
+            aria-label={`Mover a la posición ${index + 2}`}
+            className="rounded-control p-1 text-fg transition-colors hover:bg-accent/10 disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            <FiChevronRight className="h-4 w-4" />
+          </button>
         </div>
         <div className="flex items-center gap-1">
           {image.status === "uploading" && (
@@ -970,34 +1000,47 @@ const DestinationImageManager = ({
     }
   };
 
+  /**
+   * Mover una imagen de posicion.
+   *
+   * Vive fuera de `handleDrop` porque ahora tiene dos invocadores: el
+   * arrastre y los dos botones de la tarjeta. El arrastre con HTML5 no
+   * tiene equivalente de teclado, asi que era la unica forma de reordenar
+   * y el orden de las imagenes de un paquete no es decorativo: la primera
+   * es la portada.
+   */
+  const moverImagen = (desde: number, hasta: number) => {
+    if (desde === hasta || hasta < 0 || hasta >= images.length) return;
+
+    const newImages = [...images];
+    const draggedImage = newImages[desde];
+    if (!draggedImage) return;
+
+    newImages.splice(desde, 1);
+    newImages.splice(hasta, 0, draggedImage);
+
+    setImages(newImages);
+
+    // También actualizar en allAvailableImages si la imagen existe allí
+    const newAllImages = [...allAvailableImages];
+    const draggedImageInAll = newAllImages.find(
+      (img) => img.id === draggedImage.id,
+    );
+    if (draggedImageInAll) {
+      const oldIndexInAll = newAllImages.findIndex(
+        (img) => img.id === draggedImage.id,
+      );
+      newAllImages.splice(oldIndexInAll, 1);
+      newAllImages.splice(hasta, 0, draggedImageInAll);
+      setAllAvailableImages(newAllImages);
+    }
+  };
+
   const handleDrop = (e: DragEvent<HTMLDivElement>, dropIndex: number) => {
     e.preventDefault();
     e.stopPropagation();
 
-    if (draggedIndex !== null && draggedIndex !== dropIndex) {
-      const newImages = [...images];
-      const draggedImage = newImages[draggedIndex];
-      if (!draggedImage) return;
-
-      newImages.splice(draggedIndex, 1);
-      newImages.splice(dropIndex, 0, draggedImage);
-
-      setImages(newImages);
-
-      // También actualizar en allAvailableImages si la imagen existe allí
-      const newAllImages = [...allAvailableImages];
-      const draggedImageInAll = newAllImages.find(
-        (img) => img.id === draggedImage.id,
-      );
-      if (draggedImageInAll) {
-        const oldIndexInAll = newAllImages.findIndex(
-          (img) => img.id === draggedImage.id,
-        );
-        newAllImages.splice(oldIndexInAll, 1);
-        newAllImages.splice(dropIndex, 0, draggedImageInAll);
-        setAllAvailableImages(newAllImages);
-      }
-    }
+    if (draggedIndex !== null) moverImagen(draggedIndex, dropIndex);
 
     setDraggedIndex(null);
     setDragOverIndex(null);
@@ -1044,6 +1087,7 @@ const DestinationImageManager = ({
 
   return (
     <div
+      role="presentation"
       className={`rounded-card transition-all duration-300 ${
         isDragging
           ? "border-4 border-dashed border-accent bg-accent/10 backdrop-blur-sm"
@@ -1275,7 +1319,9 @@ const DestinationImageManager = ({
                     key={image.id}
                     image={image}
                     index={index}
+                    total={images.length}
                     onRemove={handleRemoveImage}
+                    onMove={moverImagen}
                     onDragStart={handleDragStart}
                     onDragEnd={handleDragEnd}
                     onDragOver={handleDragOver}

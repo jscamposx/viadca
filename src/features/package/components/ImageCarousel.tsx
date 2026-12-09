@@ -8,6 +8,7 @@ import {
   FiEye,
   FiMaximize,
 } from "react-icons/fi";
+import { cn } from "@/shared/utils/cn";
 import type { ImagenDePaquete } from "@/features/package/packageTypes";
 
 const API_URL = import.meta.env.VITE_API_BASE_URL;
@@ -255,7 +256,13 @@ const ImageCarousel = ({
           return (
             <div
               key={imageId}
-              className={`relative h-full w-full ${snapSlide}`}
+              role="presentation"
+              onClick={() => onRequestFullscreen?.(resolvedUrls, index)}
+              className={cn(
+                "relative h-full w-full",
+                snapSlide,
+                onRequestFullscreen && "cursor-zoom-in",
+              )}
             >
               <img
                 className="h-full w-full object-cover transition-transform duration-700 hover:scale-105"
@@ -270,8 +277,6 @@ const ImageCarousel = ({
                 loading={index === 0 ? "eager" : "lazy"}
                 fetchPriority={index === 0 ? "high" : "low"}
                 decoding={index === 0 ? "sync" : "async"}
-                onClick={() => onRequestFullscreen?.(resolvedUrls, index)}
-                style={{ cursor: onRequestFullscreen ? "zoom-in" : "default" }}
               />
               {/* Se eliminan botones por imagen para evitar duplicación y fondo blanco */}
             </div>

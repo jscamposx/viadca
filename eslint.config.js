@@ -65,10 +65,28 @@ const sharedRules = {
   "jsx-a11y/aria-props": "error",
   "jsx-a11y/aria-role": "error",
   "jsx-a11y/role-has-required-aria-props": "error",
-  "jsx-a11y/click-events-have-key-events": "warn",
-  "jsx-a11y/no-static-element-interactions": "warn",
-  "jsx-a11y/no-noninteractive-element-interactions": "warn",
-  "jsx-a11y/label-has-associated-control": ["warn", { depth: 4 }],
+  "jsx-a11y/click-events-have-key-events": "error",
+  "jsx-a11y/no-static-element-interactions": "error",
+  // `handlers` explicito para QUITAR la familia `image` (`onLoad`, `onError`)
+  // que esta regla trae por defecto. En un `<img>` no son interacciones: son
+  // su ciclo de carga, la forma nativa de saber si la imagen llego. Eran 4 de
+  // los 11 avisos de a11y, todos en `OptimizedImage` e `ImageCarousel`, y
+  // ninguno un defecto. Quitarlas es lo que permite que la regla suba a
+  // error diciendo lo que de verdad quiere decir.
+  "jsx-a11y/no-noninteractive-element-interactions": [
+    "error",
+    {
+      handlers: [
+        "onClick",
+        "onMouseDown",
+        "onMouseUp",
+        "onKeyPress",
+        "onKeyDown",
+        "onKeyUp",
+      ],
+    },
+  ],
+  "jsx-a11y/label-has-associated-control": ["error", { depth: 4 }],
 };
 
 export default defineConfig([

@@ -1,7 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import type { MouseEvent as ReactMouseEvent } from "react";
 import { createPortal } from "react-dom";
-import { FiX, FiChevronLeft, FiChevronRight } from "react-icons/fi";
+import {
+  FiX,
+  FiChevronLeft,
+  FiChevronRight,
+  FiZoomIn,
+  FiZoomOut,
+} from "react-icons/fi";
 
 // LightboxModal: visor a pantalla completa, accesible y sin dependencias externas
 // Props:
@@ -27,7 +32,6 @@ export default function LightboxModal({
   onIndexChange,
 }: LightboxModalProps) {
   const [index, setIndex] = useState(startIndex);
-  const backdropRef = useRef<HTMLDivElement>(null);
   const imgWrapperRef = useRef<HTMLDivElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
   const [scale, setScale] = useState(1);
@@ -65,8 +69,15 @@ export default function LightboxModal({
   const goPrev = () => setIndex((i) => (i - 1 + images.length) % images.length);
   const goNext = () => setIndex((i) => (i + 1) % images.length);
 
-  const onBackdropClick = (e: ReactMouseEvent<HTMLDivElement>) => {
-    if (e.target === backdropRef.current) onClose?.();
+  /**
+   * Alternar zoom. Es la misma accion del doble clic y del boton de la
+   * barra: el doble clic no se podia ejecutar sin raton, y era la unica
+   * forma de ampliar.
+   */
+  const toggleZoom = () => {
+    const siguiente = scale > 1 ? 1 : 2;
+    setScale(siguiente);
+    if (siguiente === 1) setTranslate({ x: 0, y: 0 });
   };
 
   // Gestos para mobile: swipe, pinch-to-zoom, double tap
@@ -190,20 +201,45 @@ export default function LightboxModal({
 
   return createPortal(
     <div
-      ref={backdropRef}
       role="dialog"
       aria-modal="true"
       aria-label="Visor de imágenes"
       className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 backdrop-blur-sm"
-      onClick={onBackdropClick}
     >
+      {/*
+        Cerrar al pulsar el fondo es un atajo de raton, y por eso el fondo es
+        un elemento propio y presentacional en vez de un `onClick` sobre el
+        `role="dialog"`: para un lector de pantalla no es nada, y las dos vias
+        reales de cierre —Escape y el boton Cerrar— ya existen. Antes el
+        handler vivia en el contenedor del dialogo y filtraba por
+        `e.target`, que es la misma logica con la semantica equivocada.
+      */}
+      <div
+        role="presentation"
+        className="absolute inset-0 z-0"
+        onClick={() => onClose?.()}
+      />
+
       {/* Controles */}
       <button
         aria-label="Cerrar"
         onClick={onClose}
-        className="absolute top-3 right-3 touch-manipulation rounded-full border border-white/20 bg-black/40 p-3 text-white backdrop-blur-sm hover:bg-black/50"
+        className="absolute top-3 right-3 z-20 touch-manipulation rounded-full border border-white/20 bg-black/40 p-3 text-white backdrop-blur-sm hover:bg-black/50"
       >
         <FiX className="h-6 w-6" />
+      </button>
+
+      <button
+        aria-label={scale > 1 ? "Restablecer tamaño" : "Ampliar imagen"}
+        aria-pressed={scale > 1}
+        onClick={toggleZoom}
+        className="absolute top-3 right-20 z-20 touch-manipulation rounded-full border border-white/20 bg-black/40 p-3 text-white backdrop-blur-sm hover:bg-black/50"
+      >
+        {scale > 1 ? (
+          <FiZoomOut className="h-6 w-6" />
+        ) : (
+          <FiZoomIn className="h-6 w-6" />
+        )}
       </button>
 
       {images.length > 1 && (
@@ -212,21 +248,21 @@ export default function LightboxModal({
           <button
             aria-label="Anterior"
             onClick={goPrev}
-            className="absolute top-1/2 left-3 hidden h-12 w-12 -translate-y-1/2 touch-manipulation items-center justify-center rounded-full border border-white/20 bg-black/40 text-white backdrop-blur-sm hover:bg-black/50 md:left-6 md:flex md:h-14 md:w-14"
+            className="absolute top-1/2 left-3 z-20 hidden h-12 w-12 -translate-y-1/2 touch-manipulation items-center justify-center rounded-full border border-white/20 bg-black/40 text-white backdrop-blur-sm hover:bg-black/50 md:left-6 md:flex md:h-14 md:w-14"
           >
             <FiChevronLeft className="h-7 w-7 md:h-8 md:w-8" />
           </button>
           <button
             aria-label="Siguiente"
             onClick={goNext}
-            className="absolute top-1/2 right-3 hidden h-12 w-12 -translate-y-1/2 touch-manipulation items-center justify-center rounded-full border border-white/20 bg-black/40 text-white backdrop-blur-sm hover:bg-black/50 md:right-6 md:flex md:h-14 md:w-14"
+            className="absolute top-1/2 right-3 z-20 hidden h-12 w-12 -translate-y-1/2 touch-manipulation items-center justify-center rounded-full border border-white/20 bg-black/40 text-white backdrop-blur-sm hover:bg-black/50 md:right-6 md:flex md:h-14 md:w-14"
           >
             <FiChevronRight className="h-7 w-7 md:h-8 md:w-8" />
           </button>
 
           {/* Barra inferior en móvil con controles e indicador */}
           <div
-            className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center md:hidden"
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex justify-center md:hidden"
             style={{ paddingBottom: "max(8px, env(safe-area-inset-bottom))" }}
           >
             <div className="pointer-events-auto mb-1 flex items-center gap-6 rounded-full border border-white/20 bg-black/50 px-3 py-2 backdrop-blur-sm">
@@ -255,7 +291,9 @@ export default function LightboxModal({
       {/* Contenido */}
       <div
         ref={imgWrapperRef}
-        className="flex h-full max-h-[85vh] w-full max-w-[95vw] items-center justify-center overflow-hidden px-4 select-none"
+        role="presentation"
+        onDoubleClick={toggleZoom}
+        className="z-10 flex h-full max-h-[85vh] w-full max-w-[95vw] items-center justify-center overflow-hidden px-4 select-none"
       >
         <img
           ref={imgRef}
@@ -271,16 +309,11 @@ export default function LightboxModal({
               ? "none"
               : "transform 150ms ease-out",
           }}
-          onDoubleClick={() => {
-            const nextScale = scale > 1 ? 1 : 2;
-            setScale(nextScale);
-            if (nextScale === 1) setTranslate({ x: 0, y: 0 });
-          }}
         />
       </div>
 
       {/* Indicador: solo en desktop/tablet (en móvil está en la barra inferior) */}
-      <div className="absolute bottom-3 left-1/2 hidden -translate-x-1/2 rounded-full border border-white/20 bg-black/30 px-3 py-1 text-sm text-white/90 backdrop-blur-sm md:block">
+      <div className="absolute bottom-3 left-1/2 z-20 hidden -translate-x-1/2 rounded-full border border-white/20 bg-black/30 px-3 py-1 text-sm text-white/90 backdrop-blur-sm md:block">
         {index + 1} / {images.length}
       </div>
     </div>,

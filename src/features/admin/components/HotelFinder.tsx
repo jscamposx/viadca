@@ -1090,11 +1090,12 @@ const HotelFinder = ({
                       />
                     </div>
                     <div>
-                      <label className="mb-2 block text-sm font-medium text-fg">
+                      <span className="mb-2 block text-sm font-medium text-fg">
                         Calificación
-                      </label>
+                      </span>
                       <div className="flex items-center gap-3">
                         <StarRating
+                          label="Calificación"
                           rating={customHotel.estrellas}
                           setRating={(rating) =>
                             setCustomHotel((prev) => ({
@@ -1109,9 +1110,9 @@ const HotelFinder = ({
                       </div>
                     </div>
                     <div className="md:col-span-2">
-                      <label className="mb-2 block text-sm font-medium text-fg">
+                      <span className="mb-2 block text-sm font-medium text-fg">
                         Imágenes del Hotel
-                      </label>
+                      </span>
                       <div className="flex w-full items-center justify-center">
                         <label className="flex h-32 w-full cursor-pointer flex-col rounded-control border-2 border-dashed border-border-subtle transition-all duration-200 hover:border-accent/25 hover:bg-accent/10">
                           <div className="flex flex-col items-center justify-center pt-7">
