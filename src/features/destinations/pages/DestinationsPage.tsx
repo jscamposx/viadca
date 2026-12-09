@@ -19,22 +19,33 @@ import { useContactInfo } from "@/shared/hooks/useContactInfo";
 import { ROUTES } from "@/app/routes";
 import { usePageSeo } from "@/app/usePageSeo";
 import { useUrlFilterObject, useUrlParam } from "@/shared/hooks/useUrlState";
+import type { Paquete } from "@/shared/api/schemas/paquete";
 
-const PackageCard = ({ paquete }) => {
+/**
+ * La ficha tal como la lee el listado.
+ *
+ * `PaqueteSchema` es un `looseObject` y esta página consulta campos que no
+ * declara porque no son del paquete en sí, sino de cómo el backend los
+ * agrega para el catálogo. Van aquí, explícitos, en vez de como `any`.
+ */
+type PaqueteDeListado = Paquete & {
+  tipo_producto?: string | null;
+  tipo?: string | null;
+  mayoristas_tipos?: string[] | null;
+  continente?: string | null;
+  reservas?: number | null;
+  precio_descuento?: number | string | null;
+  en_oferta?: boolean | null;
+  destino_pais?: string | null;
+  destinos_nombres?: string | null;
+};
+
+const PackageCard = ({ paquete }: { paquete: PaqueteDeListado }) => {
   const img =
     paquete?.primera_imagen ||
     "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80&auto=format&fit=crop";
   const moneda = sanitizeMoneda(paquete?.moneda);
   const precio = formatPrecio(paquete?.precio_total, moneda);
-  const personasValue = parseInt(paquete?.personas, 10);
-  const personasValidas = !isNaN(personasValue) && personasValue > 0;
-  const precioPorPersona =
-    personasValidas && paquete?.precio_total
-      ? formatPrecio(
-          (parseFloat(paquete?.precio_total) || 0) / personasValue,
-          moneda,
-        )
-      : null;
   const url = `/paquetes/${paquete?.codigoUrl}`;
 
   // Nuevo formato Estado, Ciudad
@@ -53,9 +64,9 @@ const PackageCard = ({ paquete }) => {
       pais = (firstDest.pais || "").trim();
     } else {
       // Fallback a campos root (compatibilidad versiones anteriores)
-      estado = (paquete?.destino_estado || "").trim();
-      ciudad = (paquete?.destino_ciudad || paquete?.destino || "").trim();
-      pais = (paquete?.destino_pais || "").trim();
+      estado = String(paquete?.destino_estado || "").trim();
+      ciudad = String(paquete?.destino_ciudad || paquete?.destino || "").trim();
+      pais = String(paquete?.destino_pais || "").trim();
     }
     if (estado && ciudad && estado.toLowerCase() !== ciudad.toLowerCase())
       return `${estado}, ${ciudad}`;
@@ -75,9 +86,7 @@ const PackageCard = ({ paquete }) => {
     ? `${paquete.duracion_dias} días`
     : paquete?.duracion_noches
       ? `${paquete.duracion_noches} noches`
-      : paquete?.duracion_texto || paquete?.duracion || "";
-
-  const hasDescuento = paquete?.precio_descuento || paquete?.en_oferta;
+      : String(paquete?.duracion_texto || paquete?.duracion || "");
 
   // Obtener tipo de paquete
   const tipoPaquete = (
@@ -88,7 +97,7 @@ const PackageCard = ({ paquete }) => {
   ).trim();
 
   // Configuración de iconos y colores por tipo
-  const getTipoConfig = (tipo) => {
+  const getTipoConfig = (tipo: string) => {
     const tipoLower = tipo.toLowerCase();
     if (tipoLower.includes("circuito")) {
       return {
@@ -253,7 +262,7 @@ const ESQUEMA_FILTROS = {
   maxPrecio: "numero",
   minDuracion: "numero",
   maxDuracion: "numero",
-};
+} as const;
 
 const DestinationsPage = () => {
   usePageSeo(ROUTES.packages);
@@ -285,7 +294,9 @@ const DestinationsPage = () => {
     if (q) {
       base = base.filter((p) => {
         const titulo = (p?.titulo || "").toLowerCase();
-        const legacy = (p?.destino || p?.destinos_nombres || "").toLowerCase();
+        const legacy = String(
+          p?.destino || p?.destinos_nombres || "",
+        ).toLowerCase();
         const destinosTxt = Array.isArray(p?.destinos)
           ? p.destinos
               .map((d) =>
@@ -316,31 +327,35 @@ const DestinationsPage = () => {
       );
     if (filters.tipos?.length) {
       base = base.filter((p) => {
-        const tipo = (
+        const tipo = String(
           p?.tipo_producto ||
-          p?.tipo ||
-          (p.mayoristas_tipos && p.mayoristas_tipos[0]) ||
-          ""
+            p?.tipo ||
+            (p.mayoristas_tipos as string[] | undefined)?.[0] ||
+            "",
         ).toLowerCase();
-        return filters.tipos.some((t) => tipo.includes(t.toLowerCase()));
+        return filters.tipos?.some((t) => tipo.includes(t.toLowerCase()));
       });
     }
     if (filters.continentes?.length) {
-      base = base.filter((p) => filters.continentes.includes(p?.continente));
+      base = base.filter((p) =>
+        filters.continentes?.includes(String(p?.continente ?? "")),
+      );
     }
     switch (activeCategory) {
       case "larga":
-        base = base.filter((p) => (p.duracion_dias || 0) >= 10);
+        base = base.filter((p) => Number(p.duracion_dias || 0) >= 10);
         break;
       case "cortos":
         base = base.filter(
-          (p) => (p.duracion_dias || 0) > 0 && (p.duracion_dias || 0) <= 5,
+          (p) =>
+            Number(p.duracion_dias || 0) > 0 &&
+            Number(p.duracion_dias || 0) <= 5,
         );
         break;
       case "populares":
         base = base
           .slice()
-          .sort((a, b) => (b?.reservas || 0) - (a?.reservas || 0));
+          .sort((a, b) => Number(b?.reservas || 0) - Number(a?.reservas || 0));
         break;
       case "ofertas":
         base = base.filter((p) => p?.precio_descuento || p?.en_oferta);
@@ -352,8 +367,9 @@ const DestinationsPage = () => {
   }, [data, filters, activeCategory, search]);
 
   // Helper para extraer país robustamente
-  const getCountry = (p) => {
-    const tryStr = (val) => (val && typeof val === "string" ? val.trim() : "");
+  const getCountry = (p: PaqueteDeListado) => {
+    const tryStr = (val: unknown) =>
+      val && typeof val === "string" ? val.trim() : "";
     const d0 = p?.destinos?.[0] || {};
     const explicit = tryStr(d0.pais || p?.destino_pais);
     if (explicit) return explicit;
@@ -433,7 +449,6 @@ const DestinationsPage = () => {
   }, [filteredData]);
 
   const { contactInfo, loading: contactLoading } = useContactInfo();
-  const currentYear = new Date().getFullYear();
 
   return (
     <>
@@ -740,11 +755,7 @@ const DestinationsPage = () => {
             )}
           </div>
 
-          <Footer
-            contactInfo={contactInfo}
-            contactLoading={contactLoading}
-            currentYear={currentYear}
-          />
+          <Footer contactInfo={contactInfo} contactLoading={contactLoading} />
           {/* Botón flotante volver arriba */}
           <ScrollTopButton />
         </main>

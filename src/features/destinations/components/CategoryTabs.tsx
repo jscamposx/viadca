@@ -1,8 +1,19 @@
-import React, { useRef, useEffect } from "react";
+import { useRef, useEffect } from "react";
 
-const CategoryTabs = ({ categories, current, onChange }) => {
-  const scrollContainerRef = useRef(null);
-  const activeButtonRef = useRef(null);
+/** Una pestaña de categoría del listado. */
+export type Categoria = { value: string; label: string; count?: number };
+
+const CategoryTabs = ({
+  categories,
+  current,
+  onChange,
+}: {
+  categories: Categoria[];
+  current?: string;
+  onChange?: (id: string) => void;
+}) => {
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+  const activeButtonRef = useRef<HTMLButtonElement>(null);
 
   // Auto-scroll al tab activo cuando cambia
   useEffect(() => {

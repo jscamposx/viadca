@@ -17,6 +17,8 @@ import { cn } from "@/shared/utils/cn";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ForgotPasswordSchema } from "@/features/auth/schemas";
+import { mensajeDeError, mensajeDeRespuesta } from "@/shared/api/parseResponse";
+import type { ForgotPasswordInput } from "@/features/auth/schemas";
 
 const ForgotPasswordPage = () => {
   usePageSeo(ROUTES.forgotPassword);
@@ -37,7 +39,7 @@ const ForgotPasswordPage = () => {
   // Error que viene del servidor; los del formulario los lleva RHF.
   const [serverError, setServerError] = useState("");
 
-  const enviar = async ({ email }) => {
+  const enviar = async ({ email }: ForgotPasswordInput) => {
     setMessage("");
     setServerError("");
 
@@ -45,14 +47,15 @@ const ForgotPasswordPage = () => {
       const response = await forgotPassword(email);
       setIsSuccess(true);
       setMessage(
-        response.message ||
+        mensajeDeRespuesta(
+          response,
           "Se ha enviado un enlace de recuperación a tu email",
+        ),
       );
     } catch (error) {
-      setServerError(
-        error.response?.data?.message ||
-          "Error al enviar el email de recuperación. Intenta de nuevo.",
-      );
+      const porDefecto =
+        "Error al enviar el email de recuperación. Intenta de nuevo.";
+      setServerError(mensajeDeError(error, porDefecto) ?? porDefecto);
     }
   };
 

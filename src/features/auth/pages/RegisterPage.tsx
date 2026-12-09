@@ -24,6 +24,8 @@ import {
   RegisterSchema,
   fuerzaDeContrasena,
 } from "@/features/auth/schemas";
+import type { RegisterInput } from "@/features/auth/schemas";
+import { estadoDeError, mensajeDeError } from "@/shared/api/parseResponse";
 
 const RegisterPage = () => {
   usePageSeo(ROUTES.register);
@@ -63,15 +65,16 @@ const RegisterPage = () => {
     }
   }, [location.state]);
 
-  const enviar = async (valores) => {
+  const enviar = async (valores: RegisterInput) => {
     setMessage("");
 
     try {
-      const { usuario, correo, contrasena, nombre } = valores;
-      const dataToSend = { usuario, correo, contrasena };
-      if (nombre) {
-        dataToSend.nombre = nombre;
-      }
+      const { usuario, correo, contrasena } = valores;
+      const dataToSend: Record<string, string> = {
+        usuario,
+        correo,
+        contrasena,
+      };
 
       await registrarCuenta(dataToSend);
 
@@ -98,9 +101,10 @@ const RegisterPage = () => {
         });
       }
     } catch (error) {
-      if (error.response?.data?.message) {
-        setMessage(error.response.data.message);
-      } else if (error.response?.status === 409) {
+      const delApi = mensajeDeError(error, "");
+      if (delApi) {
+        setMessage(delApi);
+      } else if (estadoDeError(error) === 409) {
         setMessage("El usuario o email ya están registrados");
       } else {
         setMessage("Error al crear la cuenta. Intenta de nuevo.");

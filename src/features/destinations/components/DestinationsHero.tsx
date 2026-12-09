@@ -4,7 +4,7 @@ import { AnimatedSection } from "@/shared/hooks/useScrollAnimations";
 const fallbackImg = "/images/destinations-hero-fallback.jpg";
 
 const DestinationsHero = () => {
-  const videoRef = useRef(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const [videoError, setVideoError] = useState(false);
   const [canPlay, setCanPlay] = useState(false);
 

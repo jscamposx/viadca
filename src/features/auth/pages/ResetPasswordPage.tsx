@@ -18,6 +18,12 @@ import { cn } from "@/shared/utils/cn";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ResetPasswordSchema } from "@/features/auth/schemas";
+import {
+  estadoDeError,
+  mensajeDeError,
+  mensajeDeRespuesta,
+} from "@/shared/api/parseResponse";
+import type { ResetPasswordInput } from "@/features/auth/schemas";
 
 const ResetPasswordPage = () => {
   usePageSeo(ROUTES.resetPassword);
@@ -41,7 +47,7 @@ const ResetPasswordPage = () => {
 
   const token = searchParams.get("token");
 
-  const enviar = async ({ password }) => {
+  const enviar = async ({ password }: ResetPasswordInput) => {
     // Sin token no se llega hasta aqui: la vista de enlace invalido
     // retorna antes de montar el formulario.
     if (!token) return;
@@ -51,7 +57,9 @@ const ResetPasswordPage = () => {
     try {
       const response = await resetPassword(token, password);
       setIsSuccess(true);
-      setMessage(response.message || "Contraseña restablecida correctamente");
+      setMessage(
+        mensajeDeRespuesta(response, "Contraseña restablecida correctamente"),
+      );
 
       // Redirigir después de un momento
       setTimeout(() => {
@@ -63,9 +71,10 @@ const ResetPasswordPage = () => {
         });
       }, 3000);
     } catch (error) {
-      if (error.response?.data?.message) {
-        setMessage(error.response.data.message);
-      } else if (error.response?.status === 400) {
+      const delApi = mensajeDeError(error, "");
+      if (delApi) {
+        setMessage(delApi);
+      } else if (estadoDeError(error) === 400) {
         setMessage("Token inválido o expirado");
       } else {
         setMessage("Error al restablecer la contraseña. Intenta de nuevo.");

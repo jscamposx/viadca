@@ -17,6 +17,12 @@ import { usePageSeo } from "@/app/usePageSeo";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { LoginSchema } from "@/features/auth/schemas";
+import {
+  cabeceraDeError,
+  estadoDeError,
+  mensajeDeError,
+} from "@/shared/api/parseResponse";
+import type { LoginInput } from "@/features/auth/schemas";
 
 const LoginPage = () => {
   usePageSeo(ROUTES.login);
@@ -66,21 +72,21 @@ const LoginPage = () => {
     }
   }, [user, loginSuccess, navigate]);
 
-  const enviar = async (valores) => {
+  const enviar = async (valores: LoginInput) => {
     setMessage("");
 
     try {
       await login(valores);
       setLoginSuccess(true);
     } catch (error) {
-      const status = error?.response?.status;
-      const rawMsg = String(error?.response?.data?.message || "");
+      const status = estadoDeError(error);
+      const rawMsg = mensajeDeError(error, "") ?? "";
       const isTooMany =
         status === 429 || /too many requests|throttlerexception/i.test(rawMsg);
 
       if (isTooMany) {
-        const retryHeader = error?.response?.headers?.["retry-after"];
-        let retryAfter = parseInt(retryHeader, 10);
+        const retryHeader = cabeceraDeError(error, "retry-after");
+        let retryAfter = parseInt(retryHeader ?? "", 10);
         if (Number.isNaN(retryAfter) || retryAfter <= 0) retryAfter = 30;
         setCooldown(retryAfter);
         setMessage(
@@ -91,8 +97,8 @@ const LoginPage = () => {
         setMessage("Credenciales inválidas");
       } else if (status === 403) {
         setMessage("Debes verificar tu email antes de iniciar sesión");
-      } else if (error.response?.data?.message) {
-        setMessage(error.response.data.message);
+      } else if (rawMsg) {
+        setMessage(rawMsg);
       } else {
         setMessage("Error al iniciar sesión. Intenta de nuevo.");
       }
@@ -236,7 +242,6 @@ const LoginPage = () => {
                       <input
                         id="usuario"
                         type="text"
-                        name="usuario"
                         {...register("usuario")}
                         className={`w-full rounded-card border py-3.5 pr-4 pl-11 transition-all duration-300 focus:border-accent focus:ring-2 focus:ring-accent/30 ${
                           errors.usuario?.message
@@ -277,7 +282,6 @@ const LoginPage = () => {
                       <input
                         id="contrasena"
                         type={showPassword ? "text" : "password"}
-                        name="contrasena"
                         {...register("contrasena")}
                         className={`w-full rounded-card border py-3.5 pr-11 pl-11 transition-all duration-300 focus:border-accent focus:ring-2 focus:ring-accent/30 ${
                           errors.contrasena?.message

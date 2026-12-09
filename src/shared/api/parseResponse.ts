@@ -40,6 +40,42 @@ export function parseResponse<TSchema extends z.ZodType>(
 /**
  * Convierte cualquier error de Query/axios en un texto seguro para renderizar.
  */
+/**
+ * El codigo HTTP de un error de axios, sin arrastrar su tipo.
+ *
+ * Las paginas de sesion ramifican por 401, 403, 409 y 429, y hasta ahora
+ * cada una lo leia a mano sobre un `catch (error)` sin tipo.
+ */
+export function estadoDeError(error: unknown): number | undefined {
+  return (error as { response?: { status?: number } } | null)?.response?.status;
+}
+
+/**
+ * El `message` de una respuesta correcta del backend.
+ *
+ * No pasa por un esquema: es el texto que la API manda para enseñarle al
+ * usuario, y puede no venir.
+ */
+export function mensajeDeRespuesta(
+  respuesta: unknown,
+  porDefecto: string,
+): string {
+  const mensaje = (respuesta as { message?: unknown } | null)?.message;
+  return typeof mensaje === "string" && mensaje.trim() ? mensaje : porDefecto;
+}
+
+/** Una cabecera de la respuesta de error, por ejemplo `retry-after`. */
+export function cabeceraDeError(
+  error: unknown,
+  nombre: string,
+): string | undefined {
+  const cabeceras = (
+    error as { response?: { headers?: Record<string, unknown> } } | null
+  )?.response?.headers;
+  const valor = cabeceras?.[nombre];
+  return typeof valor === "string" ? valor : undefined;
+}
+
 export function mensajeDeError(
   error: unknown,
   porDefecto = "Error al cargar los datos",

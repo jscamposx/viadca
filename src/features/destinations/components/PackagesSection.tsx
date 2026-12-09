@@ -1,4 +1,5 @@
-import React, { useRef, useCallback, useEffect, useState } from "react";
+import { Children, useRef, useCallback, useEffect, useState } from "react";
+import type { ReactNode } from "react";
 import { AnimatedSection } from "@/shared/hooks/useScrollAnimations";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import "../styles/destinations.css";
@@ -12,14 +13,23 @@ const PackagesSection = ({
   progressive = false,
   initialCount = 8,
   step = 8,
+}: {
+  id?: string;
+  title?: ReactNode;
+  description?: ReactNode;
+  children?: ReactNode;
+  carousel?: boolean;
+  progressive?: boolean;
+  initialCount?: number;
+  step?: number;
 }) => {
-  const scrollRef = useRef(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
   const [showLeftArrow, setShowLeftArrow] = useState(false);
   const [showRightArrow, setShowRightArrow] = useState(false);
   const [canScroll, setCanScroll] = useState(false);
   const [scrollPosition, setScrollPosition] = useState(0); // 0=inicio, 1=medio, 2=final
 
-  const scrollBy = useCallback((dir) => {
+  const scrollBy = useCallback((dir: -1 | 1) => {
     if (!scrollRef.current) return;
     const el = scrollRef.current;
     const amount = el.clientWidth * 0.8 * dir;
@@ -66,7 +76,7 @@ const PackagesSection = ({
     };
   }, [carousel, handleScroll, children]);
 
-  const childArray = React.Children.toArray(children);
+  const childArray = Children.toArray(children);
   const showCarousel = carousel && childArray.length > 1;
   const [visibleCount, setVisibleCount] = useState(
     progressive ? Math.min(initialCount, childArray.length) : childArray.length,

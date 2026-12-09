@@ -1,7 +1,22 @@
-import React, { useId, useState, useEffect } from "react";
+import { useId, useState, useEffect } from "react";
 import { FiX, FiRotateCcw } from "react-icons/fi";
 
-const defaultState = {
+/** Los filtros del listado de paquetes, tal como los pinta el panel. */
+export type FiltrosDePaquetes = {
+  // Los numericos aceptan numero porque asi llegan desde la URL, y cadena
+  // porque asi los teclea el usuario en el <input>.
+  minPrecio: string | number;
+  maxPrecio: string | number;
+  minDuracion: string | number;
+  maxDuracion: string | number;
+  tipos: string[];
+  continentes: string[];
+};
+
+/** Las dos claves que son listas, para el alternador. */
+type ClaveDeLista = "tipos" | "continentes";
+
+const defaultState: FiltrosDePaquetes = {
   minPrecio: "",
   maxPrecio: "",
   minDuracion: "",
@@ -22,7 +37,17 @@ const TIPOS = [
 ];
 const CONTINENTES = ["América", "Europa", "Asia", "África", "Oceanía"];
 
-const FiltersPanel = ({ open, onClose, onApply, initial }) => {
+const FiltersPanel = ({
+  open,
+  onClose,
+  onApply,
+  initial,
+}: {
+  open?: boolean;
+  onClose?: () => void;
+  onApply?: (filtros: FiltrosDePaquetes) => void;
+  initial?: Partial<FiltrosDePaquetes>;
+}) => {
   const fieldId = useId();
   const [values, setValues] = useState(defaultState);
 
@@ -30,8 +55,9 @@ const FiltersPanel = ({ open, onClose, onApply, initial }) => {
     if (initial) setValues((v) => ({ ...v, ...initial }));
   }, [initial]);
 
-  const update = (patch) => setValues((v) => ({ ...v, ...patch }));
-  const toggleFromArray = (key, val) => {
+  const update = (patch: Partial<FiltrosDePaquetes>) =>
+    setValues((v) => ({ ...v, ...patch }));
+  const toggleFromArray = (key: ClaveDeLista, val: string) => {
     setValues((v) => ({
       ...v,
       [key]: v[key].includes(val)

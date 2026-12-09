@@ -15,6 +15,7 @@ import {
 } from "react-icons/fi";
 import { ROUTES } from "@/app/routes";
 import { usePageSeo } from "@/app/usePageSeo";
+import { mensajeDeError, mensajeDeRespuesta } from "@/shared/api/parseResponse";
 
 const VerifyEmailPage = () => {
   usePageSeo(ROUTES.verifyEmail);
@@ -38,14 +39,16 @@ const VerifyEmailPage = () => {
         const response = await verifyEmail(token);
         setStatus("success");
         setMessage(
-          response.message || "¡Tu email ha sido verificado correctamente!",
+          mensajeDeRespuesta(
+            response,
+            "¡Tu email ha sido verificado correctamente!",
+          ),
         );
       } catch (error) {
         setStatus("error");
-        setMessage(
-          error.response?.data?.message ||
-            "Error al verificar el email. El token puede haber expirado.",
-        );
+        const porDefecto =
+          "Error al verificar el email. El token puede haber expirado.";
+        setMessage(mensajeDeError(error, porDefecto) ?? porDefecto);
       }
     };
 

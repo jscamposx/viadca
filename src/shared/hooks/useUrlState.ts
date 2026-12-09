@@ -156,6 +156,24 @@ export function useUrlFilters(claves: readonly string[]) {
  */
 export type EsquemaFiltro = Record<string, "texto" | "numero" | "lista">;
 
+/** Lo que cada tipo del esquema produce al leerse de la query. */
+type ValorDeFiltro<T> = T extends "lista"
+  ? string[]
+  : T extends "numero"
+    ? number
+    : string;
+
+/**
+ * Los filtros leidos, con el tipo que dice el esquema clave por clave.
+ *
+ * Todas son opcionales: un filtro que no esta en la query no esta en el
+ * objeto, que es lo que hace que `Object.keys(filtros).length` sirva de
+ * "hay filtros".
+ */
+export type FiltrosDe<T extends EsquemaFiltro> = {
+  [K in keyof T]?: ValorDeFiltro<T[K]>;
+};
+
 export function useUrlFilterObject<T extends EsquemaFiltro>(esquema: T) {
   const [params, setParams] = useSearchParams();
 
@@ -170,18 +188,18 @@ export function useUrlFilterObject<T extends EsquemaFiltro>(esquema: T) {
         if (Number.isFinite(n)) out[clave] = n;
       } else out[clave] = crudo;
     }
-    return out;
+    return out as FiltrosDe<T>;
   }, [params, esquema]);
 
   const asignar = useCallback(
-    (siguientes: Record<string, unknown>) => {
+    (siguientes: Partial<Record<keyof T, unknown>>) => {
       const resultado = componer(params, (q) => {
-        for (const clave of Object.keys(esquema)) {
+        for (const clave of Object.keys(esquema) as (keyof T)[]) {
           const v = siguientes[clave];
           const vacio =
             v == null || v === "" || (Array.isArray(v) && v.length === 0);
-          if (vacio) q.delete(clave);
-          else q.set(clave, Array.isArray(v) ? v.join(",") : String(v));
+          if (vacio) q.delete(String(clave));
+          else q.set(String(clave), Array.isArray(v) ? v.join(",") : String(v));
         }
         q.delete("page");
       });

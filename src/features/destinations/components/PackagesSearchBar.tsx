@@ -1,7 +1,14 @@
-import React from "react";
 import { FiSearch, FiSliders } from "react-icons/fi";
 
-const PackagesSearchBar = ({ value, onChange, onOpenFilters }) => {
+const PackagesSearchBar = ({
+  value,
+  onChange,
+  onOpenFilters,
+}: {
+  value?: string;
+  onChange?: (valor: string) => void;
+  onOpenFilters?: () => void;
+}) => {
   return (
     <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
       {/* Barra de búsqueda */}
@@ -12,7 +19,7 @@ const PackagesSearchBar = ({ value, onChange, onOpenFilters }) => {
           value={value}
           onChange={(e) => onChange?.(e.target.value)}
           placeholder="Buscar destinos, ciudades..."
-          className="focus:ring-accent/30 w-full rounded-card border border-border-subtle bg-card py-3.5 pr-4 pl-12 text-sm text-fg transition-all outline-none placeholder:text-muted focus:border-accent focus:ring-2"
+          className="w-full rounded-card border border-border-subtle bg-card py-3.5 pr-4 pl-12 text-sm text-fg transition-all outline-none placeholder:text-muted focus:border-accent focus:ring-2 focus:ring-accent/30"
           aria-label="Buscar paquetes por destino"
         />
       </div>
