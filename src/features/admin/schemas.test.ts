@@ -39,6 +39,16 @@ describe("codigoDePaquete", () => {
     );
   });
 
+  it("acepta los dos hosts, apex y www", () => {
+    // El sitio publica ahora en el apex, pero `www` sigue vivo (redirige),
+    // y hay enlaces compartidos con ese host. Un administrador que pegue
+    // uno viejo tiene que seguir obteniendo el codigo.
+    expect(codigoDePaquete("https://viadca.app/paquetes/WMYv0")).toBe("WMYv0");
+    expect(codigoDePaquete("https://www.viadca.app/paquetes/WMYv0")).toBe(
+      "WMYv0",
+    );
+  });
+
   it("ignora la barra final y la query", () => {
     expect(codigoDePaquete("https://www.viadca.app/paquetes/WMYv0/")).toBe(
       "WMYv0",

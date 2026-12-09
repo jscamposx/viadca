@@ -1,7 +1,6 @@
 import { sanitizeMoneda, formatPrecio } from "./priceUtils";
 import type { ImageLikeObject } from "./imageUtils";
-
-const SITE_ORIGIN = "https://www.viadca.app";
+import { SITE_ORIGIN } from "@/shared/siteOrigin";
 const API_BASE = (import.meta?.env?.VITE_API_BASE_URL || SITE_ORIGIN).replace(
   /\/$/,
   "",
@@ -278,9 +277,9 @@ export const generatePackageJsonLd = (
       "@type": ["TravelAgency", "LocalBusiness", "Organization"],
       name: "Viadca - Agencia de Viajes en Durango",
       alternateName: "Viadca Viajes Durango",
-      url: "https://www.viadca.app",
-      logo: "https://www.viadca.app/seo%20image.png",
-      image: "https://www.viadca.app/seo%20image.png",
+      url: SITE_ORIGIN,
+      logo: `${SITE_ORIGIN}/seo%20image.png`,
+      image: `${SITE_ORIGIN}/seo%20image.png`,
       description:
         "Agencia de viajes en Durango especializada en tours, viajes vacacionales nacionales e internacionales con más de 10 años de experiencia",
       address: {
@@ -339,10 +338,10 @@ export const generatePackageJsonLd = (
       "@context": "https://schema.org",
       "@type": "WebSite",
       name: "Viadca - Agencia de Viajes Durango",
-      url: "https://www.viadca.app",
+      url: SITE_ORIGIN,
       potentialAction: {
         "@type": "SearchAction",
-        target: "https://www.viadca.app/buscar?q={search_term_string}",
+        target: `${SITE_ORIGIN}/buscar?q={search_term_string}`,
         "query-input": "required name=search_term_string",
       },
     },
@@ -354,19 +353,19 @@ export const generatePackageJsonLd = (
           "@type": "ListItem",
           position: 1,
           name: "Inicio",
-          item: "https://www.viadca.app/",
+          item: `${SITE_ORIGIN}/`,
         },
         {
           "@type": "ListItem",
           position: 2,
           name: "Viajes",
-          item: "https://www.viadca.app/paquetes",
+          item: `${SITE_ORIGIN}/paquetes`,
         },
         {
           "@type": "ListItem",
           position: 3,
           name: paquete.titulo,
-          item: `https://www.viadca.app/paquetes/${url ?? ""}`,
+          item: `${SITE_ORIGIN}/paquetes/${url ?? ""}`,
         },
       ],
     },
@@ -390,14 +389,14 @@ export const generatePackageJsonLd = (
         "@type": "Offer",
         priceCurrency: moneda || "MXN",
         price: parseFloat(String(paquete.precio_total)) || 0,
-        url: `https://www.viadca.app/paquetes/${url ?? ""}`,
+        url: `${SITE_ORIGIN}/paquetes/${url ?? ""}`,
         availability: paquete.activo
           ? "https://schema.org/InStock"
           : "https://schema.org/Discontinued",
         seller: {
           "@type": "Organization",
           name: "Viadca Viajes",
-          url: "https://www.viadca.app",
+          url: SITE_ORIGIN,
         },
         priceValidUntil: new Date(Date.now() + 1000 * 60 * 60 * 24 * 30)
           .toISOString()
@@ -428,7 +427,7 @@ export const generatePackageJsonLd = (
       provider: {
         "@type": "TravelAgency",
         name: "Viadca Viajes",
-        url: "https://www.viadca.app",
+        url: SITE_ORIGIN,
         address: {
           "@type": "PostalAddress",
           addressLocality: "Durango",
@@ -581,7 +580,7 @@ export const generateOGExtras = (
   if (url) {
     extras.push({
       property: "og:url",
-      content: `https://www.viadca.app/paquetes/${url}`,
+      content: `${SITE_ORIGIN}/paquetes/${url}`,
     });
   }
 

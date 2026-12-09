@@ -2,7 +2,7 @@ User-agent: *
 Allow: /
 
 # Sitemaps
-Sitemap: https://www.viadca.app/sitemap.xml
+Sitemap: https://viadca.app/sitemap.xml
 
 # Disallow admin areas
 Disallow: /admin

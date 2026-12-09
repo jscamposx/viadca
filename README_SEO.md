@@ -29,7 +29,7 @@ Hubo un `server-og.js` (middleware de Express que detectaba el
 documento lo describía como activo. **No lo estaba, y no podía estarlo**:
 importaba `express` y `node-fetch` sin declararlos como dependencia y no
 había script `start`. Comprobado además contra producción —
-`curl -A facebookexternalhit https://www.viadca.app/paquetes/<codigo>` —
+`curl -sL -A facebookexternalhit https://viadca.app/paquetes/<codigo>` —
 que lo que se sirve es el `index.html` estático con los OG genéricos.
 El archivo se borró en vez de cablearlo, porque delante hay **Cloudflare
 sirviendo estáticos** y no hay dónde correr un proceso de Node.

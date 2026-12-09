@@ -40,6 +40,7 @@ import {
 import { FaHandPointer, FaWhatsapp } from "react-icons/fa";
 import { formatPrecio, sanitizeMoneda } from "@/shared/utils/priceUtils";
 import { useSEO } from "@/shared/hooks/useSEO";
+import { SITE_ORIGIN } from "@/shared/siteOrigin";
 import {
   generateSEOTitle,
   generateSEODescription,
@@ -282,7 +283,7 @@ function PackageViewPage() {
       title: generateSEOTitle(paquete),
       description: generateSEODescription(paquete),
       keywords: generatePackageKeywords(paquete),
-      canonical: `https://www.viadca.app/paquetes/${url}`,
+      canonical: `${SITE_ORIGIN}/paquetes/${url}`,
       siteName: "Viadca Viajes",
       robots: "index,follow",
       googlebot:

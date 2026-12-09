@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
+import { SITE_ORIGIN } from "@/shared/siteOrigin";
 
 /**
  * Hook para gestionar etiquetas SEO dinámicas (title, meta, JSON-LD, canonical).
@@ -8,7 +9,7 @@ import { useLocation } from "react-router-dom";
  *   title: 'Paquete X | Viadca',
  *   description: 'Descripción...',
  *   keywords: ['viajes', 'paquete X'],
- *   canonical: `https://www.viadca.app${location.pathname}`,
+ *   canonical: `${SITE_ORIGIN}${location.pathname}`,
  *   og: { type: 'article', image: 'https://...' },
  *   twitter: { card: 'summary_large_image' },
  *   jsonLd: [{ ...schemaOrgObject }]
@@ -141,7 +142,7 @@ export function useSEO(config: ConfigSEO = {}) {
     const ogDefaults = {
       title: fullTitle,
       description,
-      url: canonical || `https://www.viadca.app${location.pathname}`,
+      url: canonical || `${SITE_ORIGIN}${location.pathname}`,
       site_name: siteName,
       type: "website",
       locale,

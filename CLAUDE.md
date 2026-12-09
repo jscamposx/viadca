@@ -1,7 +1,7 @@
 # Viadca Frontend — Reglas del proyecto
 
 Sitio público + panel de administración de Viadca Viajes (agencia en Durango).
-Producción: https://www.viadca.app
+Producción: https://viadca.app (el host `www` devuelve 301 al apex)
 
 **Stack**: Vite 7 · React 19 · react-router-dom 7 (`<Routes>` declarativo) ·
 Tailwind CSS 4 (CSS-first, sin `tailwind.config.js`) · axios · framer-motion ·
@@ -304,14 +304,30 @@ Deuda conocida, con dueño asignado por fase:
   **Consecuencia viva, que no cambia con este borrado**: un enlace de
   paquete compartido en WhatsApp enseña hoy la tarjeta genérica de la
   home.
-- **El sitio publica canónicas en `www` y producción redirige a apex.**
-  `SITE_URL` (`src/app/seo.ts`) y `SITE_ORIGIN` (`seoUtils.ts`) son
-  `https://www.viadca.app`, pero `https://www.viadca.app/` devuelve
-  **301** a `https://viadca.app/`. Es decir, cada canónica, cada `og:url`
-  y **todo el sitemap** apuntan a una URL que redirige. Hay que hacer que
-  coincidan, y **cuál de los dos manda es una decisión de negocio**: o se
-  cambian las dos constantes al apex, o se invierte la redirección en
-  Cloudflare. No se tocó por eso.
+- **El origen vive en `src/shared/siteOrigin.ts`, y solo ahí.**
+  El sitio publicaba canónicas, `og:url` y **todo el sitemap** en
+  `https://www.viadca.app` mientras producción devolvía **301** al apex
+  `https://viadca.app`: cada URL declarada apuntaba a una redirección. Ya
+  están alineadas con el apex, que es lo que el despliegue sirve.
+  Lo que lo había causado es el patrón de siempre: **existían dos
+  constantes de origen —`SITE_URL` en `app/seo.ts` y `SITE_ORIGIN` en
+  `seoUtils.ts`— y aun así el literal estaba escrito a mano 12 veces en
+  `seoUtils`, 16 en `index.html` y una en el generador de sitemap.** Una
+  constante que no se usa no es una fuente de verdad.
+  Ahora `SITE_ORIGIN` sale de un módulo que **no importa nada a
+  propósito**, para que también lo pueda leer `scripts/generateSitemap.js`,
+  que corre en Node pelado igual que ya hacía con `routes.ts`. `SITE_URL`
+  se queda como alias del mismo valor, porque así se llama en sus
+  consumidores. `shared` no puede importar de `app` (regla 1.2), y por eso
+  el módulo vive en `shared` y es `app` quien lo reexporta.
+  **Tres sitios no son JavaScript y van a mano si el host cambia**:
+  `index.html`, `public/robots.txt` y el `homepage` de `package.json`.
+  Está escrito en el propio módulo. (`robots.txt` además lo reescribe el
+  generador de sitemap en cada build, así que ese se arregla solo.)
+  **El `www` no se retira de las pruebas del panel**: `codigoDePaquete` es
+  agnóstico del host, y hay enlaces ya compartidos con `www` que un
+  administrador puede pegar. Hay una prueba que fija que los dos hosts
+  valen.
 - **Los assets con hash se sirven con `max-age=0`.** Producción devuelve
   `cache-control: public, max-age=0, s-maxage=300` también para
   `/assets/index-<hash>.js`, que es inmutable por construcción: el

@@ -262,7 +262,7 @@ export default function PackageLookupPanel() {
           detectamos.
         </p>
         <p className="text-xs text-muted">
-          Ejemplo: https://www.viadca.app/paquetes/WMYv0 → código: WMYv0
+          Ejemplo: https://viadca.app/paquetes/WMYv0 → código: WMYv0
         </p>
       </div>
       <form

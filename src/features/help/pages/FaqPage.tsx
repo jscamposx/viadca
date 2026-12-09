@@ -9,6 +9,7 @@ import Footer from "@/app/layout/Footer";
 import { useContactInfo } from "@/shared/hooks/useContactInfo";
 import UnifiedNav from "@/app/layout/UnifiedNav";
 import { useContactActions } from "@/shared/hooks/useContactActions";
+import { SITE_ORIGIN } from "@/shared/siteOrigin";
 
 // Estructuramos las FAQs en categorías con preguntas y respuestas.
 type CategoriaDeFaq = {
@@ -164,7 +165,7 @@ export default function FaqPage() {
     title: "Preguntas Frecuentes - Centro de Ayuda Viadca Viajes",
     description:
       "Centro de ayuda oficial de Viadca Viajes: respuestas a preguntas sobre reservas, destinos, pagos, seguros y asistencia para viajar con confianza desde Durango.",
-    canonical: "https://www.viadca.app/preguntas-frecuentes",
+    canonical: `${SITE_ORIGIN}/preguntas-frecuentes`,
   });
 
   const { contactInfo, loading: contactLoading } = useContactInfo();
@@ -193,13 +194,13 @@ export default function FaqPage() {
         "@type": "ListItem",
         position: 1,
         name: "Inicio",
-        item: "https://www.viadca.app/",
+        item: `${SITE_ORIGIN}/`,
       },
       {
         "@type": "ListItem",
         position: 2,
         name: "Preguntas Frecuentes",
-        item: "https://www.viadca.app/preguntas-frecuentes",
+        item: `${SITE_ORIGIN}/preguntas-frecuentes`,
       },
     ],
   };

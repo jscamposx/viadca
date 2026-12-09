@@ -2,7 +2,7 @@
   "name": "viadca-frontend",
   "private": true,
   "version": "0.0.0",
-  "homepage": "https://www.viadca.app",
+  "homepage": "https://viadca.app",
   "type": "module",
   "scripts": {
     "dev": "vite",

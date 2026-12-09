@@ -1,7 +1,9 @@
 import type { ConfigSEO } from "@/shared/hooks/useSEO";
 import { ROUTES } from "./routes";
+import { SITE_ORIGIN } from "@/shared/siteOrigin";
 
-export const SITE_URL = "https://www.viadca.app";
+/** Alias historico: sus consumidores lo llaman `SITE_URL`. */
+export const SITE_URL = SITE_ORIGIN;
 
 /**
  * Metadatos por ruta.

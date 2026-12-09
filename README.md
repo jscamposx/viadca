@@ -2,7 +2,7 @@
 
 **Plataforma web moderna para gestión y visualización de paquetes de viaje**, construida con un enfoque total en **rendimiento, SEO, seguridad y experiencia de usuario**. Este frontend alimenta tanto el sitio público como el panel de administración de Viadca.
 
-🔗 **Producción:** [https://www.viadca.app](https://www.viadca.app)
+🔗 **Producción:** [https://viadca.app](https://viadca.app)
 
 <img width="1701" height="918" alt="image" src="https://github.com/user-attachments/assets/73740be3-f368-4920-acdb-eb464fe69d9c" />
 <img width="1721" height="868" alt="image" src="https://github.com/user-attachments/assets/4d8dd9ed-3734-4e6b-8a55-48da848dd3d3" />

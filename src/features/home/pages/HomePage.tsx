@@ -12,12 +12,13 @@ import GetStartedSection from "@/features/home/components/GetStartedSection";
 import LegalFoot from "@/features/home/components/LegalFoot";
 import Logos from "@/features/home/components/Logos";
 import Footer from "@/app/layout/Footer";
+import { SITE_ORIGIN } from "@/shared/siteOrigin";
 
 const Home = () => {
   const { contactInfo, loading: contactLoading } = useContactInfo();
   const location = useLocation();
 
-  const canonical = `https://www.viadca.app${location.pathname}`;
+  const canonical = `${SITE_ORIGIN}${location.pathname}`;
 
   useSEO({
     title:
@@ -48,7 +49,7 @@ const Home = () => {
       description:
         "Paquetes nacionales e internacionales, bloqueos anticipados y soporte 24/7. Cotiza tu viaje con Viadca.",
       url: canonical,
-      image: "https://www.viadca.app/HomePage/Hero-Image.avif",
+      image: `${SITE_ORIGIN}/HomePage/Hero-Image.avif`,
       type: "website",
     },
     twitter: {
@@ -56,7 +57,7 @@ const Home = () => {
       title: "Viadca | Agencia de viajes en Durango",
       description:
         "Viaja con respaldo: paquetes nacionales e internacionales, bloqueos anticipados y pagos en meses.",
-      image: "https://www.viadca.app/HomePage/Hero-Image.avif",
+      image: `${SITE_ORIGIN}/HomePage/Hero-Image.avif`,
     },
     jsonLd: [
       {
@@ -64,8 +65,8 @@ const Home = () => {
         "@type": "TravelAgency",
         name: "Viadca Agencia de Viajes",
         url: canonical,
-        image: "https://www.viadca.app/HomePage/Hero-Image.avif",
-        logo: "https://www.viadca.app/HomePage/logo1.avif",
+        image: `${SITE_ORIGIN}/HomePage/Hero-Image.avif`,
+        logo: `${SITE_ORIGIN}/HomePage/logo1.avif`,
         description:
           "Agencia de viajes en Durango: paquetes nacionales e internacionales, bloqueos anticipados, pagos en meses con costo financiero y soporte 24/7.",
         address: {

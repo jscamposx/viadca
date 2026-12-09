@@ -28,7 +28,7 @@ export type MayoristaFormInput = z.infer<typeof MayoristaFormSchema>;
  * El código de un paquete a partir de lo que pegue el administrador.
  *
  * Acepta el código suelto (`WMYv0`) o la URL completa del paquete
- * (`https://www.viadca.app/paquetes/WMYv0`), que es lo que se copia del
+ * (`https://viadca.app/paquetes/WMYv0`), que es lo que se copia del
  * navegador. Vive aquí, y no dentro del submit, para poder probarla: es
  * la parte del panel de búsqueda donde un fallo es silencioso.
  */

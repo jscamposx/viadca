@@ -6,13 +6,17 @@ import path from "path";
 // (>= 22.6 con --experimental-strip-types). `routes.ts` no exporta tipos,
 // asi que no hace falta nada mas.
 import { SITEMAP_ROUTES } from "../src/app/routes.ts";
+// Mismo motivo para el origen: estaba escrito aqui a mano y acabo en `www`,
+// que produccion redirige al apex. `siteOrigin.ts` no importa nada, asi que
+// Node lo carga igual que `routes.ts`.
+import { SITE_ORIGIN } from "../src/shared/siteOrigin.ts";
 
 /**
  * Script para generar sitemap.xml dinámico con paquetes
  * Ejecutar en build time: node scripts/generateSitemap.js
  */
 
-const DOMAIN = "https://www.viadca.app";
+const DOMAIN = SITE_ORIGIN;
 const API_URL = (
   process.env.VITE_API_URL ||
   process.env.VITE_API_BASE_URL ||
