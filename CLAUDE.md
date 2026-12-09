@@ -192,10 +192,14 @@ manifiestan ahí.
 13. Un CTA de WhatsApp y un mapa de Leaflet
 14. Desde la fase 2: **cada ruta en claro y en oscuro**
 
-Y la única comprobación del prerenderer de OG:
+Y la comprobación de lo que un crawler social recibe de verdad. **Hoy
+devuelve los OG genéricos de la home, y eso es lo esperado**: no hay
+prerenderer (ver la nota de `server-og.js`). Sirve para detectar el día
+que alguien ponga uno, o que esto cambie sin querer. El `-L` importa,
+porque `www` redirige al apex:
 
 ```bash
-curl -A facebookexternalhit https://www.viadca.app/paquetes/<codigo> | grep "og:"
+curl -sL -A facebookexternalhit https://viadca.app/paquetes/<codigo> | grep "og:"
 ```
 
 ---
@@ -275,12 +279,46 @@ Deuda conocida, con dueño asignado por fase:
   En la fase 8 entraron `@tanstack/eslint-plugin-query` (`flat/recommended`) y
   `no-restricted-imports` sobre `axios` y `axiosConfig` fuera de
   `src/shared/api/**`, ambos en **error** y con cero infracciones.
-- **`server-og.js` no puede ejecutarse**: importa `express` y `node-fetch`, y
-  **ninguno de los dos está declarado como dependencia**; tampoco hay script
-  `start`. Es código muerto, no un camino de servido vivo, aunque
-  `README_SEO.md` lo documenta como activo. Decidir: cablearlo (declarar las
-  deps + script `start`) o borrarlo. Mientras no se decida, las vistas previas
-  en WhatsApp las sirven solo las etiquetas OG estáticas de `index.html`.
+- **`server-og.js` y `server.config.js`: borrados.** El plan daba por
+  hecho que el prerenderer de OG estaba vivo y lo puso como criterio de
+  aceptación de las fases 3 y 6. **No lo estaba.** Medido contra
+  producción, no deducido: `curl -A facebookexternalhit` a una ruta de
+  paquete devuelve el `index.html` estático con los OG **genéricos de la
+  home** (`og:url` = `https://www.viadca.app/`). Delante hay
+  **Cloudflare** sirviendo estáticos; no hay proceso de Node. Y el
+  archivo tampoco podía arrancar: `express` y `node-fetch` sin declarar y
+  sin script `start`. `server.config.js` era su configuración, sin un
+  solo importador.
+  **Por qué borrar y no cablear**: declarar las dos deps y un `start`
+  habría cambiado un archivo muerto por una promesa falsa, porque el
+  despliegue no tiene dónde correrlo. En este despliegue las dos vías
+  reales son un **Worker / Pages Function de Cloudflare** o
+  **pre-renderizar los paquetes en el build**, y las dos son otro
+  proyecto. `README_SEO.md` ya no lo documenta como activo: la limitación
+  está escrita ahí con las dos vías.
+  De paso, tres cosas del código por si alguien lo rescata del historial:
+  el `og:url` apuntaba al host `www`, del que producción redirige; pedía
+  la lista entera de `/paquetes/publicos` en cada petición de bot; e
+  interpolaba el título dentro de `content="…"` **sin escapar**, así que
+  un título con comillas se salía del atributo.
+  **Consecuencia viva, que no cambia con este borrado**: un enlace de
+  paquete compartido en WhatsApp enseña hoy la tarjeta genérica de la
+  home.
+- **El sitio publica canónicas en `www` y producción redirige a apex.**
+  `SITE_URL` (`src/app/seo.ts`) y `SITE_ORIGIN` (`seoUtils.ts`) son
+  `https://www.viadca.app`, pero `https://www.viadca.app/` devuelve
+  **301** a `https://viadca.app/`. Es decir, cada canónica, cada `og:url`
+  y **todo el sitemap** apuntan a una URL que redirige. Hay que hacer que
+  coincidan, y **cuál de los dos manda es una decisión de negocio**: o se
+  cambian las dos constantes al apex, o se invierte la redirección en
+  Cloudflare. No se tocó por eso.
+- **Los assets con hash se sirven con `max-age=0`.** Producción devuelve
+  `cache-control: public, max-age=0, s-maxage=300` también para
+  `/assets/index-<hash>.js`, que es inmutable por construcción: el
+  visitante que vuelve revalida cada archivo en vez de tenerlo un año en
+  caché. Es ajuste del host/Cloudflare, no del repo. Producción tampoco
+  manda `X-Frame-Options` ni `Strict-Transport-Security`; sí
+  `X-Content-Type-Options: nosniff`.
 - **Contraste sobre superficies sólidas: cerrado, y era más grande que
   los 42 sitios que el primer grep contó.** El grep buscaba `text-white`
   y un `bg-*-bg` en la **misma línea**, que es el mismo error de método

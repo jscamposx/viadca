@@ -1,6 +1,6 @@
 # 🌎 Documentación de SEO - Viadca Viajes
 
-Este documento detalla la estrategia de optimización para motores de búsqueda (SEO) implementada en el frontend de Viadca. La aplicación utiliza un enfoque híbrido que combina **Client-Side Rendering (CSR)** para usuarios y **Server-Side Middleware** para bots de redes sociales.
+Este documento detalla la estrategia de SEO del frontend de Viadca. **Todo el SEO se resuelve en el cliente**: no hay ningún middleware de servidor delante. Lo que sigue describe lo que hay desplegado, no lo que se planeó.
 
 ## 🏗️ Arquitectura de SEO
 
@@ -17,13 +17,37 @@ Para usuarios normales y crawlers modernos (Googlebot, Bingbot), el SEO se manej
   - JSON-LD (Datos estructurados).
   - Open Graph y Twitter Cards (para actualizaciones en caliente).
 
-### 2. Previsualización en Redes Sociales (SSR para Bots)
+### 2. Previsualización en Redes Sociales — limitación conocida
 
-Dado que muchos scrapers de redes sociales (Facebook, WhatsApp, Twitter, LinkedIn) no ejecutan JavaScript, se implementó un middleware específico.
+Los scrapers de Facebook, WhatsApp, Twitter y LinkedIn **no ejecutan
+JavaScript**, así que las etiquetas que escribe `useSEO` les son
+invisibles. **Hoy un enlace a un paquete compartido en WhatsApp enseña la
+tarjeta genérica de la home**, no la del paquete.
 
-- **Archivo:** `server-og.js`
-- **Funcionamiento:** Intercepta peticiones basadas en el `User-Agent`. Si detecta un bot social, genera y sirve un HTML estático ligero con los meta tags Open Graph pre-renderizados.
-- **Beneficio:** Asegura que los enlaces compartidos en WhatsApp o Facebook muestren siempre la imagen, título y descripción correctos del paquete.
+Hubo un `server-og.js` (middleware de Express que detectaba el
+`User-Agent` y pre-renderizaba los Open Graph del paquete) y este
+documento lo describía como activo. **No lo estaba, y no podía estarlo**:
+importaba `express` y `node-fetch` sin declararlos como dependencia y no
+había script `start`. Comprobado además contra producción —
+`curl -A facebookexternalhit https://www.viadca.app/paquetes/<codigo>` —
+que lo que se sirve es el `index.html` estático con los OG genéricos.
+El archivo se borró en vez de cablearlo, porque delante hay **Cloudflare
+sirviendo estáticos** y no hay dónde correr un proceso de Node.
+
+Si se quiere recuperar la vista previa por paquete, las dos vías que
+encajan con este despliegue son:
+
+1. **Un Worker / Pages Function de Cloudflare** que haga lo mismo en el
+   borde. Es el equivalente directo y no necesita servidor propio.
+2. **Pre-renderizar los paquetes en el build**, emitiendo un HTML por
+   paquete con sus OG.
+
+Las dos son un proyecto aparte, no un arreglo. Lo que **no** hay que
+hacer es resucitar el Express: su `og:url` apuntaba al host `www`, del
+que producción redirige; pedía la lista entera de paquetes públicos en
+cada petición de bot; e interpolaba el título del paquete dentro de un
+atributo `content="…"` sin escapar, así que un título con comillas se
+salía del atributo.
 
 ## 📍 SEO Local (Durango)
 

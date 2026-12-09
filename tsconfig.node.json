@@ -10,5 +10,5 @@
     "checkJs": false,
     "strict": true
   },
-  "include": ["vite.config.js", "scripts", "server-og.js", "server.config.js"]
+  "include": ["vite.config.js", "scripts"]
 }
