@@ -323,17 +323,44 @@ Deuda conocida, con dueño asignado por fase:
   el esquema `https://` (sintaxis inválida en nginx), los certificados están
   comentados y el `root` apunta a un nombre de proyecto viejo.
 - **Teléfono: el real es `+52 618 453 7278`**, confirmado contra la API en
-  vivo (`GET https://api.viadca.app/contacto` devuelve
-  `telefono: "+5216184537278"`). Falta ponerlo en el JSON-LD de
-  `LocalBusiness` de `index.html`, de donde se quitó el placeholder.
-  Ojo: el candidato que se había inferido del fallback (`618 109 8565`) era
-  **incorrecto**.
-- **Los fallbacks de `useContactInfo.js` están obsoletos y son otro número.**
-  Codifican `telefono: "999 242 3321"` (lada 999, Mérida) y
-  `whatsapp: "5216181098565"`, ninguno de los dos coincide con la API. Si la
-  API se cae en producción, el sitio enseña un teléfono que no es del
-  negocio. En desarrollo pasa siempre, porque sin `VITE_API_URL` la base
-  resuelve a `http://localhost:3000` y no hay backend local.
+  vivo (`GET https://api.viadca.app/contacto` devolvió
+  `telefono: "+5216184537278"`). Ya está en los dos sitios que lo
+  necesitaban: el valor por defecto de `ContactoSchema` y el `telephone`
+  del `TravelAgency` de `index.html`, donde faltaba desde que se quitó el
+  placeholder.
+- **Los valores por defecto de contacto se publican de verdad, y eso
+  cambia la regla.** Cuando `GET /contacto` falla, `CONTACTO_POR_DEFECTO`
+  es lo que el visitante lee. No es decoración. El `telefono` llevaba
+  `999 242 3321` —lada de **Mérida**, con el negocio en Durango (618)—,
+  así que mandaba a llamar a un desconocido; y en desarrollo pasaba
+  siempre, porque sin `VITE_API_URL` la base resuelve a
+  `http://localhost:3000`.
+  La regla ahora está escrita en `schemas/contacto.ts`: **un valor por
+  defecto que no se puede verificar va vacío, no inventado.** Degrada
+  bien porque los consumidores ya lo saben hacer —`openWhatsApp` no hace
+  nada sin número, `getPhoneHref` devuelve `undefined`, `onPhoneClick`
+  avisa, y el pie y `ContactSocials` filtran la red vacía—. Por eso
+  `youtube` quedó vacío: `youtube.com/@viadca` da **404**, y un enlace
+  muerto se publica igual que uno bueno. Hay una prueba que lo fija.
+  **Corrección a lo que decía esta nota:** que `618 109 8565` no sea el
+  `telefono` no lo hace un número falso. Es el que `FaqPage` publica como
+  la línea de cotizaciones, así que hay evidencia de que es de la
+  agencia, y `telefono` y `whatsapp` son dos campos distintos. Se queda,
+  con la duda anotada al lado, hasta poder confirmarlo contra la API.
+- **Dos desacuerdos de datos que siguen sin resolver**, los dos entre el
+  valor por defecto y lo que publica el SEO, y ninguno decidible desde
+  aquí: el correo (`viadca@zafirotours.mx` en `contacto.ts`,
+  `contacto@viadca.app` en el JSON-LD de `index.html`) y los handles de
+  redes (`facebook.com/viajes.viadca` + `instagram.com/viajesviadca` en
+  `contacto.ts`, `facebook.com/viadcaviajes` +
+  `instagram.com/viadca.viajes` en `seoUtils.ts`). **Comprobar un handle
+  con el código HTTP no sirve**: Facebook e Instagram devuelven 200 para
+  cualquiera. El de YouTube sí se pudo cerrar porque devuelve 404 de
+  verdad.
+- **`GET https://api.viadca.app/contacto` devuelve 500 ahora mismo**
+  (tres intentos, 2026-12-09), aunque la raíz de la API responde 200. Es
+  decir, el valor por defecto **es** lo que producción está enseñando
+  hoy, no una rama teórica. Eso es lo que hacía urgente lo de arriba.
 - **Aprobación de scripts de build de pnpm**: declarada en los dos sitios a
   propósito. `pnpm` 12 (el local) lee `allowBuilds` de `pnpm-workspace.yaml`;
   `pnpm` 10 (lo que usaría un CI) lee `pnpm.onlyBuiltDependencies` de
@@ -564,9 +591,11 @@ cubren con una sola llamada en `AdminLayout`.
 El sitemap deriva de `SITEMAP_ROUTES` en `routes.js` y lo genera
 `pnpm build`. No puede desincronizarse del router.
 
-Sigue pendiente: el teléfono real (`+52 618 453 7278`) en el JSON-LD de
-`LocalBusiness` de `index.html`, y los fallbacks obsoletos de
-`useContactInfo`.
+El teléfono real (`+52 618 453 7278`) ya está en el `telephone` del
+`TravelAgency` de `index.html` y en el valor por defecto de
+`ContactoSchema`. Al tocar ese `@graph`, comprobar que **sigue
+parseando**: un JSON-LD roto es peor que uno incompleto, porque Google
+descarta el bloque entero.
 
 ### Deuda de accesibilidad que queda (13 avisos)
 

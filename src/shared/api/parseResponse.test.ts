@@ -48,7 +48,15 @@ describe("parseResponse y esquemas Zod", () => {
     const parcial = { email: "ventas@viadca.app", telefono: "" };
     const resultado = parseResponse("contacto", ContactoSchema, parcial);
     expect(resultado.email).toBe("ventas@viadca.app");
-    expect(resultado.telefono).toBe("999 242 3321");
+    expect(resultado.telefono).toBe("+52 618 453 7278");
+  });
+
+  it("deja vacio lo que no se puede verificar, en vez de inventarlo", () => {
+    // Un enlace muerto en el valor por defecto se publica igual que uno
+    // bueno. `youtube.com/@viadca` da 404, asi que va vacio y el pie y
+    // `ContactSocials` lo esconden.
+    const resultado = parseResponse("contacto", ContactoSchema, {});
+    expect(resultado.youtube).toBe("");
   });
 
   it("acepta usuarios y estado de cola reales", () => {
