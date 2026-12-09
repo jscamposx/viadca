@@ -214,7 +214,7 @@ corren en Node, no en el navegador.
 
 **Todos los formularios están en React Hook Form + Zod**, el de paquete
 incluido. Los esquemas viven en `features/<dominio>/schemas.ts` (auth,
-admin, profile), con 188 pruebas en 19 suites.
+admin, profile), con 206 pruebas en 21 suites.
 
 **`AdminPackagesPage` ya está descompuesta**: 2.062 líneas → 250 de
 ensamblaje, repartidas en cuatro hooks (`usePackageFilters`,
@@ -329,6 +329,14 @@ de `patchHelper`:
    no se alcanza nunca, porque `` `name:…` `` es siempre una cadena no
    vacía. Lo señaló el compilador al tipar el `new Map()`. La clave
    estaba además escrita igual en dos bucles.
+4. **Un `useEffect` muerto en `RegisterPage`**, encontrado al buscar
+   quién escribía la bandera que leía. Muerto por tres lados: **nadie
+   escribe `fromRegisterBack`** en todo el repo; su propio comentario
+   nombraba otra clave (`fromRegister`); y los enlaces legales que lo
+   motivaban abren con `target="_blank"` (la excepción razonada de la
+   regla 5.1), así que nunca se _vuelve_ a `/registro`. Decía además "ir
+   arriba y enfocar el título" y solo hacía scroll. Borrado, con su
+   `useLocation`.
 
 ### `patchHelper` sin `any`: 98 avisos, y dos defectos debajo
 
@@ -614,7 +622,7 @@ código inalcanzable (la integración retirada de Google Places en
 
 Alcance deliberadamente estrecho: las superficies puras donde un fallo es
 silencioso, más las suites de costura donde no hay otra forma de
-verificar. Hoy, 188 pruebas en 19 suites:
+verificar. Hoy, **206 pruebas en 21 suites**:
 
 - Conflictos de `cn()` con tokens propios (`src/shared/utils/cn.test.js`).
 - Invariante `SITEMAP_ROUTES ⊆ ROUTES` (`src/app/routes.test.js`).
@@ -625,6 +633,19 @@ verificar. Hoy, 188 pruebas en 19 suites:
 - `AuthProvider` sobre `useProfileQuery` + `useAuthSessionStore` (Zustand) bajo
   `StrictMode`: visita anónima sin golpear `/usuarios/profile`, deduplicación,
   login/logout y limpieza ante `401` (`src/app/AuthContext.test.jsx`).
+- **Los cuatro esquemas de APIs ajenas** (`schemas/terceros.test.ts`).
+  Existen porque `parseResponse` es permisivo a propósito: si un esquema
+  está mal, devuelve el dato crudo y **no se ve**. Y ninguno de los
+  cuatro caminos se puede recorrer aquí —tres piden clave de API y el del
+  clima vive en la ficha de un paquete, que necesita el backend—. Fijan
+  sobre todo los `.catch()`: que un `main` ausente de OpenWeather deje el
+  clima en ceros en vez de reventar la ficha, y que `lat`/`lon` de
+  Nominatim llegan como **texto**, que es la trampa de esa API.
+- **Los dos lectores numéricos del formulario**
+  (`packageFormTypes.test.ts`), que fijan el mapeo exacto del `|| 0`:
+  vacío y `null` dan 0, un texto no numérico da `NaN`. Es lo que decide
+  si un precio sale calculado o sale vacío, y un cambio ahí no se ve en
+  pantalla: se ve en el total que el administrador guarda.
 
 - Los esquemas Zod de los nueve formularios, un caso por rama de fallo.
 - El formulario de paquete, en los dos sentidos: `packageFormMapper`

@@ -1,5 +1,5 @@
-import { useState, useEffect } from "react";
-import { Link, useNavigate, useLocation } from "react-router-dom";
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "@/app/AuthContext";
 import PageTransition from "@/shared/components/ui/PageTransition";
 import {
@@ -26,12 +26,10 @@ import {
 } from "@/features/auth/schemas";
 import type { RegisterInput } from "@/features/auth/schemas";
 import { estadoDeError, mensajeDeError } from "@/shared/api/parseResponse";
-import { banderaDeEstado } from "@/shared/utils/estadoDeRuta";
 
 const RegisterPage = () => {
   usePageSeo(ROUTES.register);
   const navigate = useNavigate();
-  const location = useLocation();
   const { register: registrarCuenta, login } = useAuth();
 
   const {
@@ -58,13 +56,6 @@ const RegisterPage = () => {
   // Derivada en el render, no guardada en estado (regla 2.5).
   const contrasenaEscrita = watch("contrasena");
   const passwordStrength = fuerzaDeContrasena(contrasenaEscrita);
-
-  // Si se llega desde una página legal con state { fromRegister: true }, ir arriba y enfocar el título
-  useEffect(() => {
-    if (banderaDeEstado(location.state, "fromRegisterBack")) {
-      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
-    }
-  }, [location.state]);
 
   const enviar = async (valores: RegisterInput) => {
     setMessage("");
