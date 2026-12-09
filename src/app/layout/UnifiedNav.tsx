@@ -18,6 +18,7 @@ import { headerVariants } from "./navVariants";
 import NavLinks from "./NavLinks";
 import NavUserMenu from "./NavUserMenu";
 import NavMobilePanel from "./NavMobilePanel";
+import type { SectionLink } from "./navTypes";
 
 /**
  * Navegación pública. Solo ensambla: la lógica está en useUnifiedNav y cada
@@ -27,19 +28,26 @@ import NavMobilePanel from "./NavMobilePanel";
  * hace scroll. Ese es el único caso que no usa tokens: encima de una foto el
  * texto tiene que ser claro y llevar un velo detrás para que se lea.
  */
+export type UnifiedNavProps = {
+  transparentOnTop?: boolean;
+  showScrollProgress?: boolean;
+  sectionLinks?: SectionLink[];
+  hideNavLinks?: boolean;
+};
+
 const UnifiedNav = ({
   transparentOnTop = false,
   showScrollProgress = false,
   sectionLinks = [],
   hideNavLinks = false,
-}) => {
+}: UnifiedNavProps) => {
   const { user, isAuthenticated, isAdmin, logout } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const location = useLocation();
-  const headerRef = useRef(null);
-  const userBtnRef = useRef(null);
-  const dropdownRef = useRef(null);
+  const headerRef = useRef<HTMLElement>(null);
+  const userBtnRef = useRef<HTMLButtonElement>(null);
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
   const hasSectionNav = sectionLinks.length > 0;
   const { isScrolled, scrollProgress } = useNavScroll();

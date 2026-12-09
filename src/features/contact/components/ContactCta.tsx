@@ -1,6 +1,7 @@
 import { FiPhone } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
 import { Button } from "@/shared/components/ui";
+import type { CanalDeContacto } from "../contactTypes";
 
 const VENTAJAS = [
   "Asesoría personalizada",
@@ -8,7 +9,7 @@ const VENTAJAS = [
   "Experiencia en viajes",
 ];
 
-const ContactCta = ({ canales }) => {
+const ContactCta = ({ canales }: { canales: CanalDeContacto[] }) => {
   const whatsapp = canales.find((c) => c.id === "whatsapp");
   const telefono = canales.find((c) => c.id === "phone");
 

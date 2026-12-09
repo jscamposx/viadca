@@ -105,7 +105,6 @@ const Home = () => {
   return (
     <>
       <UnifiedNav
-        contactInfo={contactInfo}
         transparentOnTop={false}
         hideNavLinks
       />

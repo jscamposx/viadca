@@ -34,6 +34,8 @@ export const PaqueteSchema = z.looseObject({
   descuento: numeroOCadena,
   anticipo: numeroOCadena,
   duracion_dias: numeroOCadena,
+  duracion_noches: numeroOCadena,
+  destino: z.string().nullable().optional(),
   personas: numeroOCadena,
   primera_imagen: z.string().nullable().optional(),
   destinos: z.array(DestinoSchema).nullable().optional(),

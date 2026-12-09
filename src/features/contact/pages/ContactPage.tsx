@@ -26,11 +26,7 @@ const ContactPage = () => {
 
   return (
     <>
-      <UnifiedNav
-        contactInfo={contactInfo}
-        transparentOnTop={false}
-        hideNavLinks
-      />
+      <UnifiedNav transparentOnTop={false} hideNavLinks />
       <PageTransition>
         <div className="min-h-screen bg-window">
           <main id="main-content">

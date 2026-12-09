@@ -1,10 +1,7 @@
 import React, { useId, useEffect, useState } from "react";
 import {
   FiUser,
-  FiMail,
   FiEdit3,
-  FiSave,
-  FiX,
   FiCheckCircle,
   FiClock,
   FiLock,
@@ -24,6 +21,28 @@ import { cn } from "@/shared/utils/cn";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ProfileFormSchema } from "@/features/profile/schemas";
+import type { ProfileFormInput } from "@/features/profile/schemas";
+import { mensajeDeError } from "@/shared/api/parseResponse";
+import type { Usuario } from "@/shared/api/schemas/usuario";
+
+/** Lo que se le enseña al administrador tras guardar. */
+type MensajeDeEstado = { type: "success" | "error" | "info"; text: string };
+
+/**
+ * Lee del usuario una clave que el esquema no declara.
+ *
+ * `UsuarioSchema` es un `looseObject`: deja pasar lo que el backend mande de
+ * más, pero sin tipo. El perfil llega con tres nombres posibles para lo
+ * mismo y solo `nombre_completo` y `correo` están declarados.
+ */
+const textoDe = (usuario: Usuario | null, ...claves: string[]) => {
+  const bolsa = usuario as Record<string, unknown> | null;
+  for (const clave of claves) {
+    const valor = bolsa?.[clave];
+    if (typeof valor === "string" && valor) return valor;
+  }
+  return "";
+};
 
 const UserProfilePage = () => {
   usePageSeo(ROUTES.profile);
@@ -33,9 +52,13 @@ const UserProfilePage = () => {
   const location = useLocation();
 
   // El perfil llega del backend con tres nombres posibles para lo mismo.
-  const nombreGuardado =
-    user?.nombre || user?.nombre_completo || user?.nombreCompleto || "";
-  const correoGuardado = user?.correo || user?.email || "";
+  const nombreGuardado = textoDe(
+    user,
+    "nombre",
+    "nombre_completo",
+    "nombreCompleto",
+  );
+  const correoGuardado = textoDe(user, "correo", "email");
 
   const {
     register: campo,
@@ -49,7 +72,7 @@ const UserProfilePage = () => {
 
   const [isEditing, setIsEditing] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [message, setMessage] = useState(null);
+  const [message, setMessage] = useState<MensajeDeEstado | null>(null);
   const [pwdLoading, setPwdLoading] = useState(false);
 
   // Los valores llegan despues del primer render, cuando responde la API.
@@ -80,7 +103,7 @@ const UserProfilePage = () => {
     navigate(ROUTES.home, { replace: true });
   };
 
-  const enviar = async ({ nombre, correo }) => {
+  const enviar = async ({ nombre, correo }: ProfileFormInput) => {
     if (isInitialLoading) return;
     setMessage(null);
     try {
@@ -91,7 +114,7 @@ const UserProfilePage = () => {
       }
 
       // Solo se manda lo que cambio: el PATCH es parcial.
-      const updateData = {};
+      const updateData: Record<string, string> = {};
       if (nombre !== nombreGuardado) updateData.nombre = nombre;
       if (correo !== correoGuardado) updateData.email = correo;
 
@@ -103,7 +126,9 @@ const UserProfilePage = () => {
     } catch (error) {
       setMessage({
         type: "error",
-        text: error.response?.data?.message || "Error al actualizar el perfil",
+        text:
+          mensajeDeError(error, "Error al actualizar el perfil") ??
+          "Error al actualizar el perfil",
       });
     }
   };
@@ -113,7 +138,7 @@ const UserProfilePage = () => {
     setPwdLoading(true);
     setMessage(null);
     try {
-      await authService.forgotPassword(user.correo || user.email);
+      await authService.forgotPassword(textoDe(user, "correo", "email"));
       setMessage({
         type: "success",
         text: "Correo de restablecimiento enviado. Revisa tu bandeja.",
@@ -121,7 +146,9 @@ const UserProfilePage = () => {
     } catch (err) {
       setMessage({
         type: "error",
-        text: err.response?.data?.message || "Error al enviar el correo.",
+        text:
+          mensajeDeError(err, "Error al enviar el correo.") ??
+          "Error al enviar el correo.",
       });
     } finally {
       setPwdLoading(false);
@@ -150,14 +177,14 @@ const UserProfilePage = () => {
     setMessage(null);
   };
 
-  const getInitials = (name) => {
+  const getInitials = (name?: string) => {
     if (!name) return "U";
-    const parts = name.trim().split(/\s+/);
-    if (parts.length === 1) return parts[0].charAt(0).toUpperCase();
-    return (parts[0].charAt(0) + parts[1].charAt(0)).toUpperCase();
+    const [primera = "", segunda = ""] = name.trim().split(/\s+/);
+    if (!segunda) return primera.charAt(0).toUpperCase() || "U";
+    return (primera.charAt(0) + segunda.charAt(0)).toUpperCase();
   };
 
-  const formatDate = (dateString) => {
+  const formatDate = (dateString?: string) => {
     if (!dateString) return "Reciente";
     try {
       return new Date(dateString).toLocaleDateString("es-ES", {
@@ -210,12 +237,12 @@ const UserProfilePage = () => {
                 {/* Avatar */}
                 <div className="mb-4 flex h-24 w-24 items-center justify-center rounded-full bg-accent-bg text-3xl font-bold text-white ring-4 ring-white">
                   {getInitials(
-                    user?.nombre || user?.nombre_completo || user?.usuario,
+                    textoDe(user, "nombre", "nombre_completo", "usuario"),
                   )}
                 </div>
 
                 <h2 className="text-xl font-bold text-fg">
-                  {user?.nombre || user?.nombre_completo || "Usuario"}
+                  {textoDe(user, "nombre", "nombre_completo") || "Usuario"}
                 </h2>
                 <p className="mt-1 text-sm font-medium text-muted">
                   @{user?.usuario}
@@ -248,7 +275,7 @@ const UserProfilePage = () => {
                       <span>Miembro desde</span>
                     </div>
                     <span className="font-bold text-fg capitalize">
-                      {formatDate(user?.creadoEn || user?.createdAt)}
+                      {formatDate(textoDe(user, "creadoEn", "createdAt"))}
                     </span>
                   </div>
                 </div>

@@ -38,7 +38,6 @@ const PrivacyPage = () => {
   return (
     <>
       <UnifiedNav
-        contactInfo={contactInfo}
         transparentOnTop={false}
         hideNavLinks={true}
       />

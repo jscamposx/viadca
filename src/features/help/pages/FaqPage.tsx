@@ -11,7 +11,14 @@ import UnifiedNav from "@/app/layout/UnifiedNav";
 import { useContactActions } from "@/shared/hooks/useContactActions";
 
 // Estructuramos las FAQs en categorías con preguntas y respuestas.
-const faqCategories = [
+type CategoriaDeFaq = {
+  id: string;
+  title: string;
+  description: string;
+  faqs: { q: string; a: string }[];
+};
+
+const faqCategories: CategoriaDeFaq[] = [
   {
     id: "conoce-viadca",
     title: "Conoce Viadca Viajes",
@@ -161,7 +168,6 @@ export default function FaqPage() {
   });
 
   const { contactInfo, loading: contactLoading } = useContactInfo();
-  const currentYear = new Date().getFullYear();
   const { openWhatsApp, getPhoneHref, onPhoneClick, ToastPortal } =
     useContactActions();
   const whatsappMsg =
@@ -172,7 +178,7 @@ export default function FaqPage() {
     [],
   );
 
-  const handleFaqClick = (question) => {
+  const handleFaqClick = (question: string) => {
     if (window && window.dispatchEvent) {
       const ev = new CustomEvent("faq:open", { detail: { question } });
       window.dispatchEvent(ev);
@@ -352,18 +358,20 @@ export default function FaqPage() {
           </div>
         </section>
       </main>
-      <Footer
-        contactInfo={contactInfo}
-        contactLoading={contactLoading}
-        currentYear={currentYear}
-      />
+      <Footer contactInfo={contactInfo} contactLoading={contactLoading} />
       <ToastPortal />
     </>
   );
 }
 
 // Subcomponente para manejar la animación por sección y escalonado de preguntas
-function FaqCategorySection({ cat, onFaqClick }) {
+function FaqCategorySection({
+  cat,
+  onFaqClick,
+}: {
+  cat: CategoriaDeFaq;
+  onFaqClick: (pregunta: string) => void;
+}) {
   const [sectionRef, visible] = useSectionReveal({
     threshold: 0.05,
     rootMargin: "0px 0px -10% 0px",
@@ -399,7 +407,9 @@ function FaqCategorySection({ cat, onFaqClick }) {
           >
             <details
               className="group overflow-hidden rounded-card border border-border-subtle bg-card transition-all duration-300 hover:border-accent/25"
-              onToggle={(e) => e.target.open && onFaqClick(f.q)}
+              onToggle={(e) =>
+                (e.target as HTMLDetailsElement).open && onFaqClick(f.q)
+              }
             >
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 select-none focus-visible:outline-none sm:px-6">
                 <h3 className="text-base font-semibold text-fg transition-colors group-hover:text-accent sm:text-lg">

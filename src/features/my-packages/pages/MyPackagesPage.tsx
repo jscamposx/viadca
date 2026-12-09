@@ -17,7 +17,8 @@ import {
   FiAlertCircle,
   FiRefreshCw,
 } from "react-icons/fi";
-import { ROUTES } from "@/app/routes";
+import { ROUTES, toPackage } from "@/app/routes";
+import type { Paquete } from "@/shared/api/schemas/paquete";
 import { usePageSeo } from "@/app/usePageSeo";
 
 const MyPackagesPage = () => {
@@ -42,7 +43,7 @@ const MyPackagesPage = () => {
     return (
       <PageTransition>
         <div className="flex min-h-screen flex-col bg-window">
-          <UnifiedNav contactInfo={contactInfo} />
+          <UnifiedNav />
           <main className="flex flex-grow items-center justify-center px-4 pt-24 pb-12 md:pt-28">
             <div className="w-full max-w-lg">
               {/* Card principal */}
@@ -197,7 +198,7 @@ const MyPackagesPage = () => {
   return (
     <PageTransition>
       <div className="flex min-h-screen flex-col bg-window">
-        <UnifiedNav contactInfo={contactInfo} />
+        <UnifiedNav />
 
         <main className="container mx-auto max-w-7xl flex-grow px-4 pt-24 pb-12 sm:px-6 md:pt-28 md:pb-16 lg:px-8">
           {/* Header Mejorado */}
@@ -423,13 +424,19 @@ const MyPackagesPage = () => {
 };
 
 // Package Card Component - Rediseñado
-const PackageCard = ({ paquete, isAdmin }) => {
+const PackageCard = ({
+  paquete,
+  isAdmin,
+}: {
+  paquete: Paquete;
+  isAdmin?: boolean;
+}) => {
   const img =
     paquete?.primera_imagen ||
     "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80&auto=format&fit=crop";
   const moneda = sanitizeMoneda(paquete?.moneda);
   const precio = formatPrecio(paquete?.precio_total, moneda);
-  const url = `/paquetes/${paquete?.codigoUrl}`;
+  const url = toPackage(paquete?.codigoUrl ?? "");
 
   const isPrivate = paquete.esPublico === false;
   const showExclusiveBadge = isPrivate && !isAdmin;
@@ -491,7 +498,7 @@ const PackageCard = ({ paquete, isAdmin }) => {
               Privado
             </div>
           )}
-          {paquete.descuento > 0 && (
+          {Number(paquete.descuento ?? 0) > 0 && (
             <div className="rounded-full bg-destructive-bg px-3 py-1.5 text-xs font-bold text-white">
               {paquete.descuento}% OFF
             </div>

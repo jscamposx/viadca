@@ -2,22 +2,25 @@ import { FiMail, FiPhone } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
 import { useContactInfo } from "@/shared/hooks/useContactInfo";
 import { useContactActions } from "@/shared/hooks/useContactActions";
+import type { CanalDeContacto, FilaDeHorario } from "../contactTypes";
 
 const DURANGO = { lat: 24.0277, lng: -104.6532 };
 const COORD_RE = /(-?\d+\.\d+),\s*(-?\d+\.\d+)/;
 
-const HORARIO_POR_DEFECTO = [
+const HORARIO_POR_DEFECTO: FilaDeHorario[] = [
   { dia: "Lunes - Viernes", horario: "9:00 AM - 6:00 PM" },
   { dia: "Sábado", horario: "10:00 AM - 2:00 PM" },
   { dia: "Domingo", horario: "Cerrado" },
 ];
 
-const leerCoordenadas = (direccion) => {
+const leerCoordenadas = (direccion?: string) => {
   const m = direccion?.match(COORD_RE);
-  return m ? { lat: parseFloat(m[1]), lng: parseFloat(m[2]) } : DURANGO;
+  return m?.[1] && m[2]
+    ? { lat: parseFloat(m[1]), lng: parseFloat(m[2]) }
+    : DURANGO;
 };
 
-const leerHorarios = (horario) => {
+const leerHorarios = (horario?: unknown): FilaDeHorario[] => {
   if (!horario) return HORARIO_POR_DEFECTO;
   if (typeof horario !== "string")
     return [{ dia: "Horario", horario: String(horario) }];
@@ -26,7 +29,7 @@ const leerHorarios = (horario) => {
     .filter((l) => l.trim())
     .map((linea) => {
       const m = linea.match(/^([^:]+):\s*(.+)$/);
-      return m
+      return m?.[1] && m[2]
         ? { dia: m[1].trim(), horario: m[2].trim() }
         : { dia: linea.trim(), horario: "" };
     });
@@ -43,7 +46,7 @@ export function useContactChannels() {
   const coords = leerCoordenadas(contactInfo?.direccion);
   const d = 0.008;
 
-  const canales = [
+  const canales: CanalDeContacto[] = [
     {
       id: "whatsapp",
       icon: FaWhatsapp,

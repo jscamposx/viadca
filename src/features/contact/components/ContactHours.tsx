@@ -1,9 +1,11 @@
 import { FiCalendar, FiClock } from "react-icons/fi";
 import { BoxedList, BoxedListRow } from "@/shared/components/ui";
+import type { FilaDeHorario } from "../contactTypes";
 
-const estaCerrado = (horario) => horario.toLowerCase().includes("cerrado");
+const estaCerrado = (horario: string) =>
+  horario.toLowerCase().includes("cerrado");
 
-const ContactHours = ({ horarios }) => (
+const ContactHours = ({ horarios }: { horarios: FilaDeHorario[] }) => (
   <section aria-labelledby="horario-titulo">
     <div className="mb-3 flex items-center gap-2">
       <FiClock className="h-4 w-4 text-muted" aria-hidden="true" />

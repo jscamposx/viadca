@@ -1,6 +1,7 @@
 import { FiArrowRight } from "react-icons/fi";
 import { cn } from "@/shared/utils/cn";
 import { Card } from "@/shared/components/ui";
+import type { CanalDeContacto } from "../contactTypes";
 
 /**
  * Tarjetas de canal. Antes cada una traía su propio degradado, su fondo y su
@@ -9,7 +10,7 @@ import { Card } from "@/shared/components/ui";
  * Y son <button> de verdad: antes el contenedor era un <div onClick>, así que
  * no se alcanzaba con el teclado (regla 4.3).
  */
-const ContactChannelCards = ({ canales }) => (
+const ContactChannelCards = ({ canales }: { canales: CanalDeContacto[] }) => (
   <ul className="mb-12 grid gap-4 md:grid-cols-3">
     {canales.map((canal) => (
       <li key={canal.id}>

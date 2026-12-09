@@ -35,7 +35,6 @@ const CookiesPage = () => {
   return (
     <>
       <UnifiedNav
-        contactInfo={contactInfo}
         transparentOnTop={false}
         hideNavLinks={true}
       />

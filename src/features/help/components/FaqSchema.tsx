@@ -1,8 +1,8 @@
-import React from "react";
+/** Una pregunta con su respuesta, tal como la quiere schema.org. */
+export type ItemDeFaq = { question: string; answer: string };
 
 // Componente que inyecta el JSON-LD FAQPage para SEO.
-// Recibe un array de objetos { question: string, answer: string }
-export default function FaqSchema({ items = [] }) {
+export default function FaqSchema({ items = [] }: { items?: ItemDeFaq[] }) {
   if (!items.length) return null;
   const data = {
     "@context": "https://schema.org",

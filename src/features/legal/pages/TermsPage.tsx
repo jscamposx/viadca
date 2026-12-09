@@ -36,7 +36,6 @@ const TermsPage = () => {
   return (
     <>
       <UnifiedNav
-        contactInfo={contactInfo}
         transparentOnTop={false}
         hideNavLinks={true}
       />
