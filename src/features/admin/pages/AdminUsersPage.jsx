@@ -981,8 +981,6 @@ const AdminUsersPage = () => {
                       setShowActionMenu={setShowActionMenu}
                       handleRoleChange={handleRoleChange}
                       setConfirmDialog={setConfirmDialog}
-                      getRoleColor={getRoleColor}
-                      getRoleIcon={getRoleIcon}
                       loading={loading}
                     />
                   ))}

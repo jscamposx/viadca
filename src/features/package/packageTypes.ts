@@ -96,4 +96,8 @@ export type PaqueteDetallado = Paquete &
     fecha_inicio?: string | null;
     fecha_fin?: string | null;
     precio_original?: number | string | null;
+    tipoAcceso?: string | null;
+    usuariosAutorizados?: { id: string | number }[] | null;
+    usuariosAutorizadosIds?: (string | number)[] | null;
+    mayoristasIds?: (string | number)[] | null;
   };

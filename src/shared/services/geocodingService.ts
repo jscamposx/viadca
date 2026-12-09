@@ -172,11 +172,28 @@ export const searchLocations = async (
   }
 };
 
-export const reverseGeocode = async (
+/**
+ * Geocodificación inversa.
+ *
+ * Con `returnObject` en `true` devuelve el lugar entero; sin él, solo el
+ * nombre. Van como sobrecargas porque, sin ellas, cada llamada recibe la
+ * union de las dos cosas y hay que estrecharla a mano en cada sitio.
+ */
+export async function reverseGeocode(
+  lat: number,
+  lng: number,
+  returnObject: true,
+): Promise<LugarInverso | null>;
+export async function reverseGeocode(
+  lat: number,
+  lng: number,
+  returnObject?: false,
+): Promise<string>;
+export async function reverseGeocode(
   lat: number,
   lng: number,
   returnObject = false,
-) => {
+): Promise<LugarInverso | string | null> {
   if (!lat || !lng) return returnObject ? null : "";
 
   const cacheKey = `reverse:${lat.toFixed(6)},${lng.toFixed(6)}`;
@@ -224,4 +241,4 @@ export const reverseGeocode = async (
     console.error("Nominatim reverse geocode error:", error);
     return returnObject ? null : "";
   }
-};
+}

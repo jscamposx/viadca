@@ -546,7 +546,7 @@ const NuevoPaquete = () => {
                             <textarea
                               id={`${fieldId}-itinerario_texto`}
                               {...form.register("itinerario_texto")}
-                              rows="8"
+                              rows={8}
                               className="w-full resize-none rounded-control border border-border-subtle px-3 py-2 text-sm focus:border-transparent focus:ring-2 focus:ring-destructive/30 sm:rounded-card sm:px-4 sm:py-3 sm:text-base"
                               placeholder="DÍA 1: Salida de CDMX...&#10;DÍA 2: Llegada a Madrid...&#10;&#10;Describe el plan día por día con todos los detalles importantes."
                             />

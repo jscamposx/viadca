@@ -3,7 +3,7 @@ import { sanitizeMoneda } from "./priceUtils";
 import { formatDateForBackend } from "./dateHelpers";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-type AnyRecord = Record<string, any>;
+export type AnyRecord = Record<string, any>;
 
 export interface ImageChangeAnalysis {
   hasChanges: boolean;
@@ -230,7 +230,9 @@ const toOptionalFloat = (value: unknown): number | null => {
   return Number.isNaN(parsed) ? null : parsed;
 };
 
-const normalizePackageData = (data: AnyRecord | null | undefined): AnyRecord => {
+const normalizePackageData = (
+  data: AnyRecord | null | undefined,
+): AnyRecord => {
   if (!data) return {};
 
   let itinerarioTexto: string = data.itinerario_texto || "";

@@ -28,8 +28,12 @@ export {
 } from "./cola";
 export type {
   ColaEstado,
+  ColaEvento,
   ColaHistorial,
+  ColaPendiente,
   ColaStats,
   ColaStorage,
   ColaTarea,
+  ColaTop,
+  ColaTotalDiario,
 } from "./cola";

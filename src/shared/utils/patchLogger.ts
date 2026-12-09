@@ -2,7 +2,7 @@ const LOG_PREFIX = "🔄 [PATCH]";
 
 export interface PatchLogData {
   originalId?: string | number;
-  originalTitle?: string;
+  originalTitle?: string | null;
   count?: number;
   changes?: unknown;
   fieldCount?: number;
