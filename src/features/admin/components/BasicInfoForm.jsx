@@ -1,7 +1,21 @@
-import React, { useId } from "react";
+import { useId } from "react";
+import { useFormContext } from "react-hook-form";
+import FieldError from "./FieldError";
+import { bordeDeCampo } from "@/features/admin/utils/fieldStyles";
+import { cn } from "@/shared/utils/cn";
 
-const BasicInfoForm = ({ formData, onFormChange, errors = {} }) => {
+const CAMPO =
+  "w-full rounded-control border p-2.5 text-sm focus:ring-2 sm:rounded-control sm:p-3 sm:text-base";
+const AREA =
+  "w-full resize-none rounded-control border border-border-subtle p-2.5 text-sm focus:ring-2 focus:ring-accent/30 sm:rounded-control sm:p-3 sm:text-base";
+
+const BasicInfoForm = () => {
   const fieldId = useId();
+  const {
+    register: campo,
+    formState: { errors },
+  } = useFormContext();
+
   return (
     <div className="space-y-4 sm:space-y-6">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6">
@@ -15,22 +29,15 @@ const BasicInfoForm = ({ formData, onFormChange, errors = {} }) => {
           <input
             id={`${fieldId}-titulo`}
             type="text"
-            name="titulo"
-            value={formData.titulo || ""}
-            onChange={onFormChange}
-            className={`w-full rounded-control border p-2.5 text-sm focus:ring-2 sm:rounded-control sm:p-3 sm:text-base ${
-              errors.titulo
-                ? "border-destructive focus:ring-destructive/30"
-                : "border-border-subtle focus:ring-accent/30"
-            }`}
+            {...campo("titulo")}
+            className={cn(CAMPO, bordeDeCampo(errors.titulo))}
+            aria-invalid={Boolean(errors.titulo)}
+            required
             placeholder="Ej. Maravillas de Kioto, Japón"
             maxLength={200}
-            required
           />
           <p className="mt-1 text-xs text-muted">Máximo 200 caracteres</p>
-          {errors.titulo && (
-            <p className="mt-1 text-xs text-destructive">{errors.titulo}</p>
-          )}
+          <FieldError error={errors.titulo} />
         </div>
 
         <div>
@@ -43,21 +50,12 @@ const BasicInfoForm = ({ formData, onFormChange, errors = {} }) => {
           <input
             id={`${fieldId}-fecha_inicio`}
             type="date"
-            name="fecha_inicio"
-            value={formData.fecha_inicio || ""}
-            onChange={onFormChange}
-            className={`w-full rounded-control border p-2.5 text-sm focus:ring-2 sm:rounded-control sm:p-3 sm:text-base ${
-              errors.fecha_inicio
-                ? "border-destructive focus:ring-destructive/30"
-                : "border-border-subtle focus:ring-accent/30"
-            }`}
+            {...campo("fecha_inicio")}
+            className={cn(CAMPO, bordeDeCampo(errors.fecha_inicio))}
+            aria-invalid={Boolean(errors.fecha_inicio)}
             required
           />
-          {errors.fecha_inicio && (
-            <p className="mt-1 text-xs text-destructive">
-              {errors.fecha_inicio}
-            </p>
-          )}
+          <FieldError error={errors.fecha_inicio} />
         </div>
         <div>
           <label
@@ -69,19 +67,12 @@ const BasicInfoForm = ({ formData, onFormChange, errors = {} }) => {
           <input
             id={`${fieldId}-fecha_fin`}
             type="date"
-            name="fecha_fin"
-            value={formData.fecha_fin || ""}
-            onChange={onFormChange}
-            className={`w-full rounded-control border p-2.5 text-sm focus:ring-2 sm:rounded-control sm:p-3 sm:text-base ${
-              errors.fecha_fin
-                ? "border-destructive focus:ring-destructive/30"
-                : "border-border-subtle focus:ring-accent/30"
-            }`}
+            {...campo("fecha_fin")}
+            className={cn(CAMPO, bordeDeCampo(errors.fecha_fin))}
+            aria-invalid={Boolean(errors.fecha_fin)}
             required
           />
-          {errors.fecha_fin && (
-            <p className="mt-1 text-xs text-destructive">{errors.fecha_fin}</p>
-          )}
+          <FieldError error={errors.fecha_fin} />
         </div>
 
         <div className="sm:col-span-2">
@@ -93,13 +84,11 @@ const BasicInfoForm = ({ formData, onFormChange, errors = {} }) => {
           </label>
           <textarea
             id={`${fieldId}-incluye`}
-            name="incluye"
-            value={formData.incluye || ""}
-            onChange={onFormChange}
+            {...campo("incluye")}
             rows="3"
-            className="w-full resize-none rounded-control border border-border-subtle p-2.5 text-sm focus:ring-2 focus:ring-accent/30 sm:rounded-control sm:p-3 sm:text-base"
+            className={AREA}
             placeholder="Detalla qué incluye el paquete: hospedaje, tours, comidas, etc..."
-          ></textarea>
+          />
         </div>
 
         <div className="sm:col-span-2">
@@ -111,13 +100,11 @@ const BasicInfoForm = ({ formData, onFormChange, errors = {} }) => {
           </label>
           <textarea
             id={`${fieldId}-no_incluye`}
-            name="no_incluye"
-            value={formData.no_incluye || ""}
-            onChange={onFormChange}
+            {...campo("no_incluye")}
             rows="3"
-            className="w-full resize-none rounded-control border border-border-subtle p-2.5 text-sm focus:ring-2 focus:ring-accent/30 sm:rounded-control sm:p-3 sm:text-base"
+            className={AREA}
             placeholder="Detalla qué NO incluye el paquete: seguros, comidas no especificadas, etc..."
-          ></textarea>
+          />
         </div>
 
         <div className="sm:col-span-2">
@@ -129,13 +116,11 @@ const BasicInfoForm = ({ formData, onFormChange, errors = {} }) => {
           </label>
           <textarea
             id={`${fieldId}-requisitos`}
-            name="requisitos"
-            value={formData.requisitos || ""}
-            onChange={onFormChange}
+            {...campo("requisitos")}
             rows="3"
-            className="w-full resize-none rounded-control border border-border-subtle p-2.5 text-sm focus:ring-2 focus:ring-accent/30 sm:rounded-control sm:p-3 sm:text-base"
+            className={AREA}
             placeholder="Pasaporte con vigencia mínima, visas requeridas, vacunas, etc..."
-          ></textarea>
+          />
         </div>
       </div>
     </div>

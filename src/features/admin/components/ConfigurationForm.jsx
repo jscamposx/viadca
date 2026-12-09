@@ -1,17 +1,18 @@
-import React from "react";
-import {
-  FiSettings,
-  FiCheck,
-  FiX,
-  FiPackage,
-  FiUsers,
-  FiLock,
-  FiGlobe,
-  FiFileText,
-} from "react-icons/fi";
+import { useFormContext, useWatch } from "react-hook-form";
+import { FiSettings, FiUsers, FiFileText } from "react-icons/fi";
 import { formatPrecio, sanitizeMoneda } from "@/shared/utils/priceUtils";
 
-const ConfigurationForm = ({ formData, onFormChange, isEdit = false }) => {
+/**
+ * Las notas del paquete, y el resumen de lo que se va a guardar.
+ *
+ * El resumen lee seis campos de otras secciones, así que mira el
+ * formulario entero con `useWatch` en vez de registrarse: no edita nada
+ * de eso.
+ */
+const ConfigurationForm = () => {
+  const { register: campo, control } = useFormContext();
+  const formData = useWatch({ control });
+
   // Moneda normalizada para el paquete
   const moneda = sanitizeMoneda(formData?.moneda);
   const personasValue = parseInt(formData?.personas, 10);
@@ -48,9 +49,7 @@ const ConfigurationForm = ({ formData, onFormChange, isEdit = false }) => {
           <span className="flex-1">Notas para el Viajero</span>
         </h4>
         <textarea
-          name="notas"
-          value={formData.notas || ""}
-          onChange={onFormChange}
+          {...campo("notas")}
           rows="6"
           className="w-full resize-none rounded-control border border-border-subtle bg-card p-3 text-sm transition-all duration-200 hover:border-border-subtle focus:border-transparent focus:ring-2 focus:ring-border-subtle sm:rounded-card sm:p-4 sm:text-base"
           placeholder="Notas importantes para el viajero:&#10;&#10;• Condiciones especiales&#10;• Recomendaciones de equipaje&#10;• Documentos necesarios&#10;• Restricciones&#10;• Cualquier información adicional relevante..."

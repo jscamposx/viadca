@@ -1,4 +1,5 @@
-import React, { useId, useState, useMemo, useEffect } from "react";
+import { useId, useState, useMemo, useEffect } from "react";
+import { useController, useFormContext, useWatch } from "react-hook-form";
 import {
   FiDollarSign,
   FiPercent,
@@ -11,205 +12,176 @@ import {
   FiMapPin,
 } from "react-icons/fi";
 import { formatPrecio, sanitizeMoneda } from "@/shared/utils/priceUtils";
+import { useNumericField } from "@/features/admin/hooks/useNumericField";
+import { cn } from "@/shared/utils/cn";
+import { bordeDeCampo } from "@/features/admin/utils/fieldStyles";
+import FieldError from "./FieldError";
 
-const PricingForm = ({ formData, onFormChange, errors = {} }) => {
+/**
+ * Los precios del paquete.
+ *
+ * El administrador teclea el **total antes de descuento** y el
+ * descuento. Lo que viaja al backend es `precio_total`, que es el precio
+ * **final** (total − descuento); el total que se teclea se guarda en
+ * `precio_original`, que el payload no manda y existe solo para que el
+ * formulario no tenga que adivinarlo al reabrir un paquete.
+ *
+ * Esa derivación es la única razón por la que este componente tiene un
+ * efecto: el campo que se edita no es el que se guarda. Antes eran dos
+ * `useState` locales sincronizados con `formData` **en los dos
+ * sentidos** por un efecto de 50 líneas, con guardas de igualdad para no
+ * entrar en bucle. Ahora los dos campos son del formulario y el efecto
+ * va en un solo sentido.
+ *
+ * Un descuento mayor que el total se avisa en rojo y, al guardar, el
+ * precio final queda en vacío y la validación lo para. El valor que se
+ * teclea se conserva tal cual: antes se recortaba al total por detrás,
+ * lo que impedía escribir el descuento antes del total.
+ */
+
+const CAMPO_DINERO =
+  "w-full rounded-card border-2 py-3 pr-3 pl-8 text-base font-semibold transition-all placeholder:font-normal placeholder:text-muted focus:ring-2";
+const CAMPO_DESGLOSE =
+  "w-full rounded-card border-2 bg-card py-3 pr-3 pl-8 text-base font-semibold transition-colors placeholder:font-normal placeholder:text-muted focus:ring-2";
+const AVISO = "mt-2 flex items-center gap-1 text-xs";
+
+const PricingForm = () => {
   const fieldId = useId();
-  // Nuevo enfoque: el usuario ingresa el Total (precio base) y un Descuento opcional.
-  // El precio_total (enviado al backend) SIEMPRE representará el precio final (base - descuento).
-  // El backend / frontend público reconstruyen precio original = precio_total + descuento.
-  const initialBase = (() => {
-    const total = parseFloat(formData?.precio_total || 0);
-    const desc = parseFloat(formData?.descuento || 0);
-    if (total && desc) return (total + desc).toString();
-    if (total) return total.toString();
-    return "";
-  })();
-  const [precioBase, setPrecioBase] = useState(initialBase); // Campo que edita el usuario
-  const [descuento, setDescuento] = useState(formData?.descuento || "");
-  // Toggles para desgloses opcionales
-  const [enableVuelo, setEnableVuelo] = useState(() => {
-    const v = parseFloat(formData?.precio_vuelo);
-    return !isNaN(v) && v > 0;
-  });
-  const [enableHospedaje, setEnableHospedaje] = useState(() => {
-    const h = parseFloat(formData?.precio_hospedaje);
-    return !isNaN(h) && h > 0;
-  });
+  const {
+    control,
+    getValues,
+    setValue,
+    formState: { errors },
+  } = useFormContext();
 
-  // Moneda
+  // El total antes de descuento es el campo que se edita; `precio_total`
+  // es el que se guarda, y se deriva más abajo.
+  const base = useNumericField("precio_original");
+  const descuento = useNumericField("descuento");
+  const anticipo = useNumericField("anticipo");
+  const personas = useNumericField("personas", "personas");
+  const vuelo = useNumericField("precio_vuelo");
+  const hospedaje = useNumericField("precio_hospedaje");
+
+  // `sanitizeMoneda` existe porque el backend puede mandar cualquier
+  // cosa aquí, así que la moneda se normaliza para enseñarla y se
+  // normaliza otra vez al elegirla.
+  const { field: campoMoneda } = useController({ name: "moneda", control });
+  const moneda = sanitizeMoneda(campoMoneda.value || "MXN");
+
   const MONEDAS = ["MXN", "USD"];
-  const moneda = sanitizeMoneda(formData.moneda || "MXN");
 
-  // Sincronizar cambios externos (modo edición) si formData cambia externamente
+  // Los desgloses opcionales: pura decisión de pantalla, no van al
+  // backend. En edición los precios llegan cuando responde la API, que
+  // puede ser después de montar esta sección, así que un valor > 0 que
+  // aparece tarde también los enciende.
+  const [enableVuelo, setEnableVuelo] = useState(
+    () => Number(getValues("precio_vuelo")) > 0,
+  );
+  const [enableHospedaje, setEnableHospedaje] = useState(
+    () => Number(getValues("precio_hospedaje")) > 0,
+  );
   useEffect(() => {
-    const total = parseFloat(formData?.precio_total || 0);
-    const desc = parseFloat(formData?.descuento || 0);
-    const nuevoBase = total || desc ? (total + desc).toString() : "";
-    // Solo sincronizar si realmente cambió el valor numérico (para evitar loop)
-    const currentBaseNum = parseFloat(precioBase || 0);
-    const nuevoBaseNum = parseFloat(nuevoBase || 0);
-    if ((nuevoBase || precioBase) && nuevoBaseNum !== currentBaseNum) {
-      setPrecioBase(nuevoBase);
-    }
-    // Descuento: comparar numéricamente
-    const descuentoNum = parseFloat(descuento || 0);
-    if (desc !== descuentoNum) {
-      // desc ya es numérico parseado; si formData.descuento representa lo mismo no lo cambiamos
-      const formDescRaw = formData?.descuento || "";
-      if (formDescRaw === "") {
-        if (descuento !== "") setDescuento("");
-      } else if (
-        !isNaN(parseFloat(formDescRaw)) &&
-        parseFloat(formDescRaw) !== descuentoNum
-      ) {
-        setDescuento(formData.descuento);
-      }
-    }
-    // Sincronizar toggles de vuelo/hospedaje si llegan valores > 0 (edición de paquete)
-    const v = parseFloat(formData?.precio_vuelo);
-    if (!isNaN(v) && v > 0 && !enableVuelo) setEnableVuelo(true);
-    if (
-      (isNaN(v) || v <= 0) &&
-      enableVuelo &&
-      (formData?.precio_vuelo === "" || formData?.precio_vuelo == null)
-    ) {
-      // Mantener habilitado si el usuario lo activó manualmente; no forzar false aquí para no perder intención
-    }
-    const h = parseFloat(formData?.precio_hospedaje);
-    if (!isNaN(h) && h > 0 && !enableHospedaje) setEnableHospedaje(true);
-    if (
-      (isNaN(h) || h <= 0) &&
-      enableHospedaje &&
-      (formData?.precio_hospedaje === "" || formData?.precio_hospedaje == null)
-    ) {
-      // Igual que arriba: no desactivar automáticamente si el usuario lo encendió
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [
-    formData.precio_total,
-    formData.descuento,
-    formData.precio_vuelo,
-    formData.precio_hospedaje,
-  ]);
+    if (Number(vuelo.value) > 0) setEnableVuelo(true);
+  }, [vuelo.value]);
+  useEffect(() => {
+    if (Number(hospedaje.value) > 0) setEnableHospedaje(true);
+  }, [hospedaje.value]);
 
-  const formatNumber = (value) => {
-    if (!value) return "";
-    const numberValue = parseFloat(String(value).replace(/,/g, ""));
-    return isNaN(numberValue) ? "" : numberValue.toLocaleString("es-MX");
-  };
+  const precioTotalGuardado = useWatch({ control, name: "precio_total" });
 
   const formatCurrency = (value) => {
-    // Reemplaza lógica fija por utilidad con moneda actual
     if (!value || isNaN(value)) return formatPrecio(0, moneda);
     return formatPrecio(value, moneda);
   };
 
   const calculations = useMemo(() => {
-    const base = parseFloat(precioBase || 0);
-    const desc = parseFloat(descuento || 0);
-    const anticipo = parseFloat(formData.anticipo || 0);
-    const vuelo = enableVuelo ? parseFloat(formData.precio_vuelo || 0) : 0;
-    const hospedaje = enableHospedaje
-      ? parseFloat(formData.precio_hospedaje || 0)
+    const montoBase = parseFloat(base.value || 0);
+    const desc = parseFloat(descuento.value || 0);
+    const montoAnticipo = parseFloat(anticipo.value || 0);
+    const montoVuelo = enableVuelo ? parseFloat(vuelo.value || 0) : 0;
+    const montoHospedaje = enableHospedaje
+      ? parseFloat(hospedaje.value || 0)
       : 0;
-    const personasRaw = parseInt(formData.personas || 0, 10);
+    const personasRaw = parseInt(personas.value || 0, 10);
     const personasValidas =
       !isNaN(personasRaw) && personasRaw > 0 ? personasRaw : null;
 
-    const validDesc = desc > 0 && desc <= base ? desc : desc > base ? base : 0;
-    const finalPrice = base - validDesc;
+    const validDesc =
+      desc > 0 && desc <= montoBase ? desc : desc > montoBase ? montoBase : 0;
+    const finalPrice = montoBase - validDesc;
     const montoDescuento = validDesc;
     const porcentajeDescuento =
-      base > 0 && montoDescuento > 0
-        ? ((montoDescuento / base) * 100).toFixed(1)
+      montoBase > 0 && montoDescuento > 0
+        ? ((montoDescuento / montoBase) * 100).toFixed(1)
         : 0;
     const porcentajeAnticipo =
-      finalPrice > 0 && anticipo > 0
-        ? ((anticipo / finalPrice) * 100).toFixed(1)
+      finalPrice > 0 && montoAnticipo > 0
+        ? ((montoAnticipo / finalPrice) * 100).toFixed(1)
         : 0;
-    const saldoPendiente = finalPrice - anticipo;
-    const sumaDesglose = vuelo + hospedaje;
+    const saldoPendiente = finalPrice - montoAnticipo;
+    const sumaDesglose = montoVuelo + montoHospedaje;
     const precioPorPersona =
       personasValidas && finalPrice > 0 ? finalPrice / personasValidas : null;
     const precioBasePersona =
-      personasValidas && base > 0 ? base / personasValidas : null;
+      personasValidas && montoBase > 0 ? montoBase / personasValidas : null;
 
     return {
-      precioBase: base,
+      precioBase: montoBase,
       precioFinal: finalPrice,
       montoDescuento,
       porcentajeDescuento,
-      anticipo,
+      anticipo: montoAnticipo,
       porcentajeAnticipo,
       saldoPendiente,
-      vuelo,
-      hospedaje,
+      vuelo: montoVuelo,
+      hospedaje: montoHospedaje,
       sumaDesglose,
-      excedeBase: base > 0 && sumaDesglose > base,
+      excedeBase: montoBase > 0 && sumaDesglose > montoBase,
       personas: personasValidas,
       precioPorPersona,
       precioBasePersona,
     };
   }, [
-    precioBase,
-    descuento,
-    formData.anticipo,
+    base.value,
+    descuento.value,
+    anticipo.value,
+    personas.value,
+    vuelo.value,
+    hospedaje.value,
     enableVuelo,
     enableHospedaje,
-    formData.precio_vuelo,
-    formData.precio_hospedaje,
-    formData.personas,
   ]);
 
-  // Cada vez que cambia base o descuento, actualizar precio_total final en formData
+  // El precio que se guarda, derivado del que se teclea. Un solo
+  // sentido, y solo se escribe si cambió: `setValue` redibuja la página
+  // entera, que lee el formulario completo.
+  const finalParaGuardar = calculations.precioFinal
+    ? String(calculations.precioFinal)
+    : "";
   useEffect(() => {
-    const base = parseFloat(precioBase || 0);
-    const desc = parseFloat(descuento || 0);
-    if (!isNaN(base)) {
-      const validDesc = !isNaN(desc) ? Math.min(desc, base) : 0;
-      const finalPrice = base - validDesc;
-      const finalStr = finalPrice ? finalPrice.toString() : "";
-      const descStr = validDesc ? validDesc.toString() : "";
-      // Solo emitir cambios si difieren de formData (para prevenir renders en cadena)
-      if (formData.precio_total !== finalStr) {
-        onFormChange({ target: { name: "precio_total", value: finalStr } });
-      }
-      if (formData.descuento !== descStr) {
-        onFormChange({ target: { name: "descuento", value: descStr } });
-      }
-    } else {
-      if (formData.precio_total !== "") {
-        onFormChange({ target: { name: "precio_total", value: "" } });
-      }
-      if (formData.descuento !== "") {
-        onFormChange({ target: { name: "descuento", value: "" } });
-      }
+    if (precioTotalGuardado !== finalParaGuardar) {
+      setValue("precio_total", finalParaGuardar, {
+        // Validar solo si el administrador ya pasó por el campo: en
+        // edición este efecto corre al montar, y marcar en rojo un
+        // paquete viejo que nadie ha tocado sería mentir (el PATCH no
+        // exige el precio).
+        shouldValidate: base.tocado || descuento.tocado,
+      });
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [precioBase, descuento, formData.precio_total, formData.descuento]);
+  }, [
+    finalParaGuardar,
+    precioTotalGuardado,
+    setValue,
+    base.tocado,
+    descuento.tocado,
+  ]);
 
-  const handleNumericChange = (e) => {
-    const { name, value } = e.target;
-    const rawValue = value.replace(/,/g, "");
-    if (!isNaN(rawValue) || rawValue === "") {
-      onFormChange({ target: { name, value: rawValue } });
-    }
-  };
-
-  const handlePrecioBaseChange = (e) => {
-    const rawValue = e.target.value.replace(/,/g, "");
-    if (!isNaN(rawValue) || rawValue === "") setPrecioBase(rawValue);
-  };
-
-  const handleDescuentoChange = (e) => {
-    const rawValue = e.target.value.replace(/,/g, "");
-    if (!isNaN(rawValue) || rawValue === "") setDescuento(rawValue);
-  };
-
-  const handleMonedaChange = (e) => {
-    const value = sanitizeMoneda(e.target.value);
-    onFormChange({ target: { name: "moneda", value } });
-  };
+  const descuentoExcede =
+    parseFloat(descuento.value || 0) > parseFloat(base.value || 0);
+  const anticipoExcede =
+    Boolean(anticipo.value) &&
+    parseFloat(anticipo.value) > calculations.precioFinal;
 
   return (
     <div className="space-y-6">
@@ -226,9 +198,13 @@ const PricingForm = ({ formData, onFormChange, errors = {} }) => {
             </label>
             <select
               id={`${fieldId}-moneda`}
-              name="moneda"
+              name={campoMoneda.name}
+              ref={campoMoneda.ref}
               value={moneda}
-              onChange={handleMonedaChange}
+              onBlur={campoMoneda.onBlur}
+              onChange={(e) =>
+                campoMoneda.onChange(sanitizeMoneda(e.target.value))
+              }
               className="w-full rounded-card border-2 border-accent/25 bg-card p-3 text-base font-medium transition-colors hover:border-accent/25 focus:border-accent focus:ring-2 focus:ring-accent/30"
             >
               {MONEDAS.map((m) => (
@@ -281,23 +257,19 @@ const PricingForm = ({ formData, onFormChange, errors = {} }) => {
                 <input
                   id={`${fieldId}-campo1`}
                   type="text"
-                  value={formatNumber(precioBase)}
-                  onChange={handlePrecioBaseChange}
-                  className={`w-full rounded-card border-2 py-3 pr-3 pl-8 text-base font-semibold transition-all placeholder:font-normal placeholder:text-muted focus:ring-2 ${
-                    errors.precio_total
-                      ? "border-destructive focus:border-destructive focus:ring-destructive/30"
-                      : "border-border-subtle hover:border-border-subtle focus:border-accent focus:ring-accent/30"
-                  }`}
+                  {...base.input}
+                  className={cn(
+                    CAMPO_DINERO,
+                    bordeDeCampo(errors.precio_total),
+                  )}
+                  aria-invalid={Boolean(errors.precio_total)}
                   placeholder="20,000"
                   required
                 />
               </div>
-              {errors.precio_total && (
-                <p className="mt-2 flex items-center gap-1 text-xs text-destructive">
-                  <FiAlertTriangle className="h-3 w-3" />
-                  {errors.precio_total}
-                </p>
-              )}
+              <FieldError error={errors.precio_total} className={AVISO}>
+                <FiAlertTriangle className="h-3 w-3" />
+              </FieldError>
             </div>
 
             {/* Descuento */}
@@ -323,17 +295,16 @@ const PricingForm = ({ formData, onFormChange, errors = {} }) => {
                 <input
                   id={`${fieldId}-campo2`}
                   type="text"
-                  value={formatNumber(descuento)}
-                  onChange={handleDescuentoChange}
-                  className={`w-full rounded-card border-2 py-3 pr-3 pl-8 text-base font-semibold transition-all placeholder:font-normal placeholder:text-muted focus:ring-2 ${
-                    parseFloat(descuento || 0) > parseFloat(precioBase || 0)
-                      ? "border-destructive focus:border-destructive focus:ring-destructive/30"
-                      : "border-border-subtle hover:border-border-subtle focus:border-success focus:ring-success/30"
-                  }`}
+                  {...descuento.input}
+                  className={cn(
+                    CAMPO_DINERO,
+                    bordeDeCampo(descuentoExcede, "success"),
+                  )}
+                  aria-invalid={descuentoExcede}
                   placeholder="1,000"
                 />
               </div>
-              {parseFloat(descuento || 0) > parseFloat(precioBase || 0) && (
+              {descuentoExcede && (
                 <p className="mt-2 flex items-center gap-1 text-xs text-destructive">
                   <FiAlertTriangle className="h-3 w-3" />
                   No puede exceder el total
@@ -370,28 +341,24 @@ const PricingForm = ({ formData, onFormChange, errors = {} }) => {
                 <input
                   id={`${fieldId}-anticipo`}
                   type="text"
-                  name="anticipo"
-                  value={formatNumber(formData.anticipo)}
-                  onChange={handleNumericChange}
-                  className={`w-full rounded-card border-2 py-3 pr-3 pl-8 text-base font-semibold transition-all placeholder:font-normal placeholder:text-muted focus:ring-2 ${
-                    formData.anticipo &&
-                    parseFloat(formData.anticipo) > calculations.precioFinal
-                      ? "border-destructive focus:border-destructive focus:ring-destructive/30"
-                      : "border-border-subtle hover:border-border-subtle focus:border-success focus:ring-success/30"
-                  }`}
+                  {...anticipo.input}
+                  className={cn(
+                    CAMPO_DINERO,
+                    bordeDeCampo(anticipoExcede, "success"),
+                  )}
+                  aria-invalid={anticipoExcede}
                   placeholder="5,000"
                 />
               </div>
-              {formData.anticipo &&
-                parseFloat(formData.anticipo) > calculations.precioFinal && (
-                  <p className="mt-2 flex items-center gap-1 text-xs text-destructive">
-                    <FiAlertTriangle className="h-3 w-3" />
-                    Supera el precio final
-                  </p>
-                )}
+              {anticipoExcede && (
+                <p className="mt-2 flex items-center gap-1 text-xs text-destructive">
+                  <FiAlertTriangle className="h-3 w-3" />
+                  Supera el precio final
+                </p>
+              )}
               {calculations.anticipo > 0 &&
                 calculations.precioFinal > 0 &&
-                parseFloat(formData.anticipo) <= calculations.precioFinal && (
+                !anticipoExcede && (
                   <p className="mt-2 text-xs font-semibold text-success">
                     {calculations.porcentajeAnticipo}% del total
                   </p>
@@ -417,29 +384,20 @@ const PricingForm = ({ formData, onFormChange, errors = {} }) => {
               <input
                 id={`${fieldId}-personas`}
                 type="text"
-                name="personas"
                 inputMode="numeric"
                 pattern="[0-9]*"
-                value={formData.personas || ""}
-                onChange={(e) =>
-                  onFormChange({
-                    target: { name: "personas", value: e.target.value },
-                  })
-                }
-                className={`w-full rounded-card border-2 px-3 py-3 text-center text-base font-semibold transition-all focus:ring-2 ${
-                  errors.personas
-                    ? "border-destructive focus:border-destructive focus:ring-destructive/30"
-                    : "border-border-subtle hover:border-border-subtle focus:border-accent focus:ring-accent/30"
-                }`}
+                {...personas.input}
+                className={cn(
+                  "w-full rounded-card border-2 px-3 py-3 text-center text-base font-semibold transition-all focus:ring-2",
+                  bordeDeCampo(personas.error),
+                )}
+                aria-invalid={Boolean(personas.error)}
                 placeholder="2"
               />
               <p className="mt-2 text-xs text-muted">Vacío = precio total</p>
-              {errors.personas && (
-                <p className="mt-2 flex items-center gap-1 text-xs text-destructive">
-                  <FiAlertTriangle className="h-3 w-3" />
-                  {errors.personas}
-                </p>
-              )}
+              <FieldError error={personas.error} className={AVISO}>
+                <FiAlertTriangle className="h-3 w-3" />
+              </FieldError>
             </div>
           </div>
 
@@ -528,11 +486,7 @@ const PricingForm = ({ formData, onFormChange, errors = {} }) => {
                 checked={enableVuelo}
                 onChange={(e) => {
                   setEnableVuelo(e.target.checked);
-                  if (!e.target.checked) {
-                    onFormChange({
-                      target: { name: "precio_vuelo", value: "" },
-                    });
-                  }
+                  if (!e.target.checked) setValue("precio_vuelo", "");
                 }}
               />
               <div className="flex flex-1 items-center gap-2">
@@ -557,17 +511,11 @@ const PricingForm = ({ formData, onFormChange, errors = {} }) => {
                   </span>
                   <input
                     type="text"
-                    name="precio_vuelo"
-                    value={formatNumber(formData.precio_vuelo)}
-                    onChange={(e) => {
-                      const raw = e.target.value.replace(/,/g, "");
-                      if (!isNaN(raw) || raw === "") {
-                        onFormChange({
-                          target: { name: "precio_vuelo", value: raw },
-                        });
-                      }
-                    }}
-                    className="w-full rounded-card border-2 border-accent/25 bg-card py-3 pr-3 pl-8 text-base font-semibold transition-colors placeholder:font-normal placeholder:text-muted hover:border-accent/25 focus:border-accent focus:ring-2 focus:ring-accent/30"
+                    {...vuelo.input}
+                    className={cn(
+                      CAMPO_DESGLOSE,
+                      "border-accent/25 focus:border-accent focus:ring-accent/30",
+                    )}
                     placeholder="2,500"
                   />
                 </div>
@@ -587,11 +535,7 @@ const PricingForm = ({ formData, onFormChange, errors = {} }) => {
                 checked={enableHospedaje}
                 onChange={(e) => {
                   setEnableHospedaje(e.target.checked);
-                  if (!e.target.checked) {
-                    onFormChange({
-                      target: { name: "precio_hospedaje", value: "" },
-                    });
-                  }
+                  if (!e.target.checked) setValue("precio_hospedaje", "");
                 }}
               />
               <div className="flex flex-1 items-center gap-2">
@@ -616,17 +560,11 @@ const PricingForm = ({ formData, onFormChange, errors = {} }) => {
                   </span>
                   <input
                     type="text"
-                    name="precio_hospedaje"
-                    value={formatNumber(formData.precio_hospedaje)}
-                    onChange={(e) => {
-                      const raw = e.target.value.replace(/,/g, "");
-                      if (!isNaN(raw) || raw === "") {
-                        onFormChange({
-                          target: { name: "precio_hospedaje", value: raw },
-                        });
-                      }
-                    }}
-                    className="w-full rounded-card border-2 border-success/25 bg-card py-3 pr-3 pl-8 text-base font-semibold transition-colors placeholder:font-normal placeholder:text-muted hover:border-success/25 focus:border-success focus:ring-2 focus:ring-success/30"
+                    {...hospedaje.input}
+                    className={cn(
+                      CAMPO_DESGLOSE,
+                      "border-success/25 focus:border-success focus:ring-success/30",
+                    )}
                     placeholder="3,800"
                   />
                 </div>
@@ -710,7 +648,7 @@ const PricingForm = ({ formData, onFormChange, errors = {} }) => {
             {/* Sección de desglose */}
             <div className="space-y-3">
               {calculations.personas && calculations.precioPorPersona && (
-                <div className="border-accent/25 rounded-card border bg-accent-bg/20 p-4 backdrop-blur-sm">
+                <div className="rounded-card border border-accent/25 bg-accent-bg/20 p-4 backdrop-blur-sm">
                   <p className="flex items-start gap-2 text-xs leading-relaxed text-accent">
                     <FiUsers className="mt-0.5 h-4 w-4 flex-shrink-0" />
                     <span>

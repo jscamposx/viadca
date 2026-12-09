@@ -1,9 +1,18 @@
-import React, { useId, useState, useEffect } from "react";
+import { useId, useState, useEffect } from "react";
+import { useFormContext, useWatch } from "react-hook-form";
 import { FiUsers, FiTag, FiSearch, FiLoader } from "react-icons/fi";
 import { useMayoristas } from "@/features/admin/hooks/useMayoristas";
 import Pagination from "@/shared/components/ui/Pagination";
 
-const MayoristasForm = ({ formData, onFormChange }) => {
+/**
+ * Los mayoristas del paquete.
+ *
+ * Guarda dos campos a la vez: `mayoristas` con los objetos completos,
+ * que es lo que esta pantalla enseña, y `mayoristasIds` que es lo que
+ * quiere el backend. Antes esa derivación vivía en `handleFormChange`,
+ * lejos del único sitio que sabe de dónde salen los ids.
+ */
+const MayoristasForm = () => {
   const fieldId = useId();
   const {
     mayoristas,
@@ -17,14 +26,9 @@ const MayoristasForm = ({ formData, onFormChange }) => {
     search,
     setSearch,
   } = useMayoristas();
-  const [selectedMayoristas, setSelectedMayoristas] = useState([]);
+  const { control, setValue } = useFormContext();
+  const selectedMayoristas = useWatch({ control, name: "mayoristas" }) || [];
   const [searchInput, setSearchInput] = useState("");
-
-  useEffect(() => {
-    if (formData.mayoristas) {
-      setSelectedMayoristas(formData.mayoristas);
-    }
-  }, [formData.mayoristas]);
 
   useEffect(() => {
     setSearchInput(search || "");
@@ -42,8 +46,11 @@ const MayoristasForm = ({ formData, onFormChange }) => {
     const newSelected = isSelected
       ? selectedMayoristas.filter((m) => m.id !== mayorista.id)
       : [...selectedMayoristas, mayorista];
-    setSelectedMayoristas(newSelected);
-    onFormChange({ target: { name: "mayoristas", value: newSelected } });
+    setValue("mayoristas", newSelected);
+    setValue(
+      "mayoristasIds",
+      newSelected.map((m) => m.id),
+    );
   };
 
   return (

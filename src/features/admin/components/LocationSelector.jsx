@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { useFormContext } from "react-hook-form";
 import {
   MapContainer,
   TileLayer,
@@ -17,6 +18,7 @@ import {
   FiTrash2,
 } from "react-icons/fi";
 import LocationSearch from "./LocationSearch";
+import FieldError from "./FieldError";
 import { reverseGeocode } from "@/shared/services/geocodingService";
 
 const center = [23.6345, -102.5528];
@@ -146,6 +148,12 @@ const LocationSelector = ({
   onRemoveDestination,
   onUpdateDestination,
 }) => {
+  // No registra campos: las coordenadas las escribe el mapa por sus
+  // callbacks. Mira los errores porque es donde toca enseñar que falta
+  // elegir el origen o el destino, que antes solo salía en el banner.
+  const {
+    formState: { errors },
+  } = useFormContext();
   const [isAddingDestination, setIsAddingDestination] = useState(false);
   const [tempDestination, setTempDestination] = useState(null);
   const [message, setMessage] = useState(null);
@@ -434,6 +442,7 @@ const LocationSelector = ({
           <p className="truncate text-sm font-medium text-accent sm:text-base">
             {origin?.name || "No seleccionado"}
           </p>
+          <FieldError error={errors.origen} />
         </div>
 
         <div className="rounded-card border border-success/25 bg-success/10 p-3 sm:p-4">
@@ -446,6 +455,7 @@ const LocationSelector = ({
           <p className="truncate text-sm font-medium text-success sm:text-base">
             {destination?.name || "No seleccionado"}
           </p>
+          <FieldError error={errors.destino} />
         </div>
       </div>
 

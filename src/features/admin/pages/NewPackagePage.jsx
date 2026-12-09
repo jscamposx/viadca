@@ -1,5 +1,6 @@
 import { useParams, useNavigate } from "react-router-dom";
 import { useId, useState, useEffect } from "react";
+import { FormProvider } from "react-hook-form";
 import {
   FiArrowLeft,
   FiCheckCircle,
@@ -38,14 +39,15 @@ const NuevoPaquete = () => {
   const navigate = useNavigate();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [activeSection, setActiveSection] = useState("basicos");
+  // La lista que se enseña arriba. Los campos se marcan solos: cada
+  // subformulario lee su error de React Hook Form.
   const [validationErrors, setValidationErrors] = useState([]);
-  const [validationMap, setValidationMap] = useState({});
 
   const { paquete, loading, error } = usePackage(id, true);
 
   const {
+    form,
     formData,
-    setFormData,
     selectionMode,
     searchValue,
     origin,
@@ -54,7 +56,6 @@ const NuevoPaquete = () => {
     setSearchValue,
     handlePlaceSelected,
     onMapClick,
-    handleFormChange,
     handleHotelSelected,
     handleImagesChange,
     handleAddDestination,
@@ -77,7 +78,6 @@ const NuevoPaquete = () => {
     e.preventDefault();
     setIsSubmitting(true);
     setValidationErrors([]);
-    setValidationMap({});
 
     try {
       const result = await formSubmitHandler(
@@ -111,7 +111,6 @@ const NuevoPaquete = () => {
       if (err?.isValidationError && Array.isArray(err.validationErrors)) {
         setActiveSection("basicos");
         setValidationErrors(err.validationErrors);
-        setValidationMap(err.validationMap || {});
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
     } finally {
@@ -455,210 +454,194 @@ const NuevoPaquete = () => {
             </div>
 
             <div className="xl:col-span-9">
-              <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6">
-                <div className="rounded-card border border-border-subtle bg-card p-4 sm:rounded-card sm:p-6 lg:p-8">
-                  <div className="mb-4 flex items-center gap-3 sm:mb-6 sm:gap-4">
-                    <div className="flex-shrink-0 rounded-control bg-accent/10 p-2 sm:rounded-card sm:p-3">
-                      <span className="text-accent">
-                        {sectionIcons[activeSection]}
-                      </span>
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <h2 className="text-lg font-bold text-fg sm:text-xl lg:text-2xl">
-                        {currentSection?.label}
-                      </h2>
-                      <p className="mt-1 hidden text-sm text-muted sm:block sm:text-base">
-                        {currentSection?.description}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div>
-                    {activeSection === "basicos" && (
-                      <BasicInfoForm
-                        formData={formData}
-                        onFormChange={handleFormChange}
-                        errors={validationMap}
-                      />
-                    )}
-
-                    {activeSection === "precios" && (
-                      <PricingForm
-                        formData={formData}
-                        onFormChange={handleFormChange}
-                        errors={validationMap}
-                      />
-                    )}
-
-                    {activeSection === "ubicaciones" && (
-                      <LocationSelector
-                        onMapClick={onMapClick}
-                        origin={origin}
-                        destination={destination}
-                        onPlaceSelected={handlePlaceSelected}
-                        searchValue={searchValue}
-                        onSearchValueChange={setSearchValue}
-                        selectionMode={selectionMode}
-                        setSelectionMode={setSelectionMode}
-                        additionalDestinations={formData.additionalDestinations}
-                        onAddDestination={handleAddDestination}
-                        onRemoveDestination={handleRemoveDestination}
-                        onUpdateDestination={handleUpdateDestination}
-                      />
-                    )}
-
-                    {activeSection === "imagenes" && (
-                      <DestinationImageManager
-                        destination={destination}
-                        onImagesChange={handleImagesChange}
-                        initialImages={formData.imagenes}
-                        isEdit={!!id} // Nuevo prop para mostrar mensaje en edición
-                      />
-                    )}
-
-                    {activeSection === "hotel" && (
-                      <HotelFinder
-                        destination={destination}
-                        onHotelSelect={handleHotelSelectedWrapper}
-                        selectedHotel={formData.hotel}
-                      />
-                    )}
-
-                    {activeSection === "mayoristas" && (
-                      <MayoristasForm
-                        formData={formData}
-                        onFormChange={handleFormChange}
-                      />
-                    )}
-
-                    {activeSection === "itinerario" && (
-                      <div className="space-y-6 sm:space-y-8">
-                        {/* Header con icono */}
-                        <div className="text-center">
-                          <div className="group mb-3 inline-flex h-12 w-12 items-center justify-center rounded-card bg-destructive-bg sm:mb-4 sm:h-16 sm:w-16 sm:rounded-card">
-                            <FiFileText className="h-6 w-6 text-white transition-transform duration-300 group-hover:scale-110 sm:h-8 sm:w-8" />
-                          </div>
-                          <h3 className="mb-2 text-xl font-bold text-fg sm:text-2xl">
-                            Itinerario del Viaje
-                          </h3>
-                          <p className="px-4 text-sm text-muted sm:text-base">
-                            Describe el plan día por día con todos los detalles
-                          </p>
-                        </div>
-
-                        <div className="rounded-card border border-border-subtle bg-card p-4 sm:rounded-card sm:p-6">
-                          <label
-                            htmlFor={`${fieldId}-itinerario_texto`}
-                            className="mb-3 block text-sm font-medium text-fg"
-                          >
-                            Descripción del itinerario
-                          </label>
-                          <textarea
-                            id={`${fieldId}-itinerario_texto`}
-                            name="itinerario_texto"
-                            value={formData.itinerario_texto || ""}
-                            onChange={handleFormChange}
-                            rows="8"
-                            className="w-full resize-none rounded-control border border-border-subtle px-3 py-2 text-sm focus:border-transparent focus:ring-2 focus:ring-destructive/30 sm:rounded-card sm:px-4 sm:py-3 sm:text-base"
-                            placeholder="DÍA 1: Salida de CDMX...&#10;DÍA 2: Llegada a Madrid...&#10;&#10;Describe el plan día por día con todos los detalles importantes."
-                          />
-                        </div>
+              <FormProvider {...form}>
+                <form
+                  onSubmit={handleSubmit}
+                  noValidate
+                  className="space-y-4 sm:space-y-6"
+                >
+                  <div className="rounded-card border border-border-subtle bg-card p-4 sm:rounded-card sm:p-6 lg:p-8">
+                    <div className="mb-4 flex items-center gap-3 sm:mb-6 sm:gap-4">
+                      <div className="flex-shrink-0 rounded-control bg-accent/10 p-2 sm:rounded-card sm:p-3">
+                        <span className="text-accent">
+                          {sectionIcons[activeSection]}
+                        </span>
                       </div>
-                    )}
+                      <div className="min-w-0 flex-1">
+                        <h2 className="text-lg font-bold text-fg sm:text-xl lg:text-2xl">
+                          {currentSection?.label}
+                        </h2>
+                        <p className="mt-1 hidden text-sm text-muted sm:block sm:text-base">
+                          {currentSection?.description}
+                        </p>
+                      </div>
+                    </div>
 
-                    {activeSection === "usuarios" && (
-                      <UsuariosVisibilidadForm
-                        formData={formData}
-                        onFormChange={handleFormChange}
-                      />
-                    )}
+                    <div>
+                      {activeSection === "basicos" && <BasicInfoForm />}
 
-                    {activeSection === "configuracion" && (
-                      <ConfigurationForm
-                        formData={formData}
-                        onFormChange={handleFormChange}
-                      />
-                    )}
-                  </div>
-                </div>
+                      {activeSection === "precios" && <PricingForm />}
 
-                <div className="sticky bottom-4 z-[500] rounded-card border border-border-subtle bg-card p-3 sm:bottom-6 sm:rounded-card sm:p-4">
-                  <div className="flex items-center justify-between">
-                    <button
-                      type="button"
-                      onClick={() => navigateToSection("prev")}
-                      disabled={getCurrentSectionIndex() === 0}
-                      className={`flex items-center gap-1 rounded-control px-3 py-2 text-sm font-medium transition-all sm:gap-2 sm:rounded-card sm:px-4 sm:py-2.5 sm:text-base ${
-                        getCurrentSectionIndex() === 0
-                          ? "cursor-not-allowed text-muted"
-                          : "text-muted hover:bg-divider"
-                      }`}
-                    >
-                      <FiArrowLeft className="h-4 w-4" />
-                      <span className="hidden sm:inline">Anterior</span>
-                    </button>
-
-                    <div className="flex items-center gap-1 sm:gap-2">
-                      {sections.map((_, index) => (
-                        <div
-                          key={index}
-                          className={`h-1.5 w-1.5 rounded-full transition-all sm:h-2 sm:w-2 ${
-                            index === getCurrentSectionIndex()
-                              ? "w-4 bg-accent-bg sm:w-6"
-                              : index < getCurrentSectionIndex()
-                                ? "bg-success/10"
-                                : "bg-divider"
-                          }`}
+                      {activeSection === "ubicaciones" && (
+                        <LocationSelector
+                          onMapClick={onMapClick}
+                          origin={origin}
+                          destination={destination}
+                          onPlaceSelected={handlePlaceSelected}
+                          searchValue={searchValue}
+                          onSearchValueChange={setSearchValue}
+                          selectionMode={selectionMode}
+                          setSelectionMode={setSelectionMode}
+                          additionalDestinations={
+                            formData.additionalDestinations
+                          }
+                          onAddDestination={handleAddDestination}
+                          onRemoveDestination={handleRemoveDestination}
+                          onUpdateDestination={handleUpdateDestination}
                         />
-                      ))}
-                    </div>
-
-                    <div className="flex items-center gap-2 sm:gap-3">
-                      {getCurrentSectionIndex() < sections.length - 1 && (
-                        <button
-                          type="button"
-                          onClick={() => navigateToSection("next")}
-                          className="flex items-center gap-1 rounded-control bg-accent-bg px-3 py-2 text-sm font-medium text-white transition-all hover:bg-accent-bg sm:gap-2 sm:rounded-card sm:px-4 sm:py-2.5 sm:text-base"
-                        >
-                          <span className="hidden sm:inline">Siguiente</span>
-                          <span className="sm:hidden">Sig.</span>
-                          <FiChevronRight className="h-4 w-4" />
-                        </button>
                       )}
 
-                      {getCurrentSectionIndex() === sections.length - 1 && (
-                        <button
-                          type="submit"
-                          disabled={isSubmitting}
-                          className={`relative flex items-center gap-2 rounded-control bg-accent-bg px-4 py-2 text-sm font-semibold text-white transition-all hover:bg-accent-bg disabled:cursor-not-allowed disabled:opacity-50 sm:gap-3 sm:px-8 sm:py-3 sm:text-base`}
-                        >
-                          {isSubmitting ? (
-                            <>
-                              <div className="h-4 w-4 rounded-full border-2 border-white/30 border-t-white sm:h-5 sm:w-5" />
-                              <span className="hidden sm:inline">
-                                {id ? "Actualizando..." : "Creando..."}
-                              </span>
-                              <span className="sm:hidden">
-                                {id ? "Actualizando..." : "Creando..."}
-                              </span>
-                            </>
-                          ) : (
-                            <>
-                              <FiCheckCircle className="h-4 w-4 sm:h-5 sm:w-5" />
-                              <span className="hidden sm:inline">
-                                {id ? "Actualizar Paquete" : "Crear Paquete"}
-                              </span>
-                              <span className="sm:hidden">
-                                {id ? "Actualizar" : "Crear"}
-                              </span>
-                            </>
-                          )}
-                        </button>
+                      {activeSection === "imagenes" && (
+                        <DestinationImageManager
+                          destination={destination}
+                          onImagesChange={handleImagesChange}
+                          initialImages={formData.imagenes}
+                          isEdit={!!id} // Nuevo prop para mostrar mensaje en edición
+                        />
+                      )}
+
+                      {activeSection === "hotel" && (
+                        <HotelFinder
+                          destination={destination}
+                          onHotelSelect={handleHotelSelectedWrapper}
+                          selectedHotel={formData.hotel}
+                        />
+                      )}
+
+                      {activeSection === "mayoristas" && <MayoristasForm />}
+
+                      {activeSection === "itinerario" && (
+                        <div className="space-y-6 sm:space-y-8">
+                          {/* Header con icono */}
+                          <div className="text-center">
+                            <div className="group mb-3 inline-flex h-12 w-12 items-center justify-center rounded-card bg-destructive-bg sm:mb-4 sm:h-16 sm:w-16 sm:rounded-card">
+                              <FiFileText className="h-6 w-6 text-white transition-transform duration-300 group-hover:scale-110 sm:h-8 sm:w-8" />
+                            </div>
+                            <h3 className="mb-2 text-xl font-bold text-fg sm:text-2xl">
+                              Itinerario del Viaje
+                            </h3>
+                            <p className="px-4 text-sm text-muted sm:text-base">
+                              Describe el plan día por día con todos los
+                              detalles
+                            </p>
+                          </div>
+
+                          <div className="rounded-card border border-border-subtle bg-card p-4 sm:rounded-card sm:p-6">
+                            <label
+                              htmlFor={`${fieldId}-itinerario_texto`}
+                              className="mb-3 block text-sm font-medium text-fg"
+                            >
+                              Descripción del itinerario
+                            </label>
+                            <textarea
+                              id={`${fieldId}-itinerario_texto`}
+                              {...form.register("itinerario_texto")}
+                              rows="8"
+                              className="w-full resize-none rounded-control border border-border-subtle px-3 py-2 text-sm focus:border-transparent focus:ring-2 focus:ring-destructive/30 sm:rounded-card sm:px-4 sm:py-3 sm:text-base"
+                              placeholder="DÍA 1: Salida de CDMX...&#10;DÍA 2: Llegada a Madrid...&#10;&#10;Describe el plan día por día con todos los detalles importantes."
+                            />
+                          </div>
+                        </div>
+                      )}
+
+                      {activeSection === "usuarios" && (
+                        <UsuariosVisibilidadForm />
+                      )}
+
+                      {activeSection === "configuracion" && (
+                        <ConfigurationForm />
                       )}
                     </div>
                   </div>
-                </div>
-              </form>
+
+                  <div className="sticky bottom-4 z-[500] rounded-card border border-border-subtle bg-card p-3 sm:bottom-6 sm:rounded-card sm:p-4">
+                    <div className="flex items-center justify-between">
+                      <button
+                        type="button"
+                        onClick={() => navigateToSection("prev")}
+                        disabled={getCurrentSectionIndex() === 0}
+                        className={`flex items-center gap-1 rounded-control px-3 py-2 text-sm font-medium transition-all sm:gap-2 sm:rounded-card sm:px-4 sm:py-2.5 sm:text-base ${
+                          getCurrentSectionIndex() === 0
+                            ? "cursor-not-allowed text-muted"
+                            : "text-muted hover:bg-divider"
+                        }`}
+                      >
+                        <FiArrowLeft className="h-4 w-4" />
+                        <span className="hidden sm:inline">Anterior</span>
+                      </button>
+
+                      <div className="flex items-center gap-1 sm:gap-2">
+                        {sections.map((_, index) => (
+                          <div
+                            key={index}
+                            className={`h-1.5 w-1.5 rounded-full transition-all sm:h-2 sm:w-2 ${
+                              index === getCurrentSectionIndex()
+                                ? "w-4 bg-accent-bg sm:w-6"
+                                : index < getCurrentSectionIndex()
+                                  ? "bg-success/10"
+                                  : "bg-divider"
+                            }`}
+                          />
+                        ))}
+                      </div>
+
+                      <div className="flex items-center gap-2 sm:gap-3">
+                        {getCurrentSectionIndex() < sections.length - 1 && (
+                          <button
+                            type="button"
+                            onClick={() => navigateToSection("next")}
+                            className="flex items-center gap-1 rounded-control bg-accent-bg px-3 py-2 text-sm font-medium text-white transition-all hover:bg-accent-bg sm:gap-2 sm:rounded-card sm:px-4 sm:py-2.5 sm:text-base"
+                          >
+                            <span className="hidden sm:inline">Siguiente</span>
+                            <span className="sm:hidden">Sig.</span>
+                            <FiChevronRight className="h-4 w-4" />
+                          </button>
+                        )}
+
+                        {getCurrentSectionIndex() === sections.length - 1 && (
+                          <button
+                            type="submit"
+                            disabled={isSubmitting}
+                            className={`relative flex items-center gap-2 rounded-control bg-accent-bg px-4 py-2 text-sm font-semibold text-white transition-all hover:bg-accent-bg disabled:cursor-not-allowed disabled:opacity-50 sm:gap-3 sm:px-8 sm:py-3 sm:text-base`}
+                          >
+                            {isSubmitting ? (
+                              <>
+                                <div className="h-4 w-4 rounded-full border-2 border-white/30 border-t-white sm:h-5 sm:w-5" />
+                                <span className="hidden sm:inline">
+                                  {id ? "Actualizando..." : "Creando..."}
+                                </span>
+                                <span className="sm:hidden">
+                                  {id ? "Actualizando..." : "Creando..."}
+                                </span>
+                              </>
+                            ) : (
+                              <>
+                                <FiCheckCircle className="h-4 w-4 sm:h-5 sm:w-5" />
+                                <span className="hidden sm:inline">
+                                  {id ? "Actualizar Paquete" : "Crear Paquete"}
+                                </span>
+                                <span className="sm:hidden">
+                                  {id ? "Actualizar" : "Crear"}
+                                </span>
+                              </>
+                            )}
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </form>
+              </FormProvider>
             </div>
           </div>
         </div>

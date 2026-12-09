@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import { useState } from "react";
+import { useFormContext, useWatch } from "react-hook-form";
 import {
   FiUsers,
   FiGlobe,
@@ -12,63 +13,52 @@ import {
 } from "react-icons/fi";
 import { useNonAdminUsers } from "@/features/admin/hooks/useNonAdminUsers";
 
-const UsuariosVisibilidadForm = ({ formData, onFormChange }) => {
+/**
+ * Quién ve el paquete: público, por link privado o una lista de
+ * usuarios.
+ *
+ * No registra campos: son interruptores y botones, no inputs. Escribe
+ * con `setValue` y lee con `useWatch` los tres campos que le importan.
+ * `tipoAcceso` y `esPublico` se guardan juntos porque el backend quiere
+ * el booleano y la pantalla la etiqueta.
+ */
+const UsuariosVisibilidadForm = () => {
   const { usuarios, loading, error } = useNonAdminUsers();
+  const { control, setValue } = useFormContext();
+  const [tipoAcceso = "publico", usuariosSeleccionados = [], activo] = useWatch(
+    {
+      control,
+      name: ["tipoAcceso", "usuariosAutorizadosIds", "activo"],
+    },
+  );
   const [searchTerm, setSearchTerm] = useState("");
 
-  const handleTipoAccesoChange = (tipoAcceso) => {
-    console.log(`🔄 Tipo de acceso cambió:`, tipoAcceso);
-
-    // Actualizar tipoAcceso y esPublico
-    onFormChange({
-      target: { name: "tipoAcceso", value: tipoAcceso },
-    });
-
-    // Actualizar esPublico basado en el tipo
-    onFormChange({
-      target: { name: "esPublico", value: tipoAcceso === "publico" },
-    });
-
-    // Si cambia a link-privado, limpiar usuarios autorizados
-    if (tipoAcceso === "link-privado") {
-      onFormChange({
-        target: { name: "usuariosAutorizadosIds", value: [] },
-      });
-    }
+  const handleTipoAccesoChange = (nuevoTipo) => {
+    setValue("tipoAcceso", nuevoTipo);
+    setValue("esPublico", nuevoTipo === "publico");
+    // Un link privado no lleva lista: la que hubiera se queda colgando.
+    if (nuevoTipo === "link-privado") setValue("usuariosAutorizadosIds", []);
   };
 
-  // Función para manejar el cambio del toggle de activo/inactivo
-  const handleToggleChange = (fieldName, value) => {
-    console.log(`🔄 Toggle cambió - ${fieldName}:`, value);
-    onFormChange({
-      target: { name: fieldName, value: value },
-    });
-  };
+  const handleToggleChange = (fieldName, value) => setValue(fieldName, value);
 
   const handleToggleUsuario = (usuarioId) => {
-    const currentIds = formData.usuariosAutorizadosIds || [];
-    const isSelected = currentIds.includes(usuarioId);
-    const newIds = isSelected
-      ? currentIds.filter((id) => id !== usuarioId)
-      : [...currentIds, usuarioId];
-
-    onFormChange({
-      target: { name: "usuariosAutorizadosIds", value: newIds },
-    });
+    const isSelected = usuariosSeleccionados.includes(usuarioId);
+    setValue(
+      "usuariosAutorizadosIds",
+      isSelected
+        ? usuariosSeleccionados.filter((id) => id !== usuarioId)
+        : [...usuariosSeleccionados, usuarioId],
+    );
   };
 
-  const handleSelectAll = () => {
-    const allIds = filteredUsuarios.map((u) => u.id);
-    onFormChange({
-      target: { name: "usuariosAutorizadosIds", value: allIds },
-    });
-  };
+  const handleSelectAll = () =>
+    setValue(
+      "usuariosAutorizadosIds",
+      filteredUsuarios.map((u) => u.id),
+    );
 
-  const handleDeselectAll = () => {
-    onFormChange({
-      target: { name: "usuariosAutorizadosIds", value: [] },
-    });
-  };
+  const handleDeselectAll = () => setValue("usuariosAutorizadosIds", []);
 
   const filteredUsuarios = usuarios.filter((usuario) => {
     if (!searchTerm) return true;
@@ -79,9 +69,6 @@ const UsuariosVisibilidadForm = ({ formData, onFormChange }) => {
       usuario.correo?.toLowerCase().includes(search)
     );
   });
-
-  const usuariosSeleccionados = formData.usuariosAutorizadosIds || [];
-  const tipoAcceso = formData.tipoAcceso || "publico";
 
   return (
     <div className="space-y-6 sm:space-y-8">
@@ -421,7 +408,7 @@ const UsuariosVisibilidadForm = ({ formData, onFormChange }) => {
           <div className="flex items-center gap-3">
             <div
               className={`rounded-card p-2.5 transition-all duration-300 ${
-                formData.activo ? "bg-success-bg" : "bg-divider"
+                activo ? "bg-success-bg" : "bg-divider"
               }`}
             >
               <FiPackage className="h-5 w-5 text-white" />
@@ -431,9 +418,7 @@ const UsuariosVisibilidadForm = ({ formData, onFormChange }) => {
                 Estado del Paquete
               </h4>
               <p className="text-xs text-muted">
-                {formData.activo
-                  ? "Visible en la plataforma"
-                  : "Oculto para usuarios"}
+                {activo ? "Visible en la plataforma" : "Oculto para usuarios"}
               </p>
             </div>
           </div>
@@ -441,22 +426,22 @@ const UsuariosVisibilidadForm = ({ formData, onFormChange }) => {
           {/* Toggle switch mejorado */}
           <button
             type="button"
-            onClick={() => handleToggleChange("activo", !formData.activo)}
+            onClick={() => handleToggleChange("activo", !activo)}
             className={`relative inline-flex h-8 w-14 items-center rounded-full transition-all duration-300 focus:ring-2 focus:ring-offset-2 focus:outline-none ${
-              formData.activo
+              activo
                 ? "bg-success-bg focus:ring-success/30"
                 : "bg-divider focus:ring-border-subtle"
             }`}
             role="switch"
-            aria-checked={formData.activo}
+            aria-checked={activo}
           >
             <span
               className={`inline-block h-6 w-6 transform rounded-full bg-card transition-transform duration-300 ${
-                formData.activo ? "translate-x-7" : "translate-x-1"
+                activo ? "translate-x-7" : "translate-x-1"
               }`}
             >
               <span className="flex h-full items-center justify-center">
-                {formData.activo ? (
+                {activo ? (
                   <FiCheck className="h-3 w-3 text-success" />
                 ) : (
                   <FiX className="h-3 w-3 text-muted" />
@@ -469,7 +454,7 @@ const UsuariosVisibilidadForm = ({ formData, onFormChange }) => {
         {/* Indicador visual del estado */}
         <div
           className={`rounded-control border-2 p-3 ${
-            formData.activo
+            activo
               ? "border-success/25 bg-success/10"
               : "border-border-subtle bg-window"
           }`}
@@ -477,15 +462,15 @@ const UsuariosVisibilidadForm = ({ formData, onFormChange }) => {
           <div className="flex items-center gap-2">
             <div
               className={`h-2 w-2 rounded-full ${
-                formData.activo ? "animate-pulse bg-success-bg" : "bg-divider"
+                activo ? "animate-pulse bg-success-bg" : "bg-divider"
               }`}
             ></div>
             <span
               className={`text-sm font-semibold ${
-                formData.activo ? "text-success" : "text-muted"
+                activo ? "text-success" : "text-muted"
               }`}
             >
-              {formData.activo ? "Paquete Activo" : "Paquete Inactivo"}
+              {activo ? "Paquete Activo" : "Paquete Inactivo"}
             </span>
           </div>
         </div>

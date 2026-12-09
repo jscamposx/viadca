@@ -72,8 +72,10 @@ const montar = (paquete = null) =>
     ),
   });
 
+// Escribir un campo es lo que hace un subformulario registrado: los
+// nueve lo hacen por React Hook Form, no por un `onChange` del hook.
 const cambiar = (result, name, value) =>
-  act(() => result.current.handleFormChange({ target: { name, value } }));
+  act(() => result.current.form.setValue(name, value));
 
 const enviar = async (result, avisar) => {
   let error = null;
@@ -108,8 +110,8 @@ describe("usePackageForm", () => {
         "currentPatchPayload",
         "destination",
         "formData",
+        "form",
         "handleAddDestination",
-        "handleFormChange",
         "handleHotelSelected",
         "handleImagesChange",
         "handlePlaceSelected",
@@ -154,25 +156,6 @@ describe("usePackageForm", () => {
     cambiar(result, "precio_total", "9000");
     expect(result.current.formData.titulo).toBe("Mazatlán");
     expect(result.current.formData.precio_total).toBe("9000");
-  });
-
-  it("personas acepta solo dígitos, sin ceros delante y hasta 3", () => {
-    const { result } = montar();
-    cambiar(result, "personas", "04a2");
-    expect(result.current.formData.personas).toBe("42");
-    cambiar(result, "personas", "12345");
-    expect(result.current.formData.personas).toBe("123");
-    cambiar(result, "personas", "");
-    expect(result.current.formData.personas).toBe("");
-  });
-
-  it("elegir mayoristas deriva sus ids para el backend", () => {
-    const { result } = montar();
-    cambiar(result, "mayoristas", [
-      { id: "m1", nombre: "Uno" },
-      { id: "m2", nombre: "Dos" },
-    ]);
-    expect(result.current.formData.mayoristasIds).toEqual(["m1", "m2"]);
   });
 
   it("un formulario vacío no llega a la red y marca los campos", async () => {
