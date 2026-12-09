@@ -1,5 +1,6 @@
 import api from "./axiosConfig";
 import { setAccessToken, clearAccessToken } from "./tokenManager";
+import { tokenDeRespuesta } from "./parseResponse";
 import { buildPaginatedParams, type PaginatedParamsInput } from "./params";
 import type { IdEntidad } from "./queryKeys";
 
@@ -12,21 +13,20 @@ export interface LoginCredentials {
 
 const authService = {
   register: async (userData: Record<string, unknown>) => {
-    const response = await api.post("/usuarios/register", userData);
+    const response = await api.post<unknown>("/usuarios/register", userData);
     return response.data;
   },
 
   login: async (credentials: LoginCredentials) => {
-    const response = await api.post("/usuarios/login", credentials);
-    if (response?.data?.access_token) {
-      setAccessToken(response.data.access_token);
-    }
+    const response = await api.post<unknown>("/usuarios/login", credentials);
+    const token = tokenDeRespuesta(response.data);
+    if (token) setAccessToken(token);
     return response.data;
   },
 
   logout: async () => {
     try {
-      const response = await api.post("/usuarios/logout");
+      const response = await api.post<unknown>("/usuarios/logout");
       return response.data;
     } finally {
       clearAccessToken();
@@ -34,19 +34,21 @@ const authService = {
   },
 
   verifyEmail: async (token: string) => {
-    const response = await api.post("/usuarios/verify-email", { token });
+    const response = await api.post<unknown>("/usuarios/verify-email", {
+      token,
+    });
     return response.data;
   },
 
   forgotPassword: async (email: string) => {
-    const response = await api.post("/usuarios/forgot-password", {
+    const response = await api.post<unknown>("/usuarios/forgot-password", {
       correo: email,
     });
     return response.data;
   },
 
   resetPassword: async (token: string, newPassword: string) => {
-    const response = await api.post("/usuarios/reset-password", {
+    const response = await api.post<unknown>("/usuarios/reset-password", {
       token,
       nuevaContrasena: newPassword,
     });
@@ -54,56 +56,60 @@ const authService = {
   },
 
   getProfile: async () => {
-    const res = await api.get("/usuarios/profile");
+    const res = await api.get<unknown>("/usuarios/profile");
     return res.data;
   },
 
   updateProfile: async (userData: Record<string, unknown>) => {
-    const res = await api.patch("/usuarios/profile", userData);
+    const res = await api.patch<unknown>("/usuarios/profile", userData);
     return res.data;
   },
 
   getAllUsers: async (params: PaginatedParamsInput = {}) => {
-    const response = await api.get("/admin/usuarios", {
+    const response = await api.get<unknown>("/admin/usuarios", {
       params: buildPaginatedParams(params),
     });
     return response.data;
   },
 
   getUserById: async (id: IdEntidad) => {
-    const response = await api.get(`/admin/usuarios/${id}`);
+    const response = await api.get<unknown>(`/admin/usuarios/${id}`);
     return response.data;
   },
 
   getDeletedUsers: async () => {
-    const response = await api.get("/admin/usuarios/deleted/list");
+    const response = await api.get<unknown>("/admin/usuarios/deleted/list");
     return response.data;
   },
 
   getUserStats: async () => {
-    const response = await api.get("/admin/usuarios/stats/overview");
+    const response = await api.get<unknown>("/admin/usuarios/stats/overview");
     return response.data;
   },
 
   updateUserRole: async (id: IdEntidad, role: string) => {
-    const response = await api.patch(`/admin/usuarios/${id}/role`, {
+    const response = await api.patch<unknown>(`/admin/usuarios/${id}/role`, {
       rol: role,
     });
     return response.data;
   },
 
   softDeleteUser: async (id: IdEntidad) => {
-    const response = await api.patch(`/admin/usuarios/${id}/soft-delete`);
+    const response = await api.patch<unknown>(
+      `/admin/usuarios/${id}/soft-delete`,
+    );
     return response.data;
   },
 
   restoreUser: async (id: IdEntidad) => {
-    const response = await api.patch(`/admin/usuarios/${id}/restore`);
+    const response = await api.patch<unknown>(`/admin/usuarios/${id}/restore`);
     return response.data;
   },
 
   hardDeleteUser: async (id: IdEntidad) => {
-    const response = await api.post(`/admin/usuarios/${id}/hard-delete`);
+    const response = await api.post<unknown>(
+      `/admin/usuarios/${id}/hard-delete`,
+    );
     return response.data;
   },
 };

@@ -1,5 +1,6 @@
 import api from "./axiosConfig";
 import { aTexto } from "@/shared/utils/aTexto";
+import { esRegistro } from "@/shared/utils/esRegistro";
 
 const CONTACT_FIELDS = [
   "telefono",
@@ -83,8 +84,8 @@ const contactService = {
       },
       {},
     );
-    const res = await api.post("/contacto", payload);
-    contactoCache = normalize(res.data);
+    const res = await api.post<unknown>("/contacto", payload);
+    contactoCache = normalize(esRegistro(res.data) ? res.data : {});
     return contactoCache;
   },
 
@@ -95,19 +96,21 @@ const contactService = {
     const payload = Object.fromEntries(
       Object.entries(provided).map(([k, v]) => [k, toNullIfEmpty(v)]),
     );
-    const res = await api.patch("/contacto", payload);
-    contactoCache = normalize(res.data);
+    const res = await api.patch<unknown>("/contacto", payload);
+    contactoCache = normalize(esRegistro(res.data) ? res.data : {});
     return contactoCache;
   },
 
   async clearContacto(): Promise<ContactoNullable> {
-    const res = await api.delete("/contacto");
-    contactoCache = normalize(res.data);
+    const res = await api.delete<unknown>("/contacto");
+    contactoCache = normalize(esRegistro(res.data) ? res.data : {});
     return contactoCache;
   },
 
   async hardDeleteContacto(): Promise<unknown> {
-    const res = await api.delete("/contacto", { params: { hard: true } });
+    const res = await api.delete<unknown>("/contacto", {
+      params: { hard: true },
+    });
     contactoCache = null;
     return res.data;
   },

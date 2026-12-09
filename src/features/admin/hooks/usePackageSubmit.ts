@@ -4,8 +4,16 @@ import api from "@/shared/api";
 import { ROUTES } from "@/app/routes";
 import { devLog } from "@/shared/utils/devLogger";
 import { mensajeDeError } from "@/shared/api/parseResponse";
+import { esRegistro } from "@/shared/utils/esRegistro";
 import { hasChanges, preparePatchPayload } from "@/shared/utils/patchHelper";
 import { logPatchOperation } from "@/shared/utils/patchLogger";
+
+/** El `id` que devuelve el backend al crear, si viene reconocible. */
+const idDeRespuesta = (cuerpo: unknown): string | number | null => {
+  if (!esRegistro(cuerpo)) return null;
+  const id = cuerpo.id;
+  return typeof id === "string" || typeof id === "number" ? id : null;
+};
 import {
   PaqueteEdicionSchema,
   PaqueteFormSchema,
@@ -233,7 +241,7 @@ export function usePackageSubmit({
       logPatchOperation("create-success");
 
       return {
-        packageId: respuesta.data?.id || null,
+        packageId: idDeRespuesta(respuesta.data),
         packageTitle: formData.titulo,
         created: true,
       };

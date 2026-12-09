@@ -27,7 +27,7 @@ export const getDeletedByType = async <T = Record<string, unknown>>(
   if (!endpoint) {
     throw new Error(`Tipo de papelera desconocido: ${tipo}`);
   }
-  const res = await apiClient.get(endpoint);
+  const res = await apiClient.get<unknown>(endpoint);
   return desempaquetarLista<T>(res);
 };
 
@@ -39,7 +39,7 @@ export const restoreTrashItem = async (
   if (!buildEndpoint) {
     throw new Error(`Tipo de elemento desconocido: ${itemType}`);
   }
-  const res = await apiClient.patch(buildEndpoint(itemId));
+  const res = await apiClient.patch<unknown>(buildEndpoint(itemId));
   return res.data;
 };
 
@@ -48,21 +48,27 @@ export const hardDeleteTrashItem = async (
   itemType: TipoElementoPapelera,
 ) => {
   if (itemType === "usuario") {
-    const res = await apiClient.post(`/admin/usuarios/${itemId}/hard-delete`);
+    const res = await apiClient.post<unknown>(
+      `/admin/usuarios/${itemId}/hard-delete`,
+    );
     return res.data;
   }
   if (itemType === "paquete") {
-    const res = await apiClient.delete(`/admin/paquetes/${itemId}/hard`);
+    const res = await apiClient.delete<unknown>(
+      `/admin/paquetes/${itemId}/hard`,
+    );
     return res.data;
   }
   if (itemType === "mayorista") {
-    const res = await apiClient.delete(`/admin/mayoristas/${itemId}/hard`);
+    const res = await apiClient.delete<unknown>(
+      `/admin/mayoristas/${itemId}/hard`,
+    );
     return res.data;
   }
   throw new Error(`Tipo de elemento desconocido: ${String(itemType)}`);
 };
 
 export const emptyTrashAll = async () => {
-  const res = await apiClient.post("/admin/cleanup/hard-delete");
+  const res = await apiClient.post<unknown>("/admin/cleanup/hard-delete");
   return res.data;
 };

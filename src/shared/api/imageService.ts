@@ -1,20 +1,25 @@
 import apiClient from "./axiosConfig";
 import { cloudinaryService } from "@/shared/services/cloudinaryService";
 import type { IdEntidad } from "./queryKeys";
+import { esRegistro } from "@/shared/utils/esRegistro";
 
 export const uploadImageToPaquete = (
   paqueteId: IdEntidad,
   formData: FormData,
 ) => {
-  return apiClient.post(`/admin/paquetes/${paqueteId}/imagenes`, formData, {
-    headers: {
-      "Content-Type": "multipart/form-data",
+  return apiClient.post<unknown>(
+    `/admin/paquetes/${paqueteId}/imagenes`,
+    formData,
+    {
+      headers: {
+        "Content-Type": "multipart/form-data",
+      },
     },
-  });
+  );
 };
 
 export const deleteImageFromPaquete = (imagenId: IdEntidad) => {
-  return apiClient.delete(`/admin/paquetes/imagenes/${imagenId}`);
+  return apiClient.delete<unknown>(`/admin/paquetes/imagenes/${imagenId}`);
 };
 
 export const uploadToCloudinary = async (file: File, folder = "viajes_app") => {
@@ -78,7 +83,7 @@ export const uploadImageToPaqueteWithCloudinary = async (
     const response = await uploadImageToPaquete(paqueteId, formData);
 
     return {
-      ...response.data,
+      ...(esRegistro(response.data) ? response.data : {}),
       cloudinary: cloudinaryResult,
     };
   } catch (error) {

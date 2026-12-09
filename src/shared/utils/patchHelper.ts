@@ -1,4 +1,5 @@
 import { aTexto } from "./aTexto";
+import { esRegistro, comoArray, comoRegistros } from "./esRegistro";
 import { isNewImage, type ImageLikeObject } from "./imageUtils";
 import { sanitizeMoneda } from "./priceUtils";
 import { formatDateForBackend } from "./dateHelpers";
@@ -19,15 +20,6 @@ export type AnyRecord = Record<string, unknown>;
  * y "lo que no es lo esperado cuenta como vacio" es justamente lo que el
  * codigo ya hacia con `|| []` y `|| ""`.
  */
-const esRegistro = (valor: unknown): valor is AnyRecord =>
-  valor !== null && typeof valor === "object" && !Array.isArray(valor);
-
-const comoArray = (valor: unknown): unknown[] =>
-  Array.isArray(valor) ? valor : [];
-
-const comoRegistros = (valor: unknown): AnyRecord[] =>
-  comoArray(valor).filter(esRegistro);
-
 /**
  * Las imagenes. `ImageLikeObject` tiene todos sus campos opcionales, asi
  * que un registro cualquiera lo satisface en estructura; comprobar cada

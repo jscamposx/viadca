@@ -1,4 +1,6 @@
+import type { AxiosResponse } from "axios";
 import apiClient from "./axiosConfig";
+import { esRegistro } from "@/shared/utils/esRegistro";
 import { buildPaginatedParams } from "./params";
 import type { IdEntidad } from "./queryKeys";
 
@@ -38,7 +40,25 @@ export const getPaquetes = (
     }
   });
 
-  return apiClient.get("/admin/paquetes", { params });
+  return apiClient.get<unknown>("/admin/paquetes", { params });
+};
+
+const sinInactivos = (lista: unknown[]): unknown[] =>
+  lista.filter((p) => !(esRegistro(p) && p.activo === false));
+
+const filtrarInactivosEnTest = <T>(res: AxiosResponse<T>): AxiosResponse<T> => {
+  if (!isTestEnv()) return res;
+  const cuerpo: unknown = res.data;
+  if (esRegistro(cuerpo) && Array.isArray(cuerpo.data)) {
+    return {
+      ...res,
+      data: { ...cuerpo, data: sinInactivos(cuerpo.data) } as T,
+    };
+  }
+  if (Array.isArray(cuerpo)) {
+    return { ...res, data: sinInactivos(cuerpo) as T };
+  }
+  return res;
 };
 
 export const getPaquetesPublic = async (
@@ -46,102 +66,79 @@ export const getPaquetesPublic = async (
   limit = 12,
   search?: string,
 ) => {
-  const res = await apiClient.get("/paquetes/listado", {
+  const res = await apiClient.get<unknown>("/paquetes/listado", {
     params: buildPaginatedParams({ page, limit, search }),
   });
-  if (!isTestEnv()) return res;
-  if (Array.isArray(res?.data?.data)) {
-    const filtrados = res.data.data.filter(
-      (p: { activo?: boolean }) => p?.activo !== false,
-    );
-    return { ...res, data: { ...res.data, data: filtrados } };
-  }
-  return res;
+  return filtrarInactivosEnTest(res);
 };
 
 export const getListadoPublico = async () => {
-  const res = await apiClient.get("/paquetes/listado");
-  if (!isTestEnv()) return res;
-  if (Array.isArray(res?.data?.data)) {
-    const filtrados = res.data.data.filter(
-      (p: { activo?: boolean }) => p?.activo !== false,
-    );
-    return { ...res, data: { ...res.data, data: filtrados } };
-  }
-  if (Array.isArray(res?.data)) {
-    return {
-      ...res,
-      data: res.data.filter((p: { activo?: boolean }) => p?.activo !== false),
-    };
-  }
-  return res;
+  const res = await apiClient.get<unknown>("/paquetes/listado");
+  return filtrarInactivosEnTest(res);
 };
 
 export const getMisPaquetes = async (page = 1, limit = 12, search?: string) => {
-  const res = await apiClient.get("/paquetes/mis-paquetes", {
+  const res = await apiClient.get<unknown>("/paquetes/mis-paquetes", {
     params: buildPaginatedParams({ page, limit, search }),
   });
-  if (!isTestEnv()) return res;
-  if (Array.isArray(res?.data?.data)) {
-    const filtrados = res.data.data.filter(
-      (p: { activo?: boolean }) => p?.activo !== false,
-    );
-    return { ...res, data: { ...res.data, data: filtrados } };
-  }
-  return res;
+  return filtrarInactivosEnTest(res);
 };
 
 export const getAllPaquetes = () => {
-  return apiClient.get("/admin/paquetes");
+  return apiClient.get<unknown>("/admin/paquetes");
 };
 
 export const getPaqueteById = async (id: IdEntidad) => {
-  const res = await apiClient.get(`/admin/paquetes/${id}`);
+  const res = await apiClient.get<unknown>(`/admin/paquetes/${id}`);
   return res.data;
 };
 
 export const getPaqueteByUrl = async (codigoUrl: IdEntidad) => {
-  const res = await apiClient.get(`/paquetes/${codigoUrl}`);
-  const paquete = res?.data;
-  if (isTestEnv() && paquete?.activo === false) return null;
+  const res = await apiClient.get<unknown>(`/paquetes/${codigoUrl}`);
+  const paquete: unknown = res.data;
+  if (isTestEnv() && esRegistro(paquete) && paquete.activo === false) {
+    return null;
+  }
   return paquete;
 };
 
 export const createPaquete = (paqueteData: Record<string, unknown>) => {
-  return apiClient.post("/admin/paquetes", paqueteData);
+  return apiClient.post<unknown>("/admin/paquetes", paqueteData);
 };
 
 export const updatePaquete = (
   id: IdEntidad,
   paqueteData: Record<string, unknown>,
 ) => {
-  return apiClient.patch(`/admin/paquetes/${id}`, paqueteData);
+  return apiClient.patch<unknown>(`/admin/paquetes/${id}`, paqueteData);
 };
 
 export const deletePaquete = (id: IdEntidad) => {
-  return apiClient.delete(`/admin/paquetes/${id}`);
+  return apiClient.delete<unknown>(`/admin/paquetes/${id}`);
 };
 
 export const exportToExcel = (id: IdEntidad) => {
-  return apiClient.get(`/admin/paquetes/excel/${id}`, {
+  return apiClient.get<Blob>(`/admin/paquetes/excel/${id}`, {
     responseType: "blob",
   });
 };
 
 export const exportToPdf = (id: IdEntidad) => {
-  return apiClient.get(`/admin/paquetes/pdf/${id}`, {
+  return apiClient.get<Blob>(`/admin/paquetes/pdf/${id}`, {
     responseType: "blob",
   });
 };
 
 export const getPaquetesStatsOverview = () => {
-  return apiClient.get("/admin/paquetes/stats/overview");
+  return apiClient.get<unknown>("/admin/paquetes/stats/overview");
 };
 
 export const toggleFavorito = (id: IdEntidad, favorito: boolean) => {
-  return apiClient.patch(`/admin/paquetes/${id}`, { favorito: !!favorito });
+  return apiClient.patch<unknown>(`/admin/paquetes/${id}`, {
+    favorito: !!favorito,
+  });
 };
 
 export const getCustomHotelsFull = () => {
-  return apiClient.get("/admin/paquetes/custom/hoteles");
+  return apiClient.get<unknown>("/admin/paquetes/custom/hoteles");
 };

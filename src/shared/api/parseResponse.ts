@@ -1,4 +1,5 @@
 import type { z } from "zod";
+import { esRegistro } from "@/shared/utils/esRegistro";
 
 export interface RespuestaPaginada<T = Record<string, unknown>> {
   data: T[];
@@ -62,6 +63,19 @@ export function mensajeDeRespuesta(
 ): string {
   const mensaje = (respuesta as { message?: unknown } | null)?.message;
   return typeof mensaje === "string" && mensaje.trim() ? mensaje : porDefecto;
+}
+
+/**
+ * El `access_token` de una respuesta de sesion, si viene.
+ *
+ * Lo leen `authService.login` y el `login` de `AuthContext`, los dos sobre
+ * el dato crudo. Aqui en vez de en cada sitio para que "token vacio" y "sin
+ * token" signifiquen lo mismo en los dos.
+ */
+export function tokenDeRespuesta(respuesta: unknown): string | undefined {
+  if (!esRegistro(respuesta)) return undefined;
+  const token = respuesta.access_token;
+  return typeof token === "string" && token ? token : undefined;
 }
 
 /** Una cabecera de la respuesta de error, por ejemplo `retry-after`. */

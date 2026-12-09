@@ -3,23 +3,23 @@ import { buildPaginatedParams } from "./params";
 import type { IdEntidad } from "./queryKeys";
 
 export const getMayoristas = (page = 1, limit = 6, search?: string) => {
-  return apiClient.get("/admin/mayoristas", {
+  return apiClient.get<unknown>("/admin/mayoristas", {
     params: buildPaginatedParams({ page, limit, search }),
   });
 };
 
 export const getAllMayoristas = () => {
-  return apiClient.get("/admin/mayoristas", {
+  return apiClient.get<unknown>("/admin/mayoristas", {
     params: { noPagination: "true" },
   });
 };
 
 export const getMayoristaById = (id: IdEntidad) => {
-  return apiClient.get(`/admin/mayoristas/${id}`);
+  return apiClient.get<unknown>(`/admin/mayoristas/${id}`);
 };
 
 export const getMayoristaByClave = (clave: string) => {
-  return apiClient.get(`/mayoristas/${clave}`);
+  return apiClient.get<unknown>(`/mayoristas/${clave}`);
 };
 
 export const createMayorista = (mayoristaData: Record<string, unknown>) => {
@@ -30,20 +30,20 @@ export const createMayorista = (mayoristaData: Record<string, unknown>) => {
       method: "POST",
     });
   }
-  return apiClient.post("/admin/mayoristas", mayoristaData);
+  return apiClient.post<unknown>("/admin/mayoristas", mayoristaData);
 };
 
 export const updateMayorista = (
   id: IdEntidad,
   mayoristaData: Record<string, unknown>,
 ) => {
-  return apiClient.patch(`/admin/mayoristas/${id}`, mayoristaData);
+  return apiClient.patch<unknown>(`/admin/mayoristas/${id}`, mayoristaData);
 };
 
 export const deleteMayorista = (id: IdEntidad) => {
-  return apiClient.delete(`/admin/mayoristas/${id}`);
+  return apiClient.delete<unknown>(`/admin/mayoristas/${id}`);
 };
 
 export const getMayoristasStatsOverview = () => {
-  return apiClient.get("/admin/mayoristas/stats/overview");
+  return apiClient.get<unknown>("/admin/mayoristas/stats/overview");
 };

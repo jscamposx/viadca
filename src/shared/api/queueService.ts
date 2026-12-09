@@ -20,7 +20,7 @@ export interface QueueStatsFilters {
 }
 
 const getQueueStatus = async ({ signal }: { signal?: AbortSignal } = {}) => {
-  const res = await apiClient.get("/admin/queue/status", { signal });
+  const res = await apiClient.get<unknown>("/admin/queue/status", { signal });
   return res.data;
 };
 
@@ -40,7 +40,7 @@ const getQueueHistory = async (filters: QueueHistoryFilters = {}) => {
     params.append("offset", filters.offset.toString());
   }
 
-  const response = await apiClient.get(
+  const response = await apiClient.get<unknown>(
     `/admin/queue/history?${params.toString()}`,
   );
   return response.data;
@@ -55,19 +55,21 @@ const getQueueStats = async (filters: QueueStatsFilters = {}) => {
     params.append("usuarioId", filters.usuarioId.toString());
   }
 
-  const response = await apiClient.get(
+  const response = await apiClient.get<unknown>(
     `/admin/queue/stats?${params.toString()}`,
   );
   return response.data;
 };
 
 const getQueueStorage = async () => {
-  const response = await apiClient.get("/admin/queue/storage");
+  const response = await apiClient.get<unknown>("/admin/queue/storage");
   return response.data;
 };
 
 const cleanupQueue = async (daysToKeep = 30) => {
-  const response = await apiClient.post("/admin/queue/cleanup", { daysToKeep });
+  const response = await apiClient.post<unknown>("/admin/queue/cleanup", {
+    daysToKeep,
+  });
   return response.data;
 };
 

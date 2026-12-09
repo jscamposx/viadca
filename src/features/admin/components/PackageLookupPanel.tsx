@@ -16,6 +16,7 @@ import { formatPrecio, sanitizeMoneda } from "@/shared/utils/priceUtils";
 import { getImageUrl } from "@/shared/utils/imageUtils";
 import OptimizedImage from "@/shared/components/ui/OptimizedImage";
 import { toPackage } from "@/app/routes";
+import { esRegistro } from "@/shared/utils/esRegistro";
 import { Link } from "react-router-dom";
 import { cn } from "@/shared/utils/cn";
 import { aTexto } from "@/shared/utils/aTexto";
@@ -175,7 +176,10 @@ export default function PackageLookupPanel() {
     if (!codigoUrl) return null;
     try {
       const resp = await getPaquetes(1, 20, codigoUrl);
-      const list = resp?.data?.data || resp?.data || [];
+      const cuerpo: unknown = resp.data;
+      const list: unknown = esRegistro(cuerpo)
+        ? (cuerpo.data ?? cuerpo)
+        : cuerpo;
       if (Array.isArray(list)) {
         // buscar coincidencia exacta en cualquier forma del código
         const found = (list as PaqueteDeCotizador[]).find((p) =>

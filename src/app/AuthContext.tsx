@@ -5,6 +5,7 @@ import authService from "@/shared/api/authService";
 import type { LoginCredentials } from "@/shared/api/authService";
 import type { Usuario } from "@/shared/api/schemas/usuario";
 import { queryKeys } from "@/shared/api/queryKeys";
+import { tokenDeRespuesta } from "@/shared/api/parseResponse";
 import { clearAccessToken, setAccessToken } from "@/shared/api/tokenManager";
 import { useAuthSessionStore } from "./authSessionStore";
 import { obtenerPerfilValidado, useProfileQuery } from "./useProfileQuery";
@@ -90,9 +91,8 @@ export const AuthProvider = ({ children }: { children?: ReactNode }) => {
   const login = useCallback(
     async (credentials: LoginCredentials) => {
       const loginRes = await authService.login(credentials);
-      if (loginRes?.access_token) {
-        setAccessToken(loginRes.access_token);
-      }
+      const token = tokenDeRespuesta(loginRes);
+      if (token) setAccessToken(token);
       const userData = await updateProfile();
       return { usuario: userData };
     },
