@@ -3,8 +3,39 @@ import { isNewImage, type ImageLikeObject } from "./imageUtils";
 import { sanitizeMoneda } from "./priceUtils";
 import { formatDateForBackend } from "./dateHelpers";
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-export type AnyRecord = Record<string, any>;
+export type AnyRecord = Record<string, unknown>;
+
+/**
+ * Tres lectores para las claves de un `AnyRecord`.
+ *
+ * `AnyRecord` era `Record<string, any>`, y ese unico `any` producia **98 de
+ * los 287 avisos `no-unsafe-*` del repo**, el 34%, todos en este archivo.
+ * No eran cerrables endureciendo los esquemas Zod, que es lo que el plan
+ * daba por supuesto: aqui no se valida una respuesta, se comparan dos
+ * objetos del formulario clave por clave, y la forma es generica por
+ * diseño.
+ *
+ * Con `unknown` el compilador obliga a decir que se espera en cada lectura,
+ * y "lo que no es lo esperado cuenta como vacio" es justamente lo que el
+ * codigo ya hacia con `|| []` y `|| ""`.
+ */
+const esRegistro = (valor: unknown): valor is AnyRecord =>
+  valor !== null && typeof valor === "object" && !Array.isArray(valor);
+
+const comoArray = (valor: unknown): unknown[] =>
+  Array.isArray(valor) ? valor : [];
+
+const comoRegistros = (valor: unknown): AnyRecord[] =>
+  comoArray(valor).filter(esRegistro);
+
+/**
+ * Las imagenes. `ImageLikeObject` tiene todos sus campos opcionales, asi
+ * que un registro cualquiera lo satisface en estructura; comprobar cada
+ * campo de cada imagen en cada comparacion seria validar dos veces lo que
+ * el esquema Zod ya mira al entrar.
+ */
+const comoImagenes = (valor: unknown): ImageLikeObject[] =>
+  comoRegistros(valor);
 
 export interface ImageChangeAnalysis {
   hasChanges: boolean;
@@ -126,13 +157,13 @@ export const preparePatchPayload = (
     payload.tipoAcceso === "privado" ||
     currentFormData.tipoAcceso === "privado"
   ) {
-    const originalUsuariosIds = [
-      ...(originalPackage?.usuariosAutorizados || []).map(
-        (u: AnyRecord) => u.id,
-      ),
-    ].sort();
+    const originalUsuariosIds = comoRegistros(
+      originalPackage?.usuariosAutorizados,
+    )
+      .map((u) => u.id)
+      .sort();
     const currentUsuariosIds = [
-      ...(currentFormData.usuariosAutorizadosIds || []),
+      ...comoArray(currentFormData.usuariosAutorizadosIds),
     ].sort();
 
     const idsChanged =
@@ -144,7 +175,7 @@ export const preparePatchPayload = (
         currentFormData.usuariosAutorizadosIds || [];
     }
   } else if (payload.tipoAcceso && payload.tipoAcceso !== "privado") {
-    if ((originalPackage?.usuariosAutorizados || []).length > 0) {
+    if (comoArray(originalPackage?.usuariosAutorizados).length > 0) {
       payload.usuariosAutorizadosIds = [];
     }
   }
@@ -236,21 +267,23 @@ const normalizePackageData = (
 ): AnyRecord => {
   if (!data) return {};
 
-  let itinerarioTexto: string = data.itinerario_texto || "";
-  if (!itinerarioTexto && Array.isArray(data.itinerarios)) {
-    const itinerarioOrdenado = [...data.itinerarios].sort(
-      (a: AnyRecord, b: AnyRecord) => a.dia_numero - b.dia_numero,
+  let itinerarioTexto = aTexto(data.itinerario_texto);
+  if (!itinerarioTexto) {
+    const itinerarioOrdenado = comoRegistros(data.itinerarios).sort(
+      (a, b) => Number(a.dia_numero) - Number(b.dia_numero),
     );
 
     itinerarioTexto = itinerarioOrdenado
-      .map((item: AnyRecord) => `DÍA ${item.dia_numero}: ${item.descripcion}`)
+      .map(
+        (item) => `DÍA ${aTexto(item.dia_numero)}: ${aTexto(item.descripcion)}`,
+      )
       .join("\n\n");
   }
 
   return {
     titulo: data.titulo || "",
-    fecha_inicio: formatDateForBackend(data.fecha_inicio),
-    fecha_fin: formatDateForBackend(data.fecha_fin),
+    fecha_inicio: formatDateForBackend(aTexto(data.fecha_inicio)),
+    fecha_fin: formatDateForBackend(aTexto(data.fecha_fin)),
     incluye: data.incluye || null,
     no_incluye: data.no_incluye || null,
     requisitos: data.requisitos || null,
@@ -261,24 +294,22 @@ const normalizePackageData = (
       data.personas === ""
         ? null
         : (() => {
-            const parsed = parseInt(String(data.personas), 10);
+            const parsed = parseInt(aTexto(data.personas), 10);
             return Number.isNaN(parsed) || parsed <= 0 ? null : parsed;
           })(),
     precio_vuelo: toOptionalFloat(data.precio_vuelo),
     precio_hospedaje: toOptionalFloat(data.precio_hospedaje),
-    descuento: data.descuento ? parseFloat(String(data.descuento)) : null,
-    anticipo: data.anticipo ? parseFloat(String(data.anticipo)) : null,
+    descuento: data.descuento ? parseFloat(aTexto(data.descuento)) : null,
+    anticipo: data.anticipo ? parseFloat(aTexto(data.anticipo)) : null,
     notas: data.notas || null,
     activo: Boolean(data.activo),
     esPublico: data.esPublico !== undefined ? Boolean(data.esPublico) : true,
     tipoAcceso: data.tipoAcceso || (data.esPublico ? "publico" : "privado"),
     usuariosAutorizadosIds: data.usuariosAutorizados
-      ? data.usuariosAutorizados.map((u: AnyRecord) => u.id)
-      : Array.isArray(data.usuariosAutorizadosIds)
-        ? data.usuariosAutorizadosIds
-        : [],
+      ? comoRegistros(data.usuariosAutorizados).map((u) => u.id)
+      : comoArray(data.usuariosAutorizadosIds),
     itinerario_texto: itinerarioTexto,
-    moneda: sanitizeMoneda(data.moneda),
+    moneda: sanitizeMoneda(aTexto(data.moneda)),
 
     origen: data.origen || "",
     origen_lat: parseFloat(String(data.origen_lat)) || null,
@@ -294,7 +325,7 @@ const hasDestinationChanges = (
   original: AnyRecord | null | undefined,
   current: AnyRecord,
 ): boolean => {
-  const origFirst: AnyRecord = original?.destinos?.[0] || {};
+  const origFirst: AnyRecord = comoRegistros(original?.destinos)[0] ?? {};
   const originalDestino = {
     ciudad: origFirst.ciudad || origFirst.destino || original?.destino || "",
     estado: origFirst.estado || null,
@@ -315,21 +346,20 @@ const hasDestinationChanges = (
   };
   if (!isEqual(originalDestino, currentDestino)) return true;
 
-  const originalAdditional = (original?.destinos || [])
+  const originalAdditional = comoRegistros(original?.destinos)
     .slice(1)
-    .map((d: AnyRecord) => ({
+    .map((d) => ({
       ciudad: d.ciudad || d.destino || "",
       estado: d.estado || null,
       pais: d.pais || null,
       lat: d.destino_lat || null,
       lng: d.destino_lng || null,
     }));
-  const currentAdditionalSource: AnyRecord[] =
-    current.additionalDestinationsDetailed &&
-    current.additionalDestinationsDetailed.length
-      ? current.additionalDestinationsDetailed
-      : current.additionalDestinations || [];
-  const currentAdditionalRaw = currentAdditionalSource.map((d: AnyRecord) => ({
+  const detallados = comoRegistros(current.additionalDestinationsDetailed);
+  const currentAdditionalSource: AnyRecord[] = detallados.length
+    ? detallados
+    : comoRegistros(current.additionalDestinations);
+  const currentAdditionalRaw = currentAdditionalSource.map((d) => ({
     ciudad: d.ciudad || d.name || "",
     estado: d.estado || null,
     pais: d.pais || null,
@@ -345,8 +375,8 @@ const hasDestinationChanges = (
       orig.ciudad === curr.ciudad &&
       orig.estado === curr.estado &&
       orig.pais === curr.pais &&
-      parseFloat(String(orig.lat)) === parseFloat(String(curr.lat)) &&
-      parseFloat(String(orig.lng)) === parseFloat(String(curr.lng))
+      parseFloat(aTexto(orig.lat)) === parseFloat(aTexto(curr.lat)) &&
+      parseFloat(aTexto(orig.lng)) === parseFloat(aTexto(curr.lng))
     );
   });
 };
@@ -362,7 +392,7 @@ const buildDestinosPayload = (formData: AnyRecord): AnyRecord[] => {
       return {
         ciudad: parts[0] ?? "",
         estado: null,
-        pais: formData.destino_pais || null,
+        pais: aTexto(formData.destino_pais) || null,
       };
     }
     if (parts.length === 2) {
@@ -375,28 +405,28 @@ const buildDestinosPayload = (formData: AnyRecord): AnyRecord[] => {
     };
   };
 
+  const mostrado = aTexto(formData.destino);
   const first = {
-    ciudad: formData.destino_ciudad || parseDisplay(formData.destino).ciudad,
-    estado: formData.destino_estado || parseDisplay(formData.destino).estado,
-    pais: formData.destino_pais || parseDisplay(formData.destino).pais,
+    ciudad: aTexto(formData.destino_ciudad) || parseDisplay(mostrado).ciudad,
+    estado: aTexto(formData.destino_estado) || parseDisplay(mostrado).estado,
+    pais: aTexto(formData.destino_pais) || parseDisplay(mostrado).pais,
     destino_lat: parseFloat(String(formData.destino_lat)) || null,
     destino_lng: parseFloat(String(formData.destino_lng)) || null,
     orden: 1,
   };
 
-  const additionalSource: AnyRecord[] =
-    formData.additionalDestinationsDetailed &&
-    formData.additionalDestinationsDetailed.length
-      ? formData.additionalDestinationsDetailed
-      : formData.additionalDestinations || [];
+  const detallados = comoRegistros(formData.additionalDestinationsDetailed);
+  const additionalSource: AnyRecord[] = detallados.length
+    ? detallados
+    : comoRegistros(formData.additionalDestinations);
 
-  const additional = additionalSource.map((d: AnyRecord, idx: number) => ({
+  const additional = additionalSource.map((d, idx) => ({
     ciudad: d.ciudad || d.name || "",
     estado: d.estado || null,
     pais:
       d.pais ||
-      formData.destino_pais ||
-      parseDisplay(formData.destino).pais ||
+      aTexto(formData.destino_pais) ||
+      parseDisplay(mostrado).pais ||
       null,
     destino_lat: parseFloat(String(d.lat)) || null,
     destino_lng: parseFloat(String(d.lng)) || null,
@@ -409,14 +439,14 @@ const hasMayoristasChanges = (
   original: AnyRecord | null | undefined,
   current: AnyRecord,
 ): boolean => {
-  if (!original && current.mayoristasIds && current.mayoristasIds.length > 0) {
+  if (!original && comoArray(current.mayoristasIds).length > 0) {
     return true;
   }
 
-  const originalIds = [
-    ...(original?.mayoristas || []).map((m: AnyRecord) => m.id),
-  ].sort();
-  const currentIds = [...(current.mayoristasIds || [])].sort();
+  const originalIds = comoRegistros(original?.mayoristas)
+    .map((m) => m.id)
+    .sort();
+  const currentIds = [...comoArray(current.mayoristasIds)].sort();
 
   return !isEqual(originalIds, currentIds);
 };
@@ -425,8 +455,8 @@ export const analyzeImageChanges = (
   original: AnyRecord | null | undefined,
   current: AnyRecord,
 ): ImageChangeAnalysis => {
-  const originalImages: ImageLikeObject[] = original?.imagenes || [];
-  const currentImages: ImageLikeObject[] = current.imagenes || [];
+  const originalImages = comoImagenes(original?.imagenes);
+  const currentImages = comoImagenes(current.imagenes);
 
   if (originalImages.length !== currentImages.length) {
     return {
@@ -527,8 +557,10 @@ const hasHotelChanges = (
   original: AnyRecord | null | undefined,
   current: AnyRecord,
 ): boolean => {
-  const originalHotel: AnyRecord | undefined = original?.hotel;
-  const currentHotel: AnyRecord | undefined = current.hotel;
+  const originalHotel = esRegistro(original?.hotel)
+    ? original.hotel
+    : undefined;
+  const currentHotel = esRegistro(current.hotel) ? current.hotel : undefined;
 
   if (!originalHotel && !currentHotel) return false;
   if (Boolean(originalHotel) !== Boolean(currentHotel)) return true;
@@ -545,8 +577,8 @@ const hasHotelChanges = (
   };
   if (!isEqual(originalBasic, currentBasic)) return true;
 
-  const origImgs: ImageLikeObject[] = originalHotel?.imagenes || [];
-  const currImgs: ImageLikeObject[] = currentHotel?.imagenes || [];
+  const origImgs = comoImagenes(originalHotel?.imagenes);
+  const currImgs = comoImagenes(currentHotel?.imagenes);
   if (origImgs.length !== currImgs.length) return true;
 
   const originalKeys = new Set(

@@ -172,6 +172,56 @@ describe("preparePatchPayload", () => {
   });
 });
 
+/**
+ * Lo que salio al pasar `AnyRecord` de `any` a `unknown`.
+ *
+ * Son dos defectos que el `any` tapaba, los dos del mismo tipo: un valor que
+ * no es un numero pasando por `String()` y de ahi a `parseFloat`. Se fijan
+ * aqui para que la decision sea explicita, no para declararlos correctos.
+ */
+describe("lo que el tipado destapo", () => {
+  it("un objeto donde se espera un numero ya no se convierte en NaN", () => {
+    // `String({})` da "[object Object]" y `parseInt` de eso da NaN, que esta
+    // funcion traduce a null. Con `aTexto` un objeto cuenta como vacio, que
+    // es lo que el `|| ""` de alrededor ya queria decir. El resultado
+    // visible es el mismo (null), pero por la via correcta.
+    const original = { ...paquete, personas: 4 };
+    const payload = preparePatchPayload(original, {
+      ...original,
+      personas: { inesperado: true },
+    });
+    expect(payload.personas).toBeNull();
+  });
+
+  it("DEFECTO VIVO: dos destinos sin coordenadas se comparan distintos", () => {
+    // `hasDestinationChanges` compara las coordenadas con
+    // `parseFloat(...) === parseFloat(...)`, y cuando faltan las dos eso es
+    // `NaN === NaN`, que es **false**. Asi que un paquete con un destino
+    // adicional sin lat/lng manda `destinos` en CADA patch, aunque no se
+    // haya tocado nada.
+    //
+    // Es ANTERIOR a este cambio: con `String(null)` daba `parseFloat("null")`,
+    // que tambien es NaN. No se arregla aqui porque cambia el payload de un
+    // PATCH y el panel no se puede recorrer a mano en este entorno.
+    const conDestino = {
+      ...paquete,
+      destinos: [
+        { ciudad: "Roma", destino_lat: 41.9, destino_lng: 12.5, orden: 1 },
+        { ciudad: "Siena", orden: 2 },
+      ],
+      destino: "Roma",
+      destino_lat: 41.9,
+      destino_lng: 12.5,
+    };
+    const payload = preparePatchPayload(conDestino, {
+      ...conDestino,
+      destino_ciudad: "Roma",
+      additionalDestinations: [{ ciudad: "Siena" }],
+    });
+    expect(payload.destinos).toBeDefined();
+  });
+});
+
 describe("hasChanges", () => {
   it("distingue un payload vacío de uno con datos", () => {
     expect(hasChanges({})).toBe(false);

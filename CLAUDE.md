@@ -241,10 +241,19 @@ comprobación de tipos (`recommendedTypeChecked` + `projectService`).
 Dos cosas que conviene saber de esa configuración:
 
 - **La familia `no-unsafe-*` entra en aviso, no en error**, y es
-  deliberado: son 287 hallazgos y casi todos nacen del mismo sitio —el
-  borde de la API, donde `parseResponse` devuelve el dato crudo casteado
-  a propósito (excepción 7)—. Cerrarlos de verdad es endurecer los
-  esquemas Zod, no poner `as` por encima. Las de promesas sí quedan en
+  deliberado. **Pero la razón que estaba escrita aquí era falsa en un
+  tercio.** Decía que los 287 nacían "casi todos" del borde de la API y
+  que cerrarlos era endurecer los esquemas Zod. Medido por archivo:
+  **98 de los 287 —el 34%— estaban en `patchHelper.ts`**, que no valida
+  ninguna respuesta. Ahí se comparan dos objetos del formulario clave por
+  clave, y los 98 salían de **un solo `any`**: `AnyRecord =
+Record<string, any>`. Ningún esquema Zod los habría tocado.
+  Ya están cerrados (ver abajo). Quedan **186**, y para esos sí vale la
+  descripción: `cloudinaryService` (28), `packagesService` (22),
+  `geocodingService` (21), `authService` (19) y consumidores que leen de
+  los tipos laxos. Dos de esos cuatro no son el backend propio sino APIs
+  de terceros, así que "endurecer los esquemas Zod" ahí significa
+  escribir esquemas que hoy no existen. Las de promesas sí quedan en
   **error**, que son las que producen fallos reales.
 - **`no-misused-promises` corre con `checksVoidReturn.attributes`
   apagado**, que es lo que typescript-eslint documenta para React: un
@@ -267,14 +276,54 @@ el `Promise.reject` del interceptor de axios se quedan con un
 `String(x || "")` sobre un `unknown` del borde de la API: si llega un
 objeto, eso pinta `"[object Object]"` en la pantalla.
 
+### `patchHelper` sin `any`: 98 avisos, y dos defectos debajo
+
+`AnyRecord` pasó de `Record<string, any>` a `Record<string, unknown>`.
+Eso cerró **101 avisos** (300 → 199) y el radio de impacto fue pequeño y
+medible: **31 errores de tipo, 30 en el propio archivo y uno en
+`PatchPreview`**.
+
+El patrón del arreglo son tres lectores que estrechan al leer una clave
+—`esRegistro` (predicado), `comoArray`, `comoRegistros` y `comoImagenes`—
+bajo una sola regla: **lo que no es lo esperado cuenta como vacío**, que
+es exactamente lo que el código ya decía con `|| []` y `|| ""`. No hizo
+falta **ni un `as`**: el único que escribí lo marcó
+`no-unnecessary-type-assertion` y, comprobado, sobraba de verdad —
+`Record<string, unknown>[]` ya es asignable a `ImageLikeObject[]`, porque
+ese tipo tiene todos sus campos opcionales.
+
+**Endurecer el tipo destapó dos defectos**, los dos de la misma familia:
+un valor que no es número pasando por `String()` y de ahí a `parseFloat`.
+
+1. **Cinco sitios con `String(objeto)`**, que da `"[object Object]"` y de
+   ahí `NaN`: `personas`, `descuento`, `anticipo` y las dos coordenadas
+   de los destinos adicionales. Los marcó `no-base-to-string` en cuanto
+   el tipo dejó de ser `any` — la regla no puede verlo a través de un
+   `any`. Pasan a `aTexto`, que es para lo que existe. El resultado
+   visible es el mismo (`null`), pero por la vía correcta.
+2. **Un defecto vivo que no se arregló**, y es el interesante:
+   `hasDestinationChanges` compara coordenadas con
+   `parseFloat(a) === parseFloat(b)`, y **cuando faltan las dos eso es
+   `NaN === NaN`, que es `false`**. Así que un paquete con un destino
+   adicional sin lat/lng manda `destinos` en **cada** PATCH, aunque no se
+   haya tocado nada. Es **anterior** al cambio: `String(null)` daba
+   `parseFloat("null")`, que también es `NaN`.
+   **Medido con un control**, no deducido: las mismas entradas con
+   coordenadas omiten `destinos` ("bien"), y sin ellas lo mandan. Hay una
+   prueba que lo fija, con el nombre en mayúsculas para que no se
+   confunda con comportamiento correcto.
+   No se arregló porque cambia el payload de un PATCH y el panel no se
+   puede recorrer a mano aquí. Es una línea: comparar con el `isEqual`
+   que ya está en el archivo, o tratar dos `NaN` como iguales.
+
 Deuda conocida, con dueño asignado por fase:
 
 - **`pnpm lint` ya da cero errores** (155 en `main` → 124 al cerrar la
-  fase 7 → 101 en la 8 → 59 al empezar la 9 → **0**). Quedan **300
-  avisos**: 287 de la familia `no-unsafe-*` (ver arriba: el borde de la
-  API) y 13 de `react-hooks/exhaustive-deps`. **Los 11 de `jsx-a11y` ya
-  no están**: esa deuda se cerró y sus once reglas corren en error (ver
-  más abajo).
+  fase 7 → 101 en la 8 → 59 al empezar la 9 → **0**). Quedan **199
+  avisos**: 186 de la familia `no-unsafe-*` (ver arriba) y 13 de
+  `react-hooks/exhaustive-deps`. **Los 11 de `jsx-a11y` ya no están**, ni
+  los 98 de `patchHelper`: las dos deudas se cerraron y las once reglas
+  de `jsx-a11y` corren en error.
   **El plan decía "quitar los overrides de `max-lines` por archivo" y no
   había ninguno que quitar**: esa regla nunca se configuró.
   En la fase 8 entraron `@tanstack/eslint-plugin-query` (`flat/recommended`) y

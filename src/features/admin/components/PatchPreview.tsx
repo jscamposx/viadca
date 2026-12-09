@@ -27,7 +27,7 @@ const PatchPreview = ({
 
   // Determinar moneda primero (antes de formatear precios) para consistencia
   const monedaPatch = sanitizeMoneda(
-    patchPayload?.moneda || patchPayload?.currency || "MXN",
+    aTexto(patchPayload?.moneda) || aTexto(patchPayload?.currency) || "MXN",
   );
 
   const isMeaningfulPrice = (value: unknown) => {
