@@ -199,9 +199,11 @@ curl -A facebookexternalhit https://www.viadca.app/paquetes/<codigo> | grep "og:
 
 ## 10. Estado actual
 
-**Fases 1 a 8 completadas. Fase 9 empezada:** `src/shared/api` y
-`src/shared/utils` ya están en TypeScript (37 `.ts`, con los tipos del
-dominio derivados de 16 esquemas Zod por `z.infer`, no escritos a mano).
+**Las nueve fases están completadas.** `src` es TypeScript entero: 264
+archivos `.ts`/`.tsx` y **cero `.js`/`.jsx`**, con los tipos del dominio
+derivados de 16 esquemas Zod por `z.infer`, no escritos a mano. Los
+únicos `.js` que quedan son los cinco de la raíz y `scripts/`, que
+corren en Node, no en el navegador.
 
 **Todos los formularios están en React Hook Form + Zod**, el de paquete
 incluido. Los esquemas viven en `features/<dominio>/schemas.ts` (auth,
@@ -225,18 +227,48 @@ entró donde salió `handleFormChange`.
 **Los subformularios del paquete ya están conectados a RHF** — ver
 "El formulario de paquete en RHF" más abajo.
 
-Queda de la fase 9: convertir los `.js` y `.jsx` restantes para poder
-quitar `allowJs` y encender `typescript-eslint` con comprobación de
-tipos.
+**El tsconfig y el linter están endurecidos:** sin `allowJs`, con
+`noUncheckedIndexedAccess`, y `typescript-eslint` corriendo con
+comprobación de tipos (`recommendedTypeChecked` + `projectService`).
+
+Dos cosas que conviene saber de esa configuración:
+
+- **La familia `no-unsafe-*` entra en aviso, no en error**, y es
+  deliberado: son 287 hallazgos y casi todos nacen del mismo sitio —el
+  borde de la API, donde `parseResponse` devuelve el dato crudo casteado
+  a propósito (excepción 7)—. Cerrarlos de verdad es endurecer los
+  esquemas Zod, no poner `as` por encima. Las de promesas sí quedan en
+  **error**, que son las que producen fallos reales.
+- **`no-misused-promises` corre con `checksVoidReturn.attributes`
+  apagado**, que es lo que typescript-eslint documenta para React: un
+  `onClick={async …}` y el `onSubmit={handleSubmit(enviar)}` de React
+  Hook Form devuelven promesa por diseño. Eran los 49 hallazgos y
+  ninguno era un fallo. Las 40 promesas de fuego-y-olvido
+  (`navigate`, `invalidateQueries`, `logout`, `refetch`, los sondeos)
+  llevan ahora `void` escrito delante.
+
+**Ojo con `eslint --fix` en este repo.** `no-unnecessary-type-assertion`
+le quitó cuatro aserciones que sí cargaban peso, y la de `usePackage`
+costó 12 errores de tipo en `PackageViewPage`. La regla no ve el
+ensanchamiento de `Paquete` a `PaqueteDetallado` porque la firma de
+índice de `z.looseObject` las hace estructuralmente intercambiables —el
+mismo mecanismo que arruina un `Omit` sobre esos tipos—. Esa aserción y
+el `Promise.reject` del interceptor de axios se quedan con un
+`eslint-disable-next-line` y su razón escrita al lado.
+
+`src/shared/utils/aTexto.ts` existe porque 18 sitios hacían
+`String(x || "")` sobre un `unknown` del borde de la API: si llega un
+objeto, eso pinta `"[object Object]"` en la pantalla.
 
 Deuda conocida, con dueño asignado por fase:
 
-- **`pnpm lint` falla con 59 errores y 28 warnings, y es preexistente**
-  (en `main` eran 155 y 28; al cerrar la fase 7 eran 124 y la 8, 101; la
-  migración a TypeScript cierra unos 16 por carpeta convertida). Son casi todos
-  `no-unused-vars`, parámetros de `catch` sin usar y `no-prototype-builtins`.
-  **La puerta de cada fase es "sin errores nuevos", no "cero errores"**; la
-  migración final a TypeScript (fase 9) los cierra todos.
+- **`pnpm lint` ya da cero errores** (155 en `main` → 124 al cerrar la
+  fase 7 → 101 en la 8 → 59 al empezar la 9 → **0**). Quedan **311
+  avisos**: 287 de la familia `no-unsafe-*` (ver arriba: el borde de la
+  API), 13 de `react-hooks/exhaustive-deps` y 11 de `jsx-a11y`, que son
+  la deuda de accesibilidad listada más abajo.
+  **El plan decía "quitar los overrides de `max-lines` por archivo" y no
+  había ninguno que quitar**: esa regla nunca se configuró.
   En la fase 8 entraron `@tanstack/eslint-plugin-query` (`flat/recommended`) y
   `no-restricted-imports` sobre `axios` y `axiosConfig` fuera de
   `src/shared/api/**`, ambos en **error** y con cero infracciones.
@@ -246,6 +278,13 @@ Deuda conocida, con dueño asignado por fase:
   `README_SEO.md` lo documenta como activo. Decidir: cablearlo (declarar las
   deps + script `start`) o borrarlo. Mientras no se decida, las vistas previas
   en WhatsApp las sirven solo las etiquetas OG estáticas de `index.html`.
+- **`/admin/usuarios` no enseña nunca el error de carga.** `useUsers`
+  devuelve `error` y la página no lo renderizaba: si la petición falla, el
+  administrador ve el estado vacío ("no hay usuarios") en vez de un
+  aviso. Al tipar se quitó el destructurado sin usar, pero **no se
+  inventó un banner para una pantalla que no se puede verificar a ojo en
+  este entorno** (no hay credenciales). Es el arreglo de una línea más
+  pendiente del panel.
 - **`nginx.conf` es una plantilla, no está desplegada**: su `server_name` lleva
   el esquema `https://` (sintaxis inválida en nginx), los certificados están
   comentados y el `root` apunta a un nombre de proyecto viejo.
@@ -310,10 +349,43 @@ parece estar funcionando.
 
 ### TypeScript
 
-`tsconfig.json` con `allowJs: true` y `checkJs: false`: los `.js` conviven
-sin comprobarse hasta que les toca reescribirse. La fase 9 quita `allowJs`.
+`tsconfig.json` en `strict`, con `noUncheckedIndexedAccess` y
+`verbatimModuleSyntax`. Ya no hay `allowJs`: `src` es TypeScript entero.
 TypeScript 7 retiró `baseUrl`, así que `paths` se resuelve relativo al
 tsconfig.
+
+**`noUncheckedIndexedAccess` se cerró con guardas, no con `!`**: `if (!x)
+continue`, `?? ""`, destructurado con comprobación en los `TouchList` del
+lightbox, un comparador por clave en los tres ordenamientos del panel, y
+una tupla solo donde la longitud se sabe de verdad (`useQueries` sobre los
+tres tipos de papelera). En las pruebas sí va `!`, porque el
+`toHaveLength` de la línea anterior ya garantiza el índice.
+
+**Dos trampas de tipos que ya se pagaron, por si vuelven:**
+
+1. **No hagas `Omit<T, K>` sobre un tipo con firma de índice** —cualquier
+   `z.infer` de un `z.looseObject`—. `keyof T` es `string | number`,
+   `Exclude<string, "id">` sigue siendo `string`, y **cada propiedad
+   nombrada se colapsa a `{}`**. En vez de redeclarar la clave que
+   estorba, no la redeclares y modela "ausente" como `undefined`.
+2. **Una clave que `z.looseObject` no declara tiene el tipo `{}`**, que no
+   es un `ReactNode`. Así se encontraron la mayoría de las lecturas
+   muertas de esta fase: `user.nombre` (la clave real es
+   `nombre_completo`), `user.email` (es `correo`) y `paquete.codigo` (es
+   `codigoUrl`). El `||` de respaldo las tapaba todas.
+
+**Lo que la migración encontró y arregló**, que no es poco para un
+cambio "sin cambio de comportamiento": un clic en el mapa para poner
+origen o destino no hacía nada (`LocationSelector` envolvía el punto en
+`{detail:{latLng}}` y el hook leía `latLng.lat` directo); pulsar una
+estrella en una tarjeta de hotel reventaba (`StarRating` sin `setRating`,
+ahora con variante `readOnly`); el contador de "tipos de producto" de
+`/admin/mayoristas` pintaba **0 siempre** y su skeleton nunca salía
+(un `useState(null)` que nadie poblaba); `/admin/cola` enseñaba `NaN%`
+cuando el backend omitía un estado; los tres CTA de WhatsApp del detalle
+de paquete mandaban el slug de la URL en vez del código; y 256 líneas de
+código inalcanzable (la integración retirada de Google Places en
+`HotelFinder`, `buildPreciseQueries` en `DestinationImageManager`).
 
 ### Pruebas y capa de datos
 
