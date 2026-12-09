@@ -4,6 +4,8 @@ import {
   uploadSingleImageFallback,
 } from "@/shared/api/uploadFallbackApi";
 import { aTexto } from "@/shared/utils/aTexto";
+import { parseResponse } from "@/shared/api/parseResponse";
+import { CloudinaryUploadSchema } from "@/shared/api/schemas/terceros";
 
 // Nota: No exponer API_SECRET en frontend. Usamos unsigned preset.
 
@@ -156,7 +158,11 @@ class CloudinaryService {
           }
           throw new Error(errMsg);
         }
-        const data = await res.json();
+        const data = parseResponse(
+          "cloudinary/upload",
+          CloudinaryUploadSchema,
+          await res.json(),
+        );
         console.log("☁️ Cloudinary UPLOAD OK", {
           originalName: file?.name,
           sizeKB: file ? (file.size / 1024).toFixed(1) : null,
@@ -168,14 +174,25 @@ class CloudinaryService {
           folder,
           preset,
         });
+        // Una respuesta 200 sin URL o sin `public_id` no es una subida:
+        // antes se devolvia un `ImagenSubida` con `url: undefined` mientras
+        // el tipo prometia `string`, y el `undefined` acababa pintado como
+        // texto aguas abajo. Lanzar aqui cae en el fallback del backend,
+        // que es lo que el `catch` de abajo ya hace para los demas fallos.
+        const url = data.secure_url || data.url;
+        if (!url || !data.public_id) {
+          throw new Error(
+            "Cloudinary respondio 200 sin secure_url o sin public_id",
+          );
+        }
         return {
-          url: data.secure_url || data.url,
-          secure_url: data.secure_url || data.url,
+          url,
+          secure_url: url,
           public_id: data.public_id,
-          format: data.format,
-          bytes: data.bytes,
-          width: data.width,
-          height: data.height,
+          format: data.format ?? undefined,
+          bytes: data.bytes ?? undefined,
+          width: data.width ?? undefined,
+          height: data.height ?? undefined,
           direct: true,
         };
       } catch (e) {

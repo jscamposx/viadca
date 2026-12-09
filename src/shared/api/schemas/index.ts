@@ -37,3 +37,9 @@ export type {
   ColaTop,
   ColaTotalDiario,
 } from "./cola";
+export {
+  CloudinaryUploadSchema,
+  NominatimItemSchema,
+  NominatimListaSchema,
+} from "./terceros";
+export type { CloudinaryUpload, NominatimItem } from "./terceros";

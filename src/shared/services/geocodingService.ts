@@ -1,3 +1,9 @@
+import { parseResponse } from "@/shared/api/parseResponse";
+import {
+  NominatimItemSchema,
+  NominatimListaSchema,
+} from "@/shared/api/schemas/terceros";
+
 const NOMINATIM_BASE = "https://nominatim.openstreetmap.org";
 
 /** Un lugar de Nominatim, ya normalizado para esta app. */
@@ -16,14 +22,6 @@ export type LugarEncontrado = {
 export type LugarInverso = Omit<LugarEncontrado, "placeId">;
 
 /** Un resultado crudo de Nominatim, antes de normalizarlo. */
-type ItemNominatim = {
-  lat?: string;
-  lon?: string;
-  display_name?: string;
-  place_id?: number | string;
-  address?: Record<string, string | undefined>;
-};
-
 type EnCache<T> = { data: T; timestamp: number };
 
 const SEARCH_CACHE = new Map<string, EnCache<LugarEncontrado[]>>();
@@ -147,9 +145,13 @@ export const searchLocations = async (
 
     if (!response.ok) throw new Error("Search failed");
 
-    const data = await response.json();
-    const results: LugarEncontrado[] = data.map((item: ItemNominatim) => {
-      const addr = item.address || {};
+    const data = parseResponse(
+      "nominatim/search",
+      NominatimListaSchema,
+      await response.json(),
+    );
+    const results: LugarEncontrado[] = data.map((item) => {
+      const addr = item.address ?? {};
       const displayName = transliterate(item.display_name || "");
 
       return {
@@ -160,7 +162,7 @@ export const searchLocations = async (
         state: addr.state || addr.region || "",
         city: addr.city || addr.town || addr.village || "",
         municipality: addr.municipality || addr.county || "",
-        placeId: item.place_id,
+        placeId: item.place_id ?? undefined,
       };
     });
 
@@ -221,8 +223,12 @@ export async function reverseGeocode(
 
     if (!response.ok) throw new Error("Reverse geocode failed");
 
-    const data = await response.json();
-    const addr = data.address || {};
+    const data = parseResponse(
+      "nominatim/reverse",
+      NominatimItemSchema,
+      await response.json(),
+    );
+    const addr = data.address ?? {};
     const displayName = transliterate(data.display_name || "");
 
     const result: LugarInverso = {
