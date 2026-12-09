@@ -28,7 +28,7 @@ const PackageSkeleton = () => {
             {/* Info cards block */}
             <section className="skeleton-shimmer rounded-card border border-border-subtle bg-card p-5 shadow sm:p-6 lg:p-8">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
-                {[...Array(6)].map((_, i) => (
+                {Array.from({ length: 6 }, (_, i) => (
                   <div key={i} className="flex items-center gap-3">
                     <div className="h-10 w-10 rounded-card bg-divider motion-safe:animate-pulse" />
                     <div className="flex-1 space-y-2">
@@ -44,7 +44,7 @@ const PackageSkeleton = () => {
             <section className="rounded-card border border-border-subtle bg-card p-5 shadow sm:p-6 lg:p-8">
               <div className="skeleton-shimmer mb-5 h-6 w-40 rounded-control bg-divider" />
               <div className="space-y-4">
-                {[...Array(4)].map((_, i) => (
+                {Array.from({ length: 4 }, (_, i) => (
                   <div key={i} className="grid grid-cols-[auto,1fr] gap-3">
                     <div className="mt-1 h-5 w-5 rounded-full bg-divider motion-safe:animate-pulse" />
                     <div className="space-y-2">
@@ -60,7 +60,7 @@ const PackageSkeleton = () => {
             <section className="rounded-card border border-border-subtle bg-card p-5 shadow sm:p-6 lg:p-8">
               <div className="skeleton-shimmer mb-4 h-6 w-36 rounded-control bg-divider" />
               <div className="space-y-2">
-                {[...Array(5)].map((_, i) => (
+                {Array.from({ length: 5 }, (_, i) => (
                   <div
                     key={i}
                     className="skeleton-shimmer h-3 w-full rounded-control bg-divider"

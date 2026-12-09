@@ -1,24 +1,11 @@
 import axios from "axios";
+import { parseResponse } from "./parseResponse";
+import { PexelsBusquedaSchema } from "./schemas/terceros";
+import type { PexelsPhoto } from "./schemas/terceros";
 
 const PEXELS_SEARCH_URL = "https://api.pexels.com/v1/search";
 
-export interface PexelsPhoto {
-  id: number | string;
-  width?: number;
-  height?: number;
-  url?: string;
-  photographer?: string;
-  alt?: string;
-  src: {
-    original?: string;
-    large2x?: string;
-    large?: string;
-    medium?: string;
-    small?: string;
-    landscape?: string;
-    tiny?: string;
-  };
-}
+export type { PexelsPhoto };
 
 export const searchPexelsPhotos = async (
   queries: string[],
@@ -26,7 +13,7 @@ export const searchPexelsPhotos = async (
 ): Promise<PexelsPhoto[]> => {
   const respuestas = await Promise.allSettled(
     queries.map((query) =>
-      axios.get(PEXELS_SEARCH_URL, {
+      axios.get<unknown>(PEXELS_SEARCH_URL, {
         headers: { Authorization: apiKey ?? "" },
         params: {
           query,
@@ -40,9 +27,13 @@ export const searchPexelsPhotos = async (
 
   const fotos: PexelsPhoto[] = [];
   respuestas.forEach((res) => {
-    if (res.status === "fulfilled" && Array.isArray(res.value?.data?.photos)) {
-      fotos.push(...res.value.data.photos);
-    }
+    if (res.status !== "fulfilled") return;
+    const cuerpo = parseResponse(
+      "pexels/search",
+      PexelsBusquedaSchema,
+      res.value.data,
+    );
+    fotos.push(...cuerpo.photos);
   });
   return fotos;
 };

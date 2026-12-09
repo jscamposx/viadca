@@ -1,6 +1,9 @@
 import type { ChangeEvent } from "react";
 import { useController } from "react-hook-form";
-import type { NumeroDeFormulario } from "@/features/admin/packageFormTypes";
+import type {
+  DatosDeFormularioDePaquete,
+  NumeroDeFormulario,
+} from "@/features/admin/packageFormTypes";
 
 /**
  * Un campo numérico de `PricingForm`: se enseña formateado y se guarda
@@ -55,16 +58,42 @@ const FORMATOS = { miles: MILES, personas: PERSONAS };
 export type ClaveDeFormato = keyof typeof FORMATOS;
 
 /**
+ * Las claves del formulario cuyo valor es **exactamente** un
+ * `NumeroDeFormulario`.
+ *
+ * Se pide coincidencia en los dos sentidos a propósito: con un
+ * `extends NumeroDeFormulario` a secas entrarían también los campos de
+ * texto, porque `string | null` sí es asignable a `number | string | null`.
+ * Antes `name` era un `string` cualquiera y nada impedía
+ * `useNumericField("titulo")`.
+ */
+type ClaveNumerica = {
+  [K in keyof DatosDeFormularioDePaquete]: NumeroDeFormulario extends DatosDeFormularioDePaquete[K]
+    ? DatosDeFormularioDePaquete[K] extends NumeroDeFormulario
+      ? K
+      : never
+    : never;
+}[keyof DatosDeFormularioDePaquete];
+
+/**
  * `input` se extiende sobre el `<input>`; `value` es el valor crudo, para
  * los cálculos; `tocado` dice si el administrador ya pasó por el campo;
  * `error` es el error de Zod.
+ *
+ * El `useController` va parametrizado con el tipo del formulario. Sin el
+ * genérico cae en `FieldValues` y `field.value` es `any`, que era el
+ * origen de los nueve avisos `no-unsafe-*` de `PricingForm`: ese `any`
+ * entraba directo a `parseFloat`.
  */
 export const useNumericField = (
-  name: string,
+  name: ClaveNumerica,
   formato: ClaveDeFormato = "miles",
 ) => {
   const { mostrar, leer } = FORMATOS[formato];
-  const { field, fieldState } = useController({ name });
+  const { field, fieldState } = useController<
+    DatosDeFormularioDePaquete,
+    ClaveNumerica
+  >({ name });
 
   return {
     input: {

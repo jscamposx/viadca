@@ -1,31 +1,14 @@
 import axios from "axios";
+import { parseResponse } from "./parseResponse";
+import {
+  OpenWeatherForecastSchema,
+  OpenWeatherReadingSchema,
+} from "./schemas/terceros";
+import type { OpenWeatherReading } from "./schemas/terceros";
 
 const OPENWEATHER_BASE = "https://api.openweathermap.org/data/2.5";
 
-export interface OpenWeatherReading {
-  dt: number;
-  main: {
-    temp: number;
-    humidity: number;
-    pressure: number;
-    feels_like?: number;
-    temp_min?: number;
-    temp_max?: number;
-  };
-  weather: Array<{
-    id?: number;
-    main?: string;
-    description: string;
-    icon: string;
-  }>;
-  wind?: {
-    speed: number;
-    deg?: number;
-  };
-  visibility?: number;
-  name?: string;
-  sys?: { country?: string };
-}
+export type { OpenWeatherReading };
 
 export const getWeatherData = async (
   lat: string | number,
@@ -45,12 +28,22 @@ export const getWeatherData = async (
   };
 
   const [forecastResponse, currentWeatherResponse] = await Promise.all([
-    axios.get(`${OPENWEATHER_BASE}/forecast`, { params, signal }),
-    axios.get(`${OPENWEATHER_BASE}/weather`, { params, signal }),
+    axios.get<unknown>(`${OPENWEATHER_BASE}/forecast`, { params, signal }),
+    axios.get<unknown>(`${OPENWEATHER_BASE}/weather`, { params, signal }),
   ]);
 
   return {
-    forecastList: forecastResponse.data?.list ?? [],
-    currentWeather: currentWeatherResponse.data ?? null,
+    forecastList: parseResponse(
+      "openweather/forecast",
+      OpenWeatherForecastSchema,
+      forecastResponse.data,
+    ).list,
+    currentWeather: currentWeatherResponse.data
+      ? parseResponse(
+          "openweather/weather",
+          OpenWeatherReadingSchema,
+          currentWeatherResponse.data,
+        )
+      : null,
   };
 };

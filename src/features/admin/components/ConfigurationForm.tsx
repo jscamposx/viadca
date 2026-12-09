@@ -1,6 +1,11 @@
 import { useFormContext, useWatch } from "react-hook-form";
 import { FiSettings, FiUsers, FiFileText } from "react-icons/fi";
 import { formatPrecio, sanitizeMoneda } from "@/shared/utils/priceUtils";
+import {
+  aEnteroDeFormulario,
+  aNumeroDeFormulario,
+} from "@/features/admin/packageFormTypes";
+import type { DatosDeFormularioDePaquete } from "@/features/admin/packageFormTypes";
 
 /**
  * Las notas del paquete, y el resumen de lo que se va a guardar.
@@ -10,17 +15,20 @@ import { formatPrecio, sanitizeMoneda } from "@/shared/utils/priceUtils";
  * de eso.
  */
 const ConfigurationForm = () => {
-  const { register: campo, control } = useFormContext();
-  const formData = useWatch({ control });
+  // Con el genérico: sin él `control` es de `FieldValues` y `useWatch`
+  // devuelve `any`, que entraba directo a `parseInt` y `parseFloat`.
+  const { register: campo, control } =
+    useFormContext<DatosDeFormularioDePaquete>();
+  const formData = useWatch<DatosDeFormularioDePaquete>({ control });
 
   // Moneda normalizada para el paquete
-  const moneda = sanitizeMoneda(formData?.moneda);
-  const personasValue = parseInt(formData?.personas, 10);
+  const moneda = sanitizeMoneda(formData.moneda);
+  const personasValue = aEnteroDeFormulario(formData.personas);
   const personasValidas =
     !isNaN(personasValue) && personasValue > 0 ? personasValue : null;
   const precioUnitario = personasValidas
     ? formatPrecio(
-        (parseFloat(formData?.precio_total) || 0) / personasValidas,
+        aNumeroDeFormulario(formData.precio_total) / personasValidas,
         moneda,
       )
     : null;

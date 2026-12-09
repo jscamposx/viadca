@@ -16,6 +16,10 @@ import { useNumericField } from "@/features/admin/hooks/useNumericField";
 import { cn } from "@/shared/utils/cn";
 import { bordeDeCampo } from "@/features/admin/utils/fieldStyles";
 import FieldError from "./FieldError";
+import {
+  aEnteroDeFormulario,
+  aNumeroDeFormulario,
+} from "@/features/admin/packageFormTypes";
 import type { DatosDeFormularioDePaquete } from "@/features/admin/packageFormTypes";
 
 /**
@@ -97,14 +101,14 @@ const PricingForm = () => {
   };
 
   const calculations = useMemo(() => {
-    const montoBase = parseFloat(base.value || 0);
-    const desc = parseFloat(descuento.value || 0);
-    const montoAnticipo = parseFloat(anticipo.value || 0);
-    const montoVuelo = enableVuelo ? parseFloat(vuelo.value || 0) : 0;
+    const montoBase = aNumeroDeFormulario(base.value);
+    const desc = aNumeroDeFormulario(descuento.value);
+    const montoAnticipo = aNumeroDeFormulario(anticipo.value);
+    const montoVuelo = enableVuelo ? aNumeroDeFormulario(vuelo.value) : 0;
     const montoHospedaje = enableHospedaje
-      ? parseFloat(hospedaje.value || 0)
+      ? aNumeroDeFormulario(hospedaje.value)
       : 0;
-    const personasRaw = parseInt(personas.value || 0, 10);
+    const personasRaw = aEnteroDeFormulario(personas.value);
     const personasValidas =
       !isNaN(personasRaw) && personasRaw > 0 ? personasRaw : null;
 
@@ -179,10 +183,10 @@ const PricingForm = () => {
   ]);
 
   const descuentoExcede =
-    parseFloat(descuento.value || 0) > parseFloat(base.value || 0);
+    aNumeroDeFormulario(descuento.value) > aNumeroDeFormulario(base.value);
   const anticipoExcede =
     Boolean(anticipo.value) &&
-    parseFloat(anticipo.value) > calculations.precioFinal;
+    aNumeroDeFormulario(anticipo.value) > calculations.precioFinal;
 
   return (
     <div className="space-y-6">

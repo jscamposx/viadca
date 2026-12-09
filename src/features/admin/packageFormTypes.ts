@@ -1,3 +1,4 @@
+import { aTexto } from "@/shared/utils/aTexto";
 import type { ImagenDeFormulario } from "@/features/admin/utils/packageImages";
 import type { HotelDePaquete, MayoristaDePaquete } from "@/features/package";
 import type { Destino } from "@/shared/api/schemas/paquete";
@@ -18,6 +19,24 @@ import type { Destino } from "@/shared/api/schemas/paquete";
 
 /** Lo que vale un campo de dinero o de cantidad mientras se teclea. */
 export type NumeroDeFormulario = number | string | null;
+
+/**
+ * Leer uno de esos campos como número, para los cálculos.
+ *
+ * Reproduce exactamente lo que hacía `parseFloat(valor || 0)` repartido
+ * por `PricingForm`, que era un `parseFloat` sobre un `any`: **vacío y
+ * `null` dan 0, y un texto que no es número da `NaN`**, que es con lo
+ * que ramifican los `isNaN` de alrededor. El `|| "0"` no es decorativo:
+ * sin él, `null` daría `NaN` en vez de 0 y el total se quedaría vacío.
+ */
+export const aNumeroDeFormulario = (
+  valor: NumeroDeFormulario | undefined,
+): number => Number.parseFloat(aTexto(valor) || "0");
+
+/** Lo mismo para una cantidad entera, como el número de personas. */
+export const aEnteroDeFormulario = (
+  valor: NumeroDeFormulario | undefined,
+): number => Number.parseInt(aTexto(valor) || "0", 10);
 
 /** Un destino secundario en la forma vieja, la que lee el mapa. */
 export type DestinoAdicional = {

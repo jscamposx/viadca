@@ -41,5 +41,14 @@ export {
   CloudinaryUploadSchema,
   NominatimItemSchema,
   NominatimListaSchema,
+  OpenWeatherForecastSchema,
+  OpenWeatherReadingSchema,
+  PexelsBusquedaSchema,
+  PexelsPhotoSchema,
 } from "./terceros";
-export type { CloudinaryUpload, NominatimItem } from "./terceros";
+export type {
+  CloudinaryUpload,
+  NominatimItem,
+  OpenWeatherReading,
+  PexelsPhoto,
+} from "./terceros";
