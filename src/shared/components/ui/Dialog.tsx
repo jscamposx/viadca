@@ -11,6 +11,17 @@ import Button from "./Button";
  * foco dentro, cierra con Escape, devuelve el foco al elemento que lo abrió
  * y marca el resto de la página como inerte para lectores de pantalla.
  * El estilo sigue siendo nuestro: Radix no trae CSS.
+ *
+ * **El movimiento de abrir y cerrar** viene del sistema portado de "Casa
+ * Inteligente" (ver `animations.css`, "Ventanas que se abren"). Se engancha
+ * por `data-state`, que es el atributo que Radix pone en `Content` y
+ * `Overlay`, y **no hace falta nada más**: `@radix-ui/react-presence` mira
+ * si el nodo tiene una animación CSS en curso y espera su `animationend`
+ * antes de desmontar. Por eso el cierre se ve, que es justo la parte que
+ * en el proyecto original hay que resolver a mano —ahí el `<dialog>`
+ * nativo se cierra de golpe, y su `useAnimatedDialog` tiene que esperar a
+ * `getAnimations()` con un `flushSync` y un plazo de respaldo—. Aquí esa
+ * máquina ya está dentro de Radix.
  */
 export type DialogProps = {
   open?: boolean;
@@ -42,13 +53,31 @@ export const DialogContent = ({
   ...props
 }: DialogContentProps) => (
   <RadixDialog.Portal>
-    <RadixDialog.Overlay className="fixed inset-0 z-[2000] bg-black/50" />
+    <RadixDialog.Overlay
+      className={cn(
+        "fixed inset-0 z-[2000] bg-black/50",
+        "data-[state=open]:animate-velo-entra",
+        "data-[state=closed]:animate-velo-sale",
+      )}
+    />
     <RadixDialog.Content
       className={cn(
         "rounded-card border-border-subtle bg-card shadow-dialog",
         "fixed top-1/2 left-1/2 z-[2001] w-[calc(100%-2rem)] max-w-md",
         "-translate-x-1/2 -translate-y-1/2 border",
         "focus:outline-none",
+        // El centrado y la escala no se pisan, y conviene saber por qué
+        // en vez de confiar en que funciona. **Medido en el CSS del
+        // build**: `-translate-x-1/2` de Tailwind 4 emite
+        // `translate: var(--tw-translate-x) var(--tw-translate-y)` — la
+        // propiedad `translate` suelta, no `transform`. Los keyframes de
+        // ventana escriben `transform: scale(...)`, que es otra
+        // propiedad, así que el navegador compone las dos: `translate`
+        // centra y `transform` escala respecto al centro ya aplicado.
+        // Si algún día el centrado pasara a `transform`, el keyframe lo
+        // pisaría y el diálogo saltaría a la esquina al animar.
+        "data-[state=open]:animate-ventana-entra",
+        "data-[state=closed]:animate-ventana-sale",
         className,
       )}
       {...props}

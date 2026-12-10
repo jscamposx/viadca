@@ -131,7 +131,79 @@
 /* Reducir movimiento para usuarios que lo prefieren
    Nota: si el elemento <html> tiene la clase .allow-motion, NO se aplican estas reglas
    (permite forzar animaciones en desarrollo o por preferencia del usuario). */
+/* ============================================================
+   Ventanas que se abren.
+
+   Portado del sistema de movimiento de "Casa Inteligente", donde sostiene
+   las transiciones de abrir y cerrar ventanas. Lo que viaja no es el
+   aspecto, es el mecanismo: la curva es un **muelle muestreado** escrito
+   como `linear()` (ver `--vd-ease-abrir` en `theme.css`), así que el
+   rebote lo hace el navegador interpolando, sin animación en JavaScript.
+
+   Dos diferencias deliberadas con el original, las dos por la regla 6 de
+   Adwaita:
+
+   - El original entra desde `scale(0)` con un rebote de 0,25 — un efecto
+     de genio, que encaja en un panel táctil de casa. Aquí entra desde
+     `scale(0.96)` con rebote 0,12, que es lo que hace libadwaita: la
+     ventana aparece donde va a estar, no crece desde la nada.
+   - Entra también la opacidad. El original no la toca porque su diálogo
+     va sobre un velo opaco; aquí el contenido se ve a través del borde y
+     sin el fundido el salto se nota.
+
+   `transform-origin` se queda en el centro a propósito: el diálogo está
+   centrado y no sale de ningún control concreto.
+   ============================================================ */
+@keyframes ventana-entra {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+@keyframes ventana-sale {
+  to {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+@keyframes velo-entra {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes velo-sale {
+  to {
+    opacity: 0;
+  }
+}
+
+.animate-ventana-entra {
+  animation: ventana-entra var(--vd-duration-abrir) var(--vd-ease-abrir) both;
+}
+
+.animate-ventana-sale {
+  animation: ventana-sale var(--vd-duration-cerrar) var(--vd-ease-cerrar) both;
+}
+
+.animate-velo-entra {
+  animation: velo-entra var(--vd-duration-abrir) var(--vd-ease-abrir) both;
+}
+
+.animate-velo-sale {
+  animation: velo-sale var(--vd-duration-cerrar) var(--vd-ease-cerrar) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  /* Las cuatro de ventana van aquí con las demás: `both` deja el estado
+     final aplicado, así que sin animación el diálogo sigue apareciendo
+     entero y opaco — no se queda a `scale(0.96)`. */
+  :root:not(.allow-motion) .animate-ventana-entra,
+  :root:not(.allow-motion) .animate-ventana-sale,
+  :root:not(.allow-motion) .animate-velo-entra,
+  :root:not(.allow-motion) .animate-velo-sale,
   :root:not(.allow-motion) .animate-fade-in-up,
   :root:not(.allow-motion) .animate-fade-in-left,
   :root:not(.allow-motion) .animate-fade-in-right,

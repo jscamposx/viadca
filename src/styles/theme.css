@@ -48,6 +48,61 @@
   --vd-success: #1b7f52;
   --vd-success-bg: #2ec27e;
   --vd-success-fg: #1d1d20;
+
+  /* Movimiento: las curvas de abrir y cerrar una ventana.
+     No son beziers: son **muelles muestreados**. `linear()` recibe las
+     posiciones de un resorte integrado y el navegador interpola entre
+     ellas, así que hay física de rebote con animación CSS pura, sin un
+     frame de JavaScript.
+     Los generó `shared/utils/spring.ts` con `MUELLES`, y su prueba fija
+     esta salida exacta: si se toca un parámetro, la prueba falla y lo que
+     imprime es lo que hay que pegar aquí. Portado del sistema de
+     movimiento de "Casa Inteligente".
+     `cerrar` es casi la mitad de `abrir` a propósito: cerrar una ventana
+     no debe hacerte esperar.
+     **Van aquí y no solo en el `@theme`**: `@theme inline` no emite las
+     variables a `:root`, solo inlinea su valor en las utilidades que
+     genera. Declaradas solo ahí, un `var(--ease-abrir)` desde
+     `animations.css` no resuelve y la animación sale **lineal sin
+     avisar** — comprobado grepeando el CSS del build. No llevan variante
+     de tema: una curva de movimiento no cambia en oscuro. */
+  --vd-ease-abrir: linear(
+    0,
+    0.06,
+    0.176,
+    0.31,
+    0.443,
+    0.562,
+    0.665,
+    0.748,
+    0.815,
+    0.867,
+    0.906,
+    0.935,
+    0.956,
+    0.971,
+    0.982,
+    0.989,
+    0.994,
+    0.997,
+    0.999,
+    1
+  );
+  --vd-ease-cerrar: linear(
+    0,
+    0.299,
+    0.613,
+    0.807,
+    0.908,
+    0.958,
+    0.981,
+    0.992,
+    0.996,
+    0.998,
+    1
+  );
+  --vd-duration-abrir: 317ms;
+  --vd-duration-cerrar: 167ms;
 }
 
 /* ----------------------------------------------------------------------------
@@ -181,4 +236,11 @@
 
   --shadow-dialog: 0 8px 24px rgb(0 0 0 / 0.2);
   --shadow-popover: 0 4px 12px rgb(0 0 0 / 0.14);
+
+  /* Los muelles, para tener `ease-abrir` y `duration-cerrar` como
+     utilidades. El valor vive en `:root`, con su razón escrita. */
+  --ease-abrir: var(--vd-ease-abrir);
+  --ease-cerrar: var(--vd-ease-cerrar);
+  --duration-abrir: var(--vd-duration-abrir);
+  --duration-cerrar: var(--vd-duration-cerrar);
 }
