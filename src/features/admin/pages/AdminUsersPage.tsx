@@ -40,6 +40,7 @@ import type {
 type CampoDeOrden = "usuario" | "correo" | "rol" | "fechaCreacion";
 import { useUrlParam } from "@/shared/hooks/useUrlState";
 import ErrorScreen from "@/shared/components/ui/ErrorScreen";
+import { cn } from "@/shared/utils/cn";
 
 const AdminUsersPage = () => {
   const fieldId = useId();
@@ -1017,7 +1018,19 @@ const AdminUsersPage = () => {
                       )}
                       {verificationFilter !== "todos" && (
                         <span
-                          className={`bg-gradient-to-r px-2 py-1 sm:px-3 sm:py-2 ${verificationFilter === "pendiente" ? "from-yellow-500 to-orange-600" : "from-green-500 to-emerald-600"} rounded-control text-xs font-medium text-white sm:rounded-card`}
+                          className={cn(
+                            "rounded-control px-2 py-1 text-xs font-medium sm:rounded-card sm:px-3 sm:py-2",
+                            // El par fondo/texto viaja junto, igual que la
+                            // insignia de rol de dos lineas arriba. Antes
+                            // era blanco sobre un degradado crudo
+                            // (`yellow-500`/`green-500`), que da 1,92:1 y
+                            // 2,28:1 — y con degradado el contraste depende
+                            // de donde cae el texto, asi que no se puede ni
+                            // enunciar como un numero.
+                            verificationFilter === "pendiente"
+                              ? "bg-warning-bg text-warning-fg"
+                              : "bg-success-bg text-success-fg",
+                          )}
                         >
                           <span className="hidden sm:inline">Estado: </span>
                           {verificationFilter === "pendiente"

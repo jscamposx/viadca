@@ -215,7 +215,7 @@ const PackageCard = ({
                 <div className="text-[10px] font-medium tracking-wide text-warning uppercase">
                   Fav
                 </div>
-                <span className="absolute inset-0 bg-gradient-to-br from-yellow-300/10 via-transparent to-transparent" />
+                <span className="absolute inset-0 bg-gradient-to-br from-warning/10 via-transparent to-transparent" />
               </div>
             )}
           </div>

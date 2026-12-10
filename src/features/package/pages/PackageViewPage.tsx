@@ -1156,7 +1156,7 @@ function PackageViewPage() {
 
         {/* Divisor suave */}
         <div className="mx-auto max-w-7xl px-4">
-          <div className="h-px bg-gradient-to-r from-transparent via-blue-200/60 to-transparent" />
+          <div className="h-px bg-gradient-to-r from-transparent via-border-subtle to-transparent" />
         </div>
 
         {/* Espacio para no chocar con CTA móvil fijo */}

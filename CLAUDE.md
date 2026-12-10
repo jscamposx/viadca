@@ -214,7 +214,7 @@ corren en Node, no en el navegador.
 
 **Todos los formularios están en React Hook Form + Zod**, el de paquete
 incluido. Los esquemas viven en `features/<dominio>/schemas.ts` (auth,
-admin, profile), con 216 pruebas en 22 suites.
+admin, profile), con 219 pruebas en 22 suites.
 
 **`AdminPackagesPage` ya está descompuesta**: 2.062 líneas → 250 de
 ensamblaje, repartidas en cuatro hooks (`usePackageFilters`,
@@ -771,7 +771,7 @@ código inalcanzable (la integración retirada de Google Places en
 
 Alcance deliberadamente estrecho: las superficies puras donde un fallo es
 silencioso, más las suites de costura donde no hay otra forma de
-verificar. Hoy, **216 pruebas en 22 suites**:
+verificar. Hoy, **219 pruebas en 22 suites**:
 
 - Conflictos de `cn()` con tokens propios (`src/shared/utils/cn.test.js`).
 - Invariante `SITEMAP_ROUTES ⊆ ROUTES` (`src/app/routes.test.js`).
@@ -808,6 +808,10 @@ verificar. Hoy, **216 pruebas en 22 suites**:
   pintaba. El control —sin error, la lista sale— es lo que impide que el
   aviso pase por bueno saliendo **siempre**, que sería peor que no
   tenerlo.
+  Y la insignia del filtro de verificación de esa misma página, que fija
+  que el par fondo/texto sale **del mismo ternario**: era el último
+  superviviente del barrido de contraste, y sobrevivió justo por
+  separarlos.
 - `LightboxModal`, por la misma razón que las de admin: vive en la ficha
   de un paquete y sin API no se puede abrir a mano. Fija con qué se
   cierra y con qué se amplía, y que **pulsar la imagen no cierra**.
@@ -1040,9 +1044,60 @@ un literal, no un token, así que ~20 superficies del panel salían
 **Al medir una puerta de color, mide también los mapas de datos y los
 prefijos de estado, no solo los `className` literales.**
 
-Pendiente de la misma familia: quedan degradados vivos con colores fuera
-de paleta (`emerald`, `fuchsia`, `cyan`, `amber`) que no son rampas
-retiradas pero sí contradicen "un solo acento".
+### Las rampas crudas: cerradas, y la nota estaba mal en tres de cuatro
+
+Esta nota decía "quedan degradados vivos con colores fuera de paleta
+(`emerald`, `fuchsia`, `cyan`, `amber`)". **Medido: no hay ni un
+`fuchsia`, ni un `cyan`, ni un `amber` en todo `src`.** Había un
+`emerald`. El total real eran **8 usos en 4 sitios**, no una familia
+abierta. Otra nota escrita de impresión y no de medición, como el
+recuento de `jsx-a11y` y la puerta de color de la fase 4.
+
+Ojo al medir esto: `lime`, `rose` y `gray` daban positivo y los tres eran
+**subcadenas** — "a**lime**ntos", "max-p**rose**", "**gray**scale". Hay
+que anclar el grep al prefijo de utilidad (`from-`, `bg-`, `text-`…) y al
+número de la rampa.
+
+**Hoy quedan cero rampas crudas fuera de paleta.** El único literal de
+rampa que sigue vivo es deliberado: `from-slate-900/70
+via-slate-800/30 mix-blend-multiply` en `DestinationImageManager`, que es
+un **velo oscuro sobre una foto** para que se lea el texto encima. `slate`
+es el neutro sancionado, y es el caso espejo de las `bg-white/<=30` sobre
+foto o video que ya estaban anotadas como intencionales.
+
+#### El último superviviente del barrido de contraste
+
+Uno de los cuatro sitios no era decorativo: la insignia del filtro de
+verificación de `/admin/usuarios` era `text-white` sobre
+`from-yellow-500 to-orange-600` / `from-green-500 to-emerald-600`.
+**Medido contra el CSS del build: 1,92:1** en el arranque del amarillo y
+**2,28:1** en el verde. Con los tokens pareados, **7,78:1 y 7,31:1**,
+iguales en los dos temas.
+
+**Por qué sobrevivió, que es lo interesante**: el fondo se elegía en un
+**ternario dentro de un template literal** —el constructo exacto que la
+regla 4.1 prohíbe— y `text-white` estaba en una clase suelta al lado. Un
+grep que busca fondo y texto en la misma línea no lo ve. Y su hermana de
+dos líneas arriba, la insignia de rol, **ya estaba bien**
+(`bg-warning-bg` + `text-warning-fg`): el arreglo era parecerse a su
+vecina.
+
+Dos cosas más que deja claras:
+
+- **Un degradado hace que el contraste dependa de dónde cae el texto.** No
+  se puede ni enunciar como un número. Es otra razón, además de la
+  planitud de Adwaita, para no usarlo detrás de texto.
+- **Verificado en el navegador, no leyendo hex del fuente.** La pantalla
+  no se puede abrir sin credenciales, así que se inyectaron los cuatro
+  pares sobre `bg-window` contra el CSS del build y se midió el valor
+  **computado**, con el par retirado en la misma pasada como control
+  (2,16:1, así que el aprobado no es un aprobado falso). Eso descarta
+  además el modo de fallo de la fase 4: ninguna de las clases se
+  **descarta**. El divisor de la ficha de paquete pasa a `via-border-subtle`
+  y se comprobó que invierte solo —negro 15% en claro, blanco 15% en
+  oscuro—, que es justo lo que un `blue-200` fijo no hacía.
+  Y hay tres pruebas que fijan que **las dos clases del par salen del
+  mismo ternario**, que es lo que impide que vuelvan a separarse.
 
 ### El modo oscuro se mide sobre el DOM, no por grep
 

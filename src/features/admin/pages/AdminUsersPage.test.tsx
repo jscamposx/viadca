@@ -68,9 +68,9 @@ vi.mock("@/features/admin/hooks/useNotifications", () => ({
   }),
 }));
 
-const montar = () =>
+const montar = (ruta = "/admin/usuarios") =>
   render(
-    <MemoryRouter initialEntries={["/admin/usuarios"]}>
+    <MemoryRouter initialEntries={[ruta]}>
       <AdminUsersPage />
     </MemoryRouter>,
   );
@@ -111,5 +111,52 @@ describe("AdminUsersPage: el error de carga", () => {
     // ningun nombre** —solo correo, rol, verificacion y fechas—, que es lo
     // que hizo fallar la primera version de esta prueba.
     expect(await screen.findByText("ana@example.com")).toBeTruthy();
+  });
+});
+
+describe("AdminUsersPage: la insignia de verificacion", () => {
+  /**
+   * El par fondo/texto tiene que viajar junto.
+   *
+   * Esta insignia era el ultimo superviviente del barrido de contraste, y
+   * sobrevivio por el constructo exacto que la regla 4.1 prohibe: el fondo
+   * se elegia en un ternario **dentro de un template literal**, y el color
+   * de texto (`text-white`) estaba en una clase suelta al lado. Un grep que
+   * busca fondo y texto en la misma linea no lo veia.
+   *
+   * Medido contra el CSS del build: blanco sobre esos degradados daba
+   * **1,92:1** en el arranque del amarillo y **2,28:1** en el verde; con los
+   * tokens pareados da **7,78:1** y **7,31:1**, igual en los dos temas.
+   *
+   * Lo que fija esta prueba no es el numero, es que las dos clases salgan
+   * del mismo ternario, que es lo que impide que vuelvan a separarse.
+   */
+  const conFiltro = (valor: string) => {
+    respuesta = { users: [], error: null };
+    montar(`/admin/usuarios?verificacion=${valor}`);
+    // `getByText` devuelve el <span> interior del "Estado: "; la insignia
+    // es su padre. Con `closest("span")` se cogia a si mismo, y entonces la
+    // prueba del degradado pasaba en vacio.
+    return screen.getByText(/^Estado:/).parentElement!;
+  };
+
+  it("pendiente lleva el par de aviso, y ningun blanco suelto", () => {
+    const clases = conFiltro("pendiente").className;
+    expect(clases).toContain("bg-warning-bg");
+    expect(clases).toContain("text-warning-fg");
+    expect(clases).not.toContain("text-white");
+  });
+
+  it("verificado lleva el par de exito", () => {
+    const clases = conFiltro("verificado").className;
+    expect(clases).toContain("bg-success-bg");
+    expect(clases).toContain("text-success-fg");
+    expect(clases).not.toContain("text-white");
+  });
+
+  it("y ya no hay degradado ni rampas crudas", () => {
+    const clases = conFiltro("pendiente").className;
+    expect(clases).not.toContain("bg-gradient");
+    expect(clases).not.toMatch(/yellow|orange|green|emerald/);
   });
 });
