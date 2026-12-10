@@ -21,6 +21,7 @@ import PackageToolbar from "@/features/admin/components/PackageToolbar";
 import Pagination from "@/shared/components/ui/Pagination";
 import { cn } from "@/shared/utils/cn";
 import { ROUTES } from "@/app/routes";
+import ErrorScreen from "@/shared/components/ui/ErrorScreen";
 
 const AdminPackagesPage = () => {
   const {
@@ -59,22 +60,11 @@ const AdminPackagesPage = () => {
 
   if (error) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-window p-4">
-        <div className="max-w-md rounded-card bg-destructive/10 p-6 text-center">
-          <div className="mb-3 text-5xl text-destructive">⚠️</div>
-          <h2 className="mb-2 text-xl font-bold text-destructive">
-            Error al cargar los paquetes
-          </h2>
-          <p className="mb-4 text-destructive">{error}</p>
-          <button
-            type="button"
-            className="transform rounded-control bg-destructive-bg px-4 py-2 font-medium text-white transition hover:-translate-y-0.5"
-            onClick={() => refetch()}
-          >
-            Intentar de nuevo
-          </button>
-        </div>
-      </div>
+      <ErrorScreen
+        title="Error al cargar los paquetes"
+        message={error}
+        onRetry={() => void refetch()}
+      />
     );
   }
 

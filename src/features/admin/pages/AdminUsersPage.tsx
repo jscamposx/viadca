@@ -39,6 +39,7 @@ import type {
 /** Los campos por los que se puede ordenar la lista de usuarios. */
 type CampoDeOrden = "usuario" | "correo" | "rol" | "fechaCreacion";
 import { useUrlParam } from "@/shared/hooks/useUrlState";
+import ErrorScreen from "@/shared/components/ui/ErrorScreen";
 
 const AdminUsersPage = () => {
   const fieldId = useId();
@@ -47,6 +48,8 @@ const AdminUsersPage = () => {
   const {
     users,
     loading,
+    error,
+    fetchUsers,
     fetchStats,
     updateUserRole,
     deleteUser,
@@ -316,6 +319,20 @@ const AdminUsersPage = () => {
       setSearch(deferredSearch || "");
     }
   }, [deferredSearch, setSearch, search]);
+
+  // `useUsers` siempre devolvio `error` y esta pagina no lo pintaba: si la
+  // peticion fallaba, el administrador leia el estado vacio ("no hay
+  // usuarios") en vez de un aviso, que es la unica pantalla del panel
+  // donde un fallo de red se disfrazaba de dato.
+  if (error) {
+    return (
+      <ErrorScreen
+        title="Error al cargar los usuarios"
+        message={error}
+        onRetry={() => void fetchUsers()}
+      />
+    );
+  }
 
   return (
     <div className="min-h-screen bg-window p-2 sm:p-4 md:p-5 lg:p-6 xl:p-8">

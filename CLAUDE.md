@@ -214,7 +214,7 @@ corren en Node, no en el navegador.
 
 **Todos los formularios están en React Hook Form + Zod**, el de paquete
 incluido. Los esquemas viven en `features/<dominio>/schemas.ts` (auth,
-admin, profile), con 213 pruebas en 21 suites.
+admin, profile), con 216 pruebas en 22 suites.
 
 **`AdminPackagesPage` ya está descompuesta**: 2.062 líneas → 250 de
 ensamblaje, repartidas en cuatro hooks (`usePackageFilters`,
@@ -604,13 +604,36 @@ Deuda conocida, con dueño asignado por fase:
   los tres pares retirados en la misma pasada, y siguen dando 2,3 / 2,16
   / 1,00 — así se sabe que el cero no es un cero falso. En el DOM real,
   el panel de `/iniciar-sesion` pasa de 1,00:1 a **7,89:1**.
-- **`/admin/usuarios` no enseña nunca el error de carga.** `useUsers`
-  devuelve `error` y la página no lo renderizaba: si la petición falla, el
-  administrador ve el estado vacío ("no hay usuarios") en vez de un
-  aviso. Al tipar se quitó el destructurado sin usar, pero **no se
-  inventó un banner para una pantalla que no se puede verificar a ojo en
-  este entorno** (no hay credenciales). Es el arreglo de una línea más
-  pendiente del panel.
+- **`/admin/usuarios` ya enseña el error de carga, y no hizo falta
+  inventar nada.** `useUsers` siempre devolvió `error` y la página no lo
+  renderizaba: si la petición fallaba, el administrador leía el estado
+  vacío ("no hay usuarios") en vez de un aviso. Era la única pantalla del
+  panel donde un fallo de red se disfrazaba de dato.
+  La razón escrita de no arreglarlo era que no se podía verificar a ojo
+  sin credenciales. Eso es cierto para el navegador y **falso para la
+  verificación que este repo ya usa en el panel**: montar la página con el
+  hook simulado, que es lo que hace `AdminPackagesPage.test.tsx`.
+  El aviso no es nuevo: el bloque a pantalla completa estaba **copiado
+  casi igual** en `AdminPackagesPage` y `AdminMayoristasPage`, así que la
+  salida obvia —copiar un tercero— era la equivocada. Ahora es
+  `ErrorScreen`, con las tres páginas usándolo. Se quedó la versión de
+  paquetes, que era la mejor de las dos: lleva `type="button"` y reintenta
+  con el `refetch` de la consulta. **La de mayoristas recargaba la página
+  entera** con `window.location.reload()` teniendo el `refetch` ya
+  desestructurado dos líneas arriba, y llevaba un `hover:bg-destructive-bg`
+  idéntico al fondo base, así que el hover no pintaba nada. Las dos cosas
+  se corrigen de paso.
+  `ErrorScreen` convive con `ErrorState`, que es la variante en tarjeta
+  —la usa `NewPackagePage`— para cuando el resto de la pantalla sí sirve.
+  **Medido en los dos sentidos**: sin el arreglo fallan las dos pruebas
+  del aviso y pasa el control; con él pasan las tres. Y el control
+  destapó algo que no se puede adivinar leyendo: `UserCard` es `lazy`, así
+  que no está en el DOM de forma sincrónica, y **no pinta ningún nombre**
+  —solo correo, rol, verificación y fechas—, que es lo que hizo fallar la
+  primera versión de la prueba.
+  **Lo que no está verificado por render**: `AdminMayoristasPage`, que no
+  tiene prueba de página. Ahí el cambio es un intercambio de JSX que
+  sostienen `tsc`, el linter y el build.
 - **`nginx.conf` es una plantilla, no está desplegada**: su `server_name` lleva
   el esquema `https://` (sintaxis inválida en nginx), los certificados están
   comentados y el `root` apunta a un nombre de proyecto viejo.
@@ -748,7 +771,7 @@ código inalcanzable (la integración retirada de Google Places en
 
 Alcance deliberadamente estrecho: las superficies puras donde un fallo es
 silencioso, más las suites de costura donde no hay otra forma de
-verificar. Hoy, **213 pruebas en 21 suites**:
+verificar. Hoy, **216 pruebas en 22 suites**:
 
 - Conflictos de `cn()` con tokens propios (`src/shared/utils/cn.test.js`).
 - Invariante `SITEMAP_ROUTES ⊆ ROUTES` (`src/app/routes.test.js`).
@@ -781,6 +804,10 @@ verificar. Hoy, **213 pruebas en 21 suites**:
   mockeados: que crear mande el payload que el backend espera y que
   editar mande solo el campo que cambió.
 - `AdminPackagesPage` renderizada con los hooks de datos mockeados.
+- `AdminUsersPage` en sus dos estados, por el error de carga que no se
+  pintaba. El control —sin error, la lista sale— es lo que impide que el
+  aviso pase por bueno saliendo **siempre**, que sería peor que no
+  tenerlo.
 - `LightboxModal`, por la misma razón que las de admin: vive en la ficha
   de un paquete y sin API no se puede abrir a mano. Fija con qué se
   cierra y con qué se amplía, y que **pulsar la imagen no cierra**.

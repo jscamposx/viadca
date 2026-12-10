@@ -33,6 +33,7 @@ import { ROUTES } from "@/app/routes";
 import { mensajeDeError } from "@/shared/api/parseResponse";
 import { useUrlParam } from "@/shared/hooks/useUrlState";
 import { banderaDeEstado, textoDeEstado } from "@/shared/utils/estadoDeRuta";
+import ErrorScreen from "@/shared/components/ui/ErrorScreen";
 
 const AdminMayoristasPage = () => {
   const fieldId = useId();
@@ -336,21 +337,11 @@ const AdminMayoristasPage = () => {
 
   if (error) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-window p-4">
-        <div className="max-w-md rounded-card bg-destructive/10 p-6 text-center">
-          <div className="mb-3 text-5xl text-destructive">⚠️</div>
-          <h2 className="mb-2 text-xl font-bold text-destructive">
-            Error al cargar los mayoristas
-          </h2>
-          <p className="mb-4 text-destructive">{error}</p>
-          <button
-            className="transform rounded-control bg-destructive-bg px-4 py-2 font-medium text-white transition hover:-translate-y-0.5 hover:bg-destructive-bg"
-            onClick={() => window.location.reload()}
-          >
-            Intentar de nuevo
-          </button>
-        </div>
-      </div>
+      <ErrorScreen
+        title="Error al cargar los mayoristas"
+        message={error}
+        onRetry={() => void refetch()}
+      />
     );
   }
 
