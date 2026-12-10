@@ -238,11 +238,17 @@ function AccessDeniedMessage() {
 
         {/* Botones de acción */}
         <div className="flex flex-col gap-3">
-          <Link to={ROUTES.home} className="block w-full rounded-card bg-accent-bg px-6 py-3 text-center font-semibold text-white transition-all duration-300 hover:scale-[1.02]">
+          <Link
+            to={ROUTES.home}
+            className="block w-full rounded-card bg-accent-bg px-6 py-3 text-center font-semibold text-white transition-all duration-300 hover:scale-[1.02]"
+          >
             🏠 Volver al Inicio
           </Link>
 
-          <Link to={ROUTES.packages} className="block w-full rounded-card bg-accent-bg px-6 py-3 text-center font-semibold text-white transition-all duration-300 hover:scale-[1.02]">
+          <Link
+            to={ROUTES.packages}
+            className="block w-full rounded-card bg-accent-bg px-6 py-3 text-center font-semibold text-white transition-all duration-300 hover:scale-[1.02]"
+          >
             ✈️ Ver Viajes Disponibles
           </Link>
 
@@ -261,8 +267,7 @@ function AccessDeniedMessage() {
 function PackageViewPage() {
   const { url } = useParams();
   const navigate = useNavigate();
-  const { paquete, loading, error, accessDenied, refetch } =
-    usePackage(url);
+  const { paquete, loading, error, accessDenied, refetch } = usePackage(url);
   const [isLiked, setIsLiked] = useState(false);
   const [scrollY, setScrollY] = useState(0);
   const [isSmallScreen, setIsSmallScreen] = useState(false);
@@ -426,10 +431,7 @@ function PackageViewPage() {
     const errorMessage = error || "Ocurrió un error al cargar el paquete.";
 
     return (
-      <ErrorMessage
-        message={errorMessage}
-        onRetry={() => void refetch()}
-      />
+      <ErrorMessage message={errorMessage} onRetry={() => void refetch()} />
     );
   }
   if (!paquete) return <NotFoundMessage />;

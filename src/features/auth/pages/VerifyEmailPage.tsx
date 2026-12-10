@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { cn } from "@/shared/utils/cn";
 import { useSearchParams, Link } from "react-router-dom";
 import { useAuth } from "@/app/AuthContext";
@@ -27,6 +27,24 @@ const VerifyEmailPage = () => {
 
   const token = searchParams.get("token");
 
+  /**
+   * Un token de verificación es de **un solo uso**: la segunda llamada
+   * devuelve "token inválido o expirado". Y StrictMode invoca este efecto
+   * dos veces en desarrollo, así que sin esta guarda un enlace **válido**
+   * se ve como error — medido en la pestaña de red: dos POST a
+   * `/usuarios/verify-email`.
+   *
+   * En producción no hay StrictMode y `verifyEmail` es un `useCallback`
+   * con dependencias vacías, así que allí ya corría una sola vez. Lo que
+   * esto arregla es el desarrollo, que es el **único** sitio donde este
+   * flujo se puede probar: hace falta un token real de un correo real, y
+   * sin la guarda no se distingue el fallo de verdad del artefacto.
+   *
+   * Va por `token` y no por un booleano para que un enlace distinto en la
+   * misma página sí se verifique.
+   */
+  const tokenConsumido = useRef<string | null>(null);
+
   useEffect(() => {
     const handleVerification = async () => {
       if (!token) {
@@ -34,6 +52,9 @@ const VerifyEmailPage = () => {
         setMessage("Token de verificación no válido");
         return;
       }
+
+      if (tokenConsumido.current === token) return;
+      tokenConsumido.current = token;
 
       try {
         const response = await verifyEmail(token);

@@ -214,7 +214,7 @@ corren en Node, no en el navegador.
 
 **Todos los formularios están en React Hook Form + Zod**, el de paquete
 incluido. Los esquemas viven en `features/<dominio>/schemas.ts` (auth,
-admin, profile), con 219 pruebas en 22 suites.
+admin, profile), con 222 pruebas en 23 suites.
 
 **`AdminPackagesPage` ya está descompuesta**: 2.062 líneas → 250 de
 ensamblaje, repartidas en cuatro hooks (`usePackageFilters`,
@@ -730,10 +730,58 @@ Deuda conocida, con dueño asignado por fase:
   `AdminPackagesPage.jsx:1781`, `PackageLookupPanel.jsx:344`), porque el
   administrador perdería su lista filtrada. Los cuatro llevan
   `rel="noopener noreferrer"` y usan `<Link>`, no `<a href>`.
-- **Duplicados en `styles/animations.css`**: `.animate-fade-in` y
-  `.hover-lift:hover` están definidos dos veces. Es intencional — preserva la
-  cascada que tenían `index.css` y `App.css` por separado. Se resuelve en la
-  fase 4, cuando esa capa pasa a tokens.
+- **Los duplicados de `styles/animations.css`: cerrados, y debajo había un
+  `@keyframes` muerto que la nota no mencionaba.** Lo que decía aquí era que
+  `.animate-fade-in` y `.hover-lift:hover` están dos veces "para preservar la
+  cascada que tenían `index.css` y `App.css` por separado". El recuento era
+  **exacto** —son esos dos y nada más— pero la justificación era falsa:
+  **los dos pares fijan la misma propiedad**, así que el bloque de arriba no
+  aportaba nada. No había cascada que preservar; había un ganador y un bloque
+  muerto. Preservar una cascada requiere que los bloques declaren cosas
+  **distintas**.
+  Lo que sí era correcto es el comentario de la fusión dentro del propio
+  archivo: al traer `App.css` se puso después a propósito para que siguiera
+  ganando lo que ya ganaba. Ese comentario aplazaba la limpieza "a la fase 4"
+  y la fase 4 no la hizo.
+  **Y debajo había algo que la nota no veía**: un segundo `@keyframes fadeIn`,
+  **muerto por sombra de nombre**. `index.css` declara otro con el **mismo
+  nombre** y **contenido distinto** —opacidad + `translateY(10px)` contra
+  opacidad sola—, se evalúa después y gana. Eso no afectaba solo al bloque
+  muerto: `fadeIn` tiene **dos consumidores vivos**, `.animate-fadeIn` (el
+  diálogo de exportar) y el `animate-[fadeIn_0.6s_ease]` de la ficha de
+  paquete, y los dos recibían el de `index.css` sin que nada en
+  `animations.css` lo dijera. El comportamiento dependía del orden de los
+  archivos, en silencio.
+  **Verificado midiendo la hoja viva antes y después**, que es lo único que
+  distingue "borré peso muerto" de "cambié el render": antes había 3
+  definiciones de fade y 4 bloques duplicados; ahora 2 y 0. Y lo que computa
+  es **idéntico** — `.animate-fadeIn` → `fadeIn 0.4s`, `.animate-fade-in` →
+  `fade-in 0.8s`, `.hover-lift:hover` → `translateY(-4px)`.
+  **Dos avisos sobre cómo medir esto**, los dos sufridos en esta pasada antes
+  de acertar: un grep de `^\.nombre` cuenta `.custom-scrollbar` cuatro veces
+  porque casa el **prefijo** de `.custom-scrollbar::-webkit-scrollbar`; y
+  partir la salida de `grep -n` con `awk -F:` parte también los
+  **pseudo-selectores**, así que `.hover-lift:hover` se cuenta como
+  `.hover-lift`. Las dos veces el resultado fue "hay cinco duplicados" y la
+  nota, que decía dos, tenía razón.
+- **El token de verificación se consumía dos veces en desarrollo.**
+  `VerifyEmailPage` llama a `verifyEmail(token)` desde un `useEffect` sin
+  guarda, y StrictMode invoca los efectos dos veces: **medido en la pestaña
+  de red, dos POST a `/usuarios/verify-email`**. Como el token es de un solo
+  uso, la segunda llamada devuelve "inválido o expirado" y **un enlace válido
+  se veía como error**.
+  En producción no hay StrictMode y `verifyEmail` es un `useCallback` con
+  dependencias vacías, así que allí ya corría una vez. Lo que esto arregla es
+  el desarrollo — que es el **único** sitio donde ese flujo se puede probar,
+  porque hace falta un token real de un correo real, y sin la guarda no se
+  distingue el fallo de verdad del artefacto.
+  La guarda es un ref con el token, no un booleano, para que un enlace
+  distinto en la misma página sí se verifique. **Esto no es una infracción de
+  la regla 2.1**: consumir un token es una **mutación**, no una lectura
+  cacheable, así que no le toca `useQuery`; un efecto que dispara una vez es
+  la forma correcta, y lo que faltaba era la guarda.
+  Hay tres pruebas, bajo `StrictMode` a propósito: sin él no detectan nada.
+  **Medido en los dos sentidos**: sin la guarda el mock se llama **2 veces**.
 
 ### Estructura y fronteras
 
@@ -805,7 +853,7 @@ código inalcanzable (la integración retirada de Google Places en
 
 Alcance deliberadamente estrecho: las superficies puras donde un fallo es
 silencioso, más las suites de costura donde no hay otra forma de
-verificar. Hoy, **219 pruebas en 22 suites**:
+verificar. Hoy, **222 pruebas en 23 suites**:
 
 - Conflictos de `cn()` con tokens propios (`src/shared/utils/cn.test.js`).
 - Invariante `SITEMAP_ROUTES ⊆ ROUTES` (`src/app/routes.test.js`).
@@ -846,6 +894,11 @@ verificar. Hoy, **219 pruebas en 22 suites**:
   que el par fondo/texto sale **del mismo ternario**: era el último
   superviviente del barrido de contraste, y sobrevivió justo por
   separarlos.
+- `VerifyEmailPage` bajo `StrictMode`, por el token de un solo uso que se
+  consumía dos veces. Corre con `StrictMode` **a propósito**: sin él las tres
+  pruebas pasan igual con el defecto puesto, porque el efecto solo se duplica
+  ahí. Es la versión automática de haber contado los POST en la pestaña de
+  red.
 - `LightboxModal`, por la misma razón que las de admin: vive en la ficha
   de un paquete y sin API no se puede abrir a mano. Fija con qué se
   cierra y con qué se amplía, y que **pulsar la imagen no cierra**.

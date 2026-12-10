@@ -32,14 +32,12 @@
   }
 }
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
+/* Aqui habia un segundo `@keyframes fadeIn` (solo opacidad). Estaba
+   **muerto por sombra de nombre**: `index.css` declara otro con el mismo
+   nombre, se evalua despues y gana, asi que los dos consumidores vivos
+   —`.animate-fadeIn` del dialogo de exportar y el `animate-[fadeIn_0.6s]`
+   de la ficha de paquete— recibian el de `index.css`, que ademas desplaza
+   10px. Medido en la hoja viva: ordenes 136 y 248. */
 
 @keyframes scaleIn {
   from {
@@ -92,10 +90,6 @@
 
 .animate-fade-in-right {
   animation: fadeInRight 0.7s ease-out forwards;
-}
-
-.animate-fade-in {
-  animation: fadeIn 0.7s ease-out forwards;
 }
 
 .animate-scale-in {
@@ -157,13 +151,6 @@
 }
 
 /* Hover effects mejorados */
-.hover-lift:hover {
-  transform: translateY(-5px);
-  box-shadow:
-    0 20px 25px -5px rgba(0, 0, 0, 0.1),
-    0 10px 10px -5px rgba(0, 0, 0, 0.04);
-}
-
 .hover-scale:hover {
   transform: scale(1.05);
 }
@@ -171,11 +158,16 @@
 /* ============================================================
    Fusionado desde src/App.css (fase 1: un solo @import "tailwindcss").
    Va DESPUÉS a propósito: App.css se evaluaba después de index.css en el
-   grafo de módulos, así que estas dos reglas ya ganaban la cascada y deben
-   seguir ganándola para no cambiar el render:
-     - .animate-fade-in  (fade-in 0.8s, en vez de fadeIn 0.7s de arriba)
-     - .hover-lift:hover (translateY(-4px), en vez de -5px de arriba)
-   Los duplicados se resuelven en la fase 4, cuando esta capa pasa a tokens.
+   grafo de módulos, así que estas reglas ya ganaban la cascada y deben
+   seguir ganándola para no cambiar el render.
+   **Los duplicados ya no están.** Eran `.animate-fade-in` y
+   `.hover-lift:hover`, y los dos pares fijaban la **misma** propiedad, así
+   que el bloque de arriba no aportaba nada: no había cascada que preservar,
+   solo un ganador y un bloque muerto. Medido en la hoja viva antes de
+   borrar (órdenes 143 y 153 perdían contra 160 y 167) y después, para
+   comprobar que lo que computa no cambió:
+     - .animate-fade-in  -> fade-in 0.8s   (antes perdía fadeIn 0.7s)
+     - .hover-lift:hover -> translateY(-4px) (antes perdía -5px)
    ============================================================ */
 @keyframes fade-in {
   from {
