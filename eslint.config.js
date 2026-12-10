@@ -140,6 +140,18 @@ export default defineConfig([
       ],
       "@typescript-eslint/no-explicit-any": "warn",
 
+      /* `exhaustive-deps` sube a error: eran 12 avisos y ahora son cero.
+         `recommended-latest` la trae en aviso.
+         De los 12, nueve eran lecturas viejas o dependencias de mas y se
+         arreglaron; los otros tres son casos donde **anadir la
+         dependencia rompe el comportamiento** —el `<head>` de `useSEO`,
+         el temporizador de un aviso y la cuenta animada del panel— y en
+         los dos primeros el arreglo fue un ref al valor vigente, no un
+         `disable`. Solo quedan dos `disable`, cada uno con su razon
+         escrita al lado (`useSEO` y `HotelFinder`). En error, el
+         siguiente que aparezca hay que decidirlo, no dejarlo pasar. */
+      "react-hooks/exhaustive-deps": "error",
+
       /* La familia `no-unsafe-*` sube a error: eran 287 hallazgos y
          ahora son cero.
          Suben juntas porque lo que las cerro fue cerrar los cinco sitios

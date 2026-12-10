@@ -231,7 +231,10 @@ const LocationSelector = ({
     if (!destination) {
       setSelectionMode("destino");
     }
-  }, [destination]);
+    // `setSelectionMode` es el setter de un `useState` de
+    // `usePackageDestinations`, y React garantiza que un setter es estable:
+    // entra en las dependencias sin cambiar cuando corre el efecto.
+  }, [destination, setSelectionMode]);
 
   const handleAddNewDestination = () => {
     setIsAddingDestination(true);

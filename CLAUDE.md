@@ -338,6 +338,92 @@ de `patchHelper`:
    arriba y enfocar el título" y solo hacía scroll. Borrado, con su
    `useLocation`.
 
+### `exhaustive-deps`: 12 avisos, y tres donde la regla se equivoca
+
+Cerrar esto **no** es añadir la dependencia que falta. En tres de los doce
+sitios, añadirla rompe el comportamiento, y en dos de esos el array
+incompleto era la única cosa que lo sostenía.
+
+**El patrón del arreglo es un ref al valor vigente**, no un `disable`.
+Un efecto que no debe reejecutarse pero sí necesita el valor de ahora
+—un temporizador, una animación, una deduplicación— lee por ref. Quedan
+**dos `disable`** en todo el repo, cada uno con su razón escrita al lado.
+
+Los tres donde añadir la dependencia habría sido un defecto:
+
+1. **El temporizador de `Notification`.** `onDismiss` llega como flecha
+   en línea desde `AdminLayout` (`onDismiss={() => removeNotification(notif.id)}`),
+   así que cambia de identidad en cada render del panel. Con
+   `handleDismiss` en las dependencias, el temporizador se reinicia en
+   cada uno —y **con dos avisos en pantalla cada uno reinicia el del
+   otro**—, así que el aviso no se cierra nunca solo. Arreglado con un
+   ref, asignado en un efecto y no en el render, porque mutar un ref
+   mientras se pinta no es seguro bajo StrictMode.
+2. **La cuenta animada de `/admin`.** `display` no puede entrar: cada
+   `setDisplay` de la animación lo cambia, el efecto se reejecuta, el
+   guard de `valueRef` lo corta antes de pedir otro frame —pero la
+   limpieza del anterior ya llamó a `cancelAnimationFrame`, así que la
+   cuenta se congela tras el primer frame—. Ref. `duration` sí entró: es
+   un primitivo y reiniciar al cambiarlo es correcto.
+3. **El `<head>` de `useSEO`.** Dependía de `JSON.stringify(config)`, que
+   es correcto —cada página pasa un objeto literal, así que `config` es
+   una referencia nueva en cada render y depender de él reescribiría el
+   `<head>` entero— pero la regla no sabe comprobar una expresión dentro
+   del array, y en eso tiene razón. Ahora va en una variable, que sí es
+   estáticamente visible, y queda **un** `disable` para lo que la regla no
+   puede ver: que `config` entra por ahí.
+
+**Dos eran defectos vivos**, los dos del mismo tipo: un efecto que
+depende de la _longitud_ de algo cuyo _contenido_ lee.
+
+- **`DestinationImageManager` podía volver a meter una imagen repetida.**
+  El callback de Pexels deduplica con `images.some(...)` y dependía de
+  `images.length`: con la misma longitud y distinto contenido —cambiar una
+  imagen por otra— deduplicaba contra la lista vieja. El ref arregla la
+  lectura **y** hace el callback más estable, que importa porque ese
+  callback está en las dependencias del efecto de inicialización, el que
+  no debe volver a pedir a Pexels.
+- **`HotelFinder` tiene la misma forma y ahí no hay defecto**, que es la
+  mitad del valor de haberlo medido: la comprobación de fuera lee la lista
+  vieja, pero la de dentro del `setAllHotels` —la "triple verificación"—
+  reexamina contra `prev`, así que lo único que pasa es un `setState` que
+  se descarta. Ese es el segundo `disable`, con eso escrito al lado.
+
+Y dos que eran ruido de verdad: una dependencia que el `useMemo` de
+`useNotifications` no usaba, y un `?? []` en `QueueStatusPanel` que creaba
+una lista nueva en cada render, así que el memo no memoizaba nada cuando
+no había datos (gratis en la práctica, porque reducir una lista vacía no
+cuesta, y con datos la referencia sí era estable).
+
+De paso, **`LightboxModal` mezclaba dos cosas en un efecto**: el listener
+de teclado y el bloqueo del scroll de la página. Ahora van separados, y la
+razón es concreta: si el efecto se reejecutara al cambiar un manejador,
+`originalOverflow` se leería ya como `"hidden"` y la limpieza dejaría
+**la página bloqueada al cerrar el visor**. Hay una prueba que lo fija.
+Ese efecto además llevaba un `eslint-disable` sin razón escrita; ya no
+lleva ninguno.
+
+### Contar `<h1>` con grep no cuenta `<h1>` pintados
+
+Al medir lo anterior salieron seis archivos con más de un `<h1>`, que la
+regla 4.4 prohíbe y que la fase 5 decía haber cerrado. **Medido, no hay
+ninguna infracción**, y el error estaba en el método:
+
+- **`AdminNav` no tiene dos `<h1>`: tiene dos menciones dentro de un
+  comentario** que explica que se quitaron. El grep contaba texto de
+  comentario.
+- Los cuatro de auth son **el mismo texto a dos tamaños** (`text-2xl`
+  móvil / `text-3xl` escritorio), y los de `ForgotPasswordPage` son dos
+  estados × dos anchos. A cualquier ancho se pinta uno: medido en el DOM,
+  `/registro` tiene dos en el árbol y **uno visible**, el otro a
+  `display: none`, que un lector de pantalla no anuncia.
+- Los dos de `MyPackagesPage` son dos ramas excluyentes: "Inicia Sesión"
+  y "Mis Paquetes".
+
+Es el mismo error que la puerta de color de la fase 4 y que el recuento de
+`jsx-a11y` de memoria. **Un literal en un archivo no es un elemento en la
+pantalla.**
+
 ### `patchHelper` sin `any`: 98 avisos, y dos defectos debajo
 
 `AnyRecord` pasó de `Record<string, any>` a `Record<string, unknown>`.
@@ -380,12 +466,14 @@ un valor que no es número pasando por `String()` y de ahí a `parseFloat`.
 
 Deuda conocida, con dueño asignado por fase:
 
-- **`pnpm lint` ya da cero errores** (155 en `main` → 124 al cerrar la
-  fase 7 → 101 en la 8 → 59 al empezar la 9 → **0**). Quedan **12
-  avisos**, todos de `react-hooks/exhaustive-deps`. **Las tres deudas de
-  linter se cerraron**: los 11 de `jsx-a11y`, los 98 de `patchHelper` y
-  los 287 de `no-unsafe-*` (300 avisos → 12). Las once reglas de
-  `jsx-a11y` y las cinco de `no-unsafe-*` corren en **error**.
+- **`pnpm lint` da cero: cero errores y cero avisos** (155 errores en
+  `main` → 124 al cerrar la fase 7 → 101 en la 8 → 59 al empezar la 9 →
+  **0**; y 300 avisos → **0**). **Las cuatro deudas de linter están
+  cerradas**: los 11 de `jsx-a11y`, los 98 de `patchHelper`, los 287 de
+  `no-unsafe-*` y los 12 de `exhaustive-deps`. Las once reglas de
+  `jsx-a11y`, las cinco de `no-unsafe-*` y `exhaustive-deps` corren todas
+  en **error**, así que el siguiente que aparezca hay que decidirlo, no
+  dejarlo pasar.
   **El plan decía "quitar los overrides de `max-lines` por archivo" y no
   había ninguno que quitar**: esa regla nunca se configuró.
   En la fase 8 entraron `@tanstack/eslint-plugin-query` (`flat/recommended`) y

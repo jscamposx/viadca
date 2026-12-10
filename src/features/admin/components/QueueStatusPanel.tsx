@@ -150,12 +150,18 @@ const QueueStatusPanel = ({
   const recentEvents = status?.recentEvents ?? [];
   const dailyTotals = status?.dailyTotals ?? [];
 
-  const maxDaily = useMemo(() => {
-    return dailyTotals.reduce((max, item) => {
-      const total = (item?.processed ?? 0) + (item?.rejected ?? 0);
-      return Math.max(max, total);
-    }, 0);
-  }, [dailyTotals]);
+  // El `?? []` de `dailyTotals` crea una lista nueva en cada render, asi
+  // que el memo no memoizaba nada cuando no habia datos. En la practica
+  // no costaba nada —reducir una lista vacia es gratis, y con datos la
+  // referencia si era estable—, pero esta es la forma correcta.
+  const maxDaily = useMemo(
+    () =>
+      (status?.dailyTotals ?? []).reduce((max, item) => {
+        const total = (item?.processed ?? 0) + (item?.rejected ?? 0);
+        return Math.max(max, total);
+      }, 0),
+    [status?.dailyTotals],
+  );
 
   const isLoadingInitial = loading && !status;
 

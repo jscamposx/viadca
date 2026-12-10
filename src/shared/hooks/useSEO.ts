@@ -46,6 +46,21 @@ export type ConfigSEO = {
 export function useSEO(config: ConfigSEO = {}) {
   const location = useLocation();
 
+  /**
+   * El efecto depende del **contenido** de `config`, no de su identidad.
+   *
+   * Cada página llama `useSEO({ ... })` con un objeto literal, así que
+   * `config` es una referencia nueva en cada render: depender de él
+   * reescribiría el `<head>` entero en cada uno. `ConfigSEO` es todo
+   * datos planos —sin funciones—, y dentro de una misma llamada el orden
+   * de las claves es fijo, así que serializar compara bien.
+   *
+   * Va en una variable y no dentro del array porque
+   * `exhaustive-deps` no sabe comprobar una expresión ahí, y tiene
+   * razón: así es estáticamente visible.
+   */
+  const configSerializado = JSON.stringify(config);
+
   useEffect(() => {
     if (typeof document === "undefined") return;
 
@@ -202,5 +217,7 @@ export function useSEO(config: ConfigSEO = {}) {
 
     // Limpieza opcional cuando cambie ruta: se mantiene porque siguientes ejecuciones los sobreescriben
     return () => {};
-  }, [location.pathname, JSON.stringify(config)]);
+    // `config` entra por `configSerializado`, que la regla no puede ver.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [location.pathname, configSerializado]);
 }

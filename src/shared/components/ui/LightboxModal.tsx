@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import {
   FiX,
@@ -40,23 +40,55 @@ export default function LightboxModal({
   const pinchRef = useRef({ active: false, dist: 0, startScale: 1 });
   const panRef = useRef({ dragging: false, x: 0, y: 0 });
 
+  /**
+   * Los dos navegadores, estables mientras no cambie el numero de
+   * imagenes. Van aqui arriba y no junto al resto porque un array de
+   * dependencias se evalua **en el render**, no cuando el efecto corre:
+   * antes funcionaban declarados mas abajo solo porque nadie los
+   * nombraba en un array.
+   *
+   * Mueven el indice con la forma funcional de `setIndex`, asi que no
+   * capturan un indice viejo; lo unico que capturan es `images.length`.
+   */
+  const goPrev = useCallback(
+    () => setIndex((i) => (i - 1 + images.length) % images.length),
+    [images.length],
+  );
+  const goNext = useCallback(
+    () => setIndex((i) => (i + 1) % images.length),
+    [images.length],
+  );
+
+  /**
+   * El bloqueo del scroll va en su propio efecto, y no junto al listener
+   * de teclado como estaba.
+   *
+   * Si se re-ejecutara al cambiar un manejador, `originalOverflow` se
+   * leeria ya como `"hidden"` y la limpieza restauraria `"hidden"` en vez
+   * del valor real: el scroll de la pagina se quedaria bloqueado al
+   * cerrar el visor. Depende solo de si esta abierto.
+   */
   useEffect(() => {
     if (!isOpen) return;
+    const originalOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = originalOverflow;
+    };
+  }, [isOpen]);
 
+  useEffect(() => {
+    if (!isOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose?.();
       if (e.key === "ArrowRight") goNext();
       if (e.key === "ArrowLeft") goPrev();
     };
     document.addEventListener("keydown", onKeyDown);
-    const originalOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
     return () => {
       document.removeEventListener("keydown", onKeyDown);
-      document.body.style.overflow = originalOverflow;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isOpen]);
+  }, [isOpen, onClose, goNext, goPrev]);
 
   useEffect(() => {
     if (isOpen) setIndex(startIndex);
@@ -65,9 +97,6 @@ export default function LightboxModal({
   useEffect(() => {
     onIndexChange?.(index);
   }, [index, onIndexChange]);
-
-  const goPrev = () => setIndex((i) => (i - 1 + images.length) % images.length);
-  const goNext = () => setIndex((i) => (i + 1) % images.length);
 
   /**
    * Alternar zoom. Es la misma accion del doble clic y del boton de la
@@ -194,7 +223,7 @@ export default function LightboxModal({
       el.removeEventListener("touchmove", onTouchMove);
       el.removeEventListener("touchend", onTouchEnd);
     };
-  }, [isOpen, scale, translate.x, translate.y]);
+  }, [isOpen, scale, translate.x, translate.y, goNext, goPrev]);
 
   // Importante: el guard debe ir después de declarar TODOS los hooks
   if (!isOpen) return null;

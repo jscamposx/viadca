@@ -117,6 +117,38 @@ const Notification = ({
     urgent: "Urgente",
   };
 
+  const handleDismiss = () => {
+    if (animationRef.current) {
+      cancelAnimationFrame(animationRef.current);
+    }
+
+    setVisible(false);
+    setTimeout(() => onDismiss?.(), 300);
+  };
+
+  /**
+   * El temporizador llama al manejador **vigente**, no al que habia
+   * cuando arranco.
+   *
+   * `onDismiss` llega como flecha en linea desde `AdminLayout`
+   * (`onDismiss={() => removeNotification(notif.id)}`), asi que su
+   * identidad cambia en cada render del panel. Si `handleDismiss` entrara
+   * en las dependencias del efecto de abajo, el temporizador se
+   * reiniciaria en cada uno —y con dos avisos en pantalla cada uno
+   * reiniciaria el del otro—, asi que **el aviso no se cerraria nunca
+   * solo**. Eso es lo que el array de dependencias incompleto estaba
+   * evitando; el ref lo consigue sin esconderlo del linter.
+   *
+   * La asignacion va en un efecto, no en el render: mutar un ref
+   * mientras se pinta no es seguro bajo StrictMode, y aqui no hace falta
+   * porque el temporizador no puede disparar antes de que este efecto
+   * corra.
+   */
+  const dismissRef = useRef(handleDismiss);
+  useEffect(() => {
+    dismissRef.current = handleDismiss;
+  });
+
   useEffect(() => {
     setVisible(true);
 
@@ -131,7 +163,7 @@ const Notification = ({
     }, 50);
 
     const timer = setTimeout(() => {
-      handleDismiss();
+      dismissRef.current();
     }, duration);
 
     return () => {
@@ -139,15 +171,6 @@ const Notification = ({
       if (progressInterval.current) clearInterval(progressInterval.current);
     };
   }, [duration, persistent, type]);
-
-  const handleDismiss = () => {
-    if (animationRef.current) {
-      cancelAnimationFrame(animationRef.current);
-    }
-
-    setVisible(false);
-    setTimeout(() => onDismiss?.(), 300);
-  };
 
   return (
     <div

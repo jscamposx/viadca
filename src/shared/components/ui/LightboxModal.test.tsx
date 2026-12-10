@@ -73,4 +73,18 @@ describe("LightboxModal", () => {
     fireEvent.keyDown(document, { key: "ArrowLeft" });
     expect(screen.getByRole("img", { name: "Imagen 1" })).toBeInTheDocument();
   });
+
+  it("bloquea el scroll de la pagina mientras esta abierto, y lo restituye", () => {
+    // El bloqueo vive en su propio efecto, con `[isOpen]` por unica
+    // dependencia. Si volviera a compartir efecto con el listener de
+    // teclado, al cambiar un manejador leeria `overflow` ya como
+    // "hidden" y la limpieza dejaria la pagina bloqueada al cerrar.
+    document.body.style.overflow = "";
+    const { unmount } = render(
+      <LightboxModal images={IMAGENES} isOpen onClose={vi.fn()} />,
+    );
+    expect(document.body.style.overflow).toBe("hidden");
+    unmount();
+    expect(document.body.style.overflow).toBe("");
+  });
 });

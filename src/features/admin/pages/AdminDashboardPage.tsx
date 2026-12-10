@@ -31,9 +31,22 @@ const AnimatedNumber = ({
   const startRef = useRef<number | null>(null);
   const fromRef = useRef(value);
   const valueRef = useRef(value);
+  /**
+   * De donde arranca la cuenta, por ref.
+   *
+   * `display` no puede entrar en las dependencias del efecto: cada
+   * `setDisplay` de la animacion lo cambia, el efecto se reejecutaria, el
+   * guard de `valueRef` lo cortaria antes de pedir otro frame — pero la
+   * limpieza del anterior ya habria llamado a `cancelAnimationFrame`, asi
+   * que la cuenta se congelaria tras el primer frame.
+   */
+  const displayRef = useRef(display);
+  useEffect(() => {
+    displayRef.current = display;
+  });
   useEffect(() => {
     if (valueRef.current === value) return; // no cambio
-    const from = display;
+    const from = displayRef.current;
     const to = value;
     fromRef.current = from;
     valueRef.current = to;
@@ -49,7 +62,7 @@ const AnimatedNumber = ({
     };
     frame = requestAnimationFrame(step);
     return () => cancelAnimationFrame(frame);
-  }, [value]);
+  }, [value, duration]);
   return <>{display}</>;
 };
 

@@ -203,7 +203,7 @@ export const useNotifications = () => {
         });
       },
     }),
-    [addNotification, removeNotification, updateNotification],
+    [addNotification, updateNotification],
   );
 
   return {

@@ -135,6 +135,16 @@ const HotelFinder = ({
         console.log("ℹ️ Hotel ya existe en la lista:", selectedHotel.nombre);
       }
     }
+    // Aqui las dependencias son a proposito mas estrechas que lo que el
+    // efecto lee, y **no hay defecto debajo**: si `allHotels` cambia de
+    // contenido sin cambiar de longitud, la comprobacion de fuera lee la
+    // lista vieja, pero la de dentro del `setAllHotels` —la "triple
+    // verificacion"— reexamina contra `prev`, asi que lo unico que pasa es
+    // un `setState` que se descarta. Y `selectedHotel` entra por sus tres
+    // campos de identidad, que son los que decide `hotelExistsInList`;
+    // depender del objeto reejecutaria esto cada vez que el formulario
+    // cree uno nuevo.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     selectedHotel?.id,
     selectedHotel?.place_id,

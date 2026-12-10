@@ -441,6 +441,28 @@ const DestinationImageManager = ({
   const pexelsFetchInFlightRef = useRef(false);
   const lastDestinationKeyRef = useRef<string | null>(null);
 
+  /**
+   * `images` y `destination` **vigentes**, por ref.
+   *
+   * No es para esquivar al linter: el callback de Pexels deduplica con
+   * `images.some(...)`, o sea que lee el **contenido**, y dependia de
+   * `images.length`. Con la misma longitud y distinto contenido —cambiar
+   * una imagen por otra— deduplicaba contra la lista vieja y podia
+   * volver a meter una repetida.
+   *
+   * Depender de `images` entero habria recreado el callback en cada
+   * cambio de la galeria, y ese callback esta en las dependencias del
+   * efecto de inicializacion de abajo, que es justo el que no debe
+   * volver a pedir a Pexels. El ref arregla la lectura vieja **y** hace
+   * el callback mas estable, no menos.
+   */
+  const imagesRef = useRef(images);
+  const destinationRef = useRef(destination);
+  useEffect(() => {
+    imagesRef.current = images;
+    destinationRef.current = destination;
+  });
+
   const fetchImagesFromPexels = useCallback(
     async (
       destinationInput?: {
@@ -559,10 +581,13 @@ const DestinationImageManager = ({
             source: "pexels",
           }));
 
-          if (isInitialized && images.length > 0) {
+          const imagenesActuales = imagesRef.current;
+          if (isInitialized && imagenesActuales.length > 0) {
             const newUniquePhotos = photoData.filter(
               (newPhoto) =>
-                !images.some((existingImg) => existingImg.url === newPhoto.url),
+                !imagenesActuales.some(
+                  (existingImg) => existingImg.url === newPhoto.url,
+                ),
             );
 
             console.log(
@@ -595,31 +620,35 @@ const DestinationImageManager = ({
         pexelsFetchInFlightRef.current = false;
       }
     },
-    [images.length, isInitialized],
+    [isInitialized],
   );
 
-  // Solo inicializar una vez cuando cambia el destino, evitando requests múltiples
+  /**
+   * Inicializa una sola vez por destino.
+   *
+   * Depende del **nombre** del destino, no del objeto: antes aqui habia
+   * un comentario diciendo "removido destination.lat y destination.lng
+   * para evitar requests multiples", y esa sigue siendo la intencion. Lo
+   * que cambia es que las dos cosas que la regla no podia comprobar
+   * estan escritas como derivados —el nombre, y "no venian imagenes"— y
+   * el objeto entero se lee por ref, asi que el efecto dispara con el
+   * nombre pero pide con las coordenadas vigentes.
+   */
+  const nombreDelDestino = destination?.name;
+  const sinImagenesIniciales = !initialImages || initialImages.length === 0;
   useEffect(() => {
-    if (
-      destination?.name &&
-      (!initialImages || initialImages.length === 0) &&
-      !isInitialized
-    ) {
-      void fetchImagesFromPexels(destination);
-    } else if (
-      !destination?.name &&
-      (!initialImages || initialImages.length === 0)
-    ) {
+    if (nombreDelDestino && sinImagenesIniciales && !isInitialized) {
+      void fetchImagesFromPexels(destinationRef.current);
+    } else if (!nombreDelDestino && sinImagenesIniciales) {
       setImages([]);
       setAllAvailableImages([]);
       setStatus("idle");
     }
   }, [
-    destination?.name,
-    initialImages?.length,
+    nombreDelDestino,
+    sinImagenesIniciales,
     isInitialized,
     fetchImagesFromPexels,
-    // Removido destination.lat y destination.lng para evitar requests múltiples
   ]);
 
   const prevImagesRef = useRef<ImagenDelGestor[] | null>(null);
@@ -628,7 +657,9 @@ const DestinationImageManager = ({
       onImagesChange?.(images);
       prevImagesRef.current = images;
     }
-  }, [images]);
+    // `onImagesChange` es un `useCallback` en `usePackageForm`, y el guard
+    // de arriba hace que un re-render de mas no vuelva a avisar al padre.
+  }, [images, onImagesChange]);
 
   const handleFiles = async (files?: FileList | File[] | null) => {
     // Esta función solo debe manejar archivos subidos por el usuario
