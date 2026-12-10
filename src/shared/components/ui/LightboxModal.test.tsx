@@ -88,3 +88,78 @@ describe("LightboxModal", () => {
     expect(document.body.style.overflow).toBe("");
   });
 });
+
+describe("LightboxModal: el foco", () => {
+  /**
+   * El contenedor declaraba `role="dialog" aria-modal="true"` sin atrapar
+   * el foco. `aria-modal` le dice a un lector de pantalla que lo de fuera
+   * es inerte, pero **no hace que Tab se pare**: se tabulaba del visor a
+   * los enlaces de la pagina de detras, que siguen en el DOM.
+   *
+   * Lo que estas pruebas fijan es el ciclo —que envuelve por los dos
+   * lados— y la restitucion. El **recuento de paradas visibles** no se
+   * puede fijar aqui: en jsdom no hay CSS, asi que las cuatro flechas
+   * (duplicadas `hidden md:flex` / `md:hidden`) pasan el filtro. Eso se
+   * midio en el navegador.
+   */
+  it("al abrir, el foco entra en el dialogo", () => {
+    render(<LightboxModal images={IMAGENES} isOpen onClose={vi.fn()} />);
+    const dialogo = screen.getByRole("dialog");
+    expect(dialogo.contains(document.activeElement)).toBe(true);
+  });
+
+  it("Tab desde el ultimo control vuelve al primero", () => {
+    render(<LightboxModal images={IMAGENES} isOpen onClose={vi.fn()} />);
+    const dialogo = screen.getByRole("dialog");
+    const botones = [...dialogo.querySelectorAll("button")];
+    const primero = botones[0]!;
+    const ultimo = botones[botones.length - 1]!;
+
+    ultimo.focus();
+    fireEvent.keyDown(document, { key: "Tab" });
+    expect(document.activeElement).toBe(primero);
+  });
+
+  it("Shift+Tab desde el primero va al ultimo", () => {
+    render(<LightboxModal images={IMAGENES} isOpen onClose={vi.fn()} />);
+    const dialogo = screen.getByRole("dialog");
+    const botones = [...dialogo.querySelectorAll("button")];
+    const primero = botones[0]!;
+    const ultimo = botones[botones.length - 1]!;
+
+    primero.focus();
+    fireEvent.keyDown(document, { key: "Shift", shiftKey: true });
+    fireEvent.keyDown(document, { key: "Tab", shiftKey: true });
+    expect(document.activeElement).toBe(ultimo);
+  });
+
+  it("si el foco se escapa fuera, Tab lo devuelve dentro", () => {
+    const fuera = document.createElement("button");
+    fuera.textContent = "enlace de la pagina de detras";
+    document.body.appendChild(fuera);
+    render(<LightboxModal images={IMAGENES} isOpen onClose={vi.fn()} />);
+    const dialogo = screen.getByRole("dialog");
+
+    fuera.focus();
+    expect(dialogo.contains(document.activeElement)).toBe(false);
+    fireEvent.keyDown(document, { key: "Tab" });
+    expect(dialogo.contains(document.activeElement)).toBe(true);
+    fuera.remove();
+  });
+
+  it("al cerrar, el foco vuelve a lo que lo abrio", () => {
+    const abridor = document.createElement("button");
+    abridor.textContent = "Ver a pantalla completa";
+    document.body.appendChild(abridor);
+    abridor.focus();
+    expect(document.activeElement).toBe(abridor);
+
+    const { unmount } = render(
+      <LightboxModal images={IMAGENES} isOpen onClose={vi.fn()} />,
+    );
+    expect(document.activeElement).not.toBe(abridor);
+    unmount();
+    expect(document.activeElement).toBe(abridor);
+    abridor.remove();
+  });
+});

@@ -24,6 +24,35 @@ export type LightboxModalProps = {
   onIndexChange?: (index: number) => void;
 };
 
+/**
+ * Un elemento es alcanzable con el tabulador solo si **ni el ni ninguno de
+ * sus ancestros** esta oculto.
+ *
+ * El recorrido no es decorativo, y esto se midio en el navegador:
+ * `getComputedStyle` de un hijo dentro de un padre con `display: none`
+ * devuelve el display **propio del hijo** —`flex`, no `none`—. Mirar solo
+ * el elemento daba por visibles las dos flechas de la pareja oculta, que
+ * es justo el defecto que se queria evitar: paradas de tabulador en
+ * controles que no se ven.
+ *
+ * `offsetParent === null` lo resolveria en el navegador, pero en jsdom es
+ * **siempre** null y dejaria la lista vacia, con lo que las pruebas del
+ * trap pasarian sin comprobar nada. El recorrido funciona en los dos
+ * sitios: sin CSS cargado, nada esta oculto y pasan todos.
+ */
+const esVisible = (nodo: HTMLElement, tope: HTMLElement): boolean => {
+  let actual: HTMLElement | null = nodo;
+  while (actual) {
+    const estilo = getComputedStyle(actual);
+    if (estilo.display === "none" || estilo.visibility === "hidden") {
+      return false;
+    }
+    if (actual === tope) break;
+    actual = actual.parentElement;
+  }
+  return true;
+};
+
 export default function LightboxModal({
   images = [],
   startIndex = 0,
@@ -32,6 +61,7 @@ export default function LightboxModal({
   onIndexChange,
 }: LightboxModalProps) {
   const [index, setIndex] = useState(startIndex);
+  const dialogoRef = useRef<HTMLDivElement>(null);
   const imgWrapperRef = useRef<HTMLDivElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
   const [scale, setScale] = useState(1);
@@ -89,6 +119,74 @@ export default function LightboxModal({
       document.removeEventListener("keydown", onKeyDown);
     };
   }, [isOpen, onClose, goNext, goPrev]);
+
+  /**
+   * Foco: atrapar dentro, entrar al abrir, devolver al cerrar.
+   *
+   * El contenedor ya declaraba `role="dialog" aria-modal="true"`, y eso es
+   * una **promesa** que el comportamiento no cumplia: `aria-modal` le dice
+   * a un lector de pantalla que lo de fuera es inerte, pero no hace que
+   * Tab se pare. Un usuario de teclado tabulaba del visor a los enlaces de
+   * la pagina de detras, que siguen ahi y no se ven.
+   *
+   * **Por que a mano y no con la primitiva `Dialog` de Radix**, que es lo
+   * que dice la excepcion razonada 3: convertir este componente es
+   * reestructurar un widget de gestos —pinza, arrastre y doble toque, con
+   * `addEventListener` y `preventDefault` sobre `imgWrapperRef`— y esos
+   * gestos **no se pueden verificar en este entorno**: necesitan un
+   * dispositivo tactil y la ficha de un paquete, que pide backend. Lo que
+   * esta roto es el foco, no el resto. Si algun dia este visor se lleva a
+   * Radix, este efecto se borra entero.
+   *
+   * **Filtra por estilo computado a proposito.** Las flechas estan
+   * **duplicadas** —una pareja `hidden md:flex` y otra `md:hidden`—, asi
+   * que a cualquier ancho hay dos botones en el DOM con `display: none`.
+   * Sin el filtro, Tab pararia en controles invisibles, que es justo el
+   * defecto que la nota de accesibilidad describe. En jsdom no hay CSS
+   * cargado, asi que alli pasan todos: el recuento real se midio en el
+   * navegador, y las pruebas fijan que el ciclo **envuelve**.
+   */
+  useEffect(() => {
+    if (!isOpen) return;
+    const previo = document.activeElement;
+    const dialogo = dialogoRef.current;
+
+    const enfocables = () => {
+      if (!dialogo) return [];
+      const nodos = dialogo.querySelectorAll<HTMLElement>(
+        'button:not([disabled]), [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
+      );
+      return [...nodos].filter((n) => esVisible(n, dialogo));
+    };
+
+    enfocables()[0]?.focus();
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "Tab") return;
+      const lista = enfocables();
+      const primero = lista[0];
+      const ultimo = lista[lista.length - 1];
+      if (!primero || !ultimo) {
+        e.preventDefault();
+        return;
+      }
+      const activo = document.activeElement;
+      const dentro = activo instanceof Node && dialogo?.contains(activo);
+      if (e.shiftKey && (activo === primero || !dentro)) {
+        e.preventDefault();
+        ultimo.focus();
+      } else if (!e.shiftKey && (activo === ultimo || !dentro)) {
+        e.preventDefault();
+        primero.focus();
+      }
+    };
+
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      if (previo instanceof HTMLElement) previo.focus();
+    };
+  }, [isOpen]);
 
   useEffect(() => {
     if (isOpen) setIndex(startIndex);
@@ -230,6 +328,7 @@ export default function LightboxModal({
 
   return createPortal(
     <div
+      ref={dialogoRef}
       role="dialog"
       aria-modal="true"
       aria-label="Visor de imágenes"

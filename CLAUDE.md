@@ -214,7 +214,7 @@ corren en Node, no en el navegador.
 
 **Todos los formularios están en React Hook Form + Zod**, el de paquete
 incluido. Los esquemas viven en `features/<dominio>/schemas.ts` (auth,
-admin, profile), con 222 pruebas en 23 suites.
+admin, profile), con 227 pruebas en 23 suites.
 
 **`AdminPackagesPage` ya está descompuesta**: 2.062 líneas → 250 de
 ensamblaje, repartidas en cuatro hooks (`usePackageFilters`,
@@ -853,7 +853,7 @@ código inalcanzable (la integración retirada de Google Places en
 
 Alcance deliberadamente estrecho: las superficies puras donde un fallo es
 silencioso, más las suites de costura donde no hay otra forma de
-verificar. Hoy, **222 pruebas en 23 suites**:
+verificar. Hoy, **227 pruebas en 23 suites**:
 
 - Conflictos de `cn()` con tokens propios (`src/shared/utils/cn.test.js`).
 - Invariante `SITEMAP_ROUTES ⊆ ROUTES` (`src/app/routes.test.js`).
@@ -901,7 +901,10 @@ verificar. Hoy, **222 pruebas en 23 suites**:
   red.
 - `LightboxModal`, por la misma razón que las de admin: vive en la ficha
   de un paquete y sin API no se puede abrir a mano. Fija con qué se
-  cierra y con qué se amplía, y que **pulsar la imagen no cierra**.
+  cierra y con qué se amplía, que **pulsar la imagen no cierra**, y las
+  cinco del foco: que el ciclo envuelve por los dos lados, que vuelve
+  dentro si se escapa, y que al cerrar el foco regresa a lo que abrió el
+  visor.
 - Los cuatro subformularios del paquete que escriben campos
   (`BasicInfoForm`, `PricingForm`, `MayoristasForm`,
   `UsuariosVisibilidadForm`), montados sobre el mismo React Hook Form
@@ -1130,9 +1133,72 @@ Ojo con `label-has-associated-control`: lleva `depth: 4` a propósito. Con
 el 2 por defecto marca como "sin texto accesible" etiquetas que sí lo
 tienen, solo que dentro de un `<div><span>`.
 
-Lo que **no** cubre este cierre, y sigue abierto: `LightboxModal` no
-tiene focus trap ni restituye el foco al cerrar. No lo marca ninguna
-regla de `jsx-a11y`, y la fase 5 sí llevó los otros diálogos a Radix.
+### El focus trap del visor: cerrado, y el filtro de visibilidad era el truco
+
+Esta nota decía que `LightboxModal` no tiene focus trap ni restituye el
+foco. Ya los tiene. Lo que estaba mal no era que faltara una comodidad:
+el contenedor declaraba `role="dialog" aria-modal="true"`, y eso es una
+**promesa que el comportamiento no cumplía**. `aria-modal` le dice a un
+lector de pantalla que lo de fuera es inerte, pero **no hace que Tab se
+pare**: se tabulaba del visor a los enlaces de la página de detrás, que
+siguen en el DOM. Ninguna regla de `jsx-a11y` lo marca, porque los
+atributos están bien puestos.
+
+**Por qué a mano y no con la primitiva `Dialog` de Radix**, que es lo que
+dice la excepción razonada 3: convertirlo es reestructurar un widget de
+gestos —pinza, arrastre y doble toque, con `addEventListener` y
+`preventDefault` sobre `imgWrapperRef`— y esos gestos **no se pueden
+verificar en este entorno**: piden un dispositivo táctil y la ficha de un
+paquete, que pide backend. Lo roto era el foco, no el resto. Si algún día
+el visor se lleva a Radix, ese efecto se borra entero.
+
+**Y lo que no se podía razonar leyendo: el filtro de visibilidad.** Las
+flechas están **duplicadas** —una pareja `hidden md:flex` y otra
+`md:hidden`—, así que a cualquier ancho hay dos botones en el DOM con
+`display: none`. Un trap que no los filtre pone paradas de tabulador en
+controles invisibles, que es el defecto que esta misma sección describe
+para el carrusel.
+
+La primera versión filtraba mirando el estilo del **propio botón**, y
+**medido en el navegador, eso no funciona**: `getComputedStyle` de un
+hijo dentro de un padre con `display: none` devuelve el display **propio
+del hijo** —`flex`, no `none`—. Las dos flechas ocultas pasaban el
+filtro. Hay que **recorrer los ancestros**.
+`offsetParent === null` también lo resolvería en el navegador, pero en
+jsdom es **siempre** `null`: dejaría la lista vacía y las cinco pruebas
+del trap pasarían sin comprobar nada. El recorrido vale en los dos sitios
+— sin CSS cargado nada está oculto, así que en las pruebas pasan todos.
+
+**Verificado en los dos lados del breakpoint**, contra el build: 6 botones
+en el DOM y **4 paradas** a 1024 px (las dos móviles fuera) y **4** a
+375 px (las dos de escritorio fuera). Nunca una invisible.
+Las cinco pruebas fijan el ciclo —envuelve por los dos lados, devuelve el
+foco si se escapa fuera, y lo restituye a lo que abrió el visor— y
+**fallan las cinco** con el trap quitado; las ocho que ya había pasan en
+los dos casos.
+
+### La regla 2.5, medida: cero derivados en `useState`
+
+Es la única regla de la sección 2 que ningún linter ve. Medida buscando
+efectos cuyo cuerpo es **solo** llamadas a `setX`, que es la forma del
+anti-patrón: seis candidatos, **ninguno** es un derivado.
+
+- Dos cierran menús al navegar (`UnifiedNav`) y uno vacía una lista al
+  cambiar de destino (`HotelFinder`): son **efectos secundarios**, no
+  valores calculables en el render.
+- Tres sincronizan una búsqueda **diferida** con el backend
+  (`usePackageFilters`, `AdminMayoristasPage`, `MayoristasForm`). Un valor
+  retrasado no se puede derivar en el render: el retraso _es_ el estado.
+- `LocationSelector` espeja un prop en estado local porque el marcador
+  **también** se mueve arrastrando. Es el patrón que React documenta para
+  "estado que se reinicia al cambiar un prop".
+
+Un detalle que salió de paso y **no** se tocó: los tres de búsqueda no son
+tres copias de lo mismo. Dos usan `useDeferredValue` de React y
+`MayoristasForm` escribe un temporizador de 400 ms a mano. **No es un
+duplicado, es un compromiso**: un debounce ahorra peticiones al backend y
+`useDeferredValue` no las limita, solo despriotiza el render. Unificarlos
+cambia cuántas peticiones salen, y eso no se puede medir aquí sin API.
 
 ### La puerta de la fase 4 no estaba cerrada (resuelto en la fase 9)
 
