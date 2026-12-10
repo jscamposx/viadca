@@ -313,6 +313,28 @@ const normalizePackageData = (
   };
 };
 
+/**
+ * Una coordenada, como numero o `null` si no hay.
+ *
+ * Es la normalizacion que el destino principal ya hacia en linea
+ * (`parseFloat(...) || null`); ahora esta escrita una vez y la usan los
+ * dos lados. **Es lo que arregla el defecto de los destinos
+ * adicionales**: ahi las coordenadas se guardaban sin parsear y se
+ * comparaban con `parseFloat(a) === parseFloat(b)`, y con las dos
+ * ausentes eso es `NaN === NaN`, que es `false`.
+ *
+ * `aTexto` en vez de `String` es equivalente aqui —las dos acaban en
+ * `NaN` y por tanto en `null` para null, undefined y un objeto— y es la
+ * forma correcta en este repo.
+ *
+ * Ojo con el `|| null`: una coordenada de **exactamente 0** cuenta como
+ * ausente. Es como estaba en los dos lados antes de este cambio, asi que
+ * no se toca: cambiarlo alteraria el payload de un caso que aqui no se
+ * puede probar.
+ */
+const comoCoordenada = (valor: unknown): number | null =>
+  parseFloat(aTexto(valor)) || null;
+
 const hasDestinationChanges = (
   original: AnyRecord | null | undefined,
   current: AnyRecord,
@@ -322,19 +344,15 @@ const hasDestinationChanges = (
     ciudad: origFirst.ciudad || origFirst.destino || original?.destino || "",
     estado: origFirst.estado || null,
     pais: origFirst.pais || null,
-    destino_lat:
-      parseFloat(String(origFirst.destino_lat ?? original?.destino_lat)) ||
-      null,
-    destino_lng:
-      parseFloat(String(origFirst.destino_lng ?? original?.destino_lng)) ||
-      null,
+    destino_lat: comoCoordenada(origFirst.destino_lat ?? original?.destino_lat),
+    destino_lng: comoCoordenada(origFirst.destino_lng ?? original?.destino_lng),
   };
   const currentDestino = {
     ciudad: current.destino_ciudad || current.destino || "",
     estado: current.destino_estado || null,
     pais: current.destino_pais || null,
-    destino_lat: parseFloat(String(current.destino_lat)) || null,
-    destino_lng: parseFloat(String(current.destino_lng)) || null,
+    destino_lat: comoCoordenada(current.destino_lat),
+    destino_lng: comoCoordenada(current.destino_lng),
   };
   if (!isEqual(originalDestino, currentDestino)) return true;
 
@@ -344,8 +362,8 @@ const hasDestinationChanges = (
       ciudad: d.ciudad || d.destino || "",
       estado: d.estado || null,
       pais: d.pais || null,
-      lat: d.destino_lat || null,
-      lng: d.destino_lng || null,
+      lat: comoCoordenada(d.destino_lat),
+      lng: comoCoordenada(d.destino_lng),
     }));
   const detallados = comoRegistros(current.additionalDestinationsDetailed);
   const currentAdditionalSource: AnyRecord[] = detallados.length
@@ -355,22 +373,15 @@ const hasDestinationChanges = (
     ciudad: d.ciudad || d.name || "",
     estado: d.estado || null,
     pais: d.pais || null,
-    lat: d.lat || null,
-    lng: d.lng || null,
+    lat: comoCoordenada(d.lat),
+    lng: comoCoordenada(d.lng),
   }));
 
-  if (originalAdditional.length !== currentAdditionalRaw.length) return true;
-  return !originalAdditional.every((orig: AnyRecord, idx: number) => {
-    const curr = currentAdditionalRaw[idx];
-    if (!curr) return false;
-    return (
-      orig.ciudad === curr.ciudad &&
-      orig.estado === curr.estado &&
-      orig.pais === curr.pais &&
-      parseFloat(aTexto(orig.lat)) === parseFloat(aTexto(curr.lat)) &&
-      parseFloat(aTexto(orig.lng)) === parseFloat(aTexto(curr.lng))
-    );
-  });
+  // Con las coordenadas ya normalizadas, esto es el mismo `isEqual` que
+  // usa el destino principal cuatro lineas arriba, en vez de una
+  // comparacion campo por campo escrita a mano. `isEqual` ya compara la
+  // longitud de los dos arrays, asi que la comprobacion aparte sobraba.
+  return !isEqual(originalAdditional, currentAdditionalRaw);
 };
 
 const buildDestinosPayload = (formData: AnyRecord): AnyRecord[] => {

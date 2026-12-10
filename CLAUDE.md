@@ -214,7 +214,7 @@ corren en Node, no en el navegador.
 
 **Todos los formularios están en React Hook Form + Zod**, el de paquete
 incluido. Los esquemas viven en `features/<dominio>/schemas.ts` (auth,
-admin, profile), con 206 pruebas en 21 suites.
+admin, profile), con 213 pruebas en 21 suites.
 
 **`AdminPackagesPage` ya está descompuesta**: 2.062 líneas → 250 de
 ensamblaje, repartidas en cuatro hooks (`usePackageFilters`,
@@ -462,20 +462,45 @@ un valor que no es número pasando por `String()` y de ahí a `parseFloat`.
    el tipo dejó de ser `any` — la regla no puede verlo a través de un
    `any`. Pasan a `aTexto`, que es para lo que existe. El resultado
    visible es el mismo (`null`), pero por la vía correcta.
-2. **Un defecto vivo que no se arregló**, y es el interesante:
-   `hasDestinationChanges` compara coordenadas con
-   `parseFloat(a) === parseFloat(b)`, y **cuando faltan las dos eso es
-   `NaN === NaN`, que es `false`**. Así que un paquete con un destino
-   adicional sin lat/lng manda `destinos` en **cada** PATCH, aunque no se
-   haya tocado nada. Es **anterior** al cambio: `String(null)` daba
+2. **Un defecto vivo, ya arreglado**, y es el interesante:
+   `hasDestinationChanges` comparaba las coordenadas de los destinos
+   **adicionales** con `parseFloat(a) === parseFloat(b)`, y **cuando
+   faltan las dos eso es `NaN === NaN`, que es `false`**. Así que un
+   paquete con un destino adicional sin lat/lng mandaba `destinos` en
+   **cada** PATCH, aunque no se hubiera tocado nada.
+   Era **anterior** al cambio de tipos: `String(null)` daba
    `parseFloat("null")`, que también es `NaN`.
-   **Medido con un control**, no deducido: las mismas entradas con
-   coordenadas omiten `destinos` ("bien"), y sin ellas lo mandan. Hay una
-   prueba que lo fija, con el nombre en mayúsculas para que no se
-   confunda con comportamiento correcto.
-   No se arregló porque cambia el payload de un PATCH y el panel no se
-   puede recorrer a mano aquí. Es una línea: comparar con el `isEqual`
-   que ya está en el archivo, o tratar dos `NaN` como iguales.
+
+   **La respuesta estaba dentro de la propia función.** El destino
+   **principal** nunca tuvo el defecto, porque ya normalizaba
+   (`parseFloat(...) || null`) antes de comparar con `isEqual`. Eran los
+   adicionales los que guardaban la coordenada cruda y luego la parseaban
+   en la comparación. Ahora esa normalización es `comoCoordenada`, escrita
+   una vez y usada por los dos lados, y la comparación campo por campo
+   escrita a mano se reemplaza por el mismo `isEqual` —que además ya
+   compara la longitud de los dos arrays, así que la comprobación aparte
+   sobraba.
+   `aTexto` en vez de `String` ahí es equivalente: las dos acaban en `NaN`
+   —y por tanto en `null`— para `null`, `undefined` y un objeto.
+
+   **Ojo con el `|| null`, que no se tocó**: una coordenada de exactamente
+   **0** cuenta como ausente. Era así en los dos lados antes del cambio y
+   sigue siendo así; corregirlo alteraría el payload de un caso que aquí
+   no se puede probar.
+
+   **Medido en los tres sentidos, no deducido**, que es lo que hace que
+   las pruebas no sean decorativas:
+   - con el código **viejo** falla **exactamente una** de las siete
+     pruebas nuevas —la del caso de las dos coordenadas ausentes—, lo que
+     fija que el defecto era **estrecho**: el control con coordenadas
+     pasaba también antes;
+   - con una sonda que finge que **nunca** hay cambios fallan **las cinco**
+     de detección, que es lo que impide que el arreglo pase por bueno
+     habiendo roto el guardado de destinos;
+   - con el código nuevo pasan las siete.
+
+   Esa asimetría es la razón de escribir las cinco: las dos de "no hay
+   cambio" habrían pasado igual con la función desactivada del todo.
 
 Deuda conocida, con dueño asignado por fase:
 
@@ -723,7 +748,7 @@ código inalcanzable (la integración retirada de Google Places en
 
 Alcance deliberadamente estrecho: las superficies puras donde un fallo es
 silencioso, más las suites de costura donde no hay otra forma de
-verificar. Hoy, **206 pruebas en 21 suites**:
+verificar. Hoy, **213 pruebas en 21 suites**:
 
 - Conflictos de `cn()` con tokens propios (`src/shared/utils/cn.test.js`).
 - Invariante `SITEMAP_ROUTES ⊆ ROUTES` (`src/app/routes.test.js`).

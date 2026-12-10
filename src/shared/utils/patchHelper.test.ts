@@ -192,32 +192,106 @@ describe("lo que el tipado destapo", () => {
     });
     expect(payload.personas).toBeNull();
   });
+});
 
-  it("DEFECTO VIVO: dos destinos sin coordenadas se comparan distintos", () => {
-    // `hasDestinationChanges` compara las coordenadas con
-    // `parseFloat(...) === parseFloat(...)`, y cuando faltan las dos eso es
-    // `NaN === NaN`, que es **false**. Asi que un paquete con un destino
-    // adicional sin lat/lng manda `destinos` en CADA patch, aunque no se
-    // haya tocado nada.
-    //
-    // Es ANTERIOR a este cambio: con `String(null)` daba `parseFloat("null")`,
-    // que tambien es NaN. No se arregla aqui porque cambia el payload de un
-    // PATCH y el panel no se puede recorrer a mano en este entorno.
-    const conDestino = {
-      ...paquete,
-      destinos: [
-        { ciudad: "Roma", destino_lat: 41.9, destino_lng: 12.5, orden: 1 },
-        { ciudad: "Siena", orden: 2 },
-      ],
-      destino: "Roma",
-      destino_lat: 41.9,
-      destino_lng: 12.5,
-    };
-    const payload = preparePatchPayload(conDestino, {
-      ...conDestino,
-      destino_ciudad: "Roma",
-      additionalDestinations: [{ ciudad: "Siena" }],
-    });
+describe("destinos adicionales: el `NaN === NaN`, ya arreglado", () => {
+  /**
+   * Dos destinos, y el segundo **sin coordenadas**: era el caso que
+   * mandaba `destinos` en cada PATCH aunque no se hubiera tocado nada.
+   *
+   * La causa: los destinos adicionales se guardaban sin parsear y se
+   * comparaban con `parseFloat(a) === parseFloat(b)`. Con las dos
+   * coordenadas ausentes eso es `NaN === NaN`, que es `false`. El destino
+   * principal nunca lo tuvo, porque ya normalizaba a `null` antes de
+   * comparar; ahora los dos usan el mismo normalizador.
+   */
+  const sinCoordenadas = {
+    ...paquete,
+    destinos: [
+      { ciudad: "Roma", destino_lat: 41.9, destino_lng: 12.5, orden: 1 },
+      { ciudad: "Siena", orden: 2 },
+    ],
+    destino: "Roma",
+    destino_lat: 41.9,
+    destino_lng: 12.5,
+  };
+
+  const conCoordenadas = {
+    ...sinCoordenadas,
+    destinos: [
+      { ciudad: "Roma", destino_lat: 41.9, destino_lng: 12.5, orden: 1 },
+      { ciudad: "Siena", destino_lat: 43.3, destino_lng: 11.3, orden: 2 },
+    ],
+  };
+
+  const comoFormulario = (
+    p: typeof sinCoordenadas,
+    adicionales: unknown[],
+  ) => ({
+    ...p,
+    destino_ciudad: "Roma",
+    additionalDestinations: adicionales,
+  });
+
+  it("sin tocar nada y sin coordenadas, ya NO manda destinos", () => {
+    const payload = preparePatchPayload(
+      sinCoordenadas,
+      comoFormulario(sinCoordenadas, [{ ciudad: "Siena" }]),
+    );
+    expect(payload.destinos).toBeUndefined();
+  });
+
+  it("control: sin tocar nada y CON coordenadas, tampoco", () => {
+    // El control importa: sin el, la prueba de arriba tambien pasaria si
+    // la funcion hubiera dejado de detectar cambios del todo.
+    const payload = preparePatchPayload(
+      conCoordenadas,
+      comoFormulario(conCoordenadas, [
+        { ciudad: "Siena", lat: 43.3, lng: 11.3 },
+      ]),
+    );
+    expect(payload.destinos).toBeUndefined();
+  });
+
+  it("pero cambiar la ciudad de un adicional SI manda destinos", () => {
+    const payload = preparePatchPayload(
+      sinCoordenadas,
+      comoFormulario(sinCoordenadas, [{ ciudad: "Florencia" }]),
+    );
+    expect(payload.destinos).toBeDefined();
+  });
+
+  it("cambiar una coordenada de un adicional, tambien", () => {
+    const payload = preparePatchPayload(
+      conCoordenadas,
+      comoFormulario(conCoordenadas, [{ ciudad: "Siena", lat: 43.3, lng: 99 }]),
+    );
+    expect(payload.destinos).toBeDefined();
+  });
+
+  it("ponerle coordenadas a un adicional que no las tenia, tambien", () => {
+    const payload = preparePatchPayload(
+      sinCoordenadas,
+      comoFormulario(sinCoordenadas, [
+        { ciudad: "Siena", lat: 43.3, lng: 11.3 },
+      ]),
+    );
+    expect(payload.destinos).toBeDefined();
+  });
+
+  it("quitar un adicional, tambien", () => {
+    const payload = preparePatchPayload(
+      sinCoordenadas,
+      comoFormulario(sinCoordenadas, []),
+    );
+    expect(payload.destinos).toBeDefined();
+  });
+
+  it("agregar un adicional, tambien", () => {
+    const payload = preparePatchPayload(
+      sinCoordenadas,
+      comoFormulario(sinCoordenadas, [{ ciudad: "Siena" }, { ciudad: "Pisa" }]),
+    );
     expect(payload.destinos).toBeDefined();
   });
 });
