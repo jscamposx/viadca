@@ -682,12 +682,46 @@ Deuda conocida, con dueño asignado por fase:
   `package.json`. Resuelto en la fase 3: `@swc/core`, `@tailwindcss/oxide` y
   `esbuild` ya compilan sus binarios; `core-js` queda desaprobado porque su
   postinstall solo imprime un mensaje de donaciones.
-- **`PackageViewPage.jsx` todavía navega con recarga completa** (regla 5.1):
-  `window.location.href = "/"` en `:185` y `:242`, `= "/paquetes"` en `:249`,
-  y `window.location.assign("/")` en `:424`, `:434` y `:437`. Funciona, pero
-  recarga la app entera en vez de usar el router. Se arregla en el barrido de
-  la fase 4 o en la descomposición de la fase 9, que ya tocan ese archivo de
-  1.178 líneas; no se tocó en la fase 3 para no abrir ese frente a medias.
+- **`PackageViewPage` ya navega por el router.** Eran seis sitios con
+  recarga completa (regla 5.1), pendientes desde la fase 3, y no eran todos
+  la misma cosa:
+  - **Tres botones que solo navegaban** pasan a `<Link to={ROUTES.x}>`. Un
+    control que solo navega es un **enlace**, no un botón: así funciona el
+    clic con rueda y "abrir en pestaña nueva", y un lector de pantalla lo
+    anuncia como enlace. `NotFoundPage` ya tenía ese patrón con los **mismos
+    dos destinos**, así que el arreglo fue copiar al vecino.
+    Ojo con el `block`: `w-full` sobre un `<a>` no funciona sin él, porque un
+    `<a>` es `inline`. **Medido**: con `block` + `text-center` la caja es
+    idéntica —400×48, mismo fondo, mismo radio— y lo único que cambia es
+    `display`.
+  - **Los tres respaldos de "volver atrás"** pasan a `navigate(ROUTES.home)`.
+    El `window.history.back()` de la rama buena **no era una infracción**: es
+    navegación de historial, no recarga, y react-router la oye por `popstate`.
+  - **El botón de reintentar** llamaba a `window.location.reload()`, que
+    recargaba la aplicación entera para repetir **una** petición. Ahora es el
+    `refetch` de la consulta, que `usePackage` no exponía; añadirlo es
+    aditivo y ningún consumidor cambia. Es el mismo arreglo que se le hizo a
+    `AdminMayoristasPage`.
+    **Verificado en el navegador**, que es lo único que distingue un refetch
+    de una recarga: se dejó un marcador en `window`, se pulsó el botón, y el
+    marcador **sobrevive** —con el título ciclando "Error → Cargando →
+    Error"—. Esa rama sí es alcanzable sin backend, justo porque el backend
+    está caído.
+    Los `window.location` que quedan en el archivo son **lecturas** (compartir,
+    copiar el enlace, comparar el origen del `referrer`), no navegaciones.
+- **`max-lines` no existe, y la sección 3 habla como si existiera.** Esa
+  sección dice "150 avisa (`warn`), 400 es techo duro (`error`)" y **no lo
+  impone nada**: la regla nunca se configuró, y hoy hay **12 archivos sobre
+  400 líneas** (de 1.393 a 588). Es decir, el techo duro es una frase, no una
+  puerta.
+  **Se deja así a propósito**, y conviene que la razón esté escrita: subirla a
+  `error` pondría en rojo los tres archivos que la excepción razonada 4
+  protege a propósito (`HotelFinder`, `DestinationImageManager`, `seoUtils`),
+  así que habría que añadir doce `disable` para una regla sobre la que nadie
+  va a actuar. Y ponerla en `warn` contradice lo que esta fase acaba de
+  hacer: 300 avisos llevaban meses ahí porque un aviso que nadie atiende es
+  deuda que se podre. Si algún día se quiere la puerta, lo que hay que
+  decidir primero es qué archivos se parten, no qué severidad se pone.
 - **`target="_blank"` interno: excepción razonada.** La regla 5.1 lo prohíbe,
   pero se conserva en cuatro sitios donde quitarlo empeora las cosas: los
   enlaces a términos y privacidad del registro (`RegisterPage.jsx:580,590`),
@@ -910,6 +944,37 @@ los subformularios, no su padre), `UsuariosAutorizadosSelector.jsx` (224,
 lo reemplazó `UsuariosVisibilidadForm`), `ItineraryEditor.jsx` (97, lo
 reemplazó el itinerario de texto libre), `ImagesSummary.jsx` (69) y
 `GooglePlacesSearch.jsx` (3, un reexport de `LocationSearch`).
+
+### El barrido de muertos por importadores
+
+Buscar archivos muertos por nombre no sirve; hay que preguntar **quién los
+importa**. Barrido completo de `src`: cada módulo contra las menciones de su
+nombre en todo el repo. Salieron **cinco, 253 líneas, con cero menciones** —
+ni en un barrel, ni en un `import()` dinámico, ni en todo el repo fuera de sí
+mismos:
+
+`AnimatedInput` (78), `AnimatedButton` (70), `AnimatedCard` (56),
+`AlphaIndex` (30) y `AnimatedLayout` (19).
+
+Cuatro eran una familia `Animated*` de framer-motion que nunca se cableó, y
+`AlphaIndex` un índice A–Z para la página de destinos. Tres cosas que vale la
+pena saber:
+
+- **`AnimatedLayout` duplicaba el `AnimatePresence` que ya hace `App.tsx`.**
+  Si alguien lo hubiera encontrado y cableado, habría montado dos
+  `AnimatePresence` anidados — exactamente el riesgo que la fase 3 marcó como
+  el mayor de todo el plan.
+- **`AnimatedButton` estaba bien escrito**, con un comentario razonando por
+  qué sus mapas de variantes van a nivel de módulo. Código muerto bien
+  escrito es el más difícil de borrar y el que más engaña: parece
+  infraestructura.
+- **Borrarlo dejó `easings.ts` a un solo importador** (`PageTransition`), no a
+  cero. Comprobado después de borrar, no antes: un barrido de muertos puede
+  crear más muertos.
+
+**Los `index.ts` dan falso positivo** en este barrido, porque se importan por
+carpeta (`from "@/features/package"`) y no por nombre de archivo. Igual
+`test/setup.ts`, que lo nombra la configuración de vitest. Hay que filtrarlos.
 
 `cn()` usa `extendTailwindMerge` con nuestras escalas propias de radio y
 sombra. Sin declararlas, `cn("rounded-card", "rounded-full")` devuelve las

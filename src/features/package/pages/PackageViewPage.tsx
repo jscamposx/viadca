@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
-import { useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import { ROUTES } from "@/app/routes";
 import { usePackage } from "@/features/package/hooks/usePackage";
 import {
   ImageCarousel,
@@ -182,13 +183,13 @@ function InactivePackageMessage() {
           la vista pública.
         </p>
 
-        <button
-          onClick={() => (window.location.href = "/")}
-          className="w-full rounded-card bg-accent-bg px-6 py-3 font-semibold text-white transition-all duration-300 hover:scale-[1.02]"
+        <Link
+          to={ROUTES.home}
+          className="block w-full rounded-card bg-accent-bg px-6 py-3 text-center font-semibold text-white transition-all duration-300 hover:scale-[1.02]"
           aria-label="Volver al inicio"
         >
           Volver al inicio
-        </button>
+        </Link>
       </div>
     </div>
   );
@@ -237,19 +238,13 @@ function AccessDeniedMessage() {
 
         {/* Botones de acción */}
         <div className="flex flex-col gap-3">
-          <button
-            onClick={() => (window.location.href = "/")}
-            className="w-full rounded-card bg-accent-bg px-6 py-3 font-semibold text-white transition-all duration-300 hover:scale-[1.02]"
-          >
+          <Link to={ROUTES.home} className="block w-full rounded-card bg-accent-bg px-6 py-3 text-center font-semibold text-white transition-all duration-300 hover:scale-[1.02]">
             🏠 Volver al Inicio
-          </button>
+          </Link>
 
-          <button
-            onClick={() => (window.location.href = "/paquetes")}
-            className="w-full rounded-card bg-accent-bg px-6 py-3 font-semibold text-white transition-all duration-300 hover:scale-[1.02]"
-          >
+          <Link to={ROUTES.packages} className="block w-full rounded-card bg-accent-bg px-6 py-3 text-center font-semibold text-white transition-all duration-300 hover:scale-[1.02]">
             ✈️ Ver Viajes Disponibles
-          </button>
+          </Link>
 
           <button
             onClick={() => window.history.back()}
@@ -265,7 +260,9 @@ function AccessDeniedMessage() {
 
 function PackageViewPage() {
   const { url } = useParams();
-  const { paquete, loading, error, accessDenied } = usePackage(url);
+  const navigate = useNavigate();
+  const { paquete, loading, error, accessDenied, refetch } =
+    usePackage(url);
   const [isLiked, setIsLiked] = useState(false);
   const [scrollY, setScrollY] = useState(0);
   const [isSmallScreen, setIsSmallScreen] = useState(false);
@@ -401,7 +398,7 @@ function PackageViewPage() {
           const samePath =
             sameOrigin && prevUrl.pathname === window.location.pathname;
           if (samePath) {
-            window.location.assign("/");
+            void navigate(ROUTES.home);
             return;
           }
           window.history.back();
@@ -411,10 +408,10 @@ function PackageViewPage() {
           return;
         }
       }
-      window.location.assign("/");
+      void navigate(ROUTES.home);
       return;
     }
-    window.location.assign("/");
+    void navigate(ROUTES.home);
   };
 
   if (loading)
@@ -431,7 +428,7 @@ function PackageViewPage() {
     return (
       <ErrorMessage
         message={errorMessage}
-        onRetry={() => window.location.reload()}
+        onRetry={() => void refetch()}
       />
     );
   }

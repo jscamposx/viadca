@@ -24,6 +24,7 @@ export const usePackage = (
     data: paquete,
     isPending,
     error,
+    refetch,
   } = useQuery({
     queryKey: queryKeys.paquetes.detalle(
       isId ? `id:${identifier}` : identifier,
@@ -52,5 +53,11 @@ export const usePackage = (
     // confiaba en la forma del error. Query siempre entrega el error de
     // axios tal cual, así que basta con mirar la respuesta antes de formatear.
     accessDenied: estadoDeError(error) === 403,
+    /**
+     * Para el boton de reintentar de la ficha, que recargaba la app
+     * entera con `window.location.reload()`. Es aditivo: ningun consumidor
+     * cambia.
+     */
+    refetch,
   };
 };
