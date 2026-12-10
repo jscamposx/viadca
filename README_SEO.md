@@ -31,16 +31,29 @@ importaba `express` y `node-fetch` sin declararlos como dependencia y no
 había script `start`. Comprobado además contra producción —
 `curl -sL -A facebookexternalhit https://viadca.app/paquetes/<codigo>` —
 que lo que se sirve es el `index.html` estático con los OG genéricos.
-El archivo se borró en vez de cablearlo, porque delante hay **Cloudflare
-sirviendo estáticos** y no hay dónde correr un proceso de Node.
+El archivo se borró en vez de cablearlo porque no hay dónde correr un
+proceso de Node en este despliegue.
 
-Si se quiere recuperar la vista previa por paquete, las dos vías que
-encajan con este despliegue son:
+**Corrección sobre quién sirve el sitio**, porque esto estaba mal y
+cambia la recomendación de abajo. Lo que decía aquí era "delante hay
+Cloudflare sirviendo estáticos". **Medido en las cabeceras: el origen es
+Render.** Las respuestas de `https://viadca.app` llevan `rndr-id`, que es
+el identificador de petición de Render, tanto en la home como en una URL
+inventada. Cloudflare está **delante** como CDN (`server: cloudflare`,
+`cf-cache-status`) y es quien hace el 301 de `www` al apex — ese redirect
+**no** lleva `rndr-id`, así que lo resuelve el borde y no el origen.
 
-1. **Un Worker / Pages Function de Cloudflare** que haga lo mismo en el
-   borde. Es el equivalente directo y no necesita servidor propio.
+Si se quiere recuperar la vista previa por paquete, las vías que encajan
+con este despliegue son:
+
+1. **Un Worker de Cloudflare** que haga lo mismo en el borde. Esto sigue
+   siendo válido: un Worker corre sobre la zona, y la zona está proxied
+   por Cloudflare aunque el origen sea Render.
+   **Una Pages Function no**, y es el error que tenía este documento: las
+   Pages Functions necesitan que el sitio esté alojado en Cloudflare
+   Pages, y no lo está.
 2. **Pre-renderizar los paquetes en el build**, emitiendo un HTML por
-   paquete con sus OG.
+   paquete con sus OG. Esta es la que no depende del host.
 
 Las dos son un proyecto aparte, no un arreglo. Lo que **no** hay que
 hacer es resucitar el Express: su `og:url` apuntaba al host `www`, del

@@ -194,7 +194,11 @@ manifiestan ahí.
 
 Y la comprobación de lo que un crawler social recibe de verdad. **Hoy
 devuelve los OG genéricos de la home, y eso es lo esperado**: no hay
-prerenderer (ver la nota de `server-og.js`). Sirve para detectar el día
+prerenderer (ver la nota de `server-og.js`). Ojo con lo que mide: lo que
+responde hoy es el **build de julio** (ver el aviso de despliegue al
+principio de §10), así que el `og:url` que sale es `https://www.viadca.app/`,
+el del host viejo. Cuando la rama se despliegue seguirá sin haber
+prerenderer —eso no cambia— pero el genérico será el del apex. Sirve para detectar el día
 que alguien ponga uno, o que esto cambie sin querer. El `-L` importa,
 porque `www` redirige al apex:
 
@@ -205,6 +209,40 @@ curl -sL -A facebookexternalhit https://viadca.app/paquetes/<codigo> | grep "og:
 ---
 
 ## 10. Estado actual
+
+### Nada de esto está desplegado, y conviene leerlo antes que el resto
+
+Todo lo que describe esta sección es el estado de **la rama**, no del
+sitio en vivo. Medido, no supuesto:
+
+- **El último commit de `main` es del 25 de julio de 2026**, y `main`
+  todavía tiene la canónica fija en `www` y el `telephone` sin sustituir.
+  **Cero commits en `main` desde agosto.**
+- Producción responde con `last-modified: 27 de agosto de 2026` y es un
+  build de ese `main`.
+- **Los 86 commits de las nueve fases están solo en
+  `fase-9/estado-y-formularios`**, sin pushear y sin mergear.
+
+Así que **cada nota de este fichero que dice "medido contra producción"
+midió el build de julio**, no el código de ahora. Eso no invalida las
+mediciones —son las que destaparon los defectos— pero sí cambia cómo se
+leen: describen lo que el visitante recibe **hoy**, no lo que la rama
+arregla.
+
+**Lo que sigue vivo ahora mismo, y que la rama ya arregla**, comprobado
+pidiendo el HTML a `https://viadca.app`:
+
+| En vivo hoy                                                                              | En la rama                      |
+| ---------------------------------------------------------------------------------------- | ------------------------------- |
+| `"telephone": "+52-618-XXX-XXXX"` en el JSON-LD de `TravelAgency`                        | `+52 618 453 7278`              |
+| `<link rel="canonical" href="https://www.viadca.app/">` fija, igual en todas las páginas | canónica por página, en el apex |
+| `og:url` = `https://www.viadca.app/`                                                     | el apex                         |
+
+El placeholder está en datos estructurados que Google lee, y la canónica
+apunta a un host que **301 al apex** — las dos cosas que la fase 1 iba a
+cerrar. **No son deuda del repo: están arregladas en el código y
+bloqueadas en el despliegue.** Hace falta mergear y desplegar; desde aquí
+no hay nada más que hacerles.
 
 **Las nueve fases están completadas.** `src` es TypeScript entero: 264
 archivos `.ts`/`.tsx` y **cero `.js`/`.jsx`**, con los tipos del dominio
@@ -522,17 +560,24 @@ Deuda conocida, con dueño asignado por fase:
   aceptación de las fases 3 y 6. **No lo estaba.** Medido contra
   producción, no deducido: `curl -A facebookexternalhit` a una ruta de
   paquete devuelve el `index.html` estático con los OG **genéricos de la
-  home** (`og:url` = `https://www.viadca.app/`). Delante hay
-  **Cloudflare** sirviendo estáticos; no hay proceso de Node. Y el
+  home** (`og:url` = `https://www.viadca.app/`). No hay proceso de Node.
+  **Corrección medida sobre quién sirve**: esta nota decía "delante hay
+  Cloudflare sirviendo estáticos". El **origen es Render** — las
+  respuestas llevan `rndr-id`, su identificador de petición, en la home y
+  en una URL inventada. Cloudflare está delante como CDN y es quien hace
+  el 301 de `www`, que **no** lleva `rndr-id`. La conclusión de entonces
+  (no hay dónde correr Node) sigue siendo correcta; quien sirve, no. Y el
   archivo tampoco podía arrancar: `express` y `node-fetch` sin declarar y
   sin script `start`. `server.config.js` era su configuración, sin un
   solo importador.
   **Por qué borrar y no cablear**: declarar las dos deps y un `start`
   habría cambiado un archivo muerto por una promesa falsa, porque el
   despliegue no tiene dónde correrlo. En este despliegue las dos vías
-  reales son un **Worker / Pages Function de Cloudflare** o
-  **pre-renderizar los paquetes en el build**, y las dos son otro
-  proyecto. `README_SEO.md` ya no lo documenta como activo: la limitación
+  reales son un **Worker de Cloudflare** —que sigue valiendo, porque un
+  Worker corre sobre la zona y la zona está proxied por Cloudflare aunque
+  el origen sea Render— o **pre-renderizar los paquetes en el build**, y
+  las dos son otro proyecto. **Una Pages Function no vale**: necesita que
+  el sitio esté alojado en Cloudflare Pages, y está en Render. `README_SEO.md` ya no lo documenta como activo: la limitación
   está escrita ahí con las dos vías.
   De paso, tres cosas del código por si alguien lo rescata del historial:
   el `og:url` apuntaba al host `www`, del que producción redirige; pedía
@@ -566,13 +611,39 @@ Deuda conocida, con dueño asignado por fase:
   agnóstico del host, y hay enlaces ya compartidos con `www` que un
   administrador puede pegar. Hay una prueba que fija que los dos hosts
   valen.
-- **Los assets con hash se sirven con `max-age=0`.** Producción devuelve
-  `cache-control: public, max-age=0, s-maxage=300` también para
-  `/assets/index-<hash>.js`, que es inmutable por construcción: el
-  visitante que vuelve revalida cada archivo en vez de tenerlo un año en
-  caché. Es ajuste del host/Cloudflare, no del repo. Producción tampoco
-  manda `X-Frame-Options` ni `Strict-Transport-Security`; sí
-  `X-Content-Type-Options: nosniff`.
+- **Las cabeceras: la política ya está escrita en el repo, para un
+  servidor que nunca se desplegó.** Esto estaba anotado como "ajuste del
+  host/Cloudflare, no del repo", y las dos mitades necesitan corrección.
+  **El origen es Render**, no Cloudflare, así que el `max-age=0` sale de
+  ahí (Cloudflare solo añade su `s-maxage=300` al cachear en el borde): se
+  ajusta en Render, no en Cloudflare, y buscarlo en el panel equivocado
+  era el resultado garantizado de la nota anterior.
+  Y lo segundo: **`nginx.conf` no es solo una plantilla muerta, es la
+  única especificación de la política de cabeceras que existe en este
+  repo**. Pide exactamente lo que falta. Medido contra producción, **cinco
+  de las seis cabeceras que especifica no llegan**:
+
+  | Cabecera que `nginx.conf` pide    | ¿Llega a producción? |
+  | --------------------------------- | -------------------- |
+  | `X-Content-Type-Options: nosniff` | **sí**               |
+  | `X-Frame-Options: DENY`           | no                   |
+  | `Strict-Transport-Security`       | no                   |
+  | `Referrer-Policy`                 | no                   |
+  | `X-XSS-Protection`                | no                   |
+  | `Content-Security-Policy`         | no                   |
+
+  Y los assets con hash, que `nginx.conf` pide con `expires 1y` +
+  `immutable`, llegan con `public, max-age=0, s-maxage=300`: el visitante
+  que vuelve revalida **cada** archivo en vez de tenerlo un año, siendo
+  inmutables por construcción.
+  **Por qué no se añade un `render.yaml` y se cierra**: Render solo lee
+  ese archivo si el servicio está gestionado por un Blueprint, y **no hay
+  `render.yaml` en el repo**, así que el servicio se creó desde el panel.
+  Añadirlo sin convertir el servicio cambiaría un hueco conocido por un
+  archivo que parece arreglarlo y no hace nada — el error exacto de
+  `server-og.js`. Es una decisión de cómo se gestiona el despliegue, y por
+  eso se deja escrita en vez de adivinada.
+
 - **Contraste sobre superficies sólidas: cerrado, y era más grande que
   los 42 sitios que el primer grep contó.** El grep buscaba `text-white`
   y un `bg-*-bg` en la **misma línea**, que es el mismo error de método
@@ -636,7 +707,11 @@ Deuda conocida, con dueño asignado por fase:
   sostienen `tsc`, el linter y el build.
 - **`nginx.conf` es una plantilla, no está desplegada**: su `server_name` lleva
   el esquema `https://` (sintaxis inválida en nginx), los certificados están
-  comentados y el `root` apunta a un nombre de proyecto viejo.
+  comentados y el `root` apunta a un nombre de proyecto viejo. **No hay nginx
+  en el camino de ninguna petición**: el origen es Render y delante va
+  Cloudflare. El archivo se conserva porque es la única especificación de la
+  política de cabeceras que existe aquí, y lleva eso escrito en su propia
+  cabecera para que nadie lo tome por la config viva.
 - **Teléfono: el real es `+52 618 453 7278`**, confirmado contra la API en
   vivo (`GET https://api.viadca.app/contacto` devolvió
   `telefono: "+5216184537278"`). Ya está en los dos sitios que lo
