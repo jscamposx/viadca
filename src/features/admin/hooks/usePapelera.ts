@@ -103,13 +103,26 @@ export const usePapelera = () => {
     onSuccess: () => invalidarPapelera(),
   });
 
-  const loadDeletedData = useCallback(
-    async () => {
-      await Promise.all(consultas.map((q) => q.refetch()));
-    },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [paquetesQuery.refetch, mayoristasQuery.refetch, usuariosQuery.refetch],
-  );
+  /**
+   * Las tres `refetch` por nombre, no recorriendo `consultas`.
+   *
+   * Es exactamente lo mismo —las tres variables **son** las tres entradas
+   * de `consultas`, desestructuradas arriba— pero asi las dependencias
+   * son las que el callback usa, y sobra el `eslint-disable` que habia
+   * aqui sin razon escrita. Recorrer `consultas` obligaba a depender de
+   * ella, y `useQueries` devuelve un array nuevo en cada render.
+   */
+  const { refetch: recargarPaquetes } = paquetesQuery;
+  const { refetch: recargarMayoristas } = mayoristasQuery;
+  const { refetch: recargarUsuarios } = usuariosQuery;
+
+  const loadDeletedData = useCallback(async () => {
+    await Promise.all([
+      recargarPaquetes(),
+      recargarMayoristas(),
+      recargarUsuarios(),
+    ]);
+  }, [recargarPaquetes, recargarMayoristas, recargarUsuarios]);
 
   const restoreItem = useCallback(
     async (itemId: IdEntidad, itemType: TipoElementoPapelera) => {

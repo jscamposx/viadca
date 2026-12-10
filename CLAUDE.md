@@ -346,8 +346,21 @@ incompleto era la única cosa que lo sostenía.
 
 **El patrón del arreglo es un ref al valor vigente**, no un `disable`.
 Un efecto que no debe reejecutarse pero sí necesita el valor de ahora
-—un temporizador, una animación, una deduplicación— lee por ref. Quedan
-**dos `disable`** en todo el repo, cada uno con su razón escrita al lado.
+—un temporizador, una animación, una deduplicación— lee por ref.
+
+**Quedan tres `disable` en todo el repo**, cada uno con su razón escrita
+al lado: `useSEO` (ver abajo), `HotelFinder` (ver abajo) y
+`useHeaderHeight` en `useUnifiedNav`, que es el único **inevitable**:
+recibe el array de dependencias como parámetro, y la regla no puede
+analizar lo que llega de fuera.
+Los dos que había sin razón escrita ya no están. El de `usePapelera`
+resultó evitable: el `useCallback` recorría `consultas` para llamar a las
+tres `refetch`, y `useQueries` devuelve un array nuevo en cada render.
+Desestructurando las tres funciones, las dependencias son exactamente lo
+que el cuerpo usa. **Ojo con el paso intermedio**: dejarlas como
+`[paquetesQuery.refetch, …]` no basta, porque `paquetesQuery.refetch()`
+es una llamada **sobre** `paquetesQuery` y la regla pide el objeto
+entero. Hay que sacar la función a una variable.
 
 Los tres donde añadir la dependencia habría sido un defecto:
 
