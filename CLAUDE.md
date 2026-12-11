@@ -289,6 +289,9 @@ manifiestan ahí.
 12. Una URL inventada → 404
 13. Un CTA de WhatsApp y un mapa de Leaflet
 14. Desde la fase 2: **cada ruta en claro y en oscuro**
+15. Desde la fase 10: **cada ruta a 320×568, 390×844 y 844×390**. El tercero
+    es un teléfono en **apaisado**, y no es un capricho: es el único tamaño
+    que dispara `md:` teniendo 390px de alto (ver "El apaisado", en §10).
 
 Y la comprobación de lo que un crawler social recibe de verdad. **Hoy
 devuelve los OG genéricos de la home, y eso es lo esperado**: no hay
@@ -551,6 +554,120 @@ razón es concreta: si el efecto se reejecutara al cambiar un manejador,
 **la página bloqueada al cerrar el visor**. Hay una prueba que lo fija.
 Ese efecto además llevaba un `eslint-disable` sin razón escrita; ya no
 lleva ninguno.
+
+### El apaisado: la app escalaba por ancho y nada más
+
+Medido contra `pnpm preview`, no deducido. Un teléfono en apaisado mide
+**844 × 390**: supera el breakpoint `md:` (768px) por el ancho, así que
+recibía el tratamiento de tablet —panel decorativo de media pantalla,
+titular de 90px, secciones con `md:py-40`— con **390px de alto** para
+enseñarlo. Tres cifras de la misma pasada:
+
+| Dónde                            | Antes                                       | Ahora            |
+| -------------------------------- | ------------------------------------------- | ---------------- |
+| `<h1>` de la home                | 90px                                        | **42px**         |
+| Peor relleno vertical de la home | 320px (**82 %**)                            | 128px (**33 %**) |
+| `/iniciar-sesion`                | pie absoluto encima del campo de contraseña | en flujo         |
+
+En la home, el titular **solo** se comía la pantalla entera y los dos CTA
+caían fuera; ahora el botón inferior cierra en 383 de 390.
+
+**`md:` no miente: describe la mitad del dispositivo.** Por eso la salida no
+fue poner un `corto:` encima de cada `md:` y confiar en la cascada —el orden
+en que Tailwind emite las variantes no está escrito en ningún sitio— sino
+declarar **una sola condición** que diga lo que de verdad se quiere:
+
+```css
+@custom-variant amplio (@media (min-width: 48rem) and (min-height: 34rem));
+@custom-variant corto (@media (max-height: 34rem));
+```
+
+`amplio` es "ancho de tablet **y** alto suficiente", y sustituye al `md:` en
+los sitios donde el diseño asume dos paneles: los **6 paneles decorativos de
+auth** con sus 6 padres, los **12 pies** (el absoluto y el de flujo, que son
+excluyentes) y el salto de escala tipográfica del héroe. `corto` solo recorta
+relleno vertical, en 7 sitios de la home.
+
+El corte en **34rem (544px)** separa el teléfono apaisado más alto que existe
+(~540px, los plegables) de un iPad en apaisado (768px). Una ventana de
+escritorio baja también cae en `corto`, y ahí el ajuste es igual de correcto.
+
+**Los controles son la mitad del valor**: a 768×1024 el panel sigue midiendo
+384px y el pie absoluto sigue en `block`; a 1280×800 el `<h1>` sigue en 90px
+y el relleno máximo en 320px. Las variantes no tocan **nada** por encima del
+corte, y eso está medido, no supuesto.
+
+### `100vh` no es la pantalla, y eran 48 sitios
+
+`min-h-screen` es `min-height: 100vh`, y en un navegador móvil `100vh` es el
+viewport **con la barra de direcciones escondida**. Es decir: siempre más
+alto que lo que se ve, así que la página arrastra un scroll fantasma y da un
+salto cuando la barra se pliega. Es el defecto que no se ve desde un
+escritorio, y por eso sobrevivió nueve fases.
+
+Cambiados a `dvh`: **48 `min-h-screen`**, los 6 `min-h-[calc(100vh-80px)]` de
+auth, el `h-screen` de la barra lateral de admin, los `max-h-[85vh]`/`[70vh]`
+de `TaskDetailModal` y `LightboxModal` —un diálogo más alto que el viewport
+visible es peor que uno corto— y el `md:h-[92vh]` de `Features`.
+
+**Tres se quedan en `vh` a propósito, y hay que saber por qué**: el
+`h-screen` de `Hero.tsx:287` es el **trigger del pin de ScrollTrigger**
+(`end: "+=200%"`, `pin: true`), su tween anima a `height: "100vh"` y su
+compañero es `lg:h-[80vh]`. GSAP cachea las medidas y aquí **no hay
+`ScrollTrigger.refresh()` en resize**, así que con `dvh` el pin derivaría
+cada vez que la barra del navegador se pliega. Si algún día se añade el
+refresh, los tres se pueden mover juntos.
+
+### El desborde del FAQ: 408px en un teléfono de 320
+
+A 320px, `/preguntas-frecuentes` se llevaba el layout a **408px** —página
+más ancha que el dispositivo— y era la **única** ruta del barrido que lo
+hacía. Apagar la tira de chips de categorías devolvía el viewport a 320, así
+que la causa estaba localizada. Lo que no es obvio es **dónde va el arreglo**,
+y se midió probando las cuatro opciones:
+
+| Prueba                              | Resultado              |
+| ----------------------------------- | ---------------------- |
+| `min-w-0` en la tira de scroll      | 408                    |
+| `min-w-0` en su envoltorio          | 408                    |
+| **`min-w-0` en el item de rejilla** | **320**                |
+| `overflow-x: hidden` en la rejilla  | 320 (tapa, no arregla) |
+
+El item de rejilla computa `min-width: auto`, y eso **ignora** que la tira de
+dentro ya tenga `min-width: 0`. El arreglo va en el ancestro, no en el
+elemento que desborda. Control: la tira **sigue deslizando** (756px de
+contenido en una caja de 288), así que no se arregló rompiendo el carrusel.
+
+Las otras 13 tiras de `overflow-x-auto` se auditaron: las cuatro del panel
+cuelgan de `<div>` de bloque, no de items de rejilla o flex, así que el
+`min-width: auto` no les aplica. **Eso es estructura, no medición** — en el
+panel no hay credenciales en este entorno.
+
+#### Cuatro trampas de método, las cuatro sufridas en esta pasada
+
+- **Un detector de desborde que salta lo que hay dentro de `overflow-x:
+hidden` no detecta nada.** La primera versión trataba cualquier ancestro
+  con overflow como scroll intencional, y `main` de la home lleva
+  `overflow-x-hidden`: daba "0 culpables" en toda la app. Hay que separar
+  `auto`/`scroll` (intencional) de `hidden` (**recorta**, que es otro defecto,
+  no una ausencia de defecto). Y la clasificación mira **todos** los
+  ancestros: con el primero que aparezca, las imágenes de un carrusel salen
+  como "recortadas" por el marco de su tarjeta.
+- **`grep -c` sobre el CSS del build cuenta líneas, y el build es una sola
+  línea.** Dio "1 amplio" y pareció que la variante no había emitido nada.
+- **El minificador quita el espacio**: se busca `min-height:34rem`, no
+  `min-height: 34rem`. Las dos cosas juntas me hicieron dar por muerto un
+  `@custom-variant` que estaba emitiendo sus ocho utilidades.
+- **`getComputedStyle` de un hijo dentro de un padre a `display: none`
+  devuelve los valores del hijo.** El peor relleno de `/iniciar-sesion`
+  (96px) salía del panel decorativo **oculto**. Hay que filtrar por la
+  cadena de ancestros, igual que ya estaba escrito para el detector de
+  contraste.
+
+**Sin verificar, a propósito**: el panel de admin (sin credenciales) y la
+ficha de paquete (sin backend). Y medido pero **no** cambiado: hay objetivos
+táctiles por debajo de 24px —los enlaces del pie dan 20px de alto—, que es
+accesibilidad, no responsividad, y tocarlo es una decisión de diseño aparte.
 
 ### La forma de navegar: se espera, y luego se mueve
 

@@ -244,8 +244,8 @@ const Hero = () => {
   const currentContent: ContenidoDelHeroe = contentData[activeTab];
 
   return (
-    <div className="w-full overflow-x-hidden bg-card pt-30">
-      <section className="relative mx-auto flex w-full max-w-375 flex-col items-center justify-center px-6 pt-4 pb-12 md:pt-10 md:pb-20">
+    <div className="w-full overflow-x-hidden bg-card pt-30 corto:pt-20">
+      <section className="relative mx-auto flex w-full max-w-375 flex-col items-center justify-center px-6 pt-4 pb-12 md:pt-10 md:pb-20 corto:pb-6">
         <div className="mb-4 flex w-full max-w-177 justify-center md:mb-0">
           <span className="block text-center text-[15px] font-bold tracking-wide text-fg uppercase amplio:text-[28px] amplio:-tracking-[0.14px]">
             Agencia de viajes

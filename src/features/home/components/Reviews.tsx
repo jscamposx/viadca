@@ -64,7 +64,7 @@ const Reviews = () => {
   return (
     <section
       ref={containerRef}
-      className="w-full bg-card px-6 py-24 md:px-12"
+      className="w-full bg-card px-6 py-24 md:px-12 corto:py-10"
       aria-labelledby="reviews-heading"
     >
       <style>{`

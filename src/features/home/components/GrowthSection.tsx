@@ -35,7 +35,7 @@ const GrowthSection = () => {
   const [activeId, setActiveId] = useState(1);
 
   return (
-    <section className="w-full bg-card px-6 py-16 font-sans md:px-12 md:py-24 lg:py-32">
+    <section className="w-full bg-card px-6 py-16 font-sans md:px-12 md:py-24 lg:py-32 corto:py-10">
       <div className="mx-auto max-w-375">
         <div className="mb-12 max-w-4xl lg:mb-24">
           <h2 className="text-4xl leading-[1.05] font-medium tracking-tight text-fg md:text-[56px] lg:text-[64px]">
