@@ -220,28 +220,6 @@ const DestinationCard = React.memo(function DestinationCard({
   );
 });
 
-const DestinationCardSkeleton = ({ compact = false }) => (
-  <article
-    className={`relative overflow-hidden rounded-card border border-border-subtle bg-card ${compact ? "" : ""} flex h-full flex-col motion-safe:animate-pulse ${compact ? "w-[250px] min-w-[250px] snap-start" : ""} skeleton-shimmer`}
-    aria-hidden="true"
-  >
-    <div
-      className={`w-full ${compact ? "h-40" : "h-48 sm:h-52 md:h-56 lg:h-60"} bg-divider`}
-    />
-    <div className="flex flex-1 flex-col p-4">
-      <div className="mb-2 flex items-start justify-between">
-        <div className="h-4 w-32 rounded-control bg-divider" />
-        <div className="h-5 w-14 rounded-control bg-divider" />
-      </div>
-      {!compact && <div className="mb-3 h-3 w-20 rounded-control bg-divider" />}
-      <div className="mt-auto flex items-center justify-between">
-        <div className="h-3 w-24 rounded-control bg-divider" />
-        <div className="h-5 w-12 rounded-control bg-divider" />
-      </div>
-    </div>
-  </article>
-);
-
 const MoreDestinationsCard = ({ compact = false }) => (
   <Link
     to={ROUTES.packages}
@@ -347,10 +325,6 @@ export default function RecommendedPackages({
 
         {/* Desktop Grid */}
         <div className="hidden grid-cols-2 gap-5 sm:grid sm:gap-6 lg:grid-cols-3 lg:gap-7 xl:grid-cols-4">
-          {loading &&
-            Array.from({ length: MAX_VISIBLE }).map((_, i) => (
-              <DestinationCardSkeleton key={`rec-skeleton-${i}`} />
-            ))}
           {!loading &&
             displayItems.map((p, index) => (
               <AnimatedSection
@@ -380,10 +354,6 @@ export default function RecommendedPackages({
         {/* Mobile listado vertical */}
         <div className="mt-2 sm:hidden">
           <div className="space-y-5">
-            {loading &&
-              Array.from({ length: MAX_VISIBLE }).map((_, i) => (
-                <DestinationCardSkeleton key={`rec-mob-skeleton-${i}`} />
-              ))}
             {!loading &&
               displayItems.map((p, i) => (
                 <AnimatedSection

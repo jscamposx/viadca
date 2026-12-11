@@ -205,9 +205,7 @@ const PapeleraPage = () => {
                 disabled={isLoading}
                 className={`group relative flex items-center justify-center gap-2 rounded-card px-4 py-3 text-sm font-semibold whitespace-nowrap transition-all sm:text-base ${isLoading ? "border border-border-subtle bg-divider text-muted" : "border border-border-subtle bg-card text-fg hover:bg-window"}`}
               >
-                <FiRefreshCw
-                  className={`h-4 w-4 sm:h-5 sm:w-5 ${isLoading ? "animate-spin" : "transition-transform duration-700 group-hover:rotate-180"}`}
-                />
+                <FiRefreshCw className="h-4 w-4 transition-transform duration-700 group-hover:rotate-180 sm:h-5 sm:w-5" />
                 <span>Actualizar</span>
               </button>
               {!safeStats.isEmpty && (
@@ -290,16 +288,7 @@ const PapeleraPage = () => {
         )}
 
         {/* Lista / Estados */}
-        {isLoading ? (
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
-            {Array.from({ length: ITEMS_PER_PAGE }).map((_, i) => (
-              <div
-                key={i}
-                className="min-h-[220px] animate-pulse rounded-card border border-border-subtle bg-card p-4 sm:p-5"
-              />
-            ))}
-          </div>
-        ) : totalItems === 0 ? (
+        {isLoading ? null : totalItems === 0 ? (
           <div className="rounded-card border border-border-subtle bg-card p-8 text-center">
             <div className="mx-auto max-w-md">
               <div className="relative mb-5 inline-flex h-20 w-20 items-center justify-center rounded-full bg-accent/10 text-accent">
@@ -322,18 +311,7 @@ const PapeleraPage = () => {
           </div>
         ) : (
           <>
-            <Suspense
-              fallback={
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
-                  {Array.from({ length: ITEMS_PER_PAGE }).map((_, i) => (
-                    <div
-                      key={i}
-                      className="min-h-[220px] animate-pulse rounded-card border border-border-subtle bg-card p-4 sm:p-5"
-                    />
-                  ))}
-                </div>
-              }
-            >
+            <Suspense fallback={null}>
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 xl:grid-cols-4">
                 {currentItems.map((item) => (
                   <PapeleraItemCard

@@ -306,33 +306,6 @@ const AdminMayoristasPage = () => {
     [mayoristas],
   );
 
-  // Skeleton de tarjetas para carga inicial
-  const renderSkeletonCards = (count = 9) => (
-    <div className="grid grid-cols-1 gap-4 [contain-intrinsic-size:600px_900px] [content-visibility:auto] sm:gap-6 lg:grid-cols-2 xl:grid-cols-3">
-      {Array.from({ length: count }).map((_, idx) => (
-        <div
-          key={idx}
-          className="min-h-[220px] animate-pulse rounded-card border border-border-subtle bg-card p-4 sm:p-5"
-        >
-          <div className="mb-4 flex items-center gap-3">
-            <div className="h-12 w-12 rounded-card bg-divider" />
-            <div className="flex-1">
-              <div className="mb-2 h-4 w-2/3 rounded-control bg-divider" />
-              <div className="h-3 w-1/2 rounded-control bg-divider" />
-            </div>
-          </div>
-          <div className="mb-2 h-3 w-full rounded-control bg-divider" />
-          <div className="mb-4 h-3 w-5/6 rounded-control bg-divider" />
-          <div className="mt-auto grid grid-cols-2 gap-2">
-            <div className="h-10 rounded-card bg-divider" />
-            <div className="h-10 rounded-card bg-divider" />
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-
-  // Eliminar pantalla de carga bloqueante para mejorar LCP
   // if (loading) { ... }  -> Se reemplaza por UI con skeletons
 
   if (error) {
@@ -369,9 +342,7 @@ const AdminMayoristasPage = () => {
                 aria-label="Actualizar lista de mayoristas"
                 title="Actualizar"
               >
-                <FiRefreshCw
-                  className={`h-4 w-4 sm:h-5 sm:w-5 ${isRefreshing ? "animate-spin" : "transition-transform duration-700 group-hover:rotate-180"}`}
-                />
+                <FiRefreshCw className="h-4 w-4 transition-transform duration-700 group-hover:rotate-180 sm:h-5 sm:w-5" />
                 <span>Actualizar</span>
               </button>
               <Link
@@ -887,9 +858,7 @@ const AdminMayoristasPage = () => {
         </section>
 
         {/* Lista / Skeleton / Vacío */}
-        {isInitialLoading ? (
-          renderSkeletonCards()
-        ) : filteredMayoristas.length > 0 ? (
+        {isInitialLoading ? null : filteredMayoristas.length > 0 ? (
           <>
             <div className="grid grid-cols-1 items-stretch gap-4 [contain-intrinsic-size:600px_900px] [content-visibility:auto] sm:gap-6 lg:grid-cols-2 xl:grid-cols-3">
               {filteredMayoristas.map((mayorista) => (

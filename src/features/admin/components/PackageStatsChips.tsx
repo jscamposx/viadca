@@ -14,14 +14,11 @@ const Numero = ({
   cargando?: boolean;
   ancho?: string;
   children?: ReactNode;
-}) =>
-  cargando ? (
-    <div
-      className={cn("h-4 animate-pulse rounded-control bg-white/40", ancho)}
-    />
-  ) : (
-    <span className="font-bold">{children}</span>
-  );
+}) => (
+  <span className={cn("inline-block font-bold", ancho)}>
+    {cargando ? "" : children}
+  </span>
+);
 
 /**
  * Totales de la lista: paquetes, activos e inactivos.

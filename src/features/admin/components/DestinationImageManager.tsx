@@ -109,7 +109,6 @@ const geocodeLatLngToComponents = async (
 const Spinner = () => (
   <div className="flex flex-col items-center justify-center px-4 py-12">
     <div className="relative">
-      <div className="h-12 w-12 animate-spin rounded-full border-4 border-border-subtle border-t-blue-600"></div>
       <div className="absolute inset-0 h-12 w-12 animate-ping rounded-full border-4 border-transparent border-r-blue-400"></div>
     </div>
     <p className="mt-4 font-medium text-muted">Generando imágenes...</p>
@@ -184,7 +183,6 @@ const ImageTile = ({
       {image.status === "uploading" && (
         <div className="absolute inset-0 z-10 flex animate-pulse items-center justify-center bg-window">
           <div className="flex flex-col items-center gap-2 text-[11px] font-medium text-muted">
-            <div className="h-8 w-8 animate-spin rounded-full border-4 border-border-subtle border-t-blue-500"></div>
             <span>Subiendo...</span>
             {image.uploadProgress != null && (
               <span className="text-[10px] text-muted">
@@ -269,8 +267,8 @@ const ImageTile = ({
         </div>
         <div className="flex items-center gap-1">
           {image.status === "uploading" && (
-            <span className="animate-pulse rounded-full bg-accent/10 px-2 py-0.5 text-xs font-bold text-accent">
-              Cargando
+            <span className="rounded-full bg-accent/10 px-2 py-0.5 text-xs font-bold text-accent">
+              Subiendo
             </span>
           )}
           {image.status === "success" && (
@@ -302,9 +300,6 @@ const ImageTile = ({
             : "bg-accent-bg/80 text-accent-fg"
         }`}
       >
-        {image.status === "uploading" && (
-          <div className="h-3 w-3 animate-spin rounded-full border-2 border-white border-t-transparent" />
-        )}
         {image.status === "success" && <FiUpload className="h-3 w-3" />}
         {image.status === "error" && <FiInfo className="h-3 w-3" />}
         {!image.status &&
@@ -1131,7 +1126,6 @@ const DestinationImageManager = ({
     >
       {globalUploading && (
         <div className="mb-4 flex items-center gap-3 rounded-control border border-border-subtle bg-window px-4 py-2 text-sm text-muted">
-          <div className="h-4 w-4 animate-spin rounded-full border-2 border-border-subtle border-t-blue-600" />
           <span>Subiendo imágenes a Cloudinary…</span>
         </div>
       )}

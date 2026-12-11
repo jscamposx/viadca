@@ -88,7 +88,6 @@ const ImageCarousel = ({
   onRequestFullscreen, // (urls: string[], startIndex: number)
   onSlideChange, // (index: number)
   disableMobileSwipe = false, // si true, en mobile se desactiva swipe horizontal y flechas
-  showLoadingOverlay = true, // permite ocultar overlay de carga cuando el contenedor ya usa skeleton
 }: {
   imagenes?: ImagenDePaquete[] | null;
   emptyStateTitle?: string;
@@ -97,10 +96,8 @@ const ImageCarousel = ({
   onRequestFullscreen?: (urls: string[], startIndex: number) => void;
   onSlideChange?: (index: number) => void;
   disableMobileSwipe?: boolean;
-  showLoadingOverlay?: boolean;
 }) => {
   const [currentSlide, setCurrentSlide] = useState(0);
-  const [isLoading, setIsLoading] = useState(true);
   const [invalidImages, setInvalidImages] = useState(
     new Set<string | number>(),
   );
@@ -179,10 +176,6 @@ const ImageCarousel = ({
       })
     : [];
 
-  const handleImageLoad = () => {
-    setIsLoading(false);
-  };
-
   if (!validImages || validImages.length === 0) {
     return (
       <EmptyState title={emptyStateTitle} description={emptyStateDescription} />
@@ -200,17 +193,6 @@ const ImageCarousel = ({
 
   return (
     <div className={`group relative h-full w-full ${snapWrapper}`}>
-      {showLoadingOverlay && isLoading && (
-        <div className="absolute inset-0 z-30 flex items-center justify-center bg-divider">
-          <div className="flex flex-col items-center space-y-2 px-4 sm:flex-row sm:space-y-0 sm:space-x-3">
-            <div className="h-6 w-6 animate-spin rounded-full border-2 border-accent border-t-transparent sm:h-8 sm:w-8 sm:border-3"></div>
-            <span className="text-center text-sm font-medium text-muted sm:text-base">
-              Cargando imágenes...
-            </span>
-          </div>
-        </div>
-      )}
-
       <Carousel
         showArrows={true}
         showThumbs={false}
@@ -272,7 +254,6 @@ const ImageCarousel = ({
                   imagen.nombre ||
                   `Imagen ${index + 1} del paquete turístico`
                 }
-                onLoad={handleImageLoad}
                 onError={() => handleImageError(imageId)}
                 loading={index === 0 ? "eager" : "lazy"}
                 fetchPriority={index === 0 ? "high" : "low"}

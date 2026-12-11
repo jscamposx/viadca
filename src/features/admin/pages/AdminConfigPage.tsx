@@ -244,9 +244,7 @@ const AdminConfigPage = () => {
                 disabled={loading || saving}
                 className="col-span-1 flex w-full items-center justify-center gap-2 rounded-control bg-divider px-3 py-2.5 text-sm text-fg transition-colors hover:bg-divider disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto sm:px-4 sm:text-base"
               >
-                <FiRefreshCw
-                  className={`h-4 w-4 ${loading ? "animate-spin" : ""}`}
-                />
+                <FiRefreshCw className={"h-4 w-4"} />
                 <span>Recargar</span>
               </button>
               <button
@@ -263,9 +261,7 @@ const AdminConfigPage = () => {
                 disabled={!dirty || saving || loading}
                 className="col-span-2 flex w-full items-center justify-center gap-2 rounded-control bg-accent-bg px-3 py-2.5 text-sm text-white transition-all disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto sm:px-4 sm:text-base"
               >
-                <FiSave
-                  className={`h-4 w-4 ${saving ? "animate-pulse" : ""}`}
-                />
+                <FiSave className="h-4 w-4" />
                 <span>Guardar</span>
               </button>
             </div>

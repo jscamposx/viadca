@@ -288,7 +288,7 @@ export default function PackageLookupPanel() {
           disabled={isFetching || !escrito}
           className="focus-ring-custom relative inline-flex items-center justify-center gap-2 rounded-card bg-accent-bg px-5 py-3 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 disabled:opacity-50"
         >
-          <FiSearch className={cn("h-4 w-4", isFetching && "animate-spin")} />
+          <FiSearch className={cn("h-4 w-4")} />
           Añadir
           <span className="absolute inset-0 rounded-card opacity-0 transition-opacity group-hover:opacity-100" />
         </button>

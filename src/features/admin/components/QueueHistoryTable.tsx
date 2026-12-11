@@ -212,9 +212,7 @@ const QueueHistoryTable = ({
               disabled={loading}
               className="inline-flex items-center gap-2 rounded-card border border-border-subtle bg-card px-4 py-2 text-sm font-medium text-fg transition-all hover:bg-window disabled:opacity-50"
             >
-              <FiRefreshCw
-                className={`h-4 w-4 ${loading ? "animate-spin" : ""}`}
-              />
+              <FiRefreshCw className={"h-4 w-4"} />
               Actualizar
             </button>
           </div>
@@ -351,16 +349,7 @@ const QueueHistoryTable = ({
               </tr>
             </thead>
             <tbody className="divide-y divide-divider bg-card">
-              {loading ? (
-                <tr>
-                  <td colSpan={8} className="px-4 py-12 text-center">
-                    <div className="flex flex-col items-center gap-3">
-                      <FiLoader className="h-8 w-8 animate-spin text-accent" />
-                      <span className="text-muted">Cargando historial...</span>
-                    </div>
-                  </td>
-                </tr>
-              ) : tasks.length === 0 ? (
+              {loading ? null : tasks.length === 0 ? (
                 <tr>
                   <td colSpan={8} className="px-4 py-12 text-center text-muted">
                     No se encontraron registros

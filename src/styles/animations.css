@@ -250,6 +250,34 @@ html[data-transicion="revelado"]::view-transition {
   pointer-events: none;
 }
 
+/* ---------------------------------------------------------------------------
+   Navegación: la página nueva crece desde la superficie pulsada
+   ---------------------------------------------------------------------------
+   Los keyframes de esta transición **no están aquí**: se calculan en
+   `app/navegacionAnimada.ts` y se aplican con la Web Animations API sobre los
+   pseudo-elementos, porque el rectángulo de origen cambia en cada navegación
+   y eso no se puede escribir en CSS estático.
+
+   Lo que sí tiene que estar en CSS son estas dos cosas, y las dos son
+   necesarias:
+
+   1. `animation: none` apaga el fundido cruzado que el navegador pone por
+      defecto. Sin esto se ve ese fundido **además** del movimiento, y lo que
+      se percibe es un parpadeo gris en medio.
+   2. Al volver, la página que se va tiene que ir **encima**: se está
+      encogiendo hasta caber en una tarjeta de la página que llega, así que
+      por debajo no se vería. El orden de pintado por defecto es el otro.
+--------------------------------------------------------------------------- */
+html[data-transicion="ruta"]::view-transition-group(root),
+html[data-transicion="ruta"]::view-transition-old(root),
+html[data-transicion="ruta"]::view-transition-new(root) {
+  animation: none;
+}
+
+html[data-nav="retroceso"]::view-transition-old(root) {
+  z-index: 1;
+}
+
 @media (prefers-reduced-motion: reduce) {
   /* El revelado ya no llega aquí —`puedeAnimarTransiciones()` lo descarta en
      JavaScript y el cambio de tema se aplica sin transición—, pero la regla se
@@ -591,29 +619,6 @@ html[data-transicion="revelado"]::view-transition {
     opacity: 1;
     transform: translateY(0);
   }
-}
-
-.stat-refresh-shimmer {
-  position: relative;
-  overflow: hidden;
-}
-.stat-refresh-shimmer::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0) 0%,
-    rgba(255, 255, 255, 0.55) 45%,
-    rgba(255, 255, 255, 0) 70%
-  );
-  background-size: 200% 100%;
-  animation: shimmer-slide 2.2s ease-in-out infinite;
-  pointer-events: none;
-  opacity: 0;
-}
-.stat-refreshing .stat-refresh-shimmer::before {
-  opacity: 1;
 }
 
 .sticky-actions-bar {

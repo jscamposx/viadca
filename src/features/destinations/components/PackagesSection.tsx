@@ -208,18 +208,12 @@ const PackagesSection = ({
         {/* Sentinel para carga progresiva */}
         {progressive && !showCarousel && (
           <div ref={sentinelRef} className="mt-6 py-2">
-            {visibleCount < childArray.length && (
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6 xl:grid-cols-4">
-                {Array.from({
-                  length: Math.min(step, childArray.length - visibleCount),
-                }).map((_, i) => (
-                  <div
-                    key={i}
-                    className="h-96 animate-pulse rounded-card border border-border-subtle bg-divider"
-                  />
-                ))}
-              </div>
-            )}
+            {/*
+              El centinela se queda —lo necesita el IntersectionObserver para
+              saber cuándo revelar el siguiente tramo— pero ya no pinta
+              tarjetas fantasma dentro. El siguiente tramo aparece, no se
+              anuncia.
+            */}
           </div>
         )}
       </div>

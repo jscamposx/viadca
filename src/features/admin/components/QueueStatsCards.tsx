@@ -114,14 +114,7 @@ const QueueStatsCards = () => {
     { enabled: true, autoRefresh: true, refreshInterval: 30000 },
   );
 
-  if (loading && !stats) {
-    return (
-      <div className="rounded-card border border-border-subtle bg-card p-12 text-center">
-        <FiActivity className="mx-auto mb-4 h-12 w-12 animate-spin text-accent" />
-        <p className="text-muted">Cargando estadísticas...</p>
-      </div>
-    );
-  }
+  if (loading && !stats) return null;
 
   if (error) {
     return (

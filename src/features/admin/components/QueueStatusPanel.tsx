@@ -192,28 +192,13 @@ const QueueStatusPanel = ({
             disabled={loading}
             className="inline-flex items-center gap-2 rounded-card border border-border-subtle bg-card px-4 py-2 text-sm font-semibold text-accent transition hover:bg-card disabled:opacity-60"
           >
-            <FiRefreshCw
-              className={`h-4 w-4 ${loading ? "animate-spin" : ""}`}
-            />
+            <FiRefreshCw className={"h-4 w-4"} />
             Refrescar
           </button>
         </div>
       </header>
 
-      {isLoadingInitial ? (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {Array.from({ length: 4 }).map((_, idx) => (
-            <div
-              key={idx}
-              className="animate-pulse space-y-3 rounded-card border border-border-subtle bg-card p-4"
-            >
-              <div className="h-10 w-10 rounded-control bg-divider" />
-              <div className="h-3 w-1/2 rounded-control bg-divider" />
-              <div className="h-4 w-1/3 rounded-control bg-divider" />
-            </div>
-          ))}
-        </div>
-      ) : (
+      {isLoadingInitial ? null : (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <IndicatorCard
             icon={FiList}

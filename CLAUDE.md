@@ -126,8 +126,11 @@ snapshots en línea son literalmente los valores escritos en el `:root` de
 imprime es lo que hay que pegar en el CSS. El token y su origen no se pueden
 desincronizar en silencio.
 
-Hoy lo usa el `Dialog` de Radix —y por tanto `ConfirmDialog` y
-`TaskDetailModal`—, que antes aparecía y desaparecía de golpe. Se engancha
+Hoy lo usan tres cosas: el `Dialog` de Radix, el visor de imágenes y **la
+navegación entre páginas** (ver "La forma de navegar", en §10, que es el otro
+mecanismo traído del mismo proyecto). Empezando por el `Dialog` —y por tanto
+`ConfirmDialog` y `TaskDetailModal`—, que antes aparecía y desaparecía de
+golpe. Se engancha
 por `data-state`, el atributo que Radix pone en `Content` y `Overlay`, y
 **no hace falta nada más**: comprobado leyendo la fuente instalada,
 `@radix-ui/react-presence` lee `animationName` y espera el `animationend`
@@ -549,69 +552,174 @@ razón es concreta: si el efecto se reejecutara al cambiar un manejador,
 Ese efecto además llevaba un `eslint-disable` sin razón escrita; ya no
 lleva ninguno.
 
-### El destello de carga de ruta: no era la red, y costó cuatro intentos
+### La forma de navegar: se espera, y luego se mueve
 
-Al pulsar un enlace, `RouteFallback` —un spinner a pantalla completa— se
-veía **306 ms**. Medido con un `MutationObserver` contra `pnpm preview`, no
-estimado. Tres hechos lo explican, y los tres salieron de medir:
+Portado de "Casa Inteligente", y es el cambio del que dependen los dos
+siguientes apartados. La navegación ya no es un fundido entre páginas: **la
+página nueva crece desde la superficie que pulsaste** y, al volver, se encoge
+de vuelta a ella. Es la transición de contenedor de libadwaita.
 
-1. **Dura lo mismo con el chunk precargado que sin él.** O sea, no es la
-   descarga.
-2. **Aparece una sola vez por ruta.** La segunda visita da **0 ms**.
-3. **Desaparece del todo si se quita `AnimatePresence`.**
+Vive en tres piezas:
 
-Juntos dicen qué es: `React.lazy` **siempre** suspende la primera vez que se
-renderiza, aunque su módulo ya esté en memoria, y esa suspensión hace que el
-`Suspense` de fuera reemplace **el `AnimatePresence` entero**. Es exactamente
-la interacción que el plan marcaba como el mayor riesgo de todo el refactor.
+- **`app/perezosa.tsx`** — el registro de rutas perezosas. Cada una se apunta
+  **con su patrón de ruta**, no solo con su cargador, porque la navegación
+  necesita poder preguntar "¿qué chunk atiende este pathname?".
+- **`app/navegacionAnimada.ts`** — el movimiento. Los keyframes **no** están
+  en CSS: el rectángulo de origen cambia en cada navegación, así que se
+  calculan y se aplican con la Web Animations API **sobre los
+  pseudo-elementos** (`::view-transition-old(root)` / `-new(root)`), que es lo
+  único que acepta keyframes al vuelo.
+- **`app/useNavegacionAnimada.ts`** — el orden de las cosas.
 
-**Tres arreglos que parecían obvios y no hicieron nada**, anotados para que
-nadie los repita:
+**Ese orden es la pieza que importa**, y es lo que quita las pantallas de
+carga. Lo que se pinta no es la ubicación del router: es `mostrada`, que va un
+paso por detrás. Entre las dos pasan dos cosas, en este orden:
 
-- **`useDeferredValue` sobre la ubicación.** Es lo que la documentación de
-  React describe para esto: una actualización de transición que suspende no
-  tumba el contenido ya pintado. Medido, **sin efecto** (307 y 303 ms).
-  `<BrowserRouter>` navega con un `setState` normal —comprobado en la fuente
-  instalada de react-router 7.7, su `startTransition` es del router de datos—
-  y entre medias están el `key` que remonta `<Routes>` y el `mode="wait"`.
-- **Precargar los módulos en tiempo ocioso, a secas.** Carga el chunk, pero
-  `lazy` tiene su propia caché y sigue suspendiendo igual: 309 ms.
-- **Mover el `Suspense` dentro de `AnimatePresence`.** 306 y 303 ms, y además
-  reintroduce lo que el comentario de `App.tsx` ya advertía.
+1. se mide la superficie pulsada **con la página vieja todavía en pantalla**,
+   porque es ahí donde está la tarjeta;
+2. se espera el chunk de la ruta que viene.
 
-**Lo que sí funcionó** es `perezosaPublica`: envuelve el `lazy` y guarda el
-componente en cuanto la precarga resuelve, así que a partir de ahí se renderiza
-**directo, sin pasar por `lazy`** y sin suspender. Mientras no esté precargado
-—la primera carga, o si la precarga falló— cae en el `lazy` de siempre.
-Medido: **0 ms en las cinco rutas públicas probadas**, con los 11 chunks de
-página todavía separados.
+Y solo entonces se cambia de página, dentro de la transición. Mientras se
+espera, el visitante sigue viendo la página anterior **completa y usable**.
+Es lo que hace `useRoute` en el proyecto original con su
+`await preloadRoute(...)`, y por eso allí el fallback de ruta casi nunca se ve.
 
-**Y destapó algo de propina**: la animación de salida de página **no llegaba a
-verse** en una primera visita, porque el fallback reemplazaba el subárbol
-entero durante esos 306 ms. Ahora sí corre — medido frame a frame,
-`translateY(-0.16px)` → `-3.17px`.
+El coste, asumido a propósito: con el chunk frío la navegación tarda lo que
+tarde la red **sin dar señal**. Las rutas públicas se precargan en tiempo
+ocioso, así que en la práctica ya está; y un destello de 306 ms era peor que
+una espera de 30 que nadie nota.
 
-El panel de admin queda fuera de la precarga a propósito: son los chunks más
-grandes y solo le sirven a quien va a entrar.
+Cinco cosas que se midieron y conviene no re-descubrir:
 
-### Las pantallas de carga que quedaban
+- **El guard de "misma página" no es optativo.** Escribir un filtro en la URL
+  es una navegación. Sin esa salida, **cada tecleo del buscador de
+  `/paquetes` correría una transición de página entera**. Comprobado en el
+  navegador: con un parámetro escrito a mano, cero animaciones de transición.
+- **El CSS tiene que apagar el fundido del navegador.** Sin
+  `animation: none` en los tres pseudos de `root`, ese fundido se ve **además**
+  del movimiento, y lo que se percibe es un parpadeo gris en medio.
+- **Al volver, la página que se va tiene que ir encima** (`z-index: 1` sobre
+  `::view-transition-old(root)`). Se está encogiendo hasta caber en una
+  tarjeta de la página que llega, así que con el orden de pintado por defecto
+  no se vería.
+- **El origen del retroceso se mide después de actualizar el DOM.** La
+  tarjeta a la que hay que encogerse está en la página que todavía no se ha
+  pintado, así que esa medición va dentro del callback de
+  `startViewTransition`. Para el avance es al contrario.
+- **El fundido va atado al recorrido del muelle, no al reloj.** Empieza
+  cuando el muelle lleva el 70% del camino, con `alcanza()`. Programarlo en
+  milisegundos haría que con rebote se adelantara o se retrasara.
 
-- **`Loading.tsx`: borrado.** Decía "Cargando paquete..." a pantalla completa
-  y tenía **un solo importador**. (Un grep de "Loading" daba 18 archivos; los
-  otros 17 eran `isLoading` de TanStack Query. El error de método de siempre.)
-- **`FormSkeleton`** lo reemplaza en `NewPackagePage` y en `NewMayoristaPage`.
-  Un spinner centrado no dice nada de lo que viene; un fantasma con la forma
-  correcta reserva el hueco. Mismo vocabulario que los esqueletos que ya había
-  (`animate-pulse` sobre `bg-divider` dentro de una tarjeta).
-- **`ProtectedRoute` no lleva esqueleto, y es deliberado**: esa puerta no sabe
-  qué página viene detrás, así que dibujar la forma de una sería inventársela.
-  Lo que sí hace ahora es **no pintar nada durante los primeros 400 ms**: una
-  comprobación de 80 ms que enseña un spinner a pantalla completa se lee como
-  un parpadeo, y molesta más que la espera.
-- **`AdminConfigPage` nunca tuvo pantalla de carga.** Salió en el primer
-  barrido porque el archivo tiene `min-h-screen` por un lado y un
-  `animate-spin` por otro —el icono del botón "Recargar"—. Un grep con
-  `-A4` los junta; la pantalla no.
+Y una trampa de medición: `superficieVisible` descarta un enlace fuera de
+pantalla y cae en un rectángulo centrado. La primera prueba pulsó una tarjeta
+a `top: 3592` y midió **el respaldo**, no la tarjeta — correcto, pero no era
+lo que se quería probar. Con la tarjeta a la vista el recorte sale exacto:
+`inset(145.172px calc(100% - 376px) calc(100% - 739.828px) 56px)` contra un
+rect de `top 145.172 / left 56 / right 376 / bottom 739.828`.
+El radio cae en `RADIO_MINIMO` porque la tarjeta computa `border-radius: 0`
+—lo lleva un hijo—, que es justo para lo que existe ese suelo.
+
+**`AnimatePresence` y `PageTransition` ya no están**, y con ellos se fueron
+`easings.ts` y `ScrollToTop`. Tres consecuencias:
+
+- El movimiento de página lo hace la transición de vista, que no necesita
+  mantener el árbol viejo montado. Tenerlos a la vez costaba el destello de
+  306 ms descrito abajo.
+- El scroll se coloca **dentro** de la transición. Si se hiciera en un efecto
+  de después, la página nueva se fotografiaría con el scroll de la vieja y
+  luego saltaría.
+- De las 15 páginas que usaban `PageTransition`, 14 le pasaban un envoltorio
+  **sin clase**, así que quitarlo no mueve nada. La excepción es
+  `PackageViewPage`, que le pasaba `min-h-screen bg-window` y se queda con un
+  `<div>` normal.
+
+#### El destello que esto cerró: no era la red, y costó cuatro intentos
+
+Queda escrito porque tres de los cuatro intentos parecían la respuesta
+obvia. `RouteFallback` —un spinner a pantalla completa— se veía **306 ms** al
+pulsar un enlace. Medido con un `MutationObserver` contra `pnpm preview`.
+Tres hechos lo explicaban: duraba lo mismo con el chunk precargado que sin él;
+aparecía **una sola vez por ruta** (la segunda visita daba 0); y desaparecía
+del todo si se quitaba `AnimatePresence`.
+
+Juntos dicen qué era: `React.lazy` **siempre** suspende la primera vez que se
+renderiza, aunque su módulo ya esté en memoria, y esa suspensión hacía que el
+`Suspense` de fuera reemplazara el `AnimatePresence` entero.
+
+Lo que **no** funcionó: `useDeferredValue` sobre la ubicación (307 y 303 ms —
+`<BrowserRouter>` navega con un `setState` normal; el `startTransition` de
+react-router 7.7 es de su router de datos); precargar los módulos a secas
+(309 ms, porque `lazy` tiene su propia caché); y mover el `Suspense` dentro de
+`AnimatePresence` (306 y 303 ms).
+
+Lo que sí: que `perezosa` **deje de pasar por `lazy`** en cuanto la precarga
+resuelve. Medido 0 ms en las cinco rutas públicas probadas, con los 11 chunks
+de página todavía separados. De propina, la animación de salida de página
+**no llegaba a verse** en una primera visita; con esto sí corría (medido
+`translateY(-0.16px)` → `-3.17px`) — y hoy ese movimiento lo hace la
+transición de vista.
+
+El panel de admin queda fuera de la **precarga ociosa** a propósito: son los
+chunks más grandes y solo le sirven a quien va a entrar. Sí entra en la espera
+al navegar, como todo lo demás.
+
+### Cero pantallas de carga, y cómo se decidió qué era una
+
+No hay ni un `animate-spin` en todo `src` —comprobado también en el DOM del
+build, no solo por grep— ni un solo esqueleto. Esto se puede hacer **porque**
+la navegación espera: la página vieja cubre el hueco que antes tapaba un
+fantasma.
+
+**Borrados**: `RouteFallback`, `Loading`, `FormSkeleton`, `PackageSkeleton`,
+`PackageListSkeleton`, `FaqPageSkeleton` (que ya no tenía importadores),
+`DestinationCardSkeleton`, los `renderSkeletonCards` de `/admin/usuarios` y
+`/admin/mayoristas`, el `SkeletonCard` de `/admin`, el overlay "Cargando
+imágenes..." del carrusel, y las reglas `.skeleton-shimmer` y
+`.stat-refresh-shimmer` del CSS. El `Suspense` que queda lleva
+`fallback={null}`.
+
+**Tres patrones de reemplazo**, porque "quitarlo" no siempre es poner `null`:
+
+1. **Un bloque entero que era solo el fantasma** → `null`. Es el caso de las
+   listas y las fichas.
+2. **Un número que llega tarde** → el hueco se queda, **vacío y con su ancho
+   fijo**. Poner `null` ahí encoge el chip y luego lo estira cuando llega el
+   dato: se cambiaría un fantasma por un salto de layout. Son los contadores
+   de `/admin/usuarios` y `PackageStatsChips`.
+3. **Un spinner junto a un texto que ya decía lo que pasaba** → se va el
+   spinner y se queda el texto ("Guardando...", "Iniciando sesión..."), con el
+   `aria-busy` que esos botones ya traían.
+
+**Lo que NO se quitó, y por qué.** Hay 31 `animate-pulse` vivos y **ninguno es
+una carga**: son puntos de 4 px que laten junto a un título, insignias y
+destellos decorativos. Casa Inteligente hace lo mismo —un ventilador que gira
+mientras está encendido, un icono de sincronía girando mientras comprueba—, así
+que la distinción es la del proyecto original: **animación de estado sí,
+animación de espera no.** Y el `aria-busy` del `<img>` que está cargando se
+queda: es invisible, es exacto, y no es una pantalla de carga.
+
+**Ojo con el método, que falló dos veces en esta misma pasada.** Un grep de
+`animate-pulse` con `-B4` **no** encuentra el fantasma cuyo `isLoading ?` está
+seis líneas más arriba: así se escaparon `PackageStatsChips` y `PapeleraPage`,
+y aparecieron al barrer por "cualquier cosa atada a una bandera de carga" en
+vez de por la clase. Y al revés: `AdminConfigPage` salió en el primer
+inventario y **nunca tuvo pantalla de carga** —era el icono de su botón
+"Recargar"—, igual que un grep de "Loading" daba 18 archivos de los que 17
+eran `isLoading` de TanStack Query. **La verificación que vale es contar
+elementos en el DOM del build**, y así se cerró: 0 `animate-spin`, 0
+`aria-busy`, 0 fallbacks en el recorrido.
+
+Dos sitios conservan su forma por razones que no son de carga:
+`ProtectedRoute` devuelve `null` mientras comprueba el acceso (un esqueleto
+ahí sería inventarse la página que viene detrás), y el hueco de carga diferida
+de `OptimizedImage` mantiene su `aspect-ratio` **sin** `aria-busy` ni fondo
+gris: reservar sitio no es anunciar una espera, y un `aria-busy` sobre una
+caja que ya no enseña nada anuncia una carga que el ojo no ve.
+
+De paso cayó un defecto: `refreshingVisual` en `/admin` se ponía a `true` y la
+línea siguiente llamaba a `window.location.reload()`, así que el estado no
+alcanzaba a hacer nada. Su único consumidor era el barrido de brillo de las
+fichas, y ese barrido además animaba un `@keyframes` que ya no existía.
 
 ### Contar `<h1>` con grep no cuenta `<h1>` pintados
 
@@ -1267,10 +1375,12 @@ Cuatro eran una familia `Animated*` de framer-motion que nunca se cableó, y
 `AlphaIndex` un índice A–Z para la página de destinos. Tres cosas que vale la
 pena saber:
 
-- **`AnimatedLayout` duplicaba el `AnimatePresence` que ya hace `App.tsx`.**
+- **`AnimatedLayout` duplicaba el `AnimatePresence` que `App.tsx` hacía
+  entonces.**
   Si alguien lo hubiera encontrado y cableado, habría montado dos
   `AnimatePresence` anidados — exactamente el riesgo que la fase 3 marcó como
-  el mayor de todo el plan.
+  el mayor de todo el plan. (Hoy `App.tsx` ya no monta ninguno: el movimiento
+  de página lo hace la transición de vista. Ver "La forma de navegar".)
 - **`AnimatedButton` estaba bien escrito**, con un comentario razonando por
   qué sus mapas de variantes van a nivel de módulo. Código muerto bien
   escrito es el más difícil de borrar y el que más engaña: parece
@@ -1565,8 +1675,9 @@ Cinco trampas del detector, las cinco sufridas:
   par aislado hay que montarlo sobre `bg-window`, que sí es opaco en los
   dos temas (`#fafafa` / `#242424`).
 - **Medir a mitad de una animación da `cr = 1` en masa.** Con
-  `AnimatePresence` en transición, o con un `AnimatedSection` que aún no
-  ha entrado, un ancestro está a `opacity: 0`: el primer plano compone
+  `AnimatePresence` en transición —lo había al medirlo; las rutas ya no lo
+  usan, pero `AnimatedSection` sí sigue— o con un `AnimatedSection` que aún
+  no ha entrado, un ancestro está a `opacity: 0`: el primer plano compone
   exactamente al fondo y salen decenas de "fallos" con `fg === bg`. Hay
   que acumular la opacidad de **todos** los ancestros y saltar lo que no
   esté a 1, saltar lo que tenga `animationName`, y recorrer la página en

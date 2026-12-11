@@ -1,6 +1,5 @@
 import { useState } from "react";
 import {
-  FiLoader,
   FiRefreshCw,
   FiAlertCircle,
   FiWind,
@@ -75,21 +74,14 @@ const WeatherForecast = ({
             aria-label="Actualizar pronóstico del tiempo"
           >
             <FiRefreshCw
-              className={`h-4 w-4 text-muted sm:h-5 sm:w-5 ${refreshing ? "animate-spin" : ""}`}
+              className={"h-4 w-4 text-muted sm:h-5 sm:w-5"}
               aria-hidden="true"
             />
           </button>
         </div>
       </div>
 
-      {loading ? (
-        <div className="flex flex-col items-center justify-center py-8 sm:py-12">
-          <FiLoader className="mb-3 animate-spin text-2xl text-accent sm:mb-4 sm:text-4xl" />
-          <p className="px-4 text-center text-sm text-muted sm:text-base">
-            Cargando pronóstico del tiempo...
-          </p>
-        </div>
-      ) : (
+      {loading ? null : (
         <>
           {currentWeather && (
             <div className="mb-4 rounded-control border border-border-subtle bg-window p-3 sm:mb-6 sm:p-4">

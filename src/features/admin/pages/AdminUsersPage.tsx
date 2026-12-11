@@ -170,32 +170,6 @@ const AdminUsersPage = () => {
   const userCount = users.filter((user) => user.rol === "usuario").length;
   const verifiedCount = users.filter((user) => isUserVerified(user)).length;
 
-  // Skeleton de tarjetas de usuario para carga inicial (evitar pantalla en blanco y CLS)
-  const renderSkeletonCards = (count = 8) => (
-    <div className="grid grid-cols-1 gap-4 [contain-intrinsic-size:600px_900px] [content-visibility:auto] sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-6 xl:grid-cols-4 2xl:grid-cols-5">
-      {Array.from({ length: count }).map((_, idx) => (
-        <div
-          key={idx}
-          className="min-h-[220px] animate-pulse rounded-card border border-border-subtle bg-card p-4 sm:p-5"
-        >
-          <div className="mb-4 flex items-center gap-3">
-            <div className="h-12 w-12 rounded-full bg-divider" />
-            <div className="flex-1">
-              <div className="mb-2 h-4 w-2/3 rounded-control bg-divider" />
-              <div className="h-3 w-1/2 rounded-control bg-divider" />
-            </div>
-          </div>
-          <div className="mb-2 h-3 w-full rounded-control bg-divider" />
-          <div className="mb-4 h-3 w-5/6 rounded-control bg-divider" />
-          <div className="mt-auto flex gap-2">
-            <div className="h-9 w-20 rounded-card bg-divider" />
-            <div className="h-9 w-24 rounded-card bg-divider" />
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-
   // Filtrar usuarios (memoizado para reducir trabajo en el primer render)
   const filteredUsers = useMemo(() => {
     const list = users
@@ -356,9 +330,7 @@ const AdminUsersPage = () => {
               }`}
               disabled={loading}
             >
-              <FiRefreshCw
-                className={`h-4 w-4 sm:h-5 sm:w-5 ${loading ? "animate-spin" : "transition-transform duration-700 group-hover:rotate-180"}`}
-              />
+              <FiRefreshCw className="h-4 w-4 transition-transform duration-700 group-hover:rotate-180 sm:h-5 sm:w-5" />
               <span>Actualizar</span>
             </button>
           }
@@ -423,13 +395,9 @@ const AdminUsersPage = () => {
                     <span className="text-xs font-medium">Administradores</span>
                   </div>
                   <div className="mt-1 text-2xl leading-none font-extrabold tabular-nums">
-                    {isInitialLoading ? (
-                      <div className="h-7 w-8 animate-pulse rounded-control bg-white/30" />
-                    ) : (
-                      <span className="inline-block w-8 text-center">
-                        {adminCount}
-                      </span>
-                    )}
+                    <span className="inline-block w-8 text-center">
+                      {isInitialLoading ? "" : adminCount}
+                    </span>
                   </div>
                 </div>
                 <div
@@ -441,13 +409,9 @@ const AdminUsersPage = () => {
                     <span className="text-xs font-medium">Pre-autorizados</span>
                   </div>
                   <div className="mt-1 text-2xl leading-none font-extrabold tabular-nums">
-                    {isInitialLoading ? (
-                      <div className="h-7 w-8 animate-pulse rounded-control bg-white/30" />
-                    ) : (
-                      <span className="inline-block w-8 text-center">
-                        {preAuthCount}
-                      </span>
-                    )}
+                    <span className="inline-block w-8 text-center">
+                      {isInitialLoading ? "" : preAuthCount}
+                    </span>
                   </div>
                 </div>
                 <div
@@ -459,13 +423,9 @@ const AdminUsersPage = () => {
                     <span className="text-xs font-medium">Usuarios</span>
                   </div>
                   <div className="mt-1 text-2xl leading-none font-extrabold tabular-nums">
-                    {isInitialLoading ? (
-                      <div className="h-7 w-8 animate-pulse rounded-control bg-white/30" />
-                    ) : (
-                      <span className="inline-block w-8 text-center">
-                        {userCount}
-                      </span>
-                    )}
+                    <span className="inline-block w-8 text-center">
+                      {isInitialLoading ? "" : userCount}
+                    </span>
                   </div>
                 </div>
                 <div
@@ -477,13 +437,9 @@ const AdminUsersPage = () => {
                     <span className="text-xs font-medium">Verificados</span>
                   </div>
                   <div className="mt-1 text-2xl leading-none font-extrabold tabular-nums">
-                    {isInitialLoading ? (
-                      <div className="h-7 w-8 animate-pulse rounded-control bg-white/30" />
-                    ) : (
-                      <span className="inline-block w-8 text-center">
-                        {verifiedCount}
-                      </span>
-                    )}
+                    <span className="inline-block w-8 text-center">
+                      {isInitialLoading ? "" : verifiedCount}
+                    </span>
                   </div>
                 </div>
               </div>
@@ -523,49 +479,33 @@ const AdminUsersPage = () => {
                 <div className="flex flex-wrap gap-2 lg:gap-3">
                   <div className="flex items-center gap-2 rounded-card bg-destructive-bg px-3 py-2.5 text-xs font-medium text-white lg:px-4 lg:text-sm">
                     <FiShield className="h-3 w-3 lg:h-4 lg:w-4" />
-                    {isInitialLoading ? (
-                      <div className="h-5 w-6 animate-pulse rounded-control bg-white/30" />
-                    ) : (
-                      <span className="inline-block w-6 text-center font-bold tabular-nums">
-                        {adminCount}
-                      </span>
-                    )}
+                    <span className="inline-block w-6 text-center font-bold tabular-nums">
+                      {isInitialLoading ? "" : adminCount}
+                    </span>
                     <span className="hidden sm:inline">administradores</span>
                     <span className="sm:hidden">admin</span>
                   </div>
                   <div className="flex items-center gap-2 rounded-card bg-warning-bg px-3 py-2.5 text-xs font-medium text-warning-fg lg:px-4 lg:text-sm">
                     <div className="h-2 w-2 animate-pulse rounded-full bg-card"></div>
-                    {isInitialLoading ? (
-                      <div className="h-5 w-6 animate-pulse rounded-control bg-white/30" />
-                    ) : (
-                      <span className="inline-block w-6 text-center font-bold tabular-nums">
-                        {preAuthCount}
-                      </span>
-                    )}
+                    <span className="inline-block w-6 text-center font-bold tabular-nums">
+                      {isInitialLoading ? "" : preAuthCount}
+                    </span>
                     <span className="hidden sm:inline">pre-autorizados</span>
                     <span className="sm:hidden">pre-auth</span>
                   </div>
                   <div className="flex items-center gap-2 rounded-card bg-accent-bg px-3 py-2.5 text-xs font-medium text-white lg:px-4 lg:text-sm">
                     <FiCheckCircle className="h-3 w-3 lg:h-4 lg:w-4" />
-                    {isInitialLoading ? (
-                      <div className="h-5 w-6 animate-pulse rounded-control bg-white/30" />
-                    ) : (
-                      <span className="inline-block w-6 text-center font-bold tabular-nums">
-                        {userCount}
-                      </span>
-                    )}
+                    <span className="inline-block w-6 text-center font-bold tabular-nums">
+                      {isInitialLoading ? "" : userCount}
+                    </span>
                     <span className="hidden sm:inline">usuarios</span>
                     <span className="sm:hidden">users</span>
                   </div>
                   <div className="flex items-center gap-2 rounded-card bg-success-bg px-3 py-2.5 text-xs font-medium text-success-fg lg:px-4 lg:text-sm">
                     <FiCheckCircle className="h-3 w-3 lg:h-4 lg:w-4" />
-                    {isInitialLoading ? (
-                      <div className="h-5 w-6 animate-pulse rounded-control bg-white/30" />
-                    ) : (
-                      <span className="inline-block w-6 text-center font-bold tabular-nums">
-                        {verifiedCount}
-                      </span>
-                    )}
+                    <span className="inline-block w-6 text-center font-bold tabular-nums">
+                      {isInitialLoading ? "" : verifiedCount}
+                    </span>
                     <span className="hidden sm:inline">verificados</span>
                     <span className="sm:hidden">verified</span>
                   </div>
@@ -940,12 +880,9 @@ const AdminUsersPage = () => {
 
         {/* Lista de usuarios */}
         <div className="rounded-card sm:rounded-card">
-          {!isInitialized || loading ? (
-            // Mientras no se haya completado la primera carga o haya una petición activa: skeleton
-            renderSkeletonCards(10)
-          ) : filteredUsers.length > 0 ? (
+          {!isInitialized || loading ? null : filteredUsers.length > 0 ? (
             <>
-              <Suspense fallback={renderSkeletonCards(8)}>
+              <Suspense fallback={null}>
                 <div className="grid grid-cols-1 gap-4 [contain-intrinsic-size:600px_900px] [content-visibility:auto] sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-6 xl:grid-cols-4 2xl:grid-cols-5">
                   {filteredUsers.map((user) => (
                     <UserCard

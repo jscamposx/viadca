@@ -71,19 +71,15 @@ const StatCard = ({
   label,
   value,
   accent,
-  refreshing,
   animate = true,
 }: {
   icon: ComponentType<{ className?: string }>;
   label: string;
   value: number;
   accent?: string;
-  refreshing?: boolean;
   animate?: boolean;
 }) => (
-  <div
-    className={`group inner-glow stat-refresh-shimmer relative flex items-center gap-4 rounded-card border border-border-subtle bg-card p-4 transition-all duration-500 hover:-translate-y-0.5 ${refreshing ? "stat-refreshing" : ""}`}
-  >
+  <div className="group inner-glow relative flex items-center gap-4 rounded-card border border-border-subtle bg-card p-4 transition-all duration-500 hover:-translate-y-0.5">
     <div
       className={`rounded-control p-2.5 ${accent || "bg-accent/10 text-accent"} transition-transform duration-300 group-hover:scale-110`}
     >
@@ -162,24 +158,10 @@ const AdminDashboard = () => {
     paquetes,
     mayoristas,
   });
-  const [refreshingVisual, setRefreshingVisual] = useState(false);
 
   const manualRefresh = () => {
-    // fuerza recarga de la página (como antes) pero disparando animación local
-    setRefreshingVisual(true);
     window.location.reload();
   };
-
-  // Skeleton component inline
-  const SkeletonCard = () => (
-    <div className="flex animate-pulse items-center gap-4 rounded-card border border-border-subtle bg-card p-4">
-      <div className="h-10 w-10 rounded-control bg-divider" />
-      <div className="flex-1 space-y-2">
-        <div className="h-2 w-20 rounded-control bg-divider" />
-        <div className="h-4 w-12 rounded-control bg-divider" />
-      </div>
-    </div>
-  );
 
   const cotizacionesSesion = useMemo(() => {
     if (typeof window === "undefined") return 0;
@@ -218,7 +200,9 @@ const AdminDashboard = () => {
                 className="group focus-ring-custom relative flex items-center justify-center gap-2 rounded-card border border-border-subtle bg-card px-5 py-3 text-sm font-semibold whitespace-nowrap text-fg transition-all hover:bg-card hover:shadow disabled:opacity-50 sm:text-base"
               >
                 <FiRefreshCw
-                  className={`h-5 w-5 ${effectiveLoading ? "animate-spin" : "transition-transform duration-700 group-hover:rotate-180"}`}
+                  className={
+                    "h-5 w-5 transition-transform duration-700 group-hover:rotate-180"
+                  }
                 />
                 <span>Actualizar</span>
                 <span className="pointer-events-none absolute inset-0 rounded-card bg-gradient-to-r from-transparent via-white/40 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
@@ -236,52 +220,37 @@ const AdminDashboard = () => {
         </div>
 
         {/* Stat cards */}
-        <div
-          className={`grid grid-cols-2 gap-4 md:grid-cols-5 ${refreshingVisual ? "stat-refreshing" : ""}`}
-        >
-          {!hasFetched ? (
-            <>
-              <SkeletonCard />
-              <SkeletonCard />
-              <SkeletonCard />
-              <SkeletonCard />
-              <SkeletonCard />
-            </>
-          ) : (
+        <div className="grid grid-cols-2 gap-4 md:grid-cols-5">
+          {!hasFetched ? null : (
             <>
               <StatCard
                 icon={FiPackage}
                 label="Paquetes"
                 value={pkgStats.paquetes ?? 0}
-                refreshing={refreshingVisual}
               />
               <StatCard
                 icon={FiDownload}
                 label="Activos"
                 value={pkgStats.activos ?? 0}
                 accent="bg-success/10 text-success"
-                refreshing={refreshingVisual}
               />
               <StatCard
                 icon={FiClipboard}
                 label="Inactivos"
                 value={pkgStats.inactivos ?? 0}
                 accent="bg-destructive/10 text-destructive"
-                refreshing={refreshingVisual}
               />
               <StatCard
                 icon={FiUsers}
                 label="Mayoristas"
                 value={mayStats.mayoristas ?? 0}
                 accent="bg-accent/10 text-accent"
-                refreshing={refreshingVisual}
               />
               <StatCard
                 icon={FiLayers}
                 label="Cotizaciones"
                 value={cotizacionesSesion ?? 0}
                 accent="bg-warning/10 text-warning"
-                refreshing={refreshingVisual}
               />
             </>
           )}

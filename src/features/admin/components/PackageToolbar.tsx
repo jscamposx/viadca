@@ -33,11 +33,9 @@ const TarjetaMovil = ({
       <Icono className="h-4 w-4 opacity-95" />
       <span className="text-xs font-medium">{etiqueta}</span>
     </div>
-    {cargando ? (
-      <div className="mt-1 h-6 w-10 animate-pulse rounded-control bg-white/40" />
-    ) : (
-      <div className="mt-1 text-2xl leading-none font-extrabold">{valor}</div>
-    )}
+    <div className="mt-1 min-h-6 text-2xl leading-none font-extrabold">
+      {cargando ? "" : valor}
+    </div>
   </div>
 );
 

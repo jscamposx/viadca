@@ -14,7 +14,6 @@ import PackageCard from "@/features/admin/components/PackageCard";
 import PackageEmptyState from "@/features/admin/components/PackageEmptyState";
 import PackageExportDialog from "@/features/admin/components/PackageExportDialog";
 import PackageFilterPanel from "@/features/admin/components/PackageFilterPanel";
-import PackageListSkeleton from "@/features/admin/components/PackageListSkeleton";
 import PackageQuickFilters from "@/features/admin/components/PackageQuickFilters";
 import PackageSortMenu from "@/features/admin/components/PackageSortMenu";
 import PackageToolbar from "@/features/admin/components/PackageToolbar";
@@ -93,14 +92,7 @@ const AdminPackagesPage = () => {
                 aria-label="Actualizar lista de paquetes"
                 title="Actualizar"
               >
-                <FiRefreshCw
-                  className={cn(
-                    "h-4 w-4 sm:h-5 sm:w-5",
-                    acciones.refrescando
-                      ? "animate-spin"
-                      : "transition-transform duration-700 group-hover:rotate-180",
-                  )}
-                />
+                <FiRefreshCw className="h-4 w-4 transition-transform duration-700 group-hover:rotate-180 sm:h-5 sm:w-5" />
                 <span>Actualizar</span>
               </button>
               <Link
@@ -177,9 +169,7 @@ const AdminPackagesPage = () => {
           onAbrirPanel={() => setPanelAbierto(true)}
         />
 
-        {loading ? (
-          <PackageListSkeleton cantidad={limit || 9} />
-        ) : filtros.paquetesVisibles.length > 0 ? (
+        {loading ? null : filtros.paquetesVisibles.length > 0 ? (
           <div className="grid grid-cols-1 items-stretch gap-4 [contain-intrinsic-size:600px_900px] [content-visibility:auto] sm:gap-6 lg:grid-cols-2 xl:grid-cols-3">
             {filtros.paquetesVisibles.map((paquete) => (
               <PackageCard

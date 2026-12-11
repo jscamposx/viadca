@@ -12,11 +12,9 @@ import {
 } from "@/features/package/components";
 import { RecommendedPackages } from "@/features/package/components";
 import WeatherForecast from "@/features/package/components/WeatherForecast";
-import PackageSkeleton from "@/features/package/components/PackageSkeleton";
 import type { ConfigSEO } from "@/shared/hooks/useSEO";
 import { useContactActions } from "@/shared/hooks/useContactActions";
 import { useContactInfo } from "@/shared/hooks/useContactInfo";
-import PageTransition from "@/shared/components/ui/PageTransition";
 import LightboxModal from "@/shared/components/ui/LightboxModal";
 import { AnimatedSection } from "@/shared/hooks/useScrollAnimations";
 import Footer from "@/app/layout/Footer";
@@ -419,13 +417,13 @@ function PackageViewPage() {
     void navigate(ROUTES.home);
   };
 
-  if (loading)
-    return (
-      <>
-        <ToastPortal />
-        <PackageSkeleton />
-      </>
-    );
+  /*
+    Sin pantalla de carga: no se pinta nada hasta que el paquete está.
+    La navegación ya espera el chunk antes de cambiar de página, así que lo
+    único que se espera aquí es la petición, y un fantasma de la ficha decía
+    menos de lo que estorbaba.
+  */
+  if (loading) return null;
   if (accessDenied) return <AccessDeniedMessage />;
   if (error) {
     const errorMessage = error || "Ocurrió un error al cargar el paquete.";
@@ -476,7 +474,7 @@ function PackageViewPage() {
 
   return (
     <>
-      <PageTransition className="min-h-screen bg-window">
+      <div className="min-h-screen bg-window">
         {/* Toast global para acciones de contacto */}
         <ToastPortal />
 
@@ -586,7 +584,6 @@ function PackageViewPage() {
                 emptyStateDescription="Las imágenes de este paquete turístico se cargarán próximamente"
                 enableSnap={true}
                 disableMobileSwipe={true}
-                showLoadingOverlay={false}
                 onRequestFullscreen={(urls, index) => {
                   setLightboxIndex(index);
                   setLightboxOpen(true);
@@ -1171,7 +1168,7 @@ function PackageViewPage() {
         <Footer contactInfo={contactInfo} contactLoading={contactLoading} />
 
         {/* CTA pegajosa en móviles eliminada por preferencia de diseño */}
-      </PageTransition>
+      </div>
     </>
   );
 }

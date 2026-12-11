@@ -1,4 +1,3 @@
-import PageTransition from "@/shared/components/ui/PageTransition";
 import UnifiedNav from "@/app/layout/UnifiedNav";
 import Footer from "@/app/layout/Footer";
 import { useContactChannels } from "@/features/contact/hooks/useContactChannels";
@@ -27,31 +26,29 @@ const ContactPage = () => {
   return (
     <>
       <UnifiedNav transparentOnTop={false} hideNavLinks />
-      <PageTransition>
-        <div className="min-h-screen bg-window">
-          <main id="main-content">
-            <ContactHero />
-            <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-              <ContactChannelCards canales={canales} />
-              <div className="grid items-start gap-6 lg:grid-cols-3">
-                <div className="lg:col-span-2">
-                  <ContactMap
-                    direccion={direccion}
-                    mapaUrl={mapaUrl}
-                    googleMapsUrl={googleMapsUrl}
-                  />
-                </div>
-                <div className="space-y-6">
-                  <ContactHours horarios={horarios} />
-                  <ContactSocials contactInfo={contactInfo} />
-                </div>
+      <div className="min-h-screen bg-window">
+        <main id="main-content">
+          <ContactHero />
+          <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+            <ContactChannelCards canales={canales} />
+            <div className="grid items-start gap-6 lg:grid-cols-3">
+              <div className="lg:col-span-2">
+                <ContactMap
+                  direccion={direccion}
+                  mapaUrl={mapaUrl}
+                  googleMapsUrl={googleMapsUrl}
+                />
               </div>
-              <ContactCta canales={canales} />
+              <div className="space-y-6">
+                <ContactHours horarios={horarios} />
+                <ContactSocials contactInfo={contactInfo} />
+              </div>
             </div>
-          </main>
-          <Footer contactInfo={contactInfo} />
-        </div>
-      </PageTransition>
+            <ContactCta canales={canales} />
+          </div>
+        </main>
+        <Footer contactInfo={contactInfo} />
+      </div>
       <ToastPortal />
     </>
   );

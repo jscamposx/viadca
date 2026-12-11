@@ -345,25 +345,27 @@ const OptimizedImage = ({
     );
   };
 
-  // Mostrar placeholder si no está en vista (lazy loading)
+  /*
+    Fuera de vista (carga diferida) el hueco **reserva el sitio y nada más**.
+
+    Antes pintaba un bloque gris con un barrido de brillo, y llevaba
+    `aria-busy`/`aria-live` para anunciarlo. Las tres cosas se han ido juntas,
+    y es importante que sea juntas: un `aria-busy="true"` sobre una caja que
+    ya no enseña nada anuncia una carga que el ojo no ve, que es peor que no
+    anunciarla. Lo único que se queda es el `aspect-ratio`, porque eso no es
+    una señal de carga: es lo que impide que el texto salte cuando la imagen
+    entra.
+  */
   if (lazy && !isInView) {
     return (
       <div
         ref={imgRef}
-        className={cn("skeleton-shimmer rounded-control bg-divider", className)}
+        className={cn("rounded-control", className)}
         style={{
-          // Evitar romper el layout con tamaños fijos; sólo sugerimos aspect-ratio si existe
           aspectRatio: width && height ? `${width}/${height}` : undefined,
         }}
-        aria-busy={placeholder ? "true" : undefined}
-        aria-live="polite"
         {...props}
-      >
-        {/* Skeleton puro, sin texto visible */}
-        {placeholder && (
-          <div className="h-full w-full bg-divider" aria-hidden="true" />
-        )}
-      </div>
+      />
     );
   }
 
@@ -414,11 +416,6 @@ const OptimizedImage = ({
           aspectRatio: width && height ? `${width}/${height}` : undefined,
         }}
       >
-        {/* Capa skeleton con shimmer mientras la imagen carga */}
-        <div
-          className="skeleton-shimmer absolute inset-0 rounded-control bg-divider"
-          aria-hidden="true"
-        />
         <img
           src={processedUrl ?? undefined}
           alt={alt}

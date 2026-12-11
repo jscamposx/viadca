@@ -260,14 +260,7 @@ const UsuariosVisibilidadForm = () => {
             )}
           </div>
 
-          {loading ? (
-            <div className="flex flex-col items-center justify-center rounded-card bg-card py-12">
-              <div className="mb-3 h-10 w-10 animate-spin rounded-full border-b-3 border-accent"></div>
-              <span className="text-sm font-medium text-muted">
-                Cargando usuarios...
-              </span>
-            </div>
-          ) : error ? (
+          {loading ? null : error ? (
             <div className="flex items-center gap-3 rounded-card border border-destructive/25 bg-destructive/10 p-4 text-destructive">
               <FiAlertCircle className="h-5 w-5 flex-shrink-0" />
               <p className="text-sm font-medium">{error}</p>

@@ -101,9 +101,7 @@ const LocationSearch = ({
           </button>
         )}
         {loading && (
-          <div className="absolute top-1/2 right-8 -translate-y-1/2 transform sm:right-10">
-            <div className="h-4 w-4 animate-spin rounded-full border-b-2 border-accent sm:h-5 sm:w-5" />
-          </div>
+          <div className="absolute top-1/2 right-8 -translate-y-1/2 transform sm:right-10"></div>
         )}
       </div>
 

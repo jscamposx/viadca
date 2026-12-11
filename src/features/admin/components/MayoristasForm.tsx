@@ -1,6 +1,6 @@
 import { useId, useState, useEffect } from "react";
 import { useFormContext, useWatch } from "react-hook-form";
-import { FiUsers, FiTag, FiSearch, FiLoader } from "react-icons/fi";
+import { FiUsers, FiTag, FiSearch } from "react-icons/fi";
 import { useMayoristas } from "@/features/admin/hooks/useMayoristas";
 import Pagination from "@/shared/components/ui/Pagination";
 import type { MayoristaDeAdmin } from "@/features/admin/adminTypes";
@@ -98,9 +98,6 @@ const MayoristasForm = () => {
               placeholder="Nombre, clave..."
               className="w-full rounded-control border border-border-subtle py-2 pr-3 pl-9 text-sm focus:border-accent focus:ring-2 focus:ring-accent/30"
             />
-            {loading && (
-              <FiLoader className="absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 animate-spin text-accent" />
-            )}
           </div>
         </div>
 
@@ -124,16 +121,6 @@ const MayoristasForm = () => {
 
       {/* Grid de mayoristas */}
       <div className="grid min-h-[120px] grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-        {loading &&
-          mayoristas.length === 0 &&
-          Array.from({ length: limit }, (_, i) => (
-            <div
-              key={i}
-              className="h-32 animate-pulse rounded-card border-2 border-border-subtle bg-card p-5"
-            >
-              <div className="h-full w-full rounded-control bg-divider" />
-            </div>
-          ))}
         {!loading && mayoristas.length === 0 && !error && (
           <div className="col-span-full py-10 text-center text-muted">
             No se encontraron mayoristas.

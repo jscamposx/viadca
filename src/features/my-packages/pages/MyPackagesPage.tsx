@@ -3,7 +3,6 @@ import { useAuth } from "@/app/AuthContext";
 import { useMisPaquetes } from "@/features/package";
 import UnifiedNav from "@/app/layout/UnifiedNav";
 import Footer from "@/app/layout/Footer";
-import PageTransition from "@/shared/components/ui/PageTransition";
 import { useContactInfo } from "@/shared/hooks/useContactInfo";
 import OptimizedImage from "@/shared/components/ui/OptimizedImage";
 import { formatPrecio, sanitizeMoneda } from "@/shared/utils/priceUtils";
@@ -40,385 +39,380 @@ const MyPackagesPage = () => {
   // Si no está autenticado
   if (!autenticado) {
     return (
-      <PageTransition>
-        <div className="flex min-h-screen flex-col bg-window">
-          <UnifiedNav />
-          <main className="flex flex-grow items-center justify-center px-4 pt-24 pb-12 md:pt-28">
-            <div className="w-full max-w-lg">
-              {/* Card principal */}
-              <div className="relative overflow-hidden rounded-card border border-accent/25 bg-card p-8 md:p-10">
-                {/* Decoración de fondo */}
-                <div className="absolute top-0 right-0 -mt-20 -mr-20 h-40 w-40 rounded-full bg-accent/10 opacity-50 blur-3xl"></div>
-                <div className="absolute bottom-0 left-0 -mb-16 -ml-16 h-32 w-32 rounded-full bg-accent/10 opacity-50 blur-3xl"></div>
+      <div className="flex min-h-screen flex-col bg-window">
+        <UnifiedNav />
+        <main className="flex flex-grow items-center justify-center px-4 pt-24 pb-12 md:pt-28">
+          <div className="w-full max-w-lg">
+            {/* Card principal */}
+            <div className="relative overflow-hidden rounded-card border border-accent/25 bg-card p-8 md:p-10">
+              {/* Decoración de fondo */}
+              <div className="absolute top-0 right-0 -mt-20 -mr-20 h-40 w-40 rounded-full bg-accent/10 opacity-50 blur-3xl"></div>
+              <div className="absolute bottom-0 left-0 -mb-16 -ml-16 h-32 w-32 rounded-full bg-accent/10 opacity-50 blur-3xl"></div>
 
-                {/* Contenido */}
-                <div className="relative z-10">
-                  {/* Icono animado */}
-                  <div className="relative mx-auto mb-6 h-24 w-24">
-                    <div className="absolute inset-0 animate-pulse rounded-card bg-accent-bg"></div>
-                    <div className="absolute inset-0 flex items-center justify-center rounded-card bg-accent-bg">
-                      <FiLock className="h-12 w-12 text-white" />
-                    </div>
+              {/* Contenido */}
+              <div className="relative z-10">
+                {/* Icono animado */}
+                <div className="relative mx-auto mb-6 h-24 w-24">
+                  <div className="absolute inset-0 animate-pulse rounded-card bg-accent-bg"></div>
+                  <div className="absolute inset-0 flex items-center justify-center rounded-card bg-accent-bg">
+                    <FiLock className="h-12 w-12 text-white" />
                   </div>
+                </div>
 
-                  {/* Título y descripción */}
-                  <h1 className="mb-3 text-center text-3xl font-bold text-fg md:text-4xl">
-                    🔐 Inicia Sesión
-                  </h1>
-                  <p className="mb-2 text-center text-base text-muted md:text-lg">
-                    Para acceder a tus paquetes exclusivos
+                {/* Título y descripción */}
+                <h1 className="mb-3 text-center text-3xl font-bold text-fg md:text-4xl">
+                  🔐 Inicia Sesión
+                </h1>
+                <p className="mb-2 text-center text-base text-muted md:text-lg">
+                  Para acceder a tus paquetes exclusivos
+                </p>
+                <p className="mb-8 text-center text-sm text-muted">
+                  Inicia sesión para ver los paquetes personalizados y
+                  exclusivos asignados especialmente para ti.
+                </p>
+
+                {/* Características */}
+                <div className="mb-8 rounded-card border border-accent/25 bg-accent/10 p-6">
+                  <h3 className="mb-4 flex items-center gap-2 font-semibold text-fg">
+                    <span className="text-accent">✨</span>
+                    Con tu cuenta podrás:
+                  </h3>
+                  <ul className="space-y-3">
+                    <li className="flex items-start gap-3 text-sm text-fg">
+                      <div className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-accent-bg">
+                        <svg
+                          className="h-3 w-3 text-white"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={3}
+                            d="M5 13l4 4L19 7"
+                          />
+                        </svg>
+                      </div>
+                      <span>
+                        <strong>Ver paquetes exclusivos</strong> diseñados
+                        especialmente para ti
+                      </span>
+                    </li>
+                    <li className="flex items-start gap-3 text-sm text-fg">
+                      <div className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-accent-bg">
+                        <svg
+                          className="h-3 w-3 text-white"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={3}
+                            d="M5 13l4 4L19 7"
+                          />
+                        </svg>
+                      </div>
+                      <span>
+                        <strong>Acceder a ofertas privadas</strong> no
+                        disponibles públicamente
+                      </span>
+                    </li>
+                    <li className="flex items-start gap-3 text-sm text-fg">
+                      <div className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-accent-bg">
+                        <svg
+                          className="h-3 w-3 text-white"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={3}
+                            d="M5 13l4 4L19 7"
+                          />
+                        </svg>
+                      </div>
+                      <span>
+                        <strong>Gestionar tus reservas</strong> desde un solo
+                        lugar
+                      </span>
+                    </li>
+                  </ul>
+                </div>
+
+                {/* Botones de acción */}
+                <div className="space-y-3">
+                  <Link
+                    to={ROUTES.login}
+                    className="flex w-full transform items-center justify-center gap-2 rounded-card bg-accent-bg px-6 py-4 font-bold text-white transition-all duration-300 hover:scale-[1.02]"
+                  >
+                    <FiLock className="h-5 w-5" />
+                    Iniciar Sesión Ahora
+                  </Link>
+
+                  <Link
+                    to={ROUTES.packages}
+                    className="flex w-full items-center justify-center gap-2 rounded-card bg-divider px-6 py-3 font-semibold text-fg transition-all duration-300 hover:bg-divider"
+                  >
+                    <FiGlobe className="h-5 w-5" />
+                    Ver Paquetes Públicos
+                  </Link>
+
+                  <Link
+                    to={ROUTES.home}
+                    className="mt-4 block text-center text-sm font-medium text-muted transition-colors hover:text-fg"
+                  >
+                    ← Volver al Inicio
+                  </Link>
+                </div>
+
+                {/* Nota para nuevos usuarios */}
+                <div className="mt-8 border-t border-border-subtle pt-6 text-center">
+                  <p className="text-sm text-muted">
+                    ¿No tienes una cuenta?{" "}
+                    <Link
+                      to={ROUTES.register}
+                      className="font-semibold text-accent underline hover:text-accent"
+                    >
+                      Regístrate aquí
+                    </Link>
                   </p>
-                  <p className="mb-8 text-center text-sm text-muted">
-                    Inicia sesión para ver los paquetes personalizados y
-                    exclusivos asignados especialmente para ti.
-                  </p>
-
-                  {/* Características */}
-                  <div className="mb-8 rounded-card border border-accent/25 bg-accent/10 p-6">
-                    <h3 className="mb-4 flex items-center gap-2 font-semibold text-fg">
-                      <span className="text-accent">✨</span>
-                      Con tu cuenta podrás:
-                    </h3>
-                    <ul className="space-y-3">
-                      <li className="flex items-start gap-3 text-sm text-fg">
-                        <div className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-accent-bg">
-                          <svg
-                            className="h-3 w-3 text-white"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={3}
-                              d="M5 13l4 4L19 7"
-                            />
-                          </svg>
-                        </div>
-                        <span>
-                          <strong>Ver paquetes exclusivos</strong> diseñados
-                          especialmente para ti
-                        </span>
-                      </li>
-                      <li className="flex items-start gap-3 text-sm text-fg">
-                        <div className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-accent-bg">
-                          <svg
-                            className="h-3 w-3 text-white"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={3}
-                              d="M5 13l4 4L19 7"
-                            />
-                          </svg>
-                        </div>
-                        <span>
-                          <strong>Acceder a ofertas privadas</strong> no
-                          disponibles públicamente
-                        </span>
-                      </li>
-                      <li className="flex items-start gap-3 text-sm text-fg">
-                        <div className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-accent-bg">
-                          <svg
-                            className="h-3 w-3 text-white"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={3}
-                              d="M5 13l4 4L19 7"
-                            />
-                          </svg>
-                        </div>
-                        <span>
-                          <strong>Gestionar tus reservas</strong> desde un solo
-                          lugar
-                        </span>
-                      </li>
-                    </ul>
-                  </div>
-
-                  {/* Botones de acción */}
-                  <div className="space-y-3">
-                    <Link
-                      to={ROUTES.login}
-                      className="flex w-full transform items-center justify-center gap-2 rounded-card bg-accent-bg px-6 py-4 font-bold text-white transition-all duration-300 hover:scale-[1.02]"
-                    >
-                      <FiLock className="h-5 w-5" />
-                      Iniciar Sesión Ahora
-                    </Link>
-
-                    <Link
-                      to={ROUTES.packages}
-                      className="flex w-full items-center justify-center gap-2 rounded-card bg-divider px-6 py-3 font-semibold text-fg transition-all duration-300 hover:bg-divider"
-                    >
-                      <FiGlobe className="h-5 w-5" />
-                      Ver Paquetes Públicos
-                    </Link>
-
-                    <Link
-                      to={ROUTES.home}
-                      className="mt-4 block text-center text-sm font-medium text-muted transition-colors hover:text-fg"
-                    >
-                      ← Volver al Inicio
-                    </Link>
-                  </div>
-
-                  {/* Nota para nuevos usuarios */}
-                  <div className="mt-8 border-t border-border-subtle pt-6 text-center">
-                    <p className="text-sm text-muted">
-                      ¿No tienes una cuenta?{" "}
-                      <Link
-                        to={ROUTES.register}
-                        className="font-semibold text-accent underline hover:text-accent"
-                      >
-                        Regístrate aquí
-                      </Link>
-                    </p>
-                  </div>
                 </div>
               </div>
             </div>
-          </main>
-          <Footer contactInfo={contactInfo} />
-        </div>
-      </PageTransition>
+          </div>
+        </main>
+        <Footer contactInfo={contactInfo} />
+      </div>
     );
   }
 
   return (
-    <PageTransition>
-      <div className="flex min-h-screen flex-col bg-window">
-        <UnifiedNav />
+    <div className="flex min-h-screen flex-col bg-window">
+      <UnifiedNav />
 
-        <main className="container mx-auto max-w-7xl flex-grow px-4 pt-24 pb-12 sm:px-6 md:pt-28 md:pb-16 lg:px-8">
-          {/* Header Mejorado */}
-          <div className="mb-10 md:mb-12">
-            <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex items-center gap-4">
-                <div className="relative">
-                  <div className="absolute inset-0 rounded-card bg-accent-bg opacity-30 blur-lg"></div>
-                  <div className="relative flex h-14 w-14 items-center justify-center rounded-card bg-accent-bg md:h-16 md:w-16">
-                    <FiPackage className="h-7 w-7 text-white md:h-8 md:w-8" />
-                  </div>
+      <main className="container mx-auto max-w-7xl flex-grow px-4 pt-24 pb-12 sm:px-6 md:pt-28 md:pb-16 lg:px-8">
+        {/* Header Mejorado */}
+        <div className="mb-10 md:mb-12">
+          <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex items-center gap-4">
+              <div className="relative">
+                <div className="absolute inset-0 rounded-card bg-accent-bg opacity-30 blur-lg"></div>
+                <div className="relative flex h-14 w-14 items-center justify-center rounded-card bg-accent-bg md:h-16 md:w-16">
+                  <FiPackage className="h-7 w-7 text-white md:h-8 md:w-8" />
+                </div>
+              </div>
+              <div>
+                <h1 className="text-3xl font-bold text-fg md:text-4xl lg:text-5xl">
+                  Mis Paquetes
+                </h1>
+                <p className="mt-1 text-sm text-muted md:text-base">
+                  Tus ofertas exclusivas
+                </p>
+              </div>
+            </div>
+
+            {!loading && !error && paquetes.length > 0 && (
+              <div className="flex items-center gap-3 rounded-card border border-border-subtle bg-card px-4 py-2">
+                <div className="flex h-10 w-10 items-center justify-center rounded-control bg-accent/10">
+                  <span className="text-xl font-bold text-accent">
+                    {paquetes.length}
+                  </span>
                 </div>
                 <div>
-                  <h1 className="text-3xl font-bold text-fg md:text-4xl lg:text-5xl">
-                    Mis Paquetes
-                  </h1>
-                  <p className="mt-1 text-sm text-muted md:text-base">
-                    Tus ofertas exclusivas
+                  <p className="text-xs font-medium text-muted">Total</p>
+                  <p className="text-sm font-bold text-fg">
+                    {paquetes.length === 1 ? "Paquete" : "Paquetes"}
                   </p>
                 </div>
               </div>
+            )}
+          </div>
+        </div>
 
-              {!loading && !error && paquetes.length > 0 && (
-                <div className="flex items-center gap-3 rounded-card border border-border-subtle bg-card px-4 py-2">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-control bg-accent/10">
-                    <span className="text-xl font-bold text-accent">
-                      {paquetes.length}
-                    </span>
-                  </div>
-                  <div>
-                    <p className="text-xs font-medium text-muted">Total</p>
-                    <p className="text-sm font-bold text-fg">
-                      {paquetes.length === 1 ? "Paquete" : "Paquetes"}
-                    </p>
-                  </div>
-                </div>
-              )}
+        {/* Loading */}
+        {loading && (
+          <div className="flex flex-col items-center justify-center py-20 md:py-32">
+            <div className="relative">
+              <div className="h-20 w-20 rounded-full border-4 border-accent/25"></div>
+            </div>
+            <p className="mt-6 text-lg font-medium text-muted">
+              Cargando tus paquetes...
+            </p>
+            <p className="mt-2 text-sm text-muted">
+              Esto solo tomará un momento
+            </p>
+          </div>
+        )}
+
+        {/* Error */}
+        {error && !loading && (
+          <div className="mx-auto max-w-2xl">
+            <div className="rounded-card border border-destructive/25 bg-card p-8 text-center md:p-10">
+              <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-destructive/10">
+                <FiAlertCircle className="h-8 w-8 text-destructive" />
+              </div>
+              <h3 className="mb-2 text-2xl font-bold text-fg">
+                Error al cargar
+              </h3>
+              <p className="mx-auto mb-6 max-w-md text-muted">{error}</p>
+              <button
+                onClick={fetchMisPaquetes}
+                className="inline-flex transform items-center gap-2 rounded-card bg-accent-bg px-8 py-4 font-bold text-white transition-all hover:scale-[1.02]"
+              >
+                <FiRefreshCw className="h-5 w-5" />
+                Reintentar
+              </button>
             </div>
           </div>
+        )}
 
-          {/* Loading */}
-          {loading && (
-            <div className="flex flex-col items-center justify-center py-20 md:py-32">
-              <div className="relative">
-                <div className="h-20 w-20 rounded-full border-4 border-accent/25"></div>
-                <div className="absolute top-0 left-0 h-20 w-20 animate-spin rounded-full border-4 border-t-blue-600 border-r-blue-600"></div>
-              </div>
-              <p className="mt-6 text-lg font-medium text-muted">
-                Cargando tus paquetes...
-              </p>
-              <p className="mt-2 text-sm text-muted">
-                Esto solo tomará un momento
-              </p>
-            </div>
-          )}
+        {/* Empty State */}
+        {!loading && !error && paquetes.length === 0 && (
+          <div className="mx-auto max-w-3xl">
+            <div className="relative overflow-hidden rounded-card border border-border-subtle/50 bg-card p-8 md:p-12">
+              {/* Decoración de fondo */}
+              <div className="absolute top-0 right-0 -mt-32 -mr-32 h-64 w-64 rounded-full bg-accent/10 opacity-40 blur-3xl"></div>
+              <div className="absolute bottom-0 left-0 -mb-32 -ml-32 h-64 w-64 rounded-full bg-accent/10 opacity-40 blur-3xl"></div>
 
-          {/* Error */}
-          {error && !loading && (
-            <div className="mx-auto max-w-2xl">
-              <div className="rounded-card border border-destructive/25 bg-card p-8 text-center md:p-10">
-                <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-destructive/10">
-                  <FiAlertCircle className="h-8 w-8 text-destructive" />
+              <div className="relative text-center">
+                {/* Icono */}
+                <div className="relative mb-6 inline-block">
+                  <div className="absolute inset-0 rounded-card bg-accent-bg opacity-30 blur-2xl"></div>
+                  <div className="relative flex h-24 w-24 items-center justify-center rounded-card bg-accent-bg">
+                    <FiPackage className="h-12 w-12 text-white" />
+                  </div>
                 </div>
-                <h3 className="mb-2 text-2xl font-bold text-fg">
-                  Error al cargar
+
+                <h3 className="mb-4 text-3xl font-bold text-fg md:text-4xl">
+                  No hay paquetes aún
                 </h3>
-                <p className="mx-auto mb-6 max-w-md text-muted">{error}</p>
-                <button
-                  onClick={fetchMisPaquetes}
-                  className="inline-flex transform items-center gap-2 rounded-card bg-accent-bg px-8 py-4 font-bold text-white transition-all hover:scale-[1.02]"
-                >
-                  <FiRefreshCw className="h-5 w-5" />
-                  Reintentar
-                </button>
-              </div>
-            </div>
-          )}
 
-          {/* Empty State */}
-          {!loading && !error && paquetes.length === 0 && (
-            <div className="mx-auto max-w-3xl">
-              <div className="relative overflow-hidden rounded-card border border-border-subtle/50 bg-card p-8 md:p-12">
-                {/* Decoración de fondo */}
-                <div className="absolute top-0 right-0 -mt-32 -mr-32 h-64 w-64 rounded-full bg-accent/10 opacity-40 blur-3xl"></div>
-                <div className="absolute bottom-0 left-0 -mb-32 -ml-32 h-64 w-64 rounded-full bg-accent/10 opacity-40 blur-3xl"></div>
+                <p className="mx-auto mb-8 max-w-lg text-lg leading-relaxed text-muted">
+                  Aún no tienes acceso a paquetes exclusivos. Contáctanos para
+                  obtener ofertas personalizadas diseñadas especialmente para
+                  ti.
+                </p>
 
-                <div className="relative text-center">
-                  {/* Icono */}
-                  <div className="relative mb-6 inline-block">
-                    <div className="absolute inset-0 rounded-card bg-accent-bg opacity-30 blur-2xl"></div>
-                    <div className="relative flex h-24 w-24 items-center justify-center rounded-card bg-accent-bg">
-                      <FiPackage className="h-12 w-12 text-white" />
-                    </div>
-                  </div>
-
-                  <h3 className="mb-4 text-3xl font-bold text-fg md:text-4xl">
-                    No hay paquetes aún
-                  </h3>
-
-                  <p className="mx-auto mb-8 max-w-lg text-lg leading-relaxed text-muted">
-                    Aún no tienes acceso a paquetes exclusivos. Contáctanos para
-                    obtener ofertas personalizadas diseñadas especialmente para
-                    ti.
-                  </p>
-
-                  {/* Features */}
-                  <div className="mx-auto mb-8 max-w-xl rounded-card bg-window p-6 text-left md:p-8">
-                    <h4 className="mb-5 flex items-center gap-2 text-lg font-bold text-fg">
-                      <span className="text-2xl">✨</span>
-                      ¿Qué son los paquetes exclusivos?
-                    </h4>
-                    <ul className="space-y-4">
-                      <li className="flex items-start gap-3 text-fg">
-                        <div className="mt-0.5 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-accent-bg">
-                          <svg
-                            className="h-3.5 w-3.5 text-white"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={3}
-                              d="M5 13l4 4L19 7"
-                            />
-                          </svg>
-                        </div>
-                        <div>
-                          <p className="font-semibold text-fg">
-                            Ofertas personalizadas
-                          </p>
-                          <p className="mt-0.5 text-sm text-muted">
-                            Paquetes diseñados según tus preferencias y
-                            necesidades
-                          </p>
-                        </div>
-                      </li>
-                      <li className="flex items-start gap-3 text-fg">
-                        <div className="mt-0.5 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-accent-bg">
-                          <svg
-                            className="h-3.5 w-3.5 text-white"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={3}
-                              d="M5 13l4 4L19 7"
-                            />
-                          </svg>
-                        </div>
-                        <div>
-                          <p className="font-semibold text-fg">
-                            Precios especiales
-                          </p>
-                          <p className="mt-0.5 text-sm text-muted">
-                            Tarifas exclusivas no disponibles al público general
-                          </p>
-                        </div>
-                      </li>
-                      <li className="flex items-start gap-3 text-fg">
-                        <div className="mt-0.5 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-accent-bg">
-                          <svg
-                            className="h-3.5 w-3.5 text-white"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={3}
-                              d="M5 13l4 4L19 7"
-                            />
-                          </svg>
-                        </div>
-                        <div>
-                          <p className="font-semibold text-fg">
-                            Atención prioritaria
-                          </p>
-                          <p className="mt-0.5 text-sm text-muted">
-                            Asesoría personalizada y soporte dedicado
-                          </p>
-                        </div>
-                      </li>
-                    </ul>
-                  </div>
-
-                  {/* Action Button */}
-                  <Link
-                    to={ROUTES.packages}
-                    className="inline-flex transform items-center justify-center gap-3 rounded-card bg-accent-bg px-8 py-4 font-bold text-white transition-all hover:scale-[1.02]"
-                  >
-                    <FiGlobe className="h-5 w-5" />
-                    Explorar Paquetes Públicos
-                  </Link>
+                {/* Features */}
+                <div className="mx-auto mb-8 max-w-xl rounded-card bg-window p-6 text-left md:p-8">
+                  <h4 className="mb-5 flex items-center gap-2 text-lg font-bold text-fg">
+                    <span className="text-2xl">✨</span>
+                    ¿Qué son los paquetes exclusivos?
+                  </h4>
+                  <ul className="space-y-4">
+                    <li className="flex items-start gap-3 text-fg">
+                      <div className="mt-0.5 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-accent-bg">
+                        <svg
+                          className="h-3.5 w-3.5 text-white"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={3}
+                            d="M5 13l4 4L19 7"
+                          />
+                        </svg>
+                      </div>
+                      <div>
+                        <p className="font-semibold text-fg">
+                          Ofertas personalizadas
+                        </p>
+                        <p className="mt-0.5 text-sm text-muted">
+                          Paquetes diseñados según tus preferencias y
+                          necesidades
+                        </p>
+                      </div>
+                    </li>
+                    <li className="flex items-start gap-3 text-fg">
+                      <div className="mt-0.5 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-accent-bg">
+                        <svg
+                          className="h-3.5 w-3.5 text-white"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={3}
+                            d="M5 13l4 4L19 7"
+                          />
+                        </svg>
+                      </div>
+                      <div>
+                        <p className="font-semibold text-fg">
+                          Precios especiales
+                        </p>
+                        <p className="mt-0.5 text-sm text-muted">
+                          Tarifas exclusivas no disponibles al público general
+                        </p>
+                      </div>
+                    </li>
+                    <li className="flex items-start gap-3 text-fg">
+                      <div className="mt-0.5 flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-accent-bg">
+                        <svg
+                          className="h-3.5 w-3.5 text-white"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={3}
+                            d="M5 13l4 4L19 7"
+                          />
+                        </svg>
+                      </div>
+                      <div>
+                        <p className="font-semibold text-fg">
+                          Atención prioritaria
+                        </p>
+                        <p className="mt-0.5 text-sm text-muted">
+                          Asesoría personalizada y soporte dedicado
+                        </p>
+                      </div>
+                    </li>
+                  </ul>
                 </div>
+
+                {/* Action Button */}
+                <Link
+                  to={ROUTES.packages}
+                  className="inline-flex transform items-center justify-center gap-3 rounded-card bg-accent-bg px-8 py-4 font-bold text-white transition-all hover:scale-[1.02]"
+                >
+                  <FiGlobe className="h-5 w-5" />
+                  Explorar Paquetes Públicos
+                </Link>
               </div>
             </div>
-          )}
+          </div>
+        )}
 
-          {/* Packages Grid */}
-          {!loading && !error && paquetes.length > 0 && (
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:gap-8 lg:grid-cols-3">
-              {paquetes.map((paquete) => (
-                <PackageCard
-                  key={paquete.id || paquete.codigoUrl}
-                  paquete={paquete}
-                  isAdmin={isAdmin}
-                />
-              ))}
-            </div>
-          )}
-        </main>
+        {/* Packages Grid */}
+        {!loading && !error && paquetes.length > 0 && (
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:gap-8 lg:grid-cols-3">
+            {paquetes.map((paquete) => (
+              <PackageCard
+                key={paquete.id || paquete.codigoUrl}
+                paquete={paquete}
+                isAdmin={isAdmin}
+              />
+            ))}
+          </div>
+        )}
+      </main>
 
-        <Footer contactInfo={contactInfo} />
-      </div>
-    </PageTransition>
+      <Footer contactInfo={contactInfo} />
+    </div>
   );
 };
 

@@ -449,10 +449,7 @@ const AdminProfilePage = () => {
                       className="flex items-center gap-2 rounded-card bg-accent-bg px-8 py-2.5 text-sm font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-accent-bg disabled:transform-none disabled:opacity-70"
                     >
                       {isSubmitting ? (
-                        <>
-                          <div className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
-                          Guardando...
-                        </>
+                        <>Guardando...</>
                       ) : (
                         <>
                           <FiSave size={18} /> Guardar Cambios
@@ -502,10 +499,7 @@ const AdminProfilePage = () => {
                         className="inline-flex items-center gap-2 rounded-card bg-accent-bg px-5 py-2.5 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 disabled:transform-none disabled:cursor-not-allowed disabled:opacity-50"
                       >
                         {pwdLoading ? (
-                          <>
-                            <div className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
-                            Enviando...
-                          </>
+                          <>Enviando...</>
                         ) : (
                           <>
                             <FiLock size={16} />

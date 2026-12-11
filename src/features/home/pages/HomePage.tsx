@@ -1,6 +1,5 @@
 import { useLocation } from "react-router-dom";
 import UnifiedNav from "@/app/layout/UnifiedNav";
-import PageTransition from "@/shared/components/ui/PageTransition";
 import { useContactInfo } from "@/shared/hooks/useContactInfo";
 import { useSEO } from "@/shared/hooks/useSEO";
 import Hero from "@/features/home/components/Hero";
@@ -105,25 +104,23 @@ const Home = () => {
   return (
     <>
       <UnifiedNav transparentOnTop={false} hideNavLinks />
-      <PageTransition disableAnimations>
-        <main
-          id="main-content"
-          role="main"
-          aria-label="Contenido principal"
-          className="min-h-screen overflow-x-hidden bg-card"
-        >
-          <Hero />
-          <Carousel />
-          <Features />
+      <main
+        id="main-content"
+        role="main"
+        aria-label="Contenido principal"
+        className="min-h-screen overflow-x-hidden bg-card"
+      >
+        <Hero />
+        <Carousel />
+        <Features />
 
-          <GrowthSection />
-          <Reviews />
-          <GetStartedSection />
-          <LegalFoot />
-          <Logos />
-          <Footer contactInfo={contactInfo} contactLoading={contactLoading} />
-        </main>
-      </PageTransition>
+        <GrowthSection />
+        <Reviews />
+        <GetStartedSection />
+        <LegalFoot />
+        <Logos />
+        <Footer contactInfo={contactInfo} contactLoading={contactLoading} />
+      </main>
     </>
   );
 };

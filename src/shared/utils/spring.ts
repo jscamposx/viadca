@@ -47,6 +47,16 @@ export type Muelle = {
   duracion: number;
   /** La curva, lista para `animation-timing-function`. */
   easing: string;
+  /**
+   * En qué fracción del tiempo el muelle alcanza `progreso` por primera vez.
+   *
+   * Sirve para encadenar otra animación **al movimiento**, no al reloj. El
+   * caso real es el fundido de la página que se va al navegar: empieza cuando
+   * el muelle lleva un 70% del recorrido, no a los X milisegundos. Con un
+   * muelle con rebote esas dos cosas no coinciden, y encadenar por reloj hace
+   * que el fundido se adelante o se retrase según el rebote.
+   */
+  alcanza: (progreso: number) => number;
 };
 
 export const muelle = ({
@@ -83,11 +93,16 @@ export const muelle = ({
   // elemento se quedaría a un pelo de su tamaño final, y eso se ve.
   muestras[muestras.length - 1] = 1;
 
+  const alcanzadoEn = (progreso: number) =>
+    muestras.findIndex((muestra) => muestra >= progreso) /
+    (muestras.length - 1);
+
   return {
     duracion: Math.round(
       (muestras.length - 1) * SEGUNDOS_POR_FRAME * MS_POR_SEGUNDO,
     ),
     easing: `linear(${muestras.join(", ")})`,
+    alcanza: (progreso: number) => redondear(alcanzadoEn(progreso)),
   };
 };
 
@@ -113,3 +128,9 @@ export const MUELLES = {
   abrir: { duracionVisual: 0.26, rebote: 0.12, reposo: ASENTADO },
   cerrar: { duracionVisual: 0.1, rebote: 0.1, reposo: ASENTADO },
 } as const;
+
+/** Los dos muelles ya calculados, que es como los usa la navegación. */
+export const MOVIMIENTO = {
+  abrir: muelle(MUELLES.abrir),
+  cerrar: muelle(MUELLES.cerrar),
+};

@@ -14,6 +14,19 @@ import { muelle, MUELLES } from "./spring";
  * `linear()`. Una curva mal formada no revienta: el navegador **descarta la
  * declaración** y la animación sale lineal, que es un fallo que no se ve.
  */
+/**
+ * Lo que de verdad se pega en el `:root` de `theme.css`.
+ *
+ * El muelle devuelve tambien `alcanza`, que es una funcion y sirve para
+ * encadenar movimiento; al CSS solo van estos dos. Si el snapshot llevara el
+ * objeto entero, un `[Function]` en medio de los valores que hay que copiar
+ * convertiria la fuente de verdad en algo que hay que leer con cuidado.
+ */
+const tokensDe = (parametros: Parameters<typeof muelle>[0]) => {
+  const { duracion, easing } = muelle(parametros);
+  return { duracion, easing };
+};
+
 describe("muelle", () => {
   it("emite una curva `linear()` que empieza en 0 y acaba exactamente en 1", () => {
     const { easing } = muelle({ duracionVisual: 0.3, rebote: 0.2 });
@@ -54,7 +67,7 @@ describe("muelle", () => {
   });
 
   it("abrir: el valor exacto que está en el @theme", () => {
-    expect(muelle(MUELLES.abrir)).toMatchInlineSnapshot(`
+    expect(tokensDe(MUELLES.abrir)).toMatchInlineSnapshot(`
       {
         "duracion": 317,
         "easing": "linear(0, 0.06, 0.176, 0.31, 0.443, 0.562, 0.665, 0.748, 0.815, 0.867, 0.906, 0.935, 0.956, 0.971, 0.982, 0.989, 0.994, 0.997, 0.999, 1)",
@@ -63,7 +76,7 @@ describe("muelle", () => {
   });
 
   it("cerrar: el valor exacto que está en el @theme", () => {
-    expect(muelle(MUELLES.cerrar)).toMatchInlineSnapshot(`
+    expect(tokensDe(MUELLES.cerrar)).toMatchInlineSnapshot(`
       {
         "duracion": 167,
         "easing": "linear(0, 0.299, 0.613, 0.807, 0.908, 0.958, 0.981, 0.992, 0.996, 0.998, 1)",

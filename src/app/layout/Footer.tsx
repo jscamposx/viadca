@@ -236,14 +236,7 @@ const Footer = ({ contactInfo, contactLoading }: FooterProps) => {
                 Contacto
               </h3>
 
-              {contactLoading ? (
-                <div className="animate-pulse space-y-4" aria-busy="true">
-                  <div className="h-4 w-3/4 rounded-control bg-divider"></div>
-                  <div className="h-4 w-1/2 rounded-control bg-divider"></div>
-                  <div className="h-4 w-2/3 rounded-control bg-divider"></div>
-                  <div className="h-4 w-1/2 rounded-control bg-divider"></div>
-                </div>
-              ) : (
+              {contactLoading ? null : (
                 <div className="space-y-4">
                   {contactInfo.direccion && (
                     <div className="group flex items-start gap-4 rounded-control p-3 transition-all duration-300 hover:bg-card">

@@ -81,23 +81,7 @@ const ProtectedRoute = ({
     // pantalla completa es peor que una que no pinta nada.
     if (!esperaLarga) return null;
 
-    return (
-      <div
-        role="status"
-        aria-live="polite"
-        className="flex min-h-screen items-center justify-center bg-window"
-      >
-        <div className="text-center">
-          <div
-            aria-hidden="true"
-            className="mx-auto mb-4 h-16 w-16 animate-spin rounded-full border-4 border-accent border-t-transparent"
-          />
-          <p className="text-lg font-medium text-muted">
-            Verificando acceso...
-          </p>
-        </div>
-      </div>
-    );
+    return null;
   }
 
   if (!isAuthenticated()) {

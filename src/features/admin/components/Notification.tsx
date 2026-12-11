@@ -63,7 +63,6 @@ const Notification = ({
     loading: (
       <div className="flex h-10 w-10 items-center justify-center rounded-full bg-accent/10 ring-2 ring-accent/30">
         <div className="relative">
-          <div className="h-5 w-5 animate-spin rounded-full border-2 border-accent/25 border-t-accent"></div>
           <div className="absolute inset-0 h-5 w-5 animate-pulse rounded-full border border-accent/25"></div>
         </div>
       </div>
