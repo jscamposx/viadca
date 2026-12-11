@@ -134,9 +134,33 @@ por `data-state`, el atributo que Radix pone en `Content` y `Overlay`, y
 antes de desmontar. Por eso el cierre se ve. Es justo la parte que el
 proyecto original resuelve a mano, porque ahí el `<dialog>` nativo se cierra
 de golpe y su `useAnimatedDialog` tiene que esperar a `getAnimations()` con
-un `flushSync` y un plazo de respaldo. **`LightboxModal` sigue sin
-animación**: es un portal propio con `if (!isOpen) return null`, así que
-animar su salida pide portar esa espera.
+un `flushSync` y un plazo de respaldo. **`LightboxModal` sí necesitó
+portar la espera entera**, y por eso es el caso interesante: es un portal
+propio con `if (!isOpen) return null`, así que en cuanto el padre voltea la
+bandera el nodo desaparece y no hay salida que ver — el mismo problema que
+el `<dialog>` nativo por otra vía. Sus tres vías de cierre pasan por un
+`cerrar` que se pone la clase de salida, espera a `getAnimations()` y
+entonces avisa al padre. Ahí el **fundido** va al contenedor (que pinta el
+fondo negro; escalarlo encogería el rectángulo) y la **escala** al
+envoltorio de la imagen, que no tiene transform propio porque el zoom se
+aplica al `<img>` de dentro.
+
+Tres cosas de esa espera que conviene no re-descubrir:
+
+- **El `flushSync` no es optativo.** Leyendo `getAnimations()` sin haber
+  aplicado la clase de salida, lo que devuelve la lista es la animación de
+  **entrada** —sigue ahí porque va con `both`— y su `.finished` resuelve en
+  **0 ms**, porque ya acabó: la promesa cumpliría de inmediato y la salida
+  no se vería nunca. **En jsdom esto no se puede probar**, porque sin Web
+  Animations API el lector sale por su primer guard y las pruebas pasan con
+  `flushSync` y sin él. Se midió en el navegador.
+- **El plazo de 400 ms no es hipotético.** Medido por accidente: con el
+  panel oculto la animación se estrangula y los 167 ms declarados tardaron
+  **1.195 ms**; visible dan 182. Una pestaña en segundo plano es el caso.
+- **Se espera solo al contenedor, no al subárbol.** Las dos animaciones de
+  salida duran lo mismo (182 y 183 ms), así que acaban juntas. Con
+  `{ subtree: true }` entraría cualquier otra animación de dentro, una
+  infinita incluida, y el cierre costaría los 400 ms del plazo.
 
 Cuatro cosas que se midieron y conviene no repetir:
 
@@ -323,7 +347,7 @@ corren en Node, no en el navegador.
 
 **Todos los formularios están en React Hook Form + Zod**, el de paquete
 incluido. Los esquemas viven en `features/<dominio>/schemas.ts` (auth,
-admin, profile), con 238 pruebas en 25 suites.
+admin, profile), con 242 pruebas en 25 suites.
 
 **`AdminPackagesPage` ya está descompuesta**: 2.062 líneas → 250 de
 ensamblaje, repartidas en cuatro hooks (`usePackageFilters`,
@@ -999,7 +1023,7 @@ código inalcanzable (la integración retirada de Google Places en
 
 Alcance deliberadamente estrecho: las superficies puras donde un fallo es
 silencioso, más las suites de costura donde no hay otra forma de
-verificar. Hoy, **238 pruebas en 25 suites**:
+verificar. Hoy, **242 pruebas en 25 suites**:
 
 - Conflictos de `cn()` con tokens propios (`src/shared/utils/cn.test.js`).
 - Invariante `SITEMAP_ROUTES ⊆ ROUTES` (`src/app/routes.test.js`).
@@ -1061,6 +1085,13 @@ verificar. Hoy, **238 pruebas en 25 suites**:
   del consumidor no las pisa. Y dos de `cn()` sobre esas animaciones, con
   su control: fue el control, al fallar, el que destapó que a twMerge le
   faltaba la escala declarada.
+- **El cierre diferido del visor** (en `LightboxModal.test.tsx`): que al
+  cerrar se ponen las clases de salida **antes** de avisar al padre, que
+  cerrar dos veces avisa una, y que una animación que no acaba se rescata
+  con el plazo. Las tres de cierre que ya había **fallaron** al diferirlo y
+  ahora llevan `await`. Con una sonda que cierra de golpe fallan las tres
+  nuevas de diferido y **pasa** la de las clases de entrada: por eso esa va
+  aparte, porque habría pasado igual con la función desactivada.
 - Los cuatro subformularios del paquete que escriben campos
   (`BasicInfoForm`, `PricingForm`, `MayoristasForm`,
   `UsuariosVisibilidadForm`), montados sobre el mismo React Hook Form
