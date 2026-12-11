@@ -21,6 +21,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { MayoristaFormSchema } from "@/features/admin/schemas";
 import type { MayoristaFormInput } from "@/features/admin/schemas";
+import FormSkeleton from "@/shared/components/ui/FormSkeleton";
 
 const NewMayoristaPage = () => {
   const navigate = useNavigate();
@@ -111,11 +112,8 @@ const NewMayoristaPage = () => {
 
   if (isLoadingData) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-window p-4">
-        <div className="h-16 w-16 animate-spin rounded-full border-4 border-accent border-t-transparent"></div>
-        <p className="mt-4 text-lg font-medium text-muted">
-          Cargando datos del mayorista...
-        </p>
+      <div className="min-h-screen bg-window p-2 sm:p-4 lg:p-6">
+        <FormSkeleton campos={5} />
       </div>
     );
   }

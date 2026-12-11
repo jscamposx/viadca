@@ -9,6 +9,34 @@ export type ProtectedRouteProps = {
   requiredRole?: string | null;
 };
 
+/**
+ * Cuanto se aguanta sin ensenar nada antes de admitir que esto va para largo.
+ *
+ * Por debajo de este umbral, un indicador aparece y desaparece tan rapido que
+ * se lee como un parpadeo: molesta mas que el propio tiempo de espera. Por
+ * encima, el usuario necesita saber que algo esta pasando.
+ */
+const UMBRAL_DE_ESPERA_MS = 400;
+
+const useEsperaLarga = (esperando: boolean) => {
+  const [esLarga, setEsLarga] = useState(false);
+
+  useEffect(() => {
+    if (!esperando) {
+      setEsLarga(false);
+      return;
+    }
+    const id = window.setTimeout(() => {
+      setEsLarga(true);
+    }, UMBRAL_DE_ESPERA_MS);
+    return () => {
+      window.clearTimeout(id);
+    };
+  }, [esperando]);
+
+  return esLarga;
+};
+
 const ProtectedRoute = ({
   children,
   requiredRole = null,
@@ -20,6 +48,7 @@ const ProtectedRoute = ({
   // Verificación perezosa: si no hay usuario pero podría haber cookie válida, probar una vez
   const triedOnceRef = useRef(false);
   const [checking, setChecking] = useState(false);
+  const esperaLarga = useEsperaLarga(loading || checking);
 
   useEffect(() => {
     if (loading) return;
@@ -45,10 +74,24 @@ const ProtectedRoute = ({
   }, [loading, updateProfile, isAuthenticated]);
 
   if (loading || checking) {
+    // Aqui no vale un esqueleto: esta puerta no sabe que pagina viene detras,
+    // asi que dibujar la forma de una seria inventarsela. Lo que si se puede
+    // es no ensenar nada mientras la comprobacion es rapida — ver
+    // `useEsperaLarga`. Una comprobacion de 80 ms que pinta un spinner a
+    // pantalla completa es peor que una que no pinta nada.
+    if (!esperaLarga) return null;
+
     return (
-      <div className="flex min-h-screen items-center justify-center bg-window">
+      <div
+        role="status"
+        aria-live="polite"
+        className="flex min-h-screen items-center justify-center bg-window"
+      >
         <div className="text-center">
-          <div className="mx-auto mb-4 h-16 w-16 animate-spin rounded-full border-4 border-accent border-t-transparent"></div>
+          <div
+            aria-hidden="true"
+            className="mx-auto mb-4 h-16 w-16 animate-spin rounded-full border-4 border-accent border-t-transparent"
+          />
           <p className="text-lg font-medium text-muted">
             Verificando acceso...
           </p>

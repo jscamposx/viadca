@@ -39,7 +39,7 @@ import HotelFinder from "@/features/admin/components/HotelFinder";
 import MayoristasForm from "@/features/admin/components/MayoristasForm";
 import ConfigurationForm from "@/features/admin/components/ConfigurationForm";
 import UsuariosVisibilidadForm from "@/features/admin/components/UsuariosVisibilidadForm";
-import Loading from "@/shared/components/ui/Loading";
+import FormSkeleton from "@/shared/components/ui/FormSkeleton";
 import ErrorState from "@/shared/components/ui/ErrorState";
 import PatchPreview from "@/features/admin/components/PatchPreview";
 import { setOperation } from "@/features/admin/utils/operationBus";
@@ -204,7 +204,9 @@ const NuevoPaquete = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [activeSection]);
 
-  if (id && loading) return <Loading />;
+  // El formulario de paquete es largo: 8 filas fantasma se acercan mas a lo
+  // que llega que las 6 por defecto.
+  if (id && loading) return <FormSkeleton campos={8} />;
   if (id && error) return <ErrorState message={error} />;
 
   const currentSection = sections.find((s) => s.id === activeSection);

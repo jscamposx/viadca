@@ -1,4 +1,5 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect } from "react";
+import type { ComponentType } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
 
@@ -13,25 +14,109 @@ import SkipLink from "./app/SkipLink";
 
 // Todas las rutas van en lazy: antes solo FaqPage lo estaba y el bundle
 // inicial del sitio público arrastraba el panel de administración entero.
-const HomePage = lazy(() => import("./features/home/pages/HomePage"));
-const DestinationsPage = lazy(
+
+/**
+ * Las rutas públicas se precargan **en tiempo ocioso**, después de que la
+ * página esté interactiva.
+ *
+ * El problema medido: al pulsar un enlace, el chunk de esa página todavía no
+ * está, el árbol suspende y el `Suspense` enseña su fallback a pantalla
+ * completa durante **305 ms** (en local, con el servidor caliente; en una
+ * conexión real, más). Es un destello en cada primera visita a cada ruta.
+ *
+ * Lo que **no** funcionó, por si alguien lo vuelve a intentar: diferir la
+ * ubicación con `useDeferredValue` para que React mantenga la página vieja
+ * mientras la nueva suspende. Es lo que la documentación describe, pero aquí
+ * no cambió nada — medido, el fallback seguía 307 y 303 ms. `<BrowserRouter>`
+ * navega con un `setState` normal (el `startTransition` de react-router 7.7
+ * es de su router de datos, no de este), y entre medias están el `key` que
+ * remonta `<Routes>` y el `AnimatePresence mode="wait"`.
+ *
+ * Precargar sí se puede medir y sí funciona: si el chunk ya está, no hay
+ * suspensión que mostrar. No encarece la carga inicial porque ocurre
+ * **después**, cuando el navegador no tiene nada mejor que hacer.
+ *
+ * El panel de admin queda fuera a propósito: son los chunks más grandes y
+ * solo le sirven a quien va a entrar. La fase 3 los separó justo para que el
+ * visitante no los arrastre.
+ */
+const precargasPublicas: Array<() => void> = [];
+
+type CargadorDePagina = () => Promise<{ default: ComponentType }>;
+
+/**
+ * `lazy`, pero que **deja de suspender** en cuanto la precarga ha resuelto.
+ *
+ * Esto no es una optimización de más: es lo único de cuatro intentos que
+ * quitó el destello, y los otros tres están anotados arriba porque cada uno
+ * parecía la respuesta obvia.
+ *
+ * La razón es que el coste nunca fue la red. `React.lazy` **siempre** suspende
+ * la primera vez que se renderiza, aunque su módulo ya esté cargado, y esa
+ * suspensión tumba el `AnimatePresence` de fuera. Medido: el destello dura lo
+ * mismo (≈306 ms) con el chunk precargado que sin él, aparece **una sola vez
+ * por ruta** —la segunda visita da 0— y desaparece del todo si se quita
+ * `AnimatePresence`.
+ *
+ * Así que lo que hace falta no es tener el módulo, es **no pasar por `lazy`**.
+ * Cuando la precarga ha resuelto, `resuelto` tiene el componente y se renderiza
+ * directo, sin suspensión y sin fallback. Mientras no lo esté —la primera
+ * carga, o si la precarga falló— cae en el `lazy` de siempre, que es el
+ * comportamiento correcto y el que necesita el `Suspense`.
+ */
+const perezosaPublica = (cargar: CargadorDePagina) => {
+  let resuelto: ComponentType | null = null;
+
+  precargasPublicas.push(() => {
+    void cargar()
+      .then((modulo) => {
+        resuelto = modulo.default;
+      })
+      .catch(() => null);
+  });
+
+  const Perezoso = lazy(cargar);
+
+  const Pagina = () => {
+    const Resuelto = resuelto;
+    return Resuelto ? <Resuelto /> : <Perezoso />;
+  };
+  return Pagina;
+};
+
+const HomePage = perezosaPublica(
+  () => import("./features/home/pages/HomePage"),
+);
+const DestinationsPage = perezosaPublica(
   () => import("./features/destinations/pages/DestinationsPage"),
 );
-const PackageViewPage = lazy(
+const PackageViewPage = perezosaPublica(
   () => import("./features/package/pages/PackageViewPage"),
 );
-const MyPackagesPage = lazy(
+const MyPackagesPage = perezosaPublica(
   () => import("./features/my-packages/pages/MyPackagesPage"),
 );
-const ContactPage = lazy(() => import("./features/contact/pages/ContactPage"));
-const FaqPage = lazy(() => import("./features/help/pages/FaqPage"));
+const ContactPage = perezosaPublica(
+  () => import("./features/contact/pages/ContactPage"),
+);
+const FaqPage = perezosaPublica(() => import("./features/help/pages/FaqPage"));
 
-const PrivacyPage = lazy(() => import("./features/legal/pages/PrivacyPage"));
-const TermsPage = lazy(() => import("./features/legal/pages/TermsPage"));
-const CookiesPage = lazy(() => import("./features/legal/pages/CookiesPage"));
+const PrivacyPage = perezosaPublica(
+  () => import("./features/legal/pages/PrivacyPage"),
+);
+const TermsPage = perezosaPublica(
+  () => import("./features/legal/pages/TermsPage"),
+);
+const CookiesPage = perezosaPublica(
+  () => import("./features/legal/pages/CookiesPage"),
+);
 
-const LoginPage = lazy(() => import("./features/auth/pages/LoginPage"));
-const RegisterPage = lazy(() => import("./features/auth/pages/RegisterPage"));
+const LoginPage = perezosaPublica(
+  () => import("./features/auth/pages/LoginPage"),
+);
+const RegisterPage = perezosaPublica(
+  () => import("./features/auth/pages/RegisterPage"),
+);
 const VerifyEmailPage = lazy(
   () => import("./features/auth/pages/VerifyEmailPage"),
 );
@@ -82,8 +167,46 @@ const DesignSystemPage = lazy(
   () => import("./shared/components/dev/DesignSystemPage"),
 );
 
+/**
+ * Pide los chunks públicos cuando el navegador esté ocioso.
+ *
+ * `requestIdleCallback` no está en Safari, así que hay respaldo con
+ * `setTimeout`: un segundo después de montar, que es tarde de sobra para no
+ * competir con la carga inicial. Los fallos se tragan a propósito — una
+ * precarga que no llega no es un error, solo significa que esa navegación
+ * volverá a esperar el chunk como antes.
+ */
+const usePrecargaDeRutas = () => {
+  useEffect(() => {
+    let cancelar: () => void;
+    const precargar = () => {
+      precargasPublicas.forEach((iniciar) => {
+        iniciar();
+      });
+    };
+
+    if (typeof window.requestIdleCallback === "function") {
+      const id = window.requestIdleCallback(precargar, { timeout: 3000 });
+      cancelar = () => {
+        window.cancelIdleCallback(id);
+      };
+    } else {
+      const id = window.setTimeout(precargar, 1000);
+      cancelar = () => {
+        window.clearTimeout(id);
+      };
+    }
+
+    return () => {
+      cancelar();
+    };
+  }, []);
+};
+
 function AppRoutes() {
   const location = useLocation();
+
+  usePrecargaDeRutas();
 
   return (
     <>

@@ -549,6 +549,70 @@ razón es concreta: si el efecto se reejecutara al cambiar un manejador,
 Ese efecto además llevaba un `eslint-disable` sin razón escrita; ya no
 lleva ninguno.
 
+### El destello de carga de ruta: no era la red, y costó cuatro intentos
+
+Al pulsar un enlace, `RouteFallback` —un spinner a pantalla completa— se
+veía **306 ms**. Medido con un `MutationObserver` contra `pnpm preview`, no
+estimado. Tres hechos lo explican, y los tres salieron de medir:
+
+1. **Dura lo mismo con el chunk precargado que sin él.** O sea, no es la
+   descarga.
+2. **Aparece una sola vez por ruta.** La segunda visita da **0 ms**.
+3. **Desaparece del todo si se quita `AnimatePresence`.**
+
+Juntos dicen qué es: `React.lazy` **siempre** suspende la primera vez que se
+renderiza, aunque su módulo ya esté en memoria, y esa suspensión hace que el
+`Suspense` de fuera reemplace **el `AnimatePresence` entero**. Es exactamente
+la interacción que el plan marcaba como el mayor riesgo de todo el refactor.
+
+**Tres arreglos que parecían obvios y no hicieron nada**, anotados para que
+nadie los repita:
+
+- **`useDeferredValue` sobre la ubicación.** Es lo que la documentación de
+  React describe para esto: una actualización de transición que suspende no
+  tumba el contenido ya pintado. Medido, **sin efecto** (307 y 303 ms).
+  `<BrowserRouter>` navega con un `setState` normal —comprobado en la fuente
+  instalada de react-router 7.7, su `startTransition` es del router de datos—
+  y entre medias están el `key` que remonta `<Routes>` y el `mode="wait"`.
+- **Precargar los módulos en tiempo ocioso, a secas.** Carga el chunk, pero
+  `lazy` tiene su propia caché y sigue suspendiendo igual: 309 ms.
+- **Mover el `Suspense` dentro de `AnimatePresence`.** 306 y 303 ms, y además
+  reintroduce lo que el comentario de `App.tsx` ya advertía.
+
+**Lo que sí funcionó** es `perezosaPublica`: envuelve el `lazy` y guarda el
+componente en cuanto la precarga resuelve, así que a partir de ahí se renderiza
+**directo, sin pasar por `lazy`** y sin suspender. Mientras no esté precargado
+—la primera carga, o si la precarga falló— cae en el `lazy` de siempre.
+Medido: **0 ms en las cinco rutas públicas probadas**, con los 11 chunks de
+página todavía separados.
+
+**Y destapó algo de propina**: la animación de salida de página **no llegaba a
+verse** en una primera visita, porque el fallback reemplazaba el subárbol
+entero durante esos 306 ms. Ahora sí corre — medido frame a frame,
+`translateY(-0.16px)` → `-3.17px`.
+
+El panel de admin queda fuera de la precarga a propósito: son los chunks más
+grandes y solo le sirven a quien va a entrar.
+
+### Las pantallas de carga que quedaban
+
+- **`Loading.tsx`: borrado.** Decía "Cargando paquete..." a pantalla completa
+  y tenía **un solo importador**. (Un grep de "Loading" daba 18 archivos; los
+  otros 17 eran `isLoading` de TanStack Query. El error de método de siempre.)
+- **`FormSkeleton`** lo reemplaza en `NewPackagePage` y en `NewMayoristaPage`.
+  Un spinner centrado no dice nada de lo que viene; un fantasma con la forma
+  correcta reserva el hueco. Mismo vocabulario que los esqueletos que ya había
+  (`animate-pulse` sobre `bg-divider` dentro de una tarjeta).
+- **`ProtectedRoute` no lleva esqueleto, y es deliberado**: esa puerta no sabe
+  qué página viene detrás, así que dibujar la forma de una sería inventársela.
+  Lo que sí hace ahora es **no pintar nada durante los primeros 400 ms**: una
+  comprobación de 80 ms que enseña un spinner a pantalla completa se lee como
+  un parpadeo, y molesta más que la espera.
+- **`AdminConfigPage` nunca tuvo pantalla de carga.** Salió en el primer
+  barrido porque el archivo tiene `min-h-screen` por un lado y un
+  `animate-spin` por otro —el icono del botón "Recargar"—. Un grep con
+  `-A4` los junta; la pantalla no.
+
 ### Contar `<h1>` con grep no cuenta `<h1>` pintados
 
 Al medir lo anterior salieron seis archivos con más de un `<h1>`, que la
