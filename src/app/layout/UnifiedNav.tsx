@@ -17,6 +17,7 @@ import {
 import { headerVariants } from "./navVariants";
 import NavLinks from "./NavLinks";
 import NavUserMenu from "./NavUserMenu";
+import ThemeSwitcher from "./ThemeSwitcher";
 import NavMobilePanel from "./NavMobilePanel";
 import type { SectionLink } from "./navTypes";
 
@@ -138,7 +139,14 @@ const UnifiedNav = ({
             />
           )}
 
-          <div className="ml-auto flex items-center">
+          <div className="ml-auto flex items-center gap-2">
+            {/* Oculto por debajo de `lg`: en móvil vive en el panel, con sus
+                etiquetas, para no apretar tres segmentos en la barra. */}
+            <ThemeSwitcher
+              onImage={sobreImagen}
+              className="hidden lg:inline-flex"
+            />
+
             <NavUserMenu
               {...datosUsuario}
               abierto={userMenuOpen}

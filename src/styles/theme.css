@@ -103,6 +103,15 @@
   );
   --vd-duration-abrir: 317ms;
   --vd-duration-cerrar: 167ms;
+
+  /* La curva del revelado de tema. **Aquí no vale un muelle**: los de arriba
+     tienen rebote, y un rebote en un `clip-path: circle()` hace que el
+     círculo se pase y vuelva, así que durante unos frames se vería otra vez
+     el tema viejo en el borde. Una curva monótona es un requisito, no una
+     preferencia estética.
+     Es el `smoothstep` del proyecto de origen: acelera y frena simétrico, sin
+     pasarse nunca de 1. */
+  --vd-ease-suave: cubic-bezier(0.333, 0, 0.667, 1);
 }
 
 /* ----------------------------------------------------------------------------
@@ -243,4 +252,5 @@
   --ease-cerrar: var(--vd-ease-cerrar);
   --duration-abrir: var(--vd-duration-abrir);
   --duration-cerrar: var(--vd-duration-cerrar);
+  --ease-suave: var(--vd-ease-suave);
 }

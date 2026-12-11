@@ -30,6 +30,38 @@
     <link rel="manifest" href="/manifest.json" />
     <meta name="theme-color" content="#0b4fa3" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#1e3a8a" media="(prefers-color-scheme: dark)" />
+    <script>
+      /*
+        Aplica el tema elegido ANTES del primer pintado.
+
+        Tiene que ir aquí, en línea y síncrono, y no en React: si se espera a
+        que monte la app, el navegador ya ha pintado una vez con el tema del
+        sistema y quien eligió "oscuro" teniendo el sistema en claro ve un
+        **destello blanco** en cada carga. Es el defecto clásico de los
+        selectores de tema, y la única cura es escribir el atributo antes de
+        que haya algo que pintar.
+
+        La clave y los valores son los mismos que usa `app/themeStore.ts`
+        —"viadca_tema", y "claro"/"oscuro" mapeados a los "light"/"dark" que
+        lee `theme.css`—. Están duplicados a propósito: este script no puede
+        importar nada. Si cambian allí, cambian aquí.
+
+        Sin atributo, `theme.css` cae a `prefers-color-scheme`, que es lo que
+        hacía esta app antes del selector. Así que "sistema" no escribe nada.
+      */
+      (function () {
+        try {
+          var elegido = window.localStorage.getItem("viadca_tema");
+          if (elegido === "oscuro") {
+            document.documentElement.dataset.theme = "dark";
+          } else if (elegido === "claro") {
+            document.documentElement.dataset.theme = "light";
+          }
+        } catch (e) {
+          /* Almacenamiento bloqueado: se sigue al sistema, que es el defecto. */
+        }
+      })();
+    </script>
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Viadca Durango" />

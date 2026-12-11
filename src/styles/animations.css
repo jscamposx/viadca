@@ -196,7 +196,71 @@
   animation: velo-sale var(--vd-duration-cerrar) var(--vd-ease-cerrar) both;
 }
 
+/* ============================================================
+   El revelado circular del cambio de tema.
+
+   Portado de "Casa Inteligente". El andamio está en
+   `shared/utils/viewTransition.ts`: pone `data-transicion="revelado"` en el
+   `<html>`, fija el origen y el radio como variables, y corre el cambio
+   dentro de `document.startViewTransition()`. Lo de aquí es la animación.
+
+   Cómo funciona: el navegador saca una foto de la pantalla antes y después.
+   La vieja **no se anima** —se queda quieta de fondo— y la nueva entra
+   recortada por un círculo que crece desde el punto que se pulsó. El efecto
+   es que el tema nuevo "se derrama" sobre el viejo.
+   ============================================================ */
+@keyframes revelado-circular {
+  from {
+    clip-path: circle(0 at var(--revelado-x, 50%) var(--revelado-y, 0%));
+  }
+
+  to {
+    clip-path: circle(
+      var(--revelado-radio, 150vmax) at var(--revelado-x, 50%)
+        var(--revelado-y, 0%)
+    );
+  }
+}
+
+html[data-transicion="revelado"]::view-transition-old(root) {
+  animation: none;
+}
+
+html[data-transicion="revelado"]::view-transition-new(root) {
+  animation: revelado-circular var(--motion-revelado, 560ms)
+    var(--vd-ease-suave) both;
+}
+
+/*
+  Apagar las transiciones CSS mientras dura el revelado.
+
+  Sin esto hay dos animaciones compitiendo por lo mismo: el revelado mueve el
+  recorte de la foto nueva, y a la vez cada `transition-colors` de la página
+  interpola su propio color de claro a oscuro. Se ve como un barrido sucio,
+  con los elementos cambiando por detrás del círculo.
+*/
+html[data-transicion="revelado"] *,
+html[data-transicion="revelado"] *::before,
+html[data-transicion="revelado"] *::after {
+  transition: none !important;
+}
+
+/* Las fotos de la transición no deben comerse un clic a mitad del revelado. */
+html[data-transicion="revelado"]::view-transition {
+  pointer-events: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  /* El revelado ya no llega aquí —`puedeAnimarTransiciones()` lo descarta en
+     JavaScript y el cambio de tema se aplica sin transición—, pero la regla se
+     escribe igual: si algún día otra cosa arranca una transición de vista, no
+     debe animarse por esta preferencia. */
+  :root:not(.allow-motion)::view-transition-group(*),
+  :root:not(.allow-motion)::view-transition-old(*),
+  :root:not(.allow-motion)::view-transition-new(*) {
+    animation: none !important;
+  }
+
   /* Las cuatro de ventana van aquí con las demás: `both` deja el estado
      final aplicado, así que sin animación el diálogo sigue apareciendo
      entero y opaco — no se queda a `scale(0.96)`. */

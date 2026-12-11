@@ -13,6 +13,7 @@ import { cn } from "@/shared/utils/cn";
 import { Button, Divider } from "@/shared/components/ui";
 import UserAvatar from "./UserAvatar";
 import AdminNavItem from "./AdminNavItem";
+import ThemeSwitcher from "@/app/layout/ThemeSwitcher";
 import {
   ADMIN_NAV_LINKS,
   ADMIN_USER_LINKS,
@@ -113,6 +114,11 @@ const AdminNav = ({
           className="fixed inset-x-0 top-14 bottom-0 z-40 overflow-y-auto border-t border-border-subtle bg-view p-4 lg:hidden"
         >
           <Enlaces onNavigate={() => setMenuAbierto(false)} />
+
+          <div className="mt-4 border-t border-border-subtle pt-4">
+            <p className="mb-2 text-xs font-semibold text-muted">Apariencia</p>
+            <ThemeSwitcher conEtiquetas className="w-full justify-between" />
+          </div>
         </nav>
       )}
 
@@ -148,6 +154,16 @@ const AdminNav = ({
         <nav className="flex-1 overflow-y-auto">
           <Enlaces collapsed={!isOpen} />
         </nav>
+
+        {/* Solo con el sidebar desplegado: tres segmentos no caben en la
+            banda colapsada, y reducirlo a un icono que cicla seria otro
+            control distinto para lo mismo. Colapsado, el selector del panel
+            movil y el del sitio publico siguen ahi. */}
+        {isOpen && (
+          <div className="mt-3 border-t border-border-subtle pt-3">
+            <ThemeSwitcher className="w-full justify-between" />
+          </div>
+        )}
 
         {user && (
           <div

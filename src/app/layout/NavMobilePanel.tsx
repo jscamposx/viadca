@@ -4,6 +4,7 @@ import { ROUTES } from "@/app/routes";
 import { Divider } from "@/shared/components/ui";
 import { navRowVariants } from "./navVariants";
 import NavMobileUser from "./NavMobileUser";
+import ThemeSwitcher from "./ThemeSwitcher";
 import type { DatosUsuarioNav, NavLink, SectionLink } from "./navTypes";
 
 const ICONOS: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -97,6 +98,17 @@ const NavMobilePanel = ({
       {!hideNavLinks && <Divider className="my-3" />}
 
       <NavMobileUser onNavigate={onNavigate} {...usuario} />
+
+      <Divider className="my-3" />
+
+      {/* Aquí sí con etiquetas: en el panel hay ancho, y "Automático" no se
+          adivina de un icono de monitor. El selector no cierra el panel a
+          propósito — cambiar de tema es algo que se prueba, y cerrarlo
+          obligaría a reabrirlo para corregir. */}
+      <div className="px-1">
+        <p className="mb-2 text-xs font-semibold text-muted">Apariencia</p>
+        <ThemeSwitcher conEtiquetas className="w-full justify-between" />
+      </div>
     </nav>
   );
 };
