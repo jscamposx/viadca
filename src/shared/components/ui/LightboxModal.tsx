@@ -535,7 +535,7 @@ export default function LightboxModal({
         role="presentation"
         onDoubleClick={toggleZoom}
         className={cn(
-          "z-10 flex h-full max-h-[85vh] w-full max-w-[95vw] items-center justify-center overflow-hidden px-4 select-none",
+          "z-10 flex h-full max-h-[85dvh] w-full max-w-[95vw] items-center justify-center overflow-hidden px-4 select-none",
           // Se puede animar `transform` aqui porque este envoltorio **no
           // tiene** transform propio: el zoom y el arrastre se aplican al
           // `<img>` de dentro, asi que las dos escalas se componen por

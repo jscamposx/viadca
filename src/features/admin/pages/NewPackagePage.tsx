@@ -213,7 +213,7 @@ const NuevoPaquete = () => {
 
   return (
     <>
-      <div className="min-h-screen bg-window">
+      <div className="min-h-dvh bg-window">
         <div className="sticky top-0 z-50 border-b border-border-subtle/60 bg-card">
           <div className="mx-auto max-w-7xl px-3 sm:px-4 lg:px-6 xl:px-8">
             <div className="grid h-14 grid-cols-3 items-center sm:h-16 lg:h-20">

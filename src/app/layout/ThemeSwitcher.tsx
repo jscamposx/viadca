@@ -1,22 +1,30 @@
-import { FiMonitor, FiMoon, FiSun } from "react-icons/fi";
+import { useEffect, useRef, useState } from "react";
+import { FiDroplet, FiMonitor, FiMoon, FiSun } from "react-icons/fi";
 
 import {
+  ACENTOS,
   PREFERENCIAS_DE_TEMA,
   useThemeStore,
+  type Acento,
   type PreferenciaDeTema,
 } from "@/app/themeStore";
+import useCierreAnimado from "@/shared/hooks/useCierreAnimado";
 import { cn } from "@/shared/utils/cn";
+import useMenuConHover from "./useMenuConHover";
 
 /**
- * Selector de apariencia: claro, oscuro, automático.
+ * Selector de tema: apariencia (claro / oscuro / automático) y acento.
  *
- * Es un control segmentado, que es el patrón de Adwaita para una elección
- * corta y excluyente (lo mismo que hace GNOME en sus preferencias). Semántica
- * de `radiogroup`, no tres botones sueltos: para un lector de pantalla es
- * **una** pregunta con tres respuestas, y las flechas del teclado recorren el
- * grupo en vez de tabular por cada opción.
+ * Son dos preguntas distintas y por eso son dos `radiogroup`, no uno de
+ * dieciséis combinaciones: la apariencia y el color son ortogonales — un
+ * acento verde vale igual en claro que en oscuro.
  *
- * El revelado circular sale del segmento que se pulsa, y de ahí el
+ * En escritorio viven dentro de un popover que cuelga de un icono, porque
+ * once controles no caben en la barra. En el panel móvil se pintan en línea:
+ * ahí hay sitio, y **en táctil no hay hover**, así que un popover sería un
+ * toque de más para algo que ya está en un panel abierto.
+ *
+ * El revelado circular sale del control que se pulsa, y de ahí el
  * `event.currentTarget`: el tema nuevo crece desde donde estaba el dedo.
  */
 
@@ -46,19 +54,34 @@ const ORDEN: readonly PreferenciaDeTema[] = [...PREFERENCIAS_DE_TEMA].sort(
   (a, b) => OPCIONES[a].orden - OPCIONES[b].orden,
 );
 
-export type ThemeSwitcherProps = {
-  /** El nav sobre la imagen de héroe pinta en blanco. */
-  onImage?: boolean;
-  /** En el panel móvil hay sitio para la palabra, no solo el icono. */
-  conEtiquetas?: boolean;
-  className?: string;
+/**
+ * Igual que `OPCIONES`: un `Record` sobre el tipo, para que añadir un acento
+ * al store sin nombrarlo aquí no compile.
+ *
+ * La muestra de color **no** puede usar `bg-accent`, porque eso pinta el
+ * acento *vigente* y las ocho saldrían iguales. Cada una lleva su hex, que es
+ * el mismo valor que `theme.css` declara para el tema claro de ese acento.
+ */
+const COLORES: Record<Acento, { etiqueta: string; muestra: string }> = {
+  viadca: { etiqueta: "Azul Viadca", muestra: "#0b4fa3" },
+  teal: { etiqueta: "Turquesa", muestra: "#1e7d8d" },
+  verde: { etiqueta: "Verde", muestra: "#33813e" },
+  naranja: { etiqueta: "Naranja", muestra: "#c64900" },
+  rojo: { etiqueta: "Rojo", muestra: "#e01c33" },
+  rosa: { etiqueta: "Rosa", muestra: "#ca3781" },
+  morado: { etiqueta: "Morado", muestra: "#a24ebc" },
+  pizarra: { etiqueta: "Pizarra", muestra: "#607585" },
 };
 
-const ThemeSwitcher = ({
-  onImage = false,
-  conEtiquetas = false,
+const Apariencia = ({
+  onImage,
+  conEtiquetas,
   className,
-}: ThemeSwitcherProps) => {
+}: {
+  onImage?: boolean;
+  conEtiquetas?: boolean;
+  className?: string;
+}) => {
   const preferencia = useThemeStore((estado) => estado.preferencia);
   const cambiarTema = useThemeStore((estado) => estado.cambiarTema);
 
@@ -106,6 +129,150 @@ const ThemeSwitcher = ({
           </button>
         );
       })}
+    </div>
+  );
+};
+
+const Colores = ({ className }: { className?: string }) => {
+  const acento = useThemeStore((estado) => estado.acento);
+  const cambiarAcento = useThemeStore((estado) => estado.cambiarAcento);
+
+  return (
+    <div
+      role="radiogroup"
+      aria-label="Color de acento"
+      className={cn("flex flex-wrap items-center gap-1.5", className)}
+    >
+      {ACENTOS.map((valor) => {
+        const { etiqueta, muestra } = COLORES[valor];
+        const activo = acento === valor;
+
+        return (
+          <button
+            key={valor}
+            type="button"
+            role="radio"
+            aria-checked={activo}
+            aria-label={etiqueta}
+            title={etiqueta}
+            onClick={(evento) => {
+              cambiarAcento(valor, evento.currentTarget);
+            }}
+            className={cn(
+              "h-7 w-7 rounded-full border-2 transition-transform",
+              "focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-1 focus-visible:outline-none",
+              activo
+                ? "scale-110 border-fg"
+                : "border-transparent hover:scale-110",
+            )}
+            /*
+              El color va en `style` y no en una clase: son valores de dato,
+              no de diseño, y Tailwind no puede generar una utilidad por cada
+              hex de una lista. Es el mismo caso que los hex de marcas ajenas
+              que la sección 6 ya exceptúa.
+            */
+            style={{ backgroundColor: muestra }}
+          />
+        );
+      })}
+    </div>
+  );
+};
+
+export type ThemeSwitcherProps = {
+  /** El nav sobre la imagen de héroe pinta en blanco. */
+  onImage?: boolean;
+  /** En el panel móvil se pinta en línea, sin popover y con las palabras. */
+  conEtiquetas?: boolean;
+  className?: string;
+};
+
+const ThemeSwitcher = ({
+  onImage = false,
+  conEtiquetas = false,
+  className,
+}: ThemeSwitcherProps) => {
+  const [abierto, setAbierto] = useState(false);
+  const envoltorioRef = useRef<HTMLDivElement>(null);
+  const popoverRef = useRef<HTMLDivElement>(null);
+  const { montado, cerrando } = useCierreAnimado(abierto, popoverRef);
+  const alApuntar = useMenuConHover(setAbierto);
+
+  // Escape y clic fuera, lo mismo que hace el menú de usuario.
+  useEffect(() => {
+    if (!abierto) return;
+    const alPulsarFuera = (evento: MouseEvent) => {
+      if (!(evento.target instanceof Node)) return;
+      if (envoltorioRef.current?.contains(evento.target)) return;
+      setAbierto(false);
+    };
+    const alTeclear = (evento: KeyboardEvent) => {
+      if (evento.key === "Escape") setAbierto(false);
+    };
+    document.addEventListener("mousedown", alPulsarFuera);
+    document.addEventListener("keydown", alTeclear);
+    return () => {
+      document.removeEventListener("mousedown", alPulsarFuera);
+      document.removeEventListener("keydown", alTeclear);
+    };
+  }, [abierto]);
+
+  if (conEtiquetas) {
+    return (
+      <div className={cn("flex flex-col gap-3", className)}>
+        <Apariencia onImage={onImage} conEtiquetas />
+        <Colores />
+      </div>
+    );
+  }
+
+  return (
+    <div
+      ref={envoltorioRef}
+      className={cn("relative", className)}
+      {...alApuntar}
+    >
+      <button
+        type="button"
+        onClick={() => {
+          setAbierto(!abierto);
+        }}
+        aria-haspopup="menu"
+        aria-expanded={abierto}
+        aria-label="Tema y color"
+        title="Tema y color"
+        className={cn(
+          "flex h-9 w-9 items-center justify-center rounded-full border",
+          "focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none",
+          onImage
+            ? "border-white/25 bg-black/25 text-white backdrop-blur-sm hover:bg-black/40"
+            : "border-border-subtle bg-window text-accent hover:bg-card",
+        )}
+      >
+        {/*
+          El icono se pinta con `currentColor`, que es `text-accent`: así el
+          control **es** la muestra del acento vigente y cambia de color con
+          él, que es justo lo que se pidió.
+        */}
+        <FiDroplet className="h-4 w-4" aria-hidden="true" />
+      </button>
+
+      {montado && (
+        <div
+          ref={popoverRef}
+          role="menu"
+          className={cn(
+            "absolute right-0 z-50 mt-2 w-60 origin-top-right rounded-popover border border-border-subtle bg-card p-3 shadow-popover",
+            cerrando ? "animate-ventana-sale" : "animate-ventana-entra",
+          )}
+        >
+          <p className="mb-2 text-xs font-semibold text-muted">Apariencia</p>
+          <Apariencia className="w-full justify-between" />
+
+          <p className="mt-4 mb-2 text-xs font-semibold text-muted">Color</p>
+          <Colores />
+        </div>
+      )}
     </div>
   );
 };

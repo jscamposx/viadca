@@ -215,7 +215,7 @@ export default function FaqPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
-      <main className="min-h-screen bg-card px-4 pt-24 pb-12 sm:px-6 sm:pt-28 sm:pb-16 lg:px-8 lg:pt-28 lg:pb-20">
+      <main className="min-h-dvh bg-window px-4 pt-24 pb-12 sm:px-6 sm:pt-28 sm:pb-16 lg:px-8 lg:pt-28 lg:pb-20">
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-4">
           {/* Sidebar índice */}
           <aside className="hidden lg:col-span-1 lg:block">
@@ -239,7 +239,7 @@ export default function FaqPage() {
           </aside>
 
           {/* Contenido principal */}
-          <div className="space-y-16 lg:col-span-3">
+          <div className="min-w-0 space-y-16 lg:col-span-3">
             <header className="max-w-3xl space-y-6 lg:mt-8">
               <AnimatedSection animation="fadeInUp">
                 <p className="text-sm font-semibold tracking-wide text-accent uppercase">

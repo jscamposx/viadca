@@ -247,12 +247,12 @@ const Hero = () => {
     <div className="w-full overflow-x-hidden bg-card pt-30">
       <section className="relative mx-auto flex w-full max-w-375 flex-col items-center justify-center px-6 pt-4 pb-12 md:pt-10 md:pb-20">
         <div className="mb-4 flex w-full max-w-177 justify-center md:mb-0">
-          <span className="block text-center text-[15px] font-bold tracking-wide text-fg uppercase md:text-[28px] md:-tracking-[0.14px]">
+          <span className="block text-center text-[15px] font-bold tracking-wide text-fg uppercase amplio:text-[28px] amplio:-tracking-[0.14px]">
             Agencia de viajes
           </span>
         </div>
-        <div className="max-w-307.5mt-2 mb-8 w-full md:mt-4 md:mb-12">
-          <h1 className="text-center text-[42px] leading-[1.05] font-medium tracking-tight text-fg md:text-[90px] md:leading-none md:-tracking-[2.7px]">
+        <div className="mt-2 mb-8 w-full max-w-307.5 md:mt-4 md:mb-12">
+          <h1 className="text-center text-[42px] leading-[1.05] font-medium tracking-tight text-fg amplio:text-[90px] amplio:leading-none amplio:-tracking-[2.7px]">
             Vive experiencias únicas <br /> y viaja tranquilo con Viadca
           </h1>
         </div>

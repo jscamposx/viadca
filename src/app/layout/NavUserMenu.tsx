@@ -9,7 +9,9 @@ import {
 import { ROUTES } from "@/app/routes";
 import { cn } from "@/shared/utils/cn";
 import { Badge, Divider } from "@/shared/components/ui";
+import useCierreAnimado from "@/shared/hooks/useCierreAnimado";
 import { navRowVariants, userButtonVariants } from "./navVariants";
+import useMenuConHover from "./useMenuConHover";
 import NavAuthButtons from "./NavAuthButtons";
 import type { DatosUsuarioNav, RefDeElemento } from "./navTypes";
 
@@ -42,12 +44,17 @@ const NavUserMenu = ({
   botonRef,
   popoverRef,
 }: NavUserMenuProps) => {
+  // Los dos hooks van antes del return temprano: una visita anonima no pinta
+  // este menu, pero un hook no se puede llamar de forma condicional.
+  const { montado, cerrando } = useCierreAnimado(abierto, popoverRef);
+  const alApuntar = useMenuConHover(setAbierto);
+
   if (!autenticado) return <NavAuthButtons onImage={onImage} />;
 
   const cerrar = () => setAbierto(false);
 
   return (
-    <div className="relative hidden shrink-0 lg:block">
+    <div className="relative hidden shrink-0 lg:block" {...alApuntar}>
       <button
         ref={botonRef}
         type="button"
@@ -75,11 +82,19 @@ const NavUserMenu = ({
         />
       </button>
 
-      {abierto && (
+      {montado && (
         <div
           ref={popoverRef}
           role="menu"
-          className="absolute right-0 z-50 mt-2 w-72 rounded-popover border border-border-subtle bg-card p-2 shadow-popover"
+          /*
+            `origin-top-right` y no el centro: el popover cuelga del boton, asi
+            que tiene que crecer desde la esquina a la que esta anclado. Con el
+            origen al centro parece que aparece flotando y se desliza.
+          */
+          className={cn(
+            "absolute right-0 z-50 mt-2 w-72 origin-top-right rounded-popover border border-border-subtle bg-card p-2 shadow-popover",
+            cerrando ? "animate-ventana-sale" : "animate-ventana-entra",
+          )}
         >
           <div className="flex items-center gap-3 px-2 py-2">
             <span

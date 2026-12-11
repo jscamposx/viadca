@@ -124,7 +124,10 @@ const UnifiedNav = ({
               placeholder={false}
               lazy={false}
               fadeIn={false}
-              className={cn("w-auto select-none", isScrolled ? "h-9" : "h-10")}
+              className={cn(
+                "logo-adaptativo w-auto select-none",
+                isScrolled ? "h-9" : "h-10",
+              )}
             />
           </Link>
 

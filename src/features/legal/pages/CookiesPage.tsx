@@ -33,7 +33,7 @@ const CookiesPage = () => {
   return (
     <>
       <UnifiedNav transparentOnTop={false} hideNavLinks={true} />
-      <div className="flex min-h-screen flex-col bg-card font-sans selection:bg-accent/10 selection:text-accent md:bg-window">
+      <div className="flex min-h-dvh flex-col bg-window font-sans selection:bg-accent/10 selection:text-accent">
         {/* --- HERO SECTION --- */}
         <div className="relative overflow-hidden border-b border-border-subtle bg-card pt-32 pb-12 md:border-none">
           <div className="relative mx-auto max-w-4xl px-6 text-center lg:px-8">

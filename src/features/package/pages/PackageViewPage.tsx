@@ -62,7 +62,7 @@ function ErrorMessage({
   return (
     <div
       role="alert"
-      className="relative flex min-h-screen items-center justify-center overflow-hidden bg-window p-4 sm:p-6"
+      className="relative flex min-h-dvh items-center justify-center overflow-hidden bg-window p-4 sm:p-6"
     >
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute -top-40 -right-40 h-80 w-80 rounded-full bg-destructive-bg blur-3xl"></div>
@@ -109,7 +109,7 @@ function NotFoundMessage() {
   return (
     <div
       role="alert"
-      className="relative flex min-h-screen items-center justify-center overflow-hidden bg-window p-4 sm:p-6"
+      className="relative flex min-h-dvh items-center justify-center overflow-hidden bg-window p-4 sm:p-6"
     >
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute -top-40 -right-40 h-80 w-80 rounded-full bg-fg blur-3xl"></div>
@@ -157,7 +157,7 @@ function InactivePackageMessage() {
   return (
     <div
       role="alert"
-      className="relative flex min-h-screen items-center justify-center overflow-hidden bg-window p-4 sm:p-6"
+      className="relative flex min-h-dvh items-center justify-center overflow-hidden bg-window p-4 sm:p-6"
     >
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute -top-40 -right-40 h-80 w-80 rounded-full bg-warning-bg blur-3xl"></div>
@@ -197,7 +197,7 @@ function AccessDeniedMessage() {
   return (
     <div
       role="alert"
-      className="relative flex min-h-screen items-center justify-center overflow-hidden bg-window p-4 sm:p-6"
+      className="relative flex min-h-dvh items-center justify-center overflow-hidden bg-window p-4 sm:p-6"
     >
       <div className="absolute inset-0 overflow-hidden">
         <div className="absolute -top-40 -right-40 h-80 w-80 rounded-full bg-destructive-bg blur-3xl"></div>
@@ -474,7 +474,7 @@ function PackageViewPage() {
 
   return (
     <>
-      <div className="min-h-screen bg-window">
+      <div className="min-h-dvh bg-window">
         {/* Toast global para acciones de contacto */}
         <ToastPortal />
 

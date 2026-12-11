@@ -41,7 +41,10 @@ const PackageCard = ({
   const precioTotalFormatted = formatPrecio(paquete?.precio_total, moneda);
 
   return (
-    <div className="group flex h-full transform flex-col overflow-hidden rounded-card border border-border-subtle bg-card transition-all duration-300 hover:-translate-y-1 sm:rounded-card">
+    <div
+      data-superficie
+      className="group flex h-full transform flex-col overflow-hidden rounded-card border border-border-subtle bg-card transition-all duration-300 hover:-translate-y-1 sm:rounded-card"
+    >
       {/* Imagen del paquete */}
       <div className="relative h-48 overflow-hidden sm:h-56 lg:h-64">
         {paquete.primera_imagen ? (

@@ -36,7 +36,7 @@ const PrivacyPage = () => {
   return (
     <>
       <UnifiedNav transparentOnTop={false} hideNavLinks={true} />
-      <div className="flex min-h-screen flex-col bg-card font-sans selection:bg-accent/10 selection:text-accent md:bg-window">
+      <div className="flex min-h-dvh flex-col bg-window font-sans selection:bg-accent/10 selection:text-accent">
         {/* --- HERO SECTION --- */}
         {/* En móvil reducimos padding lateral para dar aire */}
         <div className="relative overflow-hidden border-b border-border-subtle pt-32 pb-12 md:border-none">

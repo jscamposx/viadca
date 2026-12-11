@@ -126,10 +126,10 @@ const RegisterPage = () => {
   return (
     <main
       id="main-content"
-      className="flex min-h-screen flex-col overflow-hidden bg-window md:flex-row"
+      className="flex min-h-dvh flex-col overflow-hidden bg-window amplio:flex-row"
     >
       {/* Panel izquierdo */}
-      <div className="relative hidden min-h-screen overflow-hidden bg-accent-bg md:flex md:w-1/2">
+      <div className="relative hidden min-h-dvh overflow-hidden bg-accent-bg amplio:flex amplio:w-1/2">
         <div className="absolute inset-0">
           <div className="absolute top-0 right-0 h-96 w-96 rounded-full bg-accent-bg/10 blur-3xl"></div>
           <div className="absolute bottom-20 left-20 h-80 w-80 rounded-full bg-accent-bg/20 blur-3xl"></div>
@@ -174,7 +174,7 @@ const RegisterPage = () => {
       </div>
 
       {/* Contenido principal - Optimizado para desktop */}
-      <div className="flex min-h-[calc(100vh-80px)] flex-1 items-center justify-center md:min-h-0">
+      <div className="flex min-h-[calc(100dvh-80px)] flex-1 items-center justify-center md:min-h-0">
         <div className="w-full max-w-3xl p-4 sm:max-w-2xl md:max-w-3xl md:p-6 lg:max-w-4xl lg:p-8">
           {/* Cabecera para móvil */}
           <div className="mb-6 text-center md:hidden">
@@ -595,14 +595,14 @@ const RegisterPage = () => {
           </div>
 
           {/* Pie de página móvil */}
-          <div className="mt-4 text-center text-sm text-muted md:hidden">
+          <div className="mt-4 text-center text-sm text-muted amplio:hidden">
             © {new Date().getFullYear()} VIADCA by Zafiro Tours
           </div>
         </div>
       </div>
 
       {/* Pie de página desktop */}
-      <div className="absolute right-0 bottom-0 hidden p-6 text-sm text-muted md:block">
+      <div className="absolute right-0 bottom-0 hidden p-6 text-sm text-muted amplio:block">
         © {new Date().getFullYear()} VIADCA by Zafiro Tours. Todos los derechos
         reservados.
       </div>

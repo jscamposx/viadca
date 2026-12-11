@@ -147,7 +147,7 @@ const AdminLayout = () => {
 
   return (
     <NotificationProvider>
-      <div className="min-h-screen bg-window">
+      <div className="min-h-dvh bg-window">
         {/* Solo ocultar AdminNav en móviles cuando estemos en páginas de formulario */}
         {!shouldHideNav && (
           <AdminNav isOpen={isSidebarOpen} setIsOpen={setSidebarOpen} />
@@ -165,7 +165,7 @@ const AdminLayout = () => {
             !shouldHideNav && (isSidebarOpen ? "lg:ml-64" : "lg:ml-20"),
           )}
         >
-          <div className="min-h-screen bg-view">
+          <div className="min-h-dvh bg-view">
             <Outlet />
           </div>
         </main>

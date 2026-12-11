@@ -45,7 +45,7 @@ export default function DesignSystemPage() {
   };
 
   return (
-    <main className="min-h-screen bg-window p-8 text-fg">
+    <main className="min-h-dvh bg-window p-8 text-fg">
       <header className="mb-8 flex items-center justify-between">
         <h1 className="text-2xl font-semibold">Sistema de diseño</h1>
         <Button variant="suggested" onClick={toggle}>

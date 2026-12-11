@@ -218,7 +218,7 @@ const AdminConfigPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-window p-4 sm:p-6 lg:p-8">
+    <div className="min-h-dvh bg-window p-4 sm:p-6 lg:p-8">
       <div className="mx-auto max-w-5xl">
         {/* Header */}
         <div className="mb-6 rounded-card border border-border-subtle bg-card p-4 sm:p-6">

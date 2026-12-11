@@ -166,7 +166,7 @@ const FeatureModal = ({
       />
       <div
         ref={modalRef}
-        className="relative flex h-full w-full flex-col overflow-hidden bg-card will-change-transform md:h-[92vh] md:w-[96%] md:max-w-375 md:rounded-card"
+        className="relative flex h-full w-full flex-col overflow-hidden bg-card will-change-transform md:h-[92dvh] md:w-[96%] md:max-w-375 md:rounded-card"
       >
         <div className="flex shrink-0 items-start justify-between bg-card px-8 pt-10 pb-8 md:px-16 md:pt-14">
           <h2 className="max-w-4xl text-3xl font-bold tracking-tight text-fg md:text-5xl">

@@ -27,6 +27,58 @@ export const PREFERENCIAS_DE_TEMA = ["sistema", "claro", "oscuro"] as const;
 export type PreferenciaDeTema = (typeof PREFERENCIAS_DE_TEMA)[number];
 
 const CLAVE = "viadca_tema";
+const CLAVE_DE_ACENTO = "viadca_acento";
+
+/**
+ * Los acentos disponibles. `viadca` es el azul de marca y el valor por
+ * defecto; los otros siete son los tonos de acento de GNOME 47, calculados
+ * contra su objetivo de contraste en `theme.css`.
+ *
+ * **Esto no rompe la regla de "un solo acento"**: en una visita dada hay uno
+ * activo. Lo que cambia es cuál, no cuántos.
+ */
+export const ACENTOS = [
+  "viadca",
+  "teal",
+  "verde",
+  "naranja",
+  "rojo",
+  "rosa",
+  "morado",
+  "pizarra",
+] as const;
+
+export type Acento = (typeof ACENTOS)[number];
+
+const esAcento = (valor: unknown): valor is Acento =>
+  typeof valor === "string" && (ACENTOS as readonly string[]).includes(valor);
+
+export const leerAcentoGuardado = (): Acento => {
+  if (typeof window === "undefined") return "viadca";
+  try {
+    const guardado: unknown = window.localStorage.getItem(CLAVE_DE_ACENTO);
+    return esAcento(guardado) ? guardado : "viadca";
+  } catch {
+    return "viadca";
+  }
+};
+
+/**
+ * Escribe el acento en el `<html>`.
+ *
+ * `viadca` **borra** el atributo en vez de escribir su nombre, por la misma
+ * razón que `sistema` en el tema: la ausencia ya significa el valor por
+ * defecto, que es lo que el `:root` de `theme.css` declara. Así el azul de
+ * marca no depende de que exista un bloque `[data-acento="viadca"]`.
+ */
+export const aplicarAcento = (acento: Acento) => {
+  const raiz = document.documentElement;
+  if (acento === "viadca") {
+    delete raiz.dataset.acento;
+    return;
+  }
+  raiz.dataset.acento = acento;
+};
 
 const esPreferencia = (valor: unknown): valor is PreferenciaDeTema =>
   typeof valor === "string" &&
@@ -56,6 +108,20 @@ const guardar = (preferencia: PreferenciaDeTema) => {
   }
 };
 
+const guardarAcento = (acento: Acento) => {
+  if (typeof window === "undefined") return;
+  try {
+    if (acento === "viadca") {
+      window.localStorage.removeItem(CLAVE_DE_ACENTO);
+    } else {
+      window.localStorage.setItem(CLAVE_DE_ACENTO, acento);
+    }
+  } catch {
+    // Igual que con el tema: sin almacenamiento, el acento se aplica en esta
+    // visita pero no se recuerda.
+  }
+};
+
 /**
  * Escribe la preferencia en el `<html>`.
  *
@@ -78,14 +144,17 @@ export const aplicarTema = (preferencia: PreferenciaDeTema) => {
 
 export type ThemeStore = {
   preferencia: PreferenciaDeTema;
+  acento: Acento;
   cambiarTema: (
     preferencia: PreferenciaDeTema,
     origen?: Element | null,
   ) => void;
+  cambiarAcento: (acento: Acento, origen?: Element | null) => void;
 };
 
 export const useThemeStore = create<ThemeStore>((set) => ({
   preferencia: leerPreferenciaGuardada(),
+  acento: leerAcentoGuardado(),
 
   /**
    * Cambia el tema con el revelado circular saliendo de `origen`.
@@ -109,6 +178,26 @@ export const useThemeStore = create<ThemeStore>((set) => ({
           guardar(preferencia);
           aplicarTema(preferencia);
           set({ preferencia });
+        });
+      },
+      { transicion: "revelado" },
+    );
+  },
+
+  /**
+   * Cambiar de acento usa el mismo revelado que cambiar de tema, y por el
+   * mismo motivo: el color cambia en toda la pantalla a la vez, así que sin
+   * transición es un salto. El `flushSync` es igual de obligatorio — ver
+   * arriba.
+   */
+  cambiarAcento: (acento, origen) => {
+    fijarOrigenDelRevelado(origen ? centroDelElemento(origen) : undefined);
+    correrTransicionDeVista(
+      () => {
+        flushSync(() => {
+          guardarAcento(acento);
+          aplicarAcento(acento);
+          set({ acento });
         });
       },
       { transicion: "revelado" },

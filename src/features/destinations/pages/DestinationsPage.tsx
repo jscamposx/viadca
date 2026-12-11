@@ -107,7 +107,10 @@ const PackageCard = ({ paquete }: { paquete: PaqueteDeCatalogo }) => {
   const tipoConfig = getTipoConfig(tipoPaquete);
 
   return (
-    <article className="group flex h-full transform-gpu flex-col overflow-hidden rounded-card border border-border-subtle bg-card transition-all duration-500 hover:-translate-y-2 hover:scale-[1.02]">
+    <article
+      data-superficie
+      className="group flex h-full transform-gpu flex-col overflow-hidden rounded-card border border-border-subtle bg-card transition-all duration-500 hover:-translate-y-2 hover:scale-[1.02]"
+    >
       {/* Imagen del paquete */}
       <div className="relative overflow-hidden">
         <OptimizedImage
@@ -451,7 +454,7 @@ const DestinationsPage = () => {
         initial={filters}
       />
 
-      <main id="main-content" className="flex min-h-screen flex-col bg-window">
+      <main id="main-content" className="flex min-h-dvh flex-col bg-window">
         {/* Hero Section */}
         <DestinationsHero />
 

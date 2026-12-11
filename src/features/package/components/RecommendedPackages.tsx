@@ -131,6 +131,7 @@ const DestinationCard = React.memo(function DestinationCard({
 
   return (
     <article
+      data-superficie
       className={`rounded-card bg-card ${compact ? "w-[250px] min-w-[250px] snap-start" : ""} group flex h-full transform-gpu flex-col overflow-hidden border border-border-subtle transition-all duration-500 md:hover:-translate-y-2 md:hover:scale-[1.02]`}
     >
       <div className="relative overflow-hidden">

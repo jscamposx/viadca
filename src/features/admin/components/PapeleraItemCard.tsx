@@ -65,6 +65,7 @@ const PapeleraItemCard = ({
 
   return (
     <div
+      data-superficie
       className={`group flex h-auto flex-col overflow-hidden rounded-card border bg-card transition-all duration-300 ${
         isCritical
           ? "border-destructive/25 bg-destructive/10"

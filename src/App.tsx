@@ -6,6 +6,7 @@ import QueryProvider from "@/app/providers/QueryProvider";
 import ProtectedRoute from "@/app/ProtectedRoute";
 import { perezosa, precargarPublicas } from "@/app/perezosa";
 import useNavegacionAnimada from "@/app/useNavegacionAnimada";
+import usePrecargaAlApuntar from "@/app/usePrecargaAlApuntar";
 import { ASCII_ALIASES, ROUTES, adminChildPath } from "./app/routes";
 import NotFoundPage from "./app/NotFoundPage";
 import SkipLink from "./app/SkipLink";
@@ -220,6 +221,7 @@ function AppRoutes() {
   const location = useNavegacionAnimada();
 
   usePrecargaDeRutas();
+  usePrecargaAlApuntar();
 
   return (
     <>

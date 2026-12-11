@@ -35,7 +35,7 @@ class ErrorBoundary extends React.Component<
   render() {
     if (this.state.hasError) {
       return (
-        <div className="flex min-h-screen flex-col items-center justify-center bg-accent/10 px-6 text-center">
+        <div className="flex min-h-dvh flex-col items-center justify-center bg-accent/10 px-6 text-center">
           <div className="max-w-md rounded-card border border-accent/25 bg-card p-8 backdrop-blur">
             <h1 className="mb-3 text-2xl font-bold text-fg">
               Ha ocurrido un error

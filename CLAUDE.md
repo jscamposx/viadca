@@ -663,6 +663,156 @@ El panel de admin queda fuera de la **precarga ociosa** a propósito: son los
 chunks más grandes y solo le sirven a quien va a entrar. Sí entra en la espera
 al navegar, como todo lo demás.
 
+### El tema oscuro elegido a mano: la página no pintaba su fondo
+
+El defecto más caro de esta pasada, y lo interesante es **por qué ningún
+barrido anterior lo vio**.
+
+`html`, `body` y `#root` eran transparentes —está escrito tres apartados más
+abajo como un hecho del detector— y el primer fondo pintado era un `<main>`
+con **`bg-card`**, que en oscuro es `rgba(255,255,255,.08)`. Es decir: el
+fondo de la página lo ponía el **lienzo del navegador**, no la página.
+
+Mientras el tema venga de `prefers-color-scheme`, eso funciona: el lienzo ya
+es oscuro. **El selector de apariencia rompió esa suposición.** Un visitante
+con el sistema en claro que elige "Oscuro" se queda con el lienzo **blanco** y
+los tokens oscuros. Medido contra el build: el `bg-card` de página compone a
+**blanco puro** y el texto claro encima da **1,00:1**. Invisible, literal.
+
+El arreglo son tres líneas en `theme.css` —`html, body { background-color:
+var(--color-window) }`— y el mismo par pasa a **9,59:1**. Verificado también
+al revés: componiendo contra un lienzo blanco a mano, el valor viejo sigue
+dando 1,00, así que el aprobado no es un aprobado falso.
+
+De paso se corrigió la causa de fondo, que es un mal uso de token: **ocho
+páginas usaban `bg-card` como fondo de página entera**. Una tarjeta
+translúcida no es una superficie de ventana; para eso está `bg-window`, que es
+opaco en los dos temas. En `HomePage` llegaban a apilarse dos `bg-card`, uno
+dentro del otro.
+
+**La lección de método**, que es la de siempre en este archivo con una vuelta
+de tuerca: el barrido de modo oscuro medía con el tema **del sistema**, así
+que medía justo el caso en el que el defecto no aparece. Una pantalla no se
+mide en el estado en que la dejaste: se mide en los estados que el usuario
+puede alcanzar. Desde que hay selector, "oscuro" y "oscuro elegido con el
+sistema en claro" son **dos estados distintos**.
+
+### El puntero: Tailwind 4 lo quitó y nadie lo repuso
+
+Decenas de botones de toda la app se veían como texto muerto al pasar el
+ratón. No era una clase olvidada en un componente: **Tailwind 3 ponía
+`cursor: pointer` sobre `button` en su preflight y Tailwind 4 lo quitó**, y el
+valor por defecto del navegador es la flecha. Comprobado en el CSS del build:
+el preflight emite `appearance: button` y ningún `cursor`, y en el repo no
+había ninguna regla que lo repusiera.
+
+Va como **una** regla base en `index.css`, no como un `cursor-pointer` en
+doscientos sitios. `:disabled` y `[aria-disabled]` quedan fuera: anunciar con
+el puntero que algo se pulsa cuando no se pulsa es mentir.
+
+### Logos monocromos en oscuro: medido sobre los píxeles, no a ojo
+
+El logo de Viadca y los de partners desaparecían en oscuro. La pregunta no era
+_si_ aplicar un filtro, sino cuál, y eso se decidió leyendo el archivo:
+`viadcalogo.avif` es **29,5% azul de marca y 22,8% casi-negro** sobre
+transparencia; los de partners son **99,9% negro puro**.
+
+Ese casi-negro contra la headerbar oscura da **1,00:1**. Con
+`invert(1) hue-rotate(180deg)`, medido aplicando el filtro en un canvas y
+muestreando el resultado:
+
+|                  | sin filtro | `invert + hue-rotate` | `brightness(0) invert(1)` |
+| ---------------- | ---------- | --------------------- | ------------------------- |
+| las letras       | **1,00:1** | **7,25:1**            | 11,58:1                   |
+| el azul de marca | 3,61:1     | **3,61:1 (idéntico)** | — (desaparece)            |
+
+Gana el del medio y no el del contraste más alto: un cian invertido y girado
+180 grados **vuelve a sí mismo**, así que el azul de marca sale intacto,
+mientras que `brightness(0) invert(1)` pinta el logo entero de blanco. Más
+número a cambio de borrar la marca.
+
+Un gris o un negro puro no tienen tono, así que el giro no les hace nada: por
+eso la **misma** clase sirve para los dos casos, el logo mixto y la silueta
+negra.
+
+### Varios acentos, y por qué no rompe "un solo acento"
+
+La regla 6 dice "una rampa de neutro, **un** acento". Sigue siendo cierta: lo
+que hay ahora son **ocho juegos alternativos del mismo token**, y en una visita
+dada hay uno activo. Lo que cambia es cuál, no cuántos. Es el modelo de GNOME
+47, que es de donde salen los tonos.
+
+**Ningún valor se eligió a ojo**, porque las restricciones de los cuatro
+tokens no son la misma: `accent` en claro es texto sobre blanco, `accent-bg`
+lleva texto blanco **encima**, y `accent` en oscuro es texto sobre `#242424`.
+Cada uno se calculó buscando la luminosidad que alcanza su objetivo, y se
+verificó después en el navegador sobre el CSS del build: el verde en oscuro da
+**5,49:1** de texto sobre la ventana y **4,58:1** de blanco sobre el relleno.
+
+Dos cosas del mecanismo que no se pueden mover sin romperlo en silencio:
+
+- **`viadca` borra el atributo en vez de escribir su nombre**, igual que
+  `sistema` en el tema. Así el azul de marca es lo que declara el `:root` y no
+  depende de que exista un bloque para el valor por defecto. Hay una prueba que
+  lo fija.
+- **El orden de los tres grupos de bloques es parte del mecanismo.** El claro
+  `:root[data-acento]` tiene la misma especificidad que
+  `:root[data-theme="light"]` y tiene que ir después; los dos de oscuro suben
+  especificidad para ganarle a su vez. Mover uno deja un tema pintando el
+  acento del otro, sin aviso.
+
+La muestra de color de cada botón va en `style` y no en una clase: son valores
+de dato, no de diseño, y Tailwind no puede generar una utilidad por hex de una
+lista. Es el mismo caso que los hex de marcas ajenas que la sección 6 exceptúa.
+
+### Menús que se despliegan al apuntar
+
+Portado de "Casa Inteligente". Tres cosas que no son obvias:
+
+- **El cierre lleva retraso y la apertura no.** Entre el botón y el popover hay
+  el hueco del margen, así que al bajar el puntero se sale un instante: sin
+  retraso el menú se cierra justo cuando el usuario va a entrar en él.
+- **Los manejadores van en el envoltorio**, no en el botón, para que el popover
+  cuente como "apuntado" y moverse a una fila no dispare un `leave`.
+- **`pointerType: "touch"` no abre nada.** En táctil no hay hover: el primer
+  toque sería a la vez apuntar y pulsar, y el menú se abriría sin que nadie lo
+  pida. Hay dos pruebas, una por tipo de puntero.
+
+La salida se ve porque `useCierreAnimado` mantiene el nodo montado mientras
+dura. **Ahí no hace falta `flushSync`**, que `LightboxModal` sí necesita, y la
+diferencia merece quedar escrita: allí el cierre lo dispara un manejador que
+lee `getAnimations()` en la misma vuelta, antes de que React haya pintado la
+clase de salida; aquí `cerrando` se **deriva del render**, así que cuando el
+efecto corre el DOM ya la lleva puesta. Lo garantiza el ciclo de React, no una
+llamada explícita.
+
+### Precargar al apuntar, y el origen de vuelta en toda tarjeta
+
+Dos ajustes a la navegación de la sección anterior.
+
+**`usePrecargaAlApuntar`** adelanta, al pasar el ratón por un enlace interno,
+el chunk de su ruta y las imágenes diferidas que hay dentro. La segunda es la
+que se ve: las tarjetas llevan `loading="lazy"` a partir de la tercera, así que
+la transición recortaba la página nueva al rectángulo de una tarjeta **vacía**.
+Va por delegación en el documento, no con un `onMouseEnter` por componente, así
+que vale para todo enlace sin tocar ninguno. **Medido con control**: la tarjeta
+apuntada pasa a `eager` y carga; una idéntica sin apuntar sigue diferida y sin
+cargar.
+
+**`data-superficie` en cuatro tarjetas más** (`/paquetes`, recomendados, y las
+dos del panel). Donde el `<Link>` es un "Ver más" pequeño dentro de la tarjeta,
+la transición salía de **ese botón**. Medido en `/paquetes`: el enlace es de
+**72×20** y el `<article>` de **340×396**. Con el atributo, el recorte aplicado
+—`inset(65px calc(100% - 404px) calc(100% - 460.5px) 64px round 16px)`— es
+idéntico al rectángulo de la tarjeta.
+
+**Ojo con cómo se mide esto, que es una trampa ya documentada y en la que volví
+a caer**: pulsar la primera tarjeta del DOM mide el **respaldo centrado**
+—`512×344` con `round 28px`, que es `PROPORCION_DE_RESPALDO` por el viewport—
+porque `superficieVisible` descarta lo que está fuera de pantalla. Hay que
+pulsar una tarjeta **a la vista**, o lo que se verifica es el camino
+equivocado.
+
 ### Cero pantallas de carga, y cómo se decidió qué era una
 
 No hay ni un `animate-spin` en todo `src` —comprobado también en el DOM del

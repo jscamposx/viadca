@@ -176,7 +176,7 @@ const AdminDashboard = () => {
   }, []);
 
   return (
-    <div className="relative min-h-screen bg-card p-3 sm:p-4 lg:p-6">
+    <div className="relative min-h-dvh bg-window p-3 sm:p-4 lg:p-6">
       <div className="relative mx-auto max-w-7xl space-y-6">
         {/* Header */}
         <div className="rounded-card border border-border-subtle bg-card p-4 sm:p-6">

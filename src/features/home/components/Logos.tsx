@@ -234,7 +234,7 @@ const Logos = ({ logos: logosProp }: { logos?: LogoDeMarquesina[] }) => {
                         height={logo.height || undefined}
                         className={`${
                           logo.h || "h-16"
-                        } w-auto drop-shadow grayscale transition-all duration-500 ease-linear hover:grayscale-0 focus-visible:ring-2 focus-visible:ring-accent/30 focus-visible:ring-offset-2 focus-visible:outline-none`}
+                        } logo-adaptativo w-auto drop-shadow grayscale transition-all duration-500 ease-linear hover:grayscale-0 focus-visible:ring-2 focus-visible:ring-accent/30 focus-visible:ring-offset-2 focus-visible:outline-none`}
                         decoding="async"
                         loading="lazy"
                         draggable="false" // Buena práctica en carruseles para evitar arrastrar la imagen fantasma

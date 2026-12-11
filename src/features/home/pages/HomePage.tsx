@@ -108,7 +108,7 @@ const Home = () => {
         id="main-content"
         role="main"
         aria-label="Contenido principal"
-        className="min-h-screen overflow-x-hidden bg-card"
+        className="min-h-dvh overflow-x-hidden bg-window"
       >
         <Hero />
         <Carousel />

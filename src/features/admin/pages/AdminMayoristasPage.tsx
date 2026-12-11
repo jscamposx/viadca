@@ -319,7 +319,7 @@ const AdminMayoristasPage = () => {
   }
 
   return (
-    <div className="min-h-screen bg-window p-2 sm:p-4 lg:p-6">
+    <div className="min-h-dvh bg-window p-2 sm:p-4 lg:p-6">
       <div className="mx-auto max-w-7xl">
         <AdminHeaderCard
           title="Gestión de Mayoristas"

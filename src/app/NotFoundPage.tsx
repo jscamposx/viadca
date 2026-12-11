@@ -19,7 +19,7 @@ const NotFoundPage = () => {
   return (
     <main
       id="main-content"
-      className="flex min-h-screen flex-col items-center justify-center bg-window px-6 text-center"
+      className="flex min-h-dvh flex-col items-center justify-center bg-window px-6 text-center"
     >
       <p className="mb-3 font-mono text-sm text-muted">404</p>
       <h1 className="mb-4 text-3xl font-semibold tracking-tight text-fg sm:text-4xl">

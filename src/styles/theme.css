@@ -9,6 +9,49 @@
    prefers-color-scheme. Se puede forzar con <html data-theme="light|dark">.
    ============================================================================ */
 
+/*
+  La pagina pinta su propio fondo.
+
+  Sin esto, `html`, `body` y `#root` son transparentes y el fondo lo pone el
+  **lienzo del navegador**. Medido: con el lienzo en blanco, un `bg-card` de
+  pagina —que en oscuro es blanco al 8%— compone a **blanco puro**, y el texto
+  claro encima da **1,00:1**. Es decir, invisible. Con el fondo pintado aqui,
+  el mismo par da **9,59:1**.
+
+  Es un fallo que solo aparece si el visitante **elige** oscuro teniendo el
+  sistema en claro, que es justo el caso que el selector de apariencia hizo
+  posible. Por eso no salio en los barridos anteriores: median el tema del
+  sistema, donde el lienzo ya venia oscuro.
+*/
+html,
+body {
+  background-color: var(--color-window);
+}
+
+/*
+  Dos variantes que miran también la altura.
+
+  Medido en el navegador contra `pnpm preview`: un teléfono en apaisado mide
+  **844 × 390**, así que dispara `md:` (≥768px) y recibe el tratamiento de
+  tablet —panel decorativo de media pantalla, titular de 90px— con 390px de
+  alto para enseñarlo. En `/iniciar-sesion` el formulario medía 696px dentro
+  de 390 visibles, con el pie pintado encima del campo de contraseña; en la
+  home el `<h1>` solo ya se comía la pantalla entera.
+
+  `md:` no miente: es que solo describe **la mitad** del dispositivo. Por eso
+  la salida no es pelear la cascada con un `corto:` encima de un `md:` —que
+  depende del orden en que Tailwind emite las variantes, y eso no está escrito
+  en ningún sitio— sino **una sola condición** que diga lo que de verdad se
+  quiere: ancho de tablet Y alto suficiente para un diseño de dos paneles.
+
+  El corte en 34rem (544px) separa el teléfono apaisado más alto que existe
+  (~540px, los plegables) de un iPad en apaisado (768px). Una ventana de
+  escritorio con poca altura también cae en `corto`, y ahí el ajuste es
+  igual de correcto.
+*/
+@custom-variant amplio (@media (min-width: 48rem) and (min-height: 34rem));
+@custom-variant corto (@media (max-height: 34rem));
+
 :root {
   color-scheme: light dark;
 
@@ -253,4 +296,190 @@
   --duration-abrir: var(--vd-duration-abrir);
   --duration-cerrar: var(--vd-duration-cerrar);
   --ease-suave: var(--vd-ease-suave);
+}
+
+/* ============================================================================
+   ACENTOS
+
+   La regla del sistema sigue siendo "un acento", no siete a la vez: lo que
+   hay aquí son **siete juegos alternativos del mismo token**, y en una visita
+   dada solo uno está activo. Es el mismo modelo que GNOME 47, que es de donde
+   salen los tonos.
+
+   Sin `data-acento` no se aplica ninguno y queda el azul de marca `#0b4fa3`,
+   que es el `theme-color` de `index.html`. Es decir, el valor por defecto no
+   cambia para nadie que no elija.
+
+   **Ningún valor de aquí se eligió a ojo.** Cada uno se calculó buscando la
+   luminosidad que alcanza su objetivo de contraste, porque las restricciones
+   de los cuatro tokens no son la misma:
+   - `accent` en claro es **texto sobre blanco** → ≥4,8:1 contra `#ffffff`.
+   - `accent-bg` lleva texto blanco encima → ≥4,6:1 contra `#ffffff`.
+     En claro las dos restricciones coinciden, y por eso comparten valor,
+     igual que ya hacía el azul.
+   - `accent` en oscuro es **texto sobre `#242424`** → ≥5,5:1 contra la
+     ventana oscura.
+
+   **El orden de estos bloques es parte del mecanismo.** Los tres tienen que
+   ir después de los bloques base de tema, y entre ellos en este orden:
+   el claro `:root[data-acento]` (0,2,0) tiene que ganar a
+   `:root[data-theme="light"]`, que es la misma especificidad y va antes; y
+   los dos de oscuro suben especificidad para ganarle a su vez. Mover uno de
+   sitio deja un tema pintando el acento del otro, en silencio.
+   ============================================================================ */
+
+:root[data-acento="teal"] {
+  --vd-accent: #1e7d8d;
+  --vd-accent-bg: #1e7d8d;
+  --vd-accent-bg-hover: #186773;
+  --vd-accent-fg: #ffffff;
+  --vd-accent-on-image: #28a8bf;
+}
+
+:root[data-acento="verde"] {
+  --vd-accent: #33813e;
+  --vd-accent-bg: #33813e;
+  --vd-accent-bg-hover: #2a6a33;
+  --vd-accent-fg: #ffffff;
+  --vd-accent-on-image: #45ae53;
+}
+
+:root[data-acento="naranja"] {
+  --vd-accent: #c64900;
+  --vd-accent-bg: #c64900;
+  --vd-accent-bg-hover: #a33c00;
+  --vd-accent-fg: #ffffff;
+  --vd-accent-on-image: #ff6d18;
+}
+
+:root[data-acento="rojo"] {
+  --vd-accent: #e01c33;
+  --vd-accent-bg: #e01c33;
+  --vd-accent-bg-hover: #b8172a;
+  --vd-accent-fg: #ffffff;
+  --vd-accent-on-image: #ee7482;
+}
+
+:root[data-acento="rosa"] {
+  --vd-accent: #ca3781;
+  --vd-accent-bg: #ca3781;
+  --vd-accent-bg-hover: #a52d69;
+  --vd-accent-fg: #ffffff;
+  --vd-accent-on-image: #dc7bab;
+}
+
+:root[data-acento="morado"] {
+  --vd-accent: #a24ebc;
+  --vd-accent-bg: #a24ebc;
+  --vd-accent-bg-hover: #84409a;
+  --vd-accent-fg: #ffffff;
+  --vd-accent-on-image: #bf85d1;
+}
+
+:root[data-acento="pizarra"] {
+  --vd-accent: #607585;
+  --vd-accent-bg: #607585;
+  --vd-accent-bg-hover: #4f606d;
+  --vd-accent-fg: #ffffff;
+  --vd-accent-on-image: #8a9caa;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"])[data-acento="teal"] {
+    --vd-accent: #28a8bf;
+    --vd-accent-bg: #1f8091;
+    --vd-accent-bg-hover: #2597ab;
+    --vd-accent-fg: #ffffff;
+  }
+
+  :root:not([data-theme="light"])[data-acento="verde"] {
+    --vd-accent: #45ae53;
+    --vd-accent-bg: #358540;
+    --vd-accent-bg-hover: #3f9c4c;
+    --vd-accent-fg: #ffffff;
+  }
+
+  :root:not([data-theme="light"])[data-acento="naranja"] {
+    --vd-accent: #ff6d18;
+    --vd-accent-bg: #cb4b00;
+    --vd-accent-bg-hover: #f05800;
+    --vd-accent-fg: #ffffff;
+  }
+
+  :root:not([data-theme="light"])[data-acento="rojo"] {
+    --vd-accent: #ee7482;
+    --vd-accent-bg: #e42138;
+    --vd-accent-bg-hover: #ea4055;
+    --vd-accent-fg: #ffffff;
+  }
+
+  :root:not([data-theme="light"])[data-acento="rosa"] {
+    --vd-accent: #dc7bab;
+    --vd-accent-bg: #cb3d84;
+    --vd-accent-bg-hover: #d55a99;
+    --vd-accent-fg: #ffffff;
+  }
+
+  :root:not([data-theme="light"])[data-acento="morado"] {
+    --vd-accent: #bf85d1;
+    --vd-accent-bg: #a553be;
+    --vd-accent-bg-hover: #b56ccb;
+    --vd-accent-fg: #ffffff;
+  }
+
+  :root:not([data-theme="light"])[data-acento="pizarra"] {
+    --vd-accent: #8a9caa;
+    --vd-accent-bg: #637888;
+    --vd-accent-bg-hover: #758b9b;
+    --vd-accent-fg: #ffffff;
+  }
+}
+
+:root[data-theme="dark"][data-acento="teal"] {
+  --vd-accent: #28a8bf;
+  --vd-accent-bg: #1f8091;
+  --vd-accent-bg-hover: #2597ab;
+  --vd-accent-fg: #ffffff;
+}
+
+:root[data-theme="dark"][data-acento="verde"] {
+  --vd-accent: #45ae53;
+  --vd-accent-bg: #358540;
+  --vd-accent-bg-hover: #3f9c4c;
+  --vd-accent-fg: #ffffff;
+}
+
+:root[data-theme="dark"][data-acento="naranja"] {
+  --vd-accent: #ff6d18;
+  --vd-accent-bg: #cb4b00;
+  --vd-accent-bg-hover: #f05800;
+  --vd-accent-fg: #ffffff;
+}
+
+:root[data-theme="dark"][data-acento="rojo"] {
+  --vd-accent: #ee7482;
+  --vd-accent-bg: #e42138;
+  --vd-accent-bg-hover: #ea4055;
+  --vd-accent-fg: #ffffff;
+}
+
+:root[data-theme="dark"][data-acento="rosa"] {
+  --vd-accent: #dc7bab;
+  --vd-accent-bg: #cb3d84;
+  --vd-accent-bg-hover: #d55a99;
+  --vd-accent-fg: #ffffff;
+}
+
+:root[data-theme="dark"][data-acento="morado"] {
+  --vd-accent: #bf85d1;
+  --vd-accent-bg: #a553be;
+  --vd-accent-bg-hover: #b56ccb;
+  --vd-accent-fg: #ffffff;
+}
+
+:root[data-theme="dark"][data-acento="pizarra"] {
+  --vd-accent: #8a9caa;
+  --vd-accent-bg: #637888;
+  --vd-accent-bg-hover: #758b9b;
+  --vd-accent-fg: #ffffff;
 }

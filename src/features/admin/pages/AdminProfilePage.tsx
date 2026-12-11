@@ -169,7 +169,7 @@ const AdminProfilePage = () => {
   const roleStyle = getRoleStyle(user?.rol);
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-divider pb-12 font-sans">
+    <div className="relative min-h-dvh overflow-hidden bg-divider pb-12 font-sans">
       {/* --- BANNER SUPERIOR DE COLOR SÓLIDO (Sin degradado) --- */}
       <div className="absolute top-0 left-0 z-0 h-72 w-full bg-accent-bg">
         {/* Patrón decorativo sutil */}

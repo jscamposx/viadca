@@ -190,7 +190,7 @@ const Carousel = () => {
   return (
     <section
       ref={containerRef}
-      className="flex min-h-screen w-full items-center justify-center bg-card px-6 py-16 font-sans md:px-12"
+      className="flex min-h-dvh w-full items-center justify-center bg-window px-6 py-16 font-sans md:px-12"
     >
       <div className="mx-auto w-full max-w-375">
         <div className="mb-8 flex flex-col items-center justify-between gap-4 sm:mb-12 sm:flex-row sm:gap-0">

@@ -97,7 +97,7 @@ const Footer = ({ contactInfo, contactLoading }: FooterProps) => {
                   width={200}
                   height={64}
                   sizes="(max-width:640px) 160px, 180px"
-                  className="h-16 w-auto transition-transform duration-300 hover:scale-105"
+                  className="logo-adaptativo h-16 w-auto transition-transform duration-300 hover:scale-105"
                   placeholder={false}
                   lazy={true}
                   fetchPriority="low"

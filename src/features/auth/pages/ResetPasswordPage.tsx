@@ -84,7 +84,7 @@ const ResetPasswordPage = () => {
   // Vista para token inválido
   if (!token) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-destructive/10 p-4">
+      <div className="flex min-h-dvh items-center justify-center bg-destructive/10 p-4">
         <div className="w-full max-w-[28rem] sm:max-w-md md:max-w-lg">
           {/* Volver al inicio - Mobile */}
           <div className="mb-6 sm:hidden">
@@ -166,7 +166,7 @@ const ResetPasswordPage = () => {
   // Vista para restablecimiento exitoso
   if (isSuccess) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-success/10 p-4">
+      <div className="flex min-h-dvh items-center justify-center bg-success/10 p-4">
         <div className="w-full max-w-[28rem] sm:max-w-md md:max-w-lg">
           {/* Volver al inicio - Mobile */}
           <div className="mb-6 sm:hidden">
@@ -236,7 +236,7 @@ const ResetPasswordPage = () => {
   return (
     <main
       id="main-content"
-      className="flex min-h-screen items-center justify-center bg-accent/10 p-4"
+      className="flex min-h-dvh items-center justify-center bg-accent/10 p-4"
     >
       <div className="w-full max-w-[28rem] sm:max-w-md md:max-w-lg">
         {/* Volver al inicio - Mobile */}

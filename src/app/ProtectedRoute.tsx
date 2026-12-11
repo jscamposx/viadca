@@ -100,7 +100,7 @@ const ProtectedRoute = ({
   // Verificar rol si es requerido
   if (requiredRole && user?.rol !== requiredRole) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-window p-4">
+      <div className="flex min-h-dvh items-center justify-center bg-window p-4">
         <div className="max-w-md text-center">
           <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-destructive/10 p-4">
             <svg

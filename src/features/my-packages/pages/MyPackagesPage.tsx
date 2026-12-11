@@ -39,7 +39,7 @@ const MyPackagesPage = () => {
   // Si no está autenticado
   if (!autenticado) {
     return (
-      <div className="flex min-h-screen flex-col bg-window">
+      <div className="flex min-h-dvh flex-col bg-window">
         <UnifiedNav />
         <main className="flex flex-grow items-center justify-center px-4 pt-24 pb-12 md:pt-28">
           <div className="w-full max-w-lg">
@@ -192,7 +192,7 @@ const MyPackagesPage = () => {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-window">
+    <div className="flex min-h-dvh flex-col bg-window">
       <UnifiedNav />
 
       <main className="container mx-auto max-w-7xl flex-grow px-4 pt-24 pb-12 sm:px-6 md:pt-28 md:pb-16 lg:px-8">

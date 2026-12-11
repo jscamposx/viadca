@@ -6,6 +6,67 @@
 @import "./styles/theme.css";
 @import "./styles/animations.css";
 
+/*
+  El puntero de mano en lo que se pulsa.
+
+  Tailwind 3 lo ponia en su preflight; **Tailwind 4 lo quito**, y el valor por
+  defecto del navegador para `<button>` es la flecha. Comprobado en el CSS del
+  build: el preflight pone `appearance: button` y ningun `cursor`, y en el
+  repo no habia ninguna regla que lo repusiera. Resultado: decenas de botones
+  por toda la app se veian como texto muerto al pasar por encima, salvo los
+  pocos que escribian `cursor-pointer` a mano.
+
+  Va aqui y no en cada componente porque es exactamente lo que una regla base
+  resuelve: un `cursor-pointer` suelto en 200 sitios es la clase de deuda que
+  este repo lleva documentada en otros cinco apartados.
+
+  `:disabled` queda fuera a proposito: un control deshabilitado no se pulsa, y
+  anunciar que si con el puntero es mentir.
+*/
+/*
+  Logos monocromos que sobreviven al modo oscuro.
+
+  El problema, medido sobre los pixeles reales del archivo: `viadcalogo.avif`
+  es **22,8% casi-negro** (las letras) sobre fondo transparente, y ese negro
+  contra la headerbar oscura da **1,00:1**. Las letras no es que se lean mal:
+  no estan. Los logos de partners son peor caso y mas facil: **99,9% negro
+  puro**.
+
+  `invert(1) hue-rotate(180deg)` es la combinacion correcta y no una
+  aproximacion: invertir sube la luminosidad y el giro de tono devuelve el
+  matiz a donde estaba. Medido con el filtro aplicado en un canvas:
+  - las letras pasan de **1,00:1** a **7,25:1**;
+  - el azul de marca sale **identico** (`0,144,192`, 3,61:1), porque un cian
+    invertido y girado 180 grados vuelve a si mismo;
+  - un gris o un negro puro no tienen tono, asi que el giro no les hace nada y
+    quedan en blanco.
+
+  La alternativa era `brightness(0) invert(1)`, que da 11,58:1 pero pinta el
+  logo entero de blanco: mas contraste a cambio de borrar la marca. Se
+  descarto por eso, no por el numero.
+*/
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .logo-adaptativo {
+    filter: invert(1) hue-rotate(180deg);
+  }
+}
+
+:root[data-theme="dark"] .logo-adaptativo {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+:where(
+  button,
+  summary,
+  [role="button"],
+  [role="radio"],
+  [role="tab"],
+  [role="option"],
+  label[for]
+):not(:disabled, [aria-disabled="true"]) {
+  cursor: pointer;
+}
+
 .scrollbar-hide {
   scrollbar-width: none;
 

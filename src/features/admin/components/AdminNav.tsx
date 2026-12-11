@@ -126,7 +126,7 @@ const AdminNav = ({
       <aside
         aria-label="Secciones del panel"
         className={cn(
-          "fixed top-0 left-0 z-40 hidden h-screen flex-col border-r border-border-subtle bg-headerbar p-3 lg:flex",
+          "fixed top-0 left-0 z-40 hidden h-dvh flex-col border-r border-border-subtle bg-headerbar p-3 lg:flex",
           isOpen ? "w-64" : "w-20",
         )}
       >

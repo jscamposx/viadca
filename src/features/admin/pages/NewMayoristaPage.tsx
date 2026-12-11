@@ -112,7 +112,7 @@ const NewMayoristaPage = () => {
   if (isLoadingData) return null;
 
   return (
-    <div className="min-h-screen bg-window p-2 sm:p-4 lg:p-6">
+    <div className="min-h-dvh bg-window p-2 sm:p-4 lg:p-6">
       <div className="mx-auto w-full max-w-4xl">
         {/* Header mejorado */}
         <div className="mb-4 rounded-card border border-accent/25 bg-card p-4 sm:mb-6 sm:p-6">

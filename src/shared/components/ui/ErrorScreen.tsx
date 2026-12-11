@@ -28,7 +28,7 @@ const ErrorScreen = ({
   message?: unknown;
   onRetry?: () => void;
 }) => (
-  <div className="flex min-h-screen flex-col items-center justify-center bg-window p-4">
+  <div className="flex min-h-dvh flex-col items-center justify-center bg-window p-4">
     <div className="max-w-md rounded-card bg-destructive/10 p-6 text-center">
       <div className="mb-3 text-5xl text-destructive">⚠️</div>
       <h2 className="mb-2 text-xl font-bold text-destructive">{title}</h2>

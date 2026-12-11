@@ -57,6 +57,23 @@
           } else if (elegido === "claro") {
             document.documentElement.dataset.theme = "light";
           }
+
+          /*
+            El acento, por la misma razón y con la misma regla: "viadca" es el
+            valor por defecto y no escribe atributo, así que lo que se guarda
+            es solo un acento distinto del de marca. La lista vive en
+            `app/themeStore.ts` y está duplicada aquí a propósito, porque este
+            script no puede importar nada.
+          */
+          var acento = window.localStorage.getItem("viadca_acento");
+          if (
+            acento &&
+            ["teal", "verde", "naranja", "rojo", "rosa", "morado", "pizarra"].indexOf(
+              acento,
+            ) !== -1
+          ) {
+            document.documentElement.dataset.acento = acento;
+          }
         } catch (e) {
           /* Almacenamiento bloqueado: se sigue al sistema, que es el defecto. */
         }

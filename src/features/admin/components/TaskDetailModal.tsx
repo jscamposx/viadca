@@ -134,7 +134,7 @@ const TaskDetailModal = ({
         showClose={false}
         className="max-w-3xl p-0"
       >
-        <div className="max-h-[85vh] overflow-y-auto">
+        <div className="max-h-[85dvh] overflow-y-auto">
           {/* Header */}
           <div className="relative border-b border-border-subtle bg-accent/10 px-6 py-5">
             <div className="flex items-center justify-between">
@@ -168,7 +168,7 @@ const TaskDetailModal = ({
           </div>
 
           {/* Body */}
-          <div className="max-h-[70vh] overflow-y-auto px-6 py-5">
+          <div className="max-h-[70dvh] overflow-y-auto px-6 py-5">
             <div className="space-y-6">
               {/* Información del Usuario */}
               <section>
