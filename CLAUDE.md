@@ -111,6 +111,77 @@ vende viajes, no es un diálogo de escritorio.
   Para añadir un serif hay que declarar el token y quitar esa regla.
 - Claro y oscuro por `prefers-color-scheme`, con `color-scheme: light dark`.
 
+### Movimiento: ventanas que se abren
+
+Portado del sistema de movimiento de **"Casa Inteligente"**. Lo que se trajo
+no es el aspecto, es el mecanismo: la curva de abrir y cerrar no es un
+bezier, es un **muelle integrado numéricamente y emitido como `linear()` de
+CSS**. El navegador interpola entre las muestras, así que hay física de
+rebote **sin un frame de animación en JavaScript** y sin dependencia de
+animación.
+
+`shared/utils/spring.ts` es el generador y **su prueba es la fuente**: los
+snapshots en línea son literalmente los valores escritos en el `:root` de
+`theme.css`. Si se toca un parámetro de `MUELLES`, la prueba falla y lo que
+imprime es lo que hay que pegar en el CSS. El token y su origen no se pueden
+desincronizar en silencio.
+
+Hoy lo usa el `Dialog` de Radix —y por tanto `ConfirmDialog` y
+`TaskDetailModal`—, que antes aparecía y desaparecía de golpe. Se engancha
+por `data-state`, el atributo que Radix pone en `Content` y `Overlay`, y
+**no hace falta nada más**: comprobado leyendo la fuente instalada,
+`@radix-ui/react-presence` lee `animationName` y espera el `animationend`
+antes de desmontar. Por eso el cierre se ve. Es justo la parte que el
+proyecto original resuelve a mano, porque ahí el `<dialog>` nativo se cierra
+de golpe y su `useAnimatedDialog` tiene que esperar a `getAnimations()` con
+un `flushSync` y un plazo de respaldo. **`LightboxModal` sigue sin
+animación**: es un portal propio con `if (!isOpen) return null`, así que
+animar su salida pide portar esa espera.
+
+Cuatro cosas que se midieron y conviene no repetir:
+
+- **El `reposo` de 0,008 no es decorativo**, y se me había olvidado al
+  portarlo. Con la distancia por defecto (0,0005) el muestreo sigue hasta que
+  el muelle se para de verdad y añade una cola de `1, 1, 1.001, …, 1` que
+  **nadie ve**: `abrir` daba **467 ms** en vez de 317. Importa porque Radix
+  espera el `animationend`, así que la cola se paga en el cierre.
+- **`@theme inline` no emite las variables a `:root`**, solo inlinea su valor
+  en las utilidades que genera. Declarado solo ahí, un `var(--ease-abrir)`
+  desde `animations.css` no resuelve y la animación sale **lineal sin
+  avisar**. Comprobado grepeando el CSS del build. Por eso el valor vive en
+  `:root` como `--vd-*` y el `@theme` lo aliasa, que es el patrón que
+  `theme.css` ya usa con los colores.
+- **El centrado y la escala no se pisan, y hay una razón.** Medido en el CSS
+  del build: `-translate-x-1/2` de Tailwind 4 emite la propiedad `translate`
+  **suelta**, no `transform`. Los keyframes escriben `transform: scale()`,
+  que es otra propiedad, así que el navegador compone las dos. Si algún día
+  el centrado pasara a `transform`, el keyframe lo pisaría y el diálogo
+  saltaría a la esquina al animar.
+- **`cn()` necesitaba la escala declarada**, y lo destapó el control de la
+  prueba al fallar. Había escrito que entrar y salir sobreviven juntas "por
+  tener variantes distintas"; falso. twMerge solo conoce los cinco valores de
+  fábrica de `animate-*`, así que `animate-ventana-entra` no entraba en
+  ningún grupo y las dos clases se quedaban **sin verse en conflicto** — el
+  mismo aviso que ya estaba escrito para `rounded-card`. Ya está declarada.
+
+Dos desviaciones deliberadas del original, las dos por Adwaita: entra desde
+`scale(0.96)` con rebote 0,12 y no desde `scale(0)` con 0,25 —la ventana
+aparece donde va a estar, no crece desde la nada, que es lo que hace
+libadwaita—, y entra también la opacidad, porque aquí el contenido se ve a
+través del borde. Volver al original exacto son dos valores en
+`animations.css` y uno en `MUELLES`.
+
+Las cuatro clases van al bloque de `prefers-reduced-motion`: con `both`, sin
+animación el diálogo aparece entero y opaco, no a `scale(0.96)`.
+
+**Verificado en el navegador** contra `pnpm preview`, porque es lo único que
+distingue un `linear()` bueno de uno descartado: las cuatro clases corren
+(`playState: "running"`) y el navegador expande la curva a
+`linear(0 0%, 0.06 5.26316%, …)`, que es como se sabe que la parseó. En
+jsdom no se puede comprobar —no ejecuta CSS, así que `animationName` es
+`"none"` y Presence desmonta al instante—, de ahí que las pruebas fijen la
+costura y no el efecto.
+
 ---
 
 ## 7. Excepciones razonadas a las reglas
@@ -252,7 +323,7 @@ corren en Node, no en el navegador.
 
 **Todos los formularios están en React Hook Form + Zod**, el de paquete
 incluido. Los esquemas viven en `features/<dominio>/schemas.ts` (auth,
-admin, profile), con 227 pruebas en 23 suites.
+admin, profile), con 238 pruebas en 25 suites.
 
 **`AdminPackagesPage` ya está descompuesta**: 2.062 líneas → 250 de
 ensamblaje, repartidas en cuatro hooks (`usePackageFilters`,
@@ -928,7 +999,7 @@ código inalcanzable (la integración retirada de Google Places en
 
 Alcance deliberadamente estrecho: las superficies puras donde un fallo es
 silencioso, más las suites de costura donde no hay otra forma de
-verificar. Hoy, **227 pruebas en 23 suites**:
+verificar. Hoy, **238 pruebas en 25 suites**:
 
 - Conflictos de `cn()` con tokens propios (`src/shared/utils/cn.test.js`).
 - Invariante `SITEMAP_ROUTES ⊆ ROUTES` (`src/app/routes.test.js`).
@@ -980,6 +1051,16 @@ verificar. Hoy, **227 pruebas en 23 suites**:
   cinco del foco: que el ciclo envuelve por los dos lados, que vuelve
   dentro si se escapa, y que al cerrar el foco regresa a lo que abrió el
   visor.
+- **`muelle`** (`spring.test.ts`), que hace dos trabajos: **es** el
+  generador de los tokens de movimiento —sus snapshots son los valores del
+  `:root`— y fija las invariantes de la curva, porque un `linear()` mal
+  formado no revienta: el navegador **descarta la declaración** y la
+  animación sale lineal, que es un fallo que no se ve.
+- **El `Dialog`** (`Dialog.test.tsx`), la costura del movimiento de
+  ventana: que las dos clases de estado llegan al elemento y que una clase
+  del consumidor no las pisa. Y dos de `cn()` sobre esas animaciones, con
+  su control: fue el control, al fallar, el que destapó que a twMerge le
+  faltaba la escala declarada.
 - Los cuatro subformularios del paquete que escriben campos
   (`BasicInfoForm`, `PricingForm`, `MayoristasForm`,
   `UsuariosVisibilidadForm`), montados sobre el mismo React Hook Form
