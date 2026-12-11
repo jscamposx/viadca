@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
+import { createPortal, flushSync } from "react-dom";
+
+import { cn } from "@/shared/utils/cn";
 import {
   FiX,
   FiChevronLeft,
@@ -53,6 +55,58 @@ const esVisible = (nodo: HTMLElement, tope: HTMLElement): boolean => {
   return true;
 };
 
+/**
+ * Cuanto se espera, como mucho, a que la animacion de salida acabe.
+ *
+ * Es un respaldo, no la duracion: lo normal es que `getAnimations()` resuelva
+ * en los 167 ms de `--vd-duration-cerrar`. El plazo existe para que el visor
+ * **nunca se quede sin cerrar** si una animacion no termina — una infinita,
+ * una que el navegador no corre, una pestaña en segundo plano.
+ */
+const PLAZO_DE_CIERRE_MS = 400;
+
+/**
+ * Espera a que las animaciones del nodo acaben, con tres salidas inmediatas.
+ *
+ * Portado de `useAnimatedDialog` del proyecto "Casa Inteligente", que es
+ * donde esta espera es imprescindible: alli el `<dialog>` nativo se cierra de
+ * golpe con `close()`, asi que sin esperar no se ve ninguna salida. Aqui el
+ * problema es el mismo por otra via — este visor es un portal propio con
+ * `if (!isOpen) return null`, asi que en cuanto el padre voltea la bandera el
+ * nodo desaparece del DOM.
+ *
+ * Las tres salidas inmediatas no son defensa por si acaso; cada una es un
+ * caso real:
+ *
+ * 1. **`getAnimations` no existe**: jsdom no implementa la Web Animations
+ *    API, asi que en las pruebas `nodo.getAnimations` es `undefined` y
+ *    llamarlo lanzaria. Sin este guard la promesa se rechaza, `onClose` no se
+ *    llama nunca y **el visor no se cierra en ninguna prueba**.
+ * 2. **La lista viene vacia**: es lo que pasa con `prefers-reduced-motion`,
+ *    donde las cuatro clases van a `animation: none`. Sin este guard el
+ *    cierre tardaria los 400 ms del plazo en vez de ser inmediato, que es
+ *    justo lo contrario de lo que pide esa preferencia.
+ * 3. **El plazo gana la carrera**: ver `PLAZO_DE_CIERRE_MS`. No es
+ *    hipotetico — medido, una pestaña en segundo plano estrangula la
+ *    animacion y los 167 ms declarados tardaron **1.195 ms**. Con la pagina
+ *    visible dan 182.
+ *
+ * Se lee del contenedor y no del subarbol a proposito: las dos animaciones de
+ * salida duran lo mismo —medido, 182 y 183 ms—, asi que cuando la del
+ * contenedor acaba la de la imagen tambien. Con `{ subtree: true }` entraria
+ * cualquier otra animacion de dentro, una infinita incluida, y el cierre
+ * pasaria a costar los 400 ms del plazo.
+ */
+const animacionesAsentadas = (nodo: HTMLElement): Promise<unknown> => {
+  if (typeof nodo.getAnimations !== "function") return Promise.resolve();
+  const enCurso = nodo.getAnimations().map((animacion) => animacion.finished);
+  if (enCurso.length === 0) return Promise.resolve();
+  return Promise.race([
+    Promise.allSettled(enCurso),
+    new Promise((listo) => setTimeout(listo, PLAZO_DE_CIERRE_MS)),
+  ]);
+};
+
 export default function LightboxModal({
   images = [],
   startIndex = 0,
@@ -64,6 +118,7 @@ export default function LightboxModal({
   const dialogoRef = useRef<HTMLDivElement>(null);
   const imgWrapperRef = useRef<HTMLDivElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
+  const [cerrando, setCerrando] = useState(false);
   const [scale, setScale] = useState(1);
   const [translate, setTranslate] = useState({ x: 0, y: 0 });
   const lastTouchRef = useRef({ t: 0, x: 0, y: 0 });
@@ -107,10 +162,48 @@ export default function LightboxModal({
     };
   }, [isOpen]);
 
+  /**
+   * Cerrar con la animacion de salida puesta.
+   *
+   * Las tres vias de cierre —Escape, el fondo y el boton— pasan por aqui en
+   * vez de llamar a `onClose` directo, porque el padre voltea su bandera y
+   * este componente devuelve `null`: sin diferir la llamada, la salida no se
+   * ve. Es el mismo trabajo que hace `useAnimatedDialog` en el proyecto de
+   * origen, y por el mismo motivo.
+   *
+   * **El `flushSync` no es optativo**, y esto se midio en el navegador en vez
+   * de razonarlo. Hay que tener la clase de salida aplicada en el DOM
+   * **antes** de leer `getAnimations()`. Leyendo sin aplicarla, lo que
+   * devuelve la lista es la animacion de **entrada** —`ventana-entra` sigue
+   * ahi porque va con `both`— y su `.finished` resuelve en **0 ms**, porque
+   * ya acabo. Asi que la promesa cumple de inmediato, `onClose` se llama en
+   * el acto y la salida no se ve nunca. Con la clase aplicada antes, la lista
+   * devuelve `ventana-sale` y espera sus 167 ms.
+   *
+   * En jsdom esto **no se puede probar**: sin Web Animations API el lector
+   * sale por su primer guard, asi que las pruebas pasan con `flushSync` y sin
+   * el. De ahi que la comprobacion sea la del navegador.
+   *
+   * **`cerrando` en las dependencias es el guard de doble cierre**: pulsar
+   * Escape dos veces, o el fondo mientras ya se cierra, no reinicia nada.
+   */
+  const cerrar = useCallback(() => {
+    if (cerrando) return;
+    const dialogo = dialogoRef.current;
+    if (!dialogo) {
+      onClose?.();
+      return;
+    }
+    flushSync(() => setCerrando(true));
+    void animacionesAsentadas(dialogo).then(() => {
+      onClose?.();
+    });
+  }, [cerrando, onClose]);
+
   useEffect(() => {
     if (!isOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose?.();
+      if (e.key === "Escape") cerrar();
       if (e.key === "ArrowRight") goNext();
       if (e.key === "ArrowLeft") goPrev();
     };
@@ -118,7 +211,7 @@ export default function LightboxModal({
     return () => {
       document.removeEventListener("keydown", onKeyDown);
     };
-  }, [isOpen, onClose, goNext, goPrev]);
+  }, [isOpen, cerrar, goNext, goPrev]);
 
   /**
    * Foco: atrapar dentro, entrar al abrir, devolver al cerrar.
@@ -186,6 +279,19 @@ export default function LightboxModal({
       document.removeEventListener("keydown", onKeyDown);
       if (previo instanceof HTMLElement) previo.focus();
     };
+  }, [isOpen]);
+
+  /**
+   * Rearmar al cerrarse de verdad.
+   *
+   * Se resetea cuando el padre ya ha volteado `isOpen`, **no** justo despues
+   * de llamar a `onClose`. El orden importa: con `cerrando` en `false` y el
+   * visor todavia abierto hay un render con la clase de **entrada** puesta,
+   * asi que la animacion de apertura se reproduce durante un frame antes de
+   * desmontar. Un parpadeo.
+   */
+  useEffect(() => {
+    if (!isOpen) setCerrando(false);
   }, [isOpen]);
 
   useEffect(() => {
@@ -332,7 +438,14 @@ export default function LightboxModal({
       role="dialog"
       aria-modal="true"
       aria-label="Visor de imágenes"
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 backdrop-blur-sm"
+      className={cn(
+        "fixed inset-0 z-[100] flex items-center justify-center bg-black/90 backdrop-blur-sm",
+        // El contenedor es el que pinta el fondo, asi que le toca el
+        // **fundido** y no la escala: escalar esto encogeria el rectangulo
+        // negro, que es un efecto raro en un visor a pantalla completa.
+        // La escala va en el envoltorio de la imagen, mas abajo.
+        cerrando ? "animate-velo-sale" : "animate-velo-entra",
+      )}
     >
       {/*
         Cerrar al pulsar el fondo es un atajo de raton, y por eso el fondo es
@@ -345,13 +458,13 @@ export default function LightboxModal({
       <div
         role="presentation"
         className="absolute inset-0 z-0"
-        onClick={() => onClose?.()}
+        onClick={cerrar}
       />
 
       {/* Controles */}
       <button
         aria-label="Cerrar"
-        onClick={onClose}
+        onClick={cerrar}
         className="absolute top-3 right-3 z-20 touch-manipulation rounded-full border border-white/20 bg-black/40 p-3 text-white backdrop-blur-sm hover:bg-black/50"
       >
         <FiX className="h-6 w-6" />
@@ -421,7 +534,15 @@ export default function LightboxModal({
         ref={imgWrapperRef}
         role="presentation"
         onDoubleClick={toggleZoom}
-        className="z-10 flex h-full max-h-[85vh] w-full max-w-[95vw] items-center justify-center overflow-hidden px-4 select-none"
+        className={cn(
+          "z-10 flex h-full max-h-[85vh] w-full max-w-[95vw] items-center justify-center overflow-hidden px-4 select-none",
+          // Se puede animar `transform` aqui porque este envoltorio **no
+          // tiene** transform propio: el zoom y el arrastre se aplican al
+          // `<img>` de dentro, asi que las dos escalas se componen por
+          // anidamiento en vez de pisarse. Si el zoom subiera algun dia a
+          // este nodo, el keyframe lo machacaria.
+          cerrando ? "animate-ventana-sale" : "animate-ventana-entra",
+        )}
       >
         <img
           ref={imgRef}
