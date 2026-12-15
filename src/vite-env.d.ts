@@ -25,7 +25,7 @@ interface ImportMeta {
 
 interface Window {
   opera?: string;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  // oxlint-disable-next-line @typescript-eslint/no-explicit-any
   google?: any;
   gtag?: (...args: unknown[]) => void;
 }

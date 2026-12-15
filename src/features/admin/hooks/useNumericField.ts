@@ -68,7 +68,9 @@ export type ClaveDeFormato = keyof typeof FORMATOS;
  * `useNumericField("titulo")`.
  */
 type ClaveNumerica = {
-  [K in keyof DatosDeFormularioDePaquete]: NumeroDeFormulario extends DatosDeFormularioDePaquete[K]
+  [
+    K in keyof DatosDeFormularioDePaquete
+  ]: NumeroDeFormulario extends DatosDeFormularioDePaquete[K]
     ? DatosDeFormularioDePaquete[K] extends NumeroDeFormulario
       ? K
       : never

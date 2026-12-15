@@ -121,7 +121,7 @@ export function mensajeDeError(
 /**
  * Saca el array de una respuesta, sea cual sea su envoltorio.
  */
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+// oxlint-disable-next-line @typescript-eslint/no-explicit-any
 export function desempaquetarLista<T = any>(respuesta: unknown): T[] {
   const obj =
     respuesta && typeof respuesta === "object"
@@ -152,7 +152,7 @@ export function desempaquetarLista<T = any>(respuesta: unknown): T[] {
 /**
  * Saca datos y paginación de una respuesta paginada.
  */
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+// oxlint-disable-next-line @typescript-eslint/no-explicit-any
 export function desempaquetarPaginado<T = any>(
   respuesta: unknown,
   limit?: number,

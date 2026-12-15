@@ -144,7 +144,7 @@ const HotelFinder = ({
     // campos de identidad, que son los que decide `hotelExistsInList`;
     // depender del objeto reejecutaria esto cada vez que el formulario
     // cree uno nuevo.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [
     selectedHotel?.id,
     selectedHotel?.place_id,

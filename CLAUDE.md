@@ -646,7 +646,7 @@ panel no hay credenciales en este entorno.
 #### Cuatro trampas de método, las cuatro sufridas en esta pasada
 
 - **Un detector de desborde que salta lo que hay dentro de `overflow-x:
-hidden` no detecta nada.** La primera versión trataba cualquier ancestro
+  hidden` no detecta nada.** La primera versión trataba cualquier ancestro
   con overflow como scroll intencional, y `main` de la home lleva
   `overflow-x-hidden`: daba "0 culpables" en toda la app. Hay que separar
   `auto`/`scroll` (intencional) de `hidden` (**recorta**, que es otro defecto,
@@ -1462,18 +1462,20 @@ código inalcanzable (la integración retirada de Google Places en
 
 Alcance deliberadamente estrecho: las superficies puras donde un fallo es
 silencioso, más las suites de costura donde no hay otra forma de
-verificar. Hoy, **242 pruebas en 25 suites**:
+verificar. Todas las suites viven bajo `src/test/` espejando la estructura de
+`src/`. Hoy, **262 pruebas en 27 suites**:
 
-- Conflictos de `cn()` con tokens propios (`src/shared/utils/cn.test.js`).
-- Invariante `SITEMAP_ROUTES ⊆ ROUTES` (`src/app/routes.test.js`).
+- Conflictos de `cn()` con tokens propios (`src/test/shared/utils/cn.test.ts`).
+- Invariante `SITEMAP_ROUTES ⊆ ROUTES` (`src/test/app/routes.test.ts`).
 - Validación permisiva `parseResponse`, esquemas Zod en español
   (`PaqueteSchema`, `MayoristaSchema`, `UsuarioSchema`, `ColaEstadoSchema`,
   `ContactoSchema`), `desempaquetarPaginado` y `mensajeDeError`
-  (`src/shared/api/parseResponse.test.js`).
+  (`src/test/shared/api/parseResponse.test.ts`).
 - `AuthProvider` sobre `useProfileQuery` + `useAuthSessionStore` (Zustand) bajo
   `StrictMode`: visita anónima sin golpear `/usuarios/profile`, deduplicación,
-  login/logout y limpieza ante `401` (`src/app/AuthContext.test.jsx`).
-- **Los cuatro esquemas de APIs ajenas** (`schemas/terceros.test.ts`).
+  login/logout y limpieza ante `401` (`src/test/app/AuthContext.test.tsx`).
+- **Los cuatro esquemas de APIs ajenas**
+  (`src/test/shared/api/schemas/terceros.test.ts`).
   Existen porque `parseResponse` es permisivo a propósito: si un esquema
   está mal, devuelve el dato crudo y **no se ve**. Y ninguno de los
   cuatro caminos se puede recorrer aquí —tres piden clave de API y el del

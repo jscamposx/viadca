@@ -52,7 +52,7 @@ apiClient.interceptors.request.use(
     if (import.meta.env.DEV) {
       console.error("❌ Request Error:", error);
     }
-    // eslint-disable-next-line @typescript-eslint/prefer-promise-reject-errors -- se repropaga lo que dio axios: envolverlo cambiaria lo que leen los `catch` de toda la app
+    // oxlint-disable-next-line @typescript-eslint/prefer-promise-reject-errors -- se repropaga lo que dio axios: envolverlo cambiaria lo que leen los `catch` de toda la app
     return Promise.reject(error);
   },
 );

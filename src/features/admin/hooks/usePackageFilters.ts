@@ -173,12 +173,12 @@ export function usePackageFilters({
 
   const hayFiltros = Boolean(
     busqueda ||
-      estado ||
-      mayorista ||
-      tipoProducto ||
-      soloFavoritos ||
-      precioMin ||
-      precioMax,
+    estado ||
+    mayorista ||
+    tipoProducto ||
+    soloFavoritos ||
+    precioMin ||
+    precioMax,
   );
 
   return {

@@ -45,7 +45,7 @@ export const usePackage = (
     // El endpoint de detalle trae el hotel, el itinerario, la galeria y los
     // mayoristas anidados; `PaqueteSchema` solo declara lo que comparte con
     // el listado, asi que la forma completa la dice `PaqueteDetallado`.
-    // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion -- la firma de indice de `z.looseObject` hace que la regla no vea el ensanchamiento; sin ella son 12 errores de tipo en `PackageViewPage`
+    // oxlint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion -- la firma de indice de `z.looseObject` hace que la regla no vea el ensanchamiento; sin ella son 12 errores de tipo en `PackageViewPage`
     paquete: (paquete ?? null) as PaqueteDetallado | null,
     loading: Boolean(identifier) && isPending,
     error: mensajeDeError(error, "Error al cargar el paquete"),

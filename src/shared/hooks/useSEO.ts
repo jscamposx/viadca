@@ -218,6 +218,6 @@ export function useSEO(config: ConfigSEO = {}) {
     // Limpieza opcional cuando cambie ruta: se mantiene porque siguientes ejecuciones los sobreescriben
     return () => {};
     // `config` entra por `configSerializado`, que la regla no puede ver.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // oxlint-disable-next-line react-hooks/exhaustive-deps
   }, [location.pathname, configSerializado]);
 }

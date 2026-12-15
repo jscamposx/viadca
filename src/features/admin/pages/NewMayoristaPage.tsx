@@ -84,9 +84,8 @@ const NewMayoristaPage = () => {
         opPromise = createMayorista(mayoristData);
       }
 
-      const { setOperation } = await import(
-        "@/features/admin/utils/operationBus"
-      );
+      const { setOperation } =
+        await import("@/features/admin/utils/operationBus");
       const opKey = `mayorista:${isEditing ? "update" : "create"}:${Date.now()}`;
       setOperation(opKey, opPromise);
 
