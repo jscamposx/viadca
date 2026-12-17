@@ -36,7 +36,7 @@ const StarRating = ({
       <span
         role="img"
         aria-label={`${valor} de 5 estrellas`}
-        className="flex items-center gap-0.5 text-lg leading-none"
+        className="flex shrink-0 items-center gap-0.5 text-lg leading-none whitespace-nowrap"
       >
         {VALORES.map((n) => (
           <span
@@ -54,14 +54,14 @@ const StarRating = ({
   return (
     <fieldset className="border-0 p-0">
       <legend className="sr-only">{label}</legend>
-      <div className="flex items-center gap-0.5">
+      <div className="flex flex-wrap items-center gap-0.5">
         {VALORES.map((n) => {
           const activa = n <= valor;
           return (
             <label
               key={n}
               className={cn(
-                "cursor-pointer rounded-control p-0.5 text-2xl leading-none transition-colors",
+                "inline-flex min-h-[36px] min-w-[36px] cursor-pointer items-center justify-center rounded-control p-1 text-2xl leading-none transition-colors sm:min-h-[40px] sm:min-w-[40px]",
                 "focus-within:outline-2 focus-within:outline-offset-1 focus-within:outline-accent",
                 activa ? "text-warning-bg" : "text-muted",
               )}

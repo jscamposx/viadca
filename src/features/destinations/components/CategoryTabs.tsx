@@ -1,4 +1,5 @@
 import { useRef, useEffect } from "react";
+import { comportamientoDeScroll } from "@/shared/utils/viewTransition";
 
 /** Una pestaña de categoría del listado. */
 export type Categoria = { value: string; label: string; count?: number };
@@ -29,7 +30,7 @@ const CategoryTabs = ({
 
       container.scrollTo({
         left: scrollLeft,
-        behavior: "smooth",
+        behavior: comportamientoDeScroll(),
       });
     }
   }, [current]);

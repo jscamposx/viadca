@@ -99,16 +99,16 @@ const IndicatorCard = ({
   tone?: string;
 }) => (
   <div
-    className={`flex items-center gap-3 rounded-card p-4 backdrop-blur-sm ${tone}`}
+    className={`flex min-w-0 items-center gap-3 rounded-card p-4 backdrop-blur-sm ${tone}`}
   >
-    <div className="flex h-10 w-10 items-center justify-center rounded-control bg-card">
+    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-control bg-card">
       <Icon className="h-5 w-5 text-muted" />
     </div>
-    <div className="min-w-0">
-      <p className="line-clamp-1 text-[10px] font-semibold tracking-[0.18em] text-muted uppercase">
+    <div className="min-w-0 flex-1">
+      <p className="truncate text-[10px] font-semibold tracking-wider text-muted uppercase">
         {label}
       </p>
-      <p className="text-xl font-semibold text-fg tabular-nums">
+      <p className="truncate text-xl font-semibold text-fg tabular-nums">
         {value ?? "—"}
       </p>
     </div>
@@ -167,11 +167,11 @@ const QueueStatusPanel = ({
 
   return (
     <section className="space-y-6 rounded-card border border-white/40 bg-card p-4 sm:p-6">
-      <header className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="space-y-1">
+      <header className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+        <div className="min-w-0 flex-1 space-y-1">
           <h2 className="flex items-center gap-2 text-lg font-semibold text-fg sm:text-xl">
-            <FiActivity className="h-5 w-5 text-accent" /> Estado de la cola de
-            tareas
+            <FiActivity className="h-5 w-5 shrink-0 text-accent" />
+            <span>Estado de la cola de tareas</span>
           </h2>
           <p className="text-sm text-muted">
             Actualización cada {Math.round((pollInterval || 1000) / 1000)}s ·
@@ -179,10 +179,10 @@ const QueueStatusPanel = ({
             {isStale ? " · Datos desactualizados" : ""}
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {error && (
-            <span className="inline-flex items-center gap-1 rounded-control border border-destructive/25 bg-destructive/10 px-3 py-1 text-xs text-destructive">
-              <FiAlertTriangle className="h-4 w-4" />
+            <span className="inline-flex items-center gap-1 rounded-control border border-destructive/25 bg-destructive/10 px-3 py-1 text-xs whitespace-nowrap text-destructive">
+              <FiAlertTriangle className="h-4 w-4 shrink-0" />
               Error (reintentando)
             </span>
           )}
@@ -190,16 +190,16 @@ const QueueStatusPanel = ({
             type="button"
             onClick={onRefresh}
             disabled={loading}
-            className="inline-flex items-center gap-2 rounded-card border border-border-subtle bg-card px-4 py-2 text-sm font-semibold text-accent transition hover:bg-card disabled:opacity-60"
+            className="inline-flex shrink-0 items-center gap-2 rounded-card border border-border-subtle bg-card px-4 py-2 text-sm font-semibold whitespace-nowrap text-accent transition hover:bg-card disabled:opacity-60"
           >
-            <FiRefreshCw className={"h-4 w-4"} />
+            <FiRefreshCw className="h-4 w-4 shrink-0" />
             Refrescar
           </button>
         </div>
       </header>
 
       {isLoadingInitial ? null : (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-4">
           <IndicatorCard
             icon={FiList}
             label="En cola"
@@ -225,8 +225,8 @@ const QueueStatusPanel = ({
       )}
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <div className="space-y-3">
-          <div className="flex items-center gap-2">
+        <div className="min-w-0 space-y-3">
+          <div className="flex flex-wrap items-center gap-2">
             <h3 className="text-sm font-semibold tracking-wide text-fg uppercase">
               Cola actual
             </h3>
@@ -240,21 +240,23 @@ const QueueStatusPanel = ({
           {pendingSample.length === 0 ? (
             <EmptyState message="No hay tareas en espera actualmente." />
           ) : (
-            <div className="overflow-hidden rounded-card border border-border-subtle bg-card">
-              <table className="min-w-full divide-y divide-divider text-sm">
+            <div className="overflow-x-auto rounded-card border border-border-subtle bg-card">
+              <table className="w-full min-w-[360px] divide-y divide-divider text-sm">
                 <thead className="bg-window/80">
                   <tr className="text-left text-xs tracking-wide text-muted uppercase">
-                    <th className="px-4 py-2">ID</th>
-                    <th className="px-4 py-2">Tiempo en cola</th>
+                    <th className="px-4 py-2 whitespace-nowrap">ID</th>
+                    <th className="px-4 py-2 whitespace-nowrap">
+                      Tiempo en cola
+                    </th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-divider text-fg">
                   {pendingSample.map((item) => (
                     <tr key={item.id}>
-                      <td className="px-4 py-2 font-medium tabular-nums">
+                      <td className="max-w-[160px] truncate px-4 py-2 font-medium tabular-nums">
                         {item.id}
                       </td>
-                      <td className="px-4 py-2 text-muted">
+                      <td className="px-4 py-2 whitespace-nowrap text-muted">
                         {formatMs(item.waitingMs)}
                       </td>
                     </tr>
@@ -265,13 +267,13 @@ const QueueStatusPanel = ({
           )}
         </div>
 
-        <div className="space-y-3">
-          <div className="flex items-center gap-2">
+        <div className="min-w-0 space-y-3">
+          <div className="flex flex-wrap items-center gap-2">
             <h3 className="text-sm font-semibold tracking-wide text-fg uppercase">
               Eventos recientes
             </h3>
             <span className="inline-flex items-center gap-1 text-xs text-muted">
-              <FiTrendingUp className="h-3.5 w-3.5" />
+              <FiTrendingUp className="h-3.5 w-3.5 shrink-0" />
               Actividad en tiempo real
             </span>
           </div>
@@ -279,15 +281,15 @@ const QueueStatusPanel = ({
           {recentEvents.length === 0 ? (
             <EmptyState message="Sin eventos registrados en los últimos segundos." />
           ) : (
-            <div className="max-h-80 overflow-y-auto pr-1">
+            <div className="max-h-80 overflow-y-auto pr-1 pl-3">
               <ol className="relative space-y-4 border-l border-border-subtle pb-1 pl-4">
                 {recentEvents.map((event, idx) => (
                   <li
                     key={`${event.taskId}-${event.timestamp}-${idx}`}
-                    className="ml-2"
+                    className="relative ml-2"
                   >
                     <div
-                      className="absolute top-1.5 -left-[7px] flex h-3.5 w-3.5 items-center justify-center rounded-full border border-accent/25 bg-accent/10"
+                      className="absolute top-1.5 -left-[23px] flex h-3.5 w-3.5 items-center justify-center rounded-full border border-accent/25 bg-accent/10"
                       aria-hidden="true"
                     />
                     <div className="flex flex-wrap items-center gap-2">
@@ -299,7 +301,7 @@ const QueueStatusPanel = ({
                       >
                         {getBadgeLabel(event.type)}
                       </span>
-                      <span className="text-sm font-medium text-fg tabular-nums">
+                      <span className="text-sm font-medium break-all text-fg tabular-nums">
                         Tarea #{event.taskId ?? "—"}
                       </span>
                       {event.waitMs !== undefined && (
@@ -322,12 +324,12 @@ const QueueStatusPanel = ({
       </div>
 
       <div className="space-y-3">
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <h3 className="text-sm font-semibold tracking-wide text-fg uppercase">
             Historial diario
           </h3>
           <span className="inline-flex items-center gap-1 text-xs text-muted">
-            <FiCheckCircle className="h-3.5 w-3.5" />
+            <FiCheckCircle className="h-3.5 w-3.5 shrink-0" />
             Procesadas vs rechazadas
           </span>
         </div>
@@ -378,9 +380,9 @@ const QueueStatusPanel = ({
       {error && (
         <div className="flex items-start gap-2 rounded-card border border-destructive/25 bg-destructive/10 px-4 py-3 text-sm text-destructive">
           <FiXCircle className="mt-0.5 h-5 w-5 flex-shrink-0" />
-          <div>
+          <div className="min-w-0 flex-1">
             <p className="font-semibold">No se pudo actualizar la cola</p>
-            <p className="text-xs text-destructive/80">
+            <p className="text-xs break-words text-destructive/80">
               {error ||
                 "Ocurrió un error inesperado al leer el estado. Intentaremos nuevamente automáticamente."}
             </p>

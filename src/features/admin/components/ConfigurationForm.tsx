@@ -51,15 +51,15 @@ const ConfigurationForm = () => {
       {/* Notas adicionales */}
       <div className="rounded-card border border-border-subtle bg-card p-4 sm:rounded-card sm:p-6">
         <h4 className="mb-4 flex items-center gap-2 text-base font-semibold text-fg sm:mb-6 sm:gap-3 sm:text-lg">
-          <div className="rounded-control bg-divider p-1.5 sm:p-2">
+          <div className="shrink-0 rounded-control bg-divider p-1.5 sm:p-2">
             <FiFileText className="h-4 w-4 text-muted sm:h-5 sm:w-5" />
           </div>
-          <span className="flex-1">Notas para el Viajero</span>
+          <span className="min-w-0 flex-1">Notas para el Viajero</span>
         </h4>
         <textarea
           {...campo("notas")}
           rows={6}
-          className="w-full resize-none rounded-control border border-border-subtle bg-card p-3 text-sm transition-all duration-200 hover:border-border-subtle focus:border-transparent focus:ring-2 focus:ring-border-subtle sm:rounded-card sm:p-4 sm:text-base"
+          className="w-full resize-none rounded-control border border-border-subtle bg-card p-3 text-base transition-all duration-200 hover:border-border-subtle focus:border-transparent focus:ring-2 focus:ring-border-subtle sm:rounded-card sm:p-4"
           placeholder="Notas importantes para el viajero:&#10;&#10;• Condiciones especiales&#10;• Recomendaciones de equipaje&#10;• Documentos necesarios&#10;• Restricciones&#10;• Cualquier información adicional relevante..."
         />
         <p className="mt-2 text-xs text-muted">
@@ -74,15 +74,15 @@ const ConfigurationForm = () => {
           Resumen del Paquete
         </h4>
         <div className="grid grid-cols-1 gap-3 text-sm sm:grid-cols-2 sm:gap-4">
-          <div>
+          <div className="min-w-0">
             <span className="font-medium text-accent">Título:</span>
             <p className="break-words text-accent">
               {formData.titulo || "Sin título"}
             </p>
           </div>
-          <div>
+          <div className="min-w-0">
             <span className="font-medium text-accent">Precio:</span>
-            <p className="text-accent">
+            <p className="break-words text-accent">
               {formatPrecio(formData?.precio_total, moneda) ||
                 formatPrecio(0, moneda)}
               {formData?.descuento && (
@@ -96,11 +96,11 @@ const ConfigurationForm = () => {
             </p>
           </div>
           {personasValidas && (
-            <div>
+            <div className="min-w-0">
               <span className="flex items-center gap-1 font-medium text-accent">
-                <FiUsers className="h-4 w-4" /> Personas base
+                <FiUsers className="h-4 w-4 shrink-0" /> Personas base
               </span>
-              <p className="text-accent">
+              <p className="break-words text-accent">
                 {personasValidas} viajero{personasValidas > 1 ? "s" : ""}
                 {precioUnitario && (
                   <span className="block text-xs text-accent sm:ml-2 sm:inline">
@@ -110,7 +110,7 @@ const ConfigurationForm = () => {
               </p>
             </div>
           )}
-          <div>
+          <div className="min-w-0">
             <span className="font-medium text-accent">Fechas:</span>
             <p className="break-words text-accent">
               {formData.fecha_inicio && formData.fecha_fin
@@ -118,7 +118,7 @@ const ConfigurationForm = () => {
                 : "Sin fechas definidas"}
             </p>
           </div>
-          <div>
+          <div className="min-w-0">
             <span className="font-medium text-accent">Estado:</span>
             <p
               className={formData.activo ? "text-success" : "text-destructive"}

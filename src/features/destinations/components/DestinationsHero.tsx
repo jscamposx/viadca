@@ -1,9 +1,11 @@
 import { useRef, useState, useEffect } from "react";
 import { AnimatedSection } from "@/shared/hooks/useScrollAnimations";
+import { usePrefersReducedMotion } from "@/shared/hooks/usePrefersReducedMotion";
 
 const fallbackImg = "/images/destinations-hero-fallback.jpg";
 
 const DestinationsHero = () => {
+  const reducedMotion = usePrefersReducedMotion();
   const videoRef = useRef<HTMLVideoElement>(null);
   const [videoError, setVideoError] = useState(false);
   const [canPlay, setCanPlay] = useState(false);
@@ -11,10 +13,13 @@ const DestinationsHero = () => {
   useEffect(() => {
     const vid = videoRef.current;
     if (!vid) return;
+    if (reducedMotion) {
+      vid.pause();
+    }
     const onCanPlay = () => setCanPlay(true);
     vid.addEventListener("canplay", onCanPlay);
     return () => vid.removeEventListener("canplay", onCanPlay);
-  }, []);
+  }, [reducedMotion]);
 
   return (
     <section
@@ -27,7 +32,7 @@ const DestinationsHero = () => {
           ref={videoRef}
           className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${canPlay ? "opacity-100" : "opacity-0"}`}
           src="/videos/destinations-hero.mp4"
-          autoPlay
+          autoPlay={!reducedMotion}
           muted
           loop
           playsInline

@@ -55,15 +55,15 @@ export const DialogContent = ({
   <RadixDialog.Portal>
     <RadixDialog.Overlay
       className={cn(
-        "fixed inset-0 z-[2000] bg-black/50",
+        "fixed inset-0 z-[2000] bg-black/50 backdrop-blur-sm",
         "data-[state=open]:animate-velo-entra",
         "data-[state=closed]:animate-velo-sale",
       )}
     />
     <RadixDialog.Content
       className={cn(
-        "rounded-card border-border-subtle bg-card shadow-dialog",
-        "fixed top-1/2 left-1/2 z-[2001] w-[calc(100%-2rem)] max-w-md",
+        "overflow-hidden rounded-card border-border-subtle bg-card shadow-dialog",
+        "fixed top-1/2 left-1/2 z-[2001] max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-md",
         "-translate-x-1/2 -translate-y-1/2 border",
         "focus:outline-none",
         // El centrado y la escala no se pisan, y conviene saber por qué

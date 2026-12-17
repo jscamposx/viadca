@@ -77,7 +77,7 @@ const PackageQuickFilters = ({
 
       {/* Grupo principal: Todos / Activos / Inactivos */}
       <div
-        className="flex flex-col flex-wrap gap-2 sm:flex-row sm:gap-3"
+        className="flex flex-wrap gap-2 sm:gap-3"
         role="group"
         aria-labelledby="filtros-rapidos-paquetes"
       >
@@ -182,53 +182,54 @@ const PackageQuickFilters = ({
             </span>
           </div>
 
-          {/* Móvil: primeros 3 */}
+          {/* Móvil: primeros 4 o todos si caben */}
           <div className="grid grid-cols-2 gap-2 lg:hidden">
-            {mayoristas.slice(0, 3).map((m) => (
+            {mayoristas.slice(0, 4).map((m) => (
               <button
                 key={m.id}
+                type="button"
                 onClick={() => {
                   onMayorista(String(m.id));
                 }}
                 title={m.nombre}
-                className={`truncate rounded-control px-2 py-1.5 text-xs font-medium transition-all duration-200 ${
+                className={`min-w-0 truncate rounded-control px-2.5 py-2 text-xs font-medium transition-all duration-200 ${
                   mayorista === String(m.id)
                     ? "bg-accent-bg text-white"
                     : "border border-border-subtle bg-card text-muted hover:border-accent/25 hover:bg-accent/10 hover:text-accent"
                 }`}
               >
-                {m.nombre.length > 12
-                  ? `${m.nombre.substring(0, 12)}...`
-                  : m.nombre}
+                {m.nombre}
               </button>
             ))}
-            {mayoristas.length > 3 && (
+            {mayoristas.length > 4 && (
               <button
+                type="button"
                 onClick={() => onAbrirPanel()}
-                className="col-span-2 rounded-control border border-border-subtle bg-window px-2 py-1.5 text-xs font-medium text-fg transition-all duration-200"
+                className="col-span-2 rounded-control border border-border-subtle bg-window px-2.5 py-2 text-xs font-medium text-fg transition-all duration-200"
               >
-                +{mayoristas.length - 3} más
+                +{mayoristas.length - 4} más
               </button>
             )}
           </div>
 
           {/* Desktop: todos */}
-          <div className="hidden lg:grid lg:grid-cols-4 lg:gap-3">
+          <div className="hidden lg:grid lg:grid-cols-3 lg:gap-3 xl:grid-cols-4">
             {mayoristas.map((m) => (
               <button
                 key={m.id}
+                type="button"
                 onClick={() => {
                   onMayorista(String(m.id));
                 }}
                 title={`${m.nombre} - ${m.clave}`}
-                className={`flex items-center gap-2 rounded-card px-4 py-3 text-sm font-medium transition-all duration-200 ${
+                className={`flex min-w-0 items-center gap-2 rounded-card px-4 py-3 text-sm font-medium transition-all duration-200 ${
                   mayorista === String(m.id)
-                    ? "scale-105 transform bg-accent-bg text-white"
+                    ? "bg-accent-bg text-white"
                     : "border border-border-subtle bg-card text-muted hover:border-accent/25 hover:bg-accent/10 hover:text-accent"
                 }`}
               >
                 <div
-                  className={`h-2 w-2 rounded-full ${mayorista === String(m.id) ? "bg-card" : "bg-accent-bg"}`}
+                  className={`h-2 w-2 shrink-0 rounded-full ${mayorista === String(m.id) ? "bg-card" : "bg-accent-bg"}`}
                 ></div>
                 <span className="truncate">{m.nombre}</span>
               </button>

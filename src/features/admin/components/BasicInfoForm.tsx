@@ -6,9 +6,9 @@ import { cn } from "@/shared/utils/cn";
 import type { DatosDeFormularioDePaquete } from "@/features/admin/packageFormTypes";
 
 const CAMPO =
-  "w-full rounded-control border p-2.5 text-sm focus:ring-2 sm:rounded-control sm:p-3 sm:text-base";
+  "w-full min-w-0 max-w-full rounded-control border p-2.5 text-base focus:ring-2 sm:rounded-control sm:p-3";
 const AREA =
-  "w-full resize-none rounded-control border border-border-subtle p-2.5 text-sm focus:ring-2 focus:ring-accent/30 sm:rounded-control sm:p-3 sm:text-base";
+  "w-full min-w-0 resize-none rounded-control border border-border-subtle p-2.5 text-base focus:ring-2 focus:ring-accent/30 sm:rounded-control sm:p-3";
 
 const BasicInfoForm = () => {
   const fieldId = useId();
@@ -41,7 +41,7 @@ const BasicInfoForm = () => {
           <FieldError error={errors.titulo} />
         </div>
 
-        <div>
+        <div className="min-w-0">
           <label
             htmlFor={`${fieldId}-fecha_inicio`}
             className="mb-1 block text-sm font-medium text-fg sm:mb-2"
@@ -52,13 +52,17 @@ const BasicInfoForm = () => {
             id={`${fieldId}-fecha_inicio`}
             type="date"
             {...campo("fecha_inicio")}
-            className={cn(CAMPO, bordeDeCampo(errors.fecha_inicio))}
+            className={cn(
+              CAMPO,
+              "appearance-none",
+              bordeDeCampo(errors.fecha_inicio),
+            )}
             aria-invalid={Boolean(errors.fecha_inicio)}
             required
           />
           <FieldError error={errors.fecha_inicio} />
         </div>
-        <div>
+        <div className="min-w-0">
           <label
             htmlFor={`${fieldId}-fecha_fin`}
             className="mb-1 block text-sm font-medium text-fg sm:mb-2"
@@ -69,7 +73,11 @@ const BasicInfoForm = () => {
             id={`${fieldId}-fecha_fin`}
             type="date"
             {...campo("fecha_fin")}
-            className={cn(CAMPO, bordeDeCampo(errors.fecha_fin))}
+            className={cn(
+              CAMPO,
+              "appearance-none",
+              bordeDeCampo(errors.fecha_fin),
+            )}
             aria-invalid={Boolean(errors.fecha_fin)}
             required
           />

@@ -1,6 +1,6 @@
 import { Outlet, useLocation } from "react-router-dom";
 import AdminNav from "@/features/admin/components/AdminNav";
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useMemo } from "react";
 import type { ReactNode } from "react";
 import Notification from "@/features/admin/components/Notification";
 import { cn } from "@/shared/utils/cn";
@@ -62,21 +62,42 @@ const NotificationProvider = ({ children }: { children: ReactNode }) => {
     [],
   );
 
+  const valorContexto = useMemo(
+    () => ({
+      addNotification,
+      removeNotification,
+      clearAll,
+      updateNotification,
+      notifications,
+    }),
+    [
+      addNotification,
+      removeNotification,
+      clearAll,
+      updateNotification,
+      notifications,
+    ],
+  );
+
   return (
-    <NotificationContext.Provider
-      value={{
-        addNotification,
-        removeNotification,
-        clearAll,
-        updateNotification,
-        notifications,
-      }}
-    >
+    <NotificationContext.Provider value={valorContexto}>
       {children}
 
-      <div className="pointer-events-none fixed top-0 right-0 left-0 z-[1000] w-full p-2 sm:left-auto sm:max-w-sm sm:p-4">
-        <div className="space-y-2">
-          {notifications.map((notif, index) => (
+      <div className="pointer-events-none fixed inset-x-0 bottom-0 z-[1000] flex w-full flex-col gap-2 p-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] sm:left-auto sm:max-w-sm sm:p-4 sm:pb-[calc(1rem+env(safe-area-inset-bottom))]">
+        {notifications.length > 1 && (
+          <div className="pointer-events-auto flex justify-end">
+            <button
+              type="button"
+              onClick={clearAll}
+              className="rounded-control bg-fg px-3 py-1.5 text-xs text-window transition-transform duration-150 hover:scale-105 active:scale-95"
+            >
+              Limpiar todas ({notifications.length})
+            </button>
+          </div>
+        )}
+
+        <div className="flex flex-col gap-2">
+          {notifications.map((notif) => (
             <div key={notif.id} className="pointer-events-auto">
               <Notification
                 message={notif.message}
@@ -85,23 +106,11 @@ const NotificationProvider = ({ children }: { children: ReactNode }) => {
                 persistent={notif.persistent}
                 duration={notif.duration}
                 action={notif.action}
-                index={index}
                 onDismiss={() => removeNotification(notif.id)}
               />
             </div>
           ))}
         </div>
-
-        {notifications.length > 1 && (
-          <div className="pointer-events-auto mt-4 flex justify-end">
-            <button
-              onClick={clearAll}
-              className="rounded-control bg-fg px-3 py-1.5 text-xs text-window transition-all duration-200 hover:scale-105 hover:bg-fg active:scale-95"
-            >
-              Limpiar todas ({notifications.length})
-            </button>
-          </div>
-        )}
       </div>
     </NotificationContext.Provider>
   );
@@ -112,10 +121,11 @@ const AdminLayout = () => {
   useSEO(ADMIN_SEO);
   const location = useLocation();
   const [isMobile, setIsMobile] = useState(() => {
-    if (typeof window !== "undefined") {
-      return window.innerWidth < 768;
+    if (typeof window === "undefined") return false;
+    if (typeof window.matchMedia === "function") {
+      return window.matchMedia("(max-width: 1023px)").matches;
     }
-    return false;
+    return window.innerWidth < 1024;
   });
 
   const [isSidebarOpen, setSidebarOpen] = useState(false);
@@ -131,18 +141,28 @@ const AdminLayout = () => {
   const shouldHideNav = isMobile && isFormPage;
 
   useEffect(() => {
-    const handleResize = () => {
-      const mobile = window.innerWidth < 768;
-      setIsMobile(mobile);
+    if (
+      typeof window === "undefined" ||
+      typeof window.matchMedia !== "function"
+    ) {
+      return;
+    }
 
+    const mediaQuery = window.matchMedia("(max-width: 1023px)");
+    const sincronizar = (mobile: boolean) => {
+      setIsMobile(mobile);
       if (mobile) {
         setSidebarOpen(false);
       }
     };
 
-    window.addEventListener("resize", handleResize);
+    sincronizar(mediaQuery.matches);
+    const alCambiar = (evento: MediaQueryListEvent) => {
+      sincronizar(evento.matches);
+    };
 
-    return () => window.removeEventListener("resize", handleResize);
+    mediaQuery.addEventListener("change", alCambiar);
+    return () => mediaQuery.removeEventListener("change", alCambiar);
   }, []);
 
   return (
@@ -160,12 +180,19 @@ const AdminLayout = () => {
         <main
           id="main-content"
           className={cn(
-            "transition-[margin-left] duration-300 ease-in-out",
+            "relative isolate z-0 transition-[margin-left] duration-200 ease-out",
             !shouldHideNav && "pt-14 lg:pt-0",
             !shouldHideNav && (isSidebarOpen ? "lg:ml-64" : "lg:ml-20"),
           )}
         >
-          <div className="min-h-dvh bg-view">
+          <div
+            className={cn(
+              "bg-view",
+              shouldHideNav
+                ? "min-h-dvh"
+                : "min-h-[calc(100dvh-3.5rem)] lg:min-h-dvh",
+            )}
+          >
             <Outlet />
           </div>
         </main>

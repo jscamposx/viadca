@@ -43,7 +43,10 @@ export function usePackageActions({ setPaquetes, refetch }: Opciones) {
     [],
   );
 
-  const cancelarBorrado = useCallback(() => setBorrado(CERRADO), []);
+  const cancelarBorrado = useCallback(
+    () => setBorrado((prev) => ({ ...prev, abierto: false, paqueteId: null })),
+    [],
+  );
 
   const confirmarBorrado = useCallback(async () => {
     const { paqueteId } = borrado;
@@ -69,7 +72,7 @@ export function usePackageActions({ setPaquetes, refetch }: Opciones) {
           errorTitle: "Error al eliminar",
         },
       );
-      setBorrado(CERRADO);
+      setBorrado((prev) => ({ ...prev, abierto: false, paqueteId: null }));
     } catch (e) {
       // notify.operation ya enseñó el error al usuario.
       devLog.error("Error al eliminar el paquete", e);

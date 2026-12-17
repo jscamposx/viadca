@@ -70,9 +70,9 @@ const PackageFilterPanel = ({
         </button>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 sm:gap-5 lg:grid-cols-2 lg:gap-6 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2 lg:gap-6 2xl:grid-cols-4">
         {/* Rango de precios */}
-        <div>
+        <div className="min-w-0">
           <label
             htmlFor={`${fieldId}-campo1`}
             className="mb-2 block text-sm font-medium text-fg lg:mb-3"
@@ -88,7 +88,7 @@ const PackageFilterPanel = ({
               placeholder="Mínimo"
               value={precioMin}
               onChange={(e) => onPrecioMin(e.target.value)}
-              className="w-full rounded-control border border-border-subtle px-3 py-2.5 text-sm focus:border-transparent focus:ring-2 focus:ring-accent/30 lg:rounded-card lg:py-3 lg:text-base"
+              className="w-full min-w-0 rounded-control border border-border-subtle px-3 py-2.5 text-base focus:border-transparent focus:ring-2 focus:ring-accent/30 sm:text-sm lg:rounded-card lg:py-3 lg:text-base"
             />
             <input
               type="number"
@@ -97,13 +97,13 @@ const PackageFilterPanel = ({
               placeholder="Máximo"
               value={precioMax}
               onChange={(e) => onPrecioMax(e.target.value)}
-              className="w-full rounded-control border border-border-subtle px-3 py-2.5 text-sm focus:border-transparent focus:ring-2 focus:ring-accent/30 lg:rounded-card lg:py-3 lg:text-base"
+              className="w-full min-w-0 rounded-control border border-border-subtle px-3 py-2.5 text-base focus:border-transparent focus:ring-2 focus:ring-accent/30 sm:text-sm lg:rounded-card lg:py-3 lg:text-base"
             />
           </div>
         </div>
 
         {/* Mayorista */}
-        <div>
+        <div className="min-w-0">
           <label
             htmlFor={`${fieldId}-campo2`}
             className="mb-2 block text-sm font-medium text-fg lg:mb-3"
@@ -114,7 +114,7 @@ const PackageFilterPanel = ({
             id={`${fieldId}-campo2`}
             value={mayorista}
             onChange={(e) => onMayorista(e.target.value)}
-            className="w-full rounded-control border border-border-subtle px-3 py-2.5 text-sm focus:border-transparent focus:ring-2 focus:ring-accent/30 lg:rounded-card lg:py-3 lg:text-base"
+            className="w-full min-w-0 rounded-control border border-border-subtle px-3 py-2.5 text-base focus:border-transparent focus:ring-2 focus:ring-accent/30 sm:text-sm lg:rounded-card lg:py-3 lg:text-base"
             disabled={mayoristasCargando}
           >
             <option value="">Todos los mayoristas</option>
@@ -127,7 +127,7 @@ const PackageFilterPanel = ({
         </div>
 
         {/* Tipo de producto */}
-        <div>
+        <div className="min-w-0">
           <label
             htmlFor={`${fieldId}-campo3`}
             className="mb-2 block text-sm font-medium text-fg lg:mb-3"
@@ -138,7 +138,7 @@ const PackageFilterPanel = ({
             id={`${fieldId}-campo3`}
             value={tipoProducto}
             onChange={(e) => onTipoProducto(e.target.value)}
-            className="w-full rounded-control border border-border-subtle px-3 py-2.5 text-sm focus:border-transparent focus:ring-2 focus:ring-accent/30 lg:rounded-card lg:py-3 lg:text-base"
+            className="w-full min-w-0 rounded-control border border-border-subtle px-3 py-2.5 text-base focus:border-transparent focus:ring-2 focus:ring-accent/30 sm:text-sm lg:rounded-card lg:py-3 lg:text-base"
           >
             <option value="">Todos los tipos</option>
             {tiposDeProducto.map((tipo) => (
@@ -150,7 +150,7 @@ const PackageFilterPanel = ({
         </div>
 
         {/* Estado del paquete */}
-        <div>
+        <div className="min-w-0">
           <label
             htmlFor={`${fieldId}-campo4`}
             className="mb-2 block text-sm font-medium text-fg lg:mb-3"
@@ -161,7 +161,7 @@ const PackageFilterPanel = ({
             id={`${fieldId}-campo4`}
             value={estado}
             onChange={(e) => onEstado(e.target.value)}
-            className="w-full rounded-control border border-border-subtle px-3 py-2.5 text-sm focus:border-transparent focus:ring-2 focus:ring-accent/30 lg:rounded-card lg:py-3 lg:text-base"
+            className="w-full min-w-0 rounded-control border border-border-subtle px-3 py-2.5 text-base focus:border-transparent focus:ring-2 focus:ring-accent/30 sm:text-sm lg:rounded-card lg:py-3 lg:text-base"
           >
             <option value="">Todos los estados</option>
             <option value="activo">Paquetes activos</option>
@@ -181,18 +181,20 @@ const PackageFilterPanel = ({
           </span>
           <span className="ml-2 text-muted">de {total} total</span>
         </div>
-        <div className="order-1 flex w-full gap-3 lg:order-2 lg:w-auto lg:gap-4">
+        <div className="order-1 flex w-full flex-col gap-2 min-[380px]:flex-row sm:gap-3 lg:order-2 lg:w-auto lg:gap-4">
           <button
+            type="button"
             onClick={onLimpiar}
-            className="flex-1 rounded-control border border-border-subtle bg-window px-4 py-2.5 text-sm font-medium text-fg transition-all duration-200 lg:flex-none lg:rounded-card lg:px-6 lg:py-3 lg:text-base"
+            className="flex-1 rounded-control border border-border-subtle bg-window px-4 py-2.5 text-sm font-medium whitespace-nowrap text-fg transition-all duration-200 lg:flex-none lg:rounded-card lg:px-6 lg:py-3 lg:text-base"
           >
             Limpiar todo
           </button>
           <button
+            type="button"
             onClick={() => onCerrar()}
-            className="flex flex-1 items-center justify-center gap-2 rounded-control bg-accent-bg px-4 py-2.5 text-sm font-medium text-white transition-all duration-200 lg:flex-none lg:rounded-card lg:px-6 lg:py-3 lg:text-base"
+            className="flex flex-1 items-center justify-center gap-2 rounded-control bg-accent-bg px-4 py-2.5 text-sm font-medium whitespace-nowrap text-white transition-all duration-200 lg:flex-none lg:rounded-card lg:px-6 lg:py-3 lg:text-base"
           >
-            <FiFilter className="h-4 w-4" />
+            <FiFilter className="h-4 w-4 shrink-0" />
             Aplicar filtros
           </button>
         </div>

@@ -190,20 +190,6 @@
   border-radius: 1rem;
 }
 
-/* Reducir movimiento para usuarios que lo prefieran */
-@media (prefers-reduced-motion: reduce) {
-  .package-card-image,
-  .package-card-overlay,
-  .package-card-location,
-  .package-card-title,
-  .package-card,
-  .carousel-scroll,
-  .category-tabs-scroll {
-    transition: none !important;
-    animation: none !important;
-  }
-}
-
 /* ==================== UTILIDADES ==================== */
 
 /* Prevenir overflow horizontal en toda la página */

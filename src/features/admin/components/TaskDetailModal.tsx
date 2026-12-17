@@ -1,4 +1,5 @@
 import { Dialog, DialogContent } from "@/shared/components/ui/Dialog";
+import { cn } from "@/shared/utils/cn";
 import {
   FiX,
   FiUser,
@@ -55,9 +56,11 @@ const InfoRow = ({
           {label}
         </p>
         <p
-          className={`text-sm text-fg ${mono ? "font-mono" : ""} ${
-            String(value ?? "").length > 50 ? "break-all" : ""
-          }`}
+          className={cn(
+            "text-sm break-words text-fg",
+            mono && "font-mono break-all",
+            String(value ?? "").length > 24 && "break-all",
+          )}
         >
           {value || "N/A"}
         </p>
@@ -132,35 +135,39 @@ const TaskDetailModal = ({
       <DialogContent
         title={`Detalles de tarea ${task.taskId}`}
         showClose={false}
-        className="max-w-3xl p-0"
+        className="max-w-3xl overflow-hidden p-0"
       >
-        <div className="max-h-[85dvh] overflow-y-auto">
+        <div className="flex max-h-[85dvh] flex-col">
           {/* Header */}
-          <div className="relative border-b border-border-subtle bg-accent/10 px-6 py-5">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-3">
+          <div className="relative shrink-0 border-b border-border-subtle bg-accent/10 px-4 py-4 sm:px-6 sm:py-5">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex min-w-0 flex-1 items-center gap-3">
                 <div
-                  className={`h-12 w-12 rounded-card ${config.bg} border ${config.border} flex items-center justify-center`}
+                  className={`h-11 w-11 shrink-0 rounded-card sm:h-12 sm:w-12 ${config.bg} border ${config.border} flex items-center justify-center`}
                 >
-                  <StatusIcon className={`h-6 w-6 ${config.color}`} />
+                  <StatusIcon
+                    className={`h-5 w-5 sm:h-6 sm:w-6 ${config.color}`}
+                  />
                 </div>
-                <div>
-                  <h2 className="text-xl font-bold text-fg">
+                <div className="min-w-0 flex-1">
+                  <h2 className="text-base font-bold break-all text-fg sm:text-xl">
                     Detalles de Tarea #{task.taskId}
                   </h2>
                   <p
                     className={`text-sm font-medium ${config.color} mt-1 flex items-center gap-1.5`}
                   >
                     <span
-                      className={`h-2 w-2 rounded-full ${config.bg} border ${config.border}`}
+                      className={`h-2 w-2 shrink-0 rounded-full ${config.bg} border ${config.border}`}
                     />
                     {config.label}
                   </p>
                 </div>
               </div>
               <button
+                type="button"
+                aria-label="Cerrar detalles"
                 onClick={onClose}
-                className="flex h-10 w-10 items-center justify-center rounded-control text-muted transition-colors hover:bg-divider hover:text-fg"
+                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-control text-muted transition-colors hover:bg-divider hover:text-fg"
               >
                 <FiX className="h-5 w-5" />
               </button>
@@ -168,7 +175,7 @@ const TaskDetailModal = ({
           </div>
 
           {/* Body */}
-          <div className="max-h-[70dvh] overflow-y-auto px-6 py-5">
+          <div className="min-h-0 flex-1 overflow-y-auto px-4 py-4 sm:px-6 sm:py-5">
             <div className="space-y-6">
               {/* Información del Usuario */}
               <section>
@@ -311,7 +318,7 @@ const TaskDetailModal = ({
                     Error
                   </h3>
                   <div className="rounded-card border border-destructive/25 bg-destructive/10 p-4">
-                    <p className="mb-2 text-sm font-medium text-destructive">
+                    <p className="mb-2 text-sm font-medium break-words text-destructive">
                       {task.errorMessage}
                     </p>
                     {task.errorStack && (
@@ -346,11 +353,12 @@ const TaskDetailModal = ({
           </div>
 
           {/* Footer */}
-          <div className="border-t border-border-subtle bg-window px-6 py-4">
+          <div className="shrink-0 border-t border-border-subtle bg-window px-4 py-3 sm:px-6 sm:py-4">
             <div className="flex justify-end">
               <button
+                type="button"
                 onClick={onClose}
-                className="rounded-card bg-fg px-6 py-2.5 text-sm font-medium text-window transition-colors hover:bg-fg"
+                className="w-full rounded-card bg-fg px-6 py-2.5 text-sm font-medium text-window transition-colors hover:bg-fg sm:w-auto"
               >
                 Cerrar
               </button>

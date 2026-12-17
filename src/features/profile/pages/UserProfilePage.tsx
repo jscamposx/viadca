@@ -13,7 +13,8 @@ import {
 import { useLocation, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence, MotionConfig } from "framer-motion";
 import { useAuth } from "@/app/AuthContext";
-import { useForceMotion } from "@/app/motionPreference";
+import { reducedMotionDe, useMotionStore } from "@/app/motionStore";
+import ProfilePreferencesCard from "@/features/profile/components/ProfilePreferencesCard";
 import authService from "@/shared/api/authService";
 import { ROUTES } from "@/app/routes";
 import { usePageSeo } from "@/app/usePageSeo";
@@ -47,7 +48,7 @@ const textoDe = (usuario: Usuario | null, ...claves: string[]) => {
 
 const UserProfilePage = () => {
   usePageSeo(ROUTES.profile);
-  const forceMotion = useForceMotion();
+  const preferenciaMovimiento = useMotionStore((estado) => estado.preferencia);
   const fieldId = useId();
   const { user, updateProfile } = useAuth();
   const navigate = useNavigate();
@@ -199,7 +200,7 @@ const UserProfilePage = () => {
   };
 
   return (
-    <MotionConfig reducedMotion={forceMotion ? "never" : "user"}>
+    <MotionConfig reducedMotion={reducedMotionDe(preferenciaMovimiento)}>
       <main
         id="main-content"
         className="relative min-h-dvh bg-window pb-12 font-sans"
@@ -227,7 +228,7 @@ const UserProfilePage = () => {
                 Mi Perfil
               </h1>
               <p className="mt-2 text-sm text-accent">
-                Administra tu información personal y seguridad.
+                Administra tu información personal, seguridad y preferencias.
               </p>
             </div>
           </div>
@@ -460,6 +461,8 @@ const UserProfilePage = () => {
                   {pwdLoading ? "Enviando..." : "Cambiar Contraseña"}
                 </button>
               </div>
+
+              <ProfilePreferencesCard />
 
               {/* Alerta de Verificación (Si no está verificado) */}
               {!isVerified && (

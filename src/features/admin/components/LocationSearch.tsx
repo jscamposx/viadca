@@ -79,7 +79,7 @@ const LocationSearch = ({
   return (
     <div className="relative">
       <div className="relative rounded-card bg-card">
-        <div className="absolute top-1/2 left-2 z-10 -translate-y-1/2 transform text-muted sm:left-3">
+        <div className="pointer-events-none absolute top-1/2 left-2.5 z-10 -translate-y-1/2 transform text-muted sm:left-3">
           <FiSearch className="h-4 w-4 sm:h-5 sm:w-5" />
         </div>
         <input
@@ -89,13 +89,14 @@ const LocationSearch = ({
           onFocus={() => setUserIsTyping(true)}
           onBlur={() => setTimeout(() => setUserIsTyping(false), 200)}
           placeholder={placeholder}
-          className="w-full rounded-card border border-border-subtle bg-card py-2 pr-8 pl-8 text-sm focus:border-transparent focus:ring-2 focus:ring-accent/30 sm:py-3 sm:pr-10 sm:pl-10 sm:text-base"
+          className="w-full rounded-card border border-border-subtle bg-card py-2 pr-10 pl-8 text-base focus:border-transparent focus:ring-2 focus:ring-accent/30 sm:py-3 sm:pr-11 sm:pl-10"
         />
         {searchValue && (
           <button
             type="button"
             onClick={handleClear}
-            className="absolute top-1/2 right-2 -translate-y-1/2 transform text-muted hover:text-muted sm:right-3"
+            aria-label="Limpiar búsqueda"
+            className="absolute top-1/2 right-1 -translate-y-1/2 transform rounded-control p-2 text-muted hover:text-fg sm:right-1.5"
           >
             <FiX className="h-4 w-4 sm:h-5 sm:w-5" />
           </button>

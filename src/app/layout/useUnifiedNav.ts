@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import type { DependencyList, RefObject } from "react";
+import { comportamientoDeScroll } from "@/shared/utils/viewTransition";
 import type { SectionLink, UsuarioVisible } from "./navTypes";
 
 /** Progreso de scroll y si la cabecera ya se despegó del top. */
@@ -156,18 +157,19 @@ export function useScrollToSection(headerHeight: number) {
   return (id: string) => {
     const el = document.getElementById(id);
     if (!el) return;
+    const behavior = comportamientoDeScroll();
     try {
       const smt = parseFloat(getComputedStyle(el).scrollMarginTop || "0");
       if (Number.isNaN(smt) || smt === 0) {
         const y =
           window.scrollY + el.getBoundingClientRect().top - (headerHeight + 24);
-        window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+        window.scrollTo({ top: Math.max(0, y), behavior });
       } else {
-        el.scrollIntoView({ behavior: "smooth", block: "start" });
+        el.scrollIntoView({ behavior, block: "start" });
       }
     } catch {
       const y = window.scrollY + el.getBoundingClientRect().top;
-      window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+      window.scrollTo({ top: Math.max(0, y), behavior });
     }
   };
 }

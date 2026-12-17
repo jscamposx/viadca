@@ -191,7 +191,7 @@ const PricingForm = () => {
   return (
     <div className="space-y-6">
       {/* Header con selector de moneda mejorado */}
-      <div className="rounded-card border border-accent/25 bg-accent/10 p-6">
+      <div className="rounded-card border border-accent/25 bg-accent/10 p-4 sm:p-6">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
             <label
@@ -226,9 +226,9 @@ const PricingForm = () => {
 
       {/* Sección principal: Precios */}
       <div className="overflow-hidden rounded-card border-2 border-border-subtle bg-card">
-        <div className="border-b border-border-subtle bg-window px-6 py-4">
+        <div className="border-b border-border-subtle bg-window px-4 py-3 sm:px-6 sm:py-4">
           <h4 className="flex items-center gap-2 font-bold text-fg">
-            <FiDollarSign className="h-5 w-5 text-accent" />
+            <FiDollarSign className="h-5 w-5 shrink-0 text-accent" />
             Precio Principal
           </h4>
           <p className="mt-1 text-xs text-muted">
@@ -236,19 +236,19 @@ const PricingForm = () => {
           </p>
         </div>
 
-        <div className="space-y-6 p-6">
+        <div className="space-y-5 p-4 sm:space-y-6 sm:p-6">
           {/* Grid de inputs principales */}
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2 2xl:grid-cols-4">
             {/* Precio Base */}
-            <div className="group">
+            <div className="group min-w-0">
               <label
                 htmlFor={`${fieldId}-campo1`}
                 className="mb-2 flex items-center gap-2 text-sm font-semibold text-fg"
               >
-                <div className="rounded-control bg-accent/10 p-1.5">
+                <div className="shrink-0 rounded-control bg-accent/10 p-1.5">
                   <FiDollarSign className="h-4 w-4 text-accent" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <span className="block">Precio Total *</span>
                   <span className="text-xs font-normal text-muted">
                     Antes de descuento
@@ -278,15 +278,15 @@ const PricingForm = () => {
             </div>
 
             {/* Descuento */}
-            <div className="group">
+            <div className="group min-w-0">
               <label
                 htmlFor={`${fieldId}-campo2`}
                 className="mb-2 flex items-center gap-2 text-sm font-semibold text-fg"
               >
-                <div className="rounded-control bg-success/10 p-1.5">
+                <div className="shrink-0 rounded-control bg-success/10 p-1.5">
                   <FiTrendingDown className="h-4 w-4 text-success" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <span className="block">Descuento</span>
                   <span className="text-xs font-normal text-muted">
                     Opcional
@@ -324,15 +324,15 @@ const PricingForm = () => {
             </div>
 
             {/* Anticipo */}
-            <div className="group">
+            <div className="group min-w-0">
               <label
                 htmlFor={`${fieldId}-anticipo`}
                 className="mb-2 flex items-center gap-2 text-sm font-semibold text-fg"
               >
-                <div className="rounded-control bg-success/10 p-1.5">
+                <div className="shrink-0 rounded-control bg-success/10 p-1.5">
                   <FiCreditCard className="h-4 w-4 text-success" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <span className="block">Anticipo</span>
                   <span className="text-xs font-normal text-muted">
                     Para reservar
@@ -371,15 +371,15 @@ const PricingForm = () => {
             </div>
 
             {/* Personas */}
-            <div className="group">
+            <div className="group min-w-0">
               <label
                 htmlFor={`${fieldId}-personas`}
                 className="mb-2 flex items-center gap-2 text-sm font-semibold text-fg"
               >
-                <div className="rounded-control bg-accent/10 p-1.5">
+                <div className="shrink-0 rounded-control bg-accent/10 p-1.5">
                   <FiUsers className="h-4 w-4 text-accent" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <span className="block">Personas</span>
                   <span className="text-xs font-normal text-muted">
                     Capacidad base
@@ -408,22 +408,22 @@ const PricingForm = () => {
 
           {/* Tarjetas de resumen visual mejorado */}
           {calculations.precioBase > 0 && (
-            <div className="grid grid-cols-1 gap-3 pt-4 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 xl:grid-cols-5">
-              <div className="rounded-card border-2 border-accent/25 bg-accent/10 p-3 sm:p-4">
+            <div className="grid grid-cols-1 gap-3 pt-4 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 2xl:grid-cols-5">
+              <div className="min-w-0 rounded-card border-2 border-accent/25 bg-accent/10 p-3 sm:p-4">
                 <p className="mb-1 text-xs font-semibold tracking-wide text-accent uppercase">
                   Precio Base
                 </p>
-                <p className="text-xl font-bold text-accent sm:text-2xl">
+                <p className="text-lg font-bold break-words text-accent tabular-nums sm:text-xl">
                   {formatCurrency(calculations.precioBase)}
                 </p>
               </div>
 
-              <div className="rounded-card border-2 border-success/25 bg-success/10 p-3 sm:p-4">
+              <div className="min-w-0 rounded-card border-2 border-success/25 bg-success/10 p-3 sm:p-4">
                 <p className="mb-1 text-xs font-semibold tracking-wide text-success uppercase">
                   Descuento
                 </p>
                 <p
-                  className={`text-xl font-bold sm:text-2xl ${calculations.montoDescuento > 0 ? "text-success" : "text-muted"}`}
+                  className={`text-lg font-bold break-words tabular-nums sm:text-xl ${calculations.montoDescuento > 0 ? "text-success" : "text-muted"}`}
                 >
                   {calculations.montoDescuento > 0
                     ? `- ${formatCurrency(calculations.montoDescuento)}`
@@ -431,20 +431,20 @@ const PricingForm = () => {
                 </p>
               </div>
 
-              <div className="rounded-card border-2 border-accent/25 bg-accent/10 p-3 sm:p-4">
+              <div className="min-w-0 rounded-card border-2 border-accent/25 bg-accent/10 p-3 sm:p-4">
                 <p className="mb-1 text-xs font-semibold tracking-wide text-accent uppercase">
                   Precio Final
                 </p>
-                <p className="text-xl font-bold text-accent sm:text-2xl">
+                <p className="text-lg font-bold break-words text-accent tabular-nums sm:text-xl">
                   {formatCurrency(calculations.precioFinal)}
                 </p>
               </div>
 
-              <div className="rounded-card border-2 border-warning/25 bg-warning/10 p-3 sm:p-4">
+              <div className="min-w-0 rounded-card border-2 border-warning/25 bg-warning/10 p-3 sm:p-4">
                 <p className="mb-1 text-xs font-semibold tracking-wide text-warning uppercase">
                   Saldo
                 </p>
-                <p className="text-xl font-bold text-warning sm:text-2xl">
+                <p className="text-lg font-bold break-words text-warning tabular-nums sm:text-xl">
                   {formatCurrency(
                     calculations.saldoPendiente > 0
                       ? calculations.saldoPendiente
@@ -454,12 +454,14 @@ const PricingForm = () => {
               </div>
 
               {calculations.personas && (
-                <div className="rounded-card border-2 border-accent/25 bg-accent/10 p-3 sm:p-4">
+                <div className="min-w-0 rounded-card border-2 border-accent/25 bg-accent/10 p-3 sm:p-4">
                   <p className="mb-1 flex items-center gap-1 text-xs font-semibold tracking-wide text-accent uppercase">
-                    <FiUsers className="h-3 w-3" />
-                    Por Persona ({calculations.personas})
+                    <FiUsers className="h-3 w-3 shrink-0" />
+                    <span className="truncate">
+                      Por Persona ({calculations.personas})
+                    </span>
                   </p>
-                  <p className="text-xl font-bold text-accent sm:text-2xl">
+                  <p className="text-lg font-bold break-words text-accent tabular-nums sm:text-xl">
                     {formatCurrency(calculations.precioPorPersona)}
                   </p>
                 </div>
@@ -471,9 +473,9 @@ const PricingForm = () => {
 
       {/* Sección desglose: Vuelo y Hospedaje */}
       <div className="overflow-hidden rounded-card border-2 border-border-subtle bg-card">
-        <div className="border-b border-border-subtle bg-window px-6 py-4">
+        <div className="border-b border-border-subtle bg-window px-4 py-3 sm:px-6 sm:py-4">
           <h4 className="flex items-center gap-2 font-bold text-fg">
-            <FiPackage className="h-5 w-5 text-accent" />
+            <FiPackage className="h-5 w-5 shrink-0 text-accent" />
             Desglose de Servicios
           </h4>
           <p className="mt-1 text-xs text-muted">
@@ -481,24 +483,24 @@ const PricingForm = () => {
           </p>
         </div>
 
-        <div className="space-y-6 p-6">
+        <div className="space-y-5 p-4 sm:space-y-6 sm:p-6">
           {/* Vuelo */}
           <div className="space-y-3">
             <label className="group flex cursor-pointer items-center gap-3">
               <input
                 type="checkbox"
-                className="h-5 w-5 rounded-control border-2 border-border-subtle text-accent transition-all focus:ring-2 focus:ring-accent/30"
+                className="h-5 w-5 shrink-0 rounded-control border-2 border-border-subtle text-accent transition-all focus:ring-2 focus:ring-accent/30"
                 checked={enableVuelo}
                 onChange={(e) => {
                   setEnableVuelo(e.target.checked);
                   if (!e.target.checked) setValue("precio_vuelo", "");
                 }}
               />
-              <div className="flex flex-1 items-center gap-2">
-                <div className="rounded-control bg-accent/10 p-2 transition-colors group-hover:bg-accent/10">
+              <div className="flex min-w-0 flex-1 items-center gap-2">
+                <div className="shrink-0 rounded-control bg-accent/10 p-2 transition-colors group-hover:bg-accent/10">
                   <FiPackage className="h-4 w-4 text-accent" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <span className="block font-semibold text-fg">
                     Incluir costo de vuelo
                   </span>
@@ -509,7 +511,7 @@ const PricingForm = () => {
               </div>
             </label>
             {enableVuelo && (
-              <div className="ml-11 space-y-2">
+              <div className="space-y-2 sm:ml-11">
                 <div className="relative">
                   <span className="absolute top-1/2 left-3 -translate-y-1/2 text-lg font-semibold text-muted">
                     {moneda === "MXN" ? "$" : "$"}
@@ -536,18 +538,18 @@ const PricingForm = () => {
             <label className="group flex cursor-pointer items-center gap-3">
               <input
                 type="checkbox"
-                className="h-5 w-5 rounded-control border-2 border-border-subtle text-success transition-all focus:ring-2 focus:ring-success/30"
+                className="h-5 w-5 shrink-0 rounded-control border-2 border-border-subtle text-success transition-all focus:ring-2 focus:ring-success/30"
                 checked={enableHospedaje}
                 onChange={(e) => {
                   setEnableHospedaje(e.target.checked);
                   if (!e.target.checked) setValue("precio_hospedaje", "");
                 }}
               />
-              <div className="flex flex-1 items-center gap-2">
-                <div className="rounded-control bg-success/10 p-2 transition-colors group-hover:bg-success/10">
+              <div className="flex min-w-0 flex-1 items-center gap-2">
+                <div className="shrink-0 rounded-control bg-success/10 p-2 transition-colors group-hover:bg-success/10">
                   <FiMapPin className="h-4 w-4 text-success" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <span className="block font-semibold text-fg">
                     Incluir costo de hospedaje
                   </span>
@@ -558,7 +560,7 @@ const PricingForm = () => {
               </div>
             </label>
             {enableHospedaje && (
-              <div className="ml-11 space-y-2">
+              <div className="space-y-2 sm:ml-11">
                 <div className="relative">
                   <span className="absolute top-1/2 left-3 -translate-y-1/2 text-lg font-semibold text-muted">
                     {moneda === "MXN" ? "$" : "$"}
@@ -609,25 +611,25 @@ const PricingForm = () => {
           <div className="flex flex-col gap-4 sm:gap-6">
             {/* Sección de métricas - mejor responsive */}
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
-              <div className="space-y-1">
+              <div className="min-w-0 space-y-1">
                 <p className="flex items-center gap-1 text-xs font-semibold tracking-wide text-accent-fg/80 uppercase">
-                  <FiDollarSign className="h-3.5 w-3.5" />
+                  <FiDollarSign className="h-3.5 w-3.5 shrink-0" />
                   Precio Final
                 </p>
-                <p className="text-2xl font-bold text-accent-fg sm:text-3xl">
+                <p className="text-xl font-bold break-words text-accent-fg tabular-nums sm:text-2xl">
                   {formatCurrency(calculations.precioFinal)}
                 </p>
               </div>
 
               {calculations.montoDescuento > 0 && (
-                <div className="space-y-1">
+                <div className="min-w-0 space-y-1">
                   <p className="flex items-center gap-1 text-xs font-semibold tracking-wide text-accent-fg/80 uppercase">
-                    <FiTrendingDown className="h-3.5 w-3.5" />
+                    <FiTrendingDown className="h-3.5 w-3.5 shrink-0" />
                     Descuento
                   </p>
-                  <p className="text-lg font-bold text-accent-fg sm:text-xl">
+                  <p className="text-lg font-bold break-words text-accent-fg tabular-nums sm:text-xl">
                     - {formatCurrency(calculations.montoDescuento)}
-                    <span className="ml-2 text-sm text-accent-fg">
+                    <span className="ml-2 inline-block text-sm text-accent-fg">
                       ({calculations.porcentajeDescuento}%)
                     </span>
                   </p>
@@ -635,14 +637,14 @@ const PricingForm = () => {
               )}
 
               {calculations.anticipo > 0 && (
-                <div className="space-y-1">
+                <div className="min-w-0 space-y-1">
                   <p className="flex items-center gap-1 text-xs font-semibold tracking-wide text-accent-fg/80 uppercase">
-                    <FiCreditCard className="h-3.5 w-3.5" />
+                    <FiCreditCard className="h-3.5 w-3.5 shrink-0" />
                     Anticipo
                   </p>
-                  <p className="text-lg font-bold text-accent-fg sm:text-xl">
+                  <p className="text-lg font-bold break-words text-accent-fg tabular-nums sm:text-xl">
                     {formatCurrency(calculations.anticipo)}
-                    <span className="ml-2 text-sm text-accent-fg">
+                    <span className="ml-2 inline-block text-sm text-accent-fg">
                       ({calculations.porcentajeAnticipo}%)
                     </span>
                   </p>

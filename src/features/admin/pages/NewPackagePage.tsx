@@ -16,6 +16,7 @@ import {
   FiChevronRight,
 } from "react-icons/fi";
 import { usePackage } from "@/features/package";
+import { comportamientoDeScroll } from "@/shared/utils/viewTransition";
 import type { FormEvent, ReactNode } from "react";
 import type { ErrorDeValidacion } from "@/features/admin/hooks/usePackageSubmit";
 
@@ -118,7 +119,7 @@ const NuevoPaquete = () => {
       ) {
         setActiveSection("basicos");
         setValidationErrors(validacion.validationErrors);
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        window.scrollTo({ top: 0, behavior: comportamientoDeScroll() });
       }
     } finally {
       setIsSubmitting(false);
@@ -200,7 +201,7 @@ const NuevoPaquete = () => {
   };
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: comportamientoDeScroll() });
   }, [activeSection]);
 
   if (id && loading) return null;
@@ -213,16 +214,17 @@ const NuevoPaquete = () => {
 
   return (
     <>
-      <div className="min-h-dvh bg-window">
-        <div className="sticky top-0 z-50 border-b border-border-subtle/60 bg-card">
+      <div className="min-h-full bg-window">
+        <div className="sticky top-0 z-30 border-b border-border-subtle/60 bg-card">
           <div className="mx-auto max-w-7xl px-3 sm:px-4 lg:px-6 xl:px-8">
-            <div className="grid h-14 grid-cols-3 items-center sm:h-16 lg:h-20">
+            <div className="flex h-14 items-center justify-between gap-2 sm:h-16 lg:grid lg:h-20 lg:grid-cols-3 lg:gap-4">
               {/* Sección izquierda - Botón atrás y título */}
-              <div className="flex min-w-0 items-center gap-2 sm:gap-4">
+              <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-4 lg:flex-initial">
                 <button
                   type="button"
                   onClick={() => navigate(ROUTES.adminPackages)}
-                  className="flex-shrink-0 rounded-control p-1.5 hover:bg-divider sm:p-2"
+                  aria-label="Volver a paquetes"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-control hover:bg-divider"
                 >
                   <FiArrowLeft className="h-4 w-4 text-muted sm:h-5 sm:w-5" />
                 </button>
@@ -237,7 +239,7 @@ const NuevoPaquete = () => {
               </div>
 
               {/* Sección central - Indicador de cambios pendientes */}
-              <div className="flex justify-center">
+              <div className="hidden justify-center lg:flex">
                 {id &&
                   paquete &&
                   currentPatchPayload &&
@@ -284,7 +286,7 @@ const NuevoPaquete = () => {
               </div>
 
               {/* Sección derecha - Progreso y contador */}
-              <div className="flex items-center justify-end gap-2 sm:gap-3">
+              <div className="flex shrink-0 items-center justify-end gap-2 sm:gap-3">
                 <div className="hidden text-xs whitespace-nowrap text-muted sm:text-sm lg:flex">
                   {getCurrentSectionIndex() + 1} de {sections.length}
                 </div>
@@ -318,11 +320,11 @@ const NuevoPaquete = () => {
                     />
                   </svg>
                 </div>
-                <div className="flex-1">
+                <div className="min-w-0 flex-1">
                   <h4 className="text-sm font-semibold text-destructive sm:text-base">
                     Por favor corrige los siguientes campos:
                   </h4>
-                  <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-destructive">
+                  <ul className="mt-2 list-disc space-y-1 pl-5 text-sm break-words text-destructive">
                     {validationErrors.map((err, idx) => (
                       <li key={idx}>{err}</li>
                     ))}
@@ -343,7 +345,7 @@ const NuevoPaquete = () => {
           <div className="grid grid-cols-1 gap-4 sm:gap-6 lg:gap-8 xl:grid-cols-12">
             {/* Sidebar para desktop */}
             <div className="hidden xl:col-span-3 xl:block">
-              <div className="sticky top-28">
+              <div className="sticky top-24 max-h-[calc(100dvh-7rem)] scrollbar-thin overflow-y-auto">
                 <div className="rounded-card border border-border-subtle bg-card p-4">
                   <h3 className="mb-4 font-semibold text-fg">Secciones</h3>
                   <div className="space-y-2">
@@ -365,7 +367,7 @@ const NuevoPaquete = () => {
                           }`}
                         >
                           <div
-                            className={`flex h-8 w-8 items-center justify-center rounded-control ${
+                            className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-control ${
                               isActive
                                 ? "bg-accent/10"
                                 : isCompleted
@@ -393,7 +395,9 @@ const NuevoPaquete = () => {
                               {section.description}
                             </p>
                           </div>
-                          {isActive && <FiChevronRight className="h-4 w-4" />}
+                          {isActive && (
+                            <FiChevronRight className="h-4 w-4 shrink-0" />
+                          )}
                         </button>
                       );
                     })}
@@ -405,18 +409,18 @@ const NuevoPaquete = () => {
             {/* Navegación horizontal para móviles y tablets */}
             <div className="mb-4 xl:hidden">
               <div className="rounded-card border border-border-subtle bg-card p-3 sm:p-4">
-                <div className="mb-3 flex items-center justify-between">
-                  <h3 className="text-sm font-semibold text-fg sm:text-base">
+                <div className="mb-3 flex items-center justify-between gap-2">
+                  <h3 className="min-w-0 truncate text-sm font-semibold text-fg sm:text-base">
                     {currentSection?.label}
                   </h3>
-                  <span className="text-xs text-muted sm:text-sm">
+                  <span className="shrink-0 text-xs text-muted sm:text-sm">
                     {getCurrentSectionIndex() + 1} de {sections.length}
                   </span>
                 </div>
 
                 {/* Progreso con puntos - Con scroll mejorado */}
                 <div className="relative -mx-3 sm:-mx-4">
-                  <div className="scrollbar-hide flex items-center gap-1.5 overflow-x-auto px-3 py-2 sm:gap-2 sm:px-4">
+                  <div className="flex scrollbar-thin items-center gap-1.5 overflow-x-auto px-3 py-2 sm:gap-2 sm:px-4">
                     {sections.map((section, index) => {
                       const isCompleted = index < getCurrentSectionIndex();
                       const isActive = activeSection === section.id;
@@ -426,7 +430,7 @@ const NuevoPaquete = () => {
                           key={section.id}
                           type="button"
                           onClick={() => setActiveSection(section.id)}
-                          className={`flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-control text-xs font-medium transition-all sm:h-9 sm:w-9 sm:text-sm ${
+                          className={`flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-control text-xs font-medium transition-all sm:text-sm ${
                             isActive
                               ? "border-2 border-accent/25 bg-accent/10 text-accent"
                               : isCompleted
@@ -436,7 +440,7 @@ const NuevoPaquete = () => {
                           aria-label={`${section.label} - Paso ${index + 1}`}
                         >
                           {isCompleted ? (
-                            <FiCheck className="h-3 w-3 sm:h-4 sm:w-4" />
+                            <FiCheck className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                           ) : (
                             <span className="font-semibold">{index + 1}</span>
                           )}
@@ -448,7 +452,7 @@ const NuevoPaquete = () => {
               </div>
             </div>
 
-            <div className="xl:col-span-9">
+            <div className="min-w-0 xl:col-span-9">
               <FormProvider {...form}>
                 <form
                   onSubmit={handleSubmit}
@@ -542,7 +546,7 @@ const NuevoPaquete = () => {
                               id={`${fieldId}-itinerario_texto`}
                               {...form.register("itinerario_texto")}
                               rows={8}
-                              className="w-full resize-none rounded-control border border-border-subtle px-3 py-2 text-sm focus:border-transparent focus:ring-2 focus:ring-destructive/30 sm:rounded-card sm:px-4 sm:py-3 sm:text-base"
+                              className="w-full resize-none rounded-control border border-border-subtle px-3 py-2 text-base focus:border-transparent focus:ring-2 focus:ring-destructive/30 sm:rounded-card sm:px-4 sm:py-3"
                               placeholder="DÍA 1: Salida de CDMX...&#10;DÍA 2: Llegada a Madrid...&#10;&#10;Describe el plan día por día con todos los detalles importantes."
                             />
                           </div>
@@ -559,23 +563,27 @@ const NuevoPaquete = () => {
                     </div>
                   </div>
 
-                  <div className="sticky bottom-4 z-[500] rounded-card border border-border-subtle bg-card p-3 sm:bottom-6 sm:rounded-card sm:p-4">
-                    <div className="flex items-center justify-between">
+                  <div className="sticky bottom-4 z-20 rounded-card border border-border-subtle bg-card p-3 sm:bottom-6 sm:rounded-card sm:p-4">
+                    <div className="flex items-center justify-between gap-2">
                       <button
                         type="button"
                         onClick={() => navigateToSection("prev")}
                         disabled={getCurrentSectionIndex() === 0}
-                        className={`flex items-center gap-1 rounded-control px-3 py-2 text-sm font-medium transition-all sm:gap-2 sm:rounded-card sm:px-4 sm:py-2.5 sm:text-base ${
+                        className={`flex shrink-0 items-center gap-1 rounded-control px-3 py-2 text-sm font-medium whitespace-nowrap transition-all sm:gap-2 sm:rounded-card sm:px-4 sm:py-2.5 sm:text-base ${
                           getCurrentSectionIndex() === 0
                             ? "cursor-not-allowed text-muted"
                             : "text-muted hover:bg-divider"
                         }`}
                       >
-                        <FiArrowLeft className="h-4 w-4" />
+                        <FiArrowLeft className="h-4 w-4 shrink-0" />
                         <span className="hidden sm:inline">Anterior</span>
                       </button>
 
-                      <div className="flex items-center gap-1 sm:gap-2">
+                      <span className="text-xs font-medium text-muted min-[380px]:hidden">
+                        {getCurrentSectionIndex() + 1}/{sections.length}
+                      </span>
+
+                      <div className="hidden items-center gap-1 min-[380px]:flex sm:gap-2">
                         {sections.map((_, index) => (
                           <div
                             key={index}
@@ -590,16 +598,16 @@ const NuevoPaquete = () => {
                         ))}
                       </div>
 
-                      <div className="flex items-center gap-2 sm:gap-3">
+                      <div className="flex shrink-0 items-center gap-2 sm:gap-3">
                         {getCurrentSectionIndex() < sections.length - 1 && (
                           <button
                             type="button"
                             onClick={() => navigateToSection("next")}
-                            className="flex items-center gap-1 rounded-control bg-accent-bg px-3 py-2 text-sm font-medium text-white transition-all hover:bg-accent-bg sm:gap-2 sm:rounded-card sm:px-4 sm:py-2.5 sm:text-base"
+                            className="flex shrink-0 items-center gap-1 rounded-control bg-accent-bg px-3 py-2 text-sm font-medium whitespace-nowrap text-white transition-all hover:bg-accent-bg sm:gap-2 sm:rounded-card sm:px-4 sm:py-2.5 sm:text-base"
                           >
                             <span className="hidden sm:inline">Siguiente</span>
                             <span className="sm:hidden">Sig.</span>
-                            <FiChevronRight className="h-4 w-4" />
+                            <FiChevronRight className="h-4 w-4 shrink-0" />
                           </button>
                         )}
 
@@ -607,21 +615,21 @@ const NuevoPaquete = () => {
                           <button
                             type="submit"
                             disabled={isSubmitting}
-                            className={`relative flex items-center gap-2 rounded-control bg-accent-bg px-4 py-2 text-sm font-semibold text-white transition-all hover:bg-accent-bg disabled:cursor-not-allowed disabled:opacity-50 sm:gap-3 sm:px-8 sm:py-3 sm:text-base`}
+                            className={`relative flex shrink-0 items-center gap-2 rounded-control bg-accent-bg px-3 py-2 text-sm font-semibold whitespace-nowrap text-white transition-all hover:bg-accent-bg disabled:cursor-not-allowed disabled:opacity-50 sm:gap-3 sm:px-8 sm:py-3 sm:text-base`}
                           >
                             {isSubmitting ? (
                               <>
-                                <div className="h-4 w-4 rounded-full border-2 border-white/30 border-t-white sm:h-5 sm:w-5" />
+                                <div className="h-4 w-4 shrink-0 rounded-full border-2 border-white/30 border-t-white sm:h-5 sm:w-5" />
                                 <span className="hidden sm:inline">
                                   {id ? "Actualizando..." : "Creando..."}
                                 </span>
                                 <span className="sm:hidden">
-                                  {id ? "Actualizando..." : "Creando..."}
+                                  {id ? "Guardando..." : "Creando..."}
                                 </span>
                               </>
                             ) : (
                               <>
-                                <FiCheckCircle className="h-4 w-4 sm:h-5 sm:w-5" />
+                                <FiCheckCircle className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" />
                                 <span className="hidden sm:inline">
                                   {id ? "Actualizar Paquete" : "Crear Paquete"}
                                 </span>

@@ -8,14 +8,12 @@ import type {
 
 const Numero = ({
   cargando,
-  ancho,
   children,
 }: {
   cargando?: boolean;
-  ancho?: string;
   children?: ReactNode;
 }) => (
-  <span className={cn("inline-block font-bold", ancho)}>
+  <span className="inline-block min-w-[1.5rem] font-bold tabular-nums">
     {cargando ? "" : children}
   </span>
 );
@@ -50,28 +48,22 @@ const PackageStatsChips = ({
         : 0;
 
   return (
-    <div className={cn("flex gap-3", className)}>
-      <div className="flex items-center gap-2 rounded-card bg-accent-bg px-4 py-2.5 text-sm font-medium text-white">
-        <div className="h-2 w-2 rounded-full bg-card"></div>
-        <Numero cargando={cargando} ancho="w-6">
-          {total}
-        </Numero>
+    <div className={cn("flex flex-wrap gap-2 sm:gap-3", className)}>
+      <div className="flex items-center gap-2 rounded-card bg-accent-bg px-4 py-2.5 text-sm font-medium whitespace-nowrap text-white">
+        <div className="h-2 w-2 shrink-0 rounded-full bg-card"></div>
+        <Numero cargando={cargando}>{total}</Numero>
         <span>paquetes</span>
       </div>
 
-      <div className="flex items-center gap-2 rounded-card bg-success-bg px-4 py-2.5 text-sm font-medium text-success-fg">
-        <div className="h-2 w-2 animate-pulse rounded-full bg-card"></div>
-        <Numero cargando={cargando} ancho="w-6">
-          {stats?.activos ?? 0}
-        </Numero>
+      <div className="flex items-center gap-2 rounded-card bg-success-bg px-4 py-2.5 text-sm font-medium whitespace-nowrap text-success-fg">
+        <div className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-card"></div>
+        <Numero cargando={cargando}>{stats?.activos ?? 0}</Numero>
         <span>activos</span>
       </div>
 
-      <div className="flex items-center gap-2 rounded-card bg-destructive-bg px-4 py-2.5 text-sm font-medium text-white">
-        <FiXCircle className="h-4 w-4" />
-        <Numero cargando={cargando} ancho="w-8">
-          {inactivos}
-        </Numero>
+      <div className="flex items-center gap-2 rounded-card bg-destructive-bg px-4 py-2.5 text-sm font-medium whitespace-nowrap text-white">
+        <FiXCircle className="h-4 w-4 shrink-0" />
+        <Numero cargando={cargando}>{inactivos}</Numero>
         <span>inactivos</span>
       </div>
     </div>

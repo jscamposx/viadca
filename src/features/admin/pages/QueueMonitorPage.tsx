@@ -56,14 +56,15 @@ const QueueMonitorPage = () => {
     const isActive = activeTab === tab;
     return (
       <button
+        type="button"
         onClick={() => setActiveTab(tab)}
-        className={`flex items-center gap-2 rounded-card px-4 py-3 text-sm font-medium transition-all ${
+        className={`flex items-center gap-2 rounded-card px-3 py-2.5 text-xs font-medium whitespace-nowrap transition-all sm:px-4 sm:py-3 sm:text-sm ${
           isActive
             ? "bg-accent-bg text-white"
             : "border border-border-subtle bg-card text-fg hover:border-accent/25 hover:bg-window"
         } `}
       >
-        <Icon className="h-4 w-4" />
+        <Icon className="h-4 w-4 shrink-0" />
         <span>{label}</span>
         {count !== undefined && (
           <span
@@ -77,14 +78,15 @@ const QueueMonitorPage = () => {
   };
 
   return (
-    <div className="min-h-dvh bg-window p-3 sm:p-4 lg:p-6">
+    <div className="min-h-full bg-window p-3 sm:p-4 lg:p-6">
       <div className="mx-auto max-w-7xl space-y-6">
         {/* Header */}
         <section className="space-y-4 rounded-card border border-white/40 bg-card p-4 sm:p-6">
-          <header className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div className="space-y-1">
+          <header className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+            <div className="min-w-0 flex-1 space-y-1">
               <h1 className="flex items-center gap-2 text-2xl font-bold text-accent sm:text-3xl">
-                <FiActivity className="h-6 w-6" /> Monitor de Tareas
+                <FiActivity className="h-6 w-6 shrink-0" />
+                <span>Monitor de Tareas</span>
               </h1>
               <p className="text-sm text-muted">
                 Supervisa la actividad de la cola de procesamiento en tiempo
@@ -92,8 +94,8 @@ const QueueMonitorPage = () => {
               </p>
             </div>
             {activeTab === TABS.STATUS && (
-              <div className="inline-flex items-center gap-2 rounded-card border border-border-subtle bg-card px-3 py-2 text-xs text-muted">
-                <FiClock className="h-4 w-4" />
+              <div className="inline-flex max-w-full flex-wrap items-center gap-2 self-start rounded-card border border-border-subtle bg-card px-3 py-2 text-xs text-muted md:shrink-0 md:self-auto">
+                <FiClock className="h-4 w-4 shrink-0" />
                 <span>{`Actualización automática cada ${Math.round((pollInterval || 1000) / 1000)}s`}</span>
                 {isStale && (
                   <span className="font-medium text-destructive">

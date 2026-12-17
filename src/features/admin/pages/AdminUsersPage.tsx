@@ -310,7 +310,7 @@ const AdminUsersPage = () => {
   }
 
   return (
-    <div className="min-h-dvh bg-window p-2 sm:p-4 md:p-5 lg:p-6 xl:p-8">
+    <div className="min-h-full bg-window p-2 sm:p-4 md:p-5 lg:p-6 xl:p-8">
       <div className="mx-auto max-w-7xl">
         <AdminHeaderCard
           title="Gestión de Usuarios"
@@ -346,7 +346,7 @@ const AdminUsersPage = () => {
               </div>
               <input
                 placeholder="Buscar por usuario, email o rol..."
-                className="w-full rounded-control border border-accent/25 bg-accent/10 py-3 pr-3 pl-10 text-sm font-medium transition-all duration-200 focus:border-accent focus:ring-2 focus:ring-accent/30 sm:rounded-card sm:py-4 sm:pr-4 sm:pl-12"
+                className="w-full rounded-control border border-accent/25 bg-accent/10 py-3 pr-3 pl-10 text-base font-medium transition-all duration-200 focus:border-accent focus:ring-2 focus:ring-accent/30 sm:rounded-card sm:py-4 sm:pr-4 sm:pl-12 sm:text-sm"
                 type="text"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
@@ -387,57 +387,65 @@ const AdminUsersPage = () => {
               {/* Estadísticas móviles (mejoradas) */}
               <div className="grid grid-cols-2 gap-3 md:hidden">
                 <div
-                  className="rounded-card bg-destructive-bg p-3 text-white"
+                  className="min-w-0 rounded-card bg-destructive-bg p-3 text-white"
                   aria-label="Administradores"
                 >
-                  <div className="flex items-center gap-2">
-                    <FiShield className="h-4 w-4 opacity-95" />
-                    <span className="text-xs font-medium">Administradores</span>
+                  <div className="flex items-center gap-1.5 sm:gap-2">
+                    <FiShield className="h-4 w-4 shrink-0 opacity-95" />
+                    <span className="truncate text-[11px] font-medium sm:text-xs">
+                      Administradores
+                    </span>
                   </div>
                   <div className="mt-1 text-2xl leading-none font-extrabold tabular-nums">
-                    <span className="inline-block w-8 text-center">
+                    <span className="inline-block min-w-[1.5rem] text-center">
                       {isInitialLoading ? "" : adminCount}
                     </span>
                   </div>
                 </div>
                 <div
-                  className="rounded-card bg-warning-bg p-3 text-warning-fg"
+                  className="min-w-0 rounded-card bg-warning-bg p-3 text-warning-fg"
                   aria-label="Pre-autorizados"
                 >
-                  <div className="flex items-center gap-2">
-                    <FiClock className="h-4 w-4 animate-pulse opacity-95" />
-                    <span className="text-xs font-medium">Pre-autorizados</span>
+                  <div className="flex items-center gap-1.5 sm:gap-2">
+                    <FiClock className="h-4 w-4 shrink-0 animate-pulse opacity-95" />
+                    <span className="truncate text-[11px] font-medium sm:text-xs">
+                      Pre-autorizados
+                    </span>
                   </div>
                   <div className="mt-1 text-2xl leading-none font-extrabold tabular-nums">
-                    <span className="inline-block w-8 text-center">
+                    <span className="inline-block min-w-[1.5rem] text-center">
                       {isInitialLoading ? "" : preAuthCount}
                     </span>
                   </div>
                 </div>
                 <div
-                  className="rounded-card bg-accent-bg p-3 text-white"
+                  className="min-w-0 rounded-card bg-accent-bg p-3 text-white"
                   aria-label="Usuarios"
                 >
-                  <div className="flex items-center gap-2">
-                    <FiUsers className="h-4 w-4 opacity-95" />
-                    <span className="text-xs font-medium">Usuarios</span>
+                  <div className="flex items-center gap-1.5 sm:gap-2">
+                    <FiUsers className="h-4 w-4 shrink-0 opacity-95" />
+                    <span className="truncate text-[11px] font-medium sm:text-xs">
+                      Usuarios
+                    </span>
                   </div>
                   <div className="mt-1 text-2xl leading-none font-extrabold tabular-nums">
-                    <span className="inline-block w-8 text-center">
+                    <span className="inline-block min-w-[1.5rem] text-center">
                       {isInitialLoading ? "" : userCount}
                     </span>
                   </div>
                 </div>
                 <div
-                  className="rounded-card bg-success-bg p-3 text-success-fg"
+                  className="min-w-0 rounded-card bg-success-bg p-3 text-success-fg"
                   aria-label="Verificados"
                 >
-                  <div className="flex items-center gap-2">
-                    <FiCheckCircle className="h-4 w-4 opacity-95" />
-                    <span className="text-xs font-medium">Verificados</span>
+                  <div className="flex items-center gap-1.5 sm:gap-2">
+                    <FiCheckCircle className="h-4 w-4 shrink-0 opacity-95" />
+                    <span className="truncate text-[11px] font-medium sm:text-xs">
+                      Verificados
+                    </span>
                   </div>
                   <div className="mt-1 text-2xl leading-none font-extrabold tabular-nums">
-                    <span className="inline-block w-8 text-center">
+                    <span className="inline-block min-w-[1.5rem] text-center">
                       {isInitialLoading ? "" : verifiedCount}
                     </span>
                   </div>
@@ -445,69 +453,67 @@ const AdminUsersPage = () => {
               </div>
 
               {/* Controles desktop */}
-              <div className="hidden gap-3 md:flex md:flex-col md:items-center md:justify-between lg:flex-row lg:gap-0">
-                <div className="grid w-full grid-cols-2 gap-2 lg:w-auto">
+              <div className="hidden gap-3 md:flex md:flex-col md:items-center md:justify-between lg:flex-row lg:flex-wrap lg:items-center lg:gap-3">
+                <div className="flex w-full flex-wrap items-center gap-2 lg:w-auto lg:shrink-0">
                   <button
+                    type="button"
                     onClick={() => setIsFiltersOpen(!isFiltersOpen)}
-                    className={`flex items-center justify-center gap-2 rounded-card px-3 py-3 text-xs font-medium transition lg:px-4 lg:text-sm ${
+                    className={`flex flex-1 items-center justify-center gap-2 rounded-card px-3 py-3 text-xs font-medium whitespace-nowrap transition lg:flex-initial lg:px-4 lg:text-sm ${
                       isFiltersOpen
                         ? "border border-accent/25 bg-accent/10 text-accent"
                         : "bg-divider text-fg hover:bg-divider"
                     }`}
                   >
-                    <FiFilter className="h-3 w-3 lg:h-4 lg:w-4" />
+                    <FiFilter className="h-3 w-3 shrink-0 lg:h-4 lg:w-4" />
                     <span className="hidden lg:inline">Filtros avanzados</span>
                     <span className="lg:hidden">Filtros</span>
                   </button>
                   <button
+                    type="button"
                     onClick={() => setIsSortMenuOpen(!isSortMenuOpen)}
-                    className={`flex items-center justify-center gap-2 rounded-card px-3 py-3 text-xs font-medium transition lg:px-4 lg:text-sm ${
+                    className={`flex flex-1 items-center justify-center gap-2 rounded-card px-3 py-3 text-xs font-medium whitespace-nowrap transition lg:flex-initial lg:px-4 lg:text-sm ${
                       isSortMenuOpen
                         ? "border border-accent/25 bg-accent/10 text-accent"
                         : "bg-divider text-fg hover:bg-divider"
                     }`}
                   >
                     {sortConfig.direction === "asc" ? (
-                      <FiArrowUp className="h-3 w-3 lg:h-4 lg:w-4" />
+                      <FiArrowUp className="h-3 w-3 shrink-0 lg:h-4 lg:w-4" />
                     ) : (
-                      <FiArrowDown className="h-3 w-3 lg:h-4 lg:w-4" />
+                      <FiArrowDown className="h-3 w-3 shrink-0 lg:h-4 lg:w-4" />
                     )}
                     <span>Ordenar</span>
                   </button>
                 </div>
 
-                <div className="flex flex-wrap gap-2 lg:gap-3">
-                  <div className="flex items-center gap-2 rounded-card bg-destructive-bg px-3 py-2.5 text-xs font-medium text-white lg:px-4 lg:text-sm">
-                    <FiShield className="h-3 w-3 lg:h-4 lg:w-4" />
-                    <span className="inline-block w-6 text-center font-bold tabular-nums">
+                <div className="flex flex-wrap gap-2 lg:gap-2.5">
+                  <div className="flex items-center gap-2 rounded-card bg-destructive-bg px-3 py-2.5 text-xs font-medium whitespace-nowrap text-white lg:px-3.5 lg:text-sm">
+                    <FiShield className="h-3 w-3 shrink-0 lg:h-4 lg:w-4" />
+                    <span className="inline-block min-w-[1.5rem] text-center font-bold tabular-nums">
                       {isInitialLoading ? "" : adminCount}
                     </span>
-                    <span className="hidden sm:inline">administradores</span>
-                    <span className="sm:hidden">admin</span>
+                    <span>administradores</span>
                   </div>
-                  <div className="flex items-center gap-2 rounded-card bg-warning-bg px-3 py-2.5 text-xs font-medium text-warning-fg lg:px-4 lg:text-sm">
-                    <div className="h-2 w-2 animate-pulse rounded-full bg-card"></div>
-                    <span className="inline-block w-6 text-center font-bold tabular-nums">
+                  <div className="flex items-center gap-2 rounded-card bg-warning-bg px-3 py-2.5 text-xs font-medium whitespace-nowrap text-warning-fg lg:px-3.5 lg:text-sm">
+                    <div className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-card"></div>
+                    <span className="inline-block min-w-[1.5rem] text-center font-bold tabular-nums">
                       {isInitialLoading ? "" : preAuthCount}
                     </span>
-                    <span className="hidden sm:inline">pre-autorizados</span>
-                    <span className="sm:hidden">pre-auth</span>
+                    <span>pre-autorizados</span>
                   </div>
-                  <div className="flex items-center gap-2 rounded-card bg-accent-bg px-3 py-2.5 text-xs font-medium text-white lg:px-4 lg:text-sm">
-                    <FiCheckCircle className="h-3 w-3 lg:h-4 lg:w-4" />
-                    <span className="inline-block w-6 text-center font-bold tabular-nums">
+                  <div className="flex items-center gap-2 rounded-card bg-accent-bg px-3 py-2.5 text-xs font-medium whitespace-nowrap text-white lg:px-3.5 lg:text-sm">
+                    <FiCheckCircle className="h-3 w-3 shrink-0 lg:h-4 lg:w-4" />
+                    <span className="inline-block min-w-[1.5rem] text-center font-bold tabular-nums">
                       {isInitialLoading ? "" : userCount}
                     </span>
-                    <span className="hidden sm:inline">usuarios</span>
-                    <span className="sm:hidden">users</span>
+                    <span>usuarios</span>
                   </div>
-                  <div className="flex items-center gap-2 rounded-card bg-success-bg px-3 py-2.5 text-xs font-medium text-success-fg lg:px-4 lg:text-sm">
-                    <FiCheckCircle className="h-3 w-3 lg:h-4 lg:w-4" />
-                    <span className="inline-block w-6 text-center font-bold tabular-nums">
+                  <div className="flex items-center gap-2 rounded-card bg-success-bg px-3 py-2.5 text-xs font-medium whitespace-nowrap text-success-fg lg:px-3.5 lg:text-sm">
+                    <FiCheckCircle className="h-3 w-3 shrink-0 lg:h-4 lg:w-4" />
+                    <span className="inline-block min-w-[1.5rem] text-center font-bold tabular-nums">
                       {isInitialLoading ? "" : verifiedCount}
                     </span>
-                    <span className="hidden sm:inline">verificados</span>
-                    <span className="sm:hidden">verified</span>
+                    <span>verificados</span>
                   </div>
                 </div>
               </div>
@@ -677,18 +683,20 @@ const AdminUsersPage = () => {
                     de {users.length} total
                   </span>
                 </div>
-                <div className="order-1 flex w-full gap-3 lg:order-2 lg:w-auto lg:gap-4">
+                <div className="order-1 flex w-full flex-col gap-2 min-[380px]:flex-row sm:gap-3 lg:order-2 lg:w-auto lg:gap-4">
                   <button
+                    type="button"
                     onClick={clearFilters}
-                    className="flex-1 rounded-control border border-border-subtle bg-window px-4 py-2.5 text-sm font-medium text-fg transition-all duration-200 lg:flex-none lg:rounded-card lg:px-6 lg:py-3 lg:text-base"
+                    className="flex-1 rounded-control border border-border-subtle bg-window px-4 py-2.5 text-sm font-medium whitespace-nowrap text-fg transition-all duration-200 lg:flex-none lg:rounded-card lg:px-6 lg:py-3 lg:text-base"
                   >
                     Limpiar todo
                   </button>
                   <button
+                    type="button"
                     onClick={() => setIsFiltersOpen(false)}
-                    className="flex flex-1 items-center justify-center gap-2 rounded-control bg-accent-bg px-4 py-2.5 text-sm font-medium text-white transition-all duration-200 lg:flex-none lg:rounded-card lg:px-6 lg:py-3 lg:text-base"
+                    className="flex flex-1 items-center justify-center gap-2 rounded-control bg-accent-bg px-4 py-2.5 text-sm font-medium whitespace-nowrap text-white transition-all duration-200 lg:flex-none lg:rounded-card lg:px-6 lg:py-3 lg:text-base"
                   >
-                    <FiFilter className="h-4 w-4" />
+                    <FiFilter className="h-4 w-4 shrink-0" />
                     Aplicar filtros
                   </button>
                 </div>
@@ -718,7 +726,7 @@ const AdminUsersPage = () => {
 
             {/* Filtros principales */}
             <div
-              className="flex flex-col flex-wrap gap-2 sm:flex-row sm:gap-3"
+              className="flex flex-wrap gap-2 sm:gap-3"
               role="group"
               aria-labelledby="filtros-rapidos-usuarios"
             >
@@ -883,7 +891,7 @@ const AdminUsersPage = () => {
           {!isInitialized || loading ? null : filteredUsers.length > 0 ? (
             <>
               <Suspense fallback={null}>
-                <div className="grid grid-cols-1 gap-4 [contain-intrinsic-size:600px_900px] [content-visibility:auto] sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-6 xl:grid-cols-4 2xl:grid-cols-5">
+                <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,300px),1fr))] gap-4 sm:gap-5 lg:gap-6">
                   {filteredUsers.map((user) => (
                     <UserCard
                       key={user.id}
@@ -919,7 +927,7 @@ const AdminUsersPage = () => {
                   No se encontraron usuarios
                 </h3>
 
-                <p className="mb-6 text-sm leading-relaxed text-muted sm:mb-8 sm:text-base">
+                <p className="mb-6 text-sm leading-relaxed break-words text-muted sm:mb-8 sm:text-base">
                   {deferredSearch
                     ? `No hay resultados para "${deferredSearch}".`
                     : roleFilter !== "todos"
@@ -941,7 +949,7 @@ const AdminUsersPage = () => {
                     </p>
                     <div className="flex flex-wrap justify-center gap-1 sm:gap-2">
                       {deferredSearch && (
-                        <span className="rounded-control bg-accent-bg px-2 py-1 text-xs font-medium text-white sm:rounded-card sm:px-3 sm:py-2">
+                        <span className="max-w-full rounded-control bg-accent-bg px-2 py-1 text-xs font-medium break-words text-white sm:rounded-card sm:px-3 sm:py-2">
                           <span className="hidden sm:inline">Búsqueda: "</span>
                           {deferredSearch}
                           <span className="hidden sm:inline">"</span>

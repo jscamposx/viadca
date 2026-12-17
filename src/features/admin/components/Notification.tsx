@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import {
   FiCheckCircle,
   FiXCircle,
@@ -8,10 +8,105 @@ import {
   FiZap,
 } from "react-icons/fi";
 import type { ReactNode } from "react";
+import { cn } from "@/shared/utils/cn";
 import type {
   OpcionesDeAviso,
   TipoDeAviso,
 } from "@/features/admin/notificationContext";
+
+const DURACION_CIERRE_MS = 200;
+
+const notificationIcons: Record<TipoDeAviso, ReactNode> = {
+  success: (
+    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-success/10 ring-2 ring-success/30">
+      <FiCheckCircle className="h-5 w-5 text-success" />
+    </div>
+  ),
+  error: (
+    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-destructive/10 ring-2 ring-destructive/30">
+      <FiXCircle className="h-5 w-5 text-destructive" />
+    </div>
+  ),
+  warning: (
+    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-warning/10 ring-2 ring-warning/30">
+      <FiAlertTriangle className="h-5 w-5 text-warning" />
+    </div>
+  ),
+  info: (
+    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-accent/10 ring-2 ring-accent/30">
+      <FiInfo className="h-5 w-5 text-accent" />
+    </div>
+  ),
+  loading: (
+    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-accent/10 ring-2 ring-accent/30">
+      <div className="relative">
+        <div className="absolute inset-0 h-5 w-5 animate-pulse rounded-full border border-accent/25" />
+      </div>
+    </div>
+  ),
+  urgent: (
+    <div className="flex h-10 w-10 animate-pulse items-center justify-center rounded-full bg-warning/10 ring-2 ring-warning/30">
+      <FiZap className="h-5 w-5 text-warning" />
+    </div>
+  ),
+};
+
+const notificationColors: Record<
+  TipoDeAviso,
+  { bg: string; border: string; text: string; bar: string; dot: string }
+> = {
+  success: {
+    bg: "bg-success/10",
+    border: "border-l-4 border-success",
+    text: "text-success",
+    bar: "bg-success-bg",
+    dot: "bg-success/10",
+  },
+  error: {
+    bg: "bg-destructive/10",
+    border: "border-l-4 border-destructive",
+    text: "text-destructive",
+    bar: "bg-destructive-bg",
+    dot: "bg-destructive/10",
+  },
+  warning: {
+    bg: "bg-warning/10",
+    border: "border-l-4 border-warning",
+    text: "text-warning",
+    bar: "bg-warning-bg",
+    dot: "bg-warning/10",
+  },
+  info: {
+    bg: "bg-accent/10",
+    border: "border-l-4 border-accent",
+    text: "text-accent",
+    bar: "bg-accent-bg",
+    dot: "bg-accent/10",
+  },
+  loading: {
+    bg: "bg-accent/10",
+    border: "border-l-4 border-accent",
+    text: "text-accent",
+    bar: "bg-accent-bg",
+    dot: "animate-pulse bg-accent/10",
+  },
+  urgent: {
+    bg: "bg-warning/10",
+    border: "border-l-4 border-warning",
+    text: "text-warning",
+    bar: "bg-warning-bg",
+    dot: "animate-ping bg-warning/10",
+  },
+};
+
+const typeLabels: Record<TipoDeAviso, string> = {
+  success: "Éxito",
+  error: "Error",
+  warning: "Advertencia",
+  info: "Información",
+  loading: "Cargando",
+  urgent: "Urgente",
+};
 
 const Notification = ({
   message,
@@ -21,7 +116,6 @@ const Notification = ({
   duration = 5000,
   persistent = false,
   action,
-  index = 0,
 }: {
   message?: ReactNode;
   type?: TipoDeAviso;
@@ -30,100 +124,29 @@ const Notification = ({
   duration?: number;
   persistent?: boolean;
   action?: OpcionesDeAviso["action"];
-  /** Su posicion en la pila: desplaza la tarjeta hacia abajo. */
-  index?: number;
 }) => {
   const [visible, setVisible] = useState(false);
-  const [progress, setProgress] = useState(100);
-  const progressInterval = useRef<ReturnType<typeof setInterval> | null>(null);
-  const animationRef = useRef<number | null>(null);
+  const dismissTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const notificationRef = useRef<HTMLDivElement | null>(null);
 
-  const notificationIcons: Record<TipoDeAviso, ReactNode> = {
-    success: (
-      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-success/10 ring-2 ring-success/30">
-        <FiCheckCircle className="h-5 w-5 text-success" />
-      </div>
-    ),
-    error: (
-      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-destructive/10 ring-2 ring-destructive/30">
-        <FiXCircle className="h-5 w-5 text-destructive" />
-      </div>
-    ),
-    warning: (
-      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-warning/10 ring-2 ring-warning/30">
-        <FiAlertTriangle className="h-5 w-5 text-warning" />
-      </div>
-    ),
-    info: (
-      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-accent/10 ring-2 ring-accent/30">
-        <FiInfo className="h-5 w-5 text-accent" />
-      </div>
-    ),
-    loading: (
-      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-accent/10 ring-2 ring-accent/30">
-        <div className="relative">
-          <div className="absolute inset-0 h-5 w-5 animate-pulse rounded-full border border-accent/25"></div>
-        </div>
-      </div>
-    ),
-    urgent: (
-      <div className="flex h-10 w-10 animate-pulse items-center justify-center rounded-full bg-warning/10 ring-2 ring-warning/30">
-        <FiZap className="h-5 w-5 text-warning" />
-      </div>
-    ),
-  };
-
-  const notificationColors = {
-    success: {
-      bg: "bg-success/10",
-      border: "border-l-4 border-success",
-      text: "text-success",
-    },
-    error: {
-      bg: "bg-destructive/10",
-      border: "border-l-4 border-destructive",
-      text: "text-destructive",
-    },
-    warning: {
-      bg: "bg-warning/10",
-      border: "border-l-4 border-warning",
-      text: "text-warning",
-    },
-    info: {
-      bg: "bg-accent/10",
-      border: "border-l-4 border-accent",
-      text: "text-accent",
-    },
-    loading: {
-      bg: "bg-accent/10",
-      border: "border-l-4 border-accent",
-      text: "text-accent",
-    },
-    urgent: {
-      bg: "bg-warning/10",
-      border: "border-l-4 border-warning",
-      text: "text-warning",
-    },
-  };
-
-  const typeLabels = {
-    success: "Éxito",
-    error: "Error",
-    warning: "Advertencia",
-    info: "Información",
-    loading: "Cargando",
-    urgent: "Urgente",
-  };
-
-  const handleDismiss = () => {
-    if (animationRef.current) {
-      cancelAnimationFrame(animationRef.current);
+  const handleDismiss = useCallback(() => {
+    if (dismissTimeoutRef.current) {
+      clearTimeout(dismissTimeoutRef.current);
     }
-
     setVisible(false);
-    setTimeout(() => onDismiss?.(), 300);
-  };
+    dismissTimeoutRef.current = setTimeout(
+      () => onDismiss?.(),
+      DURACION_CIERRE_MS,
+    );
+  }, [onDismiss]);
+
+  useEffect(() => {
+    return () => {
+      if (dismissTimeoutRef.current) {
+        clearTimeout(dismissTimeoutRef.current);
+      }
+    };
+  }, []);
 
   /**
    * El temporizador llama al manejador **vigente**, no al que habia
@@ -154,54 +177,40 @@ const Notification = ({
     // Para notificaciones de loading, no iniciar el timer de desaparición automática
     if (persistent || type === "loading") return;
 
-    const startTime = Date.now();
-    progressInterval.current = setInterval(() => {
-      const elapsed = Date.now() - startTime;
-      const remaining = Math.max(0, duration - elapsed);
-      setProgress((remaining / duration) * 100);
-    }, 50);
-
     const timer = setTimeout(() => {
       dismissRef.current();
     }, duration);
 
     return () => {
       clearTimeout(timer);
-      if (progressInterval.current) clearInterval(progressInterval.current);
     };
   }, [duration, persistent, type]);
+
+  const colors = notificationColors[type];
 
   return (
     <div
       ref={notificationRef}
-      className={`fixed z-[1000] transition-all duration-500 ease-out ${
+      className={cn(
+        "relative w-full transition-[transform,opacity] duration-200 ease-out",
         visible
-          ? "translate-x-0 scale-100 opacity-100"
-          : "pointer-events-none translate-x-full scale-95 opacity-0"
-      } right-2 left-2 w-auto sm:right-6 sm:left-auto sm:w-full sm:max-w-sm`}
-      style={{
-        bottom: `${24 + index * 110}px`,
-        transform: visible ? "translateX(0)" : "translateX(100%)",
-      }}
+          ? "translate-x-0 opacity-100"
+          : "pointer-events-none translate-x-full opacity-0",
+      )}
     >
       <div
-        className={`${notificationColors[type].bg} ${notificationColors[type].border} overflow-hidden rounded-card border border-border-subtle shadow-dialog transition-colors duration-300`}
+        className={cn(
+          colors.bg,
+          colors.border,
+          "overflow-hidden rounded-card border border-border-subtle shadow-dialog transition-colors duration-200",
+        )}
       >
         {!persistent && type !== "loading" && (
           <div className="h-1 w-full bg-white/30">
             <div
-              className={`linear h-full transition-all duration-75 ${
-                type === "success"
-                  ? "bg-success-bg"
-                  : type === "error"
-                    ? "bg-destructive-bg"
-                    : type === "warning"
-                      ? "bg-warning-bg"
-                      : type === "urgent"
-                        ? "bg-warning-bg"
-                        : "bg-accent-bg"
-              }`}
-              style={{ width: `${progress}%` }}
+              key={`${type}-${duration}`}
+              className={cn("animate-toast-progress h-full", colors.bar)}
+              style={{ animationDuration: `${duration}ms` }}
             />
           </div>
         )}
@@ -213,24 +222,63 @@ const Notification = ({
             </div>
 
             <div className="min-w-0 flex-1">
-              <div className="flex items-center justify-between">
+              <div className="flex items-start justify-between gap-2">
                 <h4
-                  className={`text-sm font-semibold ${notificationColors[type].text}`}
+                  className={cn(
+                    "min-w-0 flex-1 text-sm font-semibold break-words",
+                    colors.text,
+                  )}
                 >
                   {title || typeLabels[type]}
                 </h4>
 
-                <button
-                  onClick={handleDismiss}
-                  className={`ml-1 rounded-full p-1 transition-all duration-200 hover:bg-white/30 active:scale-95 sm:ml-2 ${notificationColors[type].text}`}
-                  aria-label="Cerrar notificación"
-                >
-                  <FiX className="h-4 w-4" />
-                </button>
+                <div className="flex shrink-0 items-center gap-1.5">
+                  {type === "loading" && (
+                    <div className="flex space-x-1" aria-hidden="true">
+                      <div
+                        className="h-1.5 w-1.5 animate-bounce rounded-full bg-accent-bg"
+                        style={{ animationDelay: "0ms" }}
+                      />
+                      <div
+                        className="h-1.5 w-1.5 animate-bounce rounded-full bg-accent-bg"
+                        style={{ animationDelay: "150ms" }}
+                      />
+                      <div
+                        className="h-1.5 w-1.5 animate-bounce rounded-full bg-accent-bg"
+                        style={{ animationDelay: "300ms" }}
+                      />
+                    </div>
+                  )}
+
+                  {persistent && (
+                    <div
+                      className={cn(
+                        "h-2 w-2 shrink-0 rounded-full",
+                        colors.dot,
+                      )}
+                      aria-hidden="true"
+                    />
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={handleDismiss}
+                    className={cn(
+                      "-mt-1 -mr-1 shrink-0 rounded-full p-1.5 transition-colors duration-150 hover:bg-white/30 active:scale-95",
+                      colors.text,
+                    )}
+                    aria-label="Cerrar notificación"
+                  >
+                    <FiX className="h-4 w-4" />
+                  </button>
+                </div>
               </div>
 
               <p
-                className={`mt-1 text-sm leading-relaxed ${notificationColors[type].text} opacity-90`}
+                className={cn(
+                  "mt-1 text-sm leading-relaxed break-words opacity-90",
+                  colors.text,
+                )}
               >
                 {message}
               </p>
@@ -238,8 +286,12 @@ const Notification = ({
               {action && (
                 <div className="mt-3">
                   <button
+                    type="button"
                     onClick={action.onClick}
-                    className={`rounded-control bg-white/20 px-3 py-1.5 text-xs font-medium backdrop-blur-sm transition-all duration-200 hover:scale-105 active:scale-95 ${notificationColors[type].text} hover:bg-white/30`}
+                    className={cn(
+                      "rounded-control bg-white/20 px-3 py-1.5 text-xs font-medium transition-colors duration-150 hover:bg-white/30 active:scale-95",
+                      colors.text,
+                    )}
                   >
                     {action.label}
                   </button>
@@ -248,45 +300,6 @@ const Notification = ({
             </div>
           </div>
         </div>
-
-        {persistent && (
-          <div className="absolute top-2 right-2">
-            <div
-              className={`h-2 w-2 rounded-full ${
-                type === "success"
-                  ? "bg-success/10"
-                  : type === "error"
-                    ? "bg-destructive/10"
-                    : type === "warning"
-                      ? "bg-warning/10"
-                      : type === "loading"
-                        ? "animate-pulse bg-accent/10"
-                        : type === "urgent"
-                          ? "animate-ping bg-warning/10"
-                          : "bg-accent/10"
-              }`}
-            />
-          </div>
-        )}
-
-        {type === "loading" && (
-          <div className="absolute top-3 right-12">
-            <div className="flex space-x-1">
-              <div
-                className="h-1 w-1 animate-bounce rounded-full bg-accent/10"
-                style={{ animationDelay: "0ms" }}
-              ></div>
-              <div
-                className="h-1 w-1 animate-bounce rounded-full bg-accent/10"
-                style={{ animationDelay: "150ms" }}
-              ></div>
-              <div
-                className="h-1 w-1 animate-bounce rounded-full bg-accent/10"
-                style={{ animationDelay: "300ms" }}
-              ></div>
-            </div>
-          </div>
-        )}
       </div>
     </div>
   );

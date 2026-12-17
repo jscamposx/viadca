@@ -180,19 +180,21 @@
   }
 }
 
-.animate-ventana-entra {
+/* Registradas con @utility para que Tailwind 4 genere sus variantes
+   (`data-[state=open]:`, `data-[state=closed]:` en `Dialog.tsx`). */
+@utility animate-ventana-entra {
   animation: ventana-entra var(--vd-duration-abrir) var(--vd-ease-abrir) both;
 }
 
-.animate-ventana-sale {
+@utility animate-ventana-sale {
   animation: ventana-sale var(--vd-duration-cerrar) var(--vd-ease-cerrar) both;
 }
 
-.animate-velo-entra {
+@utility animate-velo-entra {
   animation: velo-entra var(--vd-duration-abrir) var(--vd-ease-abrir) both;
 }
 
-.animate-velo-sale {
+@utility animate-velo-sale {
   animation: velo-sale var(--vd-duration-cerrar) var(--vd-ease-cerrar) both;
 }
 
@@ -276,42 +278,6 @@ html[data-transicion="ruta"]::view-transition-new(root) {
 
 html[data-nav="retroceso"]::view-transition-old(root) {
   z-index: 1;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  /* El revelado ya no llega aquí —`puedeAnimarTransiciones()` lo descarta en
-     JavaScript y el cambio de tema se aplica sin transición—, pero la regla se
-     escribe igual: si algún día otra cosa arranca una transición de vista, no
-     debe animarse por esta preferencia. */
-  :root:not(.allow-motion)::view-transition-group(*),
-  :root:not(.allow-motion)::view-transition-old(*),
-  :root:not(.allow-motion)::view-transition-new(*) {
-    animation: none !important;
-  }
-
-  /* Las cuatro de ventana van aquí con las demás: `both` deja el estado
-     final aplicado, así que sin animación el diálogo sigue apareciendo
-     entero y opaco — no se queda a `scale(0.96)`. */
-  :root:not(.allow-motion) .animate-ventana-entra,
-  :root:not(.allow-motion) .animate-ventana-sale,
-  :root:not(.allow-motion) .animate-velo-entra,
-  :root:not(.allow-motion) .animate-velo-sale,
-  :root:not(.allow-motion) .animate-fade-in-up,
-  :root:not(.allow-motion) .animate-fade-in-left,
-  :root:not(.allow-motion) .animate-fade-in-right,
-  :root:not(.allow-motion) .animate-fade-in,
-  :root:not(.allow-motion) .animate-scale-in,
-  :root:not(.allow-motion) .animate-slide-in-bottom,
-  :root:not(.allow-motion) .animate-bounce-in {
-    animation: none;
-    opacity: 1;
-    transform: none;
-  }
-
-  :root:not(.allow-motion) .transition-smooth,
-  :root:not(.allow-motion) .transition-bounce {
-    transition: none;
-  }
 }
 
 /* Hover effects mejorados */
@@ -595,20 +561,6 @@ html[data-nav="retroceso"]::view-transition-old(root) {
   transform: perspective(900px) rotateX(6deg) rotateY(-6deg) translateY(-4px);
 }
 
-.inner-glow::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(
-    circle at 30% 20%,
-    rgba(255, 255, 255, 0.35),
-    transparent 60%
-  );
-  mix-blend-mode: overlay;
-  pointer-events: none;
-}
-
 .fade-slide-up {
   opacity: 0;
   transform: translateY(16px);
@@ -621,12 +573,18 @@ html[data-nav="retroceso"]::view-transition-old(root) {
   }
 }
 
-.sticky-actions-bar {
-  position: sticky;
-  top: 0.5rem;
-  z-index: 30;
-  backdrop-filter: blur(14px) saturate(1.2);
-  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+@keyframes toast-progress {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+.animate-toast-progress {
+  transform-origin: left;
+  animation: toast-progress linear forwards;
 }
 
 .gradient-text-strong {
@@ -651,4 +609,74 @@ html[data-nav="retroceso"]::view-transition-old(root) {
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
+}
+
+/* ============================================================
+   Movimiento reducido: preferencia del sistema (salvo que el
+   usuario fuerce "normal") y preferencia explícita "reducido".
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-movimiento="normal"])::view-transition-group(*),
+  :root:not([data-movimiento="normal"])::view-transition-old(*),
+  :root:not([data-movimiento="normal"])::view-transition-new(*) {
+    animation: none !important;
+  }
+
+  :root:not([data-movimiento="normal"]),
+  :root:not([data-movimiento="normal"]) *,
+  :root:not([data-movimiento="normal"]) *::before,
+  :root:not([data-movimiento="normal"]) *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  :root:not([data-movimiento="normal"]) .animate-ventana-entra,
+  :root:not([data-movimiento="normal"]) .animate-ventana-sale,
+  :root:not([data-movimiento="normal"]) .animate-velo-entra,
+  :root:not([data-movimiento="normal"]) .animate-velo-sale,
+  :root:not([data-movimiento="normal"]) .animate-fade-in-up,
+  :root:not([data-movimiento="normal"]) .animate-fade-in-left,
+  :root:not([data-movimiento="normal"]) .animate-fade-in-right,
+  :root:not([data-movimiento="normal"]) .animate-fade-in,
+  :root:not([data-movimiento="normal"]) .animate-scale-in,
+  :root:not([data-movimiento="normal"]) .animate-slide-in-bottom,
+  :root:not([data-movimiento="normal"]) .animate-bounce-in,
+  :root:not([data-movimiento="normal"]) .fade-slide-up,
+  :root:not([data-movimiento="normal"]) .scroll-animate-initial {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+:root[data-movimiento="reducido"]::view-transition-group(*),
+:root[data-movimiento="reducido"]::view-transition-old(*),
+:root[data-movimiento="reducido"]::view-transition-new(*) {
+  animation: none !important;
+}
+
+:root[data-movimiento="reducido"],
+:root[data-movimiento="reducido"] *,
+:root[data-movimiento="reducido"] *::before,
+:root[data-movimiento="reducido"] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+:root[data-movimiento="reducido"] .animate-ventana-entra,
+:root[data-movimiento="reducido"] .animate-ventana-sale,
+:root[data-movimiento="reducido"] .animate-velo-entra,
+:root[data-movimiento="reducido"] .animate-velo-sale,
+:root[data-movimiento="reducido"] .animate-fade-in-up,
+:root[data-movimiento="reducido"] .animate-fade-in-left,
+:root[data-movimiento="reducido"] .animate-fade-in-right,
+:root[data-movimiento="reducido"] .animate-fade-in,
+:root[data-movimiento="reducido"] .animate-scale-in,
+:root[data-movimiento="reducido"] .animate-slide-in-bottom,
+:root[data-movimiento="reducido"] .animate-bounce-in,
+:root[data-movimiento="reducido"] .fade-slide-up,
+:root[data-movimiento="reducido"] .scroll-animate-initial {
+  opacity: 1 !important;
+  transform: none !important;
 }

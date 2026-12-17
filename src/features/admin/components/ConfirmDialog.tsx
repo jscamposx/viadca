@@ -90,23 +90,28 @@ const ConfirmDialog = ({
         title={title}
         description={message}
         showClose={false}
-        className={cn("p-0", estilo.borde)}
+        className={cn(
+          "flex max-h-[calc(100dvh-2rem)] flex-col overflow-hidden p-0",
+          estilo.borde,
+        )}
       >
-        <div className="flex items-center gap-4 border-b border-border-subtle p-6">
+        <div className="flex items-center gap-3 border-b border-border-subtle p-4 sm:gap-4 sm:p-6">
           <span
-            className={cn("rounded-full p-3", estilo.fondo)}
+            className={cn("shrink-0 rounded-full p-2.5 sm:p-3", estilo.fondo)}
             aria-hidden="true"
           >
-            <estilo.Icon className={cn("h-6 w-6", estilo.tono)} />
+            <estilo.Icon className={cn("h-5 w-5 sm:h-6 sm:w-6", estilo.tono)} />
           </span>
-          <h2 className="text-lg font-semibold text-fg">{title}</h2>
+          <h2 className="min-w-0 text-base font-semibold break-words text-fg sm:text-lg">
+            {title}
+          </h2>
         </div>
 
-        <div className="p-6">
-          <p className="leading-relaxed text-muted">
+        <div className="min-h-0 flex-1 overflow-y-auto p-4 sm:p-6">
+          <p className="leading-relaxed break-words text-muted">
             {message}
             {itemName && (
-              <span className="mt-2 block font-medium text-fg">
+              <span className="mt-2 block font-medium break-words text-fg">
                 «{itemName}»
               </span>
             )}
@@ -116,11 +121,15 @@ const ConfirmDialog = ({
           </p>
         </div>
 
-        <div className="flex items-center justify-end gap-3 border-t border-border-subtle bg-window p-6">
+        <div className="flex flex-col-reverse gap-2 border-t border-border-subtle bg-window p-4 sm:flex-row sm:items-center sm:justify-end sm:gap-3 sm:p-6">
           <DialogClose asChild>
-            <Button>{cancelText}</Button>
+            <Button className="w-full sm:w-auto">{cancelText}</Button>
           </DialogClose>
-          <Button variant={estilo.variante} onClick={confirmar}>
+          <Button
+            variant={estilo.variante}
+            onClick={confirmar}
+            className="w-full sm:w-auto"
+          >
             {confirmText}
           </Button>
         </div>

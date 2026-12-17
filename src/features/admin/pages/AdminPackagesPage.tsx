@@ -68,7 +68,7 @@ const AdminPackagesPage = () => {
   }
 
   return (
-    <div className="min-h-dvh bg-window p-2 sm:p-4 lg:p-6">
+    <div className="min-h-full bg-window p-2 sm:p-4 lg:p-6">
       <div className="mx-auto max-w-7xl">
         <AdminHeaderCard
           title="Gestión de Paquetes"
@@ -120,11 +120,13 @@ const AdminPackagesPage = () => {
           paquetes={paquetes}
         >
           {menuOrdenAbierto && (
-            <PackageSortMenu
-              orden={filtros.orden}
-              onAlternar={filtros.alternarOrden}
-              className="mt-3 rounded-control bg-window p-3 sm:mt-4 sm:rounded-card sm:p-4"
-            />
+            <div className="hidden lg:block">
+              <PackageSortMenu
+                orden={filtros.orden}
+                onAlternar={filtros.alternarOrden}
+                className="mt-3 rounded-control bg-window p-3 sm:mt-4 sm:rounded-card sm:p-4"
+              />
+            </div>
           )}
 
           {panelAbierto && (
@@ -170,7 +172,7 @@ const AdminPackagesPage = () => {
         />
 
         {loading ? null : filtros.paquetesVisibles.length > 0 ? (
-          <div className="grid grid-cols-1 items-stretch gap-4 [contain-intrinsic-size:600px_900px] [content-visibility:auto] sm:gap-6 lg:grid-cols-2 xl:grid-cols-3">
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,330px),1fr))] items-stretch gap-4 [contain-intrinsic-size:600px_900px] [content-visibility:auto] sm:gap-6">
             {filtros.paquetesVisibles.map((paquete) => (
               <PackageCard
                 key={paquete.id}

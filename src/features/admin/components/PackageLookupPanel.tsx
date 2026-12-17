@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import {
   FiSearch,
   FiTrash2,
@@ -52,6 +52,22 @@ type ElementoDeCotizador = {
   addedAt: string;
 };
 
+const STORAGE_KEY = "cotizador_paquetes";
+
+const leerItemsIniciales = (): ElementoDeCotizador[] => {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = parsearJson(raw);
+    return Array.isArray(parsed) ? (parsed as ElementoDeCotizador[]) : [];
+  } catch (e) {
+    if (import.meta.env.DEV)
+      console.warn("No se pudo leer localStorage cotizador", e);
+    return [];
+  }
+};
+
 /**
  * Panel para buscar paquetes por su código URL y generar una lista temporal
  * utilizable para exportar datos (por ejemplo hacia Excel externo). No altera el backend.
@@ -68,28 +84,18 @@ export default function PackageLookupPanel() {
   });
   const escrito = watch("codigo").trim();
 
-  const [items, setItems] = useState<ElementoDeCotizador[]>([]);
+  const [items, setItems] = useState<ElementoDeCotizador[]>(leerItemsIniciales);
   const [isFetching, setIsFetching] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const { notify } = useNotifications();
-  const STORAGE_KEY = "cotizador_paquetes";
+  const esPrimerRender = useRef(true);
 
-  // Cargar desde localStorage al montar
+  // Guardar cambios tras el montaje inicial
   useEffect(() => {
-    try {
-      const raw = window.localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = parsearJson(raw);
-        if (Array.isArray(parsed)) setItems(parsed as ElementoDeCotizador[]);
-      }
-    } catch (e) {
-      if (import.meta.env.DEV)
-        console.warn("No se pudo leer localStorage cotizador", e);
+    if (esPrimerRender.current) {
+      esPrimerRender.current = false;
+      return;
     }
-  }, []);
-
-  // Guardar cambios
-  useEffect(() => {
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
     } catch (e) {
@@ -253,11 +259,11 @@ export default function PackageLookupPanel() {
   // Se eliminaron: exportación masiva y generación de CSV para versión simplificada
 
   return (
-    <div className="relative p-5 lg:p-7">
+    <div className="relative p-4 sm:p-5 lg:p-7">
       {/* Eliminado overlay decorativo para carga inicial */}
       <div className="relative mb-6 space-y-1">
         <h2 className="flex items-center gap-2 text-lg font-extrabold tracking-tight text-accent sm:text-xl">
-          <span className="rounded-control bg-accent/10 p-2 text-accent">
+          <span className="shrink-0 rounded-control bg-accent/10 p-2 text-accent">
             <FiFileText className="h-5 w-5" />
           </span>
           Cotizador de Paquetes
@@ -266,7 +272,7 @@ export default function PackageLookupPanel() {
           Escribe el código URL del paquete o pega la URL completa y lo
           detectamos.
         </p>
-        <p className="text-xs text-muted">
+        <p className="text-xs break-all text-muted">
           Ejemplo: https://viadca.app/paquetes/WMYv0 → código: WMYv0
         </p>
       </div>
@@ -274,36 +280,35 @@ export default function PackageLookupPanel() {
         onSubmit={handleSubmit(agregar)}
         className="mb-6 flex flex-col gap-3 sm:flex-row"
       >
-        <div className="relative flex-1">
-          <FiLink className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted" />
+        <div className="relative min-w-0 flex-1">
+          <FiLink className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted" />
           <input
             type="text"
             {...campo("codigo")}
             placeholder="ej: WMYv0 o aventura-en-costa-rica"
-            className="w-full rounded-card border border-border-subtle bg-card py-3 pr-3 pl-9 text-sm placeholder:text-muted focus:border-accent focus:ring-2 focus:ring-accent/30"
+            className="w-full rounded-card border border-border-subtle bg-card py-3 pr-3 pl-9 text-base placeholder:text-muted focus:border-accent focus:ring-2 focus:ring-accent/30 sm:text-sm"
           />
         </div>
         <button
           type="submit"
           disabled={isFetching || !escrito}
-          className="focus-ring-custom relative inline-flex items-center justify-center gap-2 rounded-card bg-accent-bg px-5 py-3 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 disabled:opacity-50"
+          className="focus-ring-custom relative inline-flex shrink-0 items-center justify-center gap-2 rounded-card bg-accent-bg px-5 py-3 text-sm font-semibold whitespace-nowrap text-white transition-[transform,background-color] duration-200 hover:-translate-y-0.5 hover:bg-accent-bg-hover disabled:opacity-50"
         >
-          <FiSearch className={cn("h-4 w-4")} />
+          <FiSearch className="h-4 w-4 shrink-0" />
           Añadir
-          <span className="absolute inset-0 rounded-card opacity-0 transition-opacity group-hover:opacity-100" />
         </button>
         {items.length > 0 && (
           <button
             type="button"
             onClick={handleClearAll}
-            className="focus-ring-custom inline-flex items-center justify-center gap-2 rounded-card border border-white/50 bg-divider/60 px-5 py-3 text-sm font-medium text-fg backdrop-blur-md transition hover:bg-divider/70 hover:shadow"
+            className="focus-ring-custom inline-flex shrink-0 items-center justify-center gap-2 rounded-card border border-border-subtle bg-divider/60 px-5 py-3 text-sm font-medium whitespace-nowrap text-fg transition-colors hover:bg-divider"
           >
             Limpiar
           </button>
         )}
       </form>
       {error && (
-        <div className="mb-4 rounded-control border border-destructive/25 bg-destructive/10 px-3 py-2 text-sm font-medium text-destructive">
+        <div className="mb-4 rounded-control border border-destructive/25 bg-destructive/10 px-3 py-2 text-sm font-medium break-words text-destructive">
           {error}
         </div>
       )}
@@ -313,21 +318,29 @@ export default function PackageLookupPanel() {
         </div>
       )}
       {items.length > 0 && (
-        <div className="-mx-4 overflow-x-auto rounded-card border border-border-subtle bg-card sm:mx-0">
-          <table className="min-w-full text-sm">
+        <div className="overflow-x-auto rounded-card border border-border-subtle bg-card">
+          <table className="w-full min-w-[600px] text-sm">
             <thead className="text-fg">
               <tr className="border-b border-border-subtle bg-window">
-                <th className="px-4 py-2 text-left font-semibold">
+                <th className="px-4 py-2 text-left font-semibold whitespace-nowrap">
                   Código URL
                 </th>
                 <th className="px-4 py-2 text-left font-semibold">Título</th>
                 <th className="px-4 py-2 text-left font-semibold whitespace-nowrap">
                   Precio
                 </th>
-                <th className="px-4 py-2 text-left font-semibold">Estado</th>
-                <th className="px-4 py-2 text-left font-semibold">Favorito</th>
-                <th className="px-4 py-2 text-left font-semibold">Duración</th>
-                <th className="px-4 py-2 text-left font-semibold">Acciones</th>
+                <th className="px-4 py-2 text-left font-semibold whitespace-nowrap">
+                  Estado
+                </th>
+                <th className="hidden px-4 py-2 text-left font-semibold whitespace-nowrap md:table-cell">
+                  Favorito
+                </th>
+                <th className="hidden px-4 py-2 text-left font-semibold whitespace-nowrap md:table-cell">
+                  Duración
+                </th>
+                <th className="px-4 py-2 text-left font-semibold whitespace-nowrap">
+                  Acciones
+                </th>
               </tr>
             </thead>
             <tbody>
@@ -340,24 +353,25 @@ export default function PackageLookupPanel() {
                 return (
                   <tr
                     key={item.id}
-                    className="border-b border-border-subtle transition-colors last:border-b-0 hover:bg-card"
+                    className="border-b border-border-subtle transition-colors last:border-b-0 hover:bg-divider/30"
                   >
-                    <td className="px-4 py-2">
+                    <td className="px-4 py-2 whitespace-nowrap">
                       {showCodigo ? (
                         <div className="flex items-center gap-2">
                           <Link
                             to={toPackage(showCodigo)}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="focus-ring-custom rounded-control font-medium text-accent hover:underline"
+                            className="focus-ring-custom rounded-control font-medium whitespace-nowrap text-accent hover:underline"
                             title="Abrir paquete en nueva pestaña"
                           >
                             {showCodigo}
                           </Link>
                           <button
+                            type="button"
                             onClick={() => handleCopyField(showCodigo)}
                             title="Copiar código"
-                            className="focus-ring-custom rounded-control border border-accent/20 bg-accent-bg/10 p-1.5 text-accent hover:bg-accent-bg/20"
+                            className="focus-ring-custom shrink-0 rounded-control border border-accent/20 bg-accent-bg/10 p-1.5 text-accent hover:bg-accent-bg/20"
                           >
                             <FiLink className="h-4 w-4" />
                           </button>
@@ -371,8 +385,8 @@ export default function PackageLookupPanel() {
                         </span>
                       )}
                     </td>
-                    <td className="max-w-xs px-4 py-2">
-                      <div className="flex items-center gap-2">
+                    <td className="max-w-xs min-w-[180px] px-4 py-2">
+                      <div className="flex min-w-0 items-center gap-2">
                         {p.primera_imagen && (
                           <OptimizedImage
                             src={getImageUrl(p.primera_imagen)}
@@ -382,52 +396,63 @@ export default function PackageLookupPanel() {
                             quality="auto"
                             format="webp"
                             crop="fill"
-                            className="h-9 w-10 rounded-control border border-border-subtle object-cover"
+                            className="h-9 w-10 shrink-0 rounded-control border border-border-subtle object-cover"
                           />
                         )}
                         <button
+                          type="button"
                           onClick={() => handleCopyField(p.titulo)}
-                          className="focus-ring-custom line-clamp-2 rounded-control text-left hover:underline"
+                          className="focus-ring-custom line-clamp-2 min-w-0 rounded-control text-left break-words hover:underline"
                           title="Copiar título"
                         >
                           {p.titulo}
                         </button>
                       </div>
                     </td>
-                    <td className="px-4 py-2 font-semibold text-fg">
+                    <td className="px-4 py-2 font-semibold whitespace-nowrap text-fg">
                       {formatPrecio(p.precio_total, sanitizeMoneda(p.moneda))}
                     </td>
-                    <td className="px-4 py-2">
+                    <td className="px-4 py-2 whitespace-nowrap">
                       <span
-                        className={`rounded-full border px-2 py-1 text-xs font-medium backdrop-blur-sm ${p.activo ? "border-success/25 bg-success/10 text-success" : "border-border-subtle bg-divider/70 text-muted"}`}
+                        className={cn(
+                          "rounded-full border px-2 py-1 text-xs font-medium whitespace-nowrap",
+                          p.activo
+                            ? "border-success/25 bg-success/10 text-success"
+                            : "border-border-subtle bg-divider/70 text-muted",
+                        )}
                       >
                         {p.activo ? "Activo" : "Inactivo"}
                       </span>
                     </td>
-                    <td className="px-4 py-2 text-center">
+                    <td className="hidden px-4 py-2 text-center md:table-cell">
                       <span
-                        className={`inline-block h-2.5 w-2.5 rounded-full ring-2 ring-white/40 ${p.favorito ? "bg-warning/10" : "bg-divider"}`}
+                        className={cn(
+                          "inline-block h-2.5 w-2.5 rounded-full ring-2 ring-white/40",
+                          p.favorito ? "bg-warning/10" : "bg-divider",
+                        )}
                         title={p.favorito ? "Favorito" : "Normal"}
-                      ></span>
+                      />
                     </td>
-                    <td className="px-4 py-2 text-xs text-muted">
+                    <td className="hidden px-4 py-2 text-xs whitespace-nowrap text-muted md:table-cell">
                       {p.duracion_dias ? `${p.duracion_dias}d` : "-"}
                     </td>
-                    <td className="px-4 py-2">
+                    <td className="px-4 py-2 whitespace-nowrap">
                       <div className="flex items-center gap-2">
                         <button
+                          type="button"
                           onClick={() =>
                             handleExportSingle(showId, showCodigo, item.id)
                           }
-                          className="focus-ring-custom inline-flex items-center gap-1.5 rounded-control border border-accent/20 bg-accent-bg/10 px-3 py-2 text-xs font-medium text-accent backdrop-blur-sm transition hover:bg-accent-bg/20"
+                          className="focus-ring-custom inline-flex shrink-0 items-center gap-1.5 rounded-control border border-accent/20 bg-accent-bg/10 px-3 py-2 text-xs font-medium whitespace-nowrap text-accent transition-colors hover:bg-accent-bg/20"
                           title="Cotizar (Excel)"
                         >
-                          <FiDownload className="h-4 w-4" />
+                          <FiDownload className="h-4 w-4 shrink-0" />
                           Cotizar
                         </button>
                         <button
+                          type="button"
                           onClick={() => handleRemove(item.id)}
-                          className="focus-ring-custom rounded-control border border-destructive/20 bg-destructive-bg/10 p-2 text-destructive backdrop-blur-sm transition hover:bg-destructive-bg/20"
+                          className="focus-ring-custom shrink-0 rounded-control border border-destructive/20 bg-destructive-bg/10 p-2 text-destructive transition-colors hover:bg-destructive-bg/20"
                           title="Quitar"
                         >
                           <FiTrash2 className="h-4 w-4" />

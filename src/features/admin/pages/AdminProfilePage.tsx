@@ -14,18 +14,18 @@ import {
 } from "react-icons/fi";
 import { motion, AnimatePresence, MotionConfig } from "framer-motion";
 import { useAuth } from "@/app/AuthContext";
-import { useForceMotion } from "@/app/motionPreference";
+import { reducedMotionDe, useMotionStore } from "@/app/motionStore";
 import authService from "@/shared/api/authService";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ProfileFormSchema } from "@/features/profile";
+import { ProfileFormSchema, ProfilePreferencesCard } from "@/features/profile";
 import type { ProfileFormInput } from "@/features/profile";
 import { mensajeDeError } from "@/shared/api/parseResponse";
 
 type MensajeDeEstado = { type: "success" | "error" | "info"; text: string };
 
 const AdminProfilePage = () => {
-  const forceMotion = useForceMotion();
+  const preferenciaMovimiento = useMotionStore((estado) => estado.preferencia);
   const fieldId = useId();
   const { user, updateProfile } = useAuth();
   // El perfil llega del backend con dos nombres posibles para lo mismo.
@@ -171,7 +171,7 @@ const AdminProfilePage = () => {
   const roleStyle = getRoleStyle(user?.rol);
 
   return (
-    <MotionConfig reducedMotion={forceMotion ? "never" : "user"}>
+    <MotionConfig reducedMotion={reducedMotionDe(preferenciaMovimiento)}>
       <div className="relative min-h-dvh overflow-hidden bg-divider pb-12 font-sans">
         {/* --- BANNER SUPERIOR DE COLOR SÓLIDO (Sin degradado) --- */}
         <div className="absolute top-0 left-0 z-0 h-72 w-full bg-accent-bg">
@@ -186,7 +186,7 @@ const AdminProfilePage = () => {
               Configuración de Cuenta
             </h1>
             <p className="mt-2 text-lg text-white/90 drop-shadow">
-              Gestiona tu perfil y preferencias de seguridad.
+              Gestiona tu perfil, seguridad y preferencias.
             </p>
           </div>
 
@@ -546,6 +546,8 @@ const AdminProfilePage = () => {
                   </div>
                 </div>
               </div>
+
+              <ProfilePreferencesCard />
             </div>
           </div>
         </div>

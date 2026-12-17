@@ -74,6 +74,11 @@
           ) {
             document.documentElement.dataset.acento = acento;
           }
+
+          var movimiento = window.localStorage.getItem("viadca_movimiento");
+          if (movimiento === "reducido" || movimiento === "normal") {
+            document.documentElement.dataset.movimiento = movimiento;
+          }
         } catch (e) {
           /* Almacenamiento bloqueado: se sigue al sistema, que es el defecto. */
         }

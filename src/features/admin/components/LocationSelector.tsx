@@ -94,6 +94,23 @@ const Recenter = ({ center }: { center?: [number, number] | null }) => {
   return null;
 };
 
+// Invalida el tamaño del mapa cuando su contenedor cambia (p. ej. al abrir/cerrar sidebar)
+const MapResizeObserver = () => {
+  const map = useMap();
+
+  useEffect(() => {
+    const container = map.getContainer();
+    if (typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(() => {
+      map.invalidateSize();
+    });
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, [map]);
+
+  return null;
+};
+
 // Draggable marker component with reverse geocoding
 const DraggableMarker = ({
   position,
@@ -434,17 +451,17 @@ const LocationSelector = ({
         </p>
       </div>
 
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3">
+      <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-3">
         <button
           type="button"
           onClick={() => setSelectionMode("origen")}
-          className={`flex items-center justify-center gap-2 rounded-card px-2 py-3 text-sm font-medium transition-all sm:px-4 sm:py-4 sm:text-base ${
+          className={`flex items-center justify-center gap-2 rounded-card px-3 py-3 text-sm font-medium whitespace-nowrap transition-all sm:flex-1 sm:px-4 sm:py-4 sm:text-base ${
             selectionMode === "origen"
               ? "border-2 border-accent/25 bg-accent/10 text-accent"
               : "border-2 border-border-subtle bg-card text-muted hover:border-border-subtle hover:bg-window"
           }`}
         >
-          <FiMapPin className="h-4 w-4 sm:h-5 sm:w-5" />
+          <FiMapPin className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" />
           <span className="hidden sm:inline">Seleccionar Origen</span>
           <span className="sm:hidden">Origen</span>
         </button>
@@ -452,13 +469,13 @@ const LocationSelector = ({
         <button
           type="button"
           onClick={() => setSelectionMode("destino")}
-          className={`flex items-center justify-center gap-2 rounded-card px-2 py-3 text-sm font-medium transition-all sm:px-4 sm:py-4 sm:text-base ${
+          className={`flex items-center justify-center gap-2 rounded-card px-3 py-3 text-sm font-medium whitespace-nowrap transition-all sm:flex-1 sm:px-4 sm:py-4 sm:text-base ${
             selectionMode === "destino"
               ? "border-2 border-success/25 bg-success/10 text-success"
               : "border-2 border-border-subtle bg-card text-muted hover:border-border-subtle hover:bg-window"
           }`}
         >
-          <FiTarget className="h-4 w-4 sm:h-5 sm:w-5" />
+          <FiTarget className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" />
           <span className="hidden sm:inline">Seleccionar Destino</span>
           <span className="sm:hidden">Destino</span>
         </button>
@@ -467,13 +484,13 @@ const LocationSelector = ({
           <button
             type="button"
             onClick={() => setSelectionMode("nuevo_destino")}
-            className={`col-span-2 flex items-center justify-center gap-2 rounded-card px-2 py-3 text-sm font-medium transition-all sm:col-span-1 sm:px-4 sm:py-4 sm:text-base ${
+            className={`col-span-2 flex items-center justify-center gap-2 rounded-card px-3 py-3 text-sm font-medium whitespace-nowrap transition-all sm:col-span-1 sm:flex-1 sm:px-4 sm:py-4 sm:text-base ${
               selectionMode === "nuevo_destino"
                 ? "border-2 border-warning/25 bg-warning/10 text-warning"
                 : "border-2 border-border-subtle bg-card text-muted hover:border-border-subtle hover:bg-window"
             }`}
           >
-            <FiPlus className="h-4 w-4 sm:h-5 sm:w-5" />
+            <FiPlus className="h-4 w-4 shrink-0 sm:h-5 sm:w-5" />
             <span className="hidden sm:inline">Nuevo Destino</span>
             <span className="sm:hidden">+ Destino</span>
           </button>
@@ -488,7 +505,7 @@ const LocationSelector = ({
               : "border-destructive/25 bg-destructive/10 text-destructive"
           }`}
         >
-          <p className="font-medium">{message.text}</p>
+          <p className="font-medium break-words">{message.text}</p>
         </div>
       )}
 
@@ -523,9 +540,9 @@ const LocationSelector = ({
       {isAddingDestination && tempDestination && (
         <div className="rounded-card border border-warning/25 bg-warning/10 p-3 sm:p-4">
           <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
-            <div className="min-w-0 flex-1">
+            <div className="w-full min-w-0 flex-1">
               <div className="mb-1 flex items-center gap-2 sm:mb-2">
-                <FiPlus className="h-4 w-4 text-warning" />
+                <FiPlus className="h-4 w-4 shrink-0 text-warning" />
                 <span className="text-sm font-semibold text-warning sm:text-base">
                   Nuevo destino
                 </span>
@@ -572,10 +589,10 @@ const LocationSelector = ({
                     : "border-warning/25 bg-warning/10"
                 }`}
               >
-                <span className="flex-1 truncate text-sm font-semibold text-warning sm:text-base">
+                <span className="min-w-0 flex-1 truncate text-sm font-semibold text-warning sm:text-base">
                   {dest.name}
                 </span>
-                <div className="flex gap-1.5">
+                <div className="flex shrink-0 items-center gap-1.5">
                   {editingDestinationIndex === index ? (
                     <button
                       type="button"
@@ -583,9 +600,9 @@ const LocationSelector = ({
                         setEditingDestinationIndex(null);
                         setSelectionMode("destino");
                       }}
-                      className="flex items-center gap-1 rounded-control px-2 py-1 text-xs font-medium text-accent transition-colors hover:bg-accent/10 hover:text-accent sm:text-sm"
+                      className="flex shrink-0 items-center gap-1 rounded-control px-2.5 py-1.5 text-xs font-medium whitespace-nowrap text-accent transition-colors hover:bg-accent/10 hover:text-accent sm:text-sm"
                     >
-                      <FiX className="h-3 w-3 sm:h-4 sm:w-4" />
+                      <FiX className="h-3 w-3 shrink-0 sm:h-4 sm:w-4" />
                       Cancelar
                     </button>
                   ) : (
@@ -597,20 +614,21 @@ const LocationSelector = ({
                         if (onSearchValueChange)
                           onSearchValueChange(dest?.name || "");
                       }}
-                      className="flex items-center gap-1 rounded-control px-2 py-1 text-xs font-medium text-accent transition-colors hover:bg-accent/10 hover:text-accent sm:text-sm"
+                      className="flex shrink-0 items-center gap-1 rounded-control px-2.5 py-1.5 text-xs font-medium whitespace-nowrap text-accent transition-colors hover:bg-accent/10 hover:text-accent sm:text-sm"
                     >
-                      <FiMapPin className="h-3 w-3 sm:h-4 sm:w-4" />
+                      <FiMapPin className="h-3 w-3 shrink-0 sm:h-4 sm:w-4" />
                       Editar
                     </button>
                   )}
                   <button
                     type="button"
+                    aria-label="Eliminar destino adicional"
                     onClick={() =>
                       onRemoveDestination && onRemoveDestination(index)
                     }
-                    className="flex flex-shrink-0 items-center gap-1 rounded-control p-1.5 text-destructive transition-colors hover:bg-destructive/10 hover:text-destructive"
+                    className="flex shrink-0 items-center gap-1 rounded-control p-2.5 text-destructive transition-colors hover:bg-destructive/10 hover:text-destructive"
                   >
-                    <FiTrash2 className="h-3 w-3 sm:h-4 sm:w-4" />
+                    <FiTrash2 className="h-4 w-4" />
                   </button>
                 </div>
               </div>
@@ -654,8 +672,8 @@ const LocationSelector = ({
         </div>
       )}
 
-      <div className="relative h-[400px] w-full overflow-hidden rounded-card border border-border-subtle sm:h-[500px]">
-        <div className="absolute top-2 left-1/2 z-[1000] w-[95%] -translate-x-1/2 px-2 sm:top-4 sm:w-11/12 sm:px-0 md:w-3/4 lg:w-1/2">
+      <div className="relative isolate z-0 h-[300px] w-full overflow-hidden rounded-card border border-border-subtle sm:h-[420px] lg:h-[500px]">
+        <div className="absolute top-2 right-2 left-14 z-[1000] sm:top-4 sm:right-4 sm:left-14 md:right-auto md:left-1/2 md:w-3/4 md:-translate-x-1/2 lg:w-1/2">
           <LocationSearch
             onPlaceSelected={handlePlaceSelected}
             searchValue={
@@ -688,6 +706,7 @@ const LocationSelector = ({
 
           <MapEvents onMapClick={handleMapClick} />
           <Recenter center={getMapCenter()} />
+          <MapResizeObserver />
 
           {isValidLatLng(origin) && (
             <DraggableMarker

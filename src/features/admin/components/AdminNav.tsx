@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   FiChevronLeft,
@@ -11,6 +11,7 @@ import { useAuth } from "@/app/AuthContext";
 import { ROUTES } from "@/app/routes";
 import { cn } from "@/shared/utils/cn";
 import { Button, Divider } from "@/shared/components/ui";
+import useCierreAnimado from "@/shared/hooks/useCierreAnimado";
 import UserAvatar from "./UserAvatar";
 import AdminNavItem from "./AdminNavItem";
 import ThemeSwitcher from "@/app/layout/ThemeSwitcher";
@@ -19,6 +20,60 @@ import {
   ADMIN_USER_LINKS,
   LOGOUT_ICON,
 } from "./adminNavLinks";
+
+const Marca = ({ className }: { className?: string }) => (
+  <p
+    className={cn(
+      "flex items-center gap-2 font-semibold whitespace-nowrap",
+      className,
+    )}
+  >
+    <FiCompass className="h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
+    <span className="text-fg">VIADCA</span>
+    <span className="font-normal text-muted">Admin</span>
+  </p>
+);
+
+const Enlaces = ({
+  collapsed,
+  onNavigate,
+  onLogout,
+}: {
+  collapsed?: boolean;
+  onNavigate?: () => void;
+  onLogout: () => void;
+}) => (
+  <>
+    <ul className="space-y-1">
+      {ADMIN_NAV_LINKS.map((l) => (
+        <AdminNavItem
+          key={l.to}
+          {...l}
+          collapsed={collapsed}
+          onNavigate={onNavigate}
+        />
+      ))}
+    </ul>
+    <Divider className="my-3" />
+    <ul className="space-y-1">
+      {ADMIN_USER_LINKS.map((l) => (
+        <AdminNavItem
+          key={l.to}
+          {...l}
+          collapsed={collapsed}
+          onNavigate={onNavigate}
+        />
+      ))}
+      <AdminNavItem
+        Icon={LOGOUT_ICON}
+        label="Cerrar sesión"
+        collapsed={collapsed}
+        onClick={onLogout}
+        danger
+      />
+    </ul>
+  </>
+);
 
 /**
  * Navegación del panel: headerbar en móvil, sidebar en escritorio.
@@ -35,65 +90,25 @@ const AdminNav = ({
   setIsOpen: (abierto: boolean) => void;
 }) => {
   const [menuAbierto, setMenuAbierto] = useState(false);
+  const menuMovilRef = useRef<HTMLElement>(null);
+  const { montado: menuMovilMontado, cerrando: menuMovilCerrando } =
+    useCierreAnimado(menuAbierto, menuMovilRef);
   const navigate = useNavigate();
   const { logout, user } = useAuth();
 
-  const cerrarSesion = () => {
+  const cerrarSesion = useCallback(() => {
     void logout();
     void navigate(ROUTES.login);
-  };
+  }, [logout, navigate]);
 
-  const Marca = ({ className }: { className?: string }) => (
-    <p className={cn("flex items-center gap-2 font-semibold", className)}>
-      <FiCompass className="h-5 w-5 text-accent" aria-hidden="true" />
-      <span className="text-fg">VIADCA</span>
-      <span className="font-normal text-muted">Admin</span>
-    </p>
-  );
-
-  const Enlaces = ({
-    collapsed,
-    onNavigate,
-  }: {
-    collapsed?: boolean;
-    onNavigate?: () => void;
-  }) => (
-    <>
-      <ul className="space-y-1">
-        {ADMIN_NAV_LINKS.map((l) => (
-          <AdminNavItem
-            key={l.to}
-            {...l}
-            collapsed={collapsed}
-            onNavigate={onNavigate}
-          />
-        ))}
-      </ul>
-      <Divider className="my-3" />
-      <ul className="space-y-1">
-        {ADMIN_USER_LINKS.map((l) => (
-          <AdminNavItem
-            key={l.to}
-            {...l}
-            collapsed={collapsed}
-            onNavigate={onNavigate}
-          />
-        ))}
-        <AdminNavItem
-          Icon={LOGOUT_ICON}
-          label="Cerrar sesión"
-          collapsed={collapsed}
-          onClick={cerrarSesion}
-          danger
-        />
-      </ul>
-    </>
-  );
+  const cerrarMenuMovil = useCallback(() => {
+    setMenuAbierto(false);
+  }, []);
 
   return (
     <>
       {/* Headerbar — solo móvil */}
-      <header className="fixed top-0 z-50 flex h-14 w-full items-center justify-between border-b border-border-subtle bg-headerbar px-4 lg:hidden">
+      <header className="fixed inset-x-0 top-0 z-50 flex h-14 items-center justify-between border-b border-border-subtle bg-headerbar px-4 lg:hidden">
         <Marca />
         <Button
           variant="flat"
@@ -107,13 +122,19 @@ const AdminNav = ({
         </Button>
       </header>
 
-      {menuAbierto && (
+      {menuMovilMontado && (
         <nav
+          ref={menuMovilRef}
           id="admin-nav-movil"
           aria-label="Secciones del panel"
-          className="fixed inset-x-0 top-14 bottom-0 z-40 overflow-y-auto border-t border-border-subtle bg-view p-4 lg:hidden"
+          className={cn(
+            "fixed inset-x-0 top-14 bottom-0 z-40 origin-top overflow-y-auto overscroll-contain border-t border-border-subtle bg-view p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] lg:hidden",
+            menuMovilCerrando
+              ? "animate-ventana-sale"
+              : "animate-ventana-entra",
+          )}
         >
-          <Enlaces onNavigate={() => setMenuAbierto(false)} />
+          <Enlaces onNavigate={cerrarMenuMovil} onLogout={cerrarSesion} />
 
           <div className="mt-4 border-t border-border-subtle pt-4">
             <p className="mb-2 text-xs font-semibold text-muted">Apariencia</p>
@@ -126,7 +147,7 @@ const AdminNav = ({
       <aside
         aria-label="Secciones del panel"
         className={cn(
-          "fixed top-0 left-0 z-40 hidden h-dvh flex-col border-r border-border-subtle bg-headerbar p-3 lg:flex",
+          "fixed top-0 left-0 z-40 hidden h-dvh flex-col border-r border-border-subtle bg-headerbar p-3 transition-[width] duration-200 ease-out lg:flex",
           isOpen ? "w-64" : "w-20",
         )}
       >
@@ -136,7 +157,7 @@ const AdminNav = ({
             isOpen ? "justify-between" : "justify-center",
           )}
         >
-          {isOpen && <Marca />}
+          {isOpen && <Marca className="min-w-0 overflow-hidden" />}
           <Button
             variant="flat"
             size="icon"
@@ -152,18 +173,23 @@ const AdminNav = ({
         </div>
 
         <nav className="flex-1 overflow-y-auto">
-          <Enlaces collapsed={!isOpen} />
+          <Enlaces collapsed={!isOpen} onLogout={cerrarSesion} />
         </nav>
 
-        {/* Solo con el sidebar desplegado: tres segmentos no caben en la
-            banda colapsada, y reducirlo a un icono que cicla seria otro
-            control distinto para lo mismo. Colapsado, el selector del panel
-            movil y el del sitio publico siguen ahi. */}
-        {isOpen && (
-          <div className="mt-3 border-t border-border-subtle pt-3">
-            <ThemeSwitcher className="w-full justify-between" />
-          </div>
-        )}
+        {/* El popover se abre arriba (expandido) o a la derecha (colapsado)
+            para no quedar debajo de la fila del usuario ni recortarse al borde
+            inferior de la pantalla. */}
+        <div
+          className={cn(
+            "mt-3 flex items-center border-t border-border-subtle pt-3",
+            !isOpen && "justify-center",
+          )}
+        >
+          <ThemeSwitcher
+            className="inline-flex"
+            ubicacion={isOpen ? "arriba" : "derecha"}
+          />
+        </div>
 
         {user && (
           <div

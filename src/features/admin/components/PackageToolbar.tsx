@@ -41,7 +41,7 @@ const TarjetaMovil = ({
 
 const botonDeControl = (activo: boolean) =>
   cn(
-    "flex items-center justify-center gap-2 rounded-card px-4 py-3 text-sm font-medium transition",
+    "flex items-center justify-center gap-2 rounded-card px-4 py-3 text-sm font-medium whitespace-nowrap transition",
     activo
       ? "border border-accent/25 bg-accent/10 text-accent"
       : "bg-divider text-fg hover:bg-divider",
@@ -93,7 +93,7 @@ const PackageToolbar = ({
           type="search"
           aria-label="Buscar paquetes"
           placeholder="Buscar por título, precio o destino..."
-          className="w-full rounded-control border border-accent/25 bg-accent/10 py-3 pr-3 pl-10 text-sm font-medium transition-all duration-200 focus:border-accent focus:ring-2 focus:ring-accent/30 sm:rounded-card sm:py-4 sm:pr-4 sm:pl-12"
+          className="w-full rounded-control border border-accent/25 bg-accent/10 py-3 pr-3 pl-10 text-base font-medium transition-all duration-200 focus:border-accent focus:ring-2 focus:ring-accent/30 sm:rounded-card sm:py-4 sm:pr-4 sm:pl-12 sm:text-sm"
           value={busqueda}
           onChange={(e) => onBusqueda(e.target.value)}
         />
@@ -117,7 +117,7 @@ const PackageToolbar = ({
           </button>
         </div>
 
-        <div className="grid grid-cols-2 gap-3 lg:hidden">
+        <div className="grid grid-cols-2 gap-3 md:hidden">
           <TarjetaMovil
             etiqueta="Paquetes"
             icono={FiPackage}
@@ -141,15 +141,15 @@ const PackageToolbar = ({
           className="hidden md:flex lg:hidden"
         />
 
-        <div className="hidden lg:flex lg:items-center lg:justify-between">
-          <div className="grid grid-cols-2 gap-2">
+        <div className="hidden lg:flex lg:flex-wrap lg:items-center lg:justify-between lg:gap-3">
+          <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={onAlternarPanel}
               className={botonDeControl(!!panelAbierto)}
               disabled={cargando}
             >
-              <FiFilter className="h-4 w-4" />
+              <FiFilter className="h-4 w-4 shrink-0" />
               <span>Filtros avanzados</span>
             </button>
 
@@ -160,9 +160,9 @@ const PackageToolbar = ({
               disabled={cargando}
             >
               {ordenDescendente ? (
-                <FiArrowDown className="h-4 w-4" />
+                <FiArrowDown className="h-4 w-4 shrink-0" />
               ) : (
-                <FiArrowUp className="h-4 w-4" />
+                <FiArrowUp className="h-4 w-4 shrink-0" />
               )}
               <span>Ordenar</span>
             </button>

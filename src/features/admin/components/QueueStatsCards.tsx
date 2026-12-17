@@ -46,18 +46,22 @@ const StatCard = ({
 }) => {
   return (
     <div
-      className={`rounded-card border p-5 ${borderColor} ${bgColor} transition-colors`}
+      className={`rounded-card border p-4 sm:p-5 ${borderColor} ${bgColor} transition-colors`}
     >
-      <div className="flex items-start justify-between">
-        <div className="flex-1">
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0 flex-1">
           <p className="mb-1 text-sm font-medium text-muted">{title}</p>
-          <p className={`text-3xl font-bold ${color} mb-1`}>{value}</p>
+          <p
+            className={`text-2xl font-bold break-words tabular-nums sm:text-3xl ${color} mb-1`}
+          >
+            {value}
+          </p>
           {subtitle && <p className="text-xs text-muted">{subtitle}</p>}
         </div>
         <div
-          className={`h-12 w-12 rounded-card ${bgColor} border ${borderColor} flex items-center justify-center`}
+          className={`h-11 w-11 shrink-0 rounded-card sm:h-12 sm:w-12 ${bgColor} border ${borderColor} flex items-center justify-center`}
         >
-          <Icon className={`h-6 w-6 ${color}`} />
+          <Icon className={`h-5 w-5 sm:h-6 sm:w-6 ${color}`} />
         </div>
       </div>
     </div>
@@ -94,7 +98,7 @@ const TopItem = ({
           <Icon className="hidden h-4 w-4 flex-shrink-0 text-muted sm:block" />
         )}
         <span
-          className="truncate text-xs break-all text-fg sm:text-sm"
+          className="min-w-0 text-xs break-all text-fg sm:text-sm"
           title={name ?? undefined}
           style={{ wordBreak: "break-all", overflowWrap: "anywhere" }}
         >
@@ -118,12 +122,12 @@ const QueueStatsCards = () => {
 
   if (error) {
     return (
-      <div className="rounded-card border border-destructive/25 bg-destructive/10 p-6">
-        <div className="flex items-center gap-3 text-destructive">
-          <FiXCircle className="h-6 w-6" />
-          <div>
+      <div className="rounded-card border border-destructive/25 bg-destructive/10 p-4 sm:p-6">
+        <div className="flex items-start gap-3 text-destructive">
+          <FiXCircle className="mt-0.5 h-6 w-6 shrink-0" />
+          <div className="min-w-0 flex-1">
             <h3 className="font-semibold">Error al cargar estadísticas</h3>
-            <p className="text-sm">{error}</p>
+            <p className="text-sm break-words">{error}</p>
           </div>
         </div>
       </div>
@@ -135,7 +139,7 @@ const QueueStatsCards = () => {
   return (
     <div className="space-y-6">
       {/* Métricas Principales */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
           title="Total de Tareas"
           value={stats.total?.toLocaleString() || "0"}
@@ -178,10 +182,10 @@ const QueueStatsCards = () => {
       </div>
 
       {/* Tiempos Promedio */}
-      <div className="rounded-card border border-white/40 bg-card p-6">
+      <div className="rounded-card border border-white/40 bg-card p-4 sm:p-6">
         <h3 className="mb-4 flex items-center gap-2 text-lg font-bold text-fg">
-          <FiClock className="h-5 w-5 text-accent" />
-          Tiempos Promedio de Ejecución
+          <FiClock className="h-5 w-5 shrink-0 text-accent" />
+          <span>Tiempos Promedio de Ejecución</span>
         </h3>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div className="rounded-card border border-accent/25 bg-accent/10 p-4">
@@ -216,10 +220,10 @@ const QueueStatsCards = () => {
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {/* Top Endpoints */}
-        <div className="rounded-card border border-white/40 bg-card p-6">
+        <div className="min-w-0 rounded-card border border-white/40 bg-card p-4 sm:p-6">
           <h3 className="mb-4 flex items-center gap-2 text-lg font-bold text-fg">
-            <FiLink className="h-5 w-5 text-accent" />
-            Endpoints Más Utilizados
+            <FiLink className="h-5 w-5 shrink-0 text-accent" />
+            <span>Endpoints Más Utilizados</span>
           </h3>
           <div className="space-y-1">
             {stats.topEndpoints && stats.topEndpoints.length > 0 ? (
@@ -243,10 +247,10 @@ const QueueStatsCards = () => {
         </div>
 
         {/* Top Usuarios */}
-        <div className="rounded-card border border-white/40 bg-card p-6">
+        <div className="min-w-0 rounded-card border border-white/40 bg-card p-4 sm:p-6">
           <h3 className="mb-4 flex items-center gap-2 text-lg font-bold text-fg">
-            <FiUsers className="h-5 w-5 text-accent" />
-            Usuarios Más Activos
+            <FiUsers className="h-5 w-5 shrink-0 text-accent" />
+            <span>Usuarios Más Activos</span>
           </h3>
           <div className="space-y-1">
             {stats.topUsers && stats.topUsers.length > 0 ? (
@@ -271,12 +275,12 @@ const QueueStatsCards = () => {
       </div>
 
       {/* Distribución por Método HTTP */}
-      <div className="rounded-card border border-white/40 bg-card p-6">
+      <div className="rounded-card border border-white/40 bg-card p-4 sm:p-6">
         <h3 className="mb-4 flex items-center gap-2 text-lg font-bold text-fg">
-          <FiBarChart2 className="h-5 w-5 text-accent" />
-          Distribución por Método HTTP
+          <FiBarChart2 className="h-5 w-5 shrink-0 text-accent" />
+          <span>Distribución por Método HTTP</span>
         </h3>
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-5">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-5">
           {stats.byMethod &&
             Object.entries(stats.byMethod).map(([method, count]) => {
               const methodColors = {
@@ -334,12 +338,12 @@ const QueueStatsCards = () => {
       </div>
 
       {/* Estado Detallado */}
-      <div className="rounded-card border border-white/40 bg-card p-6">
+      <div className="rounded-card border border-white/40 bg-card p-4 sm:p-6">
         <h3 className="mb-4 flex items-center gap-2 text-lg font-bold text-fg">
-          <FiActivity className="h-5 w-5 text-accent" />
-          Resumen por Estado
+          <FiActivity className="h-5 w-5 shrink-0 text-accent" />
+          <span>Resumen por Estado</span>
         </h3>
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-5">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-5">
           {stats.byStatus &&
             Object.entries(stats.byStatus).map(([status, count]) => {
               const statusConfig = {
@@ -395,16 +399,16 @@ const QueueStatsCards = () => {
               return (
                 <div
                   key={status}
-                  className={`${config.bg} border ${config.border} rounded-card p-4`}
+                  className={`${config.bg} border ${config.border} min-w-0 rounded-card p-4`}
                 >
                   <div className="mb-2 flex items-center justify-center">
                     <Icon className={`h-5 w-5 ${config.color}`} />
                   </div>
-                  <p className="mb-1 text-center text-xs font-medium text-muted capitalize">
+                  <p className="mb-1 text-center text-xs font-medium break-words text-muted capitalize">
                     {config.label}
                   </p>
                   <p
-                    className={`text-2xl font-bold ${config.color} text-center`}
+                    className={`text-2xl font-bold tabular-nums ${config.color} text-center`}
                   >
                     {count}
                   </p>

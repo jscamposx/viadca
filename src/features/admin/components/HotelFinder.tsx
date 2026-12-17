@@ -389,7 +389,7 @@ const HotelFinder = ({
 
   return (
     <div className="overflow-hidden rounded-control bg-card">
-      <div className="p-6">
+      <div className="p-3 sm:p-5 lg:p-6">
         {!destination?.lat ? (
           <div className="py-12 text-center">
             <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-accent/10">
@@ -424,8 +424,8 @@ const HotelFinder = ({
         ) : (
           <>
             {/* Tabs de fuente */}
-            <div className="mb-4">
-              <div className="inline-flex rounded-control border border-border-subtle bg-window p-1">
+            <div className="mb-4 flex flex-wrap items-center gap-2 sm:gap-3">
+              <div className="inline-flex max-w-full flex-wrap rounded-control border border-border-subtle bg-window p-1">
                 {[
                   { key: "google", label: "Google" },
                   { key: "custom", label: "Personalizados" },
@@ -438,7 +438,7 @@ const HotelFinder = ({
                       setSourceTab(tab.key);
                       setCurrentPage(0);
                     }}
-                    className={`rounded-control px-3 py-1.5 text-sm transition-colors ${
+                    className={`rounded-control px-2.5 py-1.5 text-xs whitespace-nowrap transition-colors sm:px-3 sm:text-sm ${
                       sourceTab === tab.key
                         ? "bg-card text-accent"
                         : "text-muted hover:text-fg"
@@ -449,7 +449,7 @@ const HotelFinder = ({
                 ))}
               </div>
               {sourceTab === "custom" && loadingCustom && (
-                <span className="ml-3 text-sm text-muted">Cargando...</span>
+                <span className="text-sm text-muted">Cargando...</span>
               )}
             </div>
 
@@ -484,7 +484,7 @@ const HotelFinder = ({
                   value={searchTerm}
                   onChange={handleSearchChange}
                   onKeyDown={(e) => e.key === "Enter" && e.preventDefault()}
-                  className="w-full rounded-control border border-border-subtle bg-card py-3 pr-12 pl-12 text-fg placeholder-muted transition-all duration-200 focus:border-accent focus:ring-2 focus:ring-accent/30"
+                  className="w-full rounded-control border border-border-subtle bg-card py-3 pr-10 pl-10 text-base text-fg placeholder-muted transition-all duration-200 focus:border-accent focus:ring-2 focus:ring-accent/30 sm:pr-12 sm:pl-12 sm:text-sm"
                 />
                 {searchTerm && (
                   <button
@@ -532,11 +532,13 @@ const HotelFinder = ({
                         />
                       </svg>
                     </div>
-                    <div className="flex-1">
+                    <div className="min-w-0 flex-1">
                       <h4 className="text-md mb-2 font-medium text-destructive">
                         No se pudo agregar el hotel
                       </h4>
-                      <p className="mb-3 text-sm text-destructive">{error}</p>
+                      <p className="mb-3 text-sm break-words text-destructive">
+                        {error}
+                      </p>
                       <button
                         type="button"
                         onClick={() => setError(null)}
@@ -563,7 +565,7 @@ const HotelFinder = ({
               ) : filteredHotels.length > 0 ? (
                 <div className="relative">
                   {/* Grid de hoteles mejorado */}
-                  <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 xl:grid-cols-3">
+                  <div className="grid grid-cols-1 gap-4 md:grid-cols-2 2xl:grid-cols-3">
                     {getCurrentHotels().map((hotel) => {
                       // Determinar si el hotel está seleccionado usando la función utilitaria
                       const isSelected = (() => {
@@ -628,70 +630,72 @@ const HotelFinder = ({
                                 className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                               />
 
-                              {/* Badge de tipo de hotel */}
-                              <div className="absolute top-3 left-3">
-                                {hotel.isCustom ? (
-                                  <span className="flex items-center gap-1 rounded-full bg-accent-bg px-2 py-1 text-xs font-medium text-white">
+                              {/* Badges superiores sin solaparse */}
+                              <div className="absolute inset-x-2 top-2 flex flex-wrap items-start justify-between gap-1.5 sm:inset-x-3 sm:top-3">
+                                <div>
+                                  {hotel.isCustom ? (
+                                    <span className="flex items-center gap-1 rounded-full bg-accent-bg px-2 py-1 text-xs font-medium whitespace-nowrap text-white">
+                                      <svg
+                                        className="h-3 w-3 shrink-0"
+                                        fill="none"
+                                        viewBox="0 0 24 24"
+                                        stroke="currentColor"
+                                      >
+                                        <path
+                                          strokeLinecap="round"
+                                          strokeLinejoin="round"
+                                          strokeWidth={2}
+                                          d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                                        />
+                                      </svg>
+                                      Personalizado
+                                    </span>
+                                  ) : (
+                                    <span className="flex items-center gap-1 rounded-full bg-success-bg px-2 py-1 text-xs font-medium whitespace-nowrap text-success-fg">
+                                      <svg
+                                        className="h-3 w-3 shrink-0"
+                                        fill="none"
+                                        viewBox="0 0 24 24"
+                                        stroke="currentColor"
+                                      >
+                                        <path
+                                          strokeLinecap="round"
+                                          strokeLinejoin="round"
+                                          strokeWidth={2}
+                                          d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+                                        />
+                                        <path
+                                          strokeLinecap="round"
+                                          strokeLinejoin="round"
+                                          strokeWidth={2}
+                                          d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+                                        />
+                                      </svg>
+                                      Google Places
+                                    </span>
+                                  )}
+                                </div>
+
+                                {/* Badge de selección */}
+                                {isSelected && (
+                                  <div className="flex items-center gap-1 rounded-full bg-success-bg px-2 py-1 text-xs font-medium whitespace-nowrap text-success-fg">
                                     <svg
-                                      className="h-3 w-3"
+                                      className="h-3 w-3 shrink-0"
                                       fill="none"
-                                      viewBox="0 0 24 24"
                                       stroke="currentColor"
+                                      viewBox="0 0 24 24"
                                     >
                                       <path
                                         strokeLinecap="round"
                                         strokeLinejoin="round"
                                         strokeWidth={2}
-                                        d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+                                        d="M5 13l4 4L19 7"
                                       />
                                     </svg>
-                                    Personalizado
-                                  </span>
-                                ) : (
-                                  <span className="flex items-center gap-1 rounded-full bg-success-bg px-2 py-1 text-xs font-medium text-success-fg">
-                                    <svg
-                                      className="h-3 w-3"
-                                      fill="none"
-                                      viewBox="0 0 24 24"
-                                      stroke="currentColor"
-                                    >
-                                      <path
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                        strokeWidth={2}
-                                        d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
-                                      />
-                                      <path
-                                        strokeLinecap="round"
-                                        strokeLinejoin="round"
-                                        strokeWidth={2}
-                                        d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
-                                      />
-                                    </svg>
-                                    Google Places
-                                  </span>
+                                    Seleccionado
+                                  </div>
                                 )}
                               </div>
-
-                              {/* Badge de selección */}
-                              {isSelected && (
-                                <div className="absolute top-3 right-3 flex items-center gap-1 rounded-full bg-success-bg px-2 py-1 text-xs font-medium text-success-fg">
-                                  <svg
-                                    className="h-3 w-3"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    viewBox="0 0 24 24"
-                                  >
-                                    <path
-                                      strokeLinecap="round"
-                                      strokeLinejoin="round"
-                                      strokeWidth={2}
-                                      d="M5 13l4 4L19 7"
-                                    />
-                                  </svg>
-                                  Seleccionado
-                                </div>
-                              )}
 
                               {/* Badge de fotos */}
                               {!hotel.isCustom &&
@@ -764,7 +768,7 @@ const HotelFinder = ({
                               )}
                               {Array.isArray(hotel.paquetes) &&
                                 hotel.paquetes.length > 0 && (
-                                  <p className="text-[11px] text-muted">
+                                  <p className="text-[11px] break-words text-muted">
                                     {hotel.paquetes.length === 1 ? (
                                       <>
                                         Paquete: {hotel.paquetes[0]?.titulo} (
@@ -781,8 +785,8 @@ const HotelFinder = ({
                             </div>
 
                             {/* Rating y reseñas */}
-                            <div className="mb-3 flex items-center justify-between">
-                              <div className="flex items-center gap-2">
+                            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                              <div className="flex min-w-0 items-center gap-2">
                                 <StarRating rating={hotel.estrellas} readOnly />
                                 <div className="flex flex-col">
                                   <span className="text-sm font-medium text-fg">
@@ -790,7 +794,7 @@ const HotelFinder = ({
                                   </span>
                                   {Number(hotel.total_calificaciones ?? 0) >
                                     0 && (
-                                    <span className="text-xs text-muted">
+                                    <span className="text-xs whitespace-nowrap text-muted">
                                       {hotel.total_calificaciones} reseñas
                                     </span>
                                   )}
@@ -858,12 +862,12 @@ const HotelFinder = ({
 
                   {/* Paginación mejorada */}
                   {totalPages > 1 && (
-                    <div className="mt-8 flex flex-col items-center justify-between gap-4 sm:flex-row">
+                    <div className="mt-8 flex flex-col items-center justify-between gap-3 sm:flex-row">
                       <button
                         type="button"
                         onClick={prevPage}
                         disabled={currentPage === 0}
-                        className={`flex items-center gap-2 rounded-control px-4 py-2.5 transition-all ${
+                        className={`flex shrink-0 items-center gap-2 rounded-control px-4 py-2.5 text-sm whitespace-nowrap transition-all ${
                           currentPage === 0
                             ? "cursor-not-allowed bg-divider text-muted"
                             : "bg-accent-bg text-white hover:bg-accent-bg"
@@ -871,7 +875,7 @@ const HotelFinder = ({
                       >
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
-                          className="h-5 w-5"
+                          className="h-5 w-5 shrink-0"
                           viewBox="0 0 20 20"
                           fill="currentColor"
                         >
@@ -884,13 +888,13 @@ const HotelFinder = ({
                         Anterior
                       </button>
 
-                      <div className="flex items-center gap-1">
+                      <div className="flex max-w-full min-w-0 scrollbar-thin flex-wrap items-center justify-center gap-1 overflow-x-auto px-1">
                         {Array.from({ length: totalPages }).map((_, index) => (
                           <button
                             type="button"
                             key={index}
                             onClick={() => setCurrentPage(index)}
-                            className={`flex h-9 w-9 items-center justify-center rounded-control transition-all ${
+                            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-control transition-all ${
                               currentPage === index
                                 ? "bg-accent-bg text-white"
                                 : "bg-divider text-fg hover:bg-divider"
@@ -905,7 +909,7 @@ const HotelFinder = ({
                         type="button"
                         onClick={nextPage}
                         disabled={currentPage === totalPages - 1}
-                        className={`flex items-center gap-2 rounded-control px-4 py-2.5 transition-all ${
+                        className={`flex shrink-0 items-center gap-2 rounded-control px-4 py-2.5 text-sm whitespace-nowrap transition-all ${
                           currentPage === totalPages - 1
                             ? "cursor-not-allowed bg-divider text-muted"
                             : "bg-accent-bg text-white hover:bg-accent-bg"
@@ -914,7 +918,7 @@ const HotelFinder = ({
                         Siguiente
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
-                          className="h-5 w-5"
+                          className="h-5 w-5 shrink-0"
                           viewBox="0 0 20 20"
                           fill="currentColor"
                         >
@@ -929,7 +933,7 @@ const HotelFinder = ({
                   )}
                 </div>
               ) : (
-                <div className="rounded-control border border-border-subtle bg-window py-8 text-center">
+                <div className="rounded-control border border-border-subtle bg-window px-4 py-8 text-center">
                   {searchTerm ? (
                     <>
                       <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-control bg-accent/10">
@@ -950,7 +954,7 @@ const HotelFinder = ({
                       <h4 className="text-md mb-2 font-medium text-fg">
                         No encontramos hoteles con ese nombre
                       </h4>
-                      <p className="mb-3 text-sm text-muted">
+                      <p className="mb-3 text-sm break-words text-muted">
                         No hay resultados para "{searchTerm}"
                       </p>
                       <button
@@ -997,10 +1001,10 @@ const HotelFinder = ({
                   <button
                     type="button"
                     onClick={handleShowManualForm}
-                    className="inline-flex items-center rounded-control border border-transparent bg-accent-bg px-4 py-2 text-sm font-medium text-white transition-all duration-200 hover:bg-accent-bg"
+                    className="inline-flex items-center justify-center gap-2 rounded-control border border-transparent bg-accent-bg px-4 py-2 text-sm font-medium text-white transition-all duration-200 hover:bg-accent-bg"
                   >
                     <svg
-                      className="mr-2 -ml-1 h-4 w-4"
+                      className="h-4 w-4 shrink-0"
                       xmlns="http://www.w3.org/2000/svg"
                       viewBox="0 0 20 20"
                       fill="currentColor"
@@ -1019,15 +1023,16 @@ const HotelFinder = ({
                   </p>
                 </div>
               ) : (
-                <div className="rounded-control border border-accent/25 bg-accent/10 p-4">
-                  <div className="mb-4 flex items-center justify-between">
-                    <h4 className="text-lg font-semibold text-fg">
+                <div className="rounded-control border border-accent/25 bg-accent/10 p-3 sm:p-4">
+                  <div className="mb-4 flex items-center justify-between gap-2">
+                    <h4 className="min-w-0 text-base font-semibold text-fg sm:text-lg">
                       Agregar hotel manualmente
                     </h4>
                     <button
                       type="button"
                       onClick={() => setIsManualFormVisible(false)}
-                      className="rounded-full p-1 text-muted transition-colors hover:bg-accent/10 hover:text-fg"
+                      aria-label="Cerrar formulario manual"
+                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-muted transition-colors hover:bg-accent/10 hover:text-fg"
                     >
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
@@ -1047,9 +1052,9 @@ const HotelFinder = ({
                   </div>
 
                   {error && isManualFormVisible && (
-                    <div className="mb-5 flex items-start rounded-control border-l-4 border-destructive bg-destructive/10 p-4">
+                    <div className="mb-5 flex items-start gap-2 rounded-control border-l-4 border-destructive bg-destructive/10 p-4">
                       <svg
-                        className="mt-0.5 mr-2 h-5 w-5 text-destructive"
+                        className="mt-0.5 h-5 w-5 shrink-0 text-destructive"
                         fill="none"
                         viewBox="0 0 24 24"
                         stroke="currentColor"
@@ -1061,12 +1066,14 @@ const HotelFinder = ({
                           d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
                         />
                       </svg>
-                      <p className="text-destructive">{error}</p>
+                      <p className="min-w-0 flex-1 break-words text-destructive">
+                        {error}
+                      </p>
                     </div>
                   )}
 
-                  <div className="mb-6 grid grid-cols-1 gap-6 md:grid-cols-2">
-                    <div>
+                  <div className="mb-6 grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2">
+                    <div className="min-w-0">
                       <label
                         htmlFor={`${fieldId}-nombre`}
                         className="mb-2 block text-sm font-medium text-fg"
@@ -1080,14 +1087,14 @@ const HotelFinder = ({
                         placeholder="Ej. Hotel Paradise"
                         value={customHotel.nombre}
                         onChange={handleCustomHotelChange}
-                        className="w-full rounded-control border border-border-subtle p-3 transition duration-200 focus:border-accent focus:ring-2 focus:ring-accent/30"
+                        className="w-full rounded-control border border-border-subtle p-3 text-base transition duration-200 focus:border-accent focus:ring-2 focus:ring-accent/30 sm:text-sm"
                       />
                     </div>
-                    <div>
+                    <div className="min-w-0">
                       <span className="mb-2 block text-sm font-medium text-fg">
                         Calificación
                       </span>
-                      <div className="flex items-center gap-3">
+                      <div className="flex flex-wrap items-center gap-2 sm:gap-3">
                         <StarRating
                           label="Calificación"
                           rating={customHotel.estrellas}
@@ -1098,18 +1105,18 @@ const HotelFinder = ({
                             }))
                           }
                         />
-                        <span className="rounded-full border border-border-subtle bg-card px-3 py-1 text-sm font-medium text-muted">
+                        <span className="rounded-full border border-border-subtle bg-card px-3 py-1 text-sm font-medium whitespace-nowrap text-muted">
                           {customHotel.estrellas} estrellas
                         </span>
                       </div>
                     </div>
-                    <div className="md:col-span-2">
+                    <div className="min-w-0 md:col-span-2">
                       <span className="mb-2 block text-sm font-medium text-fg">
                         Imágenes del Hotel
                       </span>
                       <div className="flex w-full items-center justify-center">
-                        <label className="flex h-32 w-full cursor-pointer flex-col rounded-control border-2 border-dashed border-border-subtle transition-all duration-200 hover:border-accent/25 hover:bg-accent/10">
-                          <div className="flex flex-col items-center justify-center pt-7">
+                        <label className="flex min-h-[8rem] w-full cursor-pointer flex-col items-center justify-center rounded-control border-2 border-dashed border-border-subtle px-4 py-5 text-center transition-all duration-200 hover:border-accent/25 hover:bg-accent/10">
+                          <div className="flex flex-col items-center justify-center">
                             <svg
                               className="h-10 w-10 text-muted"
                               fill="none"
@@ -1123,7 +1130,7 @@ const HotelFinder = ({
                                 d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"
                               />
                             </svg>
-                            <p className="pt-1 text-sm tracking-wider text-muted">
+                            <p className="pt-2 text-sm text-muted">
                               Haz clic para subir imágenes o arrástralas aquí
                             </p>
                           </div>
@@ -1132,7 +1139,7 @@ const HotelFinder = ({
                             multiple
                             accept="image/*"
                             onChange={handleCustomHotelImagesChange}
-                            className="opacity-0"
+                            className="sr-only"
                           />
                         </label>
                       </div>
@@ -1146,6 +1153,7 @@ const HotelFinder = ({
                             />
                             <button
                               type="button"
+                              aria-label="Eliminar imagen"
                               onClick={() =>
                                 setCustomHotel((prev) => ({
                                   ...prev,
@@ -1154,7 +1162,7 @@ const HotelFinder = ({
                                   ),
                                 }))
                               }
-                              className="absolute -top-2 -right-2 flex h-6 w-6 items-center justify-center rounded-full bg-destructive-bg text-xs text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+                              className="absolute -top-2 -right-2 flex h-8 w-8 items-center justify-center rounded-full bg-destructive-bg text-sm text-white opacity-100 transition-opacity duration-200 group-focus-within:opacity-100 lg:opacity-0 lg:group-hover:opacity-100"
                             >
                               ×
                             </button>
@@ -1167,10 +1175,10 @@ const HotelFinder = ({
                     <button
                       type="button"
                       onClick={handleAddCustomHotel}
-                      className="inline-flex transform items-center rounded-card border border-transparent bg-accent-bg px-6 py-3 text-base font-medium text-white transition-all duration-200 hover:-translate-y-0.5 focus:ring-2 focus:ring-accent/30 focus:ring-offset-2 focus:outline-none"
+                      className="inline-flex w-full transform items-center justify-center gap-2 rounded-card border border-transparent bg-accent-bg px-4 py-2.5 text-sm font-medium text-white transition-all duration-200 hover:-translate-y-0.5 focus:ring-2 focus:ring-accent/30 focus:ring-offset-2 focus:outline-none sm:w-auto sm:px-6 sm:py-3 sm:text-base"
                     >
                       <svg
-                        className="mr-3 -ml-1 h-5 w-5"
+                        className="h-5 w-5 shrink-0"
                         xmlns="http://www.w3.org/2000/svg"
                         viewBox="0 0 20 20"
                         fill="currentColor"

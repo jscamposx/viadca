@@ -30,7 +30,6 @@
  */
 
 const CONSULTA_MOVIMIENTO = "(prefers-reduced-motion: reduce)";
-const CLASE_FORZAR_MOVIMIENTO = "allow-motion";
 
 const MITAD = 2;
 const MS_POR_PIXEL = 0.5;
@@ -49,15 +48,30 @@ let entradaActiva: { claves: string[]; transicion: ViewTransition } | null =
   null;
 
 /**
- * Hay que respetar la preferencia del sistema, **con el escape que esta app ya
- * tiene**: `main.tsx` pone `.allow-motion` en el `<html>` con Ctrl+Alt+M, y
- * todo `animations.css` está escrito como `:root:not(.allow-motion)` dentro
- * del `@media`. Esta función dice lo mismo en JavaScript, para que el atajo
- * siga valiendo aquí.
+ * Lee si el usuario prefiere movimiento reducido.
+ *
+ * Prioriza el atributo explícito `data-movimiento` en `<html>` (`"reducido"`
+ * o `"normal"`), escrito por `app/motionStore.ts` y el script de arranque de
+ * `index.html`. Si no está definido (`"sistema"`), delega en la consulta de
+ * medios `(prefers-reduced-motion: reduce)`.
  */
-export const prefiereMovimientoReducido = () =>
-  window.matchMedia(CONSULTA_MOVIMIENTO).matches &&
-  !document.documentElement.classList.contains(CLASE_FORZAR_MOVIMIENTO);
+export const prefiereMovimientoReducido = (): boolean => {
+  if (typeof document !== "undefined") {
+    const movimiento = document.documentElement.dataset.movimiento;
+    if (movimiento === "reducido") return true;
+    if (movimiento === "normal") return false;
+  }
+  if (
+    typeof window === "undefined" ||
+    typeof window.matchMedia !== "function"
+  ) {
+    return false;
+  }
+  return window.matchMedia(CONSULTA_MOVIMIENTO).matches;
+};
+
+export const comportamientoDeScroll = (): ScrollBehavior =>
+  prefiereMovimientoReducido() ? "auto" : "smooth";
 
 export const puedeAnimarTransiciones = () =>
   typeof document.startViewTransition === "function" &&

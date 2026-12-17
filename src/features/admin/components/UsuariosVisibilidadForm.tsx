@@ -116,17 +116,23 @@ const UsuariosVisibilidadForm = () => {
                 </p>
 
                 <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-xs text-muted">
-                    <FiCheck className="h-3 w-3 text-success" />
-                    <span>Aparece en /paquetes</span>
+                  <div className="flex items-start gap-2 text-xs text-muted">
+                    <FiCheck className="mt-0.5 h-3 w-3 shrink-0 text-success" />
+                    <span className="min-w-0 break-words">
+                      Aparece en /paquetes
+                    </span>
                   </div>
-                  <div className="flex items-center gap-2 text-xs text-muted">
-                    <FiCheck className="h-3 w-3 text-success" />
-                    <span>No requiere login</span>
+                  <div className="flex items-start gap-2 text-xs text-muted">
+                    <FiCheck className="mt-0.5 h-3 w-3 shrink-0 text-success" />
+                    <span className="min-w-0 break-words">
+                      No requiere login
+                    </span>
                   </div>
-                  <div className="flex items-center gap-2 text-xs text-muted">
-                    <FiCheck className="h-3 w-3 text-success" />
-                    <span>Accesible por URL directa</span>
+                  <div className="flex items-start gap-2 text-xs text-muted">
+                    <FiCheck className="mt-0.5 h-3 w-3 shrink-0 text-success" />
+                    <span className="min-w-0 break-words">
+                      Accesible por URL directa
+                    </span>
                   </div>
                 </div>
               </div>
@@ -165,17 +171,23 @@ const UsuariosVisibilidadForm = () => {
                 </p>
 
                 <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-xs text-muted">
-                    <FiCheck className="h-3 w-3 text-accent" />
-                    <span>Aparece en /mis-paquetes</span>
+                  <div className="flex items-start gap-2 text-xs text-muted">
+                    <FiCheck className="mt-0.5 h-3 w-3 shrink-0 text-accent" />
+                    <span className="min-w-0 break-words">
+                      Aparece en /mis-paquetes
+                    </span>
                   </div>
-                  <div className="flex items-center gap-2 text-xs text-muted">
-                    <FiCheck className="h-3 w-3 text-accent" />
-                    <span>Requiere autenticación</span>
+                  <div className="flex items-start gap-2 text-xs text-muted">
+                    <FiCheck className="mt-0.5 h-3 w-3 shrink-0 text-accent" />
+                    <span className="min-w-0 break-words">
+                      Requiere autenticación
+                    </span>
                   </div>
-                  <div className="flex items-center gap-2 text-xs text-muted">
-                    <FiCheck className="h-3 w-3 text-accent" />
-                    <span>Envía notificaciones email</span>
+                  <div className="flex items-start gap-2 text-xs text-muted">
+                    <FiCheck className="mt-0.5 h-3 w-3 shrink-0 text-accent" />
+                    <span className="min-w-0 break-words">
+                      Envía notificaciones email
+                    </span>
                   </div>
                 </div>
               </div>
@@ -216,17 +228,23 @@ const UsuariosVisibilidadForm = () => {
                 </p>
 
                 <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-xs text-muted">
-                    <FiCheck className="h-3 w-3 text-accent" />
-                    <span>No aparece en listados</span>
+                  <div className="flex items-start gap-2 text-xs text-muted">
+                    <FiCheck className="mt-0.5 h-3 w-3 shrink-0 text-accent" />
+                    <span className="min-w-0 break-words">
+                      No aparece en listados
+                    </span>
                   </div>
-                  <div className="flex items-center gap-2 text-xs text-muted">
-                    <FiCheck className="h-3 w-3 text-accent" />
-                    <span>No requiere login</span>
+                  <div className="flex items-start gap-2 text-xs text-muted">
+                    <FiCheck className="mt-0.5 h-3 w-3 shrink-0 text-accent" />
+                    <span className="min-w-0 break-words">
+                      No requiere login
+                    </span>
                   </div>
-                  <div className="flex items-center gap-2 text-xs text-muted">
-                    <FiCheck className="h-3 w-3 text-accent" />
-                    <span>Ideal para WhatsApp/Email</span>
+                  <div className="flex items-start gap-2 text-xs text-muted">
+                    <FiCheck className="mt-0.5 h-3 w-3 shrink-0 text-accent" />
+                    <span className="min-w-0 break-words">
+                      Ideal para WhatsApp/Email
+                    </span>
                   </div>
                 </div>
               </div>
@@ -239,12 +257,12 @@ const UsuariosVisibilidadForm = () => {
       {tipoAcceso === "privado" && (
         <div className="rounded-card border-2 border-accent/25 bg-card p-4 sm:rounded-card sm:p-6">
           {/* Header con contador */}
-          <div className="mb-4 flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="rounded-control bg-accent-bg p-2">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <div className="flex min-w-0 flex-1 items-center gap-3">
+              <div className="shrink-0 rounded-control bg-accent-bg p-2">
                 <FiUsers className="h-5 w-5 text-white" />
               </div>
-              <div>
+              <div className="min-w-0">
                 <h4 className="text-base font-bold text-fg sm:text-lg">
                   Seleccionar Usuarios
                 </h4>
@@ -254,7 +272,7 @@ const UsuariosVisibilidadForm = () => {
               </div>
             </div>
             {usuariosSeleccionados.length > 0 && (
-              <div className="rounded-full bg-accent-bg px-4 py-2 text-sm font-bold text-white">
+              <div className="shrink-0 rounded-full bg-accent-bg px-3 py-1.5 text-sm font-bold text-white sm:px-4 sm:py-2">
                 {usuariosSeleccionados.length}
               </div>
             )}
@@ -341,7 +359,7 @@ const UsuariosVisibilidadForm = () => {
                       return (
                         <label
                           key={usuario.id}
-                          className={`flex cursor-pointer items-center gap-3 p-4 transition-all duration-200 ${
+                          className={`flex cursor-pointer flex-wrap items-center gap-3 p-3 transition-all duration-200 sm:flex-nowrap sm:p-4 ${
                             isSelected
                               ? "bg-accent/10 hover:bg-accent/10"
                               : "hover:bg-window"
@@ -384,7 +402,7 @@ const UsuariosVisibilidadForm = () => {
 
                           {/* Badge de rol */}
                           {usuario.rol && usuario.rol !== "usuario" && (
-                            <span className="rounded-full bg-accent/10 px-2.5 py-1 text-xs font-semibold tracking-wide text-accent uppercase">
+                            <span className="shrink-0 rounded-full bg-accent/10 px-2.5 py-1 text-xs font-semibold tracking-wide whitespace-nowrap text-accent uppercase">
                               {usuario.rol}
                             </span>
                           )}
@@ -401,10 +419,10 @@ const UsuariosVisibilidadForm = () => {
 
       {/* Toggle para estado del paquete - Diseño mejorado */}
       <div className="rounded-card border border-border-subtle bg-card p-4 sm:rounded-card sm:p-6">
-        <div className="mb-4 flex items-center justify-between">
-          <div className="flex items-center gap-3">
+        <div className="mb-4 flex items-center justify-between gap-3">
+          <div className="flex min-w-0 flex-1 items-center gap-3">
             <div
-              className={`rounded-card p-2.5 transition-all duration-300 ${
+              className={`shrink-0 rounded-card p-2.5 transition-all duration-300 ${
                 activo
                   ? "bg-success-bg text-success-fg"
                   : "bg-divider text-muted"
@@ -412,7 +430,7 @@ const UsuariosVisibilidadForm = () => {
             >
               <FiPackage className="h-5 w-5" />
             </div>
-            <div>
+            <div className="min-w-0">
               <h4 className="text-base font-bold text-fg sm:text-lg">
                 Estado del Paquete
               </h4>
@@ -426,7 +444,7 @@ const UsuariosVisibilidadForm = () => {
           <button
             type="button"
             onClick={() => handleToggleChange("activo", !activo)}
-            className={`relative inline-flex h-8 w-14 items-center rounded-full transition-all duration-300 focus:ring-2 focus:ring-offset-2 focus:outline-none ${
+            className={`relative inline-flex h-8 w-14 shrink-0 items-center rounded-full transition-all duration-300 focus:ring-2 focus:ring-offset-2 focus:outline-none ${
               activo
                 ? "bg-success-bg focus:ring-success/30"
                 : "bg-divider focus:ring-border-subtle"

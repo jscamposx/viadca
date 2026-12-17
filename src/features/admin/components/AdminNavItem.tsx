@@ -1,7 +1,8 @@
+import { memo } from "react";
+import type { ComponentType } from "react";
 import { NavLink } from "react-router-dom";
 import { cva } from "class-variance-authority";
 import { cn } from "@/shared/utils/cn";
-import type { ComponentType } from "react";
 
 /**
  * Fila de navegación del panel. Adwaita: fondo plano en la fila activa, sin
@@ -94,4 +95,4 @@ const AdminNavItem = ({
   );
 };
 
-export default AdminNavItem;
+export default memo(AdminNavItem);

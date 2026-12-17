@@ -1,6 +1,7 @@
 import { Children, useRef, useCallback, useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import { AnimatedSection } from "@/shared/hooks/useScrollAnimations";
+import { comportamientoDeScroll } from "@/shared/utils/viewTransition";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import "../styles/destinations.css";
 
@@ -33,7 +34,7 @@ const PackagesSection = ({
     if (!scrollRef.current) return;
     const el = scrollRef.current;
     const amount = el.clientWidth * 0.8 * dir;
-    el.scrollBy({ left: amount, behavior: "smooth" });
+    el.scrollBy({ left: amount, behavior: comportamientoDeScroll() });
   }, []);
 
   // Detectar posición de scroll para mostrar/ocultar flechas e indicadores

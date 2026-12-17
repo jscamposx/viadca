@@ -66,31 +66,28 @@ const UserAvatar = ({
   };
 
   return (
-    <div className="flex items-center gap-3">
-      <div
-        className={cn(
-          "relative overflow-hidden rounded-full",
-          avatarVariants({ size }),
-        )}
-      >
-        {avatarUrl ? (
-          <img
-            src={avatarUrl}
-            alt={displayName}
-            className="h-full w-full object-cover"
-          />
-        ) : (
-          <div className="flex h-full w-full items-center justify-center bg-accent-bg font-semibold text-white">
-            {displayName ? (
-              getInitials(displayName)
-            ) : (
-              <FiUser className="h-1/2 w-1/2" />
-            )}
-          </div>
-        )}
+    <div className="flex min-w-0 items-center gap-3">
+      <div className={cn("relative shrink-0", avatarVariants({ size }))}>
+        <div className="h-full w-full overflow-hidden rounded-full">
+          {avatarUrl ? (
+            <img
+              src={avatarUrl}
+              alt={displayName}
+              className="h-full w-full object-cover"
+            />
+          ) : (
+            <div className="flex h-full w-full items-center justify-center bg-accent-bg font-semibold text-white">
+              {displayName ? (
+                getInitials(displayName)
+              ) : (
+                <FiUser className="h-1/2 w-1/2" />
+              )}
+            </div>
+          )}
+        </div>
 
         {/* Indicator en línea */}
-        <div className="absolute -right-1 -bottom-1 h-3 w-3 rounded-full border-2 border-white bg-success-bg"></div>
+        <div className="absolute -right-0.5 -bottom-0.5 h-3 w-3 rounded-full border-2 border-white bg-success-bg" />
       </div>
 
       {showInfo && (

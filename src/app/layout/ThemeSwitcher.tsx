@@ -73,7 +73,7 @@ const COLORES: Record<Acento, { etiqueta: string; muestra: string }> = {
   pizarra: { etiqueta: "Pizarra", muestra: "#607585" },
 };
 
-const Apariencia = ({
+export const Apariencia = ({
   onImage,
   conEtiquetas,
   className,
@@ -90,7 +90,8 @@ const Apariencia = ({
       role="radiogroup"
       aria-label="Apariencia"
       className={cn(
-        "inline-flex items-center gap-0.5 rounded-full border p-0.5",
+        "inline-flex max-w-full items-center gap-0.5 rounded-full border p-0.5",
+        conEtiquetas && "w-full justify-between",
         onImage
           ? "border-white/25 bg-black/25 backdrop-blur-sm"
           : "border-border-subtle bg-window",
@@ -115,7 +116,8 @@ const Apariencia = ({
               cambiarTema(valor, evento.currentTarget);
             }}
             className={cn(
-              "flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs font-medium",
+              "flex items-center gap-1.5 rounded-full px-2 py-1.5 text-xs font-medium sm:px-2.5",
+              conEtiquetas && "min-w-0 flex-1 justify-center",
               "focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none",
               activa
                 ? "bg-accent-bg text-accent-fg"
@@ -125,7 +127,7 @@ const Apariencia = ({
             )}
           >
             <Icono className="h-4 w-4 shrink-0" aria-hidden="true" />
-            {conEtiquetas && <span>{etiqueta}</span>}
+            {conEtiquetas && <span className="truncate">{etiqueta}</span>}
           </button>
         );
       })}
@@ -133,7 +135,7 @@ const Apariencia = ({
   );
 };
 
-const Colores = ({ className }: { className?: string }) => {
+export const Colores = ({ className }: { className?: string }) => {
   const acento = useThemeStore((estado) => estado.acento);
   const cambiarAcento = useThemeStore((estado) => estado.cambiarAcento);
 
@@ -179,17 +181,28 @@ const Colores = ({ className }: { className?: string }) => {
   );
 };
 
+const UBICACIONES = {
+  abajo: "top-full right-0 mt-2 origin-top-right",
+  arriba: "bottom-full left-0 mb-2 origin-bottom-left",
+  derecha: "bottom-0 left-full ml-2 origin-bottom-left",
+} as const;
+
+export type UbicacionDePopover = keyof typeof UBICACIONES;
+
 export type ThemeSwitcherProps = {
   /** El nav sobre la imagen de héroe pinta en blanco. */
   onImage?: boolean;
   /** En el panel móvil se pinta en línea, sin popover y con las palabras. */
   conEtiquetas?: boolean;
+  /** Dirección en la que abre el popover respecto al botón en escritorio. */
+  ubicacion?: UbicacionDePopover;
   className?: string;
 };
 
 const ThemeSwitcher = ({
   onImage = false,
   conEtiquetas = false,
+  ubicacion = "abajo",
   className,
 }: ThemeSwitcherProps) => {
   const [abierto, setAbierto] = useState(false);
@@ -262,7 +275,8 @@ const ThemeSwitcher = ({
           ref={popoverRef}
           role="menu"
           className={cn(
-            "absolute right-0 z-50 mt-2 w-60 origin-top-right rounded-popover border border-border-subtle bg-card p-3 shadow-popover",
+            "absolute z-50 w-60 max-w-[calc(100vw-2rem)] rounded-popover border border-border-subtle bg-view p-3 shadow-popover",
+            UBICACIONES[ubicacion],
             cerrando ? "animate-ventana-sale" : "animate-ventana-entra",
           )}
         >

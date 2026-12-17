@@ -206,18 +206,18 @@ const PatchPreview = ({
   };
 
   return (
-    <div className="fixed top-20 right-6 z-40 sm:right-8 lg:right-12">
+    <div className="fixed top-16 right-3 z-30 sm:top-20 sm:right-6 lg:top-24 lg:right-8">
       <div className="relative">
         <button
           type="button"
           onClick={() => setIsVisible(!isVisible)}
-          className={`flex items-center gap-2 rounded-card border-2 px-4 py-3 text-sm font-medium transition-all duration-300 sm:px-5 sm:py-3 sm:text-base ${
+          className={`flex items-center gap-2 rounded-card border-2 px-3 py-2.5 text-sm font-medium transition-all duration-300 sm:px-4 sm:py-3 sm:text-base ${
             changeCount > 0
               ? "animate-pulse border-warning bg-warning-bg text-warning-fg hover:bg-warning-bg"
               : "border-border-subtle bg-card text-muted hover:bg-window"
           }`}
         >
-          <FiEye className="h-3 w-3 sm:h-4 sm:w-4" />
+          <FiEye className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
           <span className="hidden sm:inline">
             {changeCount} cambio{changeCount !== 1 ? "s" : ""}
           </span>
@@ -228,20 +228,21 @@ const PatchPreview = ({
         </button>
 
         {isVisible && (
-          <div className="absolute top-full right-0 mt-3 max-h-80 w-80 max-w-[calc(100vw-3rem)] overflow-y-auto rounded-card border border-border-subtle bg-card sm:max-h-[32rem] sm:w-96">
-            <div className="flex items-center justify-between border-b border-border-subtle p-3 sm:p-4">
-              <div className="flex items-center gap-2">
-                <FiInfo className="h-4 w-4 text-warning sm:h-5 sm:w-5" />
-                <h3 className="text-sm font-semibold text-fg sm:text-base">
+          <div className="absolute top-full right-0 mt-3 max-h-[calc(100dvh-9rem)] w-80 max-w-[calc(100vw-1.5rem)] overflow-y-auto rounded-card border border-border-subtle bg-card shadow-popover sm:max-h-[min(32rem,calc(100dvh-10rem))] sm:w-96">
+            <div className="flex items-center justify-between gap-2 border-b border-border-subtle p-3 sm:p-4">
+              <div className="flex min-w-0 items-center gap-2">
+                <FiInfo className="h-4 w-4 shrink-0 text-warning sm:h-5 sm:w-5" />
+                <h3 className="truncate text-sm font-semibold text-fg sm:text-base">
                   Campos a actualizar
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setIsVisible(false)}
-                className="rounded-control p-1 transition-colors hover:bg-divider"
+                aria-label="Cerrar vista previa de cambios"
+                className="shrink-0 rounded-control p-2 transition-colors hover:bg-divider"
               >
-                <FiX className="h-3 w-3 text-muted sm:h-4 sm:w-4" />
+                <FiX className="h-4 w-4 text-muted" />
               </button>
             </div>
 
@@ -253,17 +254,17 @@ const PatchPreview = ({
                     key={fieldName}
                     className="group flex flex-col gap-1 rounded-control border border-border-subtle bg-card p-2 transition-all duration-300"
                   >
-                    <div className="flex items-center justify-between">
-                      <span className="flex items-center gap-1 text-[11px] font-semibold tracking-wide text-fg sm:text-xs">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="flex min-w-0 flex-1 flex-wrap items-center gap-1 text-[11px] font-semibold tracking-wide text-fg sm:text-xs">
                         {getFieldLabel(fieldName)}
                         <span
-                          className={`inline-flex items-center gap-1 rounded-full border px-2 py-[2px] text-[10px] font-medium ${meta.color}`}
+                          className={`inline-flex items-center gap-1 rounded-full border px-2 py-[2px] text-[10px] font-medium whitespace-nowrap ${meta.color}`}
                         >
-                          <meta.icon className="h-3 w-3" />
+                          <meta.icon className="h-3 w-3 shrink-0" />
                           {meta.label}
                         </span>
                       </span>
-                      <span className="h-2 w-2 rounded-full bg-warning/10 transition-transform group-hover:scale-125"></span>
+                      <span className="h-2 w-2 shrink-0 rounded-full bg-warning/10 transition-transform group-hover:scale-125"></span>
                     </div>
                     <div className="rounded-control border border-border-subtle bg-window/70 px-2 py-1.5 text-[11px] font-medium break-words text-muted group-hover:border-warning/25 group-hover:bg-warning/10 sm:text-xs">
                       {displayValue}
@@ -275,10 +276,13 @@ const PatchPreview = ({
 
             {changeCount > 0 && (
               <div className="border-t border-warning/25 bg-warning/10 p-3 sm:p-3">
-                <p className="flex items-center gap-1 text-[11px] font-medium text-warning sm:text-xs">
-                  <FiInfo className="h-3 w-3" />
-                  {changeCount} campo{changeCount !== 1 ? "s" : ""} con cambios
-                  reales listo{changeCount !== 1 ? "s" : ""} para enviar
+                <p className="flex items-start gap-1.5 text-[11px] font-medium text-warning sm:text-xs">
+                  <FiInfo className="mt-0.5 h-3 w-3 shrink-0" />
+                  <span>
+                    {changeCount} campo{changeCount !== 1 ? "s" : ""} con
+                    cambios reales listo{changeCount !== 1 ? "s" : ""} para
+                    enviar
+                  </span>
                 </p>
               </div>
             )}

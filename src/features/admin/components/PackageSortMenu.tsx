@@ -38,18 +38,18 @@ const PackageSortMenu = ({
           onClick={() => onAlternar(campo)}
           aria-pressed={activo}
           className={cn(
-            "flex items-center justify-center gap-2 rounded-control px-3 py-2.5 text-sm font-medium transition",
+            "flex min-w-0 items-center justify-center gap-1.5 rounded-control px-2.5 py-2.5 text-xs font-medium whitespace-nowrap transition sm:gap-2 sm:px-3 sm:text-sm",
             activo
               ? "bg-accent/10 text-accent"
               : "border border-border-subtle bg-card text-fg hover:bg-divider",
           )}
         >
-          <span>{etiqueta}</span>
+          <span className="truncate">{etiqueta}</span>
           {activo &&
             (orden.sentido === "DESC" ? (
-              <FiArrowDown className="h-3 w-3" />
+              <FiArrowDown className="h-3 w-3 shrink-0" />
             ) : (
-              <FiArrowUp className="h-3 w-3" />
+              <FiArrowUp className="h-3 w-3 shrink-0" />
             ))}
         </button>
       );

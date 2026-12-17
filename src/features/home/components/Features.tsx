@@ -3,6 +3,7 @@ import { Plus, X } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { usePrefersReducedMotion } from "@/shared/hooks/usePrefersReducedMotion";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -114,6 +115,7 @@ const FeatureModal = ({
   feature: Caracteristica;
   onClose: () => void;
 }) => {
+  const reducedMotion = usePrefersReducedMotion();
   const containerRef = useRef<HTMLDivElement>(null);
   const backdropRef = useRef<HTMLButtonElement>(null);
   const modalRef = useRef<HTMLDivElement>(null);
@@ -121,6 +123,7 @@ const FeatureModal = ({
 
   useGSAP(
     () => {
+      if (reducedMotion) return;
       gsap.fromTo(
         backdropRef.current,
         { opacity: 0 },
@@ -132,12 +135,20 @@ const FeatureModal = ({
         { y: "0%", duration: 0.5, ease: "power3.out" },
       );
     },
-    { scope: containerRef },
+    {
+      scope: containerRef,
+      dependencies: [reducedMotion],
+      revertOnUpdate: true,
+    },
   );
 
   const handleClose = () => {
     if (isClosing.current) return;
     isClosing.current = true;
+    if (reducedMotion) {
+      onClose();
+      return;
+    }
     const tl = gsap.timeline({ onComplete: onClose });
     tl.to(modalRef.current, { y: "100%", duration: 0.4, ease: "power3.in" });
     tl.to(backdropRef.current, { opacity: 0, duration: 0.4 }, "<");
@@ -204,6 +215,7 @@ const FeatureModal = ({
 };
 
 const Features = () => {
+  const reducedMotion = usePrefersReducedMotion();
   const containerRef = useRef(null);
   const [selectedFeature, setSelectedFeature] = useState<Caracteristica | null>(
     null,
@@ -211,6 +223,7 @@ const Features = () => {
 
   useGSAP(
     () => {
+      if (reducedMotion) return;
       const rows = gsap.utils.toArray<HTMLElement>(".feature-card");
       rows.forEach((row) => {
         gsap.fromTo(
@@ -230,7 +243,11 @@ const Features = () => {
         );
       });
     },
-    { scope: containerRef },
+    {
+      scope: containerRef,
+      dependencies: [reducedMotion],
+      revertOnUpdate: true,
+    },
   );
 
   return (

@@ -4,6 +4,7 @@ import {
   AnimatedSection,
   useSectionReveal,
 } from "@/shared/hooks/useScrollAnimations";
+import { usePrefersReducedMotion } from "@/shared/hooks/usePrefersReducedMotion";
 
 /** Un logo de la marquesina. */
 export type LogoDeMarquesina = {
@@ -137,12 +138,11 @@ const Logos = ({ logos: logosProp }: { logos?: LogoDeMarquesina[] }) => {
     };
   }, [base]);
 
+  const reducedMotion = usePrefersReducedMotion();
+
   // Animación
   React.useEffect(() => {
-    const prefersReduced =
-      window.matchMedia &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReduced || !isInView || paused) {
+    if (reducedMotion || !isInView || paused) {
       lastTimeRef.current = 0;
       return;
     }
@@ -181,7 +181,7 @@ const Logos = ({ logos: logosProp }: { logos?: LogoDeMarquesina[] }) => {
       rafIdRef.current = null;
       lastTimeRef.current = 0;
     };
-  }, [seqWidth, paused, isInView]);
+  }, [seqWidth, paused, isInView, reducedMotion]);
 
   return (
     <section

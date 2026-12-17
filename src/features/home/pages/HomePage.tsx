@@ -26,37 +26,79 @@ const LegalFoot = lazy(() => import("@/features/home/components/LegalFoot"));
 const Logos = lazy(() => import("@/features/home/components/Logos"));
 const Footer = lazy(() => import("@/app/layout/Footer"));
 
-/** Monta las secciones bajo el pliegue al acercarse al viewport o abrir un `#ancla`. */
+const EVENTOS_DE_DESPLAZAMIENTO: Array<keyof WindowEventMap> = [
+  "scroll",
+  "wheel",
+  "touchstart",
+  "keydown",
+];
+
+/** Recalcula ScrollTrigger cuando las secciones diferidas terminan de montarse. */
+const RefrescarScrollTrigger = () => {
+  useEffect(() => {
+    let cancelado = false;
+    void import("gsap/ScrollTrigger")
+      .then(({ ScrollTrigger }) => {
+        if (cancelado) return;
+        ScrollTrigger.refresh(true);
+      })
+      .catch(() => {});
+    return () => {
+      cancelado = true;
+    };
+  }, []);
+  return null;
+};
+
+/** Monta las secciones bajo el pliegue al interactuar, acercarse al viewport o abrir un `#ancla`. */
 const SeccionesBajoPliegue = ({ children }: { children: ReactNode }) => {
   const sentinelRef = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(
     () =>
       typeof IntersectionObserver === "undefined" ||
-      (typeof window !== "undefined" && window.location.hash.length > 0),
+      (typeof window !== "undefined" &&
+        (window.location.hash.length > 0 || window.scrollY > 0)),
   );
 
   useEffect(() => {
     if (visible) return;
     const node = sentinelRef.current;
     if (!node) return;
+    const activar = () => {
+      setVisible(true);
+    };
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
-          setVisible(true);
-          observer.disconnect();
+          activar();
         }
       },
       { rootMargin: "200px 0px" },
     );
     observer.observe(node);
-    return () => observer.disconnect();
+    for (const ev of EVENTOS_DE_DESPLAZAMIENTO) {
+      window.addEventListener(ev, activar, { passive: true, once: true });
+    }
+    return () => {
+      observer.disconnect();
+      for (const ev of EVENTOS_DE_DESPLAZAMIENTO) {
+        window.removeEventListener(ev, activar);
+      }
+    };
   }, [visible]);
 
   if (!visible) {
-    return <div ref={sentinelRef} className="min-h-px" aria-hidden="true" />;
+    return (
+      <div ref={sentinelRef} className="min-h-screen" aria-hidden="true" />
+    );
   }
 
-  return <Suspense fallback={null}>{children}</Suspense>;
+  return (
+    <Suspense fallback={<div className="min-h-screen" aria-hidden="true" />}>
+      {children}
+      <RefrescarScrollTrigger />
+    </Suspense>
+  );
 };
 
 const Home = () => {

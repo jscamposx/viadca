@@ -6,7 +6,9 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { usePublicPackages } from "@/features/package";
 import { toPackage } from "@/app/routes";
+import { usePrefersReducedMotion } from "@/shared/hooks/usePrefersReducedMotion";
 import { cn } from "@/shared/utils/cn";
+import { comportamientoDeScroll } from "@/shared/utils/viewTransition";
 
 /** Una tarjeta del carrusel, ya normalizada. */
 type RutaDelCarrusel = {
@@ -162,6 +164,7 @@ const CardWrapper = ({
   );
 
 const Carousel = () => {
+  const reducedMotion = usePrefersReducedMotion();
   const containerRef = useRef<HTMLElement>(null);
   const carouselRef = useRef<HTMLDivElement>(null);
   const { paquetes, loading } = usePublicPackages({ page: 1, limit: 12 });
@@ -173,6 +176,7 @@ const Carousel = () => {
 
   useGSAP(
     () => {
+      if (reducedMotion) return;
       gsap.from(".route-card", {
         y: 30,
         opacity: 0,
@@ -182,7 +186,11 @@ const Carousel = () => {
         clearProps: "all",
       });
     },
-    { scope: containerRef },
+    {
+      scope: containerRef,
+      dependencies: [reducedMotion],
+      revertOnUpdate: true,
+    },
   );
 
   const scroll = (direction: "left" | "right") => {
@@ -195,7 +203,7 @@ const Carousel = () => {
 
       carouselRef.current.scrollBy({
         left: leftPos,
-        behavior: "smooth",
+        behavior: comportamientoDeScroll(),
       });
     }
   };

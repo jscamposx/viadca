@@ -7,6 +7,7 @@
  */
 
 export { default as UserProfilePage } from "./pages/UserProfilePage";
+export { default as ProfilePreferencesCard } from "./components/ProfilePreferencesCard";
 // El formulario de identidad del panel es el mismo; usa este esquema.
 export { ProfileFormSchema } from "./schemas";
 export type { ProfileFormInput } from "./schemas";

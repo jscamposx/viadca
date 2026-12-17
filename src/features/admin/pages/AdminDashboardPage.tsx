@@ -1,8 +1,6 @@
 import { Link } from "react-router-dom";
-import { useAllPackages } from "@/features/package";
-import { useMayoristas } from "@/features/admin/hooks/useMayoristas";
 import { useAdminDashboardStats } from "@/features/admin/hooks/useAdminStats";
-import { useEffect, useState, useMemo, useRef } from "react";
+import { memo, useEffect, useState, useMemo, useRef } from "react";
 import {
   FiRefreshCw,
   FiPackage,
@@ -18,38 +16,37 @@ import {
 import PackageLookupPanel from "@/features/admin/components/PackageLookupPanel";
 import { ROUTES } from "@/app/routes";
 import type { ComponentType } from "react";
+import { cn } from "@/shared/utils/cn";
 import { parsearJson } from "@/shared/utils/jsonSeguro";
+import { usePrefersReducedMotion } from "@/shared/hooks/usePrefersReducedMotion";
+
+const STAT_SKELETON_KEYS = ["s1", "s2", "s3", "s4", "s5"] as const;
 
 const AnimatedNumber = ({
   value,
-  duration = 600,
+  duration = 400,
 }: {
   value: number;
   duration?: number;
 }) => {
+  const reducedMotion = usePrefersReducedMotion();
   const [display, setDisplay] = useState(value);
   const startRef = useRef<number | null>(null);
-  const fromRef = useRef(value);
   const valueRef = useRef(value);
-  /**
-   * De donde arranca la cuenta, por ref.
-   *
-   * `display` no puede entrar en las dependencias del efecto: cada
-   * `setDisplay` de la animacion lo cambia, el efecto se reejecutaria, el
-   * guard de `valueRef` lo cortaria antes de pedir otro frame — pero la
-   * limpieza del anterior ya habria llamado a `cancelAnimationFrame`, asi
-   * que la cuenta se congelaria tras el primer frame.
-   */
   const displayRef = useRef(display);
+
   useEffect(() => {
-    displayRef.current = display;
-  });
-  useEffect(() => {
-    if (valueRef.current === value) return; // no cambio
+    if (valueRef.current === value && !reducedMotion) return;
     const from = displayRef.current;
     const to = value;
-    fromRef.current = from;
     valueRef.current = to;
+
+    if (reducedMotion) {
+      displayRef.current = to;
+      setDisplay(to);
+      return;
+    }
+
     startRef.current = null;
     let frame = 0;
     const step = (ts: number) => {
@@ -57,110 +54,110 @@ const AnimatedNumber = ({
       const progress = Math.min(1, (ts - startRef.current) / duration);
       const eased = 1 - Math.pow(1 - progress, 3); // easeOutCubic
       const current = Math.round(from + (to - from) * eased);
-      setDisplay(current);
+      if (current !== displayRef.current) {
+        displayRef.current = current;
+        setDisplay(current);
+      }
       if (progress < 1) frame = requestAnimationFrame(step);
     };
     frame = requestAnimationFrame(step);
     return () => cancelAnimationFrame(frame);
-  }, [value, duration]);
+  }, [value, duration, reducedMotion]);
   return <>{display}</>;
 };
 
-const StatCard = ({
-  icon: Icon,
-  label,
-  value,
-  accent,
-  animate = true,
-}: {
-  icon: ComponentType<{ className?: string }>;
-  label: string;
-  value: number;
-  accent?: string;
-  animate?: boolean;
-}) => (
-  <div className="group inner-glow relative flex items-center gap-4 rounded-card border border-border-subtle bg-card p-4 transition-all duration-500 hover:-translate-y-0.5">
-    <div
-      className={`rounded-control p-2.5 ${accent || "bg-accent/10 text-accent"} transition-transform duration-300 group-hover:scale-110`}
-    >
-      <Icon className="h-5 w-5" />
+const StatCard = memo(
+  ({
+    icon: Icon,
+    label,
+    value,
+    accent,
+    animate = true,
+  }: {
+    icon: ComponentType<{ className?: string }>;
+    label: string;
+    value: number;
+    accent?: string;
+    animate?: boolean;
+  }) => (
+    <div className="group relative flex min-w-0 items-center gap-3 overflow-hidden rounded-card border border-border-subtle bg-card p-3 transition-transform duration-200 ease-out hover:-translate-y-0.5 sm:gap-4 sm:p-4">
+      <div
+        className={cn(
+          "shrink-0 rounded-control p-2.5 transition-transform duration-200 group-hover:scale-105",
+          accent || "bg-accent/10 text-accent",
+        )}
+      >
+        <Icon className="h-5 w-5" />
+      </div>
+      <div className="min-w-0 flex-1">
+        <p className="truncate text-[10px] font-semibold tracking-wider text-muted/80 uppercase">
+          {label}
+        </p>
+        <p className="mt-0.5 truncate text-xl font-bold text-fg/90 tabular-nums">
+          {animate ? <AnimatedNumber value={value} /> : value}
+        </p>
+      </div>
     </div>
-    <div className="min-w-0 flex-1">
-      <p className="line-clamp-1 text-[10px] font-semibold tracking-[0.15em] text-muted/80 uppercase">
-        {label}
-      </p>
-      <p className="mt-0.5 text-xl font-bold text-fg/90 tabular-nums">
-        {animate ? <AnimatedNumber value={value} /> : value}
-      </p>
+  ),
+);
+
+const StatCardSkeleton = () => (
+  <div
+    aria-hidden="true"
+    className="flex items-center gap-4 rounded-card border border-border-subtle bg-card p-4"
+  >
+    <div className="h-10 w-10 shrink-0 animate-pulse rounded-control bg-divider" />
+    <div className="min-w-0 flex-1 space-y-2">
+      <div className="h-2.5 w-16 animate-pulse rounded bg-divider" />
+      <div className="h-6 w-12 animate-pulse rounded bg-divider" />
     </div>
-    <div className="pointer-events-none absolute inset-0 rounded-card bg-gradient-to-r from-transparent via-white/25 to-transparent opacity-0 mix-blend-overlay transition-opacity duration-500 group-hover:opacity-100" />
   </div>
 );
 
-const QuickLink = ({
-  to,
-  icon: Icon,
-  title,
-  desc,
-  color,
-}: {
-  to: string;
-  icon: ComponentType<{ className?: string }>;
-  title: string;
-  desc: string;
-  /** Par fondo/texto, p. ej. `bg-success-bg text-success-fg`. */
-  color?: string;
-}) => (
-  <Link
-    to={to}
-    className="group focus-ring-custom relative flex items-center gap-3 rounded-card border border-border-subtle bg-card px-4 py-3 transition-all hover:bg-card focus:outline-none"
-  >
-    <div
-      className={`rounded-control p-2 shadow ${color || "bg-accent-bg text-accent-fg"} transition-transform duration-300 group-hover:scale-110`}
+const QuickLink = memo(
+  ({
+    to,
+    icon: Icon,
+    title,
+    desc,
+    color,
+  }: {
+    to: string;
+    icon: ComponentType<{ className?: string }>;
+    title: string;
+    desc: string;
+    /** Par fondo/texto, p. ej. `bg-success-bg text-success-fg`. */
+    color?: string;
+  }) => (
+    <Link
+      to={to}
+      className="group focus-ring-custom relative flex items-center gap-3 rounded-card border border-border-subtle bg-card px-4 py-3 transition-[transform,background-color,border-color] duration-200 ease-out hover:-translate-y-0.5 hover:border-accent/30 hover:bg-divider/40 focus:outline-none"
     >
-      <Icon className="h-4 w-4" />
-    </div>
-    <div className="min-w-0 flex-1">
-      <p className="line-clamp-1 text-sm font-semibold tracking-tight text-fg group-hover:text-fg">
-        {title}
-      </p>
-      <p className="line-clamp-1 text-[11px] text-muted/90">{desc}</p>
-    </div>
-    <FiArrowRight className="h-4 w-4 flex-shrink-0 text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-muted" />
-    <span className="pointer-events-none absolute inset-0 rounded-card bg-gradient-to-r from-transparent via-white/30 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-  </Link>
+      <div
+        className={cn(
+          "shrink-0 rounded-control p-2 transition-transform duration-200 group-hover:scale-105",
+          color || "bg-accent-bg text-accent-fg",
+        )}
+      >
+        <Icon className="h-4 w-4" />
+      </div>
+      <div className="min-w-0 flex-1">
+        <p className="line-clamp-1 text-sm font-semibold tracking-tight text-fg group-hover:text-fg">
+          {title}
+        </p>
+        <p className="line-clamp-1 text-[11px] text-muted/90">{desc}</p>
+      </div>
+      <FiArrowRight className="h-4 w-4 flex-shrink-0 text-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-fg" />
+    </Link>
+  ),
 );
 
 const AdminDashboard = () => {
-  const { paquetes, loading: paquetesLoading } = useAllPackages();
-  const { mayoristas, loading: mayoristasLoading } = useMayoristas();
-  // Loading base de los hooks
-  const baseLoading = paquetesLoading || mayoristasLoading;
-  // Timeout para cortar animación si la carga se prolonga (evita spinner infinito)
-  const [loadingTimedOut, setLoadingTimedOut] = useState(false);
-  useEffect(() => {
-    if (baseLoading) {
-      setLoadingTimedOut(false);
-      const t = setTimeout(() => setLoadingTimedOut(true), 5000);
-      return () => clearTimeout(t);
-    } else {
-      setLoadingTimedOut(false);
-    }
-  }, [baseLoading]);
-  // Spinner solo mientras: está cargando, no timeout, y aún no hay datos
-  const effectiveLoading =
-    baseLoading &&
-    !loadingTimedOut &&
-    paquetes.length === 0 &&
-    mayoristas.length === 0;
-
-  const { pkgStats, mayStats, hasFetched } = useAdminDashboardStats({
-    paquetes,
-    mayoristas,
-  });
+  const { pkgStats, mayStats, hasFetched, isFetching, refetch } =
+    useAdminDashboardStats();
 
   const manualRefresh = () => {
-    window.location.reload();
+    void refetch();
   };
 
   const cotizacionesSesion = useMemo(() => {
@@ -176,11 +173,11 @@ const AdminDashboard = () => {
   }, []);
 
   return (
-    <div className="relative min-h-dvh bg-window p-3 sm:p-4 lg:p-6">
+    <div className="relative min-h-full bg-window p-3 sm:p-4 lg:p-6">
       <div className="relative mx-auto max-w-7xl space-y-6">
         {/* Header */}
         <div className="rounded-card border border-border-subtle bg-card p-4 sm:p-6">
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-col gap-5 xl:flex-row xl:items-center xl:justify-between">
             <div className="min-w-0 flex-1 space-y-2">
               <h1 className="text-2xl leading-tight font-extrabold tracking-tight text-accent sm:text-3xl lg:text-4xl">
                 Panel Administrativo
@@ -190,38 +187,44 @@ const AdminDashboard = () => {
                 un solo lugar.
               </p>
             </div>
-            <div className="flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center">
+            <div className="flex w-full flex-col flex-wrap items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center">
               <button
                 type="button"
                 onClick={manualRefresh}
-                disabled={effectiveLoading}
+                disabled={isFetching}
                 aria-label="Actualizar"
                 title="Actualizar"
-                className="group focus-ring-custom relative flex items-center justify-center gap-2 rounded-card border border-border-subtle bg-card px-5 py-3 text-sm font-semibold whitespace-nowrap text-fg transition-all hover:bg-card hover:shadow disabled:opacity-50 sm:text-base"
+                className="group focus-ring-custom relative flex items-center justify-center gap-2 rounded-card border border-border-subtle bg-card px-5 py-3 text-sm font-semibold whitespace-nowrap text-fg transition-colors duration-200 hover:bg-divider/40 disabled:opacity-50 sm:text-base"
               >
                 <FiRefreshCw
-                  className={
-                    "h-5 w-5 transition-transform duration-700 group-hover:rotate-180"
-                  }
+                  className={cn(
+                    "h-5 w-5 shrink-0",
+                    isFetching
+                      ? "animate-spin"
+                      : "transition-transform duration-300 group-hover:rotate-180",
+                  )}
                 />
                 <span>Actualizar</span>
-                <span className="pointer-events-none absolute inset-0 rounded-card bg-gradient-to-r from-transparent via-white/40 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
               </button>
               <Link
                 to={ROUTES.adminPackageNew}
-                className="group focus-ring-custom relative flex transform items-center justify-center gap-2 rounded-card bg-accent-bg px-6 py-3 text-sm font-semibold whitespace-nowrap text-white transition-all duration-400 ease-out hover:-translate-y-0.5 sm:text-base"
+                className="group focus-ring-custom relative flex items-center justify-center gap-2 rounded-card bg-accent-bg px-6 py-3 text-sm font-semibold whitespace-nowrap text-white transition-[transform,background-color] duration-200 ease-out hover:-translate-y-0.5 hover:bg-accent-bg-hover active:translate-y-0 sm:text-base"
               >
-                <FiPlus className="h-5 w-5" />
+                <FiPlus className="h-5 w-5 shrink-0" />
                 <span>Nuevo Paquete</span>
-                <span className="absolute inset-0 rounded-card bg-gradient-to-r from-transparent via-white/20 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
               </Link>
             </div>
           </div>
         </div>
 
         {/* Stat cards */}
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-5">
-          {!hasFetched ? null : (
+        <div
+          aria-busy={!hasFetched}
+          className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,175px),1fr))] gap-3 sm:gap-4"
+        >
+          {!hasFetched ? (
+            STAT_SKELETON_KEYS.map((key) => <StatCardSkeleton key={key} />)
+          ) : (
             <>
               <StatCard
                 icon={FiPackage}
@@ -257,14 +260,14 @@ const AdminDashboard = () => {
         </div>
 
         {/* Barra de acciones rápidas (sticky) */}
-        <div className="sticky-actions-bar hide-scrollbar-x overflow-x-auto rounded-card border border-white/40 bg-card px-3 py-2 sm:px-4 sm:py-3">
+        <div className="sticky top-16 z-20 scrollbar-thin overflow-x-auto rounded-card border border-border-subtle bg-view px-3 py-2 sm:px-4 sm:py-3 lg:top-2">
           <div className="flex min-w-max items-stretch gap-3">
             <QuickLink
               to={ROUTES.adminPackages}
               icon={FiPackage}
               title="Paquetes"
               desc="Listado y gestión"
-              color="bg-fg"
+              color="bg-fg text-window"
             />
             <QuickLink
               to={ROUTES.adminPackageNew}
@@ -299,7 +302,7 @@ const AdminDashboard = () => {
               icon={FiHome}
               title="Página Pública"
               desc="Ver sitio"
-              color="bg-fg"
+              color="bg-fg text-window"
             />
           </div>
         </div>

@@ -319,7 +319,7 @@ const AdminMayoristasPage = () => {
   }
 
   return (
-    <div className="min-h-dvh bg-window p-2 sm:p-4 lg:p-6">
+    <div className="min-h-full bg-window p-2 sm:p-4 lg:p-6">
       <div className="mx-auto max-w-7xl">
         <AdminHeaderCard
           title="Gestión de Mayoristas"
@@ -366,7 +366,7 @@ const AdminMayoristasPage = () => {
               <input
                 type="text"
                 placeholder="Buscar por nombre, clave o tipo de producto..."
-                className="w-full rounded-control border border-accent/25 bg-accent/10 py-3 pr-3 pl-10 text-sm font-medium transition-all duration-200 focus:border-accent focus:ring-2 focus:ring-accent/30 sm:rounded-card sm:py-4 sm:pr-4 sm:pl-12"
+                className="w-full rounded-control border border-accent/25 bg-accent/10 py-3 pr-3 pl-10 text-base font-medium transition-all duration-200 focus:border-accent focus:ring-2 focus:ring-accent/30 sm:rounded-card sm:py-4 sm:pr-4 sm:pl-12 sm:text-sm"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
               />
@@ -408,78 +408,84 @@ const AdminMayoristasPage = () => {
               {/* Estadísticas - Solo en móvil (mejoradas) */}
               <div className="grid grid-cols-2 gap-3 lg:hidden">
                 <div
-                  className="rounded-card bg-accent-bg p-3 text-white"
+                  className="min-w-0 rounded-card bg-accent-bg p-3 text-white"
                   aria-label="Mayoristas"
                 >
                   <div className="flex items-center gap-2">
-                    <FiUsers className="h-4 w-4 opacity-95" />
-                    <span className="text-xs font-medium">Mayoristas</span>
+                    <FiUsers className="h-4 w-4 shrink-0 opacity-95" />
+                    <span className="truncate text-xs font-medium">
+                      Mayoristas
+                    </span>
                   </div>
-                  <div className="mt-1 text-2xl leading-none font-extrabold">
+                  <div className="mt-1 text-2xl leading-none font-extrabold tabular-nums">
                     {totalItems ?? mayoristas?.length ?? 0}
                   </div>
                 </div>
 
                 <div
-                  className="rounded-card bg-success-bg p-3 text-success-fg"
+                  className="min-w-0 rounded-card bg-success-bg p-3 text-success-fg"
                   aria-label="Tipos de producto"
                 >
                   <div className="flex items-center gap-2">
-                    <FiTag className="h-4 w-4 opacity-95" />
-                    <span className="text-xs font-medium">
+                    <FiTag className="h-4 w-4 shrink-0 opacity-95" />
+                    <span className="truncate text-xs font-medium">
                       Tipos de producto
                     </span>
                   </div>
-                  <div className="mt-1 text-2xl leading-none font-extrabold">
+                  <div className="mt-1 text-2xl leading-none font-extrabold tabular-nums">
                     {tiposUnicos.length}
                   </div>
                 </div>
               </div>
 
               {/* Estadísticas para desktop */}
-              <div className="hidden lg:flex lg:items-center lg:justify-between">
-                <div className="grid grid-cols-2 gap-2">
+              <div className="hidden lg:flex lg:flex-wrap lg:items-center lg:justify-between lg:gap-3">
+                <div className="flex flex-wrap items-center gap-2">
                   <button
+                    type="button"
                     onClick={() => setIsFiltersOpen(!isFiltersOpen)}
-                    className={`flex items-center justify-center gap-2 rounded-card px-4 py-3 text-sm font-medium transition ${
+                    className={`flex items-center justify-center gap-2 rounded-card px-4 py-3 text-sm font-medium whitespace-nowrap transition ${
                       isFiltersOpen
                         ? "border border-accent/25 bg-accent/10 text-accent"
                         : "bg-divider text-fg hover:bg-divider"
                     }`}
                   >
-                    <FiFilter className="h-4 w-4" />
+                    <FiFilter className="h-4 w-4 shrink-0" />
                     <span>Filtros avanzados</span>
                   </button>
 
                   <button
+                    type="button"
                     onClick={() => setIsSortMenuOpen(!isSortMenuOpen)}
-                    className={`flex items-center justify-center gap-2 rounded-card px-4 py-3 text-sm font-medium transition ${
+                    className={`flex items-center justify-center gap-2 rounded-card px-4 py-3 text-sm font-medium whitespace-nowrap transition ${
                       isSortMenuOpen
                         ? "border border-accent/25 bg-accent/10 text-accent"
                         : "bg-divider text-fg hover:bg-divider"
                     }`}
                   >
                     {sortConfig.direction === "asc" ? (
-                      <FiArrowUp className="h-4 w-4" />
+                      <FiArrowUp className="h-4 w-4 shrink-0" />
                     ) : (
-                      <FiArrowDown className="h-4 w-4" />
+                      <FiArrowDown className="h-4 w-4 shrink-0" />
                     )}
                     <span>Ordenar</span>
                   </button>
                 </div>
 
-                <div className="flex gap-3">
-                  <div className="flex items-center gap-2 rounded-card bg-accent-bg px-4 py-2.5 text-sm font-medium text-white">
-                    <div className="h-2 w-2 rounded-full bg-card"></div>
-                    <span className="font-bold">
+                <div className="flex flex-wrap gap-2 sm:gap-3">
+                  <div className="flex items-center gap-2 rounded-card bg-accent-bg px-4 py-2.5 text-sm font-medium whitespace-nowrap text-white">
+                    <div className="h-2 w-2 shrink-0 rounded-full bg-card"></div>
+                    <span className="font-bold tabular-nums">
                       {totalItems ?? mayoristas?.length ?? 0}
                     </span>
                     <span>mayoristas</span>
                   </div>
 
-                  <div className="flex items-center gap-2 rounded-card bg-success-bg px-4 py-2.5 text-sm font-medium text-success-fg">
-                    <FiTag className="h-4 w-4" />
-                    <span className="font-bold">{tiposUnicos.length}</span>
+                  <div className="flex items-center gap-2 rounded-card bg-success-bg px-4 py-2.5 text-sm font-medium whitespace-nowrap text-success-fg">
+                    <FiTag className="h-4 w-4 shrink-0" />
+                    <span className="font-bold tabular-nums">
+                      {tiposUnicos.length}
+                    </span>
                     <span>tipos</span>
                   </div>
                 </div>
@@ -599,18 +605,20 @@ const AdminMayoristasPage = () => {
                     de {Array.isArray(mayoristas) ? mayoristas.length : 0} total
                   </span>
                 </div>
-                <div className="order-1 flex w-full gap-3 lg:order-2 lg:w-auto lg:gap-4">
+                <div className="order-1 flex w-full flex-col gap-2 min-[380px]:flex-row sm:gap-3 lg:order-2 lg:w-auto lg:gap-4">
                   <button
+                    type="button"
                     onClick={clearFilters}
-                    className="flex-1 rounded-control border border-border-subtle bg-window px-4 py-2.5 text-sm font-medium text-fg transition-all duration-200 lg:flex-none lg:rounded-card lg:px-6 lg:py-3 lg:text-base"
+                    className="flex-1 rounded-control border border-border-subtle bg-window px-4 py-2.5 text-sm font-medium whitespace-nowrap text-fg transition-all duration-200 lg:flex-none lg:rounded-card lg:px-6 lg:py-3 lg:text-base"
                   >
                     Limpiar todo
                   </button>
                   <button
+                    type="button"
                     onClick={() => setIsFiltersOpen(false)}
-                    className="flex flex-1 items-center justify-center gap-2 rounded-control bg-accent-bg px-4 py-2.5 text-sm font-medium text-white transition-all duration-200 lg:flex-none lg:rounded-card lg:px-6 lg:py-3 lg:text-base"
+                    className="flex flex-1 items-center justify-center gap-2 rounded-control bg-accent-bg px-4 py-2.5 text-sm font-medium whitespace-nowrap text-white transition-all duration-200 lg:flex-none lg:rounded-card lg:px-6 lg:py-3 lg:text-base"
                   >
-                    <FiFilter className="h-4 w-4" />
+                    <FiFilter className="h-4 w-4 shrink-0" />
                     Aplicar filtros
                   </button>
                 </div>
@@ -638,19 +646,20 @@ const AdminMayoristasPage = () => {
             </div>
 
             <div
-              className="flex flex-col flex-wrap gap-2 sm:flex-row sm:gap-3"
+              className="flex flex-wrap gap-2 sm:gap-3"
               role="group"
               aria-labelledby="filtros-rapidos-mayoristas"
             >
               {/* Botón: Todos */}
               <button
+                type="button"
                 onClick={() => {
                   setTipoProductoFilter("");
                   goToPage(1);
                 }}
                 aria-pressed={tipoProductoFilter === ""}
                 aria-label="Mostrar todos los mayoristas sin filtros"
-                className={`group relative rounded-control px-3 py-2 text-xs font-medium transition-all duration-200 sm:rounded-card sm:px-4 sm:py-2.5 sm:text-sm ${
+                className={`group relative rounded-control px-3 py-2 text-xs font-medium whitespace-nowrap transition-all duration-200 sm:rounded-card sm:px-4 sm:py-2.5 sm:text-sm ${
                   tipoProductoFilter === ""
                     ? "bg-accent-bg text-white"
                     : "border border-border-subtle bg-card text-muted hover:border-accent/25 hover:bg-accent/10 hover:text-accent"
@@ -658,7 +667,7 @@ const AdminMayoristasPage = () => {
               >
                 <div className="flex items-center justify-center gap-2">
                   <svg
-                    className="h-3 w-3 sm:h-4 sm:w-4"
+                    className="h-3 w-3 shrink-0 sm:h-4 sm:w-4"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -677,13 +686,14 @@ const AdminMayoristasPage = () => {
 
               {/* Botón: Crucero */}
               <button
+                type="button"
                 onClick={() => {
                   setTipoProductoFilter("Crucero");
                   goToPage(1);
                 }}
                 aria-pressed={tipoProductoFilter === "Crucero"}
                 aria-label="Mostrar solo Crucero"
-                className={`group relative rounded-control px-3 py-2 text-xs font-medium transition-all duration-200 sm:rounded-card sm:px-4 sm:py-2.5 sm:text-sm ${
+                className={`group relative rounded-control px-3 py-2 text-xs font-medium whitespace-nowrap transition-all duration-200 sm:rounded-card sm:px-4 sm:py-2.5 sm:text-sm ${
                   tipoProductoFilter === "Crucero"
                     ? "bg-accent-bg text-white"
                     : "border border-border-subtle bg-card text-muted hover:border-accent/25 hover:bg-accent/10 hover:text-accent"
@@ -691,7 +701,7 @@ const AdminMayoristasPage = () => {
               >
                 <div className="flex items-center justify-center gap-2">
                   <svg
-                    className="h-3 w-3 sm:h-4 sm:w-4"
+                    className="h-3 w-3 shrink-0 sm:h-4 sm:w-4"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -703,22 +713,20 @@ const AdminMayoristasPage = () => {
                       d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"
                     />
                   </svg>
-                  <span className="hidden sm:inline">Crucero</span>
-                  <span className="max-w-[70px] truncate sm:hidden">
-                    Crucero
-                  </span>
+                  <span>Crucero</span>
                 </div>
               </button>
 
               {/* Botón: Circuito */}
               <button
+                type="button"
                 onClick={() => {
                   setTipoProductoFilter("Circuito");
                   goToPage(1);
                 }}
                 aria-pressed={tipoProductoFilter === "Circuito"}
                 aria-label="Mostrar solo Circuito"
-                className={`group relative rounded-control px-3 py-2 text-xs font-medium transition-all duration-200 sm:rounded-card sm:px-4 sm:py-2.5 sm:text-sm ${
+                className={`group relative rounded-control px-3 py-2 text-xs font-medium whitespace-nowrap transition-all duration-200 sm:rounded-card sm:px-4 sm:py-2.5 sm:text-sm ${
                   tipoProductoFilter === "Circuito"
                     ? "bg-accent-bg text-white"
                     : "border border-border-subtle bg-card text-muted hover:border-accent/25 hover:bg-accent/10 hover:text-accent"
@@ -726,7 +734,7 @@ const AdminMayoristasPage = () => {
               >
                 <div className="flex items-center justify-center gap-2">
                   <svg
-                    className="h-3 w-3 sm:h-4 sm:w-4"
+                    className="h-3 w-3 shrink-0 sm:h-4 sm:w-4"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -738,22 +746,20 @@ const AdminMayoristasPage = () => {
                       d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"
                     />
                   </svg>
-                  <span className="hidden sm:inline">Circuito</span>
-                  <span className="max-w-[70px] truncate sm:hidden">
-                    Circuito
-                  </span>
+                  <span>Circuito</span>
                 </div>
               </button>
 
               {/* Botón: Paquete */}
               <button
+                type="button"
                 onClick={() => {
                   setTipoProductoFilter("Paquete");
                   goToPage(1);
                 }}
                 aria-pressed={tipoProductoFilter === "Paquete"}
                 aria-label="Mostrar solo Paquete"
-                className={`group relative rounded-control px-3 py-2 text-xs font-medium transition-all duration-200 sm:rounded-card sm:px-4 sm:py-2.5 sm:text-sm ${
+                className={`group relative rounded-control px-3 py-2 text-xs font-medium whitespace-nowrap transition-all duration-200 sm:rounded-card sm:px-4 sm:py-2.5 sm:text-sm ${
                   tipoProductoFilter === "Paquete"
                     ? "bg-accent-bg text-white"
                     : "border border-border-subtle bg-card text-muted hover:border-accent/25 hover:bg-accent/10 hover:text-accent"
@@ -761,7 +767,7 @@ const AdminMayoristasPage = () => {
               >
                 <div className="flex items-center justify-center gap-2">
                   <svg
-                    className="h-3 w-3 sm:h-4 sm:w-4"
+                    className="h-3 w-3 shrink-0 sm:h-4 sm:w-4"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -773,22 +779,20 @@ const AdminMayoristasPage = () => {
                       d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"
                     />
                   </svg>
-                  <span className="hidden sm:inline">Paquete</span>
-                  <span className="max-w-[70px] truncate sm:hidden">
-                    Paquete
-                  </span>
+                  <span>Paquete</span>
                 </div>
               </button>
 
               {/* Botón: Hotel */}
               <button
+                type="button"
                 onClick={() => {
                   setTipoProductoFilter("Hotel");
                   goToPage(1);
                 }}
                 aria-pressed={tipoProductoFilter === "Hotel"}
                 aria-label="Mostrar solo Hotel"
-                className={`group relative rounded-control px-3 py-2 text-xs font-medium transition-all duration-200 sm:rounded-card sm:px-4 sm:py-2.5 sm:text-sm ${
+                className={`group relative rounded-control px-3 py-2 text-xs font-medium whitespace-nowrap transition-all duration-200 sm:rounded-card sm:px-4 sm:py-2.5 sm:text-sm ${
                   tipoProductoFilter === "Hotel"
                     ? "bg-accent-bg text-white"
                     : "border border-border-subtle bg-card text-muted hover:border-accent/25 hover:bg-accent/10 hover:text-accent"
@@ -796,7 +800,7 @@ const AdminMayoristasPage = () => {
               >
                 <div className="flex items-center justify-center gap-2">
                   <svg
-                    className="h-3 w-3 sm:h-4 sm:w-4"
+                    className="h-3 w-3 shrink-0 sm:h-4 sm:w-4"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -808,8 +812,7 @@ const AdminMayoristasPage = () => {
                       d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"
                     />
                   </svg>
-                  <span className="hidden sm:inline">Hotel</span>
-                  <span className="max-w-[70px] truncate sm:hidden">Hotel</span>
+                  <span>Hotel</span>
                 </div>
               </button>
             </div>
@@ -818,9 +821,9 @@ const AdminMayoristasPage = () => {
           {/* Badge de filtros activos */}
           {tipoProductoFilter && (
             <div className="mt-3">
-              <div className="inline-flex items-center gap-2 rounded-full bg-accent/10 px-3 py-1.5 text-sm text-accent">
+              <div className="inline-flex max-w-full items-center gap-2 rounded-full bg-accent/10 px-3 py-1.5 text-sm text-accent">
                 <svg
-                  className="h-4 w-4"
+                  className="h-4 w-4 shrink-0"
                   fill="none"
                   stroke="currentColor"
                   viewBox="0 0 24 24"
@@ -832,10 +835,13 @@ const AdminMayoristasPage = () => {
                     d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"
                   />
                 </svg>
-                <span>Filtrando por: {tipoProductoFilter}</span>
+                <span className="min-w-0 truncate">
+                  Filtrando por: {tipoProductoFilter}
+                </span>
                 <button
+                  type="button"
                   onClick={() => setTipoProductoFilter("")}
-                  className="ml-1 rounded-full p-0.5 hover:bg-accent/10"
+                  className="ml-1 shrink-0 rounded-full p-1 hover:bg-accent/10"
                   aria-label="Quitar filtro"
                 >
                   <svg
@@ -860,7 +866,7 @@ const AdminMayoristasPage = () => {
         {/* Lista / Skeleton / Vacío */}
         {isInitialLoading ? null : filteredMayoristas.length > 0 ? (
           <>
-            <div className="grid grid-cols-1 items-stretch gap-4 [contain-intrinsic-size:600px_900px] [content-visibility:auto] sm:gap-6 lg:grid-cols-2 xl:grid-cols-3">
+            <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,320px),1fr))] items-stretch gap-4 [contain-intrinsic-size:600px_900px] [content-visibility:auto] sm:gap-6">
               {filteredMayoristas.map((mayorista) => (
                 <MayoristaCard
                   key={mayorista.id}
@@ -891,7 +897,7 @@ const AdminMayoristasPage = () => {
                 No se encontraron mayoristas
               </h3>
 
-              <p className="mx-auto mb-6 max-w-prose text-sm leading-relaxed text-muted sm:mb-8 sm:text-base">
+              <p className="mx-auto mb-6 max-w-prose text-sm leading-relaxed break-words text-muted sm:mb-8 sm:text-base">
                 {searchTerm
                   ? `No hay resultados para "${searchTerm}".`
                   : tipoFilter
@@ -908,14 +914,14 @@ const AdminMayoristasPage = () => {
                   </p>
                   <div className="flex flex-wrap justify-center gap-1 sm:gap-2">
                     {searchTerm && (
-                      <span className="rounded-control bg-accent-bg px-2 py-1 text-xs font-medium text-white sm:rounded-card sm:px-3 sm:py-2">
+                      <span className="max-w-full rounded-control bg-accent-bg px-2 py-1 text-xs font-medium break-words text-white sm:rounded-card sm:px-3 sm:py-2">
                         <span className="hidden sm:inline">Búsqueda: "</span>
                         {searchTerm}
                         <span className="hidden sm:inline">"</span>
                       </span>
                     )}
                     {tipoFilter && (
-                      <span className="rounded-control bg-success-bg px-2 py-1 text-xs font-medium text-success-fg sm:rounded-card sm:px-3 sm:py-2">
+                      <span className="max-w-full rounded-control bg-success-bg px-2 py-1 text-xs font-medium break-words text-success-fg sm:rounded-card sm:px-3 sm:py-2">
                         <span className="hidden sm:inline">Tipo: </span>
                         {tipoFilter}
                       </span>
@@ -924,7 +930,7 @@ const AdminMayoristasPage = () => {
                 </div>
               )}
 
-              <div className="flex flex-col justify-center gap-3 sm:flex-row sm:gap-4">
+              <div className="flex flex-col flex-wrap justify-center gap-3 sm:flex-row sm:gap-4">
                 <button
                   onClick={clearFilters}
                   className="group transform rounded-card border border-border-subtle bg-window px-4 py-2.5 text-sm font-semibold text-fg transition-all duration-300 hover:-translate-y-1 sm:rounded-card sm:px-6 sm:py-3 sm:text-base"

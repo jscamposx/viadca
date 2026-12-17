@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, ComponentPropsWithoutRef, ReactNode } from "react";
 import { cn } from "@/shared/utils/cn";
+import { usePrefersReducedMotion } from "./usePrefersReducedMotion";
 
 export type OpcionesDeRevelado = {
   threshold?: number;
@@ -89,20 +90,6 @@ function useSectionReveal(options: OpcionesDeRevelado = {}) {
   }, [threshold, rootMargin, isSectionVisible]);
 
   return [sectionRef, isSectionVisible] as const;
-}
-
-// Hook para detectar preferencia de movimiento reducido
-function usePrefersReducedMotion() {
-  const [reduced, setReduced] = useState(false);
-  useEffect(() => {
-    if (typeof window === "undefined" || !window.matchMedia) return;
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const handle = () => setReduced(mq.matches);
-    handle();
-    mq.addEventListener("change", handle);
-    return () => mq.removeEventListener("change", handle);
-  }, []);
-  return reduced;
 }
 
 // Clases CSS para diferentes tipos de animaciones

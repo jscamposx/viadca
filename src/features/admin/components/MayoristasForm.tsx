@@ -80,8 +80,8 @@ const MayoristasForm = () => {
       </div>
 
       {/* Controles superiores: búsqueda, límite y estado */}
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-end">
-        <div className="flex-1">
+      <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:gap-4">
+        <div className="min-w-0 flex-1">
           <label
             htmlFor={`${fieldId}-campo1`}
             className="mb-1 block text-sm font-medium text-fg"
@@ -89,19 +89,19 @@ const MayoristasForm = () => {
             Buscar mayoristas
           </label>
           <div className="relative">
-            <FiSearch className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted" />
+            <FiSearch className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted" />
             <input
               id={`${fieldId}-campo1`}
               type="text"
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
               placeholder="Nombre, clave..."
-              className="w-full rounded-control border border-border-subtle py-2 pr-3 pl-9 text-sm focus:border-accent focus:ring-2 focus:ring-accent/30"
+              className="w-full rounded-control border border-border-subtle py-2 pr-3 pl-9 text-base focus:border-accent focus:ring-2 focus:ring-accent/30 sm:text-sm"
             />
           </div>
         </div>
 
-        <div className="mt-6 text-xs whitespace-nowrap text-muted">
+        <div className="text-xs whitespace-nowrap text-muted lg:mt-0">
           {(totalItems || mayoristas.length) > 0 && (
             <span>
               {totalItems || mayoristas.length} resultado
@@ -112,15 +112,15 @@ const MayoristasForm = () => {
       </div>
 
       {error && (
-        <div className="rounded-control border border-destructive/25 bg-destructive/10 p-6 text-center">
-          <p className="text-destructive">
+        <div className="rounded-control border border-destructive/25 bg-destructive/10 p-4 text-center sm:p-6">
+          <p className="break-words text-destructive">
             Error al cargar mayoristas: {error}
           </p>
         </div>
       )}
 
       {/* Grid de mayoristas */}
-      <div className="grid min-h-[120px] grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
+      <div className="grid min-h-[120px] grid-cols-1 gap-4 md:grid-cols-2 2xl:grid-cols-3">
         {!loading && mayoristas.length === 0 && !error && (
           <div className="col-span-full py-10 text-center text-muted">
             No se encontraron mayoristas.
@@ -136,13 +136,13 @@ const MayoristasForm = () => {
               key={mayorista.id}
               aria-pressed={isSelected}
               onClick={() => handleMayoristaToggle(mayorista)}
-              className={`relative w-full cursor-pointer rounded-card border-2 p-5 text-left transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+              className={`relative w-full cursor-pointer rounded-card border-2 p-4 text-left transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:p-5 ${
                 isSelected
                   ? "border-accent/25 bg-accent/10"
                   : "border-border-subtle bg-card hover:bg-window"
               }`}
             >
-              <div className="flex items-start gap-4">
+              <div className="flex items-start gap-3 sm:gap-4">
                 <div
                   className={`flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-control border-2 transition-all ${
                     isSelected
@@ -167,7 +167,7 @@ const MayoristasForm = () => {
                 <div className="min-w-0 flex-1">
                   <div className="mb-2 flex items-center gap-2">
                     <FiUsers
-                      className={`h-4 w-4 ${isSelected ? "text-accent" : "text-muted"}`}
+                      className={`h-4 w-4 shrink-0 ${isSelected ? "text-accent" : "text-muted"}`}
                     />
                     <h4
                       className={`truncate font-semibold ${isSelected ? "text-accent" : "text-fg"}`}
@@ -175,20 +175,20 @@ const MayoristasForm = () => {
                       {mayorista.nombre}
                     </h4>
                   </div>
-                  <div className="space-y-1">
-                    <div className="flex items-center gap-2 text-sm">
+                  <div className="min-w-0 space-y-1">
+                    <div className="flex min-w-0 items-center gap-2 text-sm">
                       <FiTag
-                        className={`h-3 w-3 ${isSelected ? "text-accent" : "text-muted"}`}
+                        className={`h-3 w-3 shrink-0 ${isSelected ? "text-accent" : "text-muted"}`}
                       />
                       <span
-                        className={`rounded-control px-2 py-1 font-mono text-xs ${isSelected ? "bg-accent/10 text-accent" : "bg-divider text-muted"}`}
+                        className={`max-w-full truncate rounded-control px-2 py-1 font-mono text-xs ${isSelected ? "bg-accent/10 text-accent" : "bg-divider text-muted"}`}
                       >
                         {mayorista.clave}
                       </span>
                     </div>
                     {mayorista.tipo_producto && (
                       <div
-                        className={`inline-block rounded-full px-2 py-1 text-xs ${isSelected ? "bg-accent/10 text-accent" : "bg-divider text-muted"}`}
+                        className={`inline-block max-w-full truncate rounded-full px-2 py-1 text-xs ${isSelected ? "bg-accent/10 text-accent" : "bg-divider text-muted"}`}
                       >
                         {mayorista.tipo_producto}
                       </div>
@@ -219,26 +219,28 @@ const MayoristasForm = () => {
 
       {/* Sección de confirmación - Mayoristas seleccionados */}
       {selectedMayoristas.length > 0 && (
-        <div className="rounded-card border border-accent/25 bg-accent/10 p-6">
-          <h4 className="mb-4 flex items-center gap-2 text-lg font-semibold text-accent">
-            <FiUsers className="h-5 w-5 text-accent" />
+        <div className="rounded-card border border-accent/25 bg-accent/10 p-4 sm:p-6">
+          <h4 className="mb-4 flex items-center gap-2 text-base font-semibold text-accent sm:text-lg">
+            <FiUsers className="h-5 w-5 shrink-0 text-accent" />
             Mayoristas Incluidos ({selectedMayoristas.length})
           </h4>
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap gap-2 sm:gap-3">
             {selectedMayoristas.map((mayorista) => (
               <div
                 key={mayorista.id}
-                className="inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/10 px-4 py-2 text-accent"
+                className="inline-flex max-w-full items-center gap-2 rounded-full border border-accent/25 bg-accent/10 px-3 py-1.5 text-sm text-accent sm:px-4 sm:py-2"
               >
-                <FiTag className="h-3 w-3" />
-                <span className="font-medium">{mayorista.nombre}</span>
-                <span className="rounded-control bg-accent/10 px-2 py-0.5 font-mono text-xs text-accent">
+                <FiTag className="h-3 w-3 shrink-0" />
+                <span className="min-w-0 truncate font-medium">
+                  {mayorista.nombre}
+                </span>
+                <span className="max-w-[7rem] shrink-0 truncate rounded-control bg-accent/10 px-2 py-0.5 font-mono text-xs text-accent">
                   {mayorista.clave}
                 </span>
                 <button
                   type="button"
                   onClick={() => handleMayoristaToggle(mayorista)}
-                  className="ml-1 text-accent transition-colors hover:text-accent"
+                  className="-mr-1 shrink-0 rounded-full p-1.5 text-accent transition-colors hover:bg-accent/10"
                   aria-label={`Quitar ${mayorista.nombre}`}
                 >
                   <svg

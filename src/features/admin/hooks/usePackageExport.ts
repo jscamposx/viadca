@@ -40,7 +40,10 @@ export function usePackageExport(paquetes: Paquete[] | null | undefined) {
     [tituloDe],
   );
 
-  const cerrar = useCallback(() => setDialogo(CERRADO), []);
+  const cerrar = useCallback(
+    () => setDialogo((prev) => ({ ...prev, abierto: false, paqueteId: null })),
+    [],
+  );
 
   const exportar = useCallback(
     async (formato: "excel" | "pdf") => {
@@ -48,7 +51,7 @@ export function usePackageExport(paquetes: Paquete[] | null | undefined) {
       if (paqueteId === null) return;
 
       const nombre = slugify(tituloDe(paqueteId), "paquete");
-      setDialogo(CERRADO);
+      setDialogo((prev) => ({ ...prev, abierto: false, paqueteId: null }));
 
       const esExcel = formato === "excel";
       await notify.operation(

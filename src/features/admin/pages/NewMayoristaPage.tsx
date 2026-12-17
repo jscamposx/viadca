@@ -111,14 +111,16 @@ const NewMayoristaPage = () => {
   if (isLoadingData) return null;
 
   return (
-    <div className="min-h-dvh bg-window p-2 sm:p-4 lg:p-6">
+    <div className="min-h-full bg-window p-2 sm:p-4 lg:p-6">
       <div className="mx-auto w-full max-w-4xl">
         {/* Header mejorado */}
         <div className="mb-4 rounded-card border border-accent/25 bg-card p-4 sm:mb-6 sm:p-6">
           <div className="flex items-center gap-3 sm:gap-4">
             <button
+              type="button"
               onClick={handleCancel}
-              className="flex-shrink-0 rounded-control p-2 transition-colors hover:bg-divider"
+              aria-label="Volver a mayoristas"
+              className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-control transition-colors hover:bg-divider"
             >
               <FiArrowLeft className="h-4 w-4 text-muted sm:h-5 sm:w-5" />
             </button>
@@ -146,10 +148,10 @@ const NewMayoristaPage = () => {
             {/* Header del formulario con gradiente */}
             <div className="border-b border-border-subtle bg-accent/10 p-4 sm:p-6">
               <div className="flex items-center gap-3 sm:gap-4">
-                <div className="rounded-card border border-border-subtle bg-card p-2 sm:p-3">
+                <div className="shrink-0 rounded-card border border-border-subtle bg-card p-2 sm:p-3">
                   <FiType className="text-lg text-accent sm:text-xl" />
                 </div>
-                <div>
+                <div className="min-w-0 flex-1">
                   <h3 className="text-lg font-bold text-fg sm:text-xl lg:text-2xl">
                     Información Básica
                   </h3>
@@ -161,7 +163,7 @@ const NewMayoristaPage = () => {
             </div>
 
             {/* Campos del formulario en grid mejorado */}
-            <div className="p-6 sm:p-8 lg:p-10">
+            <div className="p-4 sm:p-6 lg:p-8">
               <div className="space-y-6 sm:space-y-8">
                 {/* Nombre del Mayorista */}
                 <div className="space-y-3 lg:col-span-2">
@@ -170,7 +172,7 @@ const NewMayoristaPage = () => {
                     className="mb-3 block text-sm font-bold text-fg"
                   >
                     <div className="flex items-center gap-3">
-                      <div className="rounded-control bg-accent/10 p-2">
+                      <div className="shrink-0 rounded-control bg-accent/10 p-2">
                         <FiUsers className="h-4 w-4 text-accent" />
                       </div>
                       <span>Nombre del Mayorista</span>
@@ -182,7 +184,7 @@ const NewMayoristaPage = () => {
                       id="nombre"
                       {...campo("nombre")}
                       className={cn(
-                        "w-full rounded-card border-2 px-6 py-4 text-base font-medium placeholder-muted transition-all duration-300 focus:border-accent focus:ring-4 focus:ring-accent/30",
+                        "w-full rounded-card border-2 py-3.5 pr-12 pl-4 text-base font-medium placeholder-muted transition-all duration-300 focus:border-accent focus:ring-4 focus:ring-accent/30 sm:py-4 sm:pl-5",
                         errors.nombre
                           ? "border-destructive/25 bg-destructive/10 focus:border-destructive focus:ring-destructive/30"
                           : nombreEscrito
@@ -192,14 +194,14 @@ const NewMayoristaPage = () => {
                       placeholder="Ej: Agencia de Viajes Central"
                     />
                     {nombreEscrito && !errors.nombre && (
-                      <div className="absolute top-1/2 right-4 -translate-y-1/2 transform">
+                      <div className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 transform">
                         <div className="rounded-full bg-success-bg p-1">
                           <FiCheckCircle className="h-4 w-4 text-success-fg" />
                         </div>
                       </div>
                     )}
                     {errors.nombre && (
-                      <div className="absolute top-1/2 right-4 -translate-y-1/2 transform">
+                      <div className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 transform">
                         <div className="rounded-full bg-destructive-bg p-1">
                           <FiX className="h-4 w-4 text-white" />
                         </div>
@@ -208,9 +210,9 @@ const NewMayoristaPage = () => {
                   </div>
                   {errors.nombre && (
                     <div className="mt-3 rounded-card border-2 border-destructive/25 bg-destructive/10 p-4">
-                      <p className="flex items-center gap-3 text-sm font-semibold text-destructive">
-                        <FiAlertCircle className="h-5 w-5" />
-                        {errors.nombre.message}
+                      <p className="flex items-start gap-3 text-sm font-semibold break-words text-destructive">
+                        <FiAlertCircle className="mt-0.5 h-5 w-5 shrink-0" />
+                        <span>{errors.nombre.message}</span>
                       </p>
                     </div>
                   )}
@@ -223,7 +225,7 @@ const NewMayoristaPage = () => {
                     className="mb-3 block text-sm font-bold text-fg"
                   >
                     <div className="flex items-center gap-3">
-                      <div className="rounded-control bg-success/10 p-2">
+                      <div className="shrink-0 rounded-control bg-success/10 p-2">
                         <FiTag className="h-4 w-4 text-success" />
                       </div>
                       <span>Tipo de Producto</span>
@@ -234,7 +236,10 @@ const NewMayoristaPage = () => {
                       id="tipo_producto"
                       {...campo("tipo_producto")}
                       className={cn(
-                        "w-full cursor-pointer appearance-none rounded-card border-2 px-6 py-4 text-base font-medium transition-all duration-300 focus:border-accent focus:ring-4 focus:ring-accent/30",
+                        "w-full cursor-pointer appearance-none rounded-card border-2 py-3.5 pl-4 text-base font-medium transition-all duration-300 focus:border-accent focus:ring-4 focus:ring-accent/30 sm:py-4 sm:pl-5",
+                        tipoElegido && !errors.tipo_producto
+                          ? "pr-20"
+                          : "pr-12",
                         errors.tipo_producto
                           ? "border-destructive/25 bg-destructive/10 focus:border-destructive focus:ring-destructive/30"
                           : tipoElegido
@@ -249,7 +254,7 @@ const NewMayoristaPage = () => {
                         </option>
                       ))}
                     </select>
-                    <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-6">
+                    <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-4 sm:pr-5">
                       <svg
                         className="h-6 w-6 text-muted"
                         viewBox="0 0 20 20"
@@ -263,7 +268,7 @@ const NewMayoristaPage = () => {
                       </svg>
                     </div>
                     {tipoElegido && !errors.tipo_producto && (
-                      <div className="absolute top-1/2 right-12 -translate-y-1/2 transform">
+                      <div className="pointer-events-none absolute top-1/2 right-11 -translate-y-1/2 transform sm:right-12">
                         <div className="rounded-full bg-success-bg p-1">
                           <FiCheckCircle className="h-4 w-4 text-success-fg" />
                         </div>
@@ -272,9 +277,9 @@ const NewMayoristaPage = () => {
                   </div>
                   {errors.tipo_producto && (
                     <div className="mt-3 rounded-card border-2 border-destructive/25 bg-destructive/10 p-4">
-                      <p className="flex items-center gap-3 text-sm font-semibold text-destructive">
-                        <FiAlertCircle className="h-5 w-5" />
-                        {errors.tipo_producto.message}
+                      <p className="flex items-start gap-3 text-sm font-semibold break-words text-destructive">
+                        <FiAlertCircle className="mt-0.5 h-5 w-5 shrink-0" />
+                        <span>{errors.tipo_producto.message}</span>
                       </p>
                     </div>
                   )}
@@ -284,7 +289,7 @@ const NewMayoristaPage = () => {
 
             {/* Botones de acción mejorados */}
             <div className="border-t border-border-subtle bg-window p-4 sm:p-6">
-              <div className="flex flex-col justify-end gap-3 sm:flex-row sm:gap-4">
+              <div className="flex flex-col-reverse justify-end gap-3 sm:flex-row sm:gap-4">
                 <button
                   type="button"
                   onClick={handleCancel}

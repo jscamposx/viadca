@@ -22,7 +22,13 @@ const twMerge = extendTailwindMerge<"rounded" | "shadow" | "animate">({
        */
       animate: [
         {
-          animate: ["ventana-entra", "ventana-sale", "velo-entra", "velo-sale"],
+          animate: [
+            "ventana-entra",
+            "ventana-sale",
+            "velo-entra",
+            "velo-sale",
+            "toast-progress",
+          ],
         },
       ],
     },

@@ -9,6 +9,7 @@ import {
   FiMaximize,
 } from "react-icons/fi";
 import { cn } from "@/shared/utils/cn";
+import { usePrefersReducedMotion } from "@/shared/hooks/usePrefersReducedMotion";
 import type { ImagenDePaquete } from "@/features/package/packageTypes";
 
 const API_URL = import.meta.env.VITE_API_BASE_URL;
@@ -107,6 +108,7 @@ const ImageCarousel = ({
   onSlideChange?: (index: number) => void;
   disableMobileSwipe?: boolean;
 }) => {
+  const reducedMotion = usePrefersReducedMotion();
   const [currentSlide, setCurrentSlide] = useState(0);
   const [invalidImages, setInvalidImages] = useState(
     new Set<string | number>(),
@@ -211,9 +213,9 @@ const ImageCarousel = ({
         showIndicators={false}
         infiniteLoop={true}
         useKeyboardArrows={true}
-        autoPlay={true}
+        autoPlay={!reducedMotion}
         interval={8000}
-        transitionTime={600}
+        transitionTime={reducedMotion ? 0 : 600}
         swipeable={isMobile && disableMobileSwipe ? false : true}
         emulateTouch={isMobile && disableMobileSwipe ? false : true}
         selectedItem={currentSlide}

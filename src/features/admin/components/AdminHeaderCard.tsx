@@ -34,26 +34,26 @@ export default function AdminHeaderCard({
         className,
       )}
     >
-      <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+      <div className="flex flex-col gap-4 sm:gap-5 lg:flex-row lg:items-center lg:justify-between">
         <div className="min-w-0 flex-1 space-y-2 text-center sm:text-left">
           <div className="flex items-center justify-center gap-3 sm:justify-start">
             {Icon && (
-              <span className="rounded-card bg-accent/10 p-2 text-accent">
+              <span className="shrink-0 rounded-card bg-accent/10 p-2 text-accent">
                 <Icon className="h-5 w-5" />
               </span>
             )}
-            <h1 className="text-2xl leading-tight font-extrabold tracking-tight text-accent sm:text-3xl lg:text-3xl">
+            <h1 className="min-w-0 text-xl leading-tight font-extrabold tracking-tight break-words text-accent sm:text-2xl lg:text-3xl">
               {title}
             </h1>
           </div>
           {loading ? null : description ? (
-            <p className="mx-auto max-w-2xl text-sm text-muted/90 sm:mx-0 sm:text-base">
+            <p className="mx-auto max-w-2xl text-sm break-words text-muted/90 sm:mx-0 sm:text-base">
               {description}
             </p>
           ) : null}
         </div>
         {actions && (
-          <div className="flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center">
+          <div className="flex w-full flex-col flex-wrap items-stretch gap-3 sm:w-auto sm:flex-row sm:items-center sm:justify-end">
             {actions}
           </div>
         )}

@@ -8,6 +8,7 @@ import PackagesSection from "@/features/destinations/components/PackagesSection"
 import { usePublicPackages } from "@/features/package";
 import OptimizedImage from "@/shared/components/ui/OptimizedImage";
 import { formatPrecio, sanitizeMoneda } from "@/shared/utils/priceUtils";
+import { comportamientoDeScroll } from "@/shared/utils/viewTransition";
 import { AnimatedSection } from "@/shared/hooks/useScrollAnimations";
 import { Link } from "react-router-dom";
 import FiltersPanel from "@/features/destinations/components/FiltersPanel";
@@ -734,7 +735,9 @@ const ScrollTopButton = () => {
   const btn = (
     <button
       type="button"
-      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+      onClick={() =>
+        window.scrollTo({ top: 0, behavior: comportamientoDeScroll() })
+      }
       aria-label="Volver arriba"
       className={`fixed right-4 bottom-6 z-[100000] inline-flex items-center gap-2 rounded-full border px-4 py-2 transition-all focus:ring-2 focus:ring-accent/30 focus:outline-none sm:right-6 ${visible ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-6 opacity-0"} border-border-subtle bg-white/95 text-fg hover:bg-accent-bg hover:text-white`}
     >

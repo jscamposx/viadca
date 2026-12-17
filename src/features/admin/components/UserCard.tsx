@@ -121,13 +121,14 @@ const UserCard = ({
     <div>
       <div className="group flex h-full transform flex-col overflow-visible rounded-card border border-border-subtle bg-card transition-all duration-300 hover:-translate-y-1 sm:rounded-card">
         {/* Header gradiente */}
-        <div className="relative bg-accent/10 p-4 pr-14 sm:p-5 sm:pr-16 lg:p-6 lg:pr-20">
+        <div className="relative rounded-t-card bg-accent/10 p-4 pr-14 sm:p-5 sm:pr-14">
           {/* Botón 3 puntos */}
           {user.id !== currentUser?.id && (
             <button
+              type="button"
               ref={menuBtnRef}
               onClick={() => setRoleMenuOpen((o) => !o)}
-              className="absolute top-2 right-2 z-20 flex h-10 w-10 touch-manipulation items-center justify-center rounded-card border border-border-subtle text-muted backdrop-blur transition-colors hover:bg-card hover:text-accent focus-visible:ring-2 focus-visible:ring-accent/30 focus-visible:outline-none sm:top-3 sm:right-3 sm:h-10 sm:w-10"
+              className="absolute top-2 right-2 z-20 flex h-10 w-10 touch-manipulation items-center justify-center rounded-card border border-border-subtle text-muted backdrop-blur transition-colors hover:bg-card hover:text-accent focus-visible:ring-2 focus-visible:ring-accent/30 focus-visible:outline-none sm:top-3 sm:right-3"
               aria-haspopup="true"
               aria-expanded={roleMenuOpen}
               aria-label="Abrir opciones de rol"
@@ -136,12 +137,12 @@ const UserCard = ({
               <FiMoreVertical className="h-5 w-5" />
             </button>
           )}
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3 sm:gap-4">
             {/* Avatar / Ícono */}
             <div
-              className={`${getRoleIconColors(user.rol)} flex items-center justify-center rounded-card p-3 transition-all duration-300 sm:p-4`}
+              className={`${getRoleIconColors(user.rol)} flex shrink-0 items-center justify-center rounded-card p-3 transition-all duration-300`}
             >
-              <FiUser className="h-6 w-6 sm:h-7 sm:w-7" />
+              <FiUser className="h-6 w-6" />
             </div>
             <div className="min-w-0 flex-1">
               {/* Ajuste de truncado: estructura flex con min-w-0 para evitar encimado */}
@@ -162,9 +163,9 @@ const UserCard = ({
                   )}
                 </div>
               </h3>
-              <div className="mt-1 flex flex-wrap items-center gap-2">
+              <div className="mt-1 flex flex-wrap items-center gap-1.5 sm:gap-2">
                 <span
-                  className={`inline-flex items-center gap-1 rounded-control bg-card px-2.5 py-1 text-[10px] font-medium sm:text-xs ${
+                  className={`inline-flex max-w-full items-center gap-1 rounded-control bg-card px-2.5 py-1 text-[10px] font-medium sm:text-xs ${
                     user.rol === "admin"
                       ? "text-destructive"
                       : user.rol === "pre-autorizado"
@@ -173,18 +174,20 @@ const UserCard = ({
                   }`}
                 >
                   {/* Ícono unificado */}
-                  <FiUser className="h-3.5 w-3.5" />
-                  {getRoleLabel(user.rol)}
+                  <FiUser className="h-3.5 w-3.5 shrink-0" />
+                  <span className="truncate">{getRoleLabel(user.rol)}</span>
                 </span>
                 <span
-                  className={`inline-flex items-center gap-1 rounded-control bg-card px-2.5 py-1 text-[10px] font-medium sm:text-xs ${isEmailVerified(user) ? "text-success" : "text-warning"}`}
+                  className={`inline-flex max-w-full items-center gap-1 rounded-control bg-card px-2.5 py-1 text-[10px] font-medium sm:text-xs ${isEmailVerified(user) ? "text-success" : "text-warning"}`}
                 >
                   {isEmailVerified(user) ? (
-                    <FiCheckCircle className="h-3 w-3" />
+                    <FiCheckCircle className="h-3 w-3 shrink-0" />
                   ) : (
-                    <FiClock className="h-3 w-3" />
+                    <FiClock className="h-3 w-3 shrink-0" />
                   )}
-                  {isEmailVerified(user) ? "Verificado" : "Pendiente"}
+                  <span className="truncate">
+                    {isEmailVerified(user) ? "Verificado" : "Pendiente"}
+                  </span>
                 </span>
               </div>
             </div>
@@ -192,7 +195,7 @@ const UserCard = ({
           {roleMenuOpen && (
             <div
               ref={menuRef}
-              className="absolute top-12 right-3 z-50 mt-2 w-60"
+              className="absolute top-12 right-3 z-50 mt-2 w-60 max-w-[calc(100vw-2rem)]"
             >
               <div className="rounded-card bg-accent-bg p-0.5">
                 <div className="overflow-hidden rounded-card border border-border-subtle bg-card">
@@ -264,10 +267,10 @@ const UserCard = ({
         </div>
 
         {/* Cuerpo */}
-        <div className="flex flex-1 flex-col p-4 sm:p-5 lg:p-6">
+        <div className="flex flex-1 flex-col p-4 sm:p-5">
           {/* Grid resumen */}
           <div className="mb-4 grid grid-cols-2 gap-2">
-            <div className="cursor-default rounded-control bg-accent/10 p-3 text-center transition-all duration-200 hover:scale-105 hover:bg-accent/10">
+            <div className="min-w-0 cursor-default rounded-control bg-accent/10 p-3 text-center transition-all duration-200 hover:scale-[1.02] hover:bg-accent/10">
               <FiCalendar className="mx-auto mb-1 h-4 w-4 text-accent" />
               <div
                 className="truncate text-[11px] font-medium text-accent"
@@ -277,7 +280,7 @@ const UserCard = ({
               </div>
             </div>
             <div
-              className={`cursor-default rounded-control p-3 text-center transition-all duration-200 hover:scale-105 ${isEmailVerified(user) ? "bg-success/10 hover:bg-success/10" : "bg-warning/10 hover:bg-warning/10"}`}
+              className={`min-w-0 cursor-default rounded-control p-3 text-center transition-all duration-200 hover:scale-[1.02] ${isEmailVerified(user) ? "bg-success/10 hover:bg-success/10" : "bg-warning/10 hover:bg-warning/10"}`}
             >
               {isEmailVerified(user) ? (
                 <FiCheckCircle className="mx-auto mb-1 h-4 w-4 text-success" />
@@ -299,18 +302,18 @@ const UserCard = ({
                 INFORMACIÓN
               </p>
               <div className="space-y-2">
-                <div className="flex items-center justify-between gap-4">
-                  <span className="text-sm text-muted">Email</span>
+                <div className="flex items-center justify-between gap-3">
+                  <span className="shrink-0 text-sm text-muted">Email</span>
                   <span
-                    className="max-w-[55%] truncate text-sm font-medium text-fg"
+                    className="min-w-0 flex-1 truncate text-right text-sm font-medium text-fg"
                     title={user.correo || user.email || undefined}
                   >
                     {user.correo || user.email || "—"}
                   </span>
                 </div>
-                <div className="flex items-center justify-between gap-4">
-                  <span className="text-sm text-muted">Rol</span>
-                  <span className="max-w-[55%] truncate text-sm font-medium text-fg">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="shrink-0 text-sm text-muted">Rol</span>
+                  <span className="min-w-0 flex-1 truncate text-right text-sm font-medium text-fg">
                     {getRoleLabel(user.rol)}
                   </span>
                 </div>

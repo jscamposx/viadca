@@ -39,7 +39,7 @@ const Pagination = ({
 
   return (
     <nav
-      className="mt-8 flex w-full flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
+      className="mt-8 flex w-full flex-col flex-wrap gap-3 sm:flex-row sm:items-center sm:justify-between"
       role="navigation"
       aria-label="Paginación"
     >
@@ -48,23 +48,23 @@ const Pagination = ({
         Mostrando {start}-{end} de {totalItems || end}
       </div>
 
-      <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:items-center">
+      <div className="flex w-full min-w-0 flex-col gap-2 sm:w-auto sm:flex-row sm:items-center">
         {/* Controles */}
-        <div className="flex items-center justify-center gap-2 sm:justify-start">
+        <div className="flex min-w-0 items-center justify-center gap-2 sm:justify-start">
           <button
             type="button"
             aria-label="Página anterior"
             onClick={() => onPageChange(currentPage - 1)}
             disabled={currentPage === 1}
-            className="flex items-center rounded-control bg-divider px-2.5 py-2 text-xs text-fg transition-colors hover:bg-divider disabled:cursor-not-allowed disabled:opacity-50 sm:px-3 sm:text-sm"
+            className="flex shrink-0 items-center rounded-control bg-divider px-2.5 py-2 text-xs text-fg transition-colors hover:bg-divider disabled:cursor-not-allowed disabled:opacity-50 sm:px-3 sm:text-sm"
           >
-            <FiChevronLeft className="h-4 w-4" />
+            <FiChevronLeft className="h-4 w-4 shrink-0" />
             <span className="ml-1 hidden sm:inline">Anterior</span>
           </button>
 
           {/* Páginas */}
           <div
-            className="flex max-w-full scrollbar-thin gap-1 overflow-x-auto px-1"
+            className="flex max-w-full min-w-0 scrollbar-thin gap-1 overflow-x-auto px-1"
             aria-label="Lista de páginas"
           >
             {/* Primera */}
@@ -128,10 +128,10 @@ const Pagination = ({
             aria-label="Página siguiente"
             onClick={() => onPageChange(currentPage + 1)}
             disabled={currentPage === totalPages}
-            className="flex items-center rounded-control bg-divider px-2.5 py-2 text-xs text-fg transition-colors hover:bg-divider disabled:cursor-not-allowed disabled:opacity-50 sm:px-3 sm:text-sm"
+            className="flex shrink-0 items-center rounded-control bg-divider px-2.5 py-2 text-xs text-fg transition-colors hover:bg-divider disabled:cursor-not-allowed disabled:opacity-50 sm:px-3 sm:text-sm"
           >
             <span className="mr-1 hidden sm:inline">Siguiente</span>
-            <FiChevronRight className="h-4 w-4" />
+            <FiChevronRight className="h-4 w-4 shrink-0" />
           </button>
         </div>
       </div>

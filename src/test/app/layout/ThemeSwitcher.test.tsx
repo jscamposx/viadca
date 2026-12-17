@@ -132,5 +132,30 @@ describe("ThemeSwitcher", () => {
         screen.queryByRole("radiogroup", { name: "Apariencia" }),
       ).not.toBeInTheDocument();
     });
+
+    it("por defecto (abajo) abre hacia abajo desde la derecha y usa fondo opaco", () => {
+      render(<ThemeSwitcher />);
+      fireEvent.click(screen.getByRole("button", { name: "Tema y color" }));
+
+      const menu = screen.getByRole("menu");
+      expect(menu).toHaveClass("top-full", "right-0", "origin-top-right");
+      expect(menu).toHaveClass("bg-view");
+    });
+
+    it("con ubicacion='arriba' abre hacia arriba desde la izquierda", () => {
+      render(<ThemeSwitcher ubicacion="arriba" />);
+      fireEvent.click(screen.getByRole("button", { name: "Tema y color" }));
+
+      const menu = screen.getByRole("menu");
+      expect(menu).toHaveClass("bottom-full", "left-0", "origin-bottom-left");
+    });
+
+    it("con ubicacion='derecha' abre a la derecha desde abajo", () => {
+      render(<ThemeSwitcher ubicacion="derecha" />);
+      fireEvent.click(screen.getByRole("button", { name: "Tema y color" }));
+
+      const menu = screen.getByRole("menu");
+      expect(menu).toHaveClass("bottom-0", "left-full", "origin-bottom-left");
+    });
   });
 });

@@ -4,16 +4,20 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { useTestimonials } from "@/features/home/hooks/useTestimonials";
+import { usePrefersReducedMotion } from "@/shared/hooks/usePrefersReducedMotion";
+import { comportamientoDeScroll } from "@/shared/utils/viewTransition";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const Reviews = () => {
+  const reducedMotion = usePrefersReducedMotion();
   const containerRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const reviews = useTestimonials();
 
   useGSAP(
     () => {
+      if (reducedMotion) return;
       const ctx = gsap.context(() => {
         gsap.from(".review-card", {
           y: 40,
@@ -30,7 +34,11 @@ const Reviews = () => {
 
       return () => ctx.revert();
     },
-    { scope: containerRef },
+    {
+      scope: containerRef,
+      dependencies: [reducedMotion],
+      revertOnUpdate: true,
+    },
   );
 
   const renderStars = (score: number) => {
@@ -58,7 +66,7 @@ const Reviews = () => {
     const cardWidth = 360;
     const gap = 24;
     const amount = direction === "left" ? -(cardWidth + gap) : cardWidth + gap;
-    node.scrollBy({ left: amount, behavior: "smooth" });
+    node.scrollBy({ left: amount, behavior: comportamientoDeScroll() });
   };
 
   return (

@@ -6,6 +6,7 @@ const heroVideo1 = "/videos/video1.1.mp4";
 const heroVideo2 = "/videos/video2.webm";
 const heroVideo3 = "/videos/video3.webm";
 import { useContactActions } from "@/shared/hooks/useContactActions";
+import { usePrefersReducedMotion } from "@/shared/hooks/usePrefersReducedMotion";
 import { ROUTES } from "@/app/routes";
 import { cn } from "@/shared/utils/cn";
 
@@ -77,9 +78,11 @@ const contentData = {
 type ClaveDePestana = keyof typeof contentData;
 
 const Hero = () => {
+  const reducedMotion = usePrefersReducedMotion();
   const [activeTab, setActiveTab] = useState<ClaveDePestana>("mexico");
   const [cargarVideo, setCargarVideo] = useState(false);
   const [videoListo, setVideoListo] = useState(false);
+  const mostrarVideo = cargarVideo && !reducedMotion;
   const containerRef = useRef(null);
   const rightSideWrapperRef = useRef(null);
   const videoInnerRef = useRef(null);
@@ -91,6 +94,7 @@ const Hero = () => {
     useContactActions();
 
   useEffect(() => {
+    if (reducedMotion) return;
     let cancelled = false;
     let started = false;
     let ctx: { revert: () => void } | null = null;
@@ -296,7 +300,7 @@ const Hero = () => {
       limpiarEventos();
       ctx?.revert();
     };
-  }, []);
+  }, [reducedMotion]);
 
   useEffect(() => {
     const conexion = (
@@ -305,7 +309,7 @@ const Hero = () => {
       }
     ).connection;
     if (
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      reducedMotion ||
       conexion?.saveData === true ||
       conexion?.effectiveType === "slow-2g" ||
       conexion?.effectiveType === "2g"
@@ -356,7 +360,7 @@ const Hero = () => {
       window.removeEventListener("load", programar);
       if (timeoutId !== null) window.clearTimeout(timeoutId);
     };
-  }, []);
+  }, [reducedMotion]);
 
   const currentContent: ContenidoDelHeroe = contentData[activeTab];
 
@@ -401,11 +405,19 @@ const Hero = () => {
 
       <div
         ref={containerRef}
-        className="relative flex h-screen w-full flex-col items-stretch overflow-hidden bg-card lg:flex-row"
+        className={cn(
+          "relative flex w-full flex-col items-stretch overflow-hidden bg-card lg:flex-row",
+          reducedMotion ? "min-h-[70vh] lg:min-h-[80vh]" : "h-screen",
+        )}
       >
         <div
           ref={leftContentRef}
-          className="relative z-30 order-2 flex h-0 w-full flex-col justify-start overflow-hidden border-r border-border-subtle bg-card opacity-0 lg:order-1 lg:h-full lg:w-0 lg:justify-center"
+          className={cn(
+            "relative z-30 order-2 flex w-full flex-col justify-start overflow-hidden border-r border-border-subtle bg-card lg:order-1 lg:h-full lg:justify-center",
+            reducedMotion
+              ? "h-auto opacity-100 lg:w-1/2"
+              : "h-0 opacity-0 lg:w-0",
+          )}
         >
           <div
             ref={leftContentInnerRef}
@@ -418,8 +430,10 @@ const Hero = () => {
                   key={key}
                   onClick={() => {
                     setActiveTab(key);
-                    setCargarVideo(true);
-                    setVideoListo(false);
+                    if (!reducedMotion) {
+                      setCargarVideo(true);
+                      setVideoListo(false);
+                    }
                   }}
                   className={`inline-flex h-10 cursor-pointer items-center justify-center rounded-full border px-3 text-[11px] leading-none font-semibold whitespace-nowrap transition-all duration-200 sm:px-4 sm:text-sm ${
                     activeTab === key
@@ -478,11 +492,19 @@ const Hero = () => {
 
         <div
           ref={rightSideWrapperRef}
-          className="relative z-20 order-1 flex h-full grow items-center justify-center p-4 lg:order-2 lg:p-0"
+          className={cn(
+            "relative z-20 order-1 flex items-center justify-center p-4 lg:order-2",
+            reducedMotion ? "w-full lg:w-1/2 lg:p-8" : "h-full grow lg:p-0",
+          )}
         >
           <div
             ref={videoInnerRef}
-            className="relative h-full w-full overflow-hidden rounded-card bg-black lg:h-[80vh] lg:w-[85%]"
+            className={cn(
+              "relative overflow-hidden rounded-card bg-black",
+              reducedMotion
+                ? "h-[45vh] w-full lg:h-[70vh]"
+                : "h-full w-full lg:h-[80vh] lg:w-[85%]",
+            )}
           >
             {currentContent.poster ? (
               <img
@@ -497,7 +519,7 @@ const Hero = () => {
                 className="absolute inset-0 z-0 h-full w-full object-cover"
               />
             ) : null}
-            {cargarVideo ? (
+            {mostrarVideo ? (
               <video
                 key={activeTab}
                 autoPlay
