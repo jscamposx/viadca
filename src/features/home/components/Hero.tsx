@@ -1,7 +1,4 @@
-import { useRef, useState } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Check } from "lucide-react";
 import defaultVideo from "/videos/destinations-hero.mp4";
 
@@ -10,8 +7,6 @@ const heroVideo2 = "/videos/video2.webm";
 const heroVideo3 = "/videos/video3.webm";
 import { useContactActions } from "@/shared/hooks/useContactActions";
 import { ROUTES } from "@/app/routes";
-
-gsap.registerPlugin(ScrollTrigger);
 
 /** Un bloque de contenido del héroe, uno por pestaña. */
 type ContenidoDelHeroe = {
@@ -90,156 +85,213 @@ const Hero = () => {
   const { openWhatsApp, onPhoneClick, getPhoneHref, ToastPortal } =
     useContactActions();
 
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add("(min-width: 1024px)", () => {
-        gsap.set(leftContentRef.current, {
-          width: "0%",
-          height: "100%",
-          opacity: 0,
-        });
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: containerRef.current,
-            start: "top top",
-            end: "+=250%",
-            scrub: 1,
-            pin: true,
-            pinSpacing: true,
-          },
-        });
-        tl.to(videoInnerRef.current, {
-          width: "95vw",
-          height: "95vh",
-          borderRadius: "0px",
-          duration: 1,
-        });
-        tl.to(
-          overlayRef.current,
-          {
-            opacity: 1,
-            backdropFilter: "blur(16px)",
-            backgroundColor: "rgba(0,0,0,0.4)",
-            duration: 1,
-          },
-          ">-0.5",
-        );
-        tl.fromTo(
-          textRef.current,
-          { y: 50, opacity: 0 },
-          { y: 0, opacity: 1, duration: 1 },
-          "<",
-        );
-        tl.to(textRef.current, { y: -50, opacity: 0, duration: 0.5 }, "+=0.2");
-        tl.addLabel("splitMove");
-        tl.to(
-          leftContentRef.current,
-          { width: "50%", opacity: 1, duration: 2 },
-          "splitMove",
-        );
-        tl.fromTo(
-          leftContentInnerRef.current,
-          { y: 50, opacity: 0 },
-          { y: 0, opacity: 1, duration: 1.5 },
-          "splitMove+=0.5",
-        );
-        tl.to(
-          rightSideWrapperRef.current,
-          { width: "50%", padding: "2rem", duration: 2 },
-          "splitMove",
-        );
-        tl.to(
-          videoInnerRef.current,
-          {
-            width: "100%",
-            height: "70vh",
-            borderRadius: "32px",
-            boxShadow: "0 25px 50px -12px rgba(0,0,0,0.25)",
-            duration: 2,
-          },
-          "splitMove",
-        );
-        tl.to(overlayRef.current, { opacity: 0, duration: 1 }, "splitMove+=1");
-      });
+  useEffect(() => {
+    let cancelled = false;
+    let started = false;
+    let ctx: { revert: () => void } | null = null;
+    const eventos: Array<keyof WindowEventMap> = [
+      "scroll",
+      "wheel",
+      "touchstart",
+      "keydown",
+    ];
 
-      mm.add("(max-width: 1023px)", () => {
-        gsap.set(leftContentRef.current, {
-          width: "100%",
-          height: "0%",
-          opacity: 0,
-        });
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: containerRef.current,
-            start: "top top",
-            end: "+=200%",
-            scrub: 1,
-            pin: true,
-          },
-        });
+    const limpiarEventos = () => {
+      for (const ev of eventos) {
+        window.removeEventListener(ev, init);
+      }
+    };
 
-        tl.to(videoInnerRef.current, {
-          width: "100%",
-          height: "100vh",
-          borderRadius: "0px",
-          duration: 1,
+    const init = () => {
+      if (started || cancelled) return;
+      started = true;
+      limpiarEventos();
+
+      void Promise.all([import("gsap"), import("gsap/ScrollTrigger")])
+        .then(([{ default: gsap }, { ScrollTrigger }]) => {
+          if (cancelled || !containerRef.current) return;
+          gsap.registerPlugin(ScrollTrigger);
+          ctx = gsap.context(() => {
+            const mm = gsap.matchMedia();
+            mm.add("(min-width: 1024px)", () => {
+              gsap.set(leftContentRef.current, {
+                width: "0%",
+                height: "100%",
+                opacity: 0,
+              });
+              const tl = gsap.timeline({
+                scrollTrigger: {
+                  trigger: containerRef.current,
+                  start: "top top",
+                  end: "+=250%",
+                  scrub: 1,
+                  pin: true,
+                  pinSpacing: true,
+                },
+              });
+              tl.to(videoInnerRef.current, {
+                width: "95vw",
+                height: "95vh",
+                borderRadius: "0px",
+                duration: 1,
+              });
+              tl.to(
+                overlayRef.current,
+                {
+                  opacity: 1,
+                  backdropFilter: "blur(16px)",
+                  backgroundColor: "rgba(0,0,0,0.4)",
+                  duration: 1,
+                },
+                ">-0.5",
+              );
+              tl.fromTo(
+                textRef.current,
+                { y: 50, opacity: 0 },
+                { y: 0, opacity: 1, duration: 1 },
+                "<",
+              );
+              tl.to(
+                textRef.current,
+                { y: -50, opacity: 0, duration: 0.5 },
+                "+=0.2",
+              );
+              tl.addLabel("splitMove");
+              tl.to(
+                leftContentRef.current,
+                { width: "50%", opacity: 1, duration: 2 },
+                "splitMove",
+              );
+              tl.fromTo(
+                leftContentInnerRef.current,
+                { y: 50, opacity: 0 },
+                { y: 0, opacity: 1, duration: 1.5 },
+                "splitMove+=0.5",
+              );
+              tl.to(
+                rightSideWrapperRef.current,
+                { width: "50%", padding: "2rem", duration: 2 },
+                "splitMove",
+              );
+              tl.to(
+                videoInnerRef.current,
+                {
+                  width: "100%",
+                  height: "70vh",
+                  borderRadius: "32px",
+                  boxShadow: "0 25px 50px -12px rgba(0,0,0,0.25)",
+                  duration: 2,
+                },
+                "splitMove",
+              );
+              tl.to(
+                overlayRef.current,
+                { opacity: 0, duration: 1 },
+                "splitMove+=1",
+              );
+            });
+
+            mm.add("(max-width: 1023px)", () => {
+              gsap.set(leftContentRef.current, {
+                width: "100%",
+                height: "0%",
+                opacity: 0,
+              });
+              const tl = gsap.timeline({
+                scrollTrigger: {
+                  trigger: containerRef.current,
+                  start: "top top",
+                  end: "+=200%",
+                  scrub: 1,
+                  pin: true,
+                },
+              });
+
+              tl.to(videoInnerRef.current, {
+                width: "100%",
+                height: "100vh",
+                borderRadius: "0px",
+                duration: 1,
+              });
+              tl.to(
+                rightSideWrapperRef.current,
+                { padding: "0px", duration: 1 },
+                "<",
+              );
+              tl.to(
+                overlayRef.current,
+                {
+                  opacity: 1,
+                  backdropFilter: "blur(12px)",
+                  backgroundColor: "rgba(0,0,0,0.4)",
+                  duration: 1,
+                },
+                ">-0.5",
+              );
+              tl.fromTo(
+                textRef.current,
+                { y: 30, opacity: 0 },
+                { y: 0, opacity: 1, duration: 1 },
+                "<",
+              );
+              tl.to(textRef.current, { opacity: 0, duration: 0.5 }, "+=0.2");
+
+              tl.addLabel("mobileSplit");
+
+              tl.to(
+                rightSideWrapperRef.current,
+                { height: "35%", width: "100%", padding: "1rem", duration: 2 },
+                "mobileSplit",
+              );
+              tl.to(
+                videoInnerRef.current,
+                {
+                  width: "100%",
+                  height: "100%",
+                  borderRadius: "20px",
+                  duration: 2,
+                },
+                "mobileSplit",
+              );
+              tl.to(
+                leftContentRef.current,
+                { height: "65%", width: "100%", opacity: 1, duration: 2 },
+                "mobileSplit",
+              );
+              tl.fromTo(
+                leftContentInnerRef.current,
+                { y: 30, opacity: 0 },
+                { y: 0, opacity: 1, duration: 1.5 },
+                "mobileSplit+=0.5",
+              );
+              tl.to(
+                overlayRef.current,
+                { opacity: 0, duration: 1 },
+                "mobileSplit+=1",
+              );
+            });
+          }, containerRef);
+          ScrollTrigger.refresh();
+        })
+        .catch(() => {
+          // Si falla la carga del chunk de animación, el hero sigue siendo usable sin scroll-pin.
         });
-        tl.to(
-          rightSideWrapperRef.current,
-          { padding: "0px", duration: 1 },
-          "<",
-        );
-        tl.to(
-          overlayRef.current,
-          {
-            opacity: 1,
-            backdropFilter: "blur(12px)",
-            backgroundColor: "rgba(0,0,0,0.4)",
-            duration: 1,
-          },
-          ">-0.5",
-        );
-        tl.fromTo(
-          textRef.current,
-          { y: 30, opacity: 0 },
-          { y: 0, opacity: 1, duration: 1 },
-          "<",
-        );
-        tl.to(textRef.current, { opacity: 0, duration: 0.5 }, "+=0.2");
+    };
 
-        tl.addLabel("mobileSplit");
+    if (window.scrollY > 0) {
+      init();
+    } else {
+      for (const ev of eventos) {
+        window.addEventListener(ev, init, { passive: true, once: true });
+      }
+    }
 
-        tl.to(
-          rightSideWrapperRef.current,
-          { height: "35%", width: "100%", padding: "1rem", duration: 2 },
-          "mobileSplit",
-        );
-        tl.to(
-          videoInnerRef.current,
-          { width: "100%", height: "100%", borderRadius: "20px", duration: 2 },
-          "mobileSplit",
-        );
-        tl.to(
-          leftContentRef.current,
-          { height: "65%", width: "100%", opacity: 1, duration: 2 },
-          "mobileSplit",
-        );
-        tl.fromTo(
-          leftContentInnerRef.current,
-          { y: 30, opacity: 0 },
-          { y: 0, opacity: 1, duration: 1.5 },
-          "mobileSplit+=0.5",
-        );
-        tl.to(
-          overlayRef.current,
-          { opacity: 0, duration: 1 },
-          "mobileSplit+=1",
-        );
-      });
-    },
-    { scope: containerRef },
-  );
+    return () => {
+      cancelled = true;
+      limpiarEventos();
+      ctx?.revert();
+    };
+  }, []);
 
   const currentContent: ContenidoDelHeroe = contentData[activeTab];
 
@@ -288,7 +340,7 @@ const Hero = () => {
       >
         <div
           ref={leftContentRef}
-          className="relative z-30 order-2 flex flex-col justify-start overflow-hidden border-r border-border-subtle bg-card lg:order-1 lg:justify-center"
+          className="relative z-30 order-2 flex h-0 w-full flex-col justify-start overflow-hidden border-r border-border-subtle bg-card opacity-0 lg:order-1 lg:h-full lg:w-0 lg:justify-center"
         >
           <div
             ref={leftContentInnerRef}

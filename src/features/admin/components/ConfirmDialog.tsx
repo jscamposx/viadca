@@ -1,10 +1,10 @@
 import { FiAlertTriangle, FiCheck, FiTrash2 } from "react-icons/fi";
+import { Button } from "@/shared/components/ui";
 import {
-  Button,
   Dialog,
   DialogClose,
   DialogContent,
-} from "@/shared/components/ui";
+} from "@/shared/components/ui/Dialog";
 import { cn } from "@/shared/utils/cn";
 import type { ComponentProps } from "react";
 

@@ -1,17 +1,63 @@
+import {
+  Suspense,
+  lazy,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import { useLocation } from "react-router-dom";
 import UnifiedNav from "@/app/layout/UnifiedNav";
 import { useContactInfo } from "@/shared/hooks/useContactInfo";
 import { useSEO } from "@/shared/hooks/useSEO";
 import Hero from "@/features/home/components/Hero";
-import Features from "@/features/home/components/Features";
-import Carousel from "@/features/home/components/Carousel";
-import GrowthSection from "@/features/home/components/GrowthSection";
-import Reviews from "@/features/home/components/Reviews";
-import GetStartedSection from "@/features/home/components/GetStartedSection";
-import LegalFoot from "@/features/home/components/LegalFoot";
-import Logos from "@/features/home/components/Logos";
-import Footer from "@/app/layout/Footer";
 import { SITE_ORIGIN } from "@/shared/siteOrigin";
+
+const Carousel = lazy(() => import("@/features/home/components/Carousel"));
+const Features = lazy(() => import("@/features/home/components/Features"));
+const GrowthSection = lazy(
+  () => import("@/features/home/components/GrowthSection"),
+);
+const Reviews = lazy(() => import("@/features/home/components/Reviews"));
+const GetStartedSection = lazy(
+  () => import("@/features/home/components/GetStartedSection"),
+);
+const LegalFoot = lazy(() => import("@/features/home/components/LegalFoot"));
+const Logos = lazy(() => import("@/features/home/components/Logos"));
+const Footer = lazy(() => import("@/app/layout/Footer"));
+
+/** Monta las secciones bajo el pliegue al acercarse al viewport o abrir un `#ancla`. */
+const SeccionesBajoPliegue = ({ children }: { children: ReactNode }) => {
+  const sentinelRef = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(
+    () =>
+      typeof IntersectionObserver === "undefined" ||
+      (typeof window !== "undefined" && window.location.hash.length > 0),
+  );
+
+  useEffect(() => {
+    if (visible) return;
+    const node = sentinelRef.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "200px 0px" },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [visible]);
+
+  if (!visible) {
+    return <div ref={sentinelRef} className="min-h-px" aria-hidden="true" />;
+  }
+
+  return <Suspense fallback={null}>{children}</Suspense>;
+};
 
 const Home = () => {
   const { contactInfo, loading: contactLoading } = useContactInfo();
@@ -111,15 +157,18 @@ const Home = () => {
         className="min-h-dvh overflow-x-hidden bg-window"
       >
         <Hero />
-        <Carousel />
-        <Features />
-
-        <GrowthSection />
-        <Reviews />
-        <GetStartedSection />
-        <LegalFoot />
-        <Logos />
-        <Footer contactInfo={contactInfo} contactLoading={contactLoading} />
+        <SeccionesBajoPliegue>
+          <Carousel />
+          <Features />
+          <GrowthSection />
+          <Reviews />
+          <GetStartedSection />
+          <LegalFoot />
+          <Logos />
+        </SeccionesBajoPliegue>
+        <Suspense fallback={null}>
+          <Footer contactInfo={contactInfo} contactLoading={contactLoading} />
+        </Suspense>
       </main>
     </>
   );

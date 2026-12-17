@@ -1,4 +1,4 @@
-import { Dialog, DialogContent } from "@/shared/components/ui";
+import { Dialog, DialogContent } from "@/shared/components/ui/Dialog";
 import {
   FiX,
   FiUser,
