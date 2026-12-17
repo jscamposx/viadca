@@ -1,6 +1,6 @@
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useContactActions } from "@/shared/hooks/useContactActions"; // nuevo hook para unificar lógica
-import OptimizedImage from "@/shared/components/ui/OptimizedImage";
 import { ROUTES } from "@/app/routes";
 import type { Contacto } from "@/shared/api/schemas/contacto";
 
@@ -18,6 +18,30 @@ const Footer = ({ contactInfo, contactLoading }: FooterProps) => {
     useContactActions();
   const whatsappFooterMsg = "Hola, me gustaría planificar un viaje con Viadca.";
   const currentYear = new Date().getFullYear();
+  const mapContainerRef = useRef<HTMLDivElement>(null);
+  const [mapNearViewport, setMapNearViewport] = useState(
+    () => typeof IntersectionObserver === "undefined",
+  );
+
+  useEffect(() => {
+    if (mapNearViewport) return;
+    const node = mapContainerRef.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setMapNearViewport(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "150px 0px" },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [mapNearViewport]);
+
+  const direccionMapa = contactInfo.direccion || "Durango, Mexico";
+  const shouldLoadMap = mapNearViewport && !contactLoading;
 
   return (
     <footer
@@ -91,17 +115,14 @@ const Footer = ({ contactInfo, contactLoading }: FooterProps) => {
           <div className="space-y-6 lg:col-span-1">
             <div className="space-y-4">
               <div className="flex items-center gap-3">
-                <OptimizedImage
+                <img
                   src="/viadcalogo.avif"
                   alt="Logo de VIADCA agencia de viajes en Durango, México"
                   width={200}
-                  height={64}
-                  sizes="(max-width:640px) 160px, 180px"
-                  className="logo-adaptativo h-16 w-auto transition-transform duration-300 hover:scale-105"
-                  placeholder={false}
-                  lazy={true}
-                  fetchPriority="low"
+                  height={111}
+                  loading="lazy"
                   decoding="async"
+                  className="logo-adaptativo h-16 w-auto transition-transform duration-300 hover:scale-105"
                 />
               </div>
               <h3 className="text-xl font-bold text-fg">
@@ -426,15 +447,28 @@ const Footer = ({ contactInfo, contactLoading }: FooterProps) => {
                   aria-hidden="true"
                 ></div>
                 <div className="relative overflow-hidden rounded-card border-4 border-white bg-card">
-                  <div className="aspect-[4/3] w-full">
-                    <iframe
-                      title="Mapa de ubicación"
-                      src={`https://www.google.com/maps?q=${encodeURIComponent(contactInfo.direccion || "Durango, Mexico")}&output=embed`}
-                      loading="lazy"
-                      referrerPolicy="no-referrer-when-downgrade"
-                      className="h-full w-full border-0"
-                      allowFullScreen
-                    />
+                  <div ref={mapContainerRef} className="aspect-[4/3] w-full">
+                    {shouldLoadMap ? (
+                      <iframe
+                        title="Mapa de ubicación"
+                        src={`https://www.google.com/maps?q=${encodeURIComponent(direccionMapa)}&output=embed`}
+                        loading="lazy"
+                        referrerPolicy="no-referrer-when-downgrade"
+                        className="h-full w-full border-0"
+                        allowFullScreen
+                      />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center bg-window p-4 text-center">
+                        <a
+                          href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(direccionMapa)}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-sm font-medium text-accent underline-offset-4 hover:underline"
+                        >
+                          Abrir ubicación en Google Maps
+                        </a>
+                      </div>
+                    )}
                   </div>
                 </div>
               </div>

@@ -1,16 +1,19 @@
 import { useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
-import authService from "@/shared/api/authService";
 import { parseResponse } from "@/shared/api/parseResponse";
-import { UsuarioSchema } from "@/shared/api/schemas/usuario";
 import { queryKeys } from "@/shared/api/queryKeys";
 
-export const obtenerPerfilValidado = async () =>
-  parseResponse(
+export const obtenerPerfilValidado = async () => {
+  const [{ default: authService }, { UsuarioSchema }] = await Promise.all([
+    import("@/shared/api/authService"),
+    import("@/shared/api/schemas/usuario"),
+  ]);
+  return parseResponse(
     "usuario.perfil",
     UsuarioSchema,
     await authService.getProfile(),
   );
+};
 
 /**
  * Caché de servidor del perfil autenticado.

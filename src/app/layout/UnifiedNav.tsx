@@ -1,11 +1,10 @@
-import { useEffect, useRef, useState } from "react";
+import { Suspense, lazy, useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { FiMenu, FiX } from "react-icons/fi";
+import { Menu, X } from "lucide-react";
 import { useAuth } from "@/app/AuthContext";
 import { PUBLIC_NAV_LINKS, ROUTES } from "@/app/routes";
 import { cn } from "@/shared/utils/cn";
-import { Button } from "@/shared/components/ui";
-import OptimizedImage from "@/shared/components/ui/OptimizedImage";
+import Button from "@/shared/components/ui/Button";
 import {
   useActiveSection,
   useClickOutside,
@@ -16,10 +15,12 @@ import {
 } from "./useUnifiedNav";
 import { headerVariants } from "./navVariants";
 import NavLinks from "./NavLinks";
-import NavUserMenu from "./NavUserMenu";
+import NavAuthButtons from "./NavAuthButtons";
 import ThemeSwitcher from "./ThemeSwitcher";
-import NavMobilePanel from "./NavMobilePanel";
 import type { SectionLink } from "./navTypes";
+
+const NavUserMenu = lazy(() => import("./NavUserMenu"));
+const NavMobilePanel = lazy(() => import("./NavMobilePanel"));
 
 /**
  * Navegación pública. Solo ensambla: la lógica está en useUnifiedNav y cada
@@ -114,16 +115,13 @@ const UnifiedNav = ({
           )}
         >
           <Link to={ROUTES.home} className="flex shrink-0 items-center">
-            <OptimizedImage
+            <img
               src="/viadcalogo.avif"
               alt="VIADCA by Zafiro Tours"
-              width={230}
-              height={115}
-              sizes="(max-width:640px) 140px, (max-width:1024px) 180px, 230px"
-              priority
-              placeholder={false}
-              lazy={false}
-              fadeIn={false}
+              width={200}
+              height={111}
+              loading="eager"
+              decoding="async"
               className={cn(
                 "logo-adaptativo w-auto select-none",
                 isScrolled ? "h-9" : "h-10",
@@ -150,14 +148,20 @@ const UnifiedNav = ({
               className="hidden lg:inline-flex"
             />
 
-            <NavUserMenu
-              {...datosUsuario}
-              abierto={userMenuOpen}
-              setAbierto={setUserMenuOpen}
-              onImage={sobreImagen}
-              botonRef={userBtnRef}
-              popoverRef={dropdownRef}
-            />
+            {datosUsuario.autenticado ? (
+              <Suspense fallback={null}>
+                <NavUserMenu
+                  {...datosUsuario}
+                  abierto={userMenuOpen}
+                  setAbierto={setUserMenuOpen}
+                  onImage={sobreImagen}
+                  botonRef={userBtnRef}
+                  popoverRef={dropdownRef}
+                />
+              </Suspense>
+            ) : (
+              <NavAuthButtons onImage={sobreImagen} />
+            )}
 
             <Button
               variant="flat"
@@ -171,23 +175,27 @@ const UnifiedNav = ({
               aria-controls="nav-movil"
               onClick={() => setMobileOpen((o) => !o)}
             >
-              {mobileOpen ? <FiX size={20} /> : <FiMenu size={20} />}
+              {mobileOpen ? <X size={20} /> : <Menu size={20} />}
             </Button>
           </div>
         </nav>
       </header>
 
-      <NavMobilePanel
-        abierto={mobileOpen}
-        links={PUBLIC_NAV_LINKS}
-        sectionLinks={sectionLinks}
-        activeSectionId={activeSectionId}
-        currentPath={location.pathname}
-        hideNavLinks={hideNavLinks}
-        onSectionClick={scrollToSection}
-        onNavigate={() => setMobileOpen(false)}
-        {...datosUsuario}
-      />
+      {mobileOpen ? (
+        <Suspense fallback={null}>
+          <NavMobilePanel
+            abierto={mobileOpen}
+            links={PUBLIC_NAV_LINKS}
+            sectionLinks={sectionLinks}
+            activeSectionId={activeSectionId}
+            currentPath={location.pathname}
+            hideNavLinks={hideNavLinks}
+            onSectionClick={scrollToSection}
+            onNavigate={() => setMobileOpen(false)}
+            {...datosUsuario}
+          />
+        </Suspense>
+      ) : null}
     </>
   );
 };

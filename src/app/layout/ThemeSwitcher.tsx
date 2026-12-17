@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { FiDroplet, FiMonitor, FiMoon, FiSun } from "react-icons/fi";
+import { Droplet, Monitor, Moon, Sun, type LucideIcon } from "lucide-react";
 
 import {
   ACENTOS,
@@ -39,11 +39,11 @@ import useMenuConHover from "./useMenuConHover";
  */
 const OPCIONES: Record<
   PreferenciaDeTema,
-  { etiqueta: string; orden: number; Icono: typeof FiSun }
+  { etiqueta: string; orden: number; Icono: LucideIcon }
 > = {
-  claro: { etiqueta: "Claro", orden: 0, Icono: FiSun },
-  oscuro: { etiqueta: "Oscuro", orden: 1, Icono: FiMoon },
-  sistema: { etiqueta: "Automático", orden: 2, Icono: FiMonitor },
+  claro: { etiqueta: "Claro", orden: 0, Icono: Sun },
+  oscuro: { etiqueta: "Oscuro", orden: 1, Icono: Moon },
+  sistema: { etiqueta: "Automático", orden: 2, Icono: Monitor },
 };
 
 /**
@@ -254,7 +254,7 @@ const ThemeSwitcher = ({
           control **es** la muestra del acento vigente y cambia de color con
           él, que es justo lo que se pidió.
         */}
-        <FiDroplet className="h-4 w-4" aria-hidden="true" />
+        <Droplet className="h-4 w-4" aria-hidden="true" />
       </button>
 
       {montado && (

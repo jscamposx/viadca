@@ -165,10 +165,8 @@ const Home = () => {
           <GetStartedSection />
           <LegalFoot />
           <Logos />
-        </SeccionesBajoPliegue>
-        <Suspense fallback={null}>
           <Footer contactInfo={contactInfo} contactLoading={contactLoading} />
-        </Suspense>
+        </SeccionesBajoPliegue>
       </main>
     </>
   );

@@ -7,6 +7,7 @@ const heroVideo2 = "/videos/video2.webm";
 const heroVideo3 = "/videos/video3.webm";
 import { useContactActions } from "@/shared/hooks/useContactActions";
 import { ROUTES } from "@/app/routes";
+import { cn } from "@/shared/utils/cn";
 
 /** Un bloque de contenido del héroe, uno por pestaña. */
 type ContenidoDelHeroe = {
@@ -17,6 +18,7 @@ type ContenidoDelHeroe = {
   videoMp4: string;
   /** Hay pestañas sin webm: solo se emite la fuente cuando existe. */
   videoWebm: string | null;
+  poster?: string;
 };
 
 const contentData = {
@@ -31,6 +33,7 @@ const contentData = {
     ],
     videoMp4: defaultVideo,
     videoWebm: heroVideo1,
+    poster: "/videos/video1-poster.avif",
   },
   internacionales: {
     label: "Internacionales",
@@ -75,6 +78,8 @@ type ClaveDePestana = keyof typeof contentData;
 
 const Hero = () => {
   const [activeTab, setActiveTab] = useState<ClaveDePestana>("mexico");
+  const [cargarVideo, setCargarVideo] = useState(false);
+  const [videoListo, setVideoListo] = useState(false);
   const containerRef = useRef(null);
   const rightSideWrapperRef = useRef(null);
   const videoInnerRef = useRef(null);
@@ -293,6 +298,66 @@ const Hero = () => {
     };
   }, []);
 
+  useEffect(() => {
+    const conexion = (
+      navigator as Navigator & {
+        connection?: { saveData?: boolean; effectiveType?: string };
+      }
+    ).connection;
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      conexion?.saveData === true ||
+      conexion?.effectiveType === "slow-2g" ||
+      conexion?.effectiveType === "2g"
+    ) {
+      return;
+    }
+
+    if (window.matchMedia("(max-width: 1023px)").matches) {
+      const eventosInteraccion: Array<keyof WindowEventMap> = [
+        "scroll",
+        "touchstart",
+        "pointerdown",
+        "keydown",
+      ];
+      const activar = () => {
+        for (const ev of eventosInteraccion) {
+          window.removeEventListener(ev, activar);
+        }
+        setCargarVideo(true);
+      };
+      for (const ev of eventosInteraccion) {
+        window.addEventListener(ev, activar, { passive: true, once: true });
+      }
+      return () => {
+        for (const ev of eventosInteraccion) {
+          window.removeEventListener(ev, activar);
+        }
+      };
+    }
+
+    let timeoutId: number | null = null;
+    const programar = () => {
+      timeoutId = window.setTimeout(() => {
+        timeoutId = null;
+        setCargarVideo(true);
+      }, 0);
+    };
+
+    if (document.readyState === "complete") {
+      programar();
+      return () => {
+        if (timeoutId !== null) window.clearTimeout(timeoutId);
+      };
+    }
+
+    window.addEventListener("load", programar, { once: true });
+    return () => {
+      window.removeEventListener("load", programar);
+      if (timeoutId !== null) window.clearTimeout(timeoutId);
+    };
+  }, []);
+
   const currentContent: ContenidoDelHeroe = contentData[activeTab];
 
   return (
@@ -351,7 +416,11 @@ const Hero = () => {
               {(Object.keys(contentData) as ClaveDePestana[]).map((key) => (
                 <button
                   key={key}
-                  onClick={() => setActiveTab(key)}
+                  onClick={() => {
+                    setActiveTab(key);
+                    setCargarVideo(true);
+                    setVideoListo(false);
+                  }}
                   className={`inline-flex h-10 cursor-pointer items-center justify-center rounded-full border px-3 text-[11px] leading-none font-semibold whitespace-nowrap transition-all duration-200 sm:px-4 sm:text-sm ${
                     activeTab === key
                       ? "border-fg bg-fg text-window"
@@ -415,29 +484,52 @@ const Hero = () => {
             ref={videoInnerRef}
             className="relative h-full w-full overflow-hidden rounded-card bg-black lg:h-[80vh] lg:w-[85%]"
           >
-            <video
-              key={activeTab}
-              autoPlay
-              muted
-              loop
-              playsInline
-              aria-hidden="true"
-              className="absolute inset-0 z-0 h-full w-full object-cover transition-opacity duration-500"
-            >
-              {currentContent.videoWebm ? (
-                <source
-                  src={currentContent.videoWebm}
-                  type={
-                    currentContent.videoWebm.endsWith(".mp4")
-                      ? "video/mp4"
-                      : "video/webm"
-                  }
-                />
-              ) : null}
-              {currentContent.videoMp4 ? (
-                <source src={currentContent.videoMp4} type="video/mp4" />
-              ) : null}
-            </video>
+            {currentContent.poster ? (
+              <img
+                src={currentContent.poster}
+                alt=""
+                aria-hidden="true"
+                width={576}
+                height={1024}
+                loading="eager"
+                decoding="async"
+                fetchPriority="high"
+                className="absolute inset-0 z-0 h-full w-full object-cover"
+              />
+            ) : null}
+            {cargarVideo ? (
+              <video
+                key={activeTab}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                poster={currentContent.poster}
+                aria-hidden="true"
+                onPlaying={() => setVideoListo(true)}
+                className={cn(
+                  "absolute inset-0 z-0 h-full w-full object-cover transition-opacity duration-500",
+                  videoListo || !currentContent.poster
+                    ? "opacity-100"
+                    : "opacity-0",
+                )}
+              >
+                {currentContent.videoWebm ? (
+                  <source
+                    src={currentContent.videoWebm}
+                    type={
+                      currentContent.videoWebm.endsWith(".mp4")
+                        ? "video/mp4"
+                        : "video/webm"
+                    }
+                  />
+                ) : null}
+                {currentContent.videoMp4 ? (
+                  <source src={currentContent.videoMp4} type="video/mp4" />
+                ) : null}
+              </video>
+            ) : null}
 
             <div
               ref={overlayRef}

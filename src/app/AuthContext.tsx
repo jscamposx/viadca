@@ -1,7 +1,6 @@
 import { createContext, useCallback, useContext, useMemo } from "react";
 import type { ReactNode } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import authService from "@/shared/api/authService";
 import type { LoginCredentials } from "@/shared/api/authService";
 import type { Usuario } from "@/shared/api/schemas/usuario";
 import { queryKeys } from "@/shared/api/queryKeys";
@@ -9,6 +8,9 @@ import { tokenDeRespuesta } from "@/shared/api/parseResponse";
 import { clearAccessToken, setAccessToken } from "@/shared/api/tokenManager";
 import { useAuthSessionStore } from "./authSessionStore";
 import { obtenerPerfilValidado, useProfileQuery } from "./useProfileQuery";
+
+const cargarAuthService = () =>
+  import("@/shared/api/authService").then((m) => m.default);
 
 /**
  * La forma que ven los 17 consumidores de `useAuth()`. Es API pública
@@ -90,6 +92,7 @@ export const AuthProvider = ({ children }: { children?: ReactNode }) => {
 
   const login = useCallback(
     async (credentials: LoginCredentials) => {
+      const authService = await cargarAuthService();
       const loginRes = await authService.login(credentials);
       const token = tokenDeRespuesta(loginRes);
       if (token) setAccessToken(token);
@@ -99,30 +102,33 @@ export const AuthProvider = ({ children }: { children?: ReactNode }) => {
     [updateProfile],
   );
 
-  const register = useCallback(
-    async (userData: Record<string, unknown>) => authService.register(userData),
-    [],
-  );
+  const register = useCallback(async (userData: Record<string, unknown>) => {
+    const authService = await cargarAuthService();
+    return authService.register(userData);
+  }, []);
 
   const logout = useCallback(async () => {
     try {
+      const authService = await cargarAuthService();
       await authService.logout();
     } finally {
       clearAuth();
     }
   }, [clearAuth]);
 
-  const verifyEmail = useCallback(
-    async (token: string) => authService.verifyEmail(token),
-    [],
-  );
-  const forgotPassword = useCallback(
-    async (email: string) => authService.forgotPassword(email),
-    [],
-  );
+  const verifyEmail = useCallback(async (token: string) => {
+    const authService = await cargarAuthService();
+    return authService.verifyEmail(token);
+  }, []);
+  const forgotPassword = useCallback(async (email: string) => {
+    const authService = await cargarAuthService();
+    return authService.forgotPassword(email);
+  }, []);
   const resetPassword = useCallback(
-    async (token: string, newPassword: string) =>
-      authService.resetPassword(token, newPassword),
+    async (token: string, newPassword: string) => {
+      const authService = await cargarAuthService();
+      return authService.resetPassword(token, newPassword);
+    },
     [],
   );
 

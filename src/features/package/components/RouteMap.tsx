@@ -340,10 +340,16 @@ const RouteMap = ({ paquete }: { paquete?: PaqueteDetallado | null }) => {
         {destinosConCoordenadas.map((dest, index) => {
           const lat = parseFloat(String(dest.destino_lat));
           const lng = parseFloat(String(dest.destino_lng));
+          const markerLabel = dest.label.trim() || `Destino ${index + 1}`;
           const customIcon = createCustomIcon("#3b82f6", dest.label, index);
 
           return (
-            <Marker key={index} position={[lat, lng]} icon={customIcon}>
+            <Marker
+              key={index}
+              position={[lat, lng]}
+              icon={customIcon}
+              title={markerLabel}
+            >
               <Popup>
                 <div className="p-2 text-center">
                   <div className="mb-3 flex items-center gap-2">

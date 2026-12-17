@@ -77,6 +77,15 @@
         } catch (e) {
           /* Almacenamiento bloqueado: se sigue al sistema, que es el defecto. */
         }
+        if (window.location.pathname === "/") {
+          var poster = document.createElement("link");
+          poster.rel = "preload";
+          poster.as = "image";
+          poster.type = "image/avif";
+          poster.href = "/videos/video1-poster.avif";
+          poster.fetchPriority = "high";
+          document.head.appendChild(poster);
+        }
       })();
     </script>
     <meta name="apple-mobile-web-app-capable" content="yes" />

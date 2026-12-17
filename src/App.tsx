@@ -231,15 +231,33 @@ const usePrecargaDeRutas = () => {
     if (
       conexion?.saveData === true ||
       conexion?.effectiveType === "slow-2g" ||
-      conexion?.effectiveType === "2g"
+      conexion?.effectiveType === "2g" ||
+      conexion?.effectiveType === "3g"
     ) {
       return;
     }
 
     let timeoutId: number | null = null;
     let idleId: number | null = null;
+    let cargoDocumento = document.readyState === "complete";
+    let huboInteraccion = false;
+    let programado = false;
 
-    const programar = () => {
+    const eventos: Array<keyof WindowEventMap> = [
+      "pointerdown",
+      "keydown",
+      "scroll",
+    ];
+
+    const quitarEventosInteraccion = () => {
+      for (const ev of eventos) {
+        window.removeEventListener(ev, alInteractuar);
+      }
+    };
+
+    const intentarProgramar = () => {
+      if (programado || !cargoDocumento || !huboInteraccion) return;
+      programado = true;
       timeoutId = window.setTimeout(() => {
         timeoutId = null;
         if (typeof window.requestIdleCallback === "function") {
@@ -256,22 +274,27 @@ const usePrecargaDeRutas = () => {
       }, 4000);
     };
 
-    if (document.readyState === "complete") {
-      programar();
-      return () => {
-        if (timeoutId !== null) window.clearTimeout(timeoutId);
-        if (
-          idleId !== null &&
-          typeof window.cancelIdleCallback === "function"
-        ) {
-          window.cancelIdleCallback(idleId);
-        }
-      };
+    const alInteractuar = () => {
+      huboInteraccion = true;
+      quitarEventosInteraccion();
+      intentarProgramar();
+    };
+
+    const alCargar = () => {
+      cargoDocumento = true;
+      intentarProgramar();
+    };
+
+    for (const ev of eventos) {
+      window.addEventListener(ev, alInteractuar, { passive: true, once: true });
+    }
+    if (!cargoDocumento) {
+      window.addEventListener("load", alCargar, { once: true });
     }
 
-    window.addEventListener("load", programar, { once: true });
     return () => {
-      window.removeEventListener("load", programar);
+      window.removeEventListener("load", alCargar);
+      quitarEventosInteraccion();
       if (timeoutId !== null) window.clearTimeout(timeoutId);
       if (idleId !== null && typeof window.cancelIdleCallback === "function") {
         window.cancelIdleCallback(idleId);

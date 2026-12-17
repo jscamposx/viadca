@@ -1,10 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
-import contactService from "@/shared/api/contactService";
+import { CONTACTO_POR_DEFECTO } from "@/shared/api/contactoPorDefecto";
 import { mensajeDeError, parseResponse } from "@/shared/api/parseResponse";
-import {
-  CONTACTO_POR_DEFECTO,
-  ContactoSchema,
-} from "@/shared/api/schemas/contacto";
 import { queryKeys } from "@/shared/api/queryKeys";
 
 /**
@@ -17,12 +13,18 @@ import { queryKeys } from "@/shared/api/queryKeys";
 export const useContactInfo = () => {
   const { data, isPending, error } = useQuery({
     queryKey: queryKeys.contacto,
-    queryFn: async () =>
-      parseResponse(
+    queryFn: async () => {
+      const [{ default: contactService }, { ContactoSchema }] =
+        await Promise.all([
+          import("@/shared/api/contactService"),
+          import("@/shared/api/schemas/contacto"),
+        ]);
+      return parseResponse(
         "contacto",
         ContactoSchema,
         await contactService.getContacto(),
-      ),
+      );
+    },
     // Cambia poco y lo pide casi cada página: no tiene sentido refrescarlo.
     staleTime: 10 * 60_000,
   });

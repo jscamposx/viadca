@@ -1,9 +1,10 @@
 import { z } from "zod";
+import { CONTACTO_POR_DEFECTO, type Contacto } from "../contactoPorDefecto";
 
 /**
  * Datos de contacto de la agencia.
  *
- * Los valores por defecto viven AQUÍ y en ningún otro sitio, y **se ven de
+ * Los valores por defecto viven en `contactoPorDefecto.ts` y **se ven de
  * verdad**: cuando `GET /contacto` falla, esto es lo que el sitio le enseña
  * a un visitante. No es decoración, es el dato publicado.
  *
@@ -24,24 +25,19 @@ const texto = (porDefecto: string) =>
   z.string().trim().min(1).catch(porDefecto);
 
 export const ContactoSchema = z.object({
-  telefono: texto("+52 618 453 7278"),
-  email: texto("viadca@zafirotours.mx"),
+  telefono: texto(CONTACTO_POR_DEFECTO.telefono),
+  email: texto(CONTACTO_POR_DEFECTO.email),
   // Se queda: `618 109 8565` es el numero que `FaqPage` publica como la
   // linea de cotizaciones, asi que hay evidencia de que es de la agencia.
   // Que no sea el `telefono` no lo hace falso — son dos campos distintos.
   // Confirmar contra `GET /contacto` cuando el endpoint vuelva.
-  whatsapp: texto("5216181098565"),
-  direccion: texto(
-    "Mascareñas #803, Durango Dgo, México. 34000, Durango, Mexico",
-  ),
-  horario: texto("L-V 9:00-18:00"),
-  facebook: texto("https://www.facebook.com/viajes.viadca/"),
-  instagram: texto("https://www.instagram.com/viajesviadca"),
-  tiktok: texto("https://www.tiktok.com/@viajes.viadca.age"),
-  youtube: texto(""),
-});
+  whatsapp: texto(CONTACTO_POR_DEFECTO.whatsapp),
+  direccion: texto(CONTACTO_POR_DEFECTO.direccion),
+  horario: texto(CONTACTO_POR_DEFECTO.horario),
+  facebook: texto(CONTACTO_POR_DEFECTO.facebook),
+  instagram: texto(CONTACTO_POR_DEFECTO.instagram),
+  tiktok: texto(CONTACTO_POR_DEFECTO.tiktok),
+  youtube: texto(CONTACTO_POR_DEFECTO.youtube),
+}) satisfies z.ZodType<Contacto>;
 
-export type Contacto = z.infer<typeof ContactoSchema>;
-
-/** Lo que se muestra si la API no responde en absoluto. */
-export const CONTACTO_POR_DEFECTO: Contacto = ContactoSchema.parse({});
+export { CONTACTO_POR_DEFECTO, type Contacto };

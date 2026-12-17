@@ -4,7 +4,7 @@ import { BrowserRouter } from "react-router-dom";
 import "./index.css";
 import App from "./App";
 import ErrorBoundary from "@/shared/components/ErrorBoundary"; // añadido
-import { MotionConfig } from "framer-motion";
+import { ForceMotionContext } from "@/app/motionPreference";
 
 function Root() {
   const [forceMotion, setForceMotion] = useState(false);
@@ -30,13 +30,13 @@ function Root() {
   }, [forceMotion]);
 
   return (
-    <MotionConfig reducedMotion={forceMotion ? "never" : "user"}>
+    <ForceMotionContext value={forceMotion}>
       <BrowserRouter>
         <ErrorBoundary>
           <App />
         </ErrorBoundary>
       </BrowserRouter>
-    </MotionConfig>
+    </ForceMotionContext>
   );
 }
 

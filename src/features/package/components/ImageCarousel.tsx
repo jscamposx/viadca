@@ -13,6 +13,16 @@ import type { ImagenDePaquete } from "@/features/package/packageTypes";
 
 const API_URL = import.meta.env.VITE_API_BASE_URL;
 
+const optimizarUrlCloudinary = (url: string) =>
+  url.startsWith("https://res.cloudinary.com/") &&
+  url.includes("/image/upload/") &&
+  !url.includes("f_auto")
+    ? url.replace(
+        "/image/upload/",
+        "/image/upload/f_auto,q_auto,c_limit,w_1600/",
+      )
+    : url;
+
 const CustomArrow = ({
   direction,
   onClick,
@@ -122,18 +132,19 @@ const ImageCarousel = ({
       return imagen.contenido;
     }
 
-    if (
-      imagen.url &&
-      (imagen.url.startsWith("http") || imagen.url.startsWith("data:"))
-    ) {
+    if (imagen.url && imagen.url.startsWith("data:")) {
       return imagen.url;
+    }
+
+    if (imagen.url && imagen.url.startsWith("http")) {
+      return optimizarUrlCloudinary(imagen.url);
     }
 
     if (
       imagen.contenido &&
       (imagen.contenido.startsWith("http") || imagen.contenido.includes("://"))
     ) {
-      return imagen.contenido;
+      return optimizarUrlCloudinary(imagen.contenido);
     }
 
     if (

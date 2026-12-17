@@ -1,4 +1,11 @@
-import { useState, useEffect } from "react";
+import {
+  Suspense,
+  lazy,
+  useState,
+  useEffect,
+  useRef,
+  type ReactNode,
+} from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { ROUTES } from "@/app/routes";
 import { usePackage } from "@/features/package/hooks/usePackage";
@@ -7,10 +14,48 @@ import {
   Itinerary,
   PackageInfo,
   Requirements,
-  RouteMap,
   HotelInfo,
 } from "@/features/package/components";
 import { RecommendedPackages } from "@/features/package/components";
+
+const RouteMap = lazy(() => import("@/features/package/components/RouteMap"));
+
+/** Monta el mapa solo cuando su contenedor se acerca al viewport. */
+const MapaDiferido = ({ children }: { children: ReactNode }) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(
+    () => typeof IntersectionObserver === "undefined",
+  );
+
+  useEffect(() => {
+    if (visible) return;
+    const node = ref.current;
+    if (!node) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "300px 0px" },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [visible]);
+
+  if (!visible) {
+    return <div ref={ref} className="h-full w-full" aria-hidden="true" />;
+  }
+
+  return (
+    <Suspense
+      fallback={<div className="h-full w-full animate-pulse bg-window" />}
+    >
+      {children}
+    </Suspense>
+  );
+};
 import WeatherForecast from "@/features/package/components/WeatherForecast";
 import type { ConfigSEO } from "@/shared/hooks/useSEO";
 import { useContactActions } from "@/shared/hooks/useContactActions";
@@ -568,7 +613,7 @@ function PackageViewPage() {
           </div>
         </div>
 
-        <main className="relative">
+        <main id="main-content" className="relative">
           <div
             className="relative flex h-[100dvh] min-h-[70svh] items-center justify-center overflow-hidden sm:min-h-[80svh] md:min-h-[100svh]"
             style={
@@ -764,7 +809,9 @@ function PackageViewPage() {
                     </div>
 
                     <div className="h-64 overflow-hidden rounded-card border border-border-subtle sm:h-80 md:h-96">
-                      <RouteMap paquete={paquete} />
+                      <MapaDiferido>
+                        <RouteMap paquete={paquete} />
+                      </MapaDiferido>
                     </div>
                   </section>
                 </AnimatedSection>
