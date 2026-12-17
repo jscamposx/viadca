@@ -539,26 +539,27 @@ export default defineConfig({
   build: {
     // Objetivo moderno: sólo navegadores actuales (sin polyfills legacy)
     target: "es2018",
-    // Optimizaciones adicionales para el build
-    rollupOptions: {
+    // Prioridad mayor en vendor para que Rolldown no arrastre react/react-dom dentro de maps o ui
+    rolldownOptions: {
       output: {
-        manualChunks(id) {
-          if (
-            id.includes("node_modules/react/") ||
-            id.includes("node_modules/react-dom/") ||
-            id.includes("node_modules/scheduler/")
-          ) {
-            return "vendor";
-          }
-          if (
-            id.includes("node_modules/leaflet/") ||
-            id.includes("node_modules/react-leaflet/")
-          ) {
-            return "maps";
-          }
-          if (id.includes("node_modules/react-icons/")) {
-            return "ui";
-          }
+        codeSplitting: {
+          groups: [
+            {
+              name: "vendor",
+              test: /node_modules\/(react|react-dom|scheduler)\//,
+              priority: 20,
+            },
+            {
+              name: "maps",
+              test: /node_modules\/(leaflet|react-leaflet|@react-leaflet\/core)\//,
+              priority: 10,
+            },
+            {
+              name: "ui",
+              test: /node_modules\/react-icons\//,
+              priority: 10,
+            },
+          ],
         },
       },
     },

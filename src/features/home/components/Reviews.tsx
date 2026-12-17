@@ -159,6 +159,7 @@ const Reviews = () => {
                 <div className="flex items-center gap-2 text-sm font-semibold text-fg">
                   <div
                     className="flex items-center gap-1"
+                    role="img"
                     aria-label={`Calificación ${review.score} de 5`}
                   >
                     {renderStars(review.score)}

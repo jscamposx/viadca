@@ -369,10 +369,18 @@ const Hero = () => {
               muted
               loop
               playsInline
+              aria-hidden="true"
               className="absolute inset-0 z-0 h-full w-full object-cover transition-opacity duration-500"
             >
               {currentContent.videoWebm ? (
-                <source src={currentContent.videoWebm} type="video/webm" />
+                <source
+                  src={currentContent.videoWebm}
+                  type={
+                    currentContent.videoWebm.endsWith(".mp4")
+                      ? "video/mp4"
+                      : "video/webm"
+                  }
+                />
               ) : null}
               {currentContent.videoMp4 ? (
                 <source src={currentContent.videoMp4} type="video/mp4" />

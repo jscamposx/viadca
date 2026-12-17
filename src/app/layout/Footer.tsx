@@ -336,7 +336,7 @@ const Footer = ({ contactInfo, contactLoading }: FooterProps) => {
                           type="button"
                           onClick={() => openWhatsApp(whatsappFooterMsg)}
                           className="text-left text-sm font-medium text-fg transition-colors hover:text-success focus-visible:ring-2 focus-visible:ring-success/30 focus-visible:ring-offset-2 focus-visible:outline-none"
-                          aria-label="Abrir conversación de WhatsApp"
+                          aria-label={`${contactInfo.whatsapp}, abrir conversación de WhatsApp`}
                         >
                           {contactInfo.whatsapp}
                         </button>

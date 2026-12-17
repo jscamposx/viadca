@@ -90,13 +90,20 @@
     <link rel="dns-prefetch" href="https://api.viadca.app" />
     <link rel="dns-prefetch" href="https://res.cloudinary.com" />
     <link rel="preconnect" href="https://api.viadca.app" crossorigin />
-    <link rel="preconnect" href="https://res.cloudinary.com" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      />
+    </noscript>
     
     <!-- ========================================
          SEO TITLE Y DESCRIPTION (OPTIMIZADO CTR)
@@ -401,12 +408,6 @@
     }
     </script>
     
-    <!-- ========================================
-         RESOURCE HINTS (PERFORMANCE)
-         ======================================== -->
-    <link rel="prefetch" href="/HomePage/Hero-Image.avif" as="image" type="image/avif" />
-    <link rel="prefetch" href="/HomePage/logo1.avif" as="image" type="image/avif" />
-
   </head>
   <body>
     <div id="root"></div>

@@ -1,7 +1,5 @@
 @import "tailwindcss";
 
-@import "leaflet/dist/leaflet.css";
-
 /* Importar animaciones personalizadas */
 @import "./styles/theme.css";
 @import "./styles/animations.css";

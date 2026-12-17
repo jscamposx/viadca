@@ -84,9 +84,28 @@ const Logos = ({ logos: logosProp }: { logos?: LogoDeMarquesina[] }) => {
   const rafIdRef = React.useRef<number | null>(null);
   const [seqWidth, setSeqWidth] = React.useState(0);
   const [paused, setPaused] = React.useState(false);
+  const [isInView, setIsInView] = React.useState(
+    () => typeof IntersectionObserver === "undefined",
+  );
 
   // Hook para revelar la sección
   const [sectionRef, sectionVisible] = useSectionReveal({ threshold: 0.1 });
+
+  React.useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (entry) setIsInView(entry.isIntersecting);
+      },
+      { rootMargin: "100px 0px" },
+    );
+    observer.observe(el);
+
+    return () => observer.disconnect();
+  }, [sectionRef]);
 
   // Normalizamos la lista base
   const base = React.useMemo(
@@ -96,30 +115,25 @@ const Logos = ({ logos: logosProp }: { logos?: LogoDeMarquesina[] }) => {
   // Creamos secuencias para cubrir el viewport
   const sequences = React.useMemo(() => [base, base, base, base], [base]); // Aumenté a 4 para seguridad en monitores ultrawide
 
-  // Observa el ancho de la primera secuencia
+  // Observa el ancho de la primera secuencia sin provocar reflujo síncrono en el montaje
   React.useEffect(() => {
     const el = firstSeqRef.current;
     if (!el) return;
 
     // Medir incluye el padding derecho que añadiremos a los LI, asegurando un loop perfecto
     const measure = () => setSeqWidth(el.scrollWidth || el.offsetWidth || 0);
-    measure();
 
-    let ro: ResizeObserver | undefined;
     if (typeof ResizeObserver !== "undefined") {
-      ro = new ResizeObserver(measure);
+      const ro = new ResizeObserver(measure);
       ro.observe(el);
-    } else {
-      window.addEventListener("resize", measure);
+      return () => ro.disconnect();
     }
 
-    // Un pequeño delay para asegurar que fuentes/estilos cargaron
-    const t = setTimeout(measure, 300);
-
+    const rafId = requestAnimationFrame(measure);
+    window.addEventListener("resize", measure);
     return () => {
-      clearTimeout(t);
-      if (ro) ro.disconnect();
-      else window.removeEventListener("resize", measure);
+      cancelAnimationFrame(rafId);
+      window.removeEventListener("resize", measure);
     };
   }, [base]);
 
@@ -128,7 +142,10 @@ const Logos = ({ logos: logosProp }: { logos?: LogoDeMarquesina[] }) => {
     const prefersReduced =
       window.matchMedia &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReduced) return;
+    if (prefersReduced || !isInView || paused) {
+      lastTimeRef.current = 0;
+      return;
+    }
 
     const speed = 60; // px/segundo
 
@@ -143,19 +160,17 @@ const Logos = ({ logos: logosProp }: { logos?: LogoDeMarquesina[] }) => {
       const dt = (now - lastTimeRef.current) / 1000;
       lastTimeRef.current = now;
 
-      if (!paused) {
-        offsetRef.current -= speed * dt;
-        // La lógica modular aquí funciona perfecto si todos los items tienen el mismo espacio (padding)
-        const visual = ((offsetRef.current % seqWidth) + seqWidth) % seqWidth;
-        const x = -visual;
+      offsetRef.current -= speed * dt;
+      // La lógica modular aquí funciona perfecto si todos los items tienen el mismo espacio (padding)
+      const visual = ((offsetRef.current % seqWidth) + seqWidth) % seqWidth;
+      const x = -visual;
 
-        // Redondeo para evitar jitter visual en monitores de alta frecuencia
-        const snapped =
-          Math.round(x * (window.devicePixelRatio || 1)) /
-          (window.devicePixelRatio || 1);
+      // Redondeo para evitar jitter visual en monitores de alta frecuencia
+      const snapped =
+        Math.round(x * (window.devicePixelRatio || 1)) /
+        (window.devicePixelRatio || 1);
 
-        trackRef.current.style.transform = `translate3d(${snapped}px, 0, 0)`;
-      }
+      trackRef.current.style.transform = `translate3d(${snapped}px, 0, 0)`;
 
       rafIdRef.current = requestAnimationFrame(tick);
     };
@@ -166,15 +181,14 @@ const Logos = ({ logos: logosProp }: { logos?: LogoDeMarquesina[] }) => {
       rafIdRef.current = null;
       lastTimeRef.current = 0;
     };
-  }, [seqWidth, paused]);
+  }, [seqWidth, paused, isInView]);
 
   return (
     <section
       id="socios"
       ref={sectionRef}
-      aria-labelledby="logos-heading"
+      aria-label="Nuestros socios y alianzas"
       className="relative scroll-mt-32 overflow-hidden bg-window px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20 corto:py-8" // overflow-hidden importante en la sección o contenedor
-      role="region"
     >
       <div className="mx-auto max-w-375">
         {/* Contenedor principal del carrusel */}

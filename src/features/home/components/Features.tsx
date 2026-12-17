@@ -266,6 +266,8 @@ const Features = () => {
                       <img
                         src={feature.image}
                         alt={feature.alt}
+                        loading="lazy"
+                        decoding="async"
                         className="h-full w-full transform object-cover transition-transform duration-700 hover:scale-105"
                       />
                     </button>

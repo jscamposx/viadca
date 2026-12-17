@@ -1,12 +1,11 @@
 /**
  * API pública de la feature `package` (regla 1.3).
  *
- * Detalle de paquete y sus hooks de datos.
- * Nada fuera de esta feature debe importar sus internos: si hace falta
- * algo de aquí, se exporta en este archivo.
+ * Hooks de datos y tipos del dominio de paquetes. La página `PackageViewPage`
+ * se importa directo desde `./features/package/pages/PackageViewPage` en el
+ * router para no arrastrar mapas ni carrusel a los consumidores de hooks.
  */
 
-export { default as PackageViewPage } from "./pages/PackageViewPage";
 export { usePackage } from "./hooks/usePackage";
 export { useAllPackages } from "./hooks/useAllPackages";
 export { usePaginatedPackages } from "./hooks/usePaginatedPackages";

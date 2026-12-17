@@ -52,7 +52,10 @@ export function useHeaderHeight(
   // si pueda. Es el unico `disable` del repo que es inevitable.
   /* oxlint-disable react-hooks/exhaustive-deps */
   useEffect(() => {
-    if (ref.current) setHeaderHeight(ref.current.offsetHeight || 0);
+    const raf = requestAnimationFrame(() => {
+      if (ref.current) setHeaderHeight(ref.current.offsetHeight || 0);
+    });
+    return () => cancelAnimationFrame(raf);
   }, deps);
   /* oxlint-enable react-hooks/exhaustive-deps */
 

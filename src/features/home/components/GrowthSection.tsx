@@ -84,6 +84,8 @@ const GrowthSection = () => {
                           <img
                             src={item.image}
                             alt={item.title}
+                            loading="lazy"
+                            decoding="async"
                             className="h-auto max-h-75 w-full object-cover"
                           />
                         </div>
@@ -108,6 +110,8 @@ const GrowthSection = () => {
                   <img
                     src={item.image}
                     alt={item.title}
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover"
                   />
                 </div>

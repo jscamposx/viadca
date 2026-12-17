@@ -10,25 +10,25 @@ import usePrecargaAlApuntar from "@/app/usePrecargaAlApuntar";
 import { ASCII_ALIASES, ROUTES, adminChildPath } from "./app/routes";
 import NotFoundPage from "./app/NotFoundPage";
 import SkipLink from "./app/SkipLink";
+import HomePage from "./features/home/pages/HomePage";
 
 /*
-  Todas las rutas van en lazy: antes solo FaqPage lo estaba y el bundle
-  inicial del sitio público arrastraba el panel de administración entero.
+  La portada (`HomePage`) se importa estática para evitar la cascada secuencial
+  al arrancar (`index.js` -> `HomePage.js`) que retrasaba el LCP. El resto de
+  rutas va en lazy: antes solo FaqPage lo estaba y el bundle inicial arrastraba
+  el panel de administración entero.
 
-  Cada una se registra **con su ruta** (`perezosa(ROUTES.x, ...)`) y no solo
-  con su cargador, porque la navegación necesita poder preguntar "¿qué chunk
-  atiende este pathname?" para esperarlo antes de cambiar de página. Eso es
-  lo que quita las pantallas de carga: ver `useNavegacionAnimada`.
+  Cada ruta perezosa se registra **con su ruta** (`perezosa(ROUTES.x, ...)`) y
+  no solo con su cargador, porque la navegación necesita poder preguntar "¿qué
+  chunk atiende este pathname?" para esperarlo antes de cambiar de página. Eso
+  es lo que quita las pantallas de carga: ver `useNavegacionAnimada`.
 
-  El panel de admin se registra con `publica: false`: entra en la espera al
-  navegar como todo lo demás, pero queda fuera de la precarga ociosa, porque
-  son los chunks más grandes y solo le sirven a quien va a entrar.
+  Las rutas públicas secundarias (paquetes, contacto, ayuda) quedan en la
+  precarga ociosa tras el `load`; las rutas de autenticación, detalle pesado de
+  paquete (que carga Leaflet y carrusel, además se precarga al apuntar),
+  legales y el panel de admin llevan `publica: false`.
 */
 
-const HomePage = perezosa(
-  ROUTES.home,
-  () => import("./features/home/pages/HomePage"),
-);
 const DestinationsPage = perezosa(
   ROUTES.packages,
   () => import("./features/destinations/pages/DestinationsPage"),
@@ -36,10 +36,16 @@ const DestinationsPage = perezosa(
 const PackageViewPage = perezosa(
   ROUTES.packageDetail,
   () => import("./features/package/pages/PackageViewPage"),
+  {
+    publica: false,
+  },
 );
 const MyPackagesPage = perezosa(
   ROUTES.myPackages,
   () => import("./features/my-packages/pages/MyPackagesPage"),
+  {
+    publica: false,
+  },
 );
 const ContactPage = perezosa(
   ROUTES.contact,
@@ -53,43 +59,73 @@ const FaqPage = perezosa(
 const PrivacyPage = perezosa(
   ROUTES.privacy,
   () => import("./features/legal/pages/PrivacyPage"),
+  {
+    publica: false,
+  },
 );
 const TermsPage = perezosa(
   ROUTES.terms,
   () => import("./features/legal/pages/TermsPage"),
+  {
+    publica: false,
+  },
 );
 const CookiesPage = perezosa(
   ROUTES.cookies,
   () => import("./features/legal/pages/CookiesPage"),
+  {
+    publica: false,
+  },
 );
 
 const LoginPage = perezosa(
   ROUTES.login,
   () => import("./features/auth/pages/LoginPage"),
+  {
+    publica: false,
+  },
 );
 const RegisterPage = perezosa(
   ROUTES.register,
   () => import("./features/auth/pages/RegisterPage"),
+  {
+    publica: false,
+  },
 );
 const VerifyEmailPage = perezosa(
   ROUTES.verifyEmail,
   () => import("./features/auth/pages/VerifyEmailPage"),
+  {
+    publica: false,
+  },
 );
 const ForgotPasswordPage = perezosa(
   ROUTES.forgotPassword,
   () => import("./features/auth/pages/ForgotPasswordPage"),
+  {
+    publica: false,
+  },
 );
 const ResetPasswordPage = perezosa(
   ROUTES.resetPassword,
   () => import("./features/auth/pages/ResetPasswordPage"),
+  {
+    publica: false,
+  },
 );
 const PendingApprovalPage = perezosa(
   ROUTES.pendingApproval,
   () => import("./features/auth/pages/PendingApprovalPage"),
+  {
+    publica: false,
+  },
 );
 const UserProfilePage = perezosa(
   ROUTES.profile,
   () => import("./features/profile/pages/UserProfilePage"),
+  {
+    publica: false,
+  },
 );
 
 const AdminLayout = perezosa(
@@ -178,36 +214,68 @@ const DesignSystemPage = perezosa(
   },
 );
 
+type NetworkInformationLike = {
+  saveData?: boolean;
+  effectiveType?: string;
+};
+
 /**
- * Pide los chunks públicos cuando el navegador esté ocioso.
- *
- * `requestIdleCallback` no está en Safari, así que hay respaldo con
- * `setTimeout`: un segundo después de montar, que es tarde de sobra para no
- * competir con la carga inicial. Los fallos se tragan a propósito — una
- * precarga que no llega no es un error, solo significa que esa navegación
- * volverá a esperar el chunk como antes.
+ * Pide los chunks públicos después del `load` y en tiempo ocioso para no
+ * competir con el pintado inicial ni gastar datos en conexiones lentas.
  */
 const usePrecargaDeRutas = () => {
   useEffect(() => {
-    let cancelar: () => void;
-    const precargar = () => {
-      precargarPublicas();
+    const conexion = (
+      navigator as Navigator & { connection?: NetworkInformationLike }
+    ).connection;
+    if (
+      conexion?.saveData === true ||
+      conexion?.effectiveType === "slow-2g" ||
+      conexion?.effectiveType === "2g"
+    ) {
+      return;
+    }
+
+    let timeoutId: number | null = null;
+    let idleId: number | null = null;
+
+    const programar = () => {
+      timeoutId = window.setTimeout(() => {
+        timeoutId = null;
+        if (typeof window.requestIdleCallback === "function") {
+          idleId = window.requestIdleCallback(
+            () => {
+              idleId = null;
+              precargarPublicas();
+            },
+            { timeout: 3000 },
+          );
+        } else {
+          precargarPublicas();
+        }
+      }, 4000);
     };
 
-    if (typeof window.requestIdleCallback === "function") {
-      const id = window.requestIdleCallback(precargar, { timeout: 3000 });
-      cancelar = () => {
-        window.cancelIdleCallback(id);
-      };
-    } else {
-      const id = window.setTimeout(precargar, 1000);
-      cancelar = () => {
-        window.clearTimeout(id);
+    if (document.readyState === "complete") {
+      programar();
+      return () => {
+        if (timeoutId !== null) window.clearTimeout(timeoutId);
+        if (
+          idleId !== null &&
+          typeof window.cancelIdleCallback === "function"
+        ) {
+          window.cancelIdleCallback(idleId);
+        }
       };
     }
 
+    window.addEventListener("load", programar, { once: true });
     return () => {
-      cancelar();
+      window.removeEventListener("load", programar);
+      if (timeoutId !== null) window.clearTimeout(timeoutId);
+      if (idleId !== null && typeof window.cancelIdleCallback === "function") {
+        window.cancelIdleCallback(idleId);
+      }
     };
   }, []);
 };

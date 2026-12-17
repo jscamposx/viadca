@@ -29,7 +29,7 @@ const FALLBACK_ROUTES: RutaDelCarrusel[] = [
     dates: "Próxima salida",
     price: "--",
     image:
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=900&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=75&w=640&auto=format&fit=crop",
     alt: "Playa en el Caribe mexicano",
   },
   {
@@ -38,7 +38,7 @@ const FALLBACK_ROUTES: RutaDelCarrusel[] = [
     dates: "Circuitos 2025",
     price: "--",
     image:
-      "https://images.unsplash.com/photo-1505764706515-aa95265c5abc?q=80&w=900&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1505764706515-aa95265c5abc?q=75&w=640&auto=format&fit=crop",
     alt: "Ciudad europea al atardecer",
   },
   {
@@ -47,7 +47,7 @@ const FALLBACK_ROUTES: RutaDelCarrusel[] = [
     dates: "City breaks",
     price: "--",
     image:
-      "https://images.unsplash.com/photo-1485736231960-0c8ad5b04c8e?q=80&w=900&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1485736231960-0c8ad5b04c8e?q=75&w=640&auto=format&fit=crop",
     alt: "Skyline urbano",
   },
 ];
@@ -72,14 +72,26 @@ const texto = (p: FichaCruda, ...claves: string[]) => {
   return "";
 };
 
+/** Inserta formato, calidad y ancho de tarjeta en URLs de Cloudinary sin alterar su cloud name. */
+const optimizarImagenDeTarjeta = (url: string): string => {
+  if (
+    url.startsWith("https://res.cloudinary.com/") &&
+    url.includes("/image/upload/") &&
+    !url.includes("f_auto")
+  ) {
+    return url.replace("/image/upload/", "/image/upload/f_auto,q_auto,w_640/");
+  }
+  return url;
+};
+
 const normalizePackages = (raw: unknown): RutaDelCarrusel[] => {
   const pool = (Array.isArray(raw) ? raw : []) as FichaCruda[];
-  if (!pool.length) return FALLBACK_ROUTES;
+  if (!pool.length) return [];
 
   const pickImage = (p: FichaCruda) => {
     const galeria = p.imagenes;
     const primera = Array.isArray(galeria) ? texto({ v: galeria[0] }, "v") : "";
-    return (
+    const url =
       texto(
         p,
         "primera_imagen",
@@ -89,8 +101,8 @@ const normalizePackages = (raw: unknown): RutaDelCarrusel[] => {
         "cover",
       ) ||
       primera ||
-      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=900&auto=format&fit=crop"
-    );
+      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=75&w=640&auto=format&fit=crop";
+    return optimizarImagenDeTarjeta(url);
   };
 
   return pool
@@ -152,11 +164,12 @@ const CardWrapper = ({
 const Carousel = () => {
   const containerRef = useRef<HTMLElement>(null);
   const carouselRef = useRef<HTMLDivElement>(null);
-  const { paquetes } = usePublicPackages({ page: 1, limit: 12 });
+  const { paquetes, loading } = usePublicPackages({ page: 1, limit: 12 });
   const routes = useMemo(() => {
     const normalized = normalizePackages(paquetes);
-    return normalized.length ? normalized : FALLBACK_ROUTES;
-  }, [paquetes]);
+    if (normalized.length) return normalized;
+    return loading ? [] : FALLBACK_ROUTES;
+  }, [paquetes, loading]);
 
   useGSAP(
     () => {
@@ -222,42 +235,57 @@ const Carousel = () => {
             ref={carouselRef}
             className="scrollbar-hide flex snap-x snap-proximity gap-4 overflow-x-auto scroll-smooth px-2 pb-8 sm:gap-6"
           >
-            {routes.map((route, index) => (
-              <CardWrapper key={route.id} codigo={route.codigo}>
-                <div className="relative mb-5 aspect-3/4 overflow-hidden rounded-card bg-divider transition-shadow duration-300">
-                  <img
-                    src={route.image}
-                    alt={route.alt}
-                    loading={index < 2 ? "eager" : "lazy"}
-                    decoding="async"
-                    className="h-full w-full transform object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-linear-to-t from-black/40 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                </div>
-
-                <div className="space-y-2 text-center">
-                  <div className="text-xl font-bold tracking-tight text-fg">
-                    {route.title || route.cityTo || "Paquete"}
+            {loading && routes.length === 0
+              ? Array.from({ length: 3 }, (_, idx) => (
+                  <div
+                    key={`skeleton-${idx}`}
+                    aria-hidden="true"
+                    className={CLASES_DE_TARJETA}
+                  >
+                    <div className="mb-5 aspect-3/4 animate-pulse rounded-card bg-divider" />
+                    <div className="space-y-2.5 text-center">
+                      <div className="mx-auto h-6 w-3/4 animate-pulse rounded bg-divider" />
+                      <div className="mx-auto h-4 w-1/2 animate-pulse rounded bg-divider" />
+                      <div className="mx-auto h-5 w-1/3 animate-pulse rounded bg-divider" />
+                    </div>
                   </div>
+                ))
+              : routes.map((route) => (
+                  <CardWrapper key={route.id} codigo={route.codigo}>
+                    <div className="relative mb-5 aspect-3/4 overflow-hidden rounded-card bg-divider transition-shadow duration-300">
+                      <img
+                        src={route.image}
+                        alt={route.alt}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full transform object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                      />
+                      <div className="absolute inset-0 bg-linear-to-t from-black/40 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                    </div>
 
-                  <p className="text-sm font-medium text-muted">
-                    {route.dates}
-                  </p>
+                    <div className="space-y-2 text-center">
+                      <div className="text-xl font-bold tracking-tight text-fg">
+                        {route.title || route.cityTo || "Paquete"}
+                      </div>
 
-                  <p className="text-base font-bold text-fg">
-                    <span className="mr-1 text-xs font-normal tracking-wide text-muted uppercase">
-                      Desde
-                    </span>
-                    {route.price}
-                  </p>
+                      <p className="text-sm font-medium text-muted">
+                        {route.dates}
+                      </p>
 
-                  <div className="inline-flex items-center justify-center gap-2 text-sm font-semibold text-accent transition-colors group-hover:text-accent">
-                    <span>Ver detalles</span>
-                    <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-                  </div>
-                </div>
-              </CardWrapper>
-            ))}
+                      <p className="text-base font-bold text-fg">
+                        <span className="mr-1 text-xs font-normal tracking-wide text-muted uppercase">
+                          Desde
+                        </span>
+                        {route.price}
+                      </p>
+
+                      <div className="inline-flex items-center justify-center gap-2 text-sm font-semibold text-accent transition-colors group-hover:text-accent">
+                        <span>Ver detalles</span>
+                        <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                      </div>
+                    </div>
+                  </CardWrapper>
+                ))}
           </div>
         </div>
       </div>
