@@ -1,4 +1,4 @@
-import { useRef, useState, useEffect } from "react";
+import { useCallback, useState } from "react";
 import { AnimatedSection } from "@/shared/hooks/useScrollAnimations";
 import { usePrefersReducedMotion } from "@/shared/hooks/usePrefersReducedMotion";
 
@@ -6,20 +6,17 @@ const fallbackImg = "/images/destinations-hero-fallback.jpg";
 
 const DestinationsHero = () => {
   const reducedMotion = usePrefersReducedMotion();
-  const videoRef = useRef<HTMLVideoElement>(null);
   const [videoError, setVideoError] = useState(false);
   const [canPlay, setCanPlay] = useState(false);
 
-  useEffect(() => {
-    const vid = videoRef.current;
-    if (!vid) return;
-    if (reducedMotion) {
-      vid.pause();
-    }
-    const onCanPlay = () => setCanPlay(true);
-    vid.addEventListener("canplay", onCanPlay);
-    return () => vid.removeEventListener("canplay", onCanPlay);
-  }, [reducedMotion]);
+  const videoRef = useCallback(
+    (vid: HTMLVideoElement | null) => {
+      if (vid && reducedMotion) {
+        vid.pause();
+      }
+    },
+    [reducedMotion],
+  );
 
   return (
     <section
@@ -37,6 +34,7 @@ const DestinationsHero = () => {
           loop
           playsInline
           poster={fallbackImg}
+          onCanPlay={() => setCanPlay(true)}
           onError={() => setVideoError(true)}
           aria-label="Video de destinos destacados"
         />

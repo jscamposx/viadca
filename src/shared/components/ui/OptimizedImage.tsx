@@ -1,4 +1,4 @@
-import { useState, useCallback, useMemo, useRef, useEffect } from "react";
+import { useState, useCallback, useMemo } from "react";
 import type { ComponentPropsWithoutRef, SyntheticEvent } from "react";
 import { getImageUrl, getResponsiveImageUrls } from "@/shared/utils/imageUtils";
 import type { ImageSource } from "@/shared/utils/imageUtils";
@@ -62,15 +62,17 @@ const OptimizedImage = ({
   const [triedOriginal, setTriedOriginal] = useState(false);
   const [skipVersion, setSkipVersion] = useState(false);
   const [isInView, setIsInView] = useState(!lazy);
-  const originalSrcRef = useRef(src);
+  const [prevSrc, setPrevSrc] = useState(src);
+  const [fallbackSrc, setFallbackSrc] = useState<ImageSource | undefined>(src);
 
-  useEffect(() => {
-    originalSrcRef.current = src;
+  if (src !== prevSrc) {
+    setPrevSrc(src);
+    setFallbackSrc(src);
     setSkipVersion(false);
     setHasError(false);
     setTriedOriginal(false);
     setIsLoaded(false);
-  }, [src]);
+  }
 
   const effectiveSrc = useMemo(() => {
     if (!skipVersion) return src;
@@ -100,10 +102,10 @@ const OptimizedImage = ({
     if (hasError && triedOriginal) return null; // ya falló original también
     try {
       // Si ya hubo error con versión optimizada, intentar usar src original literal (sin transformaciones)
-      if (hasError && !triedOriginal && originalSrcRef.current) {
-        return typeof originalSrcRef.current === "string"
-          ? originalSrcRef.current
-          : originalSrcRef.current.cloudinary_url || null;
+      if (hasError && !triedOriginal && fallbackSrc) {
+        return typeof fallbackSrc === "string"
+          ? fallbackSrc
+          : fallbackSrc.cloudinary_url || null;
       }
       // Si es blob: o data: (previsualización local) devolver tal cual
       if (
@@ -134,7 +136,7 @@ const OptimizedImage = ({
       });
       return null;
     }
-  }, [effectiveSrc, optimizationOptions, hasError, triedOriginal]);
+  }, [effectiveSrc, optimizationOptions, hasError, triedOriginal, fallbackSrc]);
 
   // URLs responsivas si se solicitan
   const responsiveUrls = useMemo(() => {
@@ -260,7 +262,7 @@ const OptimizedImage = ({
               fallback: versionless,
             },
           );
-          originalSrcRef.current = versionless;
+          setFallbackSrc(versionless);
           setSkipVersion(true);
           setIsLoaded(false);
           onError?.(e);
@@ -287,7 +289,7 @@ const OptimizedImage = ({
             "🔁 Intentando fallback agregando extensión .jpg:",
             fallbackPublicId,
           );
-          originalSrcRef.current = fallbackPublicId;
+          setFallbackSrc(fallbackPublicId);
           setHasError(false);
           setTriedOriginal(false);
           setIsLoaded(false);

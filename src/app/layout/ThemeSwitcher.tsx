@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { Droplet, Monitor, Moon, Sun, type LucideIcon } from "lucide-react";
 
 import {
@@ -9,6 +9,7 @@ import {
   type PreferenciaDeTema,
 } from "@/app/themeStore";
 import useCierreAnimado from "@/shared/hooks/useCierreAnimado";
+import { useDismissOnOutsideOrEscape } from "@/shared/hooks/useDismissOnOutsideOrEscape";
 import { cn } from "@/shared/utils/cn";
 import useMenuConHover from "./useMenuConHover";
 
@@ -211,24 +212,9 @@ const ThemeSwitcher = ({
   const { montado, cerrando } = useCierreAnimado(abierto, popoverRef);
   const alApuntar = useMenuConHover(setAbierto);
 
-  // Escape y clic fuera, lo mismo que hace el menú de usuario.
-  useEffect(() => {
-    if (!abierto) return;
-    const alPulsarFuera = (evento: MouseEvent) => {
-      if (!(evento.target instanceof Node)) return;
-      if (envoltorioRef.current?.contains(evento.target)) return;
-      setAbierto(false);
-    };
-    const alTeclear = (evento: KeyboardEvent) => {
-      if (evento.key === "Escape") setAbierto(false);
-    };
-    document.addEventListener("mousedown", alPulsarFuera);
-    document.addEventListener("keydown", alTeclear);
-    return () => {
-      document.removeEventListener("mousedown", alPulsarFuera);
-      document.removeEventListener("keydown", alTeclear);
-    };
-  }, [abierto]);
+  useDismissOnOutsideOrEscape(abierto, [envoltorioRef], () =>
+    setAbierto(false),
+  );
 
   if (conEtiquetas) {
     return (

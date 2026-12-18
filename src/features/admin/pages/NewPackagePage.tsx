@@ -1,5 +1,5 @@
 import { useParams, useNavigate } from "react-router-dom";
-import { useId, useState, useEffect } from "react";
+import { useId, useState } from "react";
 import { FormProvider } from "react-hook-form";
 import {
   FiArrowLeft,
@@ -78,6 +78,11 @@ const NuevoPaquete = () => {
     currentPatchPayload,
   } = usePackageForm(paquete);
 
+  const cambiarSeccion = (seccion: IdDeSeccion) => {
+    setActiveSection(seccion);
+    window.scrollTo({ top: 0, behavior: comportamientoDeScroll() });
+  };
+
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
@@ -117,9 +122,8 @@ const NuevoPaquete = () => {
         validacion?.isValidationError &&
         Array.isArray(validacion.validationErrors)
       ) {
-        setActiveSection("basicos");
+        cambiarSeccion("basicos");
         setValidationErrors(validacion.validationErrors);
-        window.scrollTo({ top: 0, behavior: comportamientoDeScroll() });
       }
     } finally {
       setIsSubmitting(false);
@@ -196,13 +200,9 @@ const NuevoPaquete = () => {
 
     const siguiente = sections[newIndex];
     if (siguiente) {
-      setActiveSection(siguiente.id);
+      cambiarSeccion(siguiente.id);
     }
   };
-
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: comportamientoDeScroll() });
-  }, [activeSection]);
 
   if (id && loading) return null;
   if (id && error) return <ErrorState message={error} />;
@@ -333,7 +333,7 @@ const NuevoPaquete = () => {
                 <div className="hidden sm:block">
                   <button
                     type="button"
-                    onClick={() => setActiveSection("basicos")}
+                    onClick={() => cambiarSeccion("basicos")}
                     className="rounded-control border border-destructive/25 bg-card px-3 py-1.5 text-sm text-destructive hover:bg-destructive/10"
                   >
                     Ir a Básicos
@@ -357,7 +357,7 @@ const NuevoPaquete = () => {
                         <button
                           key={section.id}
                           type="button"
-                          onClick={() => setActiveSection(section.id)}
+                          onClick={() => cambiarSeccion(section.id)}
                           className={`flex w-full items-center gap-3 rounded-card border p-3 text-left transition-all ${
                             isActive
                               ? "border-accent/25 bg-accent/10 text-accent"
@@ -429,7 +429,7 @@ const NuevoPaquete = () => {
                         <button
                           key={section.id}
                           type="button"
-                          onClick={() => setActiveSection(section.id)}
+                          onClick={() => cambiarSeccion(section.id)}
                           className={`flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-control text-xs font-medium transition-all sm:text-sm ${
                             isActive
                               ? "border-2 border-accent/25 bg-accent/10 text-accent"

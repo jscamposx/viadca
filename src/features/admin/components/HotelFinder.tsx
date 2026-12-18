@@ -1,4 +1,4 @@
-import { useId, useState, useEffect, useRef } from "react";
+import { useId, useMemo, useState } from "react";
 import StarRating from "./StarRating";
 import { getImageUrl } from "@/shared/utils/imageUtils";
 import { useCustomHotels } from "@/features/admin/hooks/useCustomHotels";
@@ -36,6 +36,38 @@ type ImagenDeHotelManual = {
   cloudinary_public_id?: string | null;
 };
 
+// Utilidad local para normalizar nombres (dedupe por nombre cuando no hay placeId)
+const slugifyName = (str?: unknown) =>
+  aTexto(str)
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+
+// Función utilitaria para verificar si un hotel ya existe en la lista
+const hotelExistsInList = (
+  hotelToCheck: HotelDelBuscador,
+  hotelsList: HotelDelBuscador[],
+) => {
+  return hotelsList.find((hotel) => {
+    // Para hoteles personalizados, comparar por nombre
+    if (hotel.isCustom && hotelToCheck.isCustom) {
+      return hotel.nombre === hotelToCheck.nombre;
+    }
+
+    // Para hoteles de Google Places, comparar por place_id primero
+    if (!hotel.isCustom && !hotelToCheck.isCustom) {
+      if (hotel.place_id && hotelToCheck.place_id) {
+        return hotel.place_id === hotelToCheck.place_id;
+      }
+      return hotel.nombre === hotelToCheck.nombre;
+    }
+
+    return false;
+  });
+};
+
 const HotelFinder = ({
   destination,
   onHotelSelect,
@@ -50,7 +82,18 @@ const HotelFinder = ({
   selectedHotel?: HotelDelBuscador | null;
 }) => {
   const fieldId = useId();
-  const [allHotels, setAllHotels] = useState<HotelDelBuscador[]>([]);
+  const [addedHotels, setAddedHotels] = useState<HotelDelBuscador[]>([]);
+  const [prevDestination, setPrevDestination] = useState(destination);
+  if (destination !== prevDestination) {
+    setPrevDestination(destination);
+    setAddedHotels([]);
+  }
+  const allHotels = useMemo(() => {
+    if (!selectedHotel) return addedHotels;
+    return hotelExistsInList(selectedHotel, addedHotels)
+      ? addedHotels
+      : [selectedHotel, ...addedHotels];
+  }, [selectedHotel, addedHotels]);
   const { customHotels, loadingCustom } = useCustomHotels();
   const [error, setError] = useState<string | null>(null);
   const [currentPage, setCurrentPage] = useState(0);
@@ -68,153 +111,7 @@ const HotelFinder = ({
     images: [],
   });
 
-  // Ref para evitar condiciones de carrera
-  const isAddingSelectedHotel = useRef(false);
-
-  // Utilidad local para normalizar nombres (dedupe por nombre cuando no hay placeId)
-  const slugifyName = (str?: unknown) =>
-    aTexto(str)
-      .toLowerCase()
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-+|-+$/g, "");
-
-  useEffect(() => {
-    if (!selectedHotel) {
-      isAddingSelectedHotel.current = false;
-      return;
-    }
-
-    // Evitar condiciones de carrera
-    if (isAddingSelectedHotel.current) {
-      console.log("⚠️ Ya se está agregando un hotel, evitando duplicación");
-      return;
-    }
-
-    // Caso 1: no hay hoteles cargados - agregar el seleccionado ya
-    if (allHotels.length === 0) {
-      console.log(
-        "🎯 Inicializando con hotel seleccionado para edición:",
-        selectedHotel.nombre,
-      );
-      isAddingSelectedHotel.current = true;
-      setAllHotels([selectedHotel]);
-      setTimeout(() => {
-        isAddingSelectedHotel.current = false;
-      }, 100);
-      return;
-    }
-
-    // Caso 2: Ya hay hoteles cargados - verificar si el seleccionado existe
-    if (allHotels.length > 0) {
-      const existingHotel = hotelExistsInList(selectedHotel, allHotels);
-
-      if (!existingHotel) {
-        console.log(
-          "🏨 Agregando hotel seleccionado que no existe en la lista:",
-          selectedHotel.nombre,
-        );
-        isAddingSelectedHotel.current = true;
-        setAllHotels((prev) => {
-          // Triple verificación antes de agregar
-          if (!hotelExistsInList(selectedHotel, prev)) {
-            console.log("✅ Hotel agregado exitosamente");
-            setTimeout(() => {
-              isAddingSelectedHotel.current = false;
-            }, 100);
-            return [selectedHotel, ...prev];
-          }
-          console.log(
-            "⚠️ Hotel ya existía al momento de agregar - evitando duplicado",
-          );
-          isAddingSelectedHotel.current = false;
-          return prev;
-        });
-      } else {
-        console.log("ℹ️ Hotel ya existe en la lista:", selectedHotel.nombre);
-      }
-    }
-    // Aqui las dependencias son a proposito mas estrechas que lo que el
-    // efecto lee, y **no hay defecto debajo**: si `allHotels` cambia de
-    // contenido sin cambiar de longitud, la comprobacion de fuera lee la
-    // lista vieja, pero la de dentro del `setAllHotels` —la "triple
-    // verificacion"— reexamina contra `prev`, asi que lo unico que pasa es
-    // un `setState` que se descarta. Y `selectedHotel` entra por sus tres
-    // campos de identidad, que son los que decide `hotelExistsInList`;
-    // depender del objeto reejecutaria esto cada vez que el formulario
-    // cree uno nuevo.
-    // oxlint-disable-next-line react-hooks/exhaustive-deps
-  }, [
-    selectedHotel?.id,
-    selectedHotel?.place_id,
-    selectedHotel?.nombre,
-    allHotels.length,
-  ]);
-
   const itemsPerPage = 3;
-
-  // Función utilitaria para verificar si un hotel ya existe en la lista
-  const hotelExistsInList = (
-    hotelToCheck: HotelDelBuscador,
-    hotelsList: HotelDelBuscador[],
-  ) => {
-    const found = hotelsList.find((hotel) => {
-      // Para hoteles personalizados, comparar por nombre
-      if (hotel.isCustom && hotelToCheck.isCustom) {
-        const match = hotel.nombre === hotelToCheck.nombre;
-        if (match)
-          console.log("🔍 Match encontrado por nombre (custom):", hotel.nombre);
-        return match;
-      }
-
-      // Para hoteles de Google Places, comparar por place_id primero
-      if (!hotel.isCustom && !hotelToCheck.isCustom) {
-        // Si ambos tienen place_id, compararlos
-        if (hotel.place_id && hotelToCheck.place_id) {
-          const match = hotel.place_id === hotelToCheck.place_id;
-          if (match)
-            console.log(
-              "🔍 Match encontrado por place_id (Google):",
-              hotel.place_id,
-              "=",
-              hotelToCheck.place_id,
-            );
-          return match;
-        }
-
-        // Si no tienen place_id o no coinciden, comparar por nombre como fallback
-        // Esto es importante para hoteles que vienen del servidor vs Google Places
-        const nameMatch = hotel.nombre === hotelToCheck.nombre;
-        if (nameMatch)
-          console.log(
-            "🔍 Match encontrado por nombre (Google fallback):",
-            hotel.nombre,
-          );
-        return nameMatch;
-      }
-
-      return false;
-    });
-
-    console.log("🔍 Verificando duplicados:", {
-      hotel: hotelToCheck.nombre,
-      isCustom: hotelToCheck.isCustom,
-      place_id: hotelToCheck.place_id,
-      id: hotelToCheck.id,
-      listaSize: hotelsList.length,
-      encontrado: !!found,
-    });
-
-    return found;
-  };
-
-  // El catalogo de hoteles lo da `useCustomHotels`; la busqueda por
-  // cercania de Google Places ya no existe (ver `handleSelectHotel`), asi
-  // que al cambiar el destino solo hay que vaciar lo que hubiera.
-  useEffect(() => {
-    setAllHotels([]);
-  }, [destination]);
 
   const handleSelectHotel = (hotel: HotelDelBuscador) => {
     // Verificar si el hotel ya está seleccionado usando la función utilitaria
@@ -301,7 +198,7 @@ const HotelFinder = ({
     };
 
     // Agregar el nuevo hotel al inicio de la lista
-    setAllHotels((prev) => [newHotel, ...prev]);
+    setAddedHotels((prev) => [newHotel, ...prev]);
 
     // Seleccionar el nuevo hotel (esto deselecciona automáticamente cualquier hotel anterior)
     onHotelSelect(newHotel);

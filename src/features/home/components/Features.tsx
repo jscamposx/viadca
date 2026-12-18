@@ -1,8 +1,9 @@
-import { useRef, useState, useEffect } from "react";
+import { useRef, useState } from "react";
 import { Plus, X } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import { useBodyScrollLock } from "@/shared/hooks/useBodyScrollLock";
 import { usePrefersReducedMotion } from "@/shared/hooks/usePrefersReducedMotion";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -154,12 +155,7 @@ const FeatureModal = ({
     tl.to(backdropRef.current, { opacity: 0, duration: 0.4 }, "<");
   };
 
-  useEffect(() => {
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = "unset";
-    };
-  }, []);
+  useBodyScrollLock(true);
 
   if (!feature) return null;
 

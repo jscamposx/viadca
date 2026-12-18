@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Carousel } from "react-responsive-carousel";
 import "react-responsive-carousel/lib/styles/carousel.min.css";
 import {
@@ -9,6 +9,7 @@ import {
   FiMaximize,
 } from "react-icons/fi";
 import { cn } from "@/shared/utils/cn";
+import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
 import { usePrefersReducedMotion } from "@/shared/hooks/usePrefersReducedMotion";
 import type { ImagenDePaquete } from "@/features/package/packageTypes";
 
@@ -113,15 +114,7 @@ const ImageCarousel = ({
   const [invalidImages, setInvalidImages] = useState(
     new Set<string | number>(),
   );
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    const mq = window.matchMedia?.("(max-width: 640px)");
-    const update = () => setIsMobile(!!mq?.matches);
-    update();
-    mq?.addEventListener?.("change", update);
-    return () => mq?.removeEventListener?.("change", update);
-  }, []);
+  const isMobile = useMediaQuery("(max-width: 640px)");
 
   const handleImageError = (imageId: string | number) => {
     setInvalidImages((prev) => new Set([...prev, imageId]));

@@ -27,11 +27,28 @@ import type { IdEntidad } from "@/shared/api/queryKeys";
  * no se entera de nada: no se invalida al cambiar un rol ni al borrar un
  * usuario, y no se limpia al cerrar sesión.
  */
-export const useUsers = (initialPage = 1, initialLimit = 10) => {
+export const useUsers = (
+  initialPage = 1,
+  initialLimit = 10,
+  controlledSearch?: string,
+) => {
   const queryClient = useQueryClient();
   const [page, setPage] = useState(initialPage);
   const [limit, setLimit] = useState(initialLimit);
-  const [search, setSearchState] = useState("");
+  const [internalSearch, setSearchState] = useState("");
+  const search =
+    controlledSearch !== undefined ? controlledSearch : internalSearch;
+  const [prevControlledSearch, setPrevControlledSearch] =
+    useState(controlledSearch);
+  if (
+    controlledSearch !== undefined &&
+    controlledSearch !== prevControlledSearch
+  ) {
+    setPrevControlledSearch(controlledSearch);
+    setPage(1);
+  } else if (controlledSearch !== prevControlledSearch) {
+    setPrevControlledSearch(controlledSearch);
+  }
 
   const {
     data: listadoData,

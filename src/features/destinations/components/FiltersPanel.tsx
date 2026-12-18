@@ -1,5 +1,6 @@
-import { useId, useState, useEffect } from "react";
+import { useId, useState } from "react";
 import { FiX, FiRotateCcw } from "react-icons/fi";
+import { useBodyScrollLock } from "@/shared/hooks/useBodyScrollLock";
 
 /** Los filtros del listado de paquetes, tal como los pinta el panel. */
 export type FiltrosDePaquetes = {
@@ -49,11 +50,16 @@ const FiltersPanel = ({
   initial?: Partial<FiltrosDePaquetes>;
 }) => {
   const fieldId = useId();
-  const [values, setValues] = useState(defaultState);
+  const [values, setValues] = useState<FiltrosDePaquetes>(() => ({
+    ...defaultState,
+    ...initial,
+  }));
+  const [prevInitial, setPrevInitial] = useState(initial);
 
-  useEffect(() => {
-    if (initial) setValues((v) => ({ ...v, ...initial }));
-  }, [initial]);
+  if (initial !== prevInitial) {
+    setPrevInitial(initial);
+    setValues({ ...defaultState, ...initial });
+  }
 
   const update = (patch: Partial<FiltrosDePaquetes>) =>
     setValues((v) => ({ ...v, ...patch }));
@@ -79,26 +85,7 @@ const FiltersPanel = ({
   };
 
   // Bloquear scroll del body al abrir y compensar ancho del scrollbar para evitar salto de layout
-  useEffect(() => {
-    if (open) {
-      const sbw = window.innerWidth - document.documentElement.clientWidth;
-      const prevOverflow = document.body.style.overflow;
-      const prevPaddingRight = document.body.style.paddingRight;
-      document.body.dataset.prevOverflow = prevOverflow || "";
-      document.body.dataset.prevPaddingRight = prevPaddingRight || "";
-      document.body.style.overflow = "hidden";
-      if (sbw > 0) {
-        document.body.style.paddingRight = `${sbw}px`;
-      }
-      return () => {
-        document.body.style.overflow = document.body.dataset.prevOverflow || "";
-        document.body.style.paddingRight =
-          document.body.dataset.prevPaddingRight || "";
-        delete document.body.dataset.prevOverflow;
-        delete document.body.dataset.prevPaddingRight;
-      };
-    }
-  }, [open]);
+  useBodyScrollLock(Boolean(open), { compensateScrollbar: true });
 
   return (
     <div

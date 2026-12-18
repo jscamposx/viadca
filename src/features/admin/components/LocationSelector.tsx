@@ -84,12 +84,14 @@ const MapEvents = ({
 // Helper component to recenter map
 const Recenter = ({ center }: { center?: [number, number] | null }) => {
   const map = useMap();
+  const lat = center?.[0];
+  const lng = center?.[1];
 
   useEffect(() => {
-    if (center && center[0] && center[1]) {
-      map.setView(center, map.getZoom());
+    if (lat && lng) {
+      map.setView([lat, lng], map.getZoom());
     }
-  }, [center, map]);
+  }, [lat, lng, map]);
 
   return null;
 };
@@ -123,11 +125,13 @@ const DraggableMarker = ({
 }) => {
   const [markerPosition, setMarkerPosition] =
     useState<[number, number]>(position);
+  const [prevPosition, setPrevPosition] = useState<[number, number]>(position);
   const markerRef = useRef<MarcadorLeaflet | null>(null);
 
-  useEffect(() => {
+  if (position[0] !== prevPosition[0] || position[1] !== prevPosition[1]) {
+    setPrevPosition(position);
     setMarkerPosition(position);
-  }, [position]);
+  }
 
   const eventHandlers = {
     dragend: async () => {
@@ -243,15 +247,6 @@ const LocationSelector = ({
   const [editingDestinationIndex, setEditingDestinationIndex] = useState<
     number | null
   >(null);
-
-  useEffect(() => {
-    if (!destination) {
-      setSelectionMode("destino");
-    }
-    // `setSelectionMode` es el setter de un `useState` de
-    // `usePackageDestinations`, y React garantiza que un setter es estable:
-    // entra en las dependencias sin cambiar cuando corre el efecto.
-  }, [destination, setSelectionMode]);
 
   const handleAddNewDestination = () => {
     setIsAddingDestination(true);

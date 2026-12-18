@@ -1,4 +1,4 @@
-import { useId, useEffect, useState } from "react";
+import { useId, useState } from "react";
 import {
   FiUser,
   FiEdit3,
@@ -77,13 +77,6 @@ const UserProfilePage = () => {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState<MensajeDeEstado | null>(null);
   const [pwdLoading, setPwdLoading] = useState(false);
-
-  // Los valores llegan despues del primer render, cuando responde la API.
-  useEffect(() => {
-    if (user) {
-      reset({ nombre: nombreGuardado, correo: correoGuardado });
-    }
-  }, [user, nombreGuardado, correoGuardado, reset]);
 
   const isInitialLoading = !user;
   const isVerified = Boolean(
@@ -315,7 +308,13 @@ const UserProfilePage = () => {
                   </div>
                   {!isEditing && (
                     <button
-                      onClick={() => setIsEditing(true)}
+                      onClick={() => {
+                        reset({
+                          nombre: nombreGuardado,
+                          correo: correoGuardado,
+                        });
+                        setIsEditing(true);
+                      }}
                       className="flex items-center gap-2 rounded-control bg-accent/10 px-4 py-2 text-sm font-bold text-accent transition-all hover:bg-accent/10"
                     >
                       <FiEdit3 className="h-4 w-4" />

@@ -1,5 +1,5 @@
-import { useEffect } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useMemo } from "react";
+import { Navigate, useNavigate, useParams } from "react-router-dom";
 import {
   useMayorista,
   useMayoristas,
@@ -33,15 +33,27 @@ const NewMayoristaPage = () => {
     error: mayoristaError,
   } = useMayorista(isEditing ? id : undefined);
 
+  const valoresIniciales = useMemo(
+    () =>
+      mayoristaActual
+        ? {
+            nombre: mayoristaActual.nombre || "",
+            tipo_producto: mayoristaActual.tipo_producto || "",
+          }
+        : undefined,
+    [mayoristaActual],
+  );
+
   const {
     register: campo,
     handleSubmit,
-    reset,
     watch,
     formState: { errors, isSubmitting },
   } = useForm({
     resolver: zodResolver(MayoristaFormSchema),
     defaultValues: { nombre: "", tipo_producto: "" },
+    values: valoresIniciales,
+    resetOptions: { keepDirtyValues: true },
   });
 
   const nombreEscrito = watch("nombre").trim();
@@ -57,22 +69,6 @@ const NewMayoristaPage = () => {
     "Combinado",
     "Crucero",
   ];
-
-  // Los valores llegan despues del primer render, cuando responde la API.
-  useEffect(() => {
-    if (mayoristaActual) {
-      reset({
-        nombre: mayoristaActual.nombre || "",
-        tipo_producto: mayoristaActual.tipo_producto || "",
-      });
-    }
-  }, [mayoristaActual, reset]);
-
-  useEffect(() => {
-    if (isEditing && mayoristaError) {
-      void navigate(ROUTES.adminWholesalers);
-    }
-  }, [isEditing, mayoristaError, navigate]);
 
   // Zod ya recorto el nombre, asi que los valores validados son el payload.
   const enviar = async (mayoristData: MayoristaFormInput) => {
@@ -109,6 +105,9 @@ const NewMayoristaPage = () => {
   };
 
   if (isLoadingData) return null;
+  if (isEditing && mayoristaError) {
+    return <Navigate to={ROUTES.adminWholesalers} replace />;
+  }
 
   return (
     <div className="min-h-full bg-window p-2 sm:p-4 lg:p-6">

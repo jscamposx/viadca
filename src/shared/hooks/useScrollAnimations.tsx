@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useState } from "react";
 import type { CSSProperties, ComponentPropsWithoutRef, ReactNode } from "react";
 import { cn } from "@/shared/utils/cn";
 import { usePrefersReducedMotion } from "./usePrefersReducedMotion";
@@ -12,7 +12,6 @@ export type OpcionesDeRevelado = {
 
 // Hook simple para animaciones de scroll
 function useScrollAnimation(options: OpcionesDeRevelado = {}) {
-  const elementRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
 
   const isMobile =
@@ -27,35 +26,46 @@ function useScrollAnimation(options: OpcionesDeRevelado = {}) {
     triggerOnce = true,
   } = options;
 
-  useEffect(() => {
-    if (triggerOnce && isVisible) return; // evitar recrear observer si ya se mostró
-    const element = elementRef.current;
-    if (!element) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry?.isIntersecting) {
-          setTimeout(() => {
-            setIsVisible(true);
-          }, delay);
-        } else if (!triggerOnce) {
-          setIsVisible(false);
-        }
-      },
-      {
-        threshold,
-        rootMargin,
-      },
-    );
-
-    observer.observe(element);
-
-    return () => {
-      if (element) {
-        observer.unobserve(element);
+  const elementRef = useCallback(
+    (element: HTMLDivElement | null) => {
+      if (
+        !element ||
+        (triggerOnce && isVisible) ||
+        typeof IntersectionObserver === "undefined"
+      ) {
+        return;
       }
-    };
-  }, [threshold, rootMargin, delay, triggerOnce, isVisible]);
+
+      let timeoutId: ReturnType<typeof setTimeout> | null = null;
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry?.isIntersecting) {
+            timeoutId = setTimeout(() => {
+              setIsVisible(true);
+            }, delay);
+          } else if (!triggerOnce) {
+            if (timeoutId) {
+              clearTimeout(timeoutId);
+              timeoutId = null;
+            }
+            setIsVisible(false);
+          }
+        },
+        {
+          threshold,
+          rootMargin,
+        },
+      );
+
+      observer.observe(element);
+
+      return () => {
+        if (timeoutId) clearTimeout(timeoutId);
+        observer.disconnect();
+      };
+    },
+    [threshold, rootMargin, delay, triggerOnce, isVisible],
+  );
 
   // `as const` para que el par se desestructure como [ref, visible] y no
   // como un array de la unión de los dos.
@@ -64,30 +74,36 @@ function useScrollAnimation(options: OpcionesDeRevelado = {}) {
 
 // Nuevo hook para disparar TODAS las animaciones internas de una sección al verse cualquier parte de la misma
 function useSectionReveal(options: OpcionesDeRevelado = {}) {
-  const sectionRef = useRef<HTMLElement>(null);
   const [isSectionVisible, setIsSectionVisible] = useState(false);
   const { threshold = 0.05, rootMargin = "0px 0px -10% 0px" } = options;
 
-  useEffect(() => {
-    if (isSectionVisible) return; // solo una vez
-    const el = sectionRef.current;
-    if (!el) return;
+  const sectionRef = useCallback(
+    (el: HTMLElement | null) => {
+      if (
+        !el ||
+        isSectionVisible ||
+        typeof IntersectionObserver === "undefined"
+      ) {
+        return;
+      }
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry?.isIntersecting) {
-          setIsSectionVisible(true);
-        }
-      },
-      { threshold, rootMargin },
-    );
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          if (entry?.isIntersecting) {
+            setIsSectionVisible(true);
+          }
+        },
+        { threshold, rootMargin },
+      );
 
-    observer.observe(el);
+      observer.observe(el);
 
-    return () => {
-      if (el) observer.unobserve(el);
-    };
-  }, [threshold, rootMargin, isSectionVisible]);
+      return () => {
+        observer.disconnect();
+      };
+    },
+    [threshold, rootMargin, isSectionVisible],
+  );
 
   return [sectionRef, isSectionVisible] as const;
 }

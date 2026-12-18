@@ -15,9 +15,15 @@ import AdminPackagesPage from "@/features/admin/pages/AdminPackagesPage";
  * credenciales), asi que esto es lo unico que lo ejercita.
  */
 
-const setFilters = vi.fn();
-const setSearch = vi.fn();
 const refetch = vi.fn().mockResolvedValue(undefined);
+const registrarLlamadaPaquetes =
+  vi.fn<
+    (
+      _page?: number,
+      _limit?: number,
+      _controlled?: { search?: string; filters?: Record<string, unknown> },
+    ) => void
+  >();
 
 const PAQUETES = [
   {
@@ -47,21 +53,28 @@ const PAQUETES = [
 ];
 
 vi.mock("@/features/package", () => ({
-  usePaginatedPackages: () => ({
-    paquetes: PAQUETES,
-    setPaquetes: vi.fn(),
-    loading: false,
-    error: null,
-    page: 1,
-    limit: 9,
-    totalPages: 1,
-    totalItems: 2,
-    goToPage: vi.fn(),
-    refetch,
-    setSearch,
-    filters: {},
-    setFilters,
-  }),
+  usePaginatedPackages: (
+    page?: number,
+    limit?: number,
+    controlled?: { search?: string; filters?: Record<string, unknown> },
+  ) => {
+    registrarLlamadaPaquetes(page, limit, controlled);
+    return {
+      paquetes: PAQUETES,
+      setPaquetes: vi.fn(),
+      loading: false,
+      error: null,
+      page: 1,
+      limit: 9,
+      totalPages: 1,
+      totalItems: 2,
+      goToPage: vi.fn(),
+      refetch,
+      setSearch: vi.fn(),
+      filters: controlled?.filters ?? {},
+      setFilters: vi.fn(),
+    };
+  },
 }));
 
 vi.mock("@/features/admin/hooks/useAllMayoristas", () => ({
@@ -138,23 +151,25 @@ describe("AdminPackagesPage", () => {
 
     const rapidos = screen.getByRole("region", { name: /Filtros Rápidos/i });
     fireEvent.click(within(rapidos).getByRole("button", { name: /Precio/ }));
-    expect(setFilters).toHaveBeenLastCalledWith(
-      expect.objectContaining({ sortBy: "precio_total", sortOrder: "ASC" }),
-    );
+    expect(registrarLlamadaPaquetes.mock.lastCall?.[2]?.filters).toMatchObject({
+      sortBy: "precio_total",
+      sortOrder: "ASC",
+    });
 
     fireEvent.click(within(rapidos).getByRole("button", { name: /Precio/ }));
-    expect(setFilters).toHaveBeenLastCalledWith(
-      expect.objectContaining({ sortBy: "precio_total", sortOrder: "DESC" }),
-    );
+    expect(registrarLlamadaPaquetes.mock.lastCall?.[2]?.filters).toMatchObject({
+      sortBy: "precio_total",
+      sortOrder: "DESC",
+    });
   });
 
   it("el estado traduce a `activo` booleano para el backend", () => {
     montar();
 
     fireEvent.click(screen.getByRole("button", { name: "Paquetes inactivos" }));
-    expect(setFilters).toHaveBeenLastCalledWith(
-      expect.objectContaining({ activo: false }),
-    );
+    expect(registrarLlamadaPaquetes.mock.lastCall?.[2]?.filters).toMatchObject({
+      activo: false,
+    });
   });
 
   it("el mayorista viaja por nombre, no por id", () => {
@@ -162,8 +177,8 @@ describe("AdminPackagesPage", () => {
 
     const chips = screen.getAllByRole("button", { name: /Mayorista Dos/ });
     fireEvent.click(chips[0]!);
-    expect(setFilters).toHaveBeenLastCalledWith(
-      expect.objectContaining({ mayorista: "Mayorista Dos" }),
-    );
+    expect(registrarLlamadaPaquetes.mock.lastCall?.[2]?.filters).toMatchObject({
+      mayorista: "Mayorista Dos",
+    });
   });
 });

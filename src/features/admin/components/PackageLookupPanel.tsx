@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState } from "react";
 import {
   FiSearch,
   FiTrash2,
@@ -88,21 +88,25 @@ export default function PackageLookupPanel() {
   const [isFetching, setIsFetching] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const { notify } = useNotifications();
-  const esPrimerRender = useRef(true);
 
-  // Guardar cambios tras el montaje inicial
-  useEffect(() => {
-    if (esPrimerRender.current) {
-      esPrimerRender.current = false;
-      return;
-    }
+  const persistirItems = (lista: ElementoDeCotizador[]) => {
     try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(lista));
     } catch (e) {
       if (import.meta.env.DEV)
         console.warn("No se pudo guardar localStorage cotizador", e);
     }
-  }, [items]);
+  };
+
+  const actualizarItems = (
+    updater: (prev: ElementoDeCotizador[]) => ElementoDeCotizador[],
+  ) => {
+    setItems((prev) => {
+      const next = updater(prev);
+      queueMicrotask(() => persistirItems(next));
+      return next;
+    });
+  };
 
   // `codigo` ya viene con la URL reducida a su ultimo segmento.
   const agregar = async ({ codigo: trimmed }: { codigo: string }) => {
@@ -136,7 +140,7 @@ export default function PackageLookupPanel() {
       if (!normalized.id) {
         console.warn("[Cotizador] Paquete sin id detectable", normalized);
       }
-      setItems((prev) => [
+      actualizarItems((prev) => [
         ...prev,
         { id: Date.now(), data: normalized, addedAt: new Date().toISOString() },
       ]);
@@ -156,7 +160,7 @@ export default function PackageLookupPanel() {
   };
 
   const handleRemove = (id: number) => {
-    setItems((prev) => prev.filter((i) => i.id !== id));
+    actualizarItems((prev) => prev.filter((i) => i.id !== id));
   };
 
   const handleClearAll = () => {

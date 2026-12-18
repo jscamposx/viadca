@@ -46,11 +46,25 @@ export const useMayorista = (id?: IdEntidad) => {
  * Las mutaciones invalidan el listado y la papelera, que es lo que antes no
  * pasaba: tras crear o borrar había que acordarse de llamar a refetch a mano.
  */
-export const useMayoristas = (initialPage = 1, initialLimit = 6) => {
+export const useMayoristas = (
+  initialPage = 1,
+  initialLimit = 6,
+  controlledSearch?: string,
+) => {
   const queryClient = useQueryClient();
   const [page, setPage] = useState(initialPage);
   const [limit, setLimit] = useState(initialLimit);
-  const [search, setSearchState] = useState("");
+  const [internalSearch, setSearchState] = useState("");
+  const search =
+    controlledSearch !== undefined ? controlledSearch : internalSearch;
+  const [prevControlledSearch, setPrevControlledSearch] =
+    useState(controlledSearch);
+  if (controlledSearch !== prevControlledSearch) {
+    setPrevControlledSearch(controlledSearch);
+    if (controlledSearch !== undefined) {
+      setPage(1);
+    }
+  }
 
   const {
     data,
@@ -133,10 +147,6 @@ export const useMayoristas = (initialPage = 1, initialLimit = 6) => {
     [data?.data, queryClient],
   );
 
-  // `useCallback` obligatorio: `AdminMayoristasPage` y `MayoristasForm` ponen
-  // `setSearch` en las dependencias de un `useEffect`. Si cambiara de
-  // identidad en cada render, cada cambio de página volvería a disparar el
-  // efecto y reseteaba `page` a 1.
   const setSearch = useCallback((q?: string | null) => {
     const siguiente = q || "";
     setSearchState((prev) => {

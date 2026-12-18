@@ -1,4 +1,4 @@
-import { useId, useState, useEffect } from "react";
+import { useId, useState } from "react";
 import {
   FiUser,
   FiMail,
@@ -46,13 +46,6 @@ const AdminProfilePage = () => {
   const [message, setMessage] = useState<MensajeDeEstado | null>(null);
   const [pwdLoading, setPwdLoading] = useState(false);
   const [pwdMsg, setPwdMsg] = useState<MensajeDeEstado | null>(null);
-
-  // Los valores llegan despues del primer render, cuando responde la API.
-  useEffect(() => {
-    if (user) {
-      reset({ nombre: nombreGuardado, correo: correoGuardado });
-    }
-  }, [user, nombreGuardado, correoGuardado, reset]);
 
   const isInitialLoading = !user;
 
@@ -282,7 +275,13 @@ const AdminProfilePage = () => {
                   </div>
                   {!isEditing && (
                     <button
-                      onClick={() => setIsEditing(true)}
+                      onClick={() => {
+                        reset({
+                          nombre: nombreGuardado,
+                          correo: correoGuardado,
+                        });
+                        setIsEditing(true);
+                      }}
                       className="group flex items-center gap-2 rounded-card bg-accent/10 px-4 py-2 text-sm font-bold text-accent transition-all hover:bg-accent/10"
                     >
                       <FiEdit3 className="h-4 w-4 transition-transform group-hover:rotate-12" />

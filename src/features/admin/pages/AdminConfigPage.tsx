@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import {
   FiSave,
   FiRefreshCw,
@@ -118,6 +118,11 @@ const fieldMeta: MetaDeCampo[] = [
   },
 ];
 
+const normalizarContacto = (origen: Record<string, unknown>) => ({
+  ...EMPTY,
+  ...Object.fromEntries(Object.entries(origen).map(([k, v]) => [k, v ?? ""])),
+});
+
 const AdminConfigPage = () => {
   const {
     contacto,
@@ -128,27 +133,32 @@ const AdminConfigPage = () => {
     updatePartial,
     refetch,
   } = useContactAdmin();
-  const [data, setData] = useState<typeof EMPTY>(EMPTY);
-  const [initial, setInitial] = useState<typeof EMPTY>(EMPTY);
+  const [prevContacto, setPrevContacto] = useState(contacto);
+  const [data, setData] = useState<typeof EMPTY>(() =>
+    contacto ? normalizarContacto(contacto) : EMPTY,
+  );
+  const [initial, setInitial] = useState<typeof EMPTY>(() =>
+    contacto ? normalizarContacto(contacto) : EMPTY,
+  );
   const [message, setMessage] = useState<{
     text: string;
     type: "" | "error" | "success";
   }>({ text: "", type: "" });
 
-  useEffect(() => {
-    if (!contacto) return;
-    const normalized = Object.fromEntries(
-      Object.entries(contacto).map(([k, v]) => [k, v ?? ""]),
-    );
-    setData({ ...EMPTY, ...normalized });
-    setInitial({ ...EMPTY, ...normalized });
-  }, [contacto]);
-
-  useEffect(() => {
-    if (fetchError) {
-      setMessage({ text: fetchError, type: "error" });
+  if (contacto !== prevContacto) {
+    setPrevContacto(contacto);
+    if (contacto) {
+      const next = normalizarContacto(contacto);
+      setData(next);
+      setInitial(next);
     }
-  }, [fetchError]);
+  }
+
+  const displayMessage = message.text
+    ? message
+    : fetchError
+      ? { text: fetchError, type: "error" as const }
+      : message;
 
   const dirty = useMemo(
     () => JSON.stringify(data) !== JSON.stringify(initial),
@@ -288,20 +298,20 @@ const AdminConfigPage = () => {
               </span>
             </div>
 
-            {message.text && (
+            {displayMessage.text && (
               <div
                 className={`flex items-center gap-2 rounded-control px-3 py-2 text-sm font-medium ${
-                  message.type === "error"
+                  displayMessage.type === "error"
                     ? "bg-destructive/10 text-destructive"
                     : "bg-success/10 text-success"
                 }`}
               >
-                {message.type === "error" ? (
+                {displayMessage.type === "error" ? (
                   <FiAlertCircle className="h-5 w-5" />
                 ) : (
                   <FiCheckCircle className="h-5 w-5" />
                 )}
-                {message.text}
+                {displayMessage.text}
               </div>
             )}
           </div>

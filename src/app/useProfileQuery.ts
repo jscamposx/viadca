@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { parseResponse } from "@/shared/api/parseResponse";
 import { queryKeys } from "@/shared/api/queryKeys";
@@ -29,19 +28,18 @@ export const useProfileQuery = ({
   enabled?: boolean;
   onUnauthorized?: () => void;
 }) => {
-  const consulta = useQuery({
+  return useQuery({
     queryKey: queryKeys.usuarios.perfil,
-    queryFn: obtenerPerfilValidado,
+    queryFn: async () => {
+      try {
+        return await obtenerPerfilValidado();
+      } catch (error) {
+        onUnauthorized?.();
+        throw error;
+      }
+    },
     enabled: Boolean(enabled),
     retry: false,
     staleTime: 5 * 60_000,
   });
-
-  useEffect(() => {
-    if (enabled && consulta.isError) {
-      onUnauthorized?.();
-    }
-  }, [enabled, consulta.isError, onUnauthorized]);
-
-  return consulta;
 };

@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { useCallback, useId, useState } from "react";
 import type { ReactNode } from "react";
 
 /**
@@ -27,29 +27,29 @@ export default function ExpandableContent({
   const [canExpand, setCanExpand] = useState(false);
   const internalId = useId();
   const contentId = `expandable-${internalId}`;
-  const contentRef = useRef<HTMLDivElement>(null);
+  const isExpanded = expanded && canExpand;
 
   const btnAlign =
     buttonPosition === "center" ? "justify-center" : "justify-end";
 
-  useEffect(() => {
-    const el = contentRef.current;
-    if (!el) return;
+  const contentRef = useCallback(
+    (el: HTMLDivElement | null) => {
+      if (!el) return;
 
-    const check = () => {
-      const full = el.scrollHeight || 0;
-      const needs = full > collapsedHeight + 1; // tolerancia
-      setCanExpand(needs);
-      if (!needs && expanded) setExpanded(false);
-    };
+      const check = () => {
+        const full = el.scrollHeight || 0;
+        setCanExpand(full > collapsedHeight + 1); // tolerancia
+      };
 
-    // Observa cambios de tamaño de contenido
-    const ro = new ResizeObserver(() => check());
-    ro.observe(el);
-    // Chequeo inicial
-    check();
-    return () => ro.disconnect();
-  }, [collapsedHeight, expanded, children]);
+      check();
+      if (typeof ResizeObserver === "undefined") return;
+
+      const ro = new ResizeObserver(check);
+      ro.observe(el);
+      return () => ro.disconnect();
+    },
+    [collapsedHeight],
+  );
 
   return (
     <div className={className}>
@@ -57,12 +57,12 @@ export default function ExpandableContent({
         <div
           id={contentId}
           ref={contentRef}
-          className={`${expanded ? "max-h-none" : "overflow-hidden"}`}
-          style={expanded ? undefined : { maxHeight: `${collapsedHeight}px` }}
+          className={`${isExpanded ? "max-h-none" : "overflow-hidden"}`}
+          style={isExpanded ? undefined : { maxHeight: `${collapsedHeight}px` }}
         >
           {children}
         </div>
-        {!expanded && canExpand && (
+        {!isExpanded && canExpand && (
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 bottom-0 h-16 rounded-b-card bg-gradient-to-t from-card to-transparent"
@@ -76,13 +76,13 @@ export default function ExpandableContent({
             type="button"
             onClick={() => setExpanded((v) => !v)}
             className="inline-flex items-center gap-2 rounded-control px-2 py-1 text-sm font-semibold text-accent hover:underline focus-visible:ring-2 focus-visible:ring-accent/30 focus-visible:ring-offset-2 focus-visible:outline-none"
-            aria-expanded={expanded}
+            aria-expanded={isExpanded}
             aria-controls={contentId}
           >
-            {expanded ? labels.less : labels.more}
+            {isExpanded ? labels.less : labels.more}
             <svg
               xmlns="http://www.w3.org/2000/svg"
-              className={`h-4 w-4 transition-transform ${expanded ? "rotate-180" : "rotate-0"}`}
+              className={`h-4 w-4 transition-transform ${isExpanded ? "rotate-180" : "rotate-0"}`}
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"

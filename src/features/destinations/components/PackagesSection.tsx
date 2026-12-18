@@ -1,4 +1,4 @@
-import { Children, useRef, useCallback, useEffect, useState } from "react";
+import { Children, useRef, useCallback, useState } from "react";
 import type { ReactNode } from "react";
 import { AnimatedSection } from "@/shared/hooks/useScrollAnimations";
 import { comportamientoDeScroll } from "@/shared/utils/viewTransition";
@@ -59,53 +59,70 @@ const PackagesSection = ({
     }
   }, []);
 
-  useEffect(() => {
-    const el = scrollRef.current;
-    if (!el || !carousel) return;
-
-    // Verificar estado inicial
-    handleScroll();
-
-    const resizeObserver = new ResizeObserver(handleScroll);
-    resizeObserver.observe(el);
-
-    el.addEventListener("scroll", handleScroll, { passive: true });
-
-    return () => {
-      el.removeEventListener("scroll", handleScroll);
-      resizeObserver.disconnect();
-    };
-  }, [carousel, handleScroll, children]);
-
   const childArray = Children.toArray(children);
-  const showCarousel = carousel && childArray.length > 1;
+  const childCount = childArray.length;
+  const showCarousel = carousel && childCount > 1;
   const [visibleCount, setVisibleCount] = useState(
-    progressive ? Math.min(initialCount, childArray.length) : childArray.length,
+    progressive ? Math.min(initialCount, childCount) : childCount,
+  );
+  const resetKey = `${progressive}:${initialCount}:${childCount}`;
+  const [prevResetKey, setPrevResetKey] = useState(resetKey);
+  if (resetKey !== prevResetKey) {
+    setPrevResetKey(resetKey);
+    if (progressive) {
+      setVisibleCount(Math.min(initialCount, childCount));
+    }
+  }
+
+  const scrollContainerRef = useCallback(
+    (el: HTMLDivElement | null) => {
+      scrollRef.current = el;
+      if (!el || !carousel) return;
+
+      // Verificar estado inicial y reevaluar si cambia la cantidad de tarjetas
+      void childCount;
+      handleScroll();
+
+      const resizeObserver =
+        typeof ResizeObserver !== "undefined"
+          ? new ResizeObserver(handleScroll)
+          : null;
+      resizeObserver?.observe(el);
+
+      el.addEventListener("scroll", handleScroll, { passive: true });
+
+      return () => {
+        el.removeEventListener("scroll", handleScroll);
+        resizeObserver?.disconnect();
+      };
+    },
+    [carousel, handleScroll, childCount],
   );
 
-  const sentinelRef = useRef(null);
-  useEffect(() => {
-    if (!progressive) return;
-    setVisibleCount(Math.min(initialCount, childArray.length));
-  }, [childArray.length, initialCount, progressive]);
-
-  useEffect(() => {
-    if (!progressive) return;
-    const sentinel = sentinelRef.current;
-    if (!sentinel) return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) {
-            setVisibleCount((c) => Math.min(c + step, childArray.length));
+  const sentinelRef = useCallback(
+    (sentinel: HTMLDivElement | null) => {
+      if (
+        !progressive ||
+        !sentinel ||
+        typeof IntersectionObserver === "undefined"
+      ) {
+        return;
+      }
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (e.isIntersecting) {
+              setVisibleCount((c) => Math.min(c + step, childCount));
+            }
           }
-        }
-      },
-      { rootMargin: "600px 0px", threshold: 0 },
-    );
-    io.observe(sentinel);
-    return () => io.disconnect();
-  }, [progressive, childArray.length, step]);
+        },
+        { rootMargin: "600px 0px", threshold: 0 },
+      );
+      io.observe(sentinel);
+      return () => io.disconnect();
+    },
+    [progressive, childCount, step],
+  );
 
   return (
     <section id={id} className="scroll-mt-32 py-10 sm:py-12 lg:py-16">
@@ -134,7 +151,7 @@ const PackagesSection = ({
         {showCarousel && (
           <div className="relative pt-4 pb-2">
             <div
-              ref={scrollRef}
+              ref={scrollContainerRef}
               className="carousel-scroll -mx-4 flex gap-4 overflow-x-auto px-4 py-8 sm:mx-0 sm:gap-5 sm:px-0"
               style={{
                 scrollSnapType: "x mandatory",

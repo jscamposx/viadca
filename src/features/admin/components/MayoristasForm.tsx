@@ -1,4 +1,4 @@
-import { useId, useState, useEffect } from "react";
+import { useDeferredValue, useId, useState } from "react";
 import { useFormContext, useWatch } from "react-hook-form";
 import { FiUsers, FiTag, FiSearch } from "react-icons/fi";
 import { useMayoristas } from "@/features/admin/hooks/useMayoristas";
@@ -24,6 +24,8 @@ import type { DatosDeFormularioDePaquete } from "@/features/admin/packageFormTyp
  */
 const MayoristasForm = () => {
   const fieldId = useId();
+  const [searchInput, setSearchInput] = useState("");
+  const deferredSearch = useDeferredValue(searchInput.trim());
   const {
     mayoristas,
     loading,
@@ -33,23 +35,9 @@ const MayoristasForm = () => {
     totalPages,
     totalItems,
     goToPage,
-    search,
-    setSearch,
-  } = useMayoristas();
+  } = useMayoristas(1, 6, deferredSearch);
   const { control, setValue } = useFormContext<DatosDeFormularioDePaquete>();
   const selectedMayoristas = useWatch({ control, name: "mayoristas" }) || [];
-  const [searchInput, setSearchInput] = useState("");
-
-  useEffect(() => {
-    setSearchInput(search || "");
-  }, [search]);
-
-  useEffect(() => {
-    const handler = setTimeout(() => {
-      if (searchInput !== search) setSearch(searchInput.trim());
-    }, 400);
-    return () => clearTimeout(handler);
-  }, [searchInput, search, setSearch]);
 
   const handleMayoristaToggle = (mayorista: MayoristaElegible) => {
     const isSelected = selectedMayoristas.some((m) => m.id === mayorista.id);

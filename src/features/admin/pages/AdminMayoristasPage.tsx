@@ -1,13 +1,5 @@
-import {
-  useId,
-  useState,
-  useEffect,
-  useDeferredValue,
-  useMemo,
-  useCallback,
-  useRef,
-} from "react";
-import { Link, useLocation } from "react-router-dom";
+import { useId, useState, useDeferredValue, useMemo, useCallback } from "react";
+import { Link } from "react-router-dom";
 import { useMayoristas } from "@/features/admin/hooks/useMayoristas";
 import {
   FiArrowUp,
@@ -24,22 +16,18 @@ import AdminHeaderCard from "@/features/admin/components/AdminHeaderCard";
 import MayoristaCard from "@/features/admin/components/MayoristaCard";
 import ConfirmDialog from "@/features/admin/components/ConfirmDialog";
 import { useNotifications } from "@/features/admin/hooks/useNotifications";
+import { usePendingEntityOperation } from "@/features/admin/hooks/usePendingPackageOperation";
 import Pagination from "@/shared/components/ui/Pagination";
-import {
-  getOperation,
-  clearOperation,
-} from "@/features/admin/utils/operationBus";
 import { ROUTES } from "@/app/routes";
-import { mensajeDeError } from "@/shared/api/parseResponse";
 import { useUrlParam } from "@/shared/hooks/useUrlState";
-import { banderaDeEstado, textoDeEstado } from "@/shared/utils/estadoDeRuta";
 import ErrorScreen from "@/shared/components/ui/ErrorScreen";
 
 const AdminMayoristasPage = () => {
   const fieldId = useId();
-  const location = useLocation();
-  const processedLocationKey = useRef<string | null>(null);
   const { notify } = useNotifications();
+  // Búsqueda en la URL (regla 2.2).
+  const [searchTerm, setSearchTerm] = useUrlParam("q", "");
+  const deferredSearchTerm = useDeferredValue(searchTerm);
   const {
     mayoristas,
     /* setMayoristas, */ loading,
@@ -52,12 +40,13 @@ const AdminMayoristasPage = () => {
     totalPages,
     totalItems,
     goToPage,
-    // búsqueda backend
-    setSearch,
-  } = useMayoristas();
-  // Búsqueda en la URL (regla 2.2).
-  const [searchTerm, setSearchTerm] = useUrlParam("q", "");
-  const deferredSearchTerm = useDeferredValue(searchTerm);
+  } = useMayoristas(1, 6, deferredSearchTerm);
+  usePendingEntityOperation({
+    refetch,
+    entityLabel: "mayorista",
+    entityNameKey: "mayoristaName",
+    fallbackEntityName: "El mayorista",
+  });
   const [sortConfig, setSortConfig] = useState<{
     key: "nombre" | "clave" | "tipo_producto";
     direction: "asc" | "desc";
@@ -87,106 +76,6 @@ const AdminMayoristasPage = () => {
     "",
   );
   const [isFiltersOpen, setIsFiltersOpen] = useState(false);
-  // Gestionar operación pendiente (bloque restaurado dentro de useEffect)
-  useEffect(() => {
-    if (
-      banderaDeEstado(location.state, "pendingOperation") &&
-      location.key !== processedLocationKey.current
-    ) {
-      // `location.state` es `any` en react-router: lo que viaje ahi lo puso
-      // un `navigate(..., { state })` cualquiera, y nada garantiza su forma.
-      const operationType = textoDeEstado(location.state, "operationType");
-      const mayoristaName =
-        textoDeEstado(location.state, "mayoristaName") ?? "El mayorista";
-      const opKey = textoDeEstado(location.state, "opKey");
-      processedLocationKey.current = location.key;
-
-      const loadingId = notify.loading(
-        operationType === "update"
-          ? `Actualizando "${mayoristaName}"...`
-          : `Creando "${mayoristaName}"...`,
-        {
-          title:
-            operationType === "update"
-              ? "Actualizando mayorista"
-              : "Creando mayorista",
-          persistent: true,
-        },
-      );
-
-      const doneSuccess = () =>
-        notify.updateLoadingNotification(
-          loadingId,
-          "success",
-          operationType === "update"
-            ? `"${mayoristaName}" actualizado exitosamente`
-            : `"${mayoristaName}" creado exitosamente`,
-          {
-            title:
-              operationType === "update"
-                ? "Mayorista actualizado"
-                : "Mayorista creado",
-            duration: 5000,
-          },
-        );
-
-      const doneError = (err: unknown) =>
-        notify.updateLoadingNotification(
-          loadingId,
-          "error",
-          `Error: ${mensajeDeError(err, "Ocurrió un error")}`,
-          {
-            title:
-              operationType === "update"
-                ? "Error al actualizar"
-                : "Error al crear",
-            duration: 5000,
-          },
-        );
-
-      const promise = opKey ? getOperation(opKey) : null;
-      if (promise && typeof promise.then === "function") {
-        promise
-          .then(async () => {
-            await refetch();
-            doneSuccess();
-          })
-          .catch((err) => {
-            doneError(err);
-          })
-          .finally(() => {
-            if (opKey) clearOperation(opKey);
-          });
-      } else {
-        // Fallback con polling si no se encuentra la promesa compartida
-        const start = Date.now();
-        const MAX_WAIT = 20000;
-        const INTERVAL = 1500;
-        const poll = async () => {
-          try {
-            await refetch();
-            doneSuccess();
-          } catch (err) {
-            if (Date.now() - start < MAX_WAIT) {
-              setTimeout(poll, INTERVAL);
-            } else {
-              doneError(err);
-            }
-          }
-        };
-        void poll();
-      }
-      // Limpiar el state de la navegación para evitar reprocesos
-      setTimeout(() => {
-        window.history.replaceState({}, document.title);
-      }, 100);
-    }
-  }, [location.state, location.key, refetch, notify]);
-
-  // Sincronizar búsqueda local con el hook (backend)
-  useEffect(() => {
-    setSearch(deferredSearchTerm);
-  }, [deferredSearchTerm, setSearch]);
 
   const handleDelete = useCallback(
     (mayoristaId: string | number, mayoristaName: string) => {
@@ -239,7 +128,6 @@ const AdminMayoristasPage = () => {
 
   const clearFilters = () => {
     setSearchTerm("");
-    setSearch(""); // Limpiar búsqueda en el backend
     setTipoFilter("");
     setTipoProductoFilter("");
     setSortConfig({ key: "nombre", direction: "asc" });

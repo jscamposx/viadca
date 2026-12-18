@@ -28,7 +28,7 @@ const LoginPage = () => {
   usePageSeo(ROUTES.login);
   const navigate = useNavigate();
   const location = useLocation();
-  const { login, user } = useAuth();
+  const { login } = useAuth();
 
   const {
     register,
@@ -39,28 +39,31 @@ const LoginPage = () => {
     defaultValues: { usuario: "", contrasena: "" },
   });
 
+  const mensajeDeRuta = textoDeEstado(location.state, "message") ?? "";
+  const [prevMensajeDeRuta, setPrevMensajeDeRuta] = useState(mensajeDeRuta);
   const [showPassword, setShowPassword] = useState(false);
-  const [message, setMessage] = useState("");
-  const [loginSuccess, setLoginSuccess] = useState(false);
+  const [message, setMessage] = useState(mensajeDeRuta);
   const [cooldown, setCooldown] = useState(0);
 
+  if (mensajeDeRuta !== prevMensajeDeRuta) {
+    setPrevMensajeDeRuta(mensajeDeRuta);
+    if (mensajeDeRuta) setMessage(mensajeDeRuta);
+  }
+
   // Contador de cooldown
+  const enCooldown = cooldown > 0;
   useEffect(() => {
-    if (cooldown <= 0) return;
+    if (!enCooldown) return;
     const id = setInterval(() => setCooldown((s) => (s > 0 ? s - 1 : 0)), 1000);
     return () => clearInterval(id);
-  }, [cooldown]);
+  }, [enCooldown]);
 
-  // Verificar si hay mensaje de éxito
-  useEffect(() => {
-    const mensaje = textoDeEstado(location.state, "message");
-    if (mensaje) setMessage(mensaje);
-  }, [location.state]);
+  const enviar = async (valores: LoginInput) => {
+    setMessage("");
 
-  // Manejar redirección después del login exitoso
-  useEffect(() => {
-    if (loginSuccess && user) {
-      if (user.rol === "admin") {
+    try {
+      const { usuario } = await login(valores);
+      if (usuario?.rol === "admin") {
         void navigate(ROUTES.admin, { replace: true });
       } else {
         void navigate(ROUTES.home, {
@@ -68,15 +71,6 @@ const LoginPage = () => {
           state: { message: "¡Bienvenido!" },
         });
       }
-    }
-  }, [user, loginSuccess, navigate]);
-
-  const enviar = async (valores: LoginInput) => {
-    setMessage("");
-
-    try {
-      await login(valores);
-      setLoginSuccess(true);
     } catch (error) {
       const status = estadoDeError(error);
       const rawMsg = mensajeDeError(error, "") ?? "";

@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
+import { useDismissOnOutsideOrEscape } from "@/shared/hooks/useDismissOnOutsideOrEscape";
 import type {
   DialogoDeUsuario,
   UsuarioDeAdmin,
@@ -75,27 +76,9 @@ const UserCard = ({
   };
 
   // Cerrar menú 3 puntos
-  useEffect(() => {
-    if (!roleMenuOpen) return;
-    const onDown = (e: MouseEvent) => {
-      const destino = e.target as Node;
-      if (
-        menuRef.current &&
-        !menuRef.current.contains(destino) &&
-        !menuBtnRef.current?.contains(destino)
-      )
-        setRoleMenuOpen(false);
-    };
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setRoleMenuOpen(false);
-    };
-    document.addEventListener("mousedown", onDown);
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("mousedown", onDown);
-      document.removeEventListener("keydown", onKey);
-    };
-  }, [roleMenuOpen]);
+  useDismissOnOutsideOrEscape(roleMenuOpen, [menuRef, menuBtnRef], () =>
+    setRoleMenuOpen(false),
+  );
 
   // Par fondo/texto del icono según el rol
   const getRoleIconColors = (role?: string | null) => {

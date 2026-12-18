@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import {
   MapContainer,
   TileLayer,
@@ -7,6 +7,7 @@ import {
   Polyline,
 } from "react-leaflet";
 import L from "leaflet";
+import "leaflet/dist/leaflet.css";
 import type { LatLngExpression, LatLngTuple } from "leaflet";
 import { FiMapPin, FiRefreshCw, FiExternalLink } from "react-icons/fi";
 import type { PaqueteDetallado } from "@/features/package/packageTypes";
@@ -29,7 +30,7 @@ const createCustomIcon = (color: string, destino: string, index: number) => {
     className: "location-marker",
     html: `<div 
       class="location-pin"
-      title="${destino}"
+      title="Destino ${index + 1}: ${destino}"
       style="
         width: 32px;
         height: 32px;
@@ -122,54 +123,6 @@ const RouteMap = ({ paquete }: { paquete?: PaqueteDetallado | null }) => {
       descripcion: cadena("descripcion"),
     };
   });
-
-  useEffect(() => {
-    // Carga diferida del CSS de Leaflet sólo cuando el mapa se monta
-    let cancelled = false;
-    void (async () => {
-      try {
-        await import("leaflet/dist/leaflet.css");
-      } catch (e) {
-        if (!cancelled)
-          console.warn(
-            "No se pudo cargar el CSS de Leaflet de forma diferida",
-            e,
-          );
-      }
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      const locationPins = document.querySelectorAll(".location-pin");
-
-      locationPins.forEach((nodo) => {
-        const pin = nodo as HTMLElement;
-        const location = pin.getAttribute("data-location");
-        const index = pin.getAttribute("data-index");
-
-        pin.addEventListener("mouseenter", () => {
-          pin.style.transform = "scale(1.2)";
-          pin.style.zIndex = "1000";
-          pin.style.boxShadow = "0 6px 20px rgba(0,0,0,0.25)";
-        });
-
-        pin.addEventListener("mouseleave", () => {
-          pin.style.transform = "scale(1)";
-          pin.style.zIndex = "auto";
-          pin.style.boxShadow = "0 4px 12px rgba(0,0,0,0.15)";
-        });
-
-        // Título siempre en español, sin emojis
-        pin.title = `Destino ${index}: ${location}`;
-      });
-    }, 1000);
-
-    return () => clearTimeout(timer);
-  }, [mapKey, destinos]);
 
   const destinosConCoordenadas = destinos.filter(
     (dest) =>

@@ -1,40 +1,13 @@
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
 import { useAuth } from "@/app/AuthContext";
-import { useEffect, useRef, useState } from "react";
 import type { ReactElement } from "react";
 import { ROUTES } from "@/app/routes";
+import { queryKeys } from "@/shared/api/queryKeys";
 
 export type ProtectedRouteProps = {
   children: ReactElement;
   requiredRole?: string | null;
-};
-
-/**
- * Cuanto se aguanta sin ensenar nada antes de admitir que esto va para largo.
- *
- * Por debajo de este umbral, un indicador aparece y desaparece tan rapido que
- * se lee como un parpadeo: molesta mas que el propio tiempo de espera. Por
- * encima, el usuario necesita saber que algo esta pasando.
- */
-const UMBRAL_DE_ESPERA_MS = 400;
-
-const useEsperaLarga = (esperando: boolean) => {
-  const [esLarga, setEsLarga] = useState(false);
-
-  useEffect(() => {
-    if (!esperando) {
-      setEsLarga(false);
-      return;
-    }
-    const id = window.setTimeout(() => {
-      setEsLarga(true);
-    }, UMBRAL_DE_ESPERA_MS);
-    return () => {
-      window.clearTimeout(id);
-    };
-  }, [esperando]);
-
-  return esLarga;
 };
 
 const ProtectedRoute = ({
@@ -46,41 +19,24 @@ const ProtectedRoute = ({
   const navigate = useNavigate();
 
   // Verificación perezosa: si no hay usuario pero podría haber cookie válida, probar una vez
-  const triedOnceRef = useRef(false);
-  const [checking, setChecking] = useState(false);
-  const esperaLarga = useEsperaLarga(loading || checking);
-
-  useEffect(() => {
-    if (loading) return;
-    if (isAuthenticated()) return;
-    if (triedOnceRef.current) return;
-    triedOnceRef.current = true;
-
-    let mounted = true;
-    void (async () => {
+  const debeVerificar = !loading && !isAuthenticated();
+  const verificacion = useQuery({
+    queryKey: [...queryKeys.usuarios.perfil, "verificacion"],
+    queryFn: async () => {
       try {
-        setChecking(true);
-        await updateProfile();
+        return await updateProfile();
       } catch {
-        // Ignorar errores (401 esperado si no hay sesión)
-      } finally {
-        if (mounted) setChecking(false);
+        return null;
       }
-    })();
-
-    return () => {
-      mounted = false;
-    };
-  }, [loading, updateProfile, isAuthenticated]);
+    },
+    enabled: debeVerificar,
+    retry: false,
+    staleTime: 0,
+    refetchOnMount: true,
+  });
+  const checking = debeVerificar && verificacion.isPending;
 
   if (loading || checking) {
-    // Aqui no vale un esqueleto: esta puerta no sabe que pagina viene detras,
-    // asi que dibujar la forma de una seria inventarsela. Lo que si se puede
-    // es no ensenar nada mientras la comprobacion es rapida — ver
-    // `useEsperaLarga`. Una comprobacion de 80 ms que pinta un spinner a
-    // pantalla completa es peor que una que no pinta nada.
-    if (!esperaLarga) return null;
-
     return null;
   }
 

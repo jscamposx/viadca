@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { reverseGeocode } from "@/shared/services/geocodingService";
 import type {
   DatosDeFormularioDePaquete,
@@ -152,29 +152,25 @@ export function usePackageDestinations({
   // El buscador enseña lo que ya hay elegido para el modo actual, así que
   // cambiar de modo rellena la caja en vez de dejarla con el texto del
   // anterior.
-  useEffect(() => {
-    if (selectionMode === "destino") {
-      setSearchValue(formData.destino || "");
-      return;
-    }
-    if (selectionMode === "origen") {
-      setSearchValue(formData.origen || "");
-      return;
-    }
-    if (selectionMode === "nuevo_destino") {
-      setSearchValue("");
-      return;
-    }
+  const valorDelModo = (() => {
+    if (selectionMode === "destino") return formData.destino || "";
+    if (selectionMode === "origen") return formData.origen || "";
+    if (selectionMode === "nuevo_destino") return "";
     const indice = indiceDeModo(selectionMode);
-    if (indice !== null) {
-      setSearchValue(formData.additionalDestinations?.[indice]?.name || "");
+    return indice !== null
+      ? formData.additionalDestinations?.[indice]?.name || ""
+      : null;
+  })();
+
+  const [prevModo, setPrevModo] = useState(selectionMode);
+  const [prevValorDelModo, setPrevValorDelModo] = useState(valorDelModo);
+  if (selectionMode !== prevModo || valorDelModo !== prevValorDelModo) {
+    setPrevModo(selectionMode);
+    setPrevValorDelModo(valorDelModo);
+    if (valorDelModo !== null) {
+      setSearchValue(valorDelModo);
     }
-  }, [
-    selectionMode,
-    formData.origen,
-    formData.destino,
-    formData.additionalDestinations,
-  ]);
+  }
 
   const handlePlaceSelected = useCallback(
     (place?: LugarCrudo | null) => {

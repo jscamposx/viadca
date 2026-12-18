@@ -1,7 +1,8 @@
 import { Outlet, useLocation } from "react-router-dom";
 import AdminNav from "@/features/admin/components/AdminNav";
-import { useState, useEffect, useCallback, useMemo } from "react";
+import { useState, useCallback, useMemo } from "react";
 import type { ReactNode } from "react";
+import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
 import Notification from "@/features/admin/components/Notification";
 import { cn } from "@/shared/utils/cn";
 import { useSEO } from "@/shared/hooks/useSEO";
@@ -120,15 +121,16 @@ const AdminLayout = () => {
   // Una sola llamada cubre las 11 páginas del panel: ninguna debe indexarse.
   useSEO(ADMIN_SEO);
   const location = useLocation();
-  const [isMobile, setIsMobile] = useState(() => {
-    if (typeof window === "undefined") return false;
-    if (typeof window.matchMedia === "function") {
-      return window.matchMedia("(max-width: 1023px)").matches;
-    }
-    return window.innerWidth < 1024;
-  });
-
+  const isMobile = useMediaQuery("(max-width: 1023px)");
+  const [prevIsMobile, setPrevIsMobile] = useState(isMobile);
   const [isSidebarOpen, setSidebarOpen] = useState(false);
+
+  if (isMobile !== prevIsMobile) {
+    setPrevIsMobile(isMobile);
+    if (isMobile) {
+      setSidebarOpen(false);
+    }
+  }
 
   // Detectar si estamos en páginas de creación/edición de paquetes o mayoristas
   const isFormPage =
@@ -139,31 +141,6 @@ const AdminLayout = () => {
 
   // Solo ocultar navbar en móviles cuando estemos en páginas de formulario
   const shouldHideNav = isMobile && isFormPage;
-
-  useEffect(() => {
-    if (
-      typeof window === "undefined" ||
-      typeof window.matchMedia !== "function"
-    ) {
-      return;
-    }
-
-    const mediaQuery = window.matchMedia("(max-width: 1023px)");
-    const sincronizar = (mobile: boolean) => {
-      setIsMobile(mobile);
-      if (mobile) {
-        setSidebarOpen(false);
-      }
-    };
-
-    sincronizar(mediaQuery.matches);
-    const alCambiar = (evento: MediaQueryListEvent) => {
-      sincronizar(evento.matches);
-    };
-
-    mediaQuery.addEventListener("change", alCambiar);
-    return () => mediaQuery.removeEventListener("change", alCambiar);
-  }, []);
 
   return (
     <NotificationProvider>

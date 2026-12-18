@@ -1,4 +1,10 @@
-import { useState, useEffect, useCallback, useRef } from "react";
+import {
+  useState,
+  useEffect,
+  useEffectEvent,
+  useCallback,
+  useRef,
+} from "react";
 import {
   FiImage,
   FiUpload,
@@ -371,36 +377,50 @@ const DestinationImageManager = ({
   initialImages?: ImagenDelGestor[];
   isEdit?: boolean;
 }) => {
-  const [images, setImages] = useState<ImagenDelGestor[]>([]);
+  const tieneIniciales = Boolean(initialImages && initialImages.length > 0);
+  const [images, setImages] = useState<ImagenDelGestor[]>(() =>
+    tieneIniciales ? initialImages : [],
+  );
   // "success" no pinta nada: es el estado en el que ya hay imagenes y no
   // toca ni el spinner ni el vacio.
   const [status, setStatus] = useState<
     "idle" | "loading" | "success" | "error" | "partial" | "no_photos"
-  >("idle");
+  >(() => (tieneIniciales ? "success" : "idle"));
   const [error, setError] = useState<string | null>(null);
-  const [globalUploading, setGlobalUploading] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
   const [draggedIndex, setDraggedIndex] = useState<number | null>(null);
   const [dragOverIndex, setDragOverIndex] = useState<number | null>(null);
   const [allAvailableImages, setAllAvailableImages] = useState<
     ImagenDelGestor[]
-  >([]);
-  const [isInitialized, setIsInitialized] = useState(false);
+  >(() => (tieneIniciales ? initialImages : []));
+  const [isInitialized, setIsInitialized] = useState(() => tieneIniciales);
 
-  // Recalcular bandera global de subida cuando cambia la lista
-  useEffect(() => {
-    const anyUploading = images.some((img) => img.status === "uploading");
-    setGlobalUploading(anyUploading);
-  }, [images]);
+  if (tieneIniciales && !isInitialized) {
+    setImages(initialImages);
+    setAllAvailableImages(initialImages);
+    setStatus("success");
+    setIsInitialized(true);
+  }
 
-  useEffect(() => {
-    if (initialImages && initialImages.length > 0 && !isInitialized) {
-      setImages(initialImages);
-      setAllAvailableImages(initialImages);
-      setStatus("success");
-      setIsInitialized(true);
-    }
-  }, [initialImages, isInitialized]);
+  const globalUploading = images.some((img) => img.status === "uploading");
+
+  const actualizarImagenes = useCallback(
+    (
+      siguiente:
+        | ImagenDelGestor[]
+        | ((prev: ImagenDelGestor[]) => ImagenDelGestor[]),
+    ) => {
+      setImages((prev) => {
+        const next =
+          typeof siguiente === "function" ? siguiente(prev) : siguiente;
+        if (next !== prev) {
+          queueMicrotask(() => onImagesChange?.(next));
+        }
+        return next;
+      });
+    },
+    [onImagesChange],
+  );
 
   // Función para optimizar URLs de imágenes de Pexels
   const optimizePexelsUrl = (url: string) => {
@@ -417,28 +437,6 @@ const DestinationImageManager = ({
   const pexelsFetchInFlightRef = useRef(false);
   const lastDestinationKeyRef = useRef<string | null>(null);
 
-  /**
-   * `images` y `destination` **vigentes**, por ref.
-   *
-   * No es para esquivar al linter: el callback de Pexels deduplica con
-   * `images.some(...)`, o sea que lee el **contenido**, y dependia de
-   * `images.length`. Con la misma longitud y distinto contenido —cambiar
-   * una imagen por otra— deduplicaba contra la lista vieja y podia
-   * volver a meter una repetida.
-   *
-   * Depender de `images` entero habria recreado el callback en cada
-   * cambio de la galeria, y ese callback esta en las dependencias del
-   * efecto de inicializacion de abajo, que es justo el que no debe
-   * volver a pedir a Pexels. El ref arregla la lectura vieja **y** hace
-   * el callback mas estable, no menos.
-   */
-  const imagesRef = useRef(images);
-  const destinationRef = useRef(destination);
-  useEffect(() => {
-    imagesRef.current = images;
-    destinationRef.current = destination;
-  });
-
   const fetchImagesFromPexels = useCallback(
     async (
       destinationInput?: {
@@ -446,6 +444,7 @@ const DestinationImageManager = ({
         lng?: number | string | null;
         name?: string | null;
       } | null,
+      imagenesVigentes: ImagenDelGestor[] = images,
     ) => {
       if (pexelsFetchInFlightRef.current) {
         console.log("⏳ Ignorando fetch Pexels duplicado (en progreso)");
@@ -475,7 +474,7 @@ const DestinationImageManager = ({
           : destinationInput?.name;
 
       if (!destinationName && !hasCoords) {
-        setImages([]);
+        actualizarImagenes([]);
         setAllAvailableImages([]);
         setStatus("idle");
         return;
@@ -557,11 +556,10 @@ const DestinationImageManager = ({
             source: "pexels",
           }));
 
-          const imagenesActuales = imagesRef.current;
-          if (isInitialized && imagenesActuales.length > 0) {
+          if (isInitialized && imagenesVigentes.length > 0) {
             const newUniquePhotos = photoData.filter(
               (newPhoto) =>
-                !imagenesActuales.some(
+                !imagenesVigentes.some(
                   (existingImg) => existingImg.url === newPhoto.url,
                 ),
             );
@@ -570,20 +568,23 @@ const DestinationImageManager = ({
               `📸 Agregando ${newUniquePhotos.length} imágenes de Pexels a galería existente`,
             );
             setAllAvailableImages((prev) => [...prev, ...newUniquePhotos]);
-            setImages((prev) => [...prev, ...newUniquePhotos.slice(0, 5)]);
+            actualizarImagenes((prev) => [
+              ...prev,
+              ...newUniquePhotos.slice(0, 5),
+            ]);
           } else {
             console.log(
               `📸 Generando ${photoData.length} imágenes de Pexels (${photoData.slice(0, 10).length} visibles inicialmente)`,
             );
             setAllAvailableImages(photoData);
-            setImages(photoData.slice(0, 10));
+            actualizarImagenes(photoData.slice(0, 10));
             lastDestinationKeyRef.current = destKey;
           }
 
           setStatus("success");
         } else {
           if (!isInitialized) {
-            setImages([]);
+            actualizarImagenes([]);
             setAllAvailableImages([]);
           }
           setStatus("no_photos");
@@ -596,46 +597,30 @@ const DestinationImageManager = ({
         pexelsFetchInFlightRef.current = false;
       }
     },
-    [isInitialized],
+    [actualizarImagenes, images, isInitialized],
   );
 
   /**
    * Inicializa una sola vez por destino.
-   *
-   * Depende del **nombre** del destino, no del objeto: antes aqui habia
-   * un comentario diciendo "removido destination.lat y destination.lng
-   * para evitar requests multiples", y esa sigue siendo la intencion. Lo
-   * que cambia es que las dos cosas que la regla no podia comprobar
-   * estan escritas como derivados —el nombre, y "no venian imagenes"— y
-   * el objeto entero se lee por ref, asi que el efecto dispara con el
-   * nombre pero pide con las coordenadas vigentes.
    */
   const nombreDelDestino = destination?.name;
   const sinImagenesIniciales = !initialImages || initialImages.length === 0;
+  const dispararFetchPexels = useEffectEvent(() => {
+    void fetchImagesFromPexels(destination, images);
+  });
+  const limpiarSinDestino = useEffectEvent(() => {
+    actualizarImagenes([]);
+    setAllAvailableImages([]);
+    setStatus("idle");
+  });
+
   useEffect(() => {
     if (nombreDelDestino && sinImagenesIniciales && !isInitialized) {
-      void fetchImagesFromPexels(destinationRef.current);
+      dispararFetchPexels();
     } else if (!nombreDelDestino && sinImagenesIniciales) {
-      setImages([]);
-      setAllAvailableImages([]);
-      setStatus("idle");
+      limpiarSinDestino();
     }
-  }, [
-    nombreDelDestino,
-    sinImagenesIniciales,
-    isInitialized,
-    fetchImagesFromPexels,
-  ]);
-
-  const prevImagesRef = useRef<ImagenDelGestor[] | null>(null);
-  useEffect(() => {
-    if (prevImagesRef.current !== images) {
-      onImagesChange?.(images);
-      prevImagesRef.current = images;
-    }
-    // `onImagesChange` es un `useCallback` en `usePackageForm`, y el guard
-    // de arriba hace que un re-render de mas no vuelva a avisar al padre.
-  }, [images, onImagesChange]);
+  }, [nombreDelDestino, sinImagenesIniciales, isInitialized]);
 
   const handleFiles = async (files?: FileList | File[] | null) => {
     // Esta función solo debe manejar archivos subidos por el usuario
@@ -660,8 +645,7 @@ const DestinationImageManager = ({
       uploadProgress: 0,
       nombre: file.name,
     }));
-    // globalUploading se calcula automáticamente en useEffect
-    setImages((prev) => [...prev, ...placeholderEntries]);
+    actualizarImagenes((prev) => [...prev, ...placeholderEntries]);
     setAllAvailableImages((prev) => [...prev, ...placeholderEntries]);
 
     for (let i = 0; i < fileArray.length; i++) {
@@ -743,7 +727,7 @@ const DestinationImageManager = ({
           secure_url: finalEntry.cloudinary_url,
         });
         // Reemplazar placeholder correspondiente
-        setImages((prev) =>
+        actualizarImagenes((prev) =>
           prev.map((img) =>
             img.file === file && img.status === "uploading" ? finalEntry : img,
           ),
@@ -767,7 +751,7 @@ const DestinationImageManager = ({
         if (status === 415) reason = "Tipo de archivo no soportado";
         if (status === 500) reason = "Error interno backend al subir";
         failures.push({ file, reason, status, retriable: status !== 413 });
-        setImages((prev) =>
+        actualizarImagenes((prev) =>
           prev.map((img) =>
             img.file === file && img.status === "uploading"
               ? { ...img, status: "error" as const, errorReason: reason }
@@ -831,7 +815,7 @@ const DestinationImageManager = ({
     } else {
       setFailedUploads([]);
     }
-    // Flag global se recalcula automáticamente en useEffect(images)
+    // globalUploading se deriva en cada render a partir de images
   };
 
   // Estado para fallos reintentar
@@ -849,7 +833,7 @@ const DestinationImageManager = ({
       const file = retriable[i]?.file;
       if (!file) continue;
       // Marcar en UI como re-subiendo
-      setImages((prev) =>
+      actualizarImagenes((prev) =>
         prev.map((img) =>
           img.file === file
             ? { ...img, status: "uploading", errorReason: undefined }
@@ -894,7 +878,7 @@ const DestinationImageManager = ({
           uploadProgress: 100,
         };
         newSuccesses.push(entry);
-        setImages((prev) =>
+        actualizarImagenes((prev) =>
           prev.map((img) => (img.file === file ? entry : img)),
         );
       } catch (err) {
@@ -904,7 +888,7 @@ const DestinationImageManager = ({
           mensajeDeError(err, "Error desconocido") ?? "Error desconocido";
         if (status === 413) reason = "Archivo demasiado grande (413)";
         newFailures.push({ file, reason, status, retriable: status !== 413 });
-        setImages((prev) =>
+        actualizarImagenes((prev) =>
           prev.map((img) =>
             img.file === file
               ? { ...img, status: "error" as const, errorReason: reason }
@@ -914,7 +898,7 @@ const DestinationImageManager = ({
       }
     }
     if (newSuccesses.length) {
-      setImages((prev) => [...prev, ...newSuccesses]);
+      actualizarImagenes((prev) => [...prev, ...newSuccesses]);
       setAllAvailableImages((prev) => [...prev, ...newSuccesses]);
     }
     const mergedFailures = [
@@ -946,7 +930,7 @@ const DestinationImageManager = ({
     // Solo quitamos de la vista actual. Si queremos también removerlo de la lista total:
     // Mantendremos la decisión de removerlo también del catálogo para que no vuelva a aparecer.
     const newAll = allAvailableImages.filter((img) => img.id !== id);
-    setImages(newImages);
+    actualizarImagenes(newImages);
     setAllAvailableImages(newAll);
 
     if (newImages.length === 0) {
@@ -971,7 +955,7 @@ const DestinationImageManager = ({
       (img) => img.source === "user_upload" && img.isUploaded,
     );
 
-    setImages(userUploadedImages);
+    actualizarImagenes(userUploadedImages);
     setAllAvailableImages(userUploadedAll);
 
     if (userUploadedImages.length === 0) {
@@ -1026,7 +1010,7 @@ const DestinationImageManager = ({
     newImages.splice(desde, 1);
     newImages.splice(hasta, 0, draggedImage);
 
-    setImages(newImages);
+    actualizarImagenes(newImages);
 
     // También actualizar en allAvailableImages si la imagen existe allí
     const newAllImages = [...allAvailableImages];
@@ -1089,7 +1073,7 @@ const DestinationImageManager = ({
     );
     if (remaining.length === 0) return;
     const batch = remaining.slice(0, 10);
-    setImages((prev) => [...prev, ...batch]);
+    actualizarImagenes((prev) => [...prev, ...batch]);
   };
 
   return (

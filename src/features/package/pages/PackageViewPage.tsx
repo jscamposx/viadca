@@ -1,14 +1,9 @@
-import {
-  Suspense,
-  lazy,
-  useState,
-  useEffect,
-  useRef,
-  type ReactNode,
-} from "react";
+import { Suspense, lazy, useCallback, useState, type ReactNode } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { ROUTES } from "@/app/routes";
 import { usePackage } from "@/features/package/hooks/usePackage";
+import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
+import { useScrollY } from "@/shared/hooks/useWindowScroll";
 import {
   ImageCarousel,
   Itinerary,
@@ -22,27 +17,29 @@ const RouteMap = lazy(() => import("@/features/package/components/RouteMap"));
 
 /** Monta el mapa solo cuando su contenedor se acerca al viewport. */
 const MapaDiferido = ({ children }: { children: ReactNode }) => {
-  const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(
     () => typeof IntersectionObserver === "undefined",
   );
 
-  useEffect(() => {
-    if (visible) return;
-    const node = ref.current;
-    if (!node) return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setVisible(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: "300px 0px" },
-    );
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [visible]);
+  const ref = useCallback(
+    (node: HTMLDivElement | null) => {
+      if (visible || !node || typeof IntersectionObserver === "undefined") {
+        return;
+      }
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            setVisible(true);
+            observer.disconnect();
+          }
+        },
+        { rootMargin: "300px 0px" },
+      );
+      observer.observe(node);
+      return () => observer.disconnect();
+    },
+    [visible],
+  );
 
   if (!visible) {
     return <div ref={ref} className="h-full w-full" aria-hidden="true" />;
@@ -312,8 +309,8 @@ function PackageViewPage() {
   const navigate = useNavigate();
   const { paquete, loading, error, accessDenied, refetch } = usePackage(url);
   const [isLiked, setIsLiked] = useState(false);
-  const [scrollY, setScrollY] = useState(0);
-  const [isSmallScreen, setIsSmallScreen] = useState(false);
+  const scrollY = useScrollY();
+  const isSmallScreen = useMediaQuery("(max-width: 767px)");
   // Estados legacy eliminados en favor de ExpandableContent
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
@@ -355,20 +352,6 @@ function PackageViewPage() {
     };
   }
   useSEO(seoConfig);
-
-  useEffect(() => {
-    const handleScroll = () => setScrollY(window.scrollY);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  // Detectar pantallas pequeñas para ajustar parallax y otros detalles de UX
-  useEffect(() => {
-    const check = () => setIsSmallScreen(window.innerWidth < 768);
-    check();
-    window.addEventListener("resize", check);
-    return () => window.removeEventListener("resize", check);
-  }, []);
 
   const isMobile = () => {
     // `userAgentData` es Chromium y aun no esta en los tipos del DOM.

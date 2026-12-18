@@ -1,4 +1,5 @@
-import { useEffect, useState, useMemo } from "react";
+import { useState, useMemo } from "react";
+import { useScrolledPast } from "@/shared/hooks/useWindowScroll";
 import { cn } from "@/shared/utils/cn";
 import { aTexto } from "@/shared/utils/aTexto";
 import { createPortal } from "react-dom";
@@ -723,15 +724,7 @@ const DestinationsPage = () => {
 
 // Botón flotante para volver arriba
 const ScrollTopButton = () => {
-  const [visible, setVisible] = useState(false);
-  useEffect(() => {
-    const onScroll = () => {
-      setVisible(window.scrollY > 400);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  const visible = useScrolledPast(400);
   const btn = (
     <button
       type="button"

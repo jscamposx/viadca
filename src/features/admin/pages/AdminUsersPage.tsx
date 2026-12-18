@@ -1,7 +1,6 @@
 import {
   useId,
   useState,
-  useEffect,
   useMemo,
   lazy,
   Suspense,
@@ -46,6 +45,10 @@ const AdminUsersPage = () => {
   const fieldId = useId();
   const { user: currentUser } = useAuth();
   const { notify } = useNotifications();
+  // Búsqueda y filtros en la URL (regla 2.2): un filtrado del panel se
+  // puede recargar, deshacer con atrás y pasar a otro administrador.
+  const [searchTerm, setSearchTerm] = useUrlParam("q", "");
+  const deferredSearch = useDeferredValue(searchTerm);
   const {
     users,
     loading,
@@ -61,16 +64,8 @@ const AdminUsersPage = () => {
     totalPages,
     totalItems,
     goToPage,
-    // búsqueda backend
-    search,
-    setSearch,
     isInitialized, // <-- añadido
-  } = useUsers();
-
-  // Búsqueda y filtros en la URL (regla 2.2): un filtrado del panel se
-  // puede recargar, deshacer con atrás y pasar a otro administrador.
-  const [searchTerm, setSearchTerm] = useUrlParam("q", "");
-  const deferredSearch = useDeferredValue(searchTerm);
+  } = useUsers(1, 10, deferredSearch);
   const [roleFilter, setRoleFilter] = useUrlParam("rol", "todos");
   const [verificationFilter, setVerificationFilter] = useUrlParam(
     "verificacion",
@@ -287,13 +282,6 @@ const AdminUsersPage = () => {
       newRole,
     });
   };
-
-  useEffect(() => {
-    // Evitar setSearch redundante que causaría un segundo fetch inmediato.
-    if ((deferredSearch || "") !== (search || "")) {
-      setSearch(deferredSearch || "");
-    }
-  }, [deferredSearch, setSearch, search]);
 
   // `useUsers` siempre devolvio `error` y esta pagina no lo pintaba: si la
   // peticion fallaba, el administrador leia el estado vacio ("no hay

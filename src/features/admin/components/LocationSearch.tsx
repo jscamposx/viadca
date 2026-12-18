@@ -1,4 +1,6 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { useDebouncedValue } from "@/shared/hooks/useDebouncedValue";
 import { searchLocations } from "@/shared/services/geocodingService";
 import type { LugarEncontrado } from "@/shared/services/geocodingService";
 import { FiSearch, FiMapPin, FiX } from "react-icons/fi";
@@ -25,28 +27,19 @@ const LocationSearch = ({
   onSearchValueChange: (valor: string) => void;
   placeholder?: string;
 }) => {
-  const [results, setResults] = useState<LugarEncontrado[]>([]);
-  const [loading, setLoading] = useState(false);
-  const [showResults, setShowResults] = useState(false);
+  const [resultsOpen, setResultsOpen] = useState(false);
   const [userIsTyping, setUserIsTyping] = useState(false);
+  const debouncedQuery = useDebouncedValue(searchValue.trim(), 400);
+  const consultaHabilitada = userIsTyping && debouncedQuery.length >= 2;
 
-  useEffect(() => {
-    const timer = setTimeout(async () => {
-      if (searchValue && searchValue.length >= 2 && userIsTyping) {
-        setLoading(true);
-        const searchResults = await searchLocations(searchValue);
+  const { data: results = [], isFetching: loading } = useQuery({
+    queryKey: ["geocoding", "search", debouncedQuery],
+    queryFn: () => searchLocations(debouncedQuery),
+    enabled: consultaHabilitada,
+    staleTime: 5 * 60_000,
+  });
 
-        setResults(searchResults);
-        setShowResults(true);
-        setLoading(false);
-      } else {
-        setResults([]);
-        setShowResults(false);
-      }
-    }, 400);
-
-    return () => clearTimeout(timer);
-  }, [searchValue, userIsTyping]);
+  const showResults = consultaHabilitada && resultsOpen;
 
   const handleSelect = (result: LugarEncontrado) => {
     onPlaceSelected({
@@ -59,20 +52,19 @@ const LocationSearch = ({
       municipality: result.municipality,
     });
     onSearchValueChange("");
-    setShowResults(false);
-    setResults([]);
+    setResultsOpen(false);
     setUserIsTyping(false);
   };
 
   const handleClear = () => {
     onSearchValueChange("");
-    setResults([]);
-    setShowResults(false);
+    setResultsOpen(false);
     setUserIsTyping(false);
   };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setUserIsTyping(true);
+    setResultsOpen(true);
     onSearchValueChange(e.target.value);
   };
 
@@ -86,7 +78,10 @@ const LocationSearch = ({
           type="text"
           value={searchValue}
           onChange={handleInputChange}
-          onFocus={() => setUserIsTyping(true)}
+          onFocus={() => {
+            setUserIsTyping(true);
+            setResultsOpen(true);
+          }}
           onBlur={() => setTimeout(() => setUserIsTyping(false), 200)}
           placeholder={placeholder}
           className="w-full rounded-card border border-border-subtle bg-card py-2 pr-10 pl-8 text-base focus:border-transparent focus:ring-2 focus:ring-accent/30 sm:py-3 sm:pr-11 sm:pl-10"

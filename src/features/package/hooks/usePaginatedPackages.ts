@@ -27,12 +27,35 @@ export type FiltrosDePaquete = Record<string, string | number | boolean>;
  * se guarda bajo su propia clave, así que una petición vieja no puede
  * pisar a la nueva.
  */
-export const usePaginatedPackages = (initialPage = 1, initialLimit = 6) => {
+export type OpcionesControladasPaquetes = {
+  search?: string;
+  filters?: FiltrosDePaquete;
+};
+
+export const usePaginatedPackages = (
+  initialPage = 1,
+  initialLimit = 6,
+  controlled?: OpcionesControladasPaquetes,
+) => {
   const queryClient = useQueryClient();
   const [page, setPage] = useState(initialPage);
   const [limit, setLimit] = useState(initialLimit);
-  const [search, setSearchState] = useState("");
-  const [filters, setFiltersState] = useState<FiltrosDePaquete>({});
+  const [internalSearch, setSearchState] = useState("");
+  const [internalFilters, setFiltersState] = useState<FiltrosDePaquete>({});
+
+  const search =
+    controlled?.search !== undefined ? controlled.search : internalSearch;
+  const filters =
+    controlled?.filters !== undefined ? controlled.filters : internalFilters;
+
+  const filtersKey = JSON.stringify(filters);
+  const [prevSearch, setPrevSearch] = useState(search);
+  const [prevFiltersKey, setPrevFiltersKey] = useState(filtersKey);
+  if (search !== prevSearch || filtersKey !== prevFiltersKey) {
+    setPrevSearch(search);
+    setPrevFiltersKey(filtersKey);
+    setPage(1);
+  }
 
   const queryKey = queryKeys.paquetes.paginados({
     page,
@@ -89,10 +112,6 @@ export const usePaginatedPackages = (initialPage = 1, initialLimit = 6) => {
     [queryClient, queryKey],
   );
 
-  // `useCallback` + reemplazo completo (no merge): `AdminPackagesPage` pasa
-  // `setFilters` en las dependencias de un `useEffect` y envía `{}` cuando el
-  // usuario limpia filtros. Si no fuera estable entraría en bucle infinito, y
-  // si hiciera `{ ...prev, ...f }` nunca limpiaría las claves anteriores.
   const setSearch = useCallback((q?: string | null) => {
     const siguiente = q || "";
     setSearchState((prev) => {

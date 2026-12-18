@@ -1,13 +1,13 @@
-import { Suspense, lazy, useEffect, useRef, useState } from "react";
+import { Suspense, lazy, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { useAuth } from "@/app/AuthContext";
 import { PUBLIC_NAV_LINKS, ROUTES } from "@/app/routes";
 import { cn } from "@/shared/utils/cn";
 import Button from "@/shared/components/ui/Button";
+import { useDismissOnOutsideOrEscape } from "@/shared/hooks/useDismissOnOutsideOrEscape";
 import {
   useActiveSection,
-  useClickOutside,
   useDisplayUser,
   useHeaderHeight,
   useNavScroll,
@@ -51,25 +51,20 @@ const UnifiedNav = ({
   const userBtnRef = useRef<HTMLButtonElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
-  const hasSectionNav = sectionLinks.length > 0;
   const { isScrolled, scrollProgress } = useNavScroll();
-  const headerHeight = useHeaderHeight(headerRef, [
-    isScrolled,
-    hasSectionNav,
-    sectionLinks.length,
-  ]);
+  const headerHeight = useHeaderHeight(headerRef);
   const activeSectionId = useActiveSection(sectionLinks, headerHeight);
   const { displayName, displayEmail, userInitial } = useDisplayUser(user);
-  useClickOutside(
-    [dropdownRef, userBtnRef],
-    () => setUserMenuOpen(false),
-    userMenuOpen,
+  useDismissOnOutsideOrEscape(userMenuOpen, [dropdownRef, userBtnRef], () =>
+    setUserMenuOpen(false),
   );
 
-  useEffect(() => {
+  const [prevPathname, setPrevPathname] = useState(location.pathname);
+  if (location.pathname !== prevPathname) {
+    setPrevPathname(location.pathname);
     setMobileOpen(false);
     setUserMenuOpen(false);
-  }, [location.pathname]);
+  }
 
   const sobreImagen = transparentOnTop && !isScrolled && !mobileOpen;
   const scrollToSection = useScrollToSection(headerHeight);

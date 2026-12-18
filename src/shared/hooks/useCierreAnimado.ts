@@ -26,13 +26,12 @@ export default function useCierreAnimado(
   nodoRef: RefObject<HTMLElement | null>,
 ) {
   const [montado, setMontado] = useState(abierto);
+  if (abierto && !montado) {
+    setMontado(true);
+  }
 
   useEffect(() => {
-    if (abierto) {
-      setMontado(true);
-      return;
-    }
-    if (!montado) return;
+    if (abierto || !montado) return;
 
     const nodo = nodoRef.current;
     if (!nodo) {

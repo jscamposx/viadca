@@ -1,5 +1,5 @@
-import { useId, useState, useMemo, useEffect } from "react";
-import { useController, useFormContext, useWatch } from "react-hook-form";
+import { useId, useState, useMemo } from "react";
+import { useController, useFormContext } from "react-hook-form";
 import {
   FiDollarSign,
   FiPercent,
@@ -20,7 +20,22 @@ import {
   aEnteroDeFormulario,
   aNumeroDeFormulario,
 } from "@/features/admin/packageFormTypes";
-import type { DatosDeFormularioDePaquete } from "@/features/admin/packageFormTypes";
+import type {
+  DatosDeFormularioDePaquete,
+  NumeroDeFormulario,
+} from "@/features/admin/packageFormTypes";
+
+const calcularTotalParaGuardar = (
+  baseRaw: NumeroDeFormulario | undefined,
+  descRaw: NumeroDeFormulario | undefined,
+) => {
+  const montoBase = aNumeroDeFormulario(baseRaw);
+  const desc = aNumeroDeFormulario(descRaw);
+  const validDesc =
+    desc > 0 && desc <= montoBase ? desc : desc > montoBase ? montoBase : 0;
+  const finalPrice = montoBase - validDesc;
+  return finalPrice ? String(finalPrice) : "";
+};
 
 /**
  * Los precios del paquete.
@@ -60,9 +75,37 @@ const PricingForm = () => {
   } = useFormContext<DatosDeFormularioDePaquete>();
 
   // El total antes de descuento es el campo que se edita; `precio_total`
-  // es el que se guarda, y se deriva más abajo.
-  const base = useNumericField("precio_original");
-  const descuento = useNumericField("descuento");
+  // es el que se guarda, y se sincroniza directamente en `onChange`.
+  const sincronizarPrecioTotal = (
+    siguienteBase: NumeroDeFormulario | undefined,
+    siguienteDesc: NumeroDeFormulario | undefined,
+    tocado: boolean,
+  ) => {
+    const siguienteTotal = calcularTotalParaGuardar(
+      siguienteBase,
+      siguienteDesc,
+    );
+    if (getValues("precio_total") !== siguienteTotal) {
+      setValue("precio_total", siguienteTotal, {
+        shouldValidate: tocado,
+      });
+    }
+  };
+
+  const base = useNumericField("precio_original", "miles", (valor) => {
+    sincronizarPrecioTotal(
+      valor,
+      getValues("descuento"),
+      base.tocado || descuento.tocado,
+    );
+  });
+  const descuento = useNumericField("descuento", "miles", (valor) => {
+    sincronizarPrecioTotal(
+      getValues("precio_original"),
+      valor,
+      base.tocado || descuento.tocado,
+    );
+  });
   const anticipo = useNumericField("anticipo");
   const personas = useNumericField("personas", "personas");
   const vuelo = useNumericField("precio_vuelo");
@@ -77,23 +120,12 @@ const PricingForm = () => {
   const MONEDAS = ["MXN", "USD"];
 
   // Los desgloses opcionales: pura decisión de pantalla, no van al
-  // backend. En edición los precios llegan cuando responde la API, que
-  // puede ser después de montar esta sección, así que un valor > 0 que
-  // aparece tarde también los enciende.
-  const [enableVuelo, setEnableVuelo] = useState(
-    () => Number(getValues("precio_vuelo")) > 0,
-  );
-  const [enableHospedaje, setEnableHospedaje] = useState(
-    () => Number(getValues("precio_hospedaje")) > 0,
-  );
-  useEffect(() => {
-    if (Number(vuelo.value) > 0) setEnableVuelo(true);
-  }, [vuelo.value]);
-  useEffect(() => {
-    if (Number(hospedaje.value) > 0) setEnableHospedaje(true);
-  }, [hospedaje.value]);
-
-  const precioTotalGuardado = useWatch({ control, name: "precio_total" });
+  // backend. Si en edición llega un precio > 0 desde la API, se enciende
+  // automáticamente al derivar del valor vigente.
+  const [enableVueloManual, setEnableVueloManual] = useState(false);
+  const [enableHospedajeManual, setEnableHospedajeManual] = useState(false);
+  const enableVuelo = enableVueloManual || Number(vuelo.value) > 0;
+  const enableHospedaje = enableHospedajeManual || Number(hospedaje.value) > 0;
 
   const formatCurrency = (value?: number | null) => {
     if (!value || isNaN(value)) return formatPrecio(0, moneda);
@@ -156,30 +188,6 @@ const PricingForm = () => {
     hospedaje.value,
     enableVuelo,
     enableHospedaje,
-  ]);
-
-  // El precio que se guarda, derivado del que se teclea. Un solo
-  // sentido, y solo se escribe si cambió: `setValue` redibuja la página
-  // entera, que lee el formulario completo.
-  const finalParaGuardar = calculations.precioFinal
-    ? String(calculations.precioFinal)
-    : "";
-  useEffect(() => {
-    if (precioTotalGuardado !== finalParaGuardar) {
-      setValue("precio_total", finalParaGuardar, {
-        // Validar solo si el administrador ya pasó por el campo: en
-        // edición este efecto corre al montar, y marcar en rojo un
-        // paquete viejo que nadie ha tocado sería mentir (el PATCH no
-        // exige el precio).
-        shouldValidate: base.tocado || descuento.tocado,
-      });
-    }
-  }, [
-    finalParaGuardar,
-    precioTotalGuardado,
-    setValue,
-    base.tocado,
-    descuento.tocado,
   ]);
 
   const descuentoExcede =
@@ -492,7 +500,7 @@ const PricingForm = () => {
                 className="h-5 w-5 shrink-0 rounded-control border-2 border-border-subtle text-accent transition-all focus:ring-2 focus:ring-accent/30"
                 checked={enableVuelo}
                 onChange={(e) => {
-                  setEnableVuelo(e.target.checked);
+                  setEnableVueloManual(e.target.checked);
                   if (!e.target.checked) setValue("precio_vuelo", "");
                 }}
               />
@@ -541,7 +549,7 @@ const PricingForm = () => {
                 className="h-5 w-5 shrink-0 rounded-control border-2 border-border-subtle text-success transition-all focus:ring-2 focus:ring-success/30"
                 checked={enableHospedaje}
                 onChange={(e) => {
-                  setEnableHospedaje(e.target.checked);
+                  setEnableHospedajeManual(e.target.checked);
                   if (!e.target.checked) setValue("precio_hospedaje", "");
                 }}
               />

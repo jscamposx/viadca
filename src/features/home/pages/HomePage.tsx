@@ -1,8 +1,8 @@
 import {
   Suspense,
   lazy,
+  useCallback,
   useEffect,
-  useRef,
   useState,
   type ReactNode,
 } from "react";
@@ -52,7 +52,6 @@ const RefrescarScrollTrigger = () => {
 
 /** Monta las secciones bajo el pliegue al interactuar, acercarse al viewport o abrir un `#ancla`. */
 const SeccionesBajoPliegue = ({ children }: { children: ReactNode }) => {
-  const sentinelRef = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(
     () =>
       typeof IntersectionObserver === "undefined" ||
@@ -60,32 +59,35 @@ const SeccionesBajoPliegue = ({ children }: { children: ReactNode }) => {
         (window.location.hash.length > 0 || window.scrollY > 0)),
   );
 
-  useEffect(() => {
-    if (visible) return;
-    const node = sentinelRef.current;
-    if (!node) return;
-    const activar = () => {
-      setVisible(true);
-    };
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          activar();
-        }
-      },
-      { rootMargin: "200px 0px" },
-    );
-    observer.observe(node);
-    for (const ev of EVENTOS_DE_DESPLAZAMIENTO) {
-      window.addEventListener(ev, activar, { passive: true, once: true });
-    }
-    return () => {
-      observer.disconnect();
-      for (const ev of EVENTOS_DE_DESPLAZAMIENTO) {
-        window.removeEventListener(ev, activar);
+  const sentinelRef = useCallback(
+    (node: HTMLDivElement | null) => {
+      if (visible || !node || typeof IntersectionObserver === "undefined") {
+        return;
       }
-    };
-  }, [visible]);
+      const activar = () => {
+        setVisible(true);
+      };
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            activar();
+          }
+        },
+        { rootMargin: "200px 0px" },
+      );
+      observer.observe(node);
+      for (const ev of EVENTOS_DE_DESPLAZAMIENTO) {
+        window.addEventListener(ev, activar, { passive: true, once: true });
+      }
+      return () => {
+        observer.disconnect();
+        for (const ev of EVENTOS_DE_DESPLAZAMIENTO) {
+          window.removeEventListener(ev, activar);
+        }
+      };
+    },
+    [visible],
+  );
 
   if (!visible) {
     return (

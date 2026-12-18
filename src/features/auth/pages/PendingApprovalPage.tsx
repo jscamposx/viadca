@@ -1,5 +1,4 @@
-import { useEffect } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, Navigate } from "react-router-dom";
 import { useAuth } from "@/app/AuthContext";
 import {
   FiClock,
@@ -21,13 +20,10 @@ import { usePageSeo } from "@/app/usePageSeo";
 const PendingApprovalPage = () => {
   usePageSeo(ROUTES.pendingApproval);
   const { user, logout, updateProfile } = useAuth();
-  const navigate = useNavigate();
 
-  useEffect(() => {
-    if (user && user.rol === "admin") {
-      void navigate(ROUTES.admin, { replace: true });
-    }
-  }, [user, navigate]);
+  if (user && user.rol === "admin") {
+    return <Navigate to={ROUTES.admin} replace />;
+  }
 
   const handleRefresh = async () => {
     try {

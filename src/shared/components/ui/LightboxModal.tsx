@@ -1,6 +1,14 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useEffectEvent,
+  useRef,
+  useState,
+} from "react";
+import type { Touch as ReactTouch, TouchEvent as ReactTouchEvent } from "react";
 import { createPortal, flushSync } from "react-dom";
 
+import { useBodyScrollLock } from "@/shared/hooks/useBodyScrollLock";
 import { cn } from "@/shared/utils/cn";
 import {
   FiX,
@@ -116,7 +124,6 @@ export default function LightboxModal({
 }: LightboxModalProps) {
   const [index, setIndex] = useState(startIndex);
   const dialogoRef = useRef<HTMLDivElement>(null);
-  const imgWrapperRef = useRef<HTMLDivElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
   const [cerrando, setCerrando] = useState(false);
   const [scale, setScale] = useState(1);
@@ -124,43 +131,40 @@ export default function LightboxModal({
   const lastTouchRef = useRef({ t: 0, x: 0, y: 0 });
   const pinchRef = useRef({ active: false, dist: 0, startScale: 1 });
   const panRef = useRef({ dragging: false, x: 0, y: 0 });
+  const gestureRef = useRef({
+    startX: 0,
+    startY: 0,
+    isSwiping: false,
+    moved: false,
+  });
 
-  /**
-   * Los dos navegadores, estables mientras no cambie el numero de
-   * imagenes. Van aqui arriba y no junto al resto porque un array de
-   * dependencias se evalua **en el render**, no cuando el efecto corre:
-   * antes funcionaban declarados mas abajo solo porque nadie los
-   * nombraba en un array.
-   *
-   * Mueven el indice con la forma funcional de `setIndex`, asi que no
-   * capturan un indice viejo; lo unico que capturan es `images.length`.
-   */
-  const goPrev = useCallback(
-    () => setIndex((i) => (i - 1 + images.length) % images.length),
-    [images.length],
-  );
-  const goNext = useCallback(
-    () => setIndex((i) => (i + 1) % images.length),
-    [images.length],
-  );
+  const [prevIsOpen, setPrevIsOpen] = useState(isOpen);
+  const [prevStartIndex, setPrevStartIndex] = useState(startIndex);
+  if (isOpen !== prevIsOpen || startIndex !== prevStartIndex) {
+    setPrevIsOpen(isOpen);
+    setPrevStartIndex(startIndex);
+    if (!isOpen) {
+      setCerrando(false);
+    } else {
+      setIndex(startIndex);
+    }
+  }
 
-  /**
-   * El bloqueo del scroll va en su propio efecto, y no junto al listener
-   * de teclado como estaba.
-   *
-   * Si se re-ejecutara al cambiar un manejador, `originalOverflow` se
-   * leeria ya como `"hidden"` y la limpieza restauraria `"hidden"` en vez
-   * del valor real: el scroll de la pagina se quedaria bloqueado al
-   * cerrar el visor. Depende solo de si esta abierto.
-   */
-  useEffect(() => {
-    if (!isOpen) return;
-    const originalOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = originalOverflow;
-    };
-  }, [isOpen]);
+  const goPrev = useCallback(() => {
+    if (images.length === 0) return;
+    const siguiente = (index - 1 + images.length) % images.length;
+    setIndex(siguiente);
+    onIndexChange?.(siguiente);
+  }, [index, images.length, onIndexChange]);
+
+  const goNext = useCallback(() => {
+    if (images.length === 0) return;
+    const siguiente = (index + 1) % images.length;
+    setIndex(siguiente);
+    onIndexChange?.(siguiente);
+  }, [index, images.length, onIndexChange]);
+
+  useBodyScrollLock(isOpen);
 
   /**
    * Cerrar con la animacion de salida puesta.
@@ -200,18 +204,20 @@ export default function LightboxModal({
     });
   }, [cerrando, onClose]);
 
+  const alPulsarTecla = useEffectEvent((e: KeyboardEvent) => {
+    if (e.key === "Escape") cerrar();
+    if (e.key === "ArrowRight") goNext();
+    if (e.key === "ArrowLeft") goPrev();
+  });
+
   useEffect(() => {
     if (!isOpen) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") cerrar();
-      if (e.key === "ArrowRight") goNext();
-      if (e.key === "ArrowLeft") goPrev();
-    };
+    const onKeyDown = (e: KeyboardEvent) => alPulsarTecla(e);
     document.addEventListener("keydown", onKeyDown);
     return () => {
       document.removeEventListener("keydown", onKeyDown);
     };
-  }, [isOpen, cerrar, goNext, goPrev]);
+  }, [isOpen]);
 
   /**
    * Foco: atrapar dentro, entrar al abrir, devolver al cerrar.
@@ -282,27 +288,6 @@ export default function LightboxModal({
   }, [isOpen]);
 
   /**
-   * Rearmar al cerrarse de verdad.
-   *
-   * Se resetea cuando el padre ya ha volteado `isOpen`, **no** justo despues
-   * de llamar a `onClose`. El orden importa: con `cerrando` en `false` y el
-   * visor todavia abierto hay un render con la clase de **entrada** puesta,
-   * asi que la animacion de apertura se reproduce durante un frame antes de
-   * desmontar. Un parpadeo.
-   */
-  useEffect(() => {
-    if (!isOpen) setCerrando(false);
-  }, [isOpen]);
-
-  useEffect(() => {
-    if (isOpen) setIndex(startIndex);
-  }, [isOpen, startIndex]);
-
-  useEffect(() => {
-    onIndexChange?.(index);
-  }, [index, onIndexChange]);
-
-  /**
    * Alternar zoom. Es la misma accion del doble clic y del boton de la
    * barra: el doble clic no se podia ejecutar sin raton, y era la unica
    * forma de ampliar.
@@ -314,120 +299,105 @@ export default function LightboxModal({
   };
 
   // Gestos para mobile: swipe, pinch-to-zoom, double tap
-  useEffect(() => {
-    if (!isOpen) return;
-    const el = imgWrapperRef.current;
-    if (!el) return;
+  const getTouchDistance = (t1: ReactTouch, t2: ReactTouch) => {
+    const dx = t1.clientX - t2.clientX;
+    const dy = t1.clientY - t2.clientY;
+    return Math.sqrt(dx * dx + dy * dy);
+  };
 
-    let startX = 0;
-    let startY = 0;
-    let isSwiping = false;
-    let moved = false;
+  const handleTouchStart = (e: ReactTouchEvent<HTMLDivElement>) => {
+    const dedo1 = e.touches[0];
+    const dedo2 = e.touches[1];
+    if (e.touches.length === 1 && dedo1) {
+      gestureRef.current = {
+        startX: dedo1.clientX,
+        startY: dedo1.clientY,
+        isSwiping: true,
+        moved: false,
+      };
+      panRef.current.dragging = scale > 1; // solo pan cuando zoom>1
+      panRef.current.x = translate.x;
+      panRef.current.y = translate.y;
+    } else if (dedo1 && dedo2) {
+      pinchRef.current.active = true;
+      pinchRef.current.dist = getTouchDistance(dedo1, dedo2);
+      pinchRef.current.startScale = scale;
+    }
+  };
 
-    const getDistance = (t1: Touch, t2: Touch) => {
-      const dx = t1.clientX - t2.clientX;
-      const dy = t1.clientY - t2.clientY;
-      return Math.sqrt(dx * dx + dy * dy);
-    };
+  const handleTouchMove = (e: ReactTouchEvent<HTMLDivElement>) => {
+    const dedo1 = e.touches[0];
+    const dedo2 = e.touches[1];
+    if (pinchRef.current.active && dedo1 && dedo2) {
+      const newDist = getTouchDistance(dedo1, dedo2);
+      const newScale = Math.min(
+        3,
+        Math.max(
+          1,
+          (newDist / pinchRef.current.dist) * pinchRef.current.startScale,
+        ),
+      );
+      setScale(newScale);
+      gestureRef.current.moved = true;
+      return;
+    }
 
-    const onTouchStart = (e: TouchEvent) => {
-      const [dedo1, dedo2] = e.touches;
-      if (e.touches.length === 1 && dedo1) {
-        startX = dedo1.clientX;
-        startY = dedo1.clientY;
-        isSwiping = true;
-        moved = false;
-        panRef.current.dragging = scale > 1; // solo pan cuando zoom>1
-        panRef.current.x = translate.x;
-        panRef.current.y = translate.y;
-      } else if (dedo1 && dedo2) {
-        pinchRef.current.active = true;
-        pinchRef.current.dist = getDistance(dedo1, dedo2);
-        pinchRef.current.startScale = scale;
+    if (!gestureRef.current.isSwiping || e.touches.length !== 1 || !dedo1) {
+      return;
+    }
+    const dx = dedo1.clientX - gestureRef.current.startX;
+    const dy = dedo1.clientY - gestureRef.current.startY;
+
+    if (scale > 1 && panRef.current.dragging) {
+      setTranslate({ x: panRef.current.x + dx, y: panRef.current.y + dy });
+      gestureRef.current.moved = true;
+      return;
+    }
+
+    // Swipe horizontal para cambiar imagen
+    if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 30) {
+      gestureRef.current.moved = true;
+    }
+  };
+
+  const handleTouchEnd = (e: ReactTouchEvent<HTMLDivElement>) => {
+    if (pinchRef.current.active && e.touches.length < 2) {
+      pinchRef.current.active = false;
+    }
+
+    const soltado = e.changedTouches[0];
+    if (!gestureRef.current.moved && e.changedTouches.length === 1 && soltado) {
+      // Double tap para zoom toggle
+      const now = Date.now();
+      const last = lastTouchRef.current;
+      const dt = now - last.t;
+      const x = soltado.clientX;
+      const y = soltado.clientY;
+      if (dt < 250) {
+        const nextScale = scale > 1 ? 1 : 2;
+        setScale(nextScale);
+        if (nextScale === 1) setTranslate({ x: 0, y: 0 });
       }
-    };
+      lastTouchRef.current = { t: now, x, y };
+    }
 
-    const onTouchMove = (e: TouchEvent) => {
-      const [dedo1, dedo2] = e.touches;
-      if (pinchRef.current.active && dedo1 && dedo2) {
-        const newDist = getDistance(dedo1, dedo2);
-        const newScale = Math.min(
-          3,
-          Math.max(
-            1,
-            (newDist / pinchRef.current.dist) * pinchRef.current.startScale,
-          ),
-        );
-        setScale(newScale);
-        moved = true;
-        return;
+    if (
+      gestureRef.current.isSwiping &&
+      !pinchRef.current.active &&
+      scale === 1 &&
+      e.changedTouches.length === 1 &&
+      soltado
+    ) {
+      const dx = soltado.clientX - gestureRef.current.startX;
+      if (Math.abs(dx) > 50) {
+        if (dx < 0) goNext();
+        else goPrev();
       }
+    }
 
-      if (!isSwiping || e.touches.length !== 1 || !dedo1) return;
-      const dx = dedo1.clientX - startX;
-      const dy = dedo1.clientY - startY;
-
-      if (scale > 1 && panRef.current.dragging) {
-        setTranslate({ x: panRef.current.x + dx, y: panRef.current.y + dy });
-        moved = true;
-        return;
-      }
-
-      // Swipe horizontal para cambiar imagen
-      if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 30) {
-        moved = true;
-      }
-    };
-
-    const onTouchEnd = (e: TouchEvent) => {
-      if (pinchRef.current.active && e.touches.length < 2) {
-        pinchRef.current.active = false;
-      }
-
-      const soltado = e.changedTouches[0];
-      if (!moved && e.changedTouches.length === 1 && soltado) {
-        // Double tap para zoom toggle
-        const now = Date.now();
-        const last = lastTouchRef.current;
-        const dt = now - last.t;
-        const x = soltado.clientX;
-        const y = soltado.clientY;
-        if (dt < 250) {
-          const nextScale = scale > 1 ? 1 : 2;
-          setScale(nextScale);
-          if (nextScale === 1) setTranslate({ x: 0, y: 0 });
-        }
-        lastTouchRef.current = { t: now, x, y };
-      }
-
-      if (
-        isSwiping &&
-        !pinchRef.current.active &&
-        scale === 1 &&
-        e.changedTouches.length === 1 &&
-        soltado
-      ) {
-        const dx = soltado.clientX - startX;
-        if (Math.abs(dx) > 50) {
-          if (dx < 0) goNext();
-          else goPrev();
-        }
-      }
-
-      isSwiping = false;
-      panRef.current.dragging = false;
-    };
-
-    el.addEventListener("touchstart", onTouchStart, { passive: true });
-    el.addEventListener("touchmove", onTouchMove, { passive: true });
-    el.addEventListener("touchend", onTouchEnd, { passive: true });
-
-    return () => {
-      el.removeEventListener("touchstart", onTouchStart);
-      el.removeEventListener("touchmove", onTouchMove);
-      el.removeEventListener("touchend", onTouchEnd);
-    };
-  }, [isOpen, scale, translate.x, translate.y, goNext, goPrev]);
+    gestureRef.current.isSwiping = false;
+    panRef.current.dragging = false;
+  };
 
   // Importante: el guard debe ir después de declarar TODOS los hooks
   if (!isOpen) return null;
@@ -531,9 +501,11 @@ export default function LightboxModal({
 
       {/* Contenido */}
       <div
-        ref={imgWrapperRef}
         role="presentation"
         onDoubleClick={toggleZoom}
+        onTouchStart={handleTouchStart}
+        onTouchMove={handleTouchMove}
+        onTouchEnd={handleTouchEnd}
         className={cn(
           "z-10 flex h-full max-h-[85dvh] w-full max-w-[95vw] items-center justify-center overflow-hidden px-4 select-none",
           // Se puede animar `transform` aqui porque este envoltorio **no

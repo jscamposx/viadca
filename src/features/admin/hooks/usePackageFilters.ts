@@ -1,4 +1,4 @@
-import { useCallback, useDeferredValue, useEffect, useMemo } from "react";
+import { useCallback, useDeferredValue, useMemo } from "react";
 import { useUrlParam } from "@/shared/hooks/useUrlState";
 import type { Mayorista, Paquete } from "@/shared/api/schemas";
 import type { FiltrosDePaquete } from "@/features/package";
@@ -22,12 +22,24 @@ export interface Orden {
 const SIN_ORDEN: Orden = { campo: null, sentido: null };
 
 interface Opciones {
-  paquetes: Paquete[] | null | undefined;
   mayoristas: Mayorista[] | null | undefined;
-  /** Búsqueda global del backend. */
-  setSearch: (valor: string) => void;
-  /** Filtros que viajan al backend. */
-  setFilters: (filtros?: FiltrosDePaquete | null) => void;
+}
+
+export function filtrarPaquetesPorPrecio(
+  paquetes: Paquete[] | null | undefined,
+  precioMin: string,
+  precioMax: string,
+): Paquete[] {
+  if (!Array.isArray(paquetes)) return [];
+  if (!precioMin && !precioMax) return paquetes;
+
+  const minimo = precioMin ? Number.parseFloat(precioMin) : 0;
+  const maximo = precioMax ? Number.parseFloat(precioMax) : Number.MAX_VALUE;
+
+  return paquetes.filter((p) => {
+    const precio = Number.parseFloat(String(p.precio_total));
+    return Number.isFinite(precio) && precio >= minimo && precio <= maximo;
+  });
 }
 
 /**
@@ -51,12 +63,7 @@ interface Opciones {
  *    el id —que es lo estable— y aquí se traduce, porque es lo que el
  *    backend espera.
  */
-export function usePackageFilters({
-  paquetes,
-  mayoristas,
-  setSearch,
-  setFilters,
-}: Opciones) {
+export function usePackageFilters({ mayoristas }: Opciones) {
   const [busqueda, setBusqueda] = useUrlParam<string>("q", "");
   const [estado, setEstado] = useUrlParam<string>("estado", "");
   const [mayorista, setMayorista] = useUrlParam<string>("mayorista", "");
@@ -93,9 +100,6 @@ export function usePackageFilters({
 
   // Escribir en cada tecla dispararía una petición por letra.
   const busquedaDiferida = useDeferredValue(busqueda);
-  useEffect(() => {
-    setSearch(busquedaDiferida || "");
-  }, [busquedaDiferida, setSearch]);
 
   /** Tipos de producto que existen de verdad, según los mayoristas. */
   const tiposDeProducto = useMemo(
@@ -113,7 +117,7 @@ export function usePackageFilters({
     );
   }, [mayorista, mayoristas]);
 
-  useEffect(() => {
+  const filtrosDeBackend = useMemo<FiltrosDePaquete>(() => {
     const filtros: FiltrosDePaquete = {};
     if (estado) filtros.activo = estado === "activo";
     if (soloFavoritos) filtros.favorito = true;
@@ -123,29 +127,8 @@ export function usePackageFilters({
       filtros.sortBy = orden.campo;
       filtros.sortOrder = orden.sentido;
     }
-    setFilters(filtros);
-  }, [
-    estado,
-    soloFavoritos,
-    nombreDeMayorista,
-    tipoProducto,
-    orden,
-    setFilters,
-  ]);
-
-  /** La lista que se pinta: derivada, nunca guardada en estado. */
-  const paquetesVisibles = useMemo(() => {
-    if (!Array.isArray(paquetes)) return [];
-    if (!precioMin && !precioMax) return paquetes;
-
-    const minimo = precioMin ? Number.parseFloat(precioMin) : 0;
-    const maximo = precioMax ? Number.parseFloat(precioMax) : Number.MAX_VALUE;
-
-    return paquetes.filter((p) => {
-      const precio = Number.parseFloat(String(p.precio_total));
-      return Number.isFinite(precio) && precio >= minimo && precio <= maximo;
-    });
-  }, [paquetes, precioMin, precioMax]);
+    return filtros;
+  }, [estado, soloFavoritos, nombreDeMayorista, tipoProducto, orden]);
 
   const limpiar = useCallback(() => {
     setBusqueda("");
@@ -157,7 +140,6 @@ export function usePackageFilters({
     setPrecioMax("");
     setCampoOrden("");
     setSentidoOrden("");
-    setSearch("");
   }, [
     setBusqueda,
     setEstado,
@@ -168,7 +150,6 @@ export function usePackageFilters({
     setPrecioMax,
     setCampoOrden,
     setSentidoOrden,
-    setSearch,
   ]);
 
   const hayFiltros = Boolean(
@@ -184,6 +165,7 @@ export function usePackageFilters({
   return {
     busqueda,
     setBusqueda,
+    busquedaDiferida,
     estado,
     setEstado,
     mayorista,
@@ -199,7 +181,7 @@ export function usePackageFilters({
     orden,
     alternarOrden,
     tiposDeProducto,
-    paquetesVisibles,
+    filtrosDeBackend,
     limpiar,
     hayFiltros,
   };

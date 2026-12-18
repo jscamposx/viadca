@@ -1,10 +1,13 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { FiPlus, FiRefreshCw } from "react-icons/fi";
 import { usePaginatedPackages } from "@/features/package";
 import { useAllMayoristas } from "@/features/admin/hooks/useAllMayoristas";
 import { usePaquetesStats } from "@/features/admin/hooks/useAdminStats";
-import { usePackageFilters } from "@/features/admin/hooks/usePackageFilters";
+import {
+  filtrarPaquetesPorPrecio,
+  usePackageFilters,
+} from "@/features/admin/hooks/usePackageFilters";
 import { usePackageActions } from "@/features/admin/hooks/usePackageActions";
 import { usePackageExport } from "@/features/admin/hooks/usePackageExport";
 import { usePendingPackageOperation } from "@/features/admin/hooks/usePendingPackageOperation";
@@ -23,6 +26,8 @@ import { ROUTES } from "@/app/routes";
 import ErrorScreen from "@/shared/components/ui/ErrorScreen";
 
 const AdminPackagesPage = () => {
+  const { mayoristas, loading: mayoristasCargando } = useAllMayoristas();
+  const filtros = usePackageFilters({ mayoristas });
   const {
     paquetes,
     setPaquetes,
@@ -34,18 +39,16 @@ const AdminPackagesPage = () => {
     totalItems,
     goToPage,
     refetch,
-    setSearch,
-    setFilters,
-  } = usePaginatedPackages();
-  const { mayoristas, loading: mayoristasCargando } = useAllMayoristas();
-  const { stats, statsLoading } = usePaquetesStats();
-
-  const filtros = usePackageFilters({
-    paquetes,
-    mayoristas,
-    setSearch,
-    setFilters,
+  } = usePaginatedPackages(1, 6, {
+    search: filtros.busquedaDiferida,
+    filters: filtros.filtrosDeBackend,
   });
+  const { stats, statsLoading } = usePaquetesStats();
+  const paquetesVisibles = useMemo(
+    () =>
+      filtrarPaquetesPorPrecio(paquetes, filtros.precioMin, filtros.precioMax),
+    [paquetes, filtros.precioMin, filtros.precioMax],
+  );
   const acciones = usePackageActions({ setPaquetes, refetch });
   const exportacion = usePackageExport(paquetes);
   usePendingPackageOperation(refetch);
@@ -144,7 +147,7 @@ const AdminPackagesPage = () => {
               tiposDeProducto={filtros.tiposDeProducto}
               estado={filtros.estado}
               onEstado={filtros.setEstado}
-              visibles={filtros.paquetesVisibles.length}
+              visibles={paquetesVisibles.length}
               total={Array.isArray(paquetes) ? paquetes.length : 0}
               onLimpiar={filtros.limpiar}
               onCerrar={() => setPanelAbierto(false)}
@@ -171,9 +174,9 @@ const AdminPackagesPage = () => {
           onAbrirPanel={() => setPanelAbierto(true)}
         />
 
-        {loading ? null : filtros.paquetesVisibles.length > 0 ? (
+        {loading ? null : paquetesVisibles.length > 0 ? (
           <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,330px),1fr))] items-stretch gap-4 [contain-intrinsic-size:600px_900px] [content-visibility:auto] sm:gap-6">
-            {filtros.paquetesVisibles.map((paquete) => (
+            {paquetesVisibles.map((paquete) => (
               <PackageCard
                 key={paquete.id}
                 paquete={paquete}

@@ -90,6 +90,7 @@ type ClaveNumerica = {
 export const useNumericField = (
   name: ClaveNumerica,
   formato: ClaveDeFormato = "miles",
+  onValueChange?: (valor: string) => void,
 ) => {
   const { mostrar, leer } = FORMATOS[formato];
   const { field, fieldState } = useController<
@@ -105,7 +106,10 @@ export const useNumericField = (
       onBlur: field.onBlur,
       onChange: (evento: ChangeEvent<HTMLInputElement>) => {
         const valor = leer(evento.target.value);
-        if (valor !== undefined) field.onChange(valor);
+        if (valor !== undefined) {
+          field.onChange(valor);
+          onValueChange?.(valor);
+        }
       },
     },
     value: field.value,

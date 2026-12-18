@@ -79,7 +79,6 @@ const Logos = ({ logos: logosProp }: { logos?: LogoDeMarquesina[] }) => {
   // `AnimatedSection` y nunca leido. En React 19 `ref` es una prop normal, asi
   // que ademas pisaba el ref del observador de scroll del propio componente.
   const trackRef = React.useRef<HTMLDivElement>(null);
-  const firstSeqRef = React.useRef<HTMLUListElement>(null);
   const offsetRef = React.useRef(0);
   const lastTimeRef = React.useRef(0);
   const rafIdRef = React.useRef<number | null>(null);
@@ -90,23 +89,31 @@ const Logos = ({ logos: logosProp }: { logos?: LogoDeMarquesina[] }) => {
   );
 
   // Hook para revelar la sección
-  const [sectionRef, sectionVisible] = useSectionReveal({ threshold: 0.1 });
+  const [revealRef, sectionVisible] = useSectionReveal({ threshold: 0.1 });
 
-  React.useEffect(() => {
-    const el = sectionRef.current;
-    if (!el || typeof IntersectionObserver === "undefined") return;
+  const setSectionRef = React.useCallback(
+    (el: HTMLElement | null) => {
+      const limpiarReveal = revealRef(el);
+      if (!el || typeof IntersectionObserver === "undefined") {
+        return limpiarReveal;
+      }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const entry = entries[0];
-        if (entry) setIsInView(entry.isIntersecting);
-      },
-      { rootMargin: "100px 0px" },
-    );
-    observer.observe(el);
+      const observer = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[0];
+          if (entry) setIsInView(entry.isIntersecting);
+        },
+        { rootMargin: "100px 0px" },
+      );
+      observer.observe(el);
 
-    return () => observer.disconnect();
-  }, [sectionRef]);
+      return () => {
+        observer.disconnect();
+        limpiarReveal?.();
+      };
+    },
+    [revealRef],
+  );
 
   // Normalizamos la lista base
   const base = React.useMemo(
@@ -117,26 +124,29 @@ const Logos = ({ logos: logosProp }: { logos?: LogoDeMarquesina[] }) => {
   const sequences = React.useMemo(() => [base, base, base, base], [base]); // Aumenté a 4 para seguridad en monitores ultrawide
 
   // Observa el ancho de la primera secuencia sin provocar reflujo síncrono en el montaje
-  React.useEffect(() => {
-    const el = firstSeqRef.current;
-    if (!el) return;
+  const firstSeqRef = React.useCallback(
+    (el: HTMLUListElement | null) => {
+      if (!el) return;
+      void base;
 
-    // Medir incluye el padding derecho que añadiremos a los LI, asegurando un loop perfecto
-    const measure = () => setSeqWidth(el.scrollWidth || el.offsetWidth || 0);
+      // Medir incluye el padding derecho que añadiremos a los LI, asegurando un loop perfecto
+      const measure = () => setSeqWidth(el.scrollWidth || el.offsetWidth || 0);
 
-    if (typeof ResizeObserver !== "undefined") {
-      const ro = new ResizeObserver(measure);
-      ro.observe(el);
-      return () => ro.disconnect();
-    }
+      if (typeof ResizeObserver !== "undefined") {
+        const ro = new ResizeObserver(measure);
+        ro.observe(el);
+        return () => ro.disconnect();
+      }
 
-    const rafId = requestAnimationFrame(measure);
-    window.addEventListener("resize", measure);
-    return () => {
-      cancelAnimationFrame(rafId);
-      window.removeEventListener("resize", measure);
-    };
-  }, [base]);
+      const rafId = requestAnimationFrame(measure);
+      window.addEventListener("resize", measure);
+      return () => {
+        cancelAnimationFrame(rafId);
+        window.removeEventListener("resize", measure);
+      };
+    },
+    [base],
+  );
 
   const reducedMotion = usePrefersReducedMotion();
 
@@ -186,7 +196,7 @@ const Logos = ({ logos: logosProp }: { logos?: LogoDeMarquesina[] }) => {
   return (
     <section
       id="socios"
-      ref={sectionRef}
+      ref={setSectionRef}
       aria-label="Nuestros socios y alianzas"
       className="relative scroll-mt-32 overflow-hidden bg-window px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20 corto:py-8" // overflow-hidden importante en la sección o contenedor
     >

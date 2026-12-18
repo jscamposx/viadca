@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useState } from "react";
 import { Link } from "react-router-dom";
 import { useContactActions } from "@/shared/hooks/useContactActions"; // nuevo hook para unificar lógica
 import { ROUTES } from "@/app/routes";
@@ -18,27 +18,33 @@ const Footer = ({ contactInfo, contactLoading }: FooterProps) => {
     useContactActions();
   const whatsappFooterMsg = "Hola, me gustaría planificar un viaje con Viadca.";
   const currentYear = new Date().getFullYear();
-  const mapContainerRef = useRef<HTMLDivElement>(null);
   const [mapNearViewport, setMapNearViewport] = useState(
     () => typeof IntersectionObserver === "undefined",
   );
 
-  useEffect(() => {
-    if (mapNearViewport) return;
-    const node = mapContainerRef.current;
-    if (!node) return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setMapNearViewport(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: "150px 0px" },
-    );
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [mapNearViewport]);
+  const mapContainerRef = useCallback(
+    (node: HTMLDivElement | null) => {
+      if (
+        mapNearViewport ||
+        !node ||
+        typeof IntersectionObserver === "undefined"
+      ) {
+        return;
+      }
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            setMapNearViewport(true);
+            observer.disconnect();
+          }
+        },
+        { rootMargin: "150px 0px" },
+      );
+      observer.observe(node);
+      return () => observer.disconnect();
+    },
+    [mapNearViewport],
+  );
 
   const direccionMapa = contactInfo.direccion || "Durango, Mexico";
   const shouldLoadMap = mapNearViewport && !contactLoading;
