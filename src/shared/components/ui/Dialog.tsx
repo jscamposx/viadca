@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import * as RadixDialog from "@radix-ui/react-dialog";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { FiX } from "react-icons/fi";
@@ -50,61 +51,82 @@ export const DialogContent = ({
   description,
   showClose = true,
   children,
+  onOpenAutoFocus,
+  onCloseAutoFocus,
   ...props
-}: DialogContentProps) => (
-  <RadixDialog.Portal>
-    <RadixDialog.Overlay
-      className={cn(
-        "fixed inset-0 z-[2000] bg-black/50 backdrop-blur-sm",
-        "data-[state=open]:animate-velo-entra",
-        "data-[state=closed]:animate-velo-sale",
-      )}
-    />
-    <RadixDialog.Content
-      className={cn(
-        "overflow-hidden rounded-card border-border-subtle bg-card shadow-dialog",
-        "fixed top-1/2 left-1/2 z-[2001] max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-md",
-        "-translate-x-1/2 -translate-y-1/2 border",
-        "focus:outline-none",
-        // El centrado y la escala no se pisan, y conviene saber por qué
-        // en vez de confiar en que funciona. **Medido en el CSS del
-        // build**: `-translate-x-1/2` de Tailwind 4 emite
-        // `translate: var(--tw-translate-x) var(--tw-translate-y)` — la
-        // propiedad `translate` suelta, no `transform`. Los keyframes de
-        // ventana escriben `transform: scale(...)`, que es otra
-        // propiedad, así que el navegador compone las dos: `translate`
-        // centra y `transform` escala respecto al centro ya aplicado.
-        // Si algún día el centrado pasara a `transform`, el keyframe lo
-        // pisaría y el diálogo saltaría a la esquina al animar.
-        "data-[state=open]:animate-ventana-entra",
-        "data-[state=closed]:animate-ventana-sale",
-        className,
-      )}
-      {...props}
-    >
-      {title && (
-        <RadixDialog.Title className="sr-only">{title}</RadixDialog.Title>
-      )}
-      {description && (
-        <RadixDialog.Description className="sr-only">
-          {description}
-        </RadixDialog.Description>
-      )}
-      {children}
-      {showClose && (
-        <RadixDialog.Close asChild>
-          <Button
-            variant="flat"
-            size="icon"
-            aria-label="Cerrar"
-            className="absolute top-3 right-3"
-          >
-            <FiX className="h-5 w-5" aria-hidden="true" />
-          </Button>
-        </RadixDialog.Close>
-      )}
-    </RadixDialog.Content>
-  </RadixDialog.Portal>
-);
+}: DialogContentProps) => {
+  // Radix solo devuelve el foco a su propio `Trigger`, y aquí los diálogos se
+  // abren por estado: sin esto, al cerrar el foco se pierde en `<body>`.
+  const abridor = useRef<HTMLElement | null>(null);
+
+  return (
+    <RadixDialog.Portal>
+      <RadixDialog.Overlay
+        className={cn(
+          "fixed inset-0 z-[2000] bg-black/50 backdrop-blur-sm",
+          "data-[state=open]:animate-velo-entra",
+          "data-[state=closed]:animate-velo-sale",
+        )}
+      />
+      <RadixDialog.Content
+        className={cn(
+          "overflow-hidden rounded-card border-border-subtle bg-card shadow-dialog",
+          "fixed top-1/2 left-1/2 z-[2001] max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-md",
+          "-translate-x-1/2 -translate-y-1/2 border",
+          "focus:outline-none",
+          // El centrado y la escala no se pisan, y conviene saber por qué
+          // en vez de confiar en que funciona. **Medido en el CSS del
+          // build**: `-translate-x-1/2` de Tailwind 4 emite
+          // `translate: var(--tw-translate-x) var(--tw-translate-y)` — la
+          // propiedad `translate` suelta, no `transform`. Los keyframes de
+          // ventana escriben `transform: scale(...)`, que es otra
+          // propiedad, así que el navegador compone las dos: `translate`
+          // centra y `transform` escala respecto al centro ya aplicado.
+          // Si algún día el centrado pasara a `transform`, el keyframe lo
+          // pisaría y el diálogo saltaría a la esquina al animar.
+          "data-[state=open]:animate-ventana-entra",
+          "data-[state=closed]:animate-ventana-sale",
+          className,
+        )}
+        onOpenAutoFocus={(e) => {
+          abridor.current =
+            document.activeElement instanceof HTMLElement
+              ? document.activeElement
+              : null;
+          onOpenAutoFocus?.(e);
+        }}
+        onCloseAutoFocus={(e) => {
+          onCloseAutoFocus?.(e);
+          if (e.defaultPrevented) return;
+          e.preventDefault();
+          abridor.current?.focus();
+        }}
+        {...props}
+      >
+        {title && (
+          <RadixDialog.Title className="sr-only">{title}</RadixDialog.Title>
+        )}
+        {description && (
+          <RadixDialog.Description className="sr-only">
+            {description}
+          </RadixDialog.Description>
+        )}
+        {children}
+        {showClose && (
+          <RadixDialog.Close asChild>
+            <Button
+              variant="flat"
+              size="icon"
+              aria-label="Cerrar"
+              className="absolute top-3 right-3"
+            >
+              <FiX className="h-5 w-5" aria-hidden="true" />
+            </Button>
+          </RadixDialog.Close>
+        )}
+      </RadixDialog.Content>
+    </RadixDialog.Portal>
+  );
+};
 
 export const DialogClose = RadixDialog.Close;

@@ -51,7 +51,7 @@ const UnifiedNav = ({
   const userBtnRef = useRef<HTMLButtonElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
-  const { isScrolled, scrollProgress } = useNavScroll();
+  const { isScrolled, barraRef } = useNavScroll();
   const headerHeight = useHeaderHeight(headerRef);
   const activeSectionId = useActiveSection(sectionLinks, headerHeight);
   const { displayName, displayEmail, userInitial } = useDisplayUser(user);
@@ -82,9 +82,18 @@ const UnifiedNav = ({
     <>
       {showScrollProgress && (
         <div className="fixed inset-x-0 top-0 z-[60] h-0.5" aria-hidden="true">
+          {/*
+            Lo mueve `useNavScroll` escribiendo `transform` sobre este nodo, no
+            React. `scaleX` en vez de `width` porque un transform se compone y un
+            cambio de ancho obliga a layout y repintado en cada fotograma; y sin
+            `transition`, que se reiniciaba en cada uno y nunca llegaba a acabar.
+            El `style` de aquí es el valor inicial: React no lo vuelve a escribir
+            mientras no cambie entre renders, así que no pisa lo que pone el hook.
+          */}
           <div
-            className="h-full bg-accent transition-[width] duration-150"
-            style={{ width: `${scrollProgress}%` }}
+            ref={barraRef}
+            className="h-full w-full origin-left bg-accent"
+            style={{ transform: "scaleX(0)" }}
           />
         </div>
       )}

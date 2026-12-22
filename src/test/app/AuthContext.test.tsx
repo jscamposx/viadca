@@ -123,4 +123,29 @@ describe("AuthProvider (Query + Zustand)", () => {
     expect(result.current.isAuthenticated()).toBe(false);
     expect(useAuthSessionStore.getState().hasSession).toBe(false);
   });
+
+  /*
+    Un 500 o un corte de red no dicen nada de la sesión: dicen que la API
+    falló. Cerrarla ahí obligaba a volver a iniciar sesión por una caída
+    pasajera del backend, aunque la cookie siguiera siendo válida.
+  */
+  it.each([
+    ["un 500", { response: { status: 500 } }],
+    ["un corte de red", new Error("Network Error")],
+  ])(
+    "conserva la marca de sesión si /usuarios/profile falla con %s",
+    async (_caso, error) => {
+      useAuthSessionStore.getState().iniciarSesion();
+      vi.mocked(authService.getProfile).mockRejectedValue(error);
+
+      const client = crearQueryClient();
+      const { result } = renderHook(() => useAuth(), {
+        wrapper: crearWrapper(client),
+      });
+
+      await waitFor(() => expect(result.current.loading).toBe(false));
+      expect(useAuthSessionStore.getState().hasSession).toBe(true);
+      expect(window.localStorage.getItem("auth_session")).toBe("1");
+    },
+  );
 });

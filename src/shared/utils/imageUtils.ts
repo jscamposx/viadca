@@ -79,6 +79,7 @@ export const getImageUrl = (
         return cloudinaryService.getOptimizedImageUrl(publicId, {
           ...options,
           version,
+          cloudName: cloudinaryService.extractCloudName(url),
         });
       }
       return url;
@@ -166,6 +167,7 @@ export const getResponsiveImageUrls = (
   if (typeof urlOrImage === "string" && urlOrImage.includes("cloudinary.com")) {
     const publicId = cloudinaryService.extractPublicId(urlOrImage);
     if (publicId) {
+      const cloudName = cloudinaryService.extractCloudName(urlOrImage);
       let version: string | null = null;
       try {
         const versionMatch = urlOrImage.match(/\/image\/upload\/[^]*?(v\d+)\//);
@@ -180,29 +182,34 @@ export const getResponsiveImageUrls = (
           crop: "thumb",
           quality: 80,
           version,
+          cloudName,
         }),
         small: cloudinaryService.getOptimizedImageUrl(publicId, {
           width: 400,
           height: 300,
           quality: 85,
           version,
+          cloudName,
         }),
         medium: cloudinaryService.getOptimizedImageUrl(publicId, {
           width: 800,
           height: 600,
           quality: 90,
           version,
+          cloudName,
         }),
         large: cloudinaryService.getOptimizedImageUrl(publicId, {
           width: 1200,
           height: 900,
           quality: 90,
           version,
+          cloudName,
         }),
         original: cloudinaryService.getOptimizedImageUrl(publicId, {
           quality: "auto",
           format: "auto",
           version,
+          cloudName,
         }),
       };
     }

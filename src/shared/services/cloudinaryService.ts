@@ -22,6 +22,8 @@ export type OpcionesDeImagen = {
   overlay?: string | null;
   /** Para preservar la versión cuando el origen era una URL completa. */
   version?: string | null;
+  /** La cuenta dueña del archivo, si no es la configurada. */
+  cloudName?: string | null;
 };
 
 /** Lo que devuelve una subida directa a Cloudinary. */
@@ -276,6 +278,7 @@ class CloudinaryService {
       effect = null,
       overlay = null,
       version = null, // e.g. v1759833582
+      cloudName = null,
     } = options;
 
     const transformations: string[] = [];
@@ -311,7 +314,11 @@ class CloudinaryService {
 
     const versionSegment = version ? `/${version}` : "";
 
-    return `${this.baseUrl}/image/upload${transformationString}${versionSegment}/${publicId}`;
+    const base = cloudName
+      ? `https://res.cloudinary.com/${cloudName}`
+      : this.baseUrl;
+
+    return `${base}/image/upload${transformationString}${versionSegment}/${publicId}`;
   }
 
   getResponsiveImageUrls(publicId?: string | null) {
@@ -452,6 +459,14 @@ class CloudinaryService {
 
       img.src = URL.createObjectURL(file);
     });
+  }
+
+  /**
+   * La cuenta a la que pertenece una URL completa. Un `public_id` solo existe
+   * dentro de su cuenta: optimizar la URL de otra contra la configurada da 404.
+   */
+  extractCloudName(url?: string | null): string | null {
+    return url?.match(/res\.cloudinary\.com\/([^/]+)\//)?.[1] ?? null;
   }
 
   extractPublicId(url?: string | null): string | null {
