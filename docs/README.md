@@ -21,7 +21,7 @@ quien llega nuevo al repositorio y para quien vuelve después de meses.
 | 3   | [Datos y API](03-datos-y-api.md)                           | Cliente HTTP, servicios, esquemas Zod, TanStack Query, endpoints      |
 | 4   | [Autenticación y sesión](04-autenticacion.md)              | Token, cookie, store de sesión, roles, rutas protegidas               |
 | 5   | [Estado y formularios](05-estado-y-formularios.md)         | Qué estado va en la URL, en Zustand o en Query; RHF + Zod             |
-| 6   | [Navegación y rendimiento](06-navegacion-y-rendimiento.md) | Rutas perezosas, transición de vista, precarga, chunks del build      |
+| 6   | [Navegación y rendimiento](06-navegacion-y-rendimiento.md) | Rutas perezosas, transición, "Volver" y scroll, precarga, chunks      |
 | 7   | [Sistema de diseño](07-sistema-de-diseno.md)               | Tokens Adwaita, tema y acento, variantes `amplio`/`corto`, muelles    |
 | 8   | [SEO](08-seo.md)                                           | `useSEO`, metadatos por ruta, sitemap, JSON-LD, Open Graph            |
 | 9   | [Calidad: lint, tipos y pruebas](09-calidad.md)            | Reglas del linter, TypeScript estricto, suites de prueba, smoke       |

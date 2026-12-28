@@ -6,8 +6,8 @@ La puerta es un solo comando:
 pnpm verify   # lint → typecheck → test → build
 ```
 
-Estado medido al escribir esto (20 de diciembre de 2026): **lint y typecheck
-sin salida (cero errores y cero avisos), 284 pruebas en 31 suites, todas en
+Estado medido al escribir esto (28 de diciembre de 2026): **lint y typecheck
+sin salida (cero errores y cero avisos), 524 pruebas en 74 suites, todas en
 verde.**
 
 ## Linter: Oxlint vía Vite+
@@ -84,19 +84,26 @@ subformularios del paquete sobre un React Hook Form real es
 El alcance es **estrecho a propósito**: superficies puras donde un fallo es
 silencioso, y costuras que no se pueden verificar de otra forma.
 
-| Área                  | Suites                                                                                               | Qué fija                                                                               |
-| --------------------- | ---------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| Rutas                 | `app/routes`                                                                                         | `SITEMAP_ROUTES ⊆ ROUTES`                                                              |
-| Sesión                | `app/AuthContext`                                                                                    | Visita anónima sin pedir el perfil, login/logout, limpieza ante 401, bajo `StrictMode` |
-| Preferencias          | `app/themeStore`, `app/motionStore`, `app/layout/ThemeSwitcher`, `profile/ProfilePreferencesCard`    | Tres estados, `sistema` borra el atributo                                              |
-| Capa de datos         | `shared/api/parseResponse`, `shared/api/schemas/terceros`                                            | Validación permisiva, esquemas de dominio y de terceros                                |
-| Estado en URL         | `shared/hooks/useUrlState`                                                                           | Varias escrituras en el mismo tick                                                     |
-| PATCH                 | `shared/utils/patchHelper`                                                                           | Detección de cambios en destinos (incluido el caso `NaN === NaN`)                      |
-| Diseño                | `shared/utils/cn`, `shared/utils/spring`, `shared/components/ui/Dialog`, `LightboxModal`             | Conflictos de tokens, **la curva de los muelles**, foco, cierre diferido               |
-| Formularios           | `auth/schemas`, `profile/schemas`, `admin/schemas`, `admin/packageFormTypes`                         | Un caso por rama de fallo                                                              |
-| Formulario de paquete | `packageFormMapper`, `packagePayload`, `usePackageForm`, los cuatro subformularios, `NewPackagePage` | Ida y vuelta backend ↔ formulario; editar manda solo lo cambiado; el `FormProvider`    |
-| Panel                 | `AdminPackagesPage`, `AdminUsersPage`, `AdminNav`                                                    | Render con hooks simulados                                                             |
-| Auth                  | `VerifyEmailPage`                                                                                    | El token de un solo uso se consume una vez bajo `StrictMode`                           |
+| Área                  | Suites                                                                                                         | Qué fija                                                                                                                                                                                                                                          |
+| --------------------- | -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Rutas                 | `app/routes`, `app/ProtectedRoute`, `app/App`                                                                  | `SITEMAP_ROUTES ⊆ ROUTES`; sin sesión se va al acceso una sola vez, no en bucle; cada paquete monta su ficha                                                                                                                                      |
+| "Volver" y scroll     | `rastro`, `destinos`, `scrollDePagina`, `BackLink`, `ScrollTopButton`, `SkipLink`, `Footer`                    | A dónde lleva y cuántos pasos, qué se salta, que el scroll se sostiene y se suelta, y que al volver de otra web sigue en su sitio                                                                                                                 |
+| Página como se dejó   | `useRecordado`, `useNavegacionAnimada`, `PackageResultsGrid`, `FaqPage`, `Itinerary`                           | Al volver sigue desplegado lo que se desplegó, también si se filtró con otra página pedida; entrar de nuevo empieza de cero; el itinerario cuenta los días que enseña                                                                             |
+| Cabecera              | `UnifiedNav`                                                                                                   | Menú móvil; qué sección está activa y a qué altura se queda al saltar a ella                                                                                                                                                                      |
+| Dibujado              | `MontajeEscalonado`, `conPrecarga`, `useEnVista`, `HomePage`                                                   | Las secciones de la portada entran por tandas, y de golpe al volver; un `lazy` ya cargado no suspende; si su trozo no llega, la portada se queda                                                                                                  |
+| Ficha                 | `PackageViewPage`, `PackageTopBar`, `RouteMapDeferred`, `enRatoLibre`, `useParalaje`, `WeatherForecast`        | Lleva todas sus secciones; bajar no la calcula entera otra vez; entra por tandas, y de golpe al volver; si el mapa no llega, lo dice en su hueco; el mapa se pide en un rato libre; cada día del pronóstico sale una vez                          |
+| Textos sin `Intl`     | `priceUtils`, `dateHelpers`, `seoUtils`                                                                        | Precio, fecha y hora se escriben igual que con `Intl`                                                                                                                                                                                             |
+| Sesión                | `app/AuthContext`                                                                                              | Visita anónima sin pedir el perfil, login/logout, limpieza ante 401, bajo `StrictMode`                                                                                                                                                            |
+| Preferencias          | `app/themeStore`, `app/motionStore`, `app/layout/ThemeSwitcher`, `profile/ProfilePreferencesCard`              | Tres estados, `sistema` borra el atributo                                                                                                                                                                                                         |
+| Capa de datos         | `shared/api/parseResponse`, `shared/api/schemas/terceros`, `usePackage`                                        | Validación permisiva, esquemas de dominio y de terceros; un refresco que falla no quita lo que se veía                                                                                                                                            |
+| Estado en URL         | `useUrlState`, `useUsers`, `usePaginatedPackages`, `useNavegacionAnimada`                                      | Varias escrituras en el mismo tick; filtrar vuelve a la primera página; corregir un buscador no mueve el cursor (con el arranque de `main.tsx`)                                                                                                   |
+| PATCH                 | `shared/utils/patchHelper`                                                                                     | Detección de cambios en destinos (incluido el caso `NaN === NaN`)                                                                                                                                                                                 |
+| Diseño                | `shared/utils/cn`, `shared/utils/spring`, `shared/components/ui/Dialog`, `LightboxModal`                       | Conflictos de tokens, **la curva de los muelles**, foco, cierre diferido                                                                                                                                                                          |
+| Formularios           | `auth/schemas`, `profile/schemas`, `admin/schemas`, `admin/packageFormTypes`                                   | Un caso por rama de fallo                                                                                                                                                                                                                         |
+| Formulario de paquete | `packageFormMapper`, `packagePayload`, `usePackageForm`, los cuatro subformularios, `NewPackagePage`           | Ida y vuelta backend ↔ formulario; editar manda solo lo cambiado; el `FormProvider`                                                                                                                                                               |
+| Panel                 | `AdminPackagesPage`, `AdminUsersPage`, `AdminNav`                                                              | Render con hooks simulados                                                                                                                                                                                                                        |
+| Listas del panel      | `AdminMayoristasPage`, `PapeleraPage`, `usePaginaQueExiste`, `usePackageActions`, `usePendingPackageOperation` | Página y filtros en la dirección; una página sin coincidencias conserva la paginación, y de una que ya no existe se pasa a la última; con la API simulada, guardar vuelve a la lista como estaba; borrar el aviso no le quita la cuenta al router |
+| Auth                  | `VerifyEmailPage`, `LoginPage`, `RegisterPage`, `ResetPasswordPage`                                            | El token se consume una vez bajo `StrictMode`; irse antes no trae de vuelta                                                                                                                                                                       |
 
 **Por qué hay pruebas de páginas del panel:** en el entorno de desarrollo no
 hay credenciales de admin, así que montar la página con datos falsos es la
@@ -114,6 +121,13 @@ hay credenciales de admin, así que montar la página con datos falsos es la
   Animations API: `animationName` es `"none"`. Las pruebas fijan la costura
   (qué clase llega a qué elemento), y el efecto se verifica en el navegador
   contra `pnpm preview`.
+- **jsdom junta dos `history.go(-1)` seguidos en uno.** Un doble clic que
+  retrocede de más pasa por bueno mirando a dónde se llega; `BackLink.test.tsx`
+  cuenta las llamadas.
+- **`MemoryRouter` cambia de dirección en una transición**, y dentro de una
+  transición `useDeferredValue` no va por detrás: la prueba que dependa de ese
+  retraso pasa siempre. En la app sí va por detrás, porque la página recibe la
+  dirección en un render urgente. Se imita con `useTransitions={false}`.
 
 ## Smoke manual
 
@@ -121,7 +135,7 @@ Sin pruebas de extremo a extremo, esta lista **es** la prueba de regresión.
 Se recorre contra un build de producción (`pnpm build && pnpm preview`):
 
 1. `/` — héroe, carrusel, animaciones de scroll
-2. `/paquetes` — filtrar y paginar
+2. `/paquetes` — filtrar, ordenar y bajar hasta que salgan más tarjetas
 3. `/paquetes/<código-conocido>` — galería, mapa, clima
 4. `/contacto`
 5. `/preguntas-frecuentes` · `/terminos` · `/privacidad` · `/cookies`
@@ -137,6 +151,9 @@ Se recorre contra un build de producción (`pnpm build && pnpm preview`):
 14. Cada ruta **en claro y en oscuro**, y también oscuro **elegido a mano con
     el sistema en claro** (son dos estados distintos)
 15. Cada ruta a **320×568, 390×844 y 844×390**
+16. **Volver**: filtrar `/paquetes`, bajar, abrir una ficha y volver: mismo
+    filtro y misma altura. Y abrir una ficha por enlace directo: su flecha dice
+    "Ir a paquetes"
 
 ### Trampas de medición conocidas
 
@@ -148,6 +165,12 @@ Se recorre contra un build de producción (`pnpm build && pnpm preview`):
 - **El CSS del build es una sola línea** y el minificador quita espacios:
   `grep -c` cuenta líneas, y hay que buscar `min-height:34rem`, no
   `min-height: 34rem`.
+- **Un clic durante la transición de página se pierde**: el navegador no lo
+  reparte (unos 300 ms). Un guion que pulsa nada más cambiar la dirección ve
+  fallos que no existen; hay que esperar a que acabe.
+- **Una pestaña en segundo plano casi no pinta fotogramas**, y sin ellos no hay
+  evento de scroll: el botón de subir no sale nunca. Cada página que se mide va
+  en su propia ventana.
 - **Un detector de contraste tiene que componer el alfa** (`bg-card` en
   oscuro es blanco al 8 %) y entender `oklab()`; pintar en un `<canvas>` 1×1
   resuelve las dos cosas.

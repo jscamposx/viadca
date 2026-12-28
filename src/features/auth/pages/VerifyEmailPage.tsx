@@ -2,11 +2,11 @@ import { useState, useEffect, useRef } from "react";
 import { cn } from "@/shared/utils/cn";
 import { useSearchParams, Link } from "react-router-dom";
 import { useAuth } from "@/app/AuthContext";
+import BackLink from "@/app/layout/BackLink";
 import {
   FiMail,
   FiCheckCircle,
   FiAlertCircle,
-  FiArrowLeft,
   FiUserCheck,
   FiHelpCircle,
   FiShield,
@@ -176,18 +176,8 @@ const VerifyEmailPage = () => {
       {/* Contenido principal */}
       <div className="flex min-h-[calc(100dvh-80px)] flex-1 items-center justify-center md:min-h-0">
         <div className="w-full max-w-[28rem] p-4 sm:max-w-md md:max-w-lg md:p-6">
-          {/* Volver al inicio - Mobile */}
-          <div className="mb-6 md:hidden">
-            <Link
-              to={ROUTES.home}
-              className="group inline-flex items-center gap-2 font-medium text-accent transition-colors hover:text-accent"
-            >
-              <FiArrowLeft
-                className="h-5 w-5 transition-transform group-hover:-translate-x-1"
-                aria-hidden="true"
-              />
-              <span>Volver al inicio</span>
-            </Link>
+          <div className="mb-6">
+            <BackLink respaldo={ROUTES.home} />
           </div>
 
           {/* Tarjeta principal */}
@@ -243,14 +233,6 @@ const VerifyEmailPage = () => {
                   >
                     Iniciar Sesión
                   </Link>
-                  <div className="text-center">
-                    <Link
-                      to={ROUTES.home}
-                      className="font-medium text-accent transition-colors hover:text-accent"
-                    >
-                      Volver al inicio
-                    </Link>
-                  </div>
                 </div>
               )}
 
@@ -268,14 +250,6 @@ const VerifyEmailPage = () => {
                       className="rounded-card border border-accent bg-card px-6 py-3.5 text-center font-semibold text-accent transition-colors hover:bg-accent/10"
                     >
                       Intentar Iniciar Sesión
-                    </Link>
-                  </div>
-                  <div className="text-center">
-                    <Link
-                      to={ROUTES.home}
-                      className="text-muted transition-colors hover:text-fg"
-                    >
-                      Volver al inicio
                     </Link>
                   </div>
                 </div>

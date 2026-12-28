@@ -5,6 +5,7 @@ import { MemoryRouter, useLocation } from "react-router-dom";
 import {
   useUrlFilterObject,
   useUrlFilters,
+  useUrlPage,
   useUrlParam,
 } from "@/shared/hooks/useUrlState";
 
@@ -104,6 +105,44 @@ describe("useUrlParam", () => {
     );
     act(() => result.current.param[1](1));
     expect(result.current.loc.search).toBe("");
+  });
+});
+
+describe("useUrlPage", () => {
+  const abrir = (ruta: string) =>
+    renderHook(
+      () => ({
+        pagina: useUrlPage(),
+        q: useUrlParam("q", ""),
+        rol: useUrlParam("rol", "", { conservaPagina: true }),
+        loc: useLocation(),
+      }),
+      { wrapper: envolver(ruta) },
+    ).result;
+
+  it("lo que no sea una página se arregla", () => {
+    expect(abrir("/").current.pagina.page).toBe(1);
+    expect(abrir("/?page=0").current.pagina.page).toBe(1);
+    expect(abrir("/?page=-4").current.pagina.page).toBe(1);
+    expect(abrir("/?page=2.7").current.pagina.page).toBe(2);
+    expect(abrir("/?page=tres").current.pagina.page).toBe(1);
+  });
+
+  it("cambiar de página conserva los filtros; filtrar, no la página", () => {
+    const vista = abrir("/?q=playa");
+    act(() => vista.current.pagina.onPageChange(4));
+    expect(vista.current.loc.search).toBe("?q=playa&page=4");
+    act(() => vista.current.q[1]("nieve"));
+    expect(vista.current.loc.search).toBe("?q=nieve");
+    expect(vista.current.pagina.page).toBe(1);
+  });
+
+  it("lo que solo filtra la página cargada se queda en ella", () => {
+    const vista = abrir("/?page=3");
+    act(() => vista.current.rol[1]("admin"));
+    expect(vista.current.loc.search).toBe("?page=3&rol=admin");
+    act(() => vista.current.rol[1](""));
+    expect(vista.current.loc.search).toBe("?page=3");
   });
 });
 

@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { useAuth } from "@/app/AuthContext";
 import { useMisPaquetes } from "@/features/package";
+import BackLink from "@/app/layout/BackLink";
 import UnifiedNav from "@/app/layout/UnifiedNav";
 import Footer from "@/app/layout/Footer";
 import { useContactInfo } from "@/shared/hooks/useContactInfo";
@@ -41,7 +42,10 @@ const MyPackagesPage = () => {
     return (
       <div className="flex min-h-dvh flex-col bg-window">
         <UnifiedNav />
-        <main className="flex flex-grow items-center justify-center px-4 pt-24 pb-12 md:pt-28">
+        <main
+          id="main-content"
+          className="flex flex-grow items-center justify-center px-4 pt-24 pb-12 md:pt-28"
+        >
           <div className="w-full max-w-lg">
             {/* Card principal */}
             <div className="relative overflow-hidden rounded-card border border-accent/25 bg-card p-8 md:p-10">
@@ -162,12 +166,9 @@ const MyPackagesPage = () => {
                     Ver Paquetes Públicos
                   </Link>
 
-                  <Link
-                    to={ROUTES.home}
-                    className="mt-4 block text-center text-sm font-medium text-muted transition-colors hover:text-fg"
-                  >
-                    ← Volver al Inicio
-                  </Link>
+                  <div className="mt-4 text-center">
+                    <BackLink respaldo={ROUTES.home} />
+                  </div>
                 </div>
 
                 {/* Nota para nuevos usuarios */}
@@ -195,7 +196,10 @@ const MyPackagesPage = () => {
     <div className="flex min-h-dvh flex-col bg-window">
       <UnifiedNav />
 
-      <main className="container mx-auto max-w-7xl flex-grow px-4 pt-24 pb-12 sm:px-6 md:pt-28 md:pb-16 lg:px-8">
+      <main
+        id="main-content"
+        className="container mx-auto max-w-7xl flex-grow px-4 pt-24 pb-12 sm:px-6 md:pt-28 md:pb-16 lg:px-8"
+      >
         {/* Header Mejorado */}
         <div className="mb-10 md:mb-12">
           <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">

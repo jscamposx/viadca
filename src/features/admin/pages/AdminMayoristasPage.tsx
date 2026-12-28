@@ -19,13 +19,16 @@ import { useNotifications } from "@/features/admin/hooks/useNotifications";
 import { usePendingEntityOperation } from "@/features/admin/hooks/usePendingPackageOperation";
 import Pagination from "@/shared/components/ui/Pagination";
 import { ROUTES } from "@/app/routes";
-import { useUrlParam } from "@/shared/hooks/useUrlState";
+import { useUrlPage, useUrlParam } from "@/shared/hooks/useUrlState";
 import ErrorScreen from "@/shared/components/ui/ErrorScreen";
+
+const CAMPOS_ORDENABLES = ["nombre", "clave", "tipo_producto"] as const;
+type CampoOrdenable = (typeof CAMPOS_ORDENABLES)[number];
 
 const AdminMayoristasPage = () => {
   const fieldId = useId();
   const { notify } = useNotifications();
-  // Búsqueda en la URL (regla 2.2).
+  // Búsqueda, filtros, orden y página en la URL (regla 2.2).
   const [searchTerm, setSearchTerm] = useUrlParam("q", "");
   const deferredSearchTerm = useDeferredValue(searchTerm);
   const {
@@ -40,20 +43,26 @@ const AdminMayoristasPage = () => {
     totalPages,
     totalItems,
     goToPage,
-  } = useMayoristas(1, 6, deferredSearchTerm);
+  } = useMayoristas(1, 6, deferredSearchTerm, useUrlPage());
   usePendingEntityOperation({
     refetch,
     entityLabel: "mayorista",
     entityNameKey: "mayoristaName",
     fallbackEntityName: "El mayorista",
   });
-  const [sortConfig, setSortConfig] = useState<{
-    key: "nombre" | "clave" | "tipo_producto";
-    direction: "asc" | "desc";
-  }>({
-    key: "nombre",
-    direction: "asc",
+  const [campoOrden, setCampoOrden] = useUrlParam("orden", "nombre", {
+    conservaPagina: true,
   });
+  const [sentidoOrden, setSentidoOrden] = useUrlParam("sentido", "asc", {
+    conservaPagina: true,
+  });
+  const sortConfig = useMemo(
+    () => ({
+      key: CAMPOS_ORDENABLES.find((c) => c === campoOrden) ?? "nombre",
+      direction: sentidoOrden === "desc" ? "desc" : "asc",
+    }),
+    [campoOrden, sentidoOrden],
+  );
   // Estados añadidos tras refactor de header que se habían perdido
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [isSortMenuOpen, setIsSortMenuOpen] = useState(false);
@@ -69,12 +78,18 @@ const AdminMayoristasPage = () => {
   // Carga inicial: mientras el hook indica loading y aún no hay datos cargados
   const isInitialLoading =
     loading && (!Array.isArray(mayoristas) || mayoristas.length === 0);
-  const [tipoFilter, setTipoFilter] = useUrlParam("tipo", "");
+  const [tipoFilter, setTipoFilter] = useUrlParam("tipo", "", {
+    conservaPagina: true,
+  });
   // '' = todos, 'Crucero', 'Circuito', 'Paquete', 'Hotel'
   const [tipoProductoFilter, setTipoProductoFilter] = useUrlParam(
     "producto",
     "",
+    { conservaPagina: true },
   );
+  // Los dos filtran solo la página cargada.
+  const tipoElegido = tipoFilter || tipoProductoFilter;
+  const enEstaPagina = totalPages > 1 ? " en esta página" : "";
   const [isFiltersOpen, setIsFiltersOpen] = useState(false);
 
   const handleDelete = useCallback(
@@ -117,12 +132,11 @@ const AdminMayoristasPage = () => {
     });
   };
 
-  const handleSort = (key: "nombre" | "clave" | "tipo_producto") => {
-    let direction: "asc" | "desc" = "asc";
-    if (sortConfig.key === key && sortConfig.direction === "asc") {
-      direction = "desc";
-    }
-    setSortConfig({ key, direction });
+  const handleSort = (key: CampoOrdenable) => {
+    const yaAscendente =
+      sortConfig.key === key && sortConfig.direction === "asc";
+    setCampoOrden(key);
+    setSentidoOrden(yaAscendente ? "desc" : "asc");
     setIsSortMenuOpen(false);
   };
 
@@ -130,7 +144,8 @@ const AdminMayoristasPage = () => {
     setSearchTerm("");
     setTipoFilter("");
     setTipoProductoFilter("");
-    setSortConfig({ key: "nombre", direction: "asc" });
+    setCampoOrden("nombre");
+    setSentidoOrden("asc");
   };
 
   const handleRefresh = async () => {
@@ -207,7 +222,7 @@ const AdminMayoristasPage = () => {
   }
 
   return (
-    <div className="min-h-full bg-window p-2 sm:p-4 lg:p-6">
+    <div className="min-h-full bg-window px-2 pt-2 pb-20 sm:px-4 sm:pt-4 lg:px-6 lg:pt-6">
       <div className="mx-auto max-w-7xl">
         <AdminHeaderCard
           title="Gestión de Mayoristas"
@@ -541,10 +556,7 @@ const AdminMayoristasPage = () => {
               {/* Botón: Todos */}
               <button
                 type="button"
-                onClick={() => {
-                  setTipoProductoFilter("");
-                  goToPage(1);
-                }}
+                onClick={() => setTipoProductoFilter("")}
                 aria-pressed={tipoProductoFilter === ""}
                 aria-label="Mostrar todos los mayoristas sin filtros"
                 className={`group relative rounded-control px-3 py-2 text-xs font-medium whitespace-nowrap transition-all duration-200 sm:rounded-card sm:px-4 sm:py-2.5 sm:text-sm ${
@@ -575,10 +587,7 @@ const AdminMayoristasPage = () => {
               {/* Botón: Crucero */}
               <button
                 type="button"
-                onClick={() => {
-                  setTipoProductoFilter("Crucero");
-                  goToPage(1);
-                }}
+                onClick={() => setTipoProductoFilter("Crucero")}
                 aria-pressed={tipoProductoFilter === "Crucero"}
                 aria-label="Mostrar solo Crucero"
                 className={`group relative rounded-control px-3 py-2 text-xs font-medium whitespace-nowrap transition-all duration-200 sm:rounded-card sm:px-4 sm:py-2.5 sm:text-sm ${
@@ -608,10 +617,7 @@ const AdminMayoristasPage = () => {
               {/* Botón: Circuito */}
               <button
                 type="button"
-                onClick={() => {
-                  setTipoProductoFilter("Circuito");
-                  goToPage(1);
-                }}
+                onClick={() => setTipoProductoFilter("Circuito")}
                 aria-pressed={tipoProductoFilter === "Circuito"}
                 aria-label="Mostrar solo Circuito"
                 className={`group relative rounded-control px-3 py-2 text-xs font-medium whitespace-nowrap transition-all duration-200 sm:rounded-card sm:px-4 sm:py-2.5 sm:text-sm ${
@@ -641,10 +647,7 @@ const AdminMayoristasPage = () => {
               {/* Botón: Paquete */}
               <button
                 type="button"
-                onClick={() => {
-                  setTipoProductoFilter("Paquete");
-                  goToPage(1);
-                }}
+                onClick={() => setTipoProductoFilter("Paquete")}
                 aria-pressed={tipoProductoFilter === "Paquete"}
                 aria-label="Mostrar solo Paquete"
                 className={`group relative rounded-control px-3 py-2 text-xs font-medium whitespace-nowrap transition-all duration-200 sm:rounded-card sm:px-4 sm:py-2.5 sm:text-sm ${
@@ -674,10 +677,7 @@ const AdminMayoristasPage = () => {
               {/* Botón: Hotel */}
               <button
                 type="button"
-                onClick={() => {
-                  setTipoProductoFilter("Hotel");
-                  goToPage(1);
-                }}
+                onClick={() => setTipoProductoFilter("Hotel")}
                 aria-pressed={tipoProductoFilter === "Hotel"}
                 aria-label="Mostrar solo Hotel"
                 className={`group relative rounded-control px-3 py-2 text-xs font-medium whitespace-nowrap transition-all duration-200 sm:rounded-card sm:px-4 sm:py-2.5 sm:text-sm ${
@@ -753,26 +753,15 @@ const AdminMayoristasPage = () => {
 
         {/* Lista / Skeleton / Vacío */}
         {isInitialLoading ? null : filteredMayoristas.length > 0 ? (
-          <>
-            <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,320px),1fr))] items-stretch gap-4 [contain-intrinsic-size:600px_900px] [content-visibility:auto] sm:gap-6">
-              {filteredMayoristas.map((mayorista) => (
-                <MayoristaCard
-                  key={mayorista.id}
-                  mayorista={mayorista}
-                  onDelete={handleDelete}
-                />
-              ))}
-            </div>
-
-            {/* Paginación */}
-            <Pagination
-              currentPage={page}
-              totalPages={totalPages}
-              totalItems={totalItems || mayoristas.length}
-              itemsPerPage={limit}
-              onPageChange={goToPage}
-            />
-          </>
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,320px),1fr))] items-stretch gap-4 [contain-intrinsic-size:600px_900px] [content-visibility:auto] sm:gap-6">
+            {filteredMayoristas.map((mayorista) => (
+              <MayoristaCard
+                key={mayorista.id}
+                mayorista={mayorista}
+                onDelete={handleDelete}
+              />
+            ))}
+          </div>
         ) : (
           <div className="rounded-card border border-border-subtle bg-card p-6 text-center sm:rounded-card sm:p-8 lg:p-12">
             <div className="mx-auto max-w-md">
@@ -787,9 +776,9 @@ const AdminMayoristasPage = () => {
 
               <p className="mx-auto mb-6 max-w-prose text-sm leading-relaxed break-words text-muted sm:mb-8 sm:text-base">
                 {searchTerm
-                  ? `No hay resultados para "${searchTerm}".`
-                  : tipoFilter
-                    ? `No hay mayoristas del tipo "${tipoFilter}".`
+                  ? `No hay resultados para "${searchTerm}"${enEstaPagina}.`
+                  : tipoElegido
+                    ? `No hay mayoristas del tipo "${tipoElegido}"${enEstaPagina}.`
                     : "Parece que no hay mayoristas disponibles."}{" "}
                 Intenta ajustar los filtros o crear un nuevo mayorista.
               </p>
@@ -846,6 +835,15 @@ const AdminMayoristasPage = () => {
             </div>
           </div>
         )}
+
+        {/* También sin coincidencias: puede haberlas en otra página. */}
+        <Pagination
+          currentPage={page}
+          totalPages={totalPages}
+          totalItems={totalItems || mayoristas.length}
+          itemsPerPage={limit}
+          onPageChange={goToPage}
+        />
 
         {/* Diálogo de confirmación */}
         <ConfirmDialog

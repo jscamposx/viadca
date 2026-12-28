@@ -17,6 +17,8 @@ import {
 } from "@/shared/api/schemas/mayorista";
 import { queryKeys } from "@/shared/api/queryKeys";
 import type { IdEntidad } from "@/shared/api/queryKeys";
+import { usePaginaQueExiste } from "@/shared/hooks/usePaginaQueExiste";
+import type { PaginaControlada } from "@/shared/hooks/useUrlState";
 
 /** Detalle de un mayorista individual (para edición). */
 export const useMayorista = (id?: IdEntidad) => {
@@ -50,9 +52,12 @@ export const useMayoristas = (
   initialPage = 1,
   initialLimit = 6,
   controlledSearch?: string,
+  paginacion?: PaginaControlada,
 ) => {
   const queryClient = useQueryClient();
-  const [page, setPage] = useState(initialPage);
+  const [internalPage, setPage] = useState(initialPage);
+  const page = paginacion?.page ?? internalPage;
+  const irA = paginacion?.onPageChange ?? setPage;
   const [limit, setLimit] = useState(initialLimit);
   const [internalSearch, setSearchState] = useState("");
   const search =
@@ -66,12 +71,7 @@ export const useMayoristas = (
     }
   }
 
-  const {
-    data,
-    isPending,
-    error,
-    refetch: refetchQuery,
-  } = useQuery({
+  const lista = useQuery({
     queryKey: queryKeys.mayoristas.lista({ page, limit, search }),
     queryFn: async () => {
       const paginado = desempaquetarPaginado(
@@ -89,6 +89,8 @@ export const useMayoristas = (
     },
     placeholderData: keepPreviousData,
   });
+  usePaginaQueExiste(page, irA, lista);
+  const { data, isPending, error, refetch: refetchQuery } = lista;
 
   const invalidar = useCallback(() => {
     void queryClient.invalidateQueries({ queryKey: queryKeys.mayoristas.all });
@@ -156,11 +158,14 @@ export const useMayoristas = (
     });
   }, []);
 
-  const goToPage = useCallback((n: number) => setPage(Math.max(1, n)), []);
-  const setItemsPerPage = useCallback((n: number) => {
-    setLimit(n);
-    setPage(1);
-  }, []);
+  const goToPage = useCallback((n: number) => irA(Math.max(1, n)), [irA]);
+  const setItemsPerPage = useCallback(
+    (n: number) => {
+      setLimit(n);
+      irA(1);
+    },
+    [irA],
+  );
 
   // Los consumidores heredados llaman `refetch(true)`; ignoramos el booleano
   // para no pasárselo como `RefetchOptions` a TanStack Query.

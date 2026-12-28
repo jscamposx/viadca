@@ -1,6 +1,7 @@
 import { memo } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { FiUsers, FiTag, FiCalendar, FiEdit2, FiTrash2 } from "react-icons/fi";
+import { toAdminWholesalerEdit } from "@/app/routes";
 import type { MayoristaDeAdmin } from "@/features/admin/adminTypes";
 
 const MayoristaCard = ({
@@ -10,6 +11,7 @@ const MayoristaCard = ({
   mayorista?: MayoristaDeAdmin | null;
   onDelete?: (id: MayoristaDeAdmin["id"], nombre: string) => void;
 }) => {
+  const { search } = useLocation();
   if (!mayorista) return null;
 
   return (
@@ -94,7 +96,9 @@ const MayoristaCard = ({
           <div className="grid grid-cols-2 gap-2">
             {/* Editar */}
             <Link
-              to={`/admin/mayoristas/editar/${mayorista.id}`}
+              to={toAdminWholesalerEdit(mayorista.id)}
+              // Al guardar se vuelve a la lista con estos filtros y esta página.
+              state={{ busqueda: search }}
               className="group/editar flex transform items-center justify-center gap-2 rounded-card bg-accent-bg px-3 py-2.5 text-sm font-semibold whitespace-nowrap text-white transition-all duration-300 hover:-translate-y-0.5 hover:scale-[1.02]"
               title="Editar mayorista"
             >

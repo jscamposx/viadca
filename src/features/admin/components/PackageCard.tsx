@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import {
   FiCalendar,
   FiDollarSign,
@@ -37,6 +37,7 @@ const PackageCard = ({
   onExportar: (id: PaqueteDeAdmin["id"]) => void;
   onEliminar: (id: PaqueteDeAdmin["id"], titulo?: string | null) => void;
 }) => {
+  const { search } = useLocation();
   const moneda = sanitizeMoneda(paquete?.moneda);
   const precioTotalFormatted = formatPrecio(paquete?.precio_total, moneda);
 
@@ -321,6 +322,8 @@ const PackageCard = ({
             {/* Editar */}
             <Link
               to={toAdminPackageEdit(paquete.id ?? "")}
+              // Al guardar se vuelve a la lista con estos filtros y esta página.
+              state={{ busqueda: search }}
               className="group/editar flex transform items-center justify-center gap-1.5 rounded-control bg-accent-bg px-2.5 py-2.5 text-xs font-semibold whitespace-nowrap text-white transition-all duration-300 hover:-translate-y-0.5 hover:scale-[1.02] sm:gap-2 sm:rounded-card sm:px-3 sm:py-3 sm:text-sm"
               title="Editar paquete"
             >

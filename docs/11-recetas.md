@@ -50,6 +50,15 @@ referencia.
 6. **Enlaces.** Desde otras pantallas, `<Link to={ROUTES.offers}>`. Si una
    tarjeta enlaza a la página, marca su contenedor con `data-superficie` para
    que la transición crezca desde la tarjeta entera.
+7. **"Volver".** Dale nombre a la ruta en `DESTINOS` (`src/app/destinos.ts`), o
+   apúntala en `NUNCA` de `destinos.test.ts` si no tiene sentido volver a ella:
+   la prueba falla hasta que se decide. `UnifiedNav` ya trae la flecha; sin esa
+   cabecera, pon `<BackLink respaldo={ROUTES.home} />`. El botón de subir sale
+   solo; si la página no acaba en el pie, deja `pb-20` para que no tape lo
+   último.
+8. **Lo que se despliega.** Un "ver más" o un acordeón va con
+   `useRecordado("nombre", inicial)` en vez de `useState`: así, al volver, la
+   página está como se dejó ([doc 6](06-navegacion-y-rendimiento.md)).
 
 ## Añadir una página al panel
 
@@ -62,6 +71,10 @@ Igual que la anterior, con estas diferencias:
   `noindex`) a todo el panel.
 - Añade el enlace a la navegación del panel en
   `features/admin/components/adminNavLinks.ts`.
+- Si es una lista, su búsqueda, filtros y orden van con `useUrlParam`, y la
+  página con `useUrlPage()`, para volver a ella como estaba. Lo que se filtre
+  en el cliente, con `{ conservaPagina: true }`. El hook que pide los datos llama
+  a `usePaginaQueExiste`: al borrar lo último de una página, pasa a la anterior.
 - Sin credenciales de admin en local, escribe una prueba de página con los
   hooks de datos simulados (ver `src/test/features/admin/pages/`).
 
@@ -116,14 +129,14 @@ Igual que la anterior, con estas diferencias:
 
 ```ts
 const [destino, setDestino] = useUrlParam("destino", "");
-const [pagina, setPagina] = useUrlParam("pagina", 1);
+const { page, onPageChange } = useUrlPage();
 ```
 
 - El valor por defecto fija el tipo y no se escribe en la URL.
 - Varias escrituras en el mismo manejador (por ejemplo "Limpiar filtros")
   funcionan **solo** a través de estos hooks; no mezcles con
   `useSearchParams` directo.
-- Al cambiar un filtro, vuelve a la página 1.
+- Cambiar un filtro ya devuelve a la página 1; no hace falta hacerlo a mano.
 - Los diálogos de confirmación no van a la URL.
 
 ## Añadir un formulario
@@ -176,6 +189,8 @@ backend).
 - [ ] Sin `<div onClick>`; los controles que solo navegan son `<Link>`.
 - [ ] Clases dinámicas con `cn()`; pares fondo/texto juntos.
 - [ ] La página llama a `usePageSeo` (o está bajo `AdminLayout`).
+- [ ] Todo "Volver" es `BackLink`, y la ruta nueva está decidida en
+      `destinos.ts`.
 - [ ] Revisado en claro y en oscuro (incluido oscuro elegido a mano), a
       320×568, 390×844 y 844×390.
 - [ ] Si toca el formulario de paquete: payload del PATCH revisado en la

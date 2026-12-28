@@ -1,64 +1,25 @@
-import { Suspense, lazy, useCallback, useState, type ReactNode } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { useState } from "react";
+import { Link, useParams } from "react-router-dom";
+import { indiceActual, scrollDe } from "@/app/rastro";
 import { ROUTES } from "@/app/routes";
 import { usePackage } from "@/features/package/hooks/usePackage";
-import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
-import { useScrollY } from "@/shared/hooks/useWindowScroll";
 import {
-  ImageCarousel,
   Itinerary,
+  PackageHero,
   PackageInfo,
+  PackageTopBar,
   Requirements,
+  RouteMapDeferred,
   HotelInfo,
 } from "@/features/package/components";
 import { RecommendedPackages } from "@/features/package/components";
-
-const RouteMap = lazy(() => import("@/features/package/components/RouteMap"));
-
-/** Monta el mapa solo cuando su contenedor se acerca al viewport. */
-const MapaDiferido = ({ children }: { children: ReactNode }) => {
-  const [visible, setVisible] = useState(
-    () => typeof IntersectionObserver === "undefined",
-  );
-
-  const ref = useCallback(
-    (node: HTMLDivElement | null) => {
-      if (visible || !node || typeof IntersectionObserver === "undefined") {
-        return;
-      }
-      const observer = new IntersectionObserver(
-        (entries) => {
-          if (entries.some((entry) => entry.isIntersecting)) {
-            setVisible(true);
-            observer.disconnect();
-          }
-        },
-        { rootMargin: "300px 0px" },
-      );
-      observer.observe(node);
-      return () => observer.disconnect();
-    },
-    [visible],
-  );
-
-  if (!visible) {
-    return <div ref={ref} className="h-full w-full" aria-hidden="true" />;
-  }
-
-  return (
-    <Suspense
-      fallback={<div className="h-full w-full animate-pulse bg-window" />}
-    >
-      {children}
-    </Suspense>
-  );
-};
 import WeatherForecast from "@/features/package/components/WeatherForecast";
 import type { ConfigSEO } from "@/shared/hooks/useSEO";
 import { useContactActions } from "@/shared/hooks/useContactActions";
 import { useContactInfo } from "@/shared/hooks/useContactInfo";
-import LightboxModal from "@/shared/components/ui/LightboxModal";
+import MontajeEscalonado from "@/shared/components/MontajeEscalonado";
 import { AnimatedSection } from "@/shared/hooks/useScrollAnimations";
+import BackLink from "@/app/layout/BackLink";
 import Footer from "@/app/layout/Footer";
 import TrustBar from "@/shared/components/ui/TrustBar";
 import ExpandableContent from "@/shared/components/ui/ExpandableContent";
@@ -67,18 +28,15 @@ import {
   FiCalendar,
   FiSun,
   FiCheckSquare,
-  FiHeart,
-  FiShare2,
   FiHome,
   FiX,
   FiInfo,
   FiDollarSign,
-  FiArrowLeft,
   FiPhone,
   FiShield,
   FiAward,
 } from "react-icons/fi";
-import { FaHandPointer, FaWhatsapp } from "react-icons/fa";
+import { FaWhatsapp } from "react-icons/fa";
 import { formatPrecio, sanitizeMoneda } from "@/shared/utils/priceUtils";
 import { useSEO } from "@/shared/hooks/useSEO";
 import { SITE_ORIGIN } from "@/shared/siteOrigin";
@@ -142,6 +100,10 @@ function ErrorMessage({
         >
           Intentar de nuevo
         </button>
+
+        <div className="mt-6">
+          <BackLink respaldo={ROUTES.packages} />
+        </div>
       </div>
     </div>
   );
@@ -184,12 +146,16 @@ function NotFoundMessage() {
           sido movido o ya no esté disponible.
         </p>
 
-        <button
-          onClick={() => window.history.back()}
-          className="w-full rounded-card bg-fg px-6 py-3 font-semibold text-window transition-all duration-300 hover:scale-[1.02]"
+        <Link
+          to={ROUTES.packages}
+          className="block w-full rounded-card bg-fg px-6 py-3 font-semibold text-window transition-all duration-300 hover:scale-[1.02]"
         >
           Explorar otros viajes
-        </button>
+        </Link>
+
+        <div className="mt-6 empty:hidden">
+          <BackLink />
+        </div>
       </div>
     </div>
   );
@@ -223,13 +189,10 @@ function InactivePackageMessage() {
           la vista pública.
         </p>
 
-        <Link
-          to={ROUTES.home}
-          className="block w-full rounded-card bg-accent-bg px-6 py-3 text-center font-semibold text-white transition-all duration-300 hover:scale-[1.02]"
-          aria-label="Volver al inicio"
-        >
-          Volver al inicio
-        </Link>
+        <BackLink
+          respaldo={ROUTES.packages}
+          className="flex w-full justify-center rounded-card bg-accent-bg px-6 py-3 font-semibold text-white transition-all duration-300 hover:scale-[1.02]"
+        />
       </div>
     </div>
   );
@@ -282,7 +245,7 @@ function AccessDeniedMessage() {
             to={ROUTES.home}
             className="block w-full rounded-card bg-accent-bg px-6 py-3 text-center font-semibold text-white transition-all duration-300 hover:scale-[1.02]"
           >
-            🏠 Volver al Inicio
+            🏠 Ir al Inicio
           </Link>
 
           <Link
@@ -292,12 +255,7 @@ function AccessDeniedMessage() {
             ✈️ Ver Viajes Disponibles
           </Link>
 
-          <button
-            onClick={() => window.history.back()}
-            className="w-full rounded-card bg-divider px-6 py-3 font-medium text-fg transition-all duration-300 hover:bg-divider"
-          >
-            ← Regresar
-          </button>
+          <BackLink className="flex w-full justify-center rounded-card bg-divider px-6 py-3 font-medium text-fg" />
         </div>
       </div>
     </div>
@@ -306,14 +264,11 @@ function AccessDeniedMessage() {
 
 function PackageViewPage() {
   const { url } = useParams();
-  const navigate = useNavigate();
-  const { paquete, loading, error, accessDenied, refetch } = usePackage(url);
+  // Al volver a una ficha que se dejó a medias hace falta toda su altura.
+  const [tanda] = useState(() => (scrollDe(indiceActual()) ? Infinity : 1));
+  // Aquí y no en la barra, que se desmonta con toda la ficha si falla un refresco.
   const [isLiked, setIsLiked] = useState(false);
-  const scrollY = useScrollY();
-  const isSmallScreen = useMediaQuery("(max-width: 767px)");
-  // Estados legacy eliminados en favor de ExpandableContent
-  const [lightboxOpen, setLightboxOpen] = useState(false);
-  const [lightboxIndex, setLightboxIndex] = useState(0);
+  const { paquete, loading, error, accessDenied, refetch } = usePackage(url);
   const { openWhatsApp, getPhoneHref, onPhoneClick, ToastPortal, showToast } =
     useContactActions();
   const { contactInfo, loading: contactLoading } = useContactInfo();
@@ -417,34 +372,6 @@ function PackageViewPage() {
     }
   };
 
-  // Navegación consistente para volver o enviar al Home cuando no hay historial válido
-  const handleNavigateBack = () => {
-    const hasHistory = window.history.length > 1;
-    if (hasHistory) {
-      const prev = document.referrer;
-      if (prev) {
-        try {
-          const prevUrl = new URL(prev, window.location.origin);
-          const sameOrigin = prevUrl.origin === window.location.origin;
-          const samePath =
-            sameOrigin && prevUrl.pathname === window.location.pathname;
-          if (samePath) {
-            void navigate(ROUTES.home);
-            return;
-          }
-          window.history.back();
-          return;
-        } catch {
-          window.history.back();
-          return;
-        }
-      }
-      void navigate(ROUTES.home);
-      return;
-    }
-    void navigate(ROUTES.home);
-  };
-
   /*
     Sin pantalla de carga: no se pinta nada hasta que el paquete está.
     La navegación ya espera el chunk antes de cambiar de página, así que lo
@@ -496,6 +423,14 @@ function PackageViewPage() {
     ? formatPrecio(paquete.precio_hospedaje, moneda)
     : null;
 
+  const reservar = () => {
+    const codigo = paquete.codigoUrl || url;
+    const currentUrl = window.location.href;
+    openWhatsApp(
+      `Hola, me interesa el viaje "${paquete.titulo}" (código ${codigo}).\n¿Podrían compartir más detalles sobre itinerario, disponibilidad y lo que incluye?\nURL: ${currentUrl}\nGracias.`,
+    );
+  };
+
   // Preparar textos y detección de “contenido largo” para acordeones en móvil
   const incluyeText = (paquete?.incluye || "").toString().trim();
   const noIncluyeText = (paquete?.no_incluye || "").toString().trim();
@@ -506,696 +441,508 @@ function PackageViewPage() {
         {/* Toast global para acciones de contacto */}
         <ToastPortal />
 
-        <div
-          className={`fixed top-0 right-0 left-0 z-50 transition-all duration-500 ${
-            scrollY > 100
-              ? "border-b border-white/20 bg-white/80 backdrop-blur-xl"
-              : "bg-transparent"
-          }`}
-        >
-          <div className="container mx-auto px-4 py-4">
-            <div className="flex items-center justify-between">
-              <button
-                onClick={handleNavigateBack}
-                className={`group flex min-h-[44px] items-center gap-3 rounded-card px-4 py-2 transition-all duration-300 ${
-                  scrollY > 100
-                    ? "bg-divider/80 text-fg hover:bg-divider/80"
-                    : "bg-white/90 text-fg hover:bg-card"
-                }`}
-                aria-label="Volver a la página anterior"
-              >
-                <FiArrowLeft
-                  className="h-5 w-5 transition-transform duration-300 md:group-hover:-translate-x-1"
-                  aria-hidden="true"
-                />
-                <span className="hidden font-medium sm:block">Volver</span>
-              </button>
+        <PackageTopBar
+          paquete={paquete}
+          isLiked={isLiked}
+          onFavorito={() => setIsLiked(!isLiked)}
+          onCompartir={handleShare}
+        />
 
-              <div className="flex items-center gap-3">
-                <div
-                  className={`flex min-h-[44px] items-center gap-2 rounded-card px-3 py-2 transition-all duration-300 ${
-                    scrollY > 100
-                      ? "bg-divider/80 text-fg"
-                      : "bg-white/90 text-fg"
-                  } hover:scale-105`}
-                  aria-label="Destino del paquete"
-                >
-                  <FiMapPin aria-hidden="true" className="h-5 w-5 text-muted" />
-                  <span className="max-w-[10rem] truncate sm:max-w-[16rem]">
-                    {paquete.destinos && paquete.destinos.length > 0
-                      ? paquete.destinos.length === 1
-                        ? paquete.destinos[0]?.ciudad ||
-                          paquete.destinos[0]?.destino
-                        : `${paquete.destinos.length} destinos`
-                      : "Destino"}
-                  </span>
-                </div>
+        <MontajeEscalonado tanda={tanda}>
+          <main id="main-content" className="relative">
+            <PackageHero paquete={paquete} onReservar={reservar} />
 
-                <div className="flex items-center gap-2">
-                  <button
-                    onClick={() => setIsLiked(!isLiked)}
-                    className={`group flex min-h-[44px] min-w-[44px] items-center justify-center rounded-card p-3 transition-all duration-300 ${
-                      isLiked
-                        ? "scale-110 bg-destructive/10 text-destructive"
-                        : scrollY > 100
-                          ? "bg-divider/80 text-muted hover:bg-destructive/10 hover:text-destructive"
-                          : "bg-white/90 text-muted hover:bg-destructive/10 hover:text-destructive"
-                    }`}
-                    aria-label={
-                      isLiked ? "Quitar de favoritos" : "Agregar a favoritos"
-                    }
-                    aria-pressed={isLiked}
-                  >
-                    <FiHeart
-                      className={`h-5 w-5 transition-all duration-300 ${
-                        isLiked
-                          ? "scale-110 fill-current"
-                          : "md:group-hover:scale-110"
-                      }`}
-                      aria-hidden="true"
-                    />
-                  </button>
-
-                  <button
-                    onClick={handleShare}
-                    className={`group flex min-h-[44px] min-w-[44px] items-center justify-center rounded-card p-3 transition-all duration-300 ${
-                      scrollY > 100
-                        ? "bg-divider/80 text-muted hover:bg-accent/10 hover:text-accent"
-                        : "bg-white/90 text-muted hover:bg-accent/10 hover:text-accent"
-                    }`}
-                    aria-label="Compartir paquete"
-                  >
-                    <FiShare2
-                      className="h-5 w-5 transition-transform duration-300 md:group-hover:scale-110"
-                      aria-hidden="true"
-                    />
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <main id="main-content" className="relative">
-          <div
-            className="relative flex h-[100dvh] min-h-[70svh] items-center justify-center overflow-hidden sm:min-h-[80svh] md:min-h-[100svh]"
-            style={
-              !isSmallScreen
-                ? { transform: `translateY(${scrollY * 0.2}px)` }
-                : undefined
-            }
-          >
-            <div className="absolute inset-0">
-              <ImageCarousel
-                imagenes={paquete.imagenes}
-                emptyStateTitle="Sin fotos del paquete"
-                emptyStateDescription="Las imágenes de este paquete turístico se cargarán próximamente"
-                enableSnap={true}
-                disableMobileSwipe={true}
-                onRequestFullscreen={(urls, index) => {
-                  setLightboxIndex(index);
-                  setLightboxOpen(true);
-                }}
-                onSlideChange={(i) => setLightboxIndex(i)}
-              />
-              {/* Overlays no bloquean clics */}
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/40"></div>
-            </div>
-
-            <div className="relative z-10 mx-auto max-w-5xl px-4 text-center text-white">
-              <div className="space-y-6 sm:space-y-7">
-                <h1 className="text-4xl leading-[1.1] font-extrabold tracking-tight drop-shadow-lg sm:text-5xl md:text-6xl lg:text-7xl">
-                  <span className="[text-wrap:balance] text-white">
-                    {paquete.titulo}
-                  </span>
-                </h1>
-
-                <p className="mx-auto max-w-3xl text-base leading-relaxed font-medium text-white/90 drop-shadow-md sm:text-xl md:text-2xl">
-                  Descubre una experiencia única que combina aventura, cultura y
-                  momentos inolvidables
-                </p>
-
-                <div className="flex justify-center pt-4 md:pt-6">
-                  <button
-                    className="group relative overflow-hidden rounded-card bg-accent-bg px-9 py-4 text-lg font-semibold tracking-wide text-white transition-all duration-300 focus:outline-none focus-visible:ring-4 focus-visible:ring-accent/30 active:scale-[0.97]"
-                    aria-label="Reservar aventura para este paquete turístico"
-                    onClick={() => {
-                      const codigo = paquete.codigoUrl || url;
-                      const currentUrl = window.location.href;
-                      const msg = `Hola, me interesa el viaje "${paquete.titulo}" (código ${codigo}).\n¿Podrían compartir más detalles sobre itinerario, disponibilidad y lo que incluye?\nURL: ${currentUrl}\nGracias.`;
-                      openWhatsApp(msg);
-                    }}
-                  >
-                    <span className="relative z-10 flex items-center gap-3">
-                      <span className="inline-flex items-center gap-2">
-                        <FiCalendar
-                          className="h-5 w-5 transition-transform duration-300 md:group-hover:scale-110"
-                          aria-hidden="true"
-                        />
-                        Reservar Aventura
-                      </span>
-                    </span>
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <div
-              className="pointer-events-none absolute left-1/2 block -translate-x-1/2 transform text-white"
-              style={{ bottom: "max(1rem, env(safe-area-inset-bottom))" }}
-            >
-              {/* Desktop: mantiene el bounce */}
-              <div className="hidden animate-bounce flex-col items-center gap-2 sm:flex">
-                <span className="text-sm font-medium">Descubre más</span>
-                <div className="flex h-10 w-6 justify-center rounded-full border-2 border-white/50">
-                  <div className="mt-2 h-3 w-1 animate-pulse rounded-full bg-card"></div>
-                </div>
-              </div>
-
-              {/* Mobile: mano indicando deslizamiento hacia abajo */}
-              <div className="flex flex-col items-center gap-1 sm:hidden">
-                <span className="text-xs font-medium">Desliza hacia abajo</span>
-                <div className="animate-swipe-down flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-white/10 backdrop-blur-sm">
-                  <FaHandPointer className="h-4 w-4 rotate-180 text-white" />
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Lightbox Global para imágenes del paquete */}
-          <LightboxModal
-            images={(paquete.imagenes || []).map((img) => {
-              // Resolver al máximo posible usando lógica del carrusel
-              const u = img?.contenido?.startsWith("data:")
-                ? img.contenido
-                : img?.url?.startsWith("http") || img?.url?.startsWith("data:")
-                  ? img.url
-                  : img?.contenido?.startsWith("http") ||
-                      img?.contenido?.includes("://")
-                    ? img.contenido
-                    : img?.contenido &&
-                        !img?.contenido?.includes("://") &&
-                        !img?.contenido?.startsWith("http")
-                      ? `data:image/jpeg;base64,${img.contenido}`
-                      : img?.ruta
-                        ? `${import.meta.env.VITE_API_BASE_URL}${img.ruta}`
-                        : img?.nombre
-                          ? `${import.meta.env.VITE_API_BASE_URL}/uploads/images/${img.nombre.startsWith("/") ? img.nombre.slice(1) : img.nombre}`
-                          : img?.url
-                            ? `${import.meta.env.VITE_API_BASE_URL}${img.url}`
-                            : "";
-              return u;
-            })}
-            startIndex={lightboxIndex}
-            isOpen={lightboxOpen}
-            onClose={() => setLightboxOpen(false)}
-            onIndexChange={setLightboxIndex}
-          />
-
-          <div className="relative z-10 mx-auto max-w-7xl px-4 py-12">
-            <div className="grid grid-cols-1 gap-8 xl:grid-cols-4">
-              <div className="space-y-8 xl:col-span-3">
-                <AnimatedSection animation="fadeInUp" stagger={100}>
-                  <section className="focus-within: rounded-card border border-border-subtle/70 bg-card p-6 backdrop-blur transition-all duration-300 hover:border-border-subtle/80 md:p-7">
-                    <div className="mb-4 flex items-start gap-5">
-                      <div className="flex h-14 w-14 items-center justify-center rounded-card bg-accent-bg">
-                        <FiInfo className="h-7 w-7 text-white" />
-                      </div>
-                      <div className="flex-1">
-                        <h2 className="text-2xl leading-tight font-bold text-fg sm:text-3xl">
-                          Información del Paquete
-                        </h2>
-                        <p className="text-sm text-muted sm:text-base">
-                          Todo lo que necesitas saber sobre tu aventura
-                        </p>
-                      </div>
-                    </div>
-                    <PackageInfo paquete={paquete} />
-                  </section>
-                </AnimatedSection>
-
-                {paquete.destinos &&
-                  paquete.destinos.length > 0 &&
-                  paquete.destinos[0]?.destino_lat &&
-                  paquete.destinos[0]?.destino_lng && (
-                    <AnimatedSection animation="fadeInUp" delay={150}>
-                      <section className="rounded-card border border-border-subtle/70 bg-card p-6 backdrop-blur transition-all duration-300 hover:border-border-subtle/80 md:p-7">
-                        <div className="mb-4 flex items-start gap-5">
-                          <div className="flex h-14 w-14 items-center justify-center rounded-card bg-warning-bg">
-                            <FiSun className="h-7 w-7 text-warning-fg" />
+            <div className="relative z-10 mx-auto max-w-7xl px-4 py-12">
+              <div className="grid grid-cols-1 gap-8 xl:grid-cols-4">
+                <MontajeEscalonado tanda={tanda}>
+                  <div className="space-y-8 xl:col-span-3">
+                    <MontajeEscalonado tanda={tanda}>
+                      <AnimatedSection animation="fadeInUp" stagger={100}>
+                        <section className="focus-within: rounded-card border border-border-subtle/70 bg-card p-6 backdrop-blur transition-all duration-300 hover:border-border-subtle/80 md:p-7">
+                          <div className="mb-4 flex items-start gap-5">
+                            <div className="flex h-14 w-14 items-center justify-center rounded-card bg-accent-bg">
+                              <FiInfo className="h-7 w-7 text-white" />
+                            </div>
+                            <div className="flex-1">
+                              <h2 className="text-2xl leading-tight font-bold text-fg sm:text-3xl">
+                                Información del Paquete
+                              </h2>
+                              <p className="text-sm text-muted sm:text-base">
+                                Todo lo que necesitas saber sobre tu aventura
+                              </p>
+                            </div>
                           </div>
-                          <div className="flex-1">
-                            <h2 className="text-2xl leading-tight font-bold text-fg sm:text-3xl">
-                              Pronóstico del Clima
-                            </h2>
-                            <p className="text-sm text-muted sm:text-base">
-                              El tiempo en{" "}
-                              {paquete.destinos[0].ciudad ||
-                                paquete.destinos[0].destino}
-                            </p>
-                          </div>
-                        </div>
+                          <PackageInfo paquete={paquete} />
+                        </section>
+                      </AnimatedSection>
 
-                        <WeatherForecast
-                          lat={paquete.destinos[0].destino_lat}
-                          lon={paquete.destinos[0].destino_lng}
-                        />
-                      </section>
-                    </AnimatedSection>
-                  )}
+                      {paquete.destinos &&
+                        paquete.destinos.length > 0 &&
+                        paquete.destinos[0]?.destino_lat &&
+                        paquete.destinos[0]?.destino_lng && (
+                          <AnimatedSection animation="fadeInUp" delay={150}>
+                            <section className="rounded-card border border-border-subtle/70 bg-card p-6 backdrop-blur transition-all duration-300 hover:border-border-subtle/80 md:p-7">
+                              <div className="mb-4 flex items-start gap-5">
+                                <div className="flex h-14 w-14 items-center justify-center rounded-card bg-warning-bg">
+                                  <FiSun className="h-7 w-7 text-warning-fg" />
+                                </div>
+                                <div className="flex-1">
+                                  <h2 className="text-2xl leading-tight font-bold text-fg sm:text-3xl">
+                                    Pronóstico del Clima
+                                  </h2>
+                                  <p className="text-sm text-muted sm:text-base">
+                                    El tiempo en{" "}
+                                    {paquete.destinos[0].ciudad ||
+                                      paquete.destinos[0].destino}
+                                  </p>
+                                </div>
+                              </div>
 
-                <AnimatedSection animation="fadeInUp" delay={200}>
-                  <section className="rounded-card border border-border-subtle/70 bg-card p-6 backdrop-blur transition-all duration-300 hover:border-border-subtle/80 md:p-7">
-                    <div className="mb-5 flex items-start gap-5">
-                      <div className="flex h-14 w-14 items-center justify-center rounded-card bg-accent-bg">
-                        <FiMapPin className="h-7 w-7 text-white" />
-                      </div>
-                      <div className="flex-1">
-                        <h2 className="text-2xl leading-tight font-bold text-fg sm:text-3xl">
-                          Ruta del Viaje
-                        </h2>
-                        <p className="text-sm text-muted sm:text-base">
-                          Explora todos los destinos de tu aventura
-                        </p>
-                        {paquete?.destinos && paquete.destinos.length > 1 && (
-                          <div className="mt-3 rounded-control border border-accent/25 bg-accent/10 px-3 py-2">
-                            <span className="text-sm font-medium text-accent">
-                              Ruta:{" "}
-                              {paquete.destinos
-                                .map((d) => d.ciudad || d.destino)
-                                .join(" → ")}
-                            </span>
-                          </div>
+                              <WeatherForecast
+                                lat={paquete.destinos[0].destino_lat}
+                                lon={paquete.destinos[0].destino_lng}
+                              />
+                            </section>
+                          </AnimatedSection>
                         )}
-                      </div>
-                    </div>
 
-                    <div className="h-64 overflow-hidden rounded-card border border-border-subtle sm:h-80 md:h-96">
-                      <MapaDiferido>
-                        <RouteMap paquete={paquete} />
-                      </MapaDiferido>
-                    </div>
-                  </section>
-                </AnimatedSection>
-
-                {paquete.itinerarios && paquete.itinerarios.length > 0 && (
-                  <AnimatedSection animation="fadeInUp" delay={250}>
-                    <section className="rounded-card border border-border-subtle/70 bg-card p-6 backdrop-blur transition-all duration-300 hover:border-border-subtle/80 md:p-7">
-                      <div className="mb-4 flex items-start gap-5">
-                        <div className="flex h-14 w-14 items-center justify-center rounded-card bg-success-bg">
-                          <FiCalendar className="h-7 w-7 text-success-fg" />
-                        </div>
-                        <div className="flex-1">
-                          <h2 className="text-2xl leading-tight font-bold text-fg sm:text-3xl">
-                            Itinerario Detallado
-                          </h2>
-                          <p className="text-sm text-muted sm:text-base">
-                            Tu aventura día a día, planificada con precisión
-                          </p>
-                        </div>
-                      </div>
-
-                      <Itinerary itinerario={paquete.itinerarios} />
-                    </section>
-                  </AnimatedSection>
-                )}
-
-                {paquete.hotel && (
-                  <AnimatedSection animation="fadeInUp" delay={300}>
-                    <section className="rounded-card border border-border-subtle/70 bg-card p-6 backdrop-blur transition-all duration-300 hover:border-border-subtle/80 md:p-7">
-                      <div className="mb-4 flex items-start gap-5">
-                        <div className="flex h-14 w-14 items-center justify-center rounded-card bg-warning-bg">
-                          <FiHome className="h-7 w-7 text-warning-fg" />
-                        </div>
-                        <div className="flex-1">
-                          <h2 className="text-2xl leading-tight font-bold text-fg sm:text-3xl">
-                            Tu Alojamiento
-                          </h2>
-                          <p className="text-sm text-muted sm:text-base">
-                            Comodidad y estilo durante tu estadía
-                          </p>
-                        </div>
-                      </div>
-
-                      {/* Ajuste visual: eliminar borde/sombra/redondeado para integrar con la card principal */}
-                      <div className="h-[26rem] overflow-hidden sm:h-[28rem] md:h-[30rem] lg:h-[34rem] xl:h-[40rem]">
-                        <HotelInfo hotel={paquete.hotel} />
-                      </div>
-                    </section>
-                  </AnimatedSection>
-                )}
-
-                <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
-                  {paquete.notas && (
-                    <AnimatedSection animation="fadeInUp" delay={100}>
-                      <section className="group flex h-full flex-col rounded-card border border-border-subtle bg-card p-6 transition-all duration-500">
-                        <div className="mb-6 flex items-center gap-4">
-                          <div className="flex h-12 w-12 items-center justify-center rounded-card bg-warning-bg transition-transform duration-300 md:group-hover:scale-110">
-                            <FiInfo className="h-6 w-6 text-warning-fg" />
-                          </div>
-                          <div>
-                            <h3 className="text-xl font-bold text-fg sm:text-2xl">
-                              Notas Importantes
-                            </h3>
-                            <p className="text-sm text-muted">
-                              Información adicional
-                            </p>
-                          </div>
-                        </div>
-
-                        <div className="flex-1 rounded-card bg-warning/10 p-0 backdrop-blur-sm">
-                          <ExpandableContent
-                            collapsedHeight={192}
-                            className="p-4"
-                          >
-                            <p className="text-sm leading-relaxed whitespace-pre-line text-fg">
-                              {paquete.notas}
-                            </p>
-                          </ExpandableContent>
-                        </div>
-                      </section>
-                    </AnimatedSection>
-                  )}
-
-                  {paquete.requisitos && (
-                    <AnimatedSection animation="fadeInUp" delay={150}>
-                      <section className="group flex h-full flex-col rounded-card border border-border-subtle bg-card p-6 transition-all duration-500">
-                        <div className="mb-6 flex items-center gap-4">
-                          <div className="flex h-12 w-12 items-center justify-center rounded-card bg-accent-bg transition-transform duration-300 md:group-hover:scale-110">
-                            <FiCheckSquare className="h-6 w-6 text-white" />
-                          </div>
-                          <div>
-                            <h3 className="text-xl font-bold text-fg sm:text-2xl">
-                              Requisitos
-                            </h3>
-                            <p className="text-sm text-muted">
-                              Lo que necesitas
-                            </p>
-                          </div>
-                        </div>
-
-                        <div className="rounded-card bg-accent/10 p-4 backdrop-blur-sm">
-                          <Requirements requisitos={paquete.requisitos} />
-                        </div>
-                      </section>
-                    </AnimatedSection>
-                  )}
-
-                  {paquete.incluye && (
-                    <AnimatedSection animation="fadeInUp" delay={200}>
-                      <section className="group rounded-card border border-border-subtle bg-card p-6 transition-all duration-500">
-                        <div className="mb-6 flex items-center gap-4">
-                          <div className="flex h-12 w-12 items-center justify-center rounded-card bg-success-bg transition-transform duration-300 md:group-hover:scale-110">
-                            <FiCheckSquare className="h-6 w-6 text-success-fg" />
-                          </div>
-                          <div>
-                            <h3 className="text-xl font-bold text-fg sm:text-2xl">
-                              ¿Qué Incluye?
-                            </h3>
-                            <p className="text-sm text-muted">
-                              Servicios contemplados
-                            </p>
-                          </div>
-                        </div>
-
-                        <div className="flex-1 rounded-card bg-success/10 p-0 backdrop-blur-sm">
-                          <ExpandableContent
-                            collapsedHeight={192}
-                            className="p-4"
-                          >
-                            <p className="text-sm leading-relaxed whitespace-pre-line text-fg">
-                              {incluyeText}
-                            </p>
-                          </ExpandableContent>
-                        </div>
-                      </section>
-                    </AnimatedSection>
-                  )}
-
-                  {paquete.no_incluye && (
-                    <AnimatedSection animation="fadeInUp" delay={250}>
-                      <section className="group flex h-full flex-col rounded-card border border-border-subtle bg-card p-6 transition-all duration-500">
-                        <div className="mb-6 flex items-center gap-4">
-                          <div className="flex h-12 w-12 items-center justify-center rounded-card bg-fg transition-transform duration-300 md:group-hover:scale-110">
-                            <FiX className="h-6 w-6 text-window" />
-                          </div>
-                          <div>
-                            <h3 className="text-xl font-bold text-fg sm:text-2xl">
-                              No Incluye
-                            </h3>
-                            <p className="text-sm text-muted">
-                              Gastos adicionales
-                            </p>
-                          </div>
-                        </div>
-
-                        <div className="flex-1 rounded-card bg-window p-0 backdrop-blur-sm">
-                          <ExpandableContent
-                            collapsedHeight={192}
-                            className="p-4"
-                          >
-                            <p className="text-sm leading-relaxed whitespace-pre-line text-fg">
-                              {noIncluyeText}
-                            </p>
-                          </ExpandableContent>
-                        </div>
-                      </section>
-                    </AnimatedSection>
-                  )}
-                </div>
-              </div>
-
-              <aside className="xl:col-span-1">
-                <div className="sticky top-24 space-y-6 lg:space-y-7">
-                  <AnimatedSection animation="fadeInUp" delay={150}>
-                    <div className="group relative rounded-card bg-accent/10 p-[2px] transition-all duration-500">
-                      <div className="h-full w-full rounded-card border border-border-subtle bg-card p-5 backdrop-blur lg:p-6 xl:p-7">
-                        <div className="mb-6 max-w-full space-y-4 overflow-x-hidden text-center">
-                          {paquete.descuento &&
-                          parseFloat(String(paquete.descuento)) > 0 ? (
-                            <>
-                              <div className="inline-flex max-w-full animate-[fadeIn_0.6s_ease] flex-wrap items-baseline justify-center gap-x-2">
-                                <span className="text-base leading-snug font-medium tracking-wide text-muted/80 line-through sm:text-lg">
-                                  {precioOriginalFormatted}
-                                </span>
-                                {precioOriginalFormatted && (
-                                  <span className="text-[11px] font-medium tracking-wider text-muted uppercase sm:text-xs">
-                                    ({moneda})
-                                  </span>
+                      <AnimatedSection animation="fadeInUp" delay={200}>
+                        <section className="rounded-card border border-border-subtle/70 bg-card p-6 backdrop-blur transition-all duration-300 hover:border-border-subtle/80 md:p-7">
+                          <div className="mb-5 flex items-start gap-5">
+                            <div className="flex h-14 w-14 items-center justify-center rounded-card bg-accent-bg">
+                              <FiMapPin className="h-7 w-7 text-white" />
+                            </div>
+                            <div className="flex-1">
+                              <h2 className="text-2xl leading-tight font-bold text-fg sm:text-3xl">
+                                Ruta del Viaje
+                              </h2>
+                              <p className="text-sm text-muted sm:text-base">
+                                Explora todos los destinos de tu aventura
+                              </p>
+                              {paquete?.destinos &&
+                                paquete.destinos.length > 1 && (
+                                  <div className="mt-3 rounded-control border border-accent/25 bg-accent/10 px-3 py-2">
+                                    <span className="text-sm font-medium text-accent">
+                                      Ruta:{" "}
+                                      {paquete.destinos
+                                        .map((d) => d.ciudad || d.destino)
+                                        .join(" → ")}
+                                    </span>
+                                  </div>
                                 )}
+                            </div>
+                          </div>
+
+                          <div className="h-64 overflow-hidden rounded-card border border-border-subtle sm:h-80 md:h-96">
+                            <RouteMapDeferred paquete={paquete} />
+                          </div>
+                        </section>
+                      </AnimatedSection>
+
+                      {paquete.itinerarios &&
+                        paquete.itinerarios.length > 0 && (
+                          <AnimatedSection animation="fadeInUp" delay={250}>
+                            <section className="rounded-card border border-border-subtle/70 bg-card p-6 backdrop-blur transition-all duration-300 hover:border-border-subtle/80 md:p-7">
+                              <div className="mb-4 flex items-start gap-5">
+                                <div className="flex h-14 w-14 items-center justify-center rounded-card bg-success-bg">
+                                  <FiCalendar className="h-7 w-7 text-success-fg" />
+                                </div>
+                                <div className="flex-1">
+                                  <h2 className="text-2xl leading-tight font-bold text-fg sm:text-3xl">
+                                    Itinerario Detallado
+                                  </h2>
+                                  <p className="text-sm text-muted sm:text-base">
+                                    Tu aventura día a día, planificada con
+                                    precisión
+                                  </p>
+                                </div>
                               </div>
 
-                              <div className="inline-flex max-w-full flex-wrap items-baseline justify-center gap-x-2 gap-y-1 px-2">
-                                <span
-                                  className="inline-block text-3xl leading-none font-extrabold text-success sm:text-4xl lg:text-[2.5rem] xl:text-[2.75rem]"
-                                  style={{
-                                    whiteSpace: "nowrap",
-                                    display: "inline-block",
-                                  }}
-                                >
-                                  {precioTotalFormatted}
-                                </span>
-                                {precioTotalFormatted && (
-                                  <span className="text-sm font-semibold tracking-wide text-success">
-                                    {moneda}
-                                  </span>
-                                )}
-                              </div>
-                              <span className="block text-sm text-muted">
-                                {personasValidas && precioPorPersonaFormatted
-                                  ? `${precioPorPersonaFormatted} por persona (para ${personasValue} ${personasValue > 1 ? "viajeros" : "viajero"})`
-                                  : "Precio total del paquete"}
-                              </span>
-                              <div className="inline-flex items-center rounded-full bg-destructive-bg px-3 py-1.5 text-[11px] font-semibold tracking-wide text-white">
-                                <FiAward className="mr-1.5 h-4 w-4 animate-pulse" />
-                                Ahorras{" "}
-                                {formatPrecio(paquete.descuento, moneda)}{" "}
-                                <span className="ml-1">({moneda})</span>
-                              </div>
-                            </>
-                          ) : (
-                            <>
-                              <div className="inline-flex max-w-full flex-wrap items-baseline justify-center gap-x-2 gap-y-1 px-2">
-                                <span
-                                  className="inline-block text-3xl leading-none font-extrabold text-accent sm:text-4xl lg:text-[2.5rem] xl:text-[2.75rem]"
-                                  style={{
-                                    whiteSpace: "nowrap",
-                                    display: "inline-block",
-                                  }}
-                                >
-                                  {precioTotalFormatted}
-                                </span>
-                                {precioTotalFormatted && (
-                                  <span className="text-sm font-semibold tracking-wide text-accent">
-                                    {moneda}
-                                  </span>
-                                )}
-                              </div>
-                              <span className="block text-sm text-muted">
-                                {personasValidas && precioPorPersonaFormatted
-                                  ? `${precioPorPersonaFormatted} por persona (para ${personasValue} ${personasValue > 1 ? "viajeros" : "viajero"})`
-                                  : "Precio total del paquete"}
-                              </span>
-                            </>
-                          )}
-                          <p className="mx-auto max-w-[22rem] px-3 text-[11px] leading-relaxed font-medium text-muted/90">
-                            Tarifas sujetas a cambios por disponibilidad y
-                            temporada
-                          </p>
-                        </div>
+                              <Itinerary itinerario={paquete.itinerarios} />
+                            </section>
+                          </AnimatedSection>
+                        )}
 
-                        {paquete.anticipo &&
-                          parseFloat(String(paquete.anticipo)) > 0 && (
-                            <div className="mb-6 flex flex-wrap items-center gap-4 rounded-card border border-accent/25 bg-accent/10 p-3.5">
-                              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-control bg-accent-bg text-white ring-4 ring-white/40">
-                                <FiDollarSign className="h-7 w-7 drop-shadow" />
+                      {paquete.hotel && (
+                        <AnimatedSection animation="fadeInUp" delay={300}>
+                          <section className="rounded-card border border-border-subtle/70 bg-card p-6 backdrop-blur transition-all duration-300 hover:border-border-subtle/80 md:p-7">
+                            <div className="mb-4 flex items-start gap-5">
+                              <div className="flex h-14 w-14 items-center justify-center rounded-card bg-warning-bg">
+                                <FiHome className="h-7 w-7 text-warning-fg" />
                               </div>
                               <div className="flex-1">
-                                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 leading-tight">
-                                  <h3 className="text-[13px] font-bold tracking-wide text-accent">
-                                    Anticipo requerido
-                                  </h3>
-                                  <span className="text-sm font-semibold text-accent">
-                                    {formatPrecio(paquete.anticipo, moneda)}
-                                  </span>
-                                  <span className="text-[11px] font-semibold text-accent">
-                                    {moneda}
-                                  </span>
-                                </div>
-                                <p className="mt-0.5 text-[11px] font-medium text-accent">
-                                  Asegura tu lugar hoy
+                                <h2 className="text-2xl leading-tight font-bold text-fg sm:text-3xl">
+                                  Tu Alojamiento
+                                </h2>
+                                <p className="text-sm text-muted sm:text-base">
+                                  Comodidad y estilo durante tu estadía
                                 </p>
                               </div>
                             </div>
-                          )}
 
-                        {(hasPrecioVuelo || hasPrecioHospedaje) && (
-                          <div className="mb-6 rounded-card border border-border-subtle bg-card p-4">
-                            <h4 className="mb-3 flex items-center gap-2 text-xs font-semibold tracking-wide text-fg uppercase">
-                              <FiDollarSign className="h-4 w-4 text-muted" />
-                              Desglose de precios
-                            </h4>
-                            <ul className="space-y-1.5 text-[13px] text-muted">
-                              {hasPrecioVuelo && (
-                                <li className="group/item flex items-center justify-between">
-                                  <span className="flex items-center gap-1">
-                                    <span className="h-1.5 w-1.5 rounded-full bg-accent-bg/80 transition-transform group-hover/item:scale-110" />
-                                    Vuelo
-                                  </span>
-                                  <span className="flex items-baseline gap-1 font-medium text-fg">
-                                    {precioVueloFormatted}
-                                    <span className="text-[10px] font-semibold text-muted">
-                                      {moneda}
-                                    </span>
-                                  </span>
-                                </li>
-                              )}
-                              {hasPrecioHospedaje && (
-                                <li className="group/item flex items-center justify-between">
-                                  <span className="flex items-center gap-1">
-                                    <span className="h-1.5 w-1.5 rounded-full bg-accent-bg/80 transition-transform group-hover/item:scale-110" />
-                                    Hospedaje
-                                  </span>
-                                  <span className="flex items-baseline gap-1 font-medium text-fg">
-                                    {precioHospedajeFormatted}
-                                    <span className="text-[10px] font-semibold text-muted">
-                                      {moneda}
-                                    </span>
-                                  </span>
-                                </li>
-                              )}
-                              <li className="mt-1 flex items-center justify-between border-t border-border-subtle pt-2">
-                                <span className="font-semibold tracking-wide text-fg">
-                                  Total
-                                </span>
-                                <span className="flex items-baseline gap-1 font-bold text-accent">
-                                  {precioTotalFormatted}
-                                  <span className="text-[10px] font-bold text-accent">
-                                    {moneda}
-                                  </span>
-                                </span>
-                              </li>
-                            </ul>
-                          </div>
+                            {/* Ajuste visual: eliminar borde/sombra/redondeado para integrar con la card principal */}
+                            <div className="h-[26rem] overflow-hidden sm:h-[28rem] md:h-[30rem] lg:h-[34rem] xl:h-[40rem]">
+                              <HotelInfo hotel={paquete.hotel} />
+                            </div>
+                          </section>
+                        </AnimatedSection>
+                      )}
+
+                      <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+                        {paquete.notas && (
+                          <AnimatedSection animation="fadeInUp" delay={100}>
+                            <section className="group flex h-full flex-col rounded-card border border-border-subtle bg-card p-6 transition-all duration-500">
+                              <div className="mb-6 flex items-center gap-4">
+                                <div className="flex h-12 w-12 items-center justify-center rounded-card bg-warning-bg transition-transform duration-300 md:group-hover:scale-110">
+                                  <FiInfo className="h-6 w-6 text-warning-fg" />
+                                </div>
+                                <div>
+                                  <h3 className="text-xl font-bold text-fg sm:text-2xl">
+                                    Notas Importantes
+                                  </h3>
+                                  <p className="text-sm text-muted">
+                                    Información adicional
+                                  </p>
+                                </div>
+                              </div>
+
+                              <div className="flex-1 rounded-card bg-warning/10 p-0 backdrop-blur-sm">
+                                <ExpandableContent
+                                  nombre="notas"
+                                  collapsedHeight={192}
+                                  className="p-4"
+                                >
+                                  <p className="text-sm leading-relaxed whitespace-pre-line text-fg">
+                                    {paquete.notas}
+                                  </p>
+                                </ExpandableContent>
+                              </div>
+                            </section>
+                          </AnimatedSection>
                         )}
 
-                        <button
-                          className="relative mb-5 w-full overflow-hidden rounded-card bg-accent-bg px-5 py-3.5 font-semibold text-white transition-all duration-300 hover:scale-[1.015] focus:outline-none focus-visible:ring-4 focus-visible:ring-accent/30 active:scale-[0.98]"
-                          aria-label="Reservar aventura para este paquete turístico"
-                          onClick={() => {
-                            const codigo = paquete.codigoUrl || url;
-                            const currentUrl = window.location.href;
-                            const msg = `Hola, me interesa el viaje "${paquete.titulo}" (código ${codigo}).\n¿Podrían compartir más detalles sobre itinerario, disponibilidad y lo que incluye?\nURL: ${currentUrl}\nGracias.`;
-                            openWhatsApp(msg);
-                          }}
-                        >
-                          <span className="absolute inset-0 bg-gradient-to-r from-white/20 via-transparent to-white/10 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-                          <span className="relative z-10 flex items-center justify-center gap-2 text-base">
-                            <FiCalendar
-                              className="h-5 w-5"
-                              aria-hidden="true"
-                            />
-                            Reservar Aventura
-                          </span>
-                        </button>
+                        {paquete.requisitos && (
+                          <AnimatedSection animation="fadeInUp" delay={150}>
+                            <section className="group flex h-full flex-col rounded-card border border-border-subtle bg-card p-6 transition-all duration-500">
+                              <div className="mb-6 flex items-center gap-4">
+                                <div className="flex h-12 w-12 items-center justify-center rounded-card bg-accent-bg transition-transform duration-300 md:group-hover:scale-110">
+                                  <FiCheckSquare className="h-6 w-6 text-white" />
+                                </div>
+                                <div>
+                                  <h3 className="text-xl font-bold text-fg sm:text-2xl">
+                                    Requisitos
+                                  </h3>
+                                  <p className="text-sm text-muted">
+                                    Lo que necesitas
+                                  </p>
+                                </div>
+                              </div>
 
-                        <div className="grid grid-cols-2 gap-2">
-                          <a
-                            href={getPhoneHref()}
-                            onClick={onPhoneClick}
-                            className="flex h-11 min-h-[44px] items-center justify-center gap-2 rounded-control border border-success/25 bg-success/10 text-success transition-all duration-200 hover:bg-success/10"
-                            aria-label="Llamar para más información"
-                          >
-                            <FiPhone className="h-5 w-5" aria-hidden="true" />
-                            <span className="text-sm font-medium">Llamar</span>
-                          </a>
-                          <button
-                            onClick={() => {
-                              const codigo = paquete.codigoUrl || url;
-                              const currentUrl = window.location.href;
-                              const msg = `Hola, me interesa el viaje "${paquete.titulo}" (código ${codigo}).\n¿Podrían compartir más detalles sobre itinerario, disponibilidad y lo que incluye?\nURL: ${currentUrl}\nGracias.`;
-                              openWhatsApp(msg);
-                            }}
-                            className="flex h-11 min-h-[44px] items-center justify-center gap-2 rounded-control border border-success/25 bg-success/10 text-success transition-all duration-200 hover:bg-success/10"
-                            aria-label="Contactar por WhatsApp"
-                          >
-                            <FaWhatsapp
-                              className="h-5 w-5"
-                              aria-hidden="true"
-                            />
-                            <span className="text-sm font-medium">
-                              WhatsApp
-                            </span>
-                          </button>
-                        </div>
+                              <div className="rounded-card bg-accent/10 p-4 backdrop-blur-sm">
+                                <Requirements requisitos={paquete.requisitos} />
+                              </div>
+                            </section>
+                          </AnimatedSection>
+                        )}
+
+                        {paquete.incluye && (
+                          <AnimatedSection animation="fadeInUp" delay={200}>
+                            <section className="group rounded-card border border-border-subtle bg-card p-6 transition-all duration-500">
+                              <div className="mb-6 flex items-center gap-4">
+                                <div className="flex h-12 w-12 items-center justify-center rounded-card bg-success-bg transition-transform duration-300 md:group-hover:scale-110">
+                                  <FiCheckSquare className="h-6 w-6 text-success-fg" />
+                                </div>
+                                <div>
+                                  <h3 className="text-xl font-bold text-fg sm:text-2xl">
+                                    ¿Qué Incluye?
+                                  </h3>
+                                  <p className="text-sm text-muted">
+                                    Servicios contemplados
+                                  </p>
+                                </div>
+                              </div>
+
+                              <div className="flex-1 rounded-card bg-success/10 p-0 backdrop-blur-sm">
+                                <ExpandableContent
+                                  nombre="incluye"
+                                  collapsedHeight={192}
+                                  className="p-4"
+                                >
+                                  <p className="text-sm leading-relaxed whitespace-pre-line text-fg">
+                                    {incluyeText}
+                                  </p>
+                                </ExpandableContent>
+                              </div>
+                            </section>
+                          </AnimatedSection>
+                        )}
+
+                        {paquete.no_incluye && (
+                          <AnimatedSection animation="fadeInUp" delay={250}>
+                            <section className="group flex h-full flex-col rounded-card border border-border-subtle bg-card p-6 transition-all duration-500">
+                              <div className="mb-6 flex items-center gap-4">
+                                <div className="flex h-12 w-12 items-center justify-center rounded-card bg-fg transition-transform duration-300 md:group-hover:scale-110">
+                                  <FiX className="h-6 w-6 text-window" />
+                                </div>
+                                <div>
+                                  <h3 className="text-xl font-bold text-fg sm:text-2xl">
+                                    No Incluye
+                                  </h3>
+                                  <p className="text-sm text-muted">
+                                    Gastos adicionales
+                                  </p>
+                                </div>
+                              </div>
+
+                              <div className="flex-1 rounded-card bg-window p-0 backdrop-blur-sm">
+                                <ExpandableContent
+                                  nombre="no-incluye"
+                                  collapsedHeight={192}
+                                  className="p-4"
+                                >
+                                  <p className="text-sm leading-relaxed whitespace-pre-line text-fg">
+                                    {noIncluyeText}
+                                  </p>
+                                </ExpandableContent>
+                              </div>
+                            </section>
+                          </AnimatedSection>
+                        )}
                       </div>
-                      {/* inner white card */}
+                    </MontajeEscalonado>
+                  </div>
+
+                  <aside className="xl:col-span-1">
+                    <div className="sticky top-24 space-y-6 lg:space-y-7">
+                      <AnimatedSection animation="fadeInUp" delay={150}>
+                        <div className="group relative rounded-card bg-accent/10 p-[2px] transition-all duration-500">
+                          <div className="h-full w-full rounded-card border border-border-subtle bg-card p-5 backdrop-blur lg:p-6 xl:p-7">
+                            {/* Desde `xl` esta tarjeta es una columna de unos 225 px: el
+                                precio baja de cuerpo porque con más se corta. */}
+                            <div className="mb-6 max-w-full space-y-4 overflow-x-hidden text-center">
+                              {paquete.descuento &&
+                              parseFloat(String(paquete.descuento)) > 0 ? (
+                                <>
+                                  <div className="inline-flex max-w-full animate-[fadeIn_0.6s_ease] flex-wrap items-baseline justify-center gap-x-2">
+                                    <span className="text-base leading-snug font-medium tracking-wide text-muted/80 line-through sm:text-lg">
+                                      {precioOriginalFormatted}
+                                    </span>
+                                    {precioOriginalFormatted && (
+                                      <span className="text-[11px] font-medium tracking-wider text-muted uppercase sm:text-xs">
+                                        ({moneda})
+                                      </span>
+                                    )}
+                                  </div>
+
+                                  <div className="inline-flex max-w-full flex-wrap items-baseline justify-center gap-x-2 gap-y-1 px-2">
+                                    <span
+                                      className="inline-block text-3xl leading-none font-extrabold text-success sm:text-4xl lg:text-[2.5rem] xl:text-3xl"
+                                      style={{
+                                        whiteSpace: "nowrap",
+                                        display: "inline-block",
+                                      }}
+                                    >
+                                      {precioTotalFormatted}
+                                    </span>
+                                    {precioTotalFormatted && (
+                                      <span className="text-sm font-semibold tracking-wide text-success">
+                                        {moneda}
+                                      </span>
+                                    )}
+                                  </div>
+                                  <span className="block text-sm text-muted">
+                                    {personasValidas &&
+                                    precioPorPersonaFormatted
+                                      ? `${precioPorPersonaFormatted} por persona (para ${personasValue} ${personasValue > 1 ? "viajeros" : "viajero"})`
+                                      : "Precio total del paquete"}
+                                  </span>
+                                  <div className="inline-flex items-center rounded-full bg-destructive-bg px-3 py-1.5 text-[11px] font-semibold tracking-wide text-white">
+                                    <FiAward className="mr-1.5 h-4 w-4 animate-pulse" />
+                                    Ahorras{" "}
+                                    {formatPrecio(paquete.descuento, moneda)}{" "}
+                                    <span className="ml-1">({moneda})</span>
+                                  </div>
+                                </>
+                              ) : (
+                                <>
+                                  <div className="inline-flex max-w-full flex-wrap items-baseline justify-center gap-x-2 gap-y-1 px-2">
+                                    <span
+                                      className="inline-block text-3xl leading-none font-extrabold text-accent sm:text-4xl lg:text-[2.5rem] xl:text-3xl"
+                                      style={{
+                                        whiteSpace: "nowrap",
+                                        display: "inline-block",
+                                      }}
+                                    >
+                                      {precioTotalFormatted}
+                                    </span>
+                                    {precioTotalFormatted && (
+                                      <span className="text-sm font-semibold tracking-wide text-accent">
+                                        {moneda}
+                                      </span>
+                                    )}
+                                  </div>
+                                  <span className="block text-sm text-muted">
+                                    {personasValidas &&
+                                    precioPorPersonaFormatted
+                                      ? `${precioPorPersonaFormatted} por persona (para ${personasValue} ${personasValue > 1 ? "viajeros" : "viajero"})`
+                                      : "Precio total del paquete"}
+                                  </span>
+                                </>
+                              )}
+                              <p className="mx-auto max-w-[22rem] px-3 text-[11px] leading-relaxed font-medium text-muted/90">
+                                Tarifas sujetas a cambios por disponibilidad y
+                                temporada
+                              </p>
+                            </div>
+
+                            {paquete.anticipo &&
+                              parseFloat(String(paquete.anticipo)) > 0 && (
+                                <div className="mb-6 flex flex-wrap items-center gap-4 rounded-card border border-accent/25 bg-accent/10 p-3.5">
+                                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-control bg-accent-bg text-white ring-4 ring-white/40">
+                                    <FiDollarSign className="h-7 w-7 drop-shadow" />
+                                  </div>
+                                  <div className="flex-1">
+                                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 leading-tight">
+                                      <h3 className="text-[13px] font-bold tracking-wide text-accent">
+                                        Anticipo requerido
+                                      </h3>
+                                      <span className="text-sm font-semibold text-accent">
+                                        {formatPrecio(paquete.anticipo, moneda)}
+                                      </span>
+                                      <span className="text-[11px] font-semibold text-accent">
+                                        {moneda}
+                                      </span>
+                                    </div>
+                                    <p className="mt-0.5 text-[11px] font-medium text-accent">
+                                      Asegura tu lugar hoy
+                                    </p>
+                                  </div>
+                                </div>
+                              )}
+
+                            {(hasPrecioVuelo || hasPrecioHospedaje) && (
+                              <div className="mb-6 rounded-card border border-border-subtle bg-card p-4">
+                                <h4 className="mb-3 flex items-center gap-2 text-xs font-semibold tracking-wide text-fg uppercase">
+                                  <FiDollarSign className="h-4 w-4 text-muted" />
+                                  Desglose de precios
+                                </h4>
+                                <ul className="space-y-1.5 text-[13px] text-muted">
+                                  {hasPrecioVuelo && (
+                                    <li className="group/item flex items-center justify-between">
+                                      <span className="flex items-center gap-1">
+                                        <span className="h-1.5 w-1.5 rounded-full bg-accent-bg/80 transition-transform group-hover/item:scale-110" />
+                                        Vuelo
+                                      </span>
+                                      <span className="flex items-baseline gap-1 font-medium text-fg">
+                                        {precioVueloFormatted}
+                                        <span className="text-[10px] font-semibold text-muted">
+                                          {moneda}
+                                        </span>
+                                      </span>
+                                    </li>
+                                  )}
+                                  {hasPrecioHospedaje && (
+                                    <li className="group/item flex items-center justify-between">
+                                      <span className="flex items-center gap-1">
+                                        <span className="h-1.5 w-1.5 rounded-full bg-accent-bg/80 transition-transform group-hover/item:scale-110" />
+                                        Hospedaje
+                                      </span>
+                                      <span className="flex items-baseline gap-1 font-medium text-fg">
+                                        {precioHospedajeFormatted}
+                                        <span className="text-[10px] font-semibold text-muted">
+                                          {moneda}
+                                        </span>
+                                      </span>
+                                    </li>
+                                  )}
+                                  <li className="mt-1 flex items-center justify-between border-t border-border-subtle pt-2">
+                                    <span className="font-semibold tracking-wide text-fg">
+                                      Total
+                                    </span>
+                                    <span className="flex items-baseline gap-1 font-bold text-accent">
+                                      {precioTotalFormatted}
+                                      <span className="text-[10px] font-bold text-accent">
+                                        {moneda}
+                                      </span>
+                                    </span>
+                                  </li>
+                                </ul>
+                              </div>
+                            )}
+
+                            <button
+                              className="relative mb-5 w-full overflow-hidden rounded-card bg-accent-bg px-5 py-3.5 font-semibold text-white transition-all duration-300 hover:scale-[1.015] focus:outline-none focus-visible:ring-4 focus-visible:ring-accent/30 active:scale-[0.98]"
+                              aria-label="Reservar aventura para este paquete turístico"
+                              onClick={reservar}
+                            >
+                              <span className="absolute inset-0 bg-gradient-to-r from-white/20 via-transparent to-white/10 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+                              <span className="relative z-10 flex items-center justify-center gap-2 text-base">
+                                <FiCalendar
+                                  className="h-5 w-5"
+                                  aria-hidden="true"
+                                />
+                                Reservar Aventura
+                              </span>
+                            </button>
+
+                            <div className="grid grid-cols-2 gap-2">
+                              <a
+                                href={getPhoneHref()}
+                                onClick={onPhoneClick}
+                                className="flex h-11 min-h-[44px] items-center justify-center gap-2 rounded-control border border-success/25 bg-success/10 text-success transition-all duration-200 hover:bg-success/10"
+                                aria-label="Llamar para más información"
+                              >
+                                <FiPhone
+                                  className="h-5 w-5"
+                                  aria-hidden="true"
+                                />
+                                <span className="text-sm font-medium">
+                                  Llamar
+                                </span>
+                              </a>
+                              <button
+                                onClick={reservar}
+                                className="flex h-11 min-h-[44px] items-center justify-center gap-2 rounded-control border border-success/25 bg-success/10 text-success transition-all duration-200 hover:bg-success/10"
+                                aria-label="Contactar por WhatsApp"
+                              >
+                                <FaWhatsapp
+                                  className="h-5 w-5"
+                                  aria-hidden="true"
+                                />
+                                <span className="text-sm font-medium">
+                                  WhatsApp
+                                </span>
+                              </button>
+                            </div>
+                          </div>
+                          {/* inner white card */}
+                        </div>
+                        {/* gradient border wrapper */}
+                      </AnimatedSection>
                     </div>
-                    {/* gradient border wrapper */}
-                  </AnimatedSection>
-                </div>
-              </aside>
+                  </aside>
+                </MontajeEscalonado>
+              </div>
             </div>
+          </main>
+
+          {/* Divisor suave */}
+          <div className="mx-auto max-w-7xl px-4">
+            <div className="h-px bg-gradient-to-r from-transparent via-border-subtle to-transparent" />
           </div>
-        </main>
 
-        {/* Divisor suave */}
-        <div className="mx-auto max-w-7xl px-4">
-          <div className="h-px bg-gradient-to-r from-transparent via-border-subtle to-transparent" />
-        </div>
+          {/* Espacio para no chocar con CTA móvil fijo */}
+          <div className="h-20 sm:hidden" />
 
-        {/* Espacio para no chocar con CTA móvil fijo */}
-        <div className="h-20 sm:hidden" />
+          {/* Más paquetes recomendados */}
+          <RecommendedPackages currentCodigoUrl={url} currentId={paquete?.id} />
 
-        {/* Más paquetes recomendados */}
-        <RecommendedPackages currentCodigoUrl={url} currentId={paquete?.id} />
+          {/* Trust bar (confianza) */}
+          <TrustBar />
 
-        {/* Trust bar (confianza) */}
-        <TrustBar />
-
-        {/* Footer del sitio (mismo del Home) */}
-        <Footer contactInfo={contactInfo} contactLoading={contactLoading} />
+          {/* Footer del sitio (mismo del Home) */}
+          <Footer contactInfo={contactInfo} contactLoading={contactLoading} />
+        </MontajeEscalonado>
 
         {/* CTA pegajosa en móviles eliminada por preferencia de diseño */}
       </div>

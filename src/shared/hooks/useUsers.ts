@@ -17,6 +17,8 @@ import {
 } from "@/shared/api/schemas/usuario";
 import { queryKeys } from "@/shared/api/queryKeys";
 import type { IdEntidad } from "@/shared/api/queryKeys";
+import { usePaginaQueExiste } from "@/shared/hooks/usePaginaQueExiste";
+import type { PaginaControlada } from "@/shared/hooks/useUrlState";
 
 /**
  * Usuarios del panel: listado paginado, estadísticas y mutaciones.
@@ -31,9 +33,12 @@ export const useUsers = (
   initialPage = 1,
   initialLimit = 10,
   controlledSearch?: string,
+  paginacion?: PaginaControlada,
 ) => {
   const queryClient = useQueryClient();
-  const [page, setPage] = useState(initialPage);
+  const [internalPage, setPage] = useState(initialPage);
+  const page = paginacion?.page ?? internalPage;
+  const irA = paginacion?.onPageChange ?? setPage;
   const [limit, setLimit] = useState(initialLimit);
   const [internalSearch, setSearchState] = useState("");
   const search =
@@ -50,12 +55,7 @@ export const useUsers = (
     setPrevControlledSearch(controlledSearch);
   }
 
-  const {
-    data: listadoData,
-    isPending: listadoPending,
-    error: listadoError,
-    refetch: refetchListado,
-  } = useQuery({
+  const listado = useQuery({
     queryKey: queryKeys.usuarios.lista({ page, limit, search }),
     queryFn: async () => {
       const paginado = desempaquetarPaginado(
@@ -73,6 +73,13 @@ export const useUsers = (
     },
     placeholderData: keepPreviousData,
   });
+  usePaginaQueExiste(page, irA, listado);
+  const {
+    data: listadoData,
+    isPending: listadoPending,
+    error: listadoError,
+    refetch: refetchListado,
+  } = listado;
 
   const { data: statsData, refetch: refetchStats } = useQuery({
     queryKey: queryKeys.usuarios.stats,
@@ -110,13 +117,14 @@ export const useUsers = (
     });
   }, []);
 
-  const goToPage = useCallback((n: number) => setPage(Math.max(1, n)), []);
-  const nextPage = useCallback(() => setPage((p) => p + 1), []);
-  const prevPage = useCallback(() => setPage((p) => Math.max(1, p - 1)), []);
-  const setItemsPerPage = useCallback((n: number) => {
-    setLimit(n);
-    setPage(1);
-  }, []);
+  const goToPage = useCallback((n: number) => irA(Math.max(1, n)), [irA]);
+  const setItemsPerPage = useCallback(
+    (n: number) => {
+      setLimit(n);
+      irA(1);
+    },
+    [irA],
+  );
 
   const fetchUsers = useCallback(() => refetchListado(), [refetchListado]);
   const fetchStats = useCallback(() => refetchStats(), [refetchStats]);
@@ -138,8 +146,8 @@ export const useUsers = (
     deleteUser: (id: IdEntidad) => borrar.mutateAsync(id),
     refresh: invalidar,
     goToPage,
-    nextPage,
-    prevPage,
+    nextPage: () => goToPage(page + 1),
+    prevPage: () => goToPage(page - 1),
     setItemsPerPage,
     search,
     setSearch,

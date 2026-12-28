@@ -6,6 +6,7 @@ import {
 } from "@/features/admin/utils/operationBus";
 import { useNotifications } from "@/features/admin/hooks/useNotifications";
 import { mensajeDeError } from "@/shared/api/parseResponse";
+import { esRegistro } from "@/shared/utils/esRegistro";
 import { banderaDeEstado, textoDeEstado } from "@/shared/utils/estadoDeRuta";
 
 const ESPERA_MAXIMA = 20000;
@@ -172,9 +173,12 @@ export function usePendingEntityOperation({
     }
 
     // El state viaja en el historial, así que hay que borrarlo o reaparece
-    // al volver atrás.
+    // al volver atrás. Solo `usr`, que es el state: `key` e `idx` son del
+    // router, y sin ellos pierde la cuenta de en qué página va.
     const limpiarTimer = setTimeout(() => {
-      window.history.replaceState({}, document.title);
+      const estado: unknown = window.history.state;
+      const delRouter = esRegistro(estado) ? estado : {};
+      window.history.replaceState({ ...delRouter, usr: null }, "");
     }, 100);
 
     return () => {

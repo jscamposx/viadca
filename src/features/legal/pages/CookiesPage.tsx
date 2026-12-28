@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import BackLink from "@/app/layout/BackLink";
 import UnifiedNav from "@/app/layout/UnifiedNav";
 import Footer from "@/app/layout/Footer";
 import { useContactActions } from "@/shared/hooks/useContactActions";
@@ -58,7 +58,10 @@ const CookiesPage = () => {
         </div>
 
         {/* --- MAIN CONTENT --- */}
-        <main className="relative z-20 flex-grow px-0 pb-24 md:-mt-6 md:px-6 lg:px-8">
+        <main
+          id="main-content"
+          className="relative z-20 flex-grow px-0 pb-24 md:-mt-6 md:px-6 lg:px-8"
+        >
           <div className="mx-auto max-w-6xl space-y-0 md:space-y-8">
             {/* --- BLOQUE 1: ¿QUÉ SON? --- */}
             <LegalSection>
@@ -254,12 +257,7 @@ const CookiesPage = () => {
             </div>
 
             <div className="pt-8 pb-4 text-center">
-              <Link
-                to={ROUTES.home}
-                className="text-sm font-semibold text-muted transition-colors hover:text-accent"
-              >
-                &larr; Volver al inicio
-              </Link>
+              <BackLink respaldo={ROUTES.home} />
             </div>
           </div>
         </main>

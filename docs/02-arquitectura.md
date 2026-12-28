@@ -54,10 +54,11 @@ más de una feature:
 | `routes.ts`                                                                                  | **Única** fuente de rutas, builders (`toPackage`, …), `SITEMAP_ROUTES` |
 | `AuthContext.tsx`, `authSessionStore.ts`, `useProfileQuery.ts`, `ProtectedRoute.tsx`         | Sesión ([doc 4](04-autenticacion.md))                                  |
 | `perezosa.tsx`, `useNavegacionAnimada.ts`, `navegacionAnimada.ts`, `usePrecargaAlApuntar.ts` | Navegación ([doc 6](06-navegacion-y-rendimiento.md))                   |
+| `rastro.ts`, `destinos.ts`, `scrollDePagina.ts`                                              | "Volver" y scroll ([doc 6](06-navegacion-y-rendimiento.md))            |
 | `seo.ts`, `usePageSeo.ts`                                                                    | Metadatos por ruta ([doc 8](08-seo.md))                                |
 | `themeStore.ts`, `motionStore.ts`                                                            | Preferencias de tema, acento y movimiento                              |
-| `layout/`                                                                                    | Barra de navegación unificada, pie, selector de tema                   |
-| `providers/`                                                                                 | `QueryProvider` y la fábrica del `QueryClient`                         |
+| `layout/`                                                                                    | Cabecera, pie, selector de tema, "Volver" y botón de subir             |
+| `providers/`                                                                                 | `QueryProvider`, la fábrica del `QueryClient` y `HistorialProvider`    |
 | `NotFoundPage.tsx`, `SkipLink.tsx`                                                           | 404 y enlace "saltar al contenido"                                     |
 
 ### `features`: un dominio por carpeta
@@ -65,7 +66,7 @@ más de una feature:
 | Feature        | Rutas que atiende                                                                                                           | Qué contiene                                                                                                                                      |
 | -------------- | --------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `home`         | `/`                                                                                                                         | Héroe con video, carrusel, reseñas, logos de partners                                                                                             |
-| `destinations` | `/paquetes`                                                                                                                 | Listado público, filtros y paginación en la URL                                                                                                   |
+| `destinations` | `/paquetes`                                                                                                                 | Listado público; búsqueda, categoría, orden y filtros en la URL                                                                                   |
 | `package`      | `/paquetes/:url`                                                                                                            | Ficha: galería, itinerario, mapa de ruta, clima, hoteles, recomendados. **Además exporta los hooks de datos de paquetes** que usan otras features |
 | `my-packages`  | `/mis-paquetes`                                                                                                             | Paquetes visibles para el usuario autenticado                                                                                                     |
 | `contact`      | `/contacto`                                                                                                                 | Formulario y canales de contacto                                                                                                                  |
@@ -105,15 +106,15 @@ página pertenecen a la página.
 
 ### `shared`: sin dominio
 
-| Carpeta          | Contenido                                                                                                                                                      |
-| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `api/`           | Cliente axios, servicios por recurso, esquemas Zod de las respuestas, `queryKeys`, `parseResponse`                                                             |
-| `components/ui/` | `Button`, `Card`, `Badge`, `Input`, `Dialog`, `BoxedList`, `Pagination`, `LightboxModal`, `OptimizedImage`, `ErrorScreen`/`ErrorState`, …                      |
-| `components/`    | `ErrorBoundary`, y en `dev/` la página `/__design`                                                                                                             |
-| `hooks/`         | `useUrlState`, `useSEO`, `useDebouncedValue`, `useMediaQuery`, `useCierreAnimado`, `useBodyScrollLock`, …                                                      |
-| `services/`      | Servicios que no hablan con la API propia: `cloudinaryService`, `geocodingService` (Nominatim)                                                                 |
-| `utils/`         | `cn`, `spring` (muelles), `patchHelper`, lectores que estrechan `unknown` (`aTexto`, `esRegistro`, `jsonSeguro`, `estadoDeRuta`), `seoUtils`, fechas y precios |
-| `siteOrigin.ts`  | El origen público del sitio. No importa nada, para que lo pueda leer también un script de Node                                                                 |
+| Carpeta          | Contenido                                                                                                                                                                                                                                |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `api/`           | Cliente axios, servicios por recurso, esquemas Zod de las respuestas, `queryKeys`, `parseResponse`                                                                                                                                       |
+| `components/ui/` | `Button`, `Card`, `Badge`, `Input`, `Dialog`, `BoxedList`, `Pagination`, `LightboxModal`, `OptimizedImage`, `ErrorScreen`/`ErrorState`, …                                                                                                |
+| `components/`    | `ErrorBoundary`, `MontajeEscalonado` (monta sus hijos por tandas, una por fotograma), y en `dev/` la página `/__design`                                                                                                                  |
+| `hooks/`         | `useUrlState`, `useRecordado`, `useEnVista` (si un elemento se ve), `useSEO`, `useDebouncedValue`, `useMediaQuery`, `useCierreAnimado`, `useBodyScrollLock`, …                                                                           |
+| `services/`      | Servicios que no hablan con la API propia: `cloudinaryService`, `geocodingService` (Nominatim)                                                                                                                                           |
+| `utils/`         | `cn`, `spring` (muelles), `conPrecarga` (un `lazy` que deja de suspender cuando su módulo ya está), `patchHelper`, lectores que estrechan `unknown` (`aTexto`, `esRegistro`, `jsonSeguro`, `estadoDeRuta`), `seoUtils`, fechas y precios |
+| `siteOrigin.ts`  | El origen público del sitio. No importa nada, para que lo pueda leer también un script de Node                                                                                                                                           |
 
 ## Árbol de arranque y providers
 
@@ -125,16 +126,19 @@ flowchart TD
   D --> E["AuthProvider<br/><small>useAuth()</small>"]
   E --> F["AppRoutes"]
   F --> G["SkipLink"]
+  F --> J["ScrollTopButton"]
   F --> H["Suspense fallback={null}"]
   H --> I["Routes location={mostrada}"]
 ```
 
-Dos detalles de `AppRoutes` (`src/App.tsx`):
+Tres detalles de `AppRoutes` (`src/App.tsx`):
 
 - `<Routes>` no recibe la ubicación del router sino **`mostrada`**, que va un
   paso por detrás: `useNavegacionAnimada` espera el chunk de la ruta que viene
   y corre la transición antes de dejarla pasar.
-- El `Suspense` tiene `fallback={null}`. No hay pantallas de carga en la app
+- Todo va dentro de `HistorialProvider`: qué páginas hay detrás de la que se ve
+  (lo lee `BackLink`) y cómo se dejó esta (lo lee `useRecordado`).
+- El `Suspense` tiene `fallback={null}`. No hay pantallas de carga al navegar
   (ver [doc 6](06-navegacion-y-rendimiento.md)).
 
 ## Mapa de rutas

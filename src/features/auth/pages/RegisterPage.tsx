@@ -10,9 +10,10 @@ import {
   FiUserPlus,
   FiAlertCircle,
   FiCheckCircle,
-  FiArrowLeft,
   FiShield,
 } from "react-icons/fi";
+import BackLink from "@/app/layout/BackLink";
+import { entradaActual } from "@/app/rastro";
 import { ROUTES } from "@/app/routes";
 import { usePageSeo } from "@/app/usePageSeo";
 import { cn } from "@/shared/utils/cn";
@@ -58,6 +59,7 @@ const RegisterPage = () => {
 
   const enviar = async (valores: RegisterInput) => {
     setMessage("");
+    const entrada = entradaActual();
 
     try {
       const { usuario, correo, contrasena } = valores;
@@ -73,6 +75,7 @@ const RegisterPage = () => {
 
       try {
         const resp = await login({ usuario, contrasena });
+        if (entradaActual() !== entrada) return;
         const rol = resp?.usuario?.rol;
         if (rol === "admin") {
           void navigate(ROUTES.admin, { replace: true });
@@ -83,6 +86,7 @@ const RegisterPage = () => {
           });
         }
       } catch {
+        if (entradaActual() !== entrada) return;
         void navigate(ROUTES.home, {
           replace: true,
           state: {
@@ -187,15 +191,8 @@ const RegisterPage = () => {
             <p className="text-muted">Únete a nuestra comunidad</p>
           </div>
 
-          {/* Volver al inicio */}
-          <div className="mb-6 flex flex-wrap items-center gap-4">
-            <Link
-              to={ROUTES.home}
-              className="group inline-flex items-center gap-2 font-medium text-muted transition-colors hover:text-fg"
-            >
-              <FiArrowLeft className="h-5 w-5 transition-transform group-hover:-translate-x-1" />
-              <span>Volver al inicio</span>
-            </Link>
+          <div className="mb-6">
+            <BackLink respaldo={ROUTES.home} />
           </div>
 
           {/* Contenedor del formulario con diseño optimizado */}

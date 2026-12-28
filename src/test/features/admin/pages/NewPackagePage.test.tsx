@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 
@@ -50,8 +50,13 @@ vi.mock("@/shared/api", () => ({
   },
 }));
 
+let errorAlCargar: string | null = null;
 vi.mock("@/features/package", () => ({
-  usePackage: () => ({ paquete: PAQUETE, loading: false, error: null }),
+  usePackage: () => ({
+    paquete: errorAlCargar ? null : PAQUETE,
+    loading: false,
+    error: errorAlCargar,
+  }),
 }));
 
 vi.mock("@/features/admin/hooks/useMayoristas", () => ({
@@ -92,9 +97,9 @@ vi.mock("react-router-dom", async () => ({
 const { default: NewPackagePage } =
   await import("@/features/admin/pages/NewPackagePage");
 
-const montar = () =>
+const montar = (state?: unknown) =>
   render(
-    <MemoryRouter>
+    <MemoryRouter initialEntries={[{ pathname: "/", state }]}>
       <NewPackagePage />
     </MemoryRouter>,
   );
@@ -109,6 +114,7 @@ const seccion = (nombre: string) =>
 
 beforeEach(() => {
   vi.clearAllMocks();
+  errorAlCargar = null;
   actualizarPaquete.mockResolvedValue({});
 });
 
@@ -138,11 +144,33 @@ describe("NewPackagePage", () => {
     // envía el formulario, que es lo que ese botón hace.
     fireEvent.submit(titulo().closest("form")!);
 
-    await vi.waitFor(() => expect(actualizarPaquete).toHaveBeenCalledTimes(1));
+    await waitFor(() => expect(actualizarPaquete).toHaveBeenCalledTimes(1));
     const [id, payload] = actualizarPaquete.mock.calls[0]!;
     expect(id).toBe("pkg-1");
     expect(payload.titulo).toBe("Cancún en oferta");
     expect(Object.keys(payload)).not.toContain("precio_total");
+  });
+
+  it("al guardar vuelve a la lista como estaba, con su página y sus filtros", async () => {
+    montar({ busqueda: "?estado=activo&page=3" });
+    fireEvent.change(titulo(), { target: { value: "Cancún en oferta" } });
+    fireEvent.submit(titulo().closest("form")!);
+
+    await waitFor(() => expect(navegar).toHaveBeenCalledTimes(1));
+    expect(navegar.mock.lastCall?.[0]).toEqual({
+      pathname: "/admin/paquetes",
+      search: "?estado=activo&page=3",
+    });
+  });
+
+  it("si el paquete no carga, hay por dónde salir", () => {
+    errorAlCargar = "Error al cargar el paquete";
+    montar();
+    expect(screen.getByText(errorAlCargar)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Ir a paquetes" })).toHaveAttribute(
+      "href",
+      "/admin/paquetes",
+    );
   });
 
   it("marca el campo al salir de él, sin esperar al envío", async () => {

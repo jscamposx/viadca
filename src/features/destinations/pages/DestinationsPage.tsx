@@ -13,7 +13,6 @@ import DestinationsHero from "../components/DestinationsHero";
 import FiltersPanel from "../components/FiltersPanel";
 import PackageCarousel from "../components/PackageCarousel";
 import PackageResultsGrid from "../components/PackageResultsGrid";
-import ScrollTopButton from "../components/ScrollTopButton";
 import { usePackageCatalog } from "../hooks/usePackageCatalog";
 
 const DestinationsPage = () => {
@@ -72,7 +71,7 @@ const DestinationsPage = () => {
                 <section key={fila.id} aria-labelledby={fila.id}>
                   <h2
                     id={fila.id}
-                    className="mb-5 text-xl font-bold text-fg sm:text-2xl"
+                    className="mb-5 text-center text-xl font-bold text-fg sm:text-2xl"
                   >
                     {fila.titulo}
                   </h2>
@@ -113,7 +112,6 @@ const DestinationsPage = () => {
         </div>
 
         <Footer contactInfo={contactInfo} contactLoading={contactLoading} />
-        <ScrollTopButton />
       </main>
     </>
   );

@@ -6,47 +6,45 @@ import type { SectionLink, UsuarioVisible } from "./navTypes";
 /**
  * Si la cabecera ya se despegó del top, y la barra de progreso de scroll.
  *
- * **El progreso no pasa por el estado de React**: se escribe como `scaleX`
- * directamente sobre el elemento que la pinta, y solo si ese elemento existe.
- * La versión anterior llamaba a `setScrollProgress` en cada fotograma con un
- * float que casi siempre cambia, así que re-renderizaba el nav entero a 60 Hz
- * **en las 27 rutas** para alimentar una barra que solo pinta `/paquetes`:
- * `showScrollProgress` es `false` por defecto.
+ * **Ninguna de las dos pasa por el estado de React en cada fotograma.** Antes
+ * se guardaba el progreso con un float que casi siempre cambia, así que el nav
+ * entero se re-renderizaba mientras la página se desplazaba, para alimentar una
+ * barra que solo pinta `/paquetes`. Medido, quitarlo bajó el tiempo de guion un
+ * 25 % en `/terminos` y un 44 % en la home con el movimiento apagado.
  *
- * Medido contra un build de producción: este callback era el marco de CPU más
- * caro de la app en todas las rutas (37,9 ms en `/terminos`, 66,7 ms en la home
- * con el movimiento apagado) y el **único** código de la app que forzaba layout
- * al desplazarse en una página estática — 64 de las 72 lecturas que fuerzan
- * layout en `/terminos` eran el `scrollHeight` de aquí.
- *
- * Por eso el máximo de scroll se cachea en vez de leerse por fotograma. Cambia
- * cuando cambia la altura del documento —la home crece de 2.374 a 9.802 px al
- * revelarse las secciones— así que lo invalida un ResizeObserver, cuyo callback
- * solo marca el caché como sucio: no lee nada, para no cambiar un reflujo por
- * fotograma por otro por cada cambio de altura.
+ * **Y `isScrolled` no lee `window.scrollY`**: observa un centinela de 50 px al
+ * principio del documento. Leer `scrollY` obliga a calcular el layout en ese
+ * instante, a mitad del fotograma; el observador contesta lo mismo cuando el
+ * navegador ya lo ha calculado por su cuenta.
  */
 export function useNavScroll() {
   const [isScrolled, setIsScrolled] = useState(
     () => typeof window !== "undefined" && window.scrollY > 50,
   );
+  const centinelaRef = useRef<HTMLDivElement | null>(null);
   const barraRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    let last = window.scrollY > 50;
-    let ticking = false;
+    const centinela = centinelaRef.current;
+    if (!centinela || typeof IntersectionObserver === "undefined") return;
+    const observador = new IntersectionObserver((entradas) => {
+      const ultima = entradas[entradas.length - 1];
+      if (ultima) setIsScrolled(!ultima.isIntersecting);
+    });
+    observador.observe(centinela);
+    return () => observador.disconnect();
+  }, []);
+
+  useEffect(() => {
+    // Sin barra no hay nada que mover, así que ni se escucha el scroll.
+    if (!barraRef.current) return;
+
     let rafId = 0;
+    // El máximo se cachea: solo cambia con la altura del documento.
     let max = -1;
 
     const pintar = () => {
       rafId = 0;
-      ticking = false;
-
-      const sc = window.scrollY > 50;
-      if (sc !== last) {
-        last = sc;
-        setIsScrolled(sc);
-      }
-
       const barra = barraRef.current;
       if (!barra) return;
       if (max < 0) {
@@ -57,9 +55,7 @@ export function useNavScroll() {
     };
 
     const onScroll = () => {
-      if (ticking) return;
-      ticking = true;
-      rafId = requestAnimationFrame(pintar);
+      if (!rafId) rafId = requestAnimationFrame(pintar);
     };
 
     const invalidar = () => {
@@ -83,55 +79,24 @@ export function useNavScroll() {
     };
   }, []);
 
-  return { isScrolled, barraRef };
+  return { isScrolled, centinelaRef, barraRef };
 }
 
 /**
- * Mide la cabecera y publica su alto como --unified-nav-height, que usan los
- * anclajes de sección para no quedar tapados.
+ * Hasta dónde tapa la cabecera, para las secciones sin `scroll-margin-top`.
+ *
+ * Se lee al usarlo. Antes se seguía con un `ResizeObserver` y se publicaba como
+ * variable en `<html>`: la cabecera se encoge con una transición, así que cada
+ * fotograma recalculaba el estilo de la página entera. Medido en `/terminos`,
+ * era casi la mitad del coste de estilo al desplazarse.
  */
-export function useHeaderHeight(ref: RefObject<HTMLElement | null>) {
-  const [headerHeight, setHeaderHeight] = useState(0);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || typeof document === "undefined") return;
-
-    const root = document.documentElement;
-    const aplicar = (h: number) => {
-      setHeaderHeight(h);
-      root.style.setProperty("--unified-nav-height", `${h}px`);
-    };
-
-    // La primera medida sí hay que leerla: no hay entry todavía.
-    aplicar(el.offsetHeight || 0);
-
-    let ro: ResizeObserver | null = null;
-    if (typeof ResizeObserver !== "undefined") {
-      // El `entry` ya trae el alto de la caja de borde, que es justo lo que
-      // `offsetHeight` devuelve. Leerlo del elemento dentro del callback obliga
-      // a un layout síncrono cada vez que la cabecera cambia de alto, y cambia:
-      // al cruzar los 50 px el padding pasa de `py-3` a `py-2`.
-      ro = new ResizeObserver((entradas) => {
-        const caja = entradas[0]?.borderBoxSize?.[0];
-        aplicar(caja ? caja.blockSize : el.offsetHeight || 0);
-      });
-      ro.observe(el);
-    }
-
-    return () => {
-      ro?.disconnect();
-      root.style.removeProperty("--unified-nav-height");
-    };
-  }, [ref]);
-
-  return headerHeight;
-}
+const margenBajoCabecera = (cabecera: RefObject<HTMLElement | null>) =>
+  (cabecera.current?.offsetHeight ?? 0) + 24;
 
 /** Scroll spy: qué sección está activa según su scroll-margin-top. */
 export function useActiveSection(
   sectionLinks: SectionLink[] | undefined,
-  headerHeight: number,
+  cabecera: RefObject<HTMLElement | null>,
 ) {
   const [activeSectionId, setActiveSectionId] = useState<string | null>(null);
   const hasSectionNav = sectionLinks && sectionLinks.length > 0;
@@ -140,14 +105,15 @@ export function useActiveSection(
     if (!hasSectionNav) return;
     const ids = (sectionLinks ?? []).map((s) => s.id);
 
-    // El `scroll-margin-top` de una sección no cambia al desplazarse, así que
-    // se lee una vez por sección y no una vez por sección y por evento. Antes
+    // El `scroll-margin-top` de una sección no cambia al desplazarse, solo al
+    // cambiar de tamaño la ventana (`sm:scroll-mt-28`), así que se lee una vez
+    // por sección y no una vez por sección y por evento. Antes
     // este listener no estaba limitado a un fotograma y hacía un
     // `getComputedStyle` **y** un `getBoundingClientRect` por id en CADA evento
     // de scroll, que llegan a más de cien por segundo.
-    const offsets = new Map<string, number>();
-    const offsetDe = (el: Element, id: string) => {
-      const guardado = offsets.get(id);
+    const margenes = new Map<string, number>();
+    const margenDe = (el: Element, id: string) => {
+      const guardado = margenes.get(id);
       if (guardado !== undefined) return guardado;
       let smt = 0;
       try {
@@ -156,9 +122,8 @@ export function useActiveSection(
       } catch {
         smt = 0;
       }
-      const valor = smt || headerHeight + 24;
-      offsets.set(id, valor);
-      return valor;
+      margenes.set(id, smt);
+      return smt;
     };
 
     let ticking = false;
@@ -170,8 +135,8 @@ export function useActiveSection(
       for (const id of ids) {
         const el = document.getElementById(id);
         if (!el) continue;
-        if (el.getBoundingClientRect().top - offsetDe(el, id) <= 1)
-          current = id;
+        const margen = margenDe(el, id) || margenBajoCabecera(cabecera);
+        if (el.getBoundingClientRect().top - margen <= 1) current = id;
         else break;
       }
       setActiveSectionId((prev) => (prev === current ? prev : current));
@@ -183,13 +148,20 @@ export function useActiveSection(
       rafId = requestAnimationFrame(calcular);
     };
 
+    const alCambiarDeTamano = () => {
+      margenes.clear();
+      onScroll();
+    };
+
     calcular();
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", alCambiarDeTamano, { passive: true });
     return () => {
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", alCambiarDeTamano);
       if (rafId) cancelAnimationFrame(rafId);
     };
-  }, [hasSectionNav, sectionLinks, headerHeight]);
+  }, [hasSectionNav, sectionLinks, cabecera]);
 
   return activeSectionId;
 }
@@ -219,7 +191,7 @@ export function useDisplayUser(user: UsuarioVisible) {
  * Desplaza hasta una sección delegando el offset en su scroll-margin-top, y
  * si la sección no lo define, lo calcula a partir del alto de la cabecera.
  */
-export function useScrollToSection(headerHeight: number) {
+export function useScrollToSection(cabecera: RefObject<HTMLElement | null>) {
   return (id: string) => {
     const el = document.getElementById(id);
     if (!el) return;
@@ -228,7 +200,9 @@ export function useScrollToSection(headerHeight: number) {
       const smt = parseFloat(getComputedStyle(el).scrollMarginTop || "0");
       if (Number.isNaN(smt) || smt === 0) {
         const y =
-          window.scrollY + el.getBoundingClientRect().top - (headerHeight + 24);
+          window.scrollY +
+          el.getBoundingClientRect().top -
+          margenBajoCabecera(cabecera);
         window.scrollTo({ top: Math.max(0, y), behavior });
       } else {
         el.scrollIntoView({ behavior, block: "start" });

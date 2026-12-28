@@ -19,10 +19,15 @@ import AdminUsersPage from "@/features/admin/pages/AdminUsersPage";
 
 const fetchUsers = vi.fn().mockResolvedValue(undefined);
 
-let respuesta: { users: unknown[]; error: string | null } = {
+let respuesta: {
+  users: unknown[];
+  error: string | null;
+  totalPages?: number;
+} = {
   users: [],
   error: null,
 };
+const goToPage = vi.fn<(pagina: number) => void>();
 
 vi.mock("@/shared/hooks/useUsers", () => ({
   useUsers: () => ({
@@ -32,7 +37,7 @@ vi.mock("@/shared/hooks/useUsers", () => ({
     error: respuesta.error,
     page: 1,
     limit: 10,
-    totalPages: 1,
+    totalPages: respuesta.totalPages ?? 1,
     totalItems: respuesta.users.length,
     fetchUsers,
     fetchStats: vi.fn(),
@@ -40,7 +45,7 @@ vi.mock("@/shared/hooks/useUsers", () => ({
     updateUserRole: vi.fn(),
     deleteUser: vi.fn(),
     refresh: vi.fn(),
-    goToPage: vi.fn(),
+    goToPage: (pagina: number) => goToPage(pagina),
     nextPage: vi.fn(),
     prevPage: vi.fn(),
     setItemsPerPage: vi.fn(),
@@ -111,6 +116,33 @@ describe("AdminUsersPage: el error de carga", () => {
     // ningun nombre** —solo correo, rol, verificacion y fechas—, que es lo
     // que hizo fallar la primera version de esta prueba.
     expect(await screen.findByText("ana@example.com")).toBeTruthy();
+  });
+});
+
+/**
+ * El rol se filtra en el cliente, sobre la página cargada. Si en ella no hay
+ * ninguno, la paginación es la única forma de llegar a los que haya en otra.
+ */
+describe("AdminUsersPage: una página sin coincidencias", () => {
+  const uno = { id: "u1", correo: "ana@example.com", rol: "usuario" };
+
+  it("conserva la paginación, y dice que es solo en esta página", () => {
+    respuesta = { users: [uno], error: null, totalPages: 3 };
+    montar("/admin/usuarios?rol=admin");
+    expect(
+      screen.getByText(/No hay usuarios con el rol "admin" en esta página\./),
+    ).toBeTruthy();
+    screen.getByRole("button", { name: "2" }).click();
+    expect(goToPage).toHaveBeenCalledExactlyOnceWith(2);
+  });
+
+  it("control: si no hay más páginas, ni paginación ni la coletilla", () => {
+    respuesta = { users: [uno], error: null };
+    montar("/admin/usuarios?rol=admin");
+    expect(
+      screen.getByText(/No hay usuarios con el rol "admin"\./),
+    ).toBeTruthy();
+    expect(screen.queryByRole("navigation", { name: "Paginación" })).toBeNull();
   });
 });
 

@@ -78,6 +78,19 @@ export function tokenDeRespuesta(respuesta: unknown): string | undefined {
   return typeof token === "string" && token ? token : undefined;
 }
 
+/**
+ * El error que la página debe enseñar, sabiendo si ya tiene datos.
+ *
+ * Al volver a una página se pinta lo que había en memoria y se pide de nuevo por
+ * detrás. Si esa petición no llega —sin red, o el servidor caído—, lo que había
+ * sigue valiendo. Un 4xx sí es una respuesta: ya no existe o ya no se puede ver.
+ */
+export function errorVisible(error: unknown, hayDatos: boolean): unknown {
+  const estado = estadoDeError(error);
+  const noLlego = estado === undefined || estado >= 500;
+  return hayDatos && noLlego ? null : error;
+}
+
 /** Una cabecera de la respuesta de error, por ejemplo `retry-after`. */
 export function cabeceraDeError(
   error: unknown,

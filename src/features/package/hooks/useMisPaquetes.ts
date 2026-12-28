@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import api from "@/shared/api";
 import {
   desempaquetarLista,
+  errorVisible,
   mensajeDeError,
   parseResponse,
 } from "@/shared/api/parseResponse";
@@ -33,7 +34,7 @@ export const useMisPaquetes = ({ enabled = true } = {}) => {
     paquetes: data ?? [],
     loading: Boolean(enabled) && isPending,
     error: mensajeDeError(
-      error,
+      errorVisible(error, Boolean(data)),
       "No se pudieron cargar los paquetes. Por favor, intenta de nuevo.",
     ),
     refetch,

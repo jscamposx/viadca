@@ -5,15 +5,16 @@ import { useAuth } from "@/app/AuthContext";
 import { PUBLIC_NAV_LINKS, ROUTES } from "@/app/routes";
 import { cn } from "@/shared/utils/cn";
 import Button from "@/shared/components/ui/Button";
+import { buttonVariants } from "@/shared/components/ui/variants";
 import { useDismissOnOutsideOrEscape } from "@/shared/hooks/useDismissOnOutsideOrEscape";
 import {
   useActiveSection,
   useDisplayUser,
-  useHeaderHeight,
   useNavScroll,
   useScrollToSection,
 } from "./useUnifiedNav";
 import { headerVariants } from "./navVariants";
+import BackLink from "./BackLink";
 import NavLinks from "./NavLinks";
 import NavAuthButtons from "./NavAuthButtons";
 import ThemeSwitcher from "./ThemeSwitcher";
@@ -51,9 +52,8 @@ const UnifiedNav = ({
   const userBtnRef = useRef<HTMLButtonElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
-  const { isScrolled, barraRef } = useNavScroll();
-  const headerHeight = useHeaderHeight(headerRef);
-  const activeSectionId = useActiveSection(sectionLinks, headerHeight);
+  const { isScrolled, centinelaRef, barraRef } = useNavScroll();
+  const activeSectionId = useActiveSection(sectionLinks, headerRef);
   const { displayName, displayEmail, userInitial } = useDisplayUser(user);
   useDismissOnOutsideOrEscape(userMenuOpen, [dropdownRef, userBtnRef], () =>
     setUserMenuOpen(false),
@@ -67,7 +67,7 @@ const UnifiedNav = ({
   }
 
   const sobreImagen = transparentOnTop && !isScrolled && !mobileOpen;
-  const scrollToSection = useScrollToSection(headerHeight);
+  const scrollToSection = useScrollToSection(headerRef);
 
   const datosUsuario = {
     autenticado: isAuthenticated(),
@@ -80,6 +80,13 @@ const UnifiedNav = ({
 
   return (
     <>
+      {/* Los primeros 50 px del documento: si no se ven, hay scroll. */}
+      <div
+        ref={centinelaRef}
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 left-0 h-[50px] w-px"
+      />
+
       {showScrollProgress && (
         <div className="fixed inset-x-0 top-0 z-[60] h-0.5" aria-hidden="true">
           {/*
@@ -118,6 +125,17 @@ const UnifiedNav = ({
             isScrolled ? "py-2" : "py-3 sm:py-4",
           )}
         >
+          {location.pathname !== ROUTES.home && (
+            <BackLink
+              className={cn(
+                buttonVariants({ variant: "flat", size: "icon" }),
+                "shrink-0",
+                sobreImagen && "text-white hover:bg-white/15",
+              )}
+              textoClassName="sr-only"
+            />
+          )}
+
           <Link to={ROUTES.home} className="flex shrink-0 items-center">
             <img
               src="/viadcalogo.avif"
@@ -183,23 +201,23 @@ const UnifiedNav = ({
             </Button>
           </div>
         </nav>
-      </header>
 
-      {mobileOpen ? (
-        <Suspense fallback={null}>
-          <NavMobilePanel
-            abierto={mobileOpen}
-            links={PUBLIC_NAV_LINKS}
-            sectionLinks={sectionLinks}
-            activeSectionId={activeSectionId}
-            currentPath={location.pathname}
-            hideNavLinks={hideNavLinks}
-            onSectionClick={scrollToSection}
-            onNavigate={() => setMobileOpen(false)}
-            {...datosUsuario}
-          />
-        </Suspense>
-      ) : null}
+        {mobileOpen ? (
+          <Suspense fallback={null}>
+            <NavMobilePanel
+              abierto={mobileOpen}
+              links={PUBLIC_NAV_LINKS}
+              sectionLinks={sectionLinks}
+              activeSectionId={activeSectionId}
+              currentPath={location.pathname}
+              hideNavLinks={hideNavLinks}
+              onSectionClick={scrollToSection}
+              onNavigate={() => setMobileOpen(false)}
+              {...datosUsuario}
+            />
+          </Suspense>
+        ) : null}
+      </header>
     </>
   );
 };

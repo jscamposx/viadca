@@ -2,21 +2,10 @@ import { useEffect, useState } from "react";
 import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
 import { usePrefersReducedMotion } from "@/shared/hooks/usePrefersReducedMotion";
 import { cn } from "@/shared/utils/cn";
+import { conexionLenta } from "@/shared/utils/conexionLenta";
 
 const POSTER = "/videos/destinations-hero-poster.avif";
 const VIDEO = "/videos/destinations-hero.mp4";
-
-const conexionLenta = () => {
-  const conexion = (
-    navigator as Navigator & {
-      connection?: { saveData?: boolean; effectiveType?: string };
-    }
-  ).connection;
-  return (
-    conexion?.saveData === true ||
-    ["slow-2g", "2g", "3g"].includes(conexion?.effectiveType ?? "")
-  );
-};
 
 /**
  * El héroe de `/paquetes`: a sangre, pero bajo, para que el buscador y las
@@ -78,7 +67,7 @@ const DestinationsHero = () => {
         aria-hidden="true"
       />
 
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pb-7 text-white sm:px-6 sm:pb-10 lg:px-8">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pb-7 text-center text-white sm:px-6 sm:pb-10 lg:px-8">
         <h1
           id="titulo-paquetes"
           className="text-3xl leading-tight font-bold text-balance sm:text-4xl lg:text-5xl"
@@ -86,7 +75,7 @@ const DestinationsHero = () => {
           Descubre tu próximo{" "}
           <span className="text-accent-on-image">destino soñado</span>
         </h1>
-        <p className="mt-2 max-w-xl text-sm leading-relaxed text-white/90 sm:text-base">
+        <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-white/90 sm:text-base">
           Compara destinos, duración y precios, y encuentra el viaje que va
           contigo.
         </p>

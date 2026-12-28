@@ -1,6 +1,7 @@
 import { useCallback, useRef, useState } from "react";
 import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import Button from "@/shared/components/ui/Button";
+import { useFilaRecordada } from "@/shared/hooks/useRecordado";
 import { comportamientoDeScroll } from "@/shared/utils/viewTransition";
 import type { PaqueteIndexado } from "../catalogoPaquetes";
 import PackageCatalogCard from "./PackageCatalogCard";
@@ -12,6 +13,9 @@ import PackageCatalogCard from "./PackageCatalogCard";
  * funcionan sin JavaScript. Las flechas solo existen a partir de `sm` y solo
  * cuando hay hacia dónde ir; el estado se recalcula en `scroll` (pasivo) y
  * cuando la caja cambia de tamaño.
+ *
+ * Si caben todas van centradas bajo su título. Es `safe` porque el centrado
+ * normal, cuando no caben, deja las primeras fuera del alcance del scroll.
  */
 const PackageCarousel = ({
   items,
@@ -22,6 +26,7 @@ const PackageCarousel = ({
   etiqueta: string;
 }) => {
   const filaRef = useRef<HTMLUListElement | null>(null);
+  useFilaRecordada(filaRef, etiqueta);
   const [bordes, setBordes] = useState({ inicio: true, fin: true });
 
   const medir = useCallback(() => {
@@ -66,7 +71,7 @@ const PackageCarousel = ({
     <div className="relative" role="region" aria-label={etiqueta}>
       <ul
         ref={fila}
-        className="scrollbar-hide -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto overscroll-x-contain px-4 pb-1 sm:mx-0 sm:scroll-px-0 sm:px-0"
+        className="scrollbar-hide -mx-4 flex snap-x snap-mandatory scroll-px-4 justify-center-safe gap-4 overflow-x-auto overscroll-x-contain px-4 pb-1 sm:mx-0 sm:scroll-px-0 sm:px-0"
       >
         {items.map((item) => (
           <li
@@ -85,7 +90,7 @@ const PackageCarousel = ({
           pill
           onClick={() => desplazar(-1)}
           aria-label={`${etiqueta}: anteriores`}
-          className="absolute top-1/3 -left-4 z-10 hidden sm:inline-flex"
+          className="absolute top-1/3 -left-4 z-10 hidden bg-view sm:inline-flex"
         >
           <FiChevronLeft className="h-5 w-5" aria-hidden="true" />
         </Button>
@@ -97,7 +102,7 @@ const PackageCarousel = ({
           pill
           onClick={() => desplazar(1)}
           aria-label={`${etiqueta}: siguientes`}
-          className="absolute top-1/3 -right-4 z-10 hidden sm:inline-flex"
+          className="absolute top-1/3 -right-4 z-10 hidden bg-view sm:inline-flex"
         >
           <FiChevronRight className="h-5 w-5" aria-hidden="true" />
         </Button>

@@ -175,11 +175,13 @@ const DestinationCard = React.memo(function DestinationCard({
       <div
         className={`p-4 ${compact ? "flex flex-1 flex-col" : "flex flex-1 flex-col lg:p-5"}`}
       >
-        <div className="mb-2 flex items-start justify-between gap-3">
-          <h3 className="line-clamp-2 min-h-[2.2rem] flex-1 text-sm leading-snug font-bold text-fg transition-colors group-hover:text-accent sm:text-base lg:text-lg">
+        {/* `min-w-min` no deja cortar una palabra del título: si no cabe junto al
+            precio, el precio pasa debajo. */}
+        <div className="mb-2 flex flex-wrap items-start justify-between gap-x-3 gap-y-1">
+          <h3 className="line-clamp-2 min-h-[2.2rem] min-w-min flex-1 text-sm leading-snug font-bold text-fg transition-colors group-hover:text-accent sm:text-base lg:text-lg">
             {p?.titulo || "Paquete"}
           </h3>
-          <div className="shrink-0 text-right">
+          <div className="ml-auto shrink-0 text-right">
             <span className="block text-[10px] tracking-wide text-muted uppercase">
               Desde
             </span>

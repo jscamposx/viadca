@@ -16,23 +16,25 @@ flowchart TD
 
 ### En la URL
 
-Filtros, búsqueda, paginación y los modales que tiene sentido enlazar (visor
-de imágenes, detalle de tarea de la cola) van a la query string con los hooks
-de `src/shared/hooks/useUrlState.ts`:
+Filtros, búsqueda y paginación van a la query string con los hooks de
+`src/shared/hooks/useUrlState.ts`. Hoy ningún modal va ahí: el visor de fotos y
+el detalle de una tarea son estado local.
 
 ```ts
 const [search, setSearch] = useUrlParam("q", "");
 const [categoria, setCategoria] = useUrlParam("cat", "todos");
 ```
 
-| Hook                          | Para qué                                                                                                                  |
-| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| `useUrlParam(clave, defecto)` | Un parámetro. El tipo sale del valor por defecto (texto, número o booleano). El valor por defecto no se escribe en la URL |
-| `useUrlFilters(claves)`       | Varios parámetros de texto a la vez                                                                                       |
-| `useUrlFilterObject(esquema)` | Un objeto de filtros con su esquema                                                                                       |
+| Hook                          | Para qué                                                                                                                                                                                       |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `useUrlParam(clave, defecto)` | Un parámetro. El tipo sale del valor por defecto (texto, número o booleano). El valor por defecto no se escribe en la URL                                                                      |
+| `useUrlPage()`                | La página de una lista. Cambiar otro parámetro la devuelve a la 1, salvo si lleva `{ conservaPagina: true }`: es para lo que filtra u ordena en el cliente, que solo toca la página ya cargada |
+| `useUrlFilters(claves)`       | Varios parámetros de texto a la vez                                                                                                                                                            |
+| `useUrlFilterObject(esquema)` | Un objeto de filtros con su esquema                                                                                                                                                            |
 
-Así un filtro sobrevive a una recarga, el botón "atrás" lo deshace y la vista
-se puede compartir.
+Así un filtro sobrevive a una recarga, sigue puesto al volver de una ficha y la
+vista se puede compartir. Se escribe con `replace`: "atrás" sale de la página en
+vez de deshacer el filtro letra a letra.
 
 **Escribir dos parámetros en el mismo manejador funciona solo a través de
 estos hooks.** `setSearchParams` no es un `setState`: llama a `navigate`, y la
@@ -67,10 +69,10 @@ cliente que falta es un flujo de reserva, y todavía no existe.
 ### Derivados: nunca en `useState`
 
 Un valor que se puede calcular a partir de otro estado se calcula en el render.
-Un `useEffect` que solo hace `setX(f(y))` es la forma del antipatrón. Los
-efectos de ese aspecto que quedan en el repo se revisaron uno a uno y no son
-derivados: cerrar menús al navegar, una búsqueda diferida contra el backend (el
-retraso es el estado) y un marcador de mapa que también se mueve arrastrando.
+Un `useEffect` que solo hace `setX(f(y))` es la forma del antipatrón. Un estado
+que se reinicia al cambiar un prop o la ruta se ajusta también en el render,
+comparando con el valor anterior: así cierra `UnifiedNav` sus menús al navegar. Y
+la búsqueda contra el backend se retrasa con `useDeferredValue`.
 
 ## Formularios: React Hook Form + Zod
 

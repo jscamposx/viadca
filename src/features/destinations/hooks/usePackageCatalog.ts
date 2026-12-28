@@ -29,7 +29,7 @@ const ESQUEMA_FILTROS = {
 /**
  * El estado completo de `/paquetes`: datos, búsqueda, categoría, orden y
  * filtros, todo en la URL (regla 2.2) para que la vista se pueda compartir
- * por enlace y el botón de atrás la deshaga.
+ * por enlace y siga igual al volver de una ficha.
  *
  * Dos decisiones de rendimiento:
  * - El índice (`indexarPaquete`) depende solo de la respuesta de la API, así

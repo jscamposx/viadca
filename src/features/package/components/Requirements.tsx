@@ -35,7 +35,7 @@ const Requirements = ({ requisitos }: { requisitos?: unknown }) => {
   }
 
   return (
-    <ExpandableContent collapsedHeight={192}>
+    <ExpandableContent nombre="requisitos" collapsedHeight={192}>
       <div className="space-y-4 rounded-r-control border-l-4 border-accent p-6">
         {requisitosArray.map((requisito, index) => (
           <div key={index} className="flex items-start">

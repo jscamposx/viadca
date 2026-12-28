@@ -21,6 +21,7 @@ import PackageQuickFilters from "@/features/admin/components/PackageQuickFilters
 import PackageSortMenu from "@/features/admin/components/PackageSortMenu";
 import PackageToolbar from "@/features/admin/components/PackageToolbar";
 import Pagination from "@/shared/components/ui/Pagination";
+import { useUrlPage } from "@/shared/hooks/useUrlState";
 import { cn } from "@/shared/utils/cn";
 import { ROUTES } from "@/app/routes";
 import ErrorScreen from "@/shared/components/ui/ErrorScreen";
@@ -28,6 +29,7 @@ import ErrorScreen from "@/shared/components/ui/ErrorScreen";
 const AdminPackagesPage = () => {
   const { mayoristas, loading: mayoristasCargando } = useAllMayoristas();
   const filtros = usePackageFilters({ mayoristas });
+  const paginacion = useUrlPage();
   const {
     paquetes,
     setPaquetes,
@@ -42,6 +44,7 @@ const AdminPackagesPage = () => {
   } = usePaginatedPackages(1, 6, {
     search: filtros.busquedaDiferida,
     filters: filtros.filtrosDeBackend,
+    ...paginacion,
   });
   const { stats, statsLoading } = usePaquetesStats();
   const paquetesVisibles = useMemo(
@@ -71,7 +74,7 @@ const AdminPackagesPage = () => {
   }
 
   return (
-    <div className="min-h-full bg-window p-2 sm:p-4 lg:p-6">
+    <div className="min-h-full bg-window px-2 pt-2 pb-20 sm:px-4 sm:pt-4 lg:px-6 lg:pt-6">
       <div className="mx-auto max-w-7xl">
         <AdminHeaderCard
           title="Gestión de Paquetes"
@@ -199,6 +202,7 @@ const AdminPackagesPage = () => {
             precioMin={filtros.precioMin}
             precioMax={filtros.precioMax}
             soloFavoritos={filtros.soloFavoritos}
+            hayMasPaginas={totalPages > 1}
             onLimpiar={filtros.limpiar}
           />
         )}

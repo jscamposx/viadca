@@ -246,7 +246,7 @@ export const generateSEODescription = (
   const numPrecio = Number(paquete.precio_total);
   const precio =
     paquete.precio_total && !Number.isNaN(numPrecio)
-      ? ` desde $${Math.floor(numPrecio).toLocaleString("es-MX")}`
+      ? ` desde ${formatPrecio(Math.floor(numPrecio)).replace(".00", "")}`
       : "";
 
   const baseDesc = `✈️ ${destinoStr} · ${paquete.duracion_dias} días${hotel}${precio}${incluye} 📞 Cotiza gratis | Viadca Durango`;

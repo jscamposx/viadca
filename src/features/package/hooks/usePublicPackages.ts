@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import api from "@/shared/api";
 import {
   desempaquetarLista,
+  errorVisible,
   mensajeDeError,
   parseResponse,
 } from "@/shared/api/parseResponse";
@@ -55,7 +56,10 @@ export const usePublicPackages = ({
   return {
     paquetes: data ?? [],
     loading: isPending,
-    error: mensajeDeError(error, "Error cargando paquetes"),
+    error: mensajeDeError(
+      errorVisible(error, Boolean(data)),
+      "Error cargando paquetes",
+    ),
     refetch,
   };
 };

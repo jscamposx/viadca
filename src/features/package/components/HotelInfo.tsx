@@ -53,8 +53,10 @@ const HotelInfo = ({ hotel }: { hotel?: HotelDePaquete | null }) => {
           emptyStateTitle="Sin fotos del hotel"
           emptyStateDescription="Las imágenes del hotel no están disponibles"
           enableSnap={true}
-          onRequestFullscreen={() => setOpen(true)}
-          onSlideChange={(i: number) => setIndex(i)}
+          onRequestFullscreen={(_urls, i) => {
+            setIndex(i);
+            setOpen(true);
+          }}
         />
       </div>
 

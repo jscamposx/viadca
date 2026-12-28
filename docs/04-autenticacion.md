@@ -120,21 +120,11 @@ El campo es `rol` (el dominio no se traduce):
    (sin usuario en memoria pero quizá con una cookie válida, prueba una vez
    `updateProfile`), devuelve `null`. No hay esqueleto: inventarse la página
    que viene detrás sería peor.
-2. Sin sesión → `/iniciar-sesion`, guardando la ubicación en `state.from` para
-   volver después.
+2. Sin sesión → `/iniciar-sesion`. No se guarda la dirección pedida: al entrar,
+   un administrador llega siempre a `/admin`.
 3. Con rol `pre-autorizado` → `/aprobacion-pendiente`.
 4. Con otro rol → pantalla de "Acceso denegado".
 
 `/perfil` y `/mis-paquetes` **no** pasan por `ProtectedRoute`: cada página
 resuelve el caso sin sesión por su cuenta (`MyPackagesPage` muestra su rama
 "Inicia sesión").
-
-## Observaciones abiertas
-
-Encontradas al escribir este documento, leyendo el código. No se han cambiado:
-
-- **`ProtectedRoute` compara con un literal** (`"/aprobacion-pendiente"`) en
-  vez de `ROUTES.pendingApproval`, que es lo que pide la regla 5.2.
-- El botón "Volver a Homepage" de "Acceso denegado" **solo navega**, así que
-  debería ser un `<Link>`; y su `hover:bg-accent-bg` es idéntico al fondo, así
-  que el hover no pinta nada.

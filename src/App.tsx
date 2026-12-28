@@ -2,14 +2,18 @@ import { Suspense, useEffect } from "react";
 import { Routes, Route } from "react-router-dom";
 
 import { AuthProvider } from "@/app/AuthContext";
+import HistorialProvider from "@/app/providers/HistorialProvider";
 import QueryProvider from "@/app/providers/QueryProvider";
 import ProtectedRoute from "@/app/ProtectedRoute";
 import { perezosa, precargarPublicas } from "@/app/perezosa";
 import useNavegacionAnimada from "@/app/useNavegacionAnimada";
 import usePrecargaAlApuntar from "@/app/usePrecargaAlApuntar";
+import { conexionLenta } from "@/shared/utils/conexionLenta";
+import { enRatoLibre } from "@/shared/utils/enRatoLibre";
 import { ASCII_ALIASES, ROUTES, adminChildPath } from "./app/routes";
 import NotFoundPage from "./app/NotFoundPage";
 import SkipLink from "./app/SkipLink";
+import ScrollTopButton from "./app/layout/ScrollTopButton";
 import HomePage from "./features/home/pages/HomePage";
 
 /*
@@ -214,31 +218,15 @@ const DesignSystemPage = perezosa(
   },
 );
 
-type NetworkInformationLike = {
-  saveData?: boolean;
-  effectiveType?: string;
-};
-
 /**
  * Pide los chunks públicos después del `load` y en tiempo ocioso para no
  * competir con el pintado inicial ni gastar datos en conexiones lentas.
  */
 const usePrecargaDeRutas = () => {
   useEffect(() => {
-    const conexion = (
-      navigator as Navigator & { connection?: NetworkInformationLike }
-    ).connection;
-    if (
-      conexion?.saveData === true ||
-      conexion?.effectiveType === "slow-2g" ||
-      conexion?.effectiveType === "2g" ||
-      conexion?.effectiveType === "3g"
-    ) {
-      return;
-    }
+    if (conexionLenta()) return;
 
-    let timeoutId: number | null = null;
-    let idleId: number | null = null;
+    let cancelar = () => {};
     let cargoDocumento = document.readyState === "complete";
     let huboInteraccion = false;
     let programado = false;
@@ -258,20 +246,10 @@ const usePrecargaDeRutas = () => {
     const intentarProgramar = () => {
       if (programado || !cargoDocumento || !huboInteraccion) return;
       programado = true;
-      timeoutId = window.setTimeout(() => {
-        timeoutId = null;
-        if (typeof window.requestIdleCallback === "function") {
-          idleId = window.requestIdleCallback(
-            () => {
-              idleId = null;
-              precargarPublicas();
-            },
-            { timeout: 3000 },
-          );
-        } else {
-          precargarPublicas();
-        }
+      const plazo = window.setTimeout(() => {
+        cancelar = enRatoLibre(precargarPublicas);
       }, 4000);
+      cancelar = () => window.clearTimeout(plazo);
     };
 
     const alInteractuar = () => {
@@ -295,10 +273,7 @@ const usePrecargaDeRutas = () => {
     return () => {
       window.removeEventListener("load", alCargar);
       quitarEventosInteraccion();
-      if (timeoutId !== null) window.clearTimeout(timeoutId);
-      if (idleId !== null && typeof window.cancelIdleCallback === "function") {
-        window.cancelIdleCallback(idleId);
-      }
+      cancelar();
     };
   }, []);
 };
@@ -309,13 +284,13 @@ function AppRoutes() {
     espera el chunk y corre la transición de vista antes de dejarla pasar.
     Ver `useNavegacionAnimada`.
   */
-  const location = useNavegacionAnimada();
+  const { ubicacion, previas, recuerdos } = useNavegacionAnimada();
 
   usePrecargaDeRutas();
   usePrecargaAlApuntar();
 
   return (
-    <>
+    <HistorialProvider previas={previas} recuerdos={recuerdos}>
       <SkipLink />
       {/*
         El fallback es `null`, no una pantalla de carga, y eso es deliberado.
@@ -336,10 +311,15 @@ function AppRoutes() {
         fotografíe con el scroll de la vieja y luego salte.
       */}
       <Suspense fallback={null}>
-        <Routes location={location}>
+        <Routes location={ubicacion}>
           <Route path={ROUTES.home} element={<HomePage />} />
           <Route path={ROUTES.packages} element={<DestinationsPage />} />
-          <Route path={ROUTES.packageDetail} element={<PackageViewPage />} />
+          {/* Con `key`, cada paquete monta su ficha. Sin ella, de uno a otro
+              se arrastraban el favorito y el visor de fotos abierto. */}
+          <Route
+            path={ROUTES.packageDetail}
+            element={<PackageViewPage key={ubicacion.pathname} />}
+          />
           <Route path={ROUTES.myPackages} element={<MyPackagesPage />} />
           <Route path={ROUTES.contact} element={<ContactPage />} />
           <Route path={ROUTES.faq} element={<FaqPage />} />
@@ -440,7 +420,8 @@ function AppRoutes() {
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </Suspense>
-    </>
+      <ScrollTopButton />
+    </HistorialProvider>
   );
 }
 

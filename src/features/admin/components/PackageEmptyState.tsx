@@ -17,6 +17,7 @@ const PackageEmptyState = ({
   precioMin,
   precioMax,
   soloFavoritos,
+  hayMasPaginas,
   onLimpiar,
 }: {
   busqueda?: string;
@@ -27,6 +28,8 @@ const PackageEmptyState = ({
   precioMin?: string | number;
   precioMax?: string | number;
   soloFavoritos?: boolean;
+  /** El precio filtra solo la página cargada: puede haberlos en otra. */
+  hayMasPaginas: boolean;
   onLimpiar: () => void;
 }) => (
   <div className="rounded-card border border-border-subtle bg-card p-4 text-center sm:rounded-card sm:p-8 lg:p-12">
@@ -47,7 +50,9 @@ const PackageEmptyState = ({
             ? `No hay paquetes del mayorista seleccionado.`
             : estado
               ? `No hay paquetes ${estado === "activo" ? "activos" : "inactivos"}.`
-              : "Parece que no hay paquetes disponibles."}{" "}
+              : precioMin || precioMax
+                ? `No hay paquetes en ese rango de precio${hayMasPaginas ? " en esta página" : ""}.`
+                : "Parece que no hay paquetes disponibles."}{" "}
         Intenta ajustar los filtros o crear un nuevo paquete.
       </p>
 

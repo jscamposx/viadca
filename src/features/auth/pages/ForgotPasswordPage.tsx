@@ -3,13 +3,13 @@ import { Link } from "react-router-dom";
 import { useAuth } from "@/app/AuthContext";
 import {
   FiMail,
-  FiArrowLeft,
   FiAlertCircle,
   FiCheckCircle,
   FiSend,
   FiLock,
   FiHelpCircle,
 } from "react-icons/fi";
+import BackLink from "@/app/layout/BackLink";
 import { ROUTES } from "@/app/routes";
 import { usePageSeo } from "@/app/usePageSeo";
 import { cn } from "@/shared/utils/cn";
@@ -119,15 +119,8 @@ const ForgotPasswordPage = () => {
               <p className="text-muted">Revisa tu bandeja de entrada</p>
             </div>
 
-            {/* Volver al inicio */}
             <div className="mb-6">
-              <Link
-                to={ROUTES.home}
-                className="group inline-flex items-center gap-2 font-medium text-muted transition-colors hover:text-fg"
-              >
-                <FiArrowLeft className="h-5 w-5 transition-transform group-hover:-translate-x-1" />
-                <span>Volver al inicio</span>
-              </Link>
+              <BackLink respaldo={ROUTES.home} />
             </div>
 
             {/* Contenedor del formulario con altura adaptable */}
@@ -156,7 +149,7 @@ const ForgotPasswordPage = () => {
                     to={ROUTES.login}
                     className="inline-block w-full transform rounded-card bg-success-bg px-6 py-3.5 text-center font-semibold text-success-fg transition-all duration-300 hover:-translate-y-0.5"
                   >
-                    Volver al Login
+                    Iniciar Sesión
                   </Link>
 
                   <button
@@ -270,15 +263,8 @@ const ForgotPasswordPage = () => {
             <p className="text-muted">Te enviaremos un enlace seguro</p>
           </div>
 
-          {/* Volver al inicio */}
           <div className="mb-6">
-            <Link
-              to={ROUTES.home}
-              className="group inline-flex items-center gap-2 font-medium text-muted transition-colors hover:text-fg"
-            >
-              <FiArrowLeft className="h-5 w-5 transition-transform group-hover:-translate-x-1" />
-              <span>Volver al inicio</span>
-            </Link>
+            <BackLink respaldo={ROUTES.home} />
           </div>
 
           {/* Contenedor del formulario con altura adaptable */}
@@ -379,10 +365,9 @@ const ForgotPasswordPage = () => {
                 <div className="flex flex-col justify-between gap-4 text-sm sm:flex-row">
                   <Link
                     to={ROUTES.login}
-                    className="inline-flex items-center gap-2 font-medium text-accent transition-colors hover:text-accent"
+                    className="font-medium text-accent transition-colors hover:text-accent"
                   >
-                    <FiArrowLeft className="h-4 w-4" />
-                    <span>Volver al Login</span>
+                    ¿Ya la recordaste? Inicia sesión
                   </Link>
                   <Link
                     to={ROUTES.register}

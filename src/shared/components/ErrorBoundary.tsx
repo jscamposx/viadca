@@ -1,7 +1,11 @@
 import React from "react";
 import type { ErrorInfo, ReactNode } from "react";
 
-type ErrorBoundaryProps = { children?: ReactNode };
+type ErrorBoundaryProps = {
+  children?: ReactNode;
+  /** La portada. La ruta llega de fuera: `shared` no conoce las de la app. */
+  inicio: string;
+};
 type ErrorBoundaryState = { hasError: boolean; error: unknown };
 
 /**
@@ -42,9 +46,9 @@ class ErrorBoundary extends React.Component<
             </h1>
             <p className="mb-6 text-sm text-muted">
               Algo inesperado impidió mostrar esta sección. Puedes intentar
-              recargar o volver al inicio.
+              recargar o ir al inicio.
             </p>
-            <div className="flex flex-col justify-center gap-3 sm:flex-row">
+            <div className="flex flex-col flex-wrap justify-center gap-3 sm:flex-row">
               <button
                 onClick={this.handleRecover}
                 className="rounded-control bg-accent-bg px-5 py-2.5 font-medium text-white transition hover:bg-accent-bg"
@@ -57,6 +61,13 @@ class ErrorBoundary extends React.Component<
               >
                 Recargar
               </button>
+              {/* Un `<a>`, no un `<Link>`: hay que cargar la app de cero. */}
+              <a
+                href={this.props.inicio}
+                className="rounded-control border border-border-subtle px-5 py-2.5 font-medium text-fg transition hover:bg-divider"
+              >
+                Ir al inicio
+              </a>
             </div>
             {import.meta.env.DEV && Boolean(this.state.error) && (
               <pre className="mt-6 max-h-40 overflow-auto rounded-control border border-border-subtle bg-window p-3 text-left text-xs whitespace-pre-wrap text-destructive">

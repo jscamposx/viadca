@@ -1,6 +1,8 @@
 import { useCallback, useId, useState } from "react";
 import type { ReactNode } from "react";
 
+import { useRecordado } from "@/shared/hooks/useRecordado";
+
 /**
  * ExpandableContent
  * - Limita la altura del contenido y muestra un botón "Ver más/Ver menos" para expandir/contraer.
@@ -8,6 +10,8 @@ import type { ReactNode } from "react";
  *
  */
 export type ExpandableContentProps = {
+  /** Único en la página: con él se recuerda, al volver, si estaba abierto. */
+  nombre: string;
   children?: ReactNode;
   /** Altura máxima en px mientras está contraído. */
   collapsedHeight?: number;
@@ -17,13 +21,14 @@ export type ExpandableContentProps = {
 };
 
 export default function ExpandableContent({
+  nombre,
   children,
   collapsedHeight = 192,
   className = "",
   buttonPosition = "right",
   labels = { more: "Ver más", less: "Ver menos" },
 }: ExpandableContentProps) {
-  const [expanded, setExpanded] = useState(false);
+  const [expanded, setExpanded] = useRecordado(nombre, false);
   const [canExpand, setCanExpand] = useState(false);
   const internalId = useId();
   const contentId = `expandable-${internalId}`;

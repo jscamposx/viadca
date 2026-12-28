@@ -6,6 +6,8 @@ import { useNotifications } from "@/features/admin/hooks/useNotifications";
 import Pagination from "@/shared/components/ui/Pagination";
 import usePapelera from "@/features/admin/hooks/usePapelera";
 import AdminHeaderCard from "@/features/admin/components/AdminHeaderCard";
+import { useRecordado } from "@/shared/hooks/useRecordado";
+import { useUrlPage, useUrlParam } from "@/shared/hooks/useUrlState";
 import { ROUTES } from "@/app/routes";
 import type { ElementoDePapelera } from "@/features/admin/adminTypes";
 
@@ -30,17 +32,17 @@ const PapeleraPage = () => {
     loadDeletedData,
   } = usePapelera();
 
-  // UI state
-  const [searchTerm, setSearchTerm] = useState("");
-  const [typeFilter, setTypeFilter] = useState("todos");
-  const [sortConfig, setSortConfig] = useState<{
+  // Búsqueda, filtro y página en la URL (regla 2.2).
+  const [searchTerm, setSearchTerm] = useUrlParam("q", "");
+  const [typeFilter, setTypeFilter] = useUrlParam("tipo", "todos");
+  const [sortConfig, setSortConfig] = useRecordado<{
     key: "eliminadoEn" | "name" | "type";
     direction: "asc" | "desc";
-  }>({
+  }>("orden", {
     key: "eliminadoEn",
     direction: "desc",
   });
-  const [currentPage, setCurrentPage] = useState(1);
+  const { page, onPageChange } = useUrlPage();
   const [confirmDialog, setConfirmDialog] = useState<{
     isOpen: boolean;
     type: "" | "restore" | "hardDelete" | "emptyTrash";
@@ -86,6 +88,8 @@ const PapeleraPage = () => {
 
   const totalItems = filteredItems.length;
   const totalPages = Math.max(1, Math.ceil(totalItems / ITEMS_PER_PAGE));
+  // Al restaurar lo último de la última página, esa página ya no existe.
+  const currentPage = Math.min(page, totalPages);
   const currentItems = filteredItems.slice(
     (currentPage - 1) * ITEMS_PER_PAGE,
     currentPage * ITEMS_PER_PAGE,
@@ -190,7 +194,7 @@ const PapeleraPage = () => {
   };
 
   return (
-    <div className="min-h-dvh bg-window p-2 sm:p-4 lg:p-6">
+    <div className="min-h-dvh bg-window px-2 pt-2 pb-20 sm:px-4 sm:pt-4 lg:px-6 lg:pt-6">
       <div className="mx-auto max-w-7xl">
         <AdminHeaderCard
           title="Papelera de Reciclaje"
@@ -233,10 +237,7 @@ const PapeleraPage = () => {
                   placeholder="Buscar por nombre..."
                   className="w-full rounded-card border border-accent/25 bg-accent/10 py-3 pr-4 pl-10 text-sm font-medium focus:border-accent focus:ring-2 focus:ring-accent/30"
                   value={searchTerm}
-                  onChange={(e) => {
-                    setSearchTerm(e.target.value);
-                    setCurrentPage(1);
-                  }}
+                  onChange={(e) => setSearchTerm(e.target.value)}
                   disabled={isLoading}
                 />
               </div>
@@ -249,10 +250,7 @@ const PapeleraPage = () => {
                 ].map((btn) => (
                   <button
                     key={btn.key}
-                    onClick={() => {
-                      setTypeFilter(btn.key);
-                      setCurrentPage(1);
-                    }}
+                    onClick={() => setTypeFilter(btn.key)}
                     className={`rounded-control px-3 py-2 text-xs font-medium transition ${typeFilter === btn.key ? "bg-accent-bg text-white shadow" : "border border-border-subtle bg-card text-muted hover:bg-window"}`}
                   >
                     {btn.label}
@@ -332,7 +330,7 @@ const PapeleraPage = () => {
                   totalPages={totalPages}
                   itemsPerPage={ITEMS_PER_PAGE}
                   totalItems={totalItems}
-                  onPageChange={setCurrentPage}
+                  onPageChange={onPageChange}
                 />
               </div>
             )}

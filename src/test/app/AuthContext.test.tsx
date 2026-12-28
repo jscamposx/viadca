@@ -146,6 +146,7 @@ describe("AuthProvider (Query + Zustand)", () => {
       await waitFor(() => expect(result.current.loading).toBe(false));
       expect(useAuthSessionStore.getState().hasSession).toBe(true);
       expect(window.localStorage.getItem("auth_session")).toBe("1");
+      expect(authService.getProfile).toHaveBeenCalledOnce();
     },
   );
 });

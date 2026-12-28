@@ -5,6 +5,7 @@ import QueueHistoryTable from "@/features/admin/components/QueueHistoryTable";
 import QueueStatsCards from "@/features/admin/components/QueueStatsCards";
 import TaskDetailModal from "@/features/admin/components/TaskDetailModal";
 import useQueueStatus from "@/features/admin/hooks/useQueueStatus";
+import { useRecordado } from "@/shared/hooks/useRecordado";
 import type { ComponentType } from "react";
 import type { ColaTarea } from "@/shared/api/schemas";
 
@@ -17,7 +18,10 @@ const TABS = {
 type IdDePestana = (typeof TABS)[keyof typeof TABS];
 
 const QueueMonitorPage = () => {
-  const [activeTab, setActiveTab] = useState<IdDePestana>(TABS.STATUS);
+  const [activeTab, setActiveTab] = useRecordado<IdDePestana>(
+    "pestana",
+    TABS.STATUS,
+  );
   const [selectedTask, setSelectedTask] = useState<ColaTarea | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -78,7 +82,7 @@ const QueueMonitorPage = () => {
   };
 
   return (
-    <div className="min-h-full bg-window p-3 sm:p-4 lg:p-6">
+    <div className="min-h-full bg-window px-3 pt-3 pb-20 sm:px-4 sm:pt-4 lg:px-6 lg:pt-6">
       <div className="mx-auto max-w-7xl space-y-6">
         {/* Header */}
         <section className="space-y-4 rounded-card border border-white/40 bg-card p-4 sm:p-6">

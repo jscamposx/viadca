@@ -1,4 +1,3 @@
-import { useState } from "react";
 import {
   FiRefreshCw,
   FiAlertCircle,
@@ -9,6 +8,8 @@ import {
 } from "react-icons/fi";
 import { useWeatherForecast } from "@/features/package/hooks/useWeatherForecast";
 import type { DiaDePronostico } from "@/features/package/hooks/useWeatherForecast";
+import { useRecordado } from "@/shared/hooks/useRecordado";
+import { formatHora } from "@/shared/utils/dateHelpers";
 
 const WeatherForecast = ({
   lat,
@@ -40,7 +41,7 @@ const WeatherForecast = ({
             Pronóstico del Clima
           </h3>
         </div>
-        <p className="mb-3 text-sm text-destructive sm:mb-4 sm:text-base">
+        <p className="mb-3 text-sm break-words text-destructive sm:mb-4 sm:text-base">
           {error}
         </p>
         <button
@@ -60,11 +61,7 @@ const WeatherForecast = ({
         <div className="flex items-center gap-2 sm:gap-3">
           {lastUpdate && (
             <p className="hidden text-xs text-muted sm:block">
-              Actualizado:{" "}
-              {lastUpdate.toLocaleTimeString("es-MX", {
-                hour: "2-digit",
-                minute: "2-digit",
-              })}
+              Actualizado: {formatHora(lastUpdate)}
             </p>
           )}
           <button
@@ -158,7 +155,10 @@ const DayForecast = ({
   day: DiaDePronostico;
   isToday?: boolean;
 }) => {
-  const [isExpanded, setIsExpanded] = useState(false);
+  const [isExpanded, setIsExpanded] = useRecordado(
+    `clima-${day.dayNumber}`,
+    false,
+  );
 
   return (
     <button

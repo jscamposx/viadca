@@ -1,5 +1,7 @@
 import { useCallback, useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import api from "@/shared/api";
+import { queryKeys } from "@/shared/api/queryKeys";
 import { devLog } from "@/shared/utils/devLogger";
 import { useNotifications } from "@/features/admin/hooks/useNotifications";
 import type { Paquete } from "@/shared/api/schemas";
@@ -29,6 +31,7 @@ interface Opciones {
  */
 export function usePackageActions({ setPaquetes, refetch }: Opciones) {
   const { notify } = useNotifications();
+  const queryClient = useQueryClient();
   const [borrado, setBorrado] = useState<EstadoBorrado>(CERRADO);
   const [refrescando, setRefrescando] = useState(false);
   const [favoritoCargando, setFavoritoCargando] = useState<
@@ -60,6 +63,13 @@ export function usePackageActions({ setPaquetes, refetch }: Opciones) {
               ? previos.filter((p) => p.id !== paqueteId)
               : [],
           );
+          // Los totales también cambian, y con ellos cuántas páginas hay.
+          void queryClient.invalidateQueries({
+            queryKey: queryKeys.paquetes.all,
+          });
+          void queryClient.invalidateQueries({
+            queryKey: queryKeys.papelera.all,
+          });
         },
         {
           loadingMessage: "Moviendo paquete a la papelera...",
@@ -77,7 +87,7 @@ export function usePackageActions({ setPaquetes, refetch }: Opciones) {
       // notify.operation ya enseñó el error al usuario.
       devLog.error("Error al eliminar el paquete", e);
     }
-  }, [borrado, notify, setPaquetes]);
+  }, [borrado, notify, queryClient, setPaquetes]);
 
   const alternarFavorito = useCallback(
     async (paquete: Paquete) => {

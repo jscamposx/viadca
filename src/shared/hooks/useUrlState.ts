@@ -1,12 +1,15 @@
-import { useCallback, useMemo } from "react";
+import { useCallback, useDeferredValue, useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
 
 /**
  * Estado que vive en la URL en vez de en useState (regla 2.2).
  *
- * Importa porque un filtro en `useState` no sobrevive a una recarga, el
- * botón de atrás no lo deshace y la vista no se puede compartir con un
+ * Importa porque un filtro en `useState` no sobrevive a una recarga, se
+ * pierde al ir a una ficha y volver, y la vista no se puede compartir con un
  * enlace. Eso último es lo que más se nota en un buscador de viajes.
+ *
+ * Se escribe con `replace`: filtrar no deja una entrada en el historial por
+ * cada letra, y "atrás" sale de la página en vez de deshacer el filtro.
  *
  * Lo que NO va aquí: los diálogos de confirmación. Poner "¿estás seguro?"
  * en la query hace que recargar reabra un diálogo destructivo (excepción 2
@@ -14,6 +17,15 @@ import { useSearchParams } from "react-router-dom";
  */
 
 type Primitivo = string | number | boolean;
+
+/**
+ * La página de una lista. Cambiar un filtro devuelve a la primera: si no, te
+ * quedas en la 7 de un resultado que ahora tiene 2.
+ *
+ * Con `conservaPagina`, no. Es para lo que filtra u ordena en el cliente, que
+ * solo mira la página que ya está cargada: en la 1 no está lo que se veía.
+ */
+const PAGINA = "page";
 
 /**
  * El valor por defecto fija el tipo del parámetro, pero no debe fijar su
@@ -65,6 +77,7 @@ const componer = (
 export function useUrlParam<T extends Primitivo>(
   clave: string,
   porDefecto: T,
+  { conservaPagina = false }: { conservaPagina?: boolean } = {},
 ): [Ensanchado<T>, (valor: Ensanchado<T>) => void] {
   const [params, setParams] = useSearchParams();
 
@@ -91,13 +104,30 @@ export function useUrlParam<T extends Primitivo>(
         } else {
           q.set(clave, String(nuevo));
         }
+        if (clave !== PAGINA && !conservaPagina) q.delete(PAGINA);
       });
       setParams(siguiente, { replace: true });
     },
-    [params, setParams, clave, porDefecto],
+    [params, setParams, clave, porDefecto, conservaPagina],
   );
 
   return [valor, asignar];
+}
+
+/** Lo que recibe un hook que pagina cuando la página se la llevan por fuera. */
+export type PaginaControlada = {
+  page: number;
+  onPageChange: (pagina: number) => void;
+};
+
+/** La página de una lista, en la URL: al volver a la lista se sigue en ella. */
+export function useUrlPage(): PaginaControlada {
+  const [enUrl, onPageChange] = useUrlParam(PAGINA, 1);
+  // En una dirección se puede escribir cualquier cosa.
+  const page = Math.max(1, Math.trunc(enUrl));
+  // Diferida como la búsqueda, que cambia con ella: si no, al buscar desde la
+  // 3 se pediría antes la 1 de lo que había.
+  return { page: useDeferredValue(page), onPageChange };
 }
 
 /**
@@ -121,9 +151,7 @@ export function useUrlFilters(claves: readonly string[]) {
       const siguiente = componer(params, (q) => {
         if (!valor) q.delete(clave);
         else q.set(clave, valor);
-        // Cambiar un filtro siempre devuelve a la primera página: si no,
-        // te quedas en la 7 de un resultado que ahora tiene 2.
-        q.delete("page");
+        q.delete(PAGINA);
       });
       setParams(siguiente, { replace: true });
     },
@@ -133,7 +161,7 @@ export function useUrlFilters(claves: readonly string[]) {
   const limpiarFiltros = useCallback(() => {
     const siguiente = componer(params, (q) => {
       for (const k of claves) q.delete(k);
-      q.delete("page");
+      q.delete(PAGINA);
     });
     setParams(siguiente, { replace: true });
   }, [params, setParams, claves]);
@@ -201,7 +229,7 @@ export function useUrlFilterObject<T extends EsquemaFiltro>(esquema: T) {
           if (vacio) q.delete(String(clave));
           else q.set(String(clave), Array.isArray(v) ? v.join(",") : String(v));
         }
-        q.delete("page");
+        q.delete(PAGINA);
       });
       setParams(resultado, { replace: true });
     },

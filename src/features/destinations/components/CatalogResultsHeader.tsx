@@ -119,8 +119,8 @@ const CatalogResultsHeader = ({
   }
 
   return (
-    <div className="mb-6 space-y-3">
-      <div className="flex items-baseline justify-between gap-4">
+    <div className="mb-6 space-y-3 text-center">
+      <div className="flex flex-col items-center gap-1">
         <h2
           id="todos"
           className="scroll-mt-40 text-xl font-bold text-fg sm:text-2xl"
@@ -143,7 +143,7 @@ const CatalogResultsHeader = ({
 
       {chips.length > 0 && (
         <ul
-          className="flex flex-wrap items-center gap-2"
+          className="flex flex-wrap items-center justify-center gap-2"
           aria-label="Filtros activos"
         >
           {chips.map((chip) => (

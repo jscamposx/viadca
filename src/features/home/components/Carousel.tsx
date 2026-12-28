@@ -2,11 +2,9 @@ import { useMemo, useRef } from "react";
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import gsap from "gsap";
-import { useGSAP } from "@gsap/react";
 import { usePublicPackages } from "@/features/package";
 import { toPackage } from "@/app/routes";
-import { usePrefersReducedMotion } from "@/shared/hooks/usePrefersReducedMotion";
+import { useFilaRecordada } from "@/shared/hooks/useRecordado";
 import { cn } from "@/shared/utils/cn";
 import { comportamientoDeScroll } from "@/shared/utils/viewTransition";
 
@@ -138,8 +136,7 @@ const normalizePackages = (raw: unknown): RutaDelCarrusel[] => {
     });
 };
 
-const CLASES_DE_TARJETA =
-  "route-card group w-[85vw] flex-none snap-center sm:w-[320px]";
+const CLASES_DE_TARJETA = "group w-[85vw] flex-none snap-center sm:w-[320px]";
 
 /**
  * La tarjeta enlaza solo si el paquete trae codigo.
@@ -164,34 +161,14 @@ const CardWrapper = ({
   );
 
 const Carousel = () => {
-  const reducedMotion = usePrefersReducedMotion();
-  const containerRef = useRef<HTMLElement>(null);
   const carouselRef = useRef<HTMLDivElement>(null);
+  useFilaRecordada(carouselRef, "viajes");
   const { paquetes, loading } = usePublicPackages({ page: 1, limit: 12 });
   const routes = useMemo(() => {
     const normalized = normalizePackages(paquetes);
     if (normalized.length) return normalized;
     return loading ? [] : FALLBACK_ROUTES;
   }, [paquetes, loading]);
-
-  useGSAP(
-    () => {
-      if (reducedMotion) return;
-      gsap.from(".route-card", {
-        y: 30,
-        opacity: 0,
-        duration: 0.8,
-        stagger: 0.1,
-        ease: "power2.out",
-        clearProps: "all",
-      });
-    },
-    {
-      scope: containerRef,
-      dependencies: [reducedMotion],
-      revertOnUpdate: true,
-    },
-  );
 
   const scroll = (direction: "left" | "right") => {
     if (carouselRef.current) {
@@ -209,10 +186,7 @@ const Carousel = () => {
   };
 
   return (
-    <section
-      ref={containerRef}
-      className="flex min-h-dvh w-full items-center justify-center bg-window px-6 py-16 font-sans md:px-12 corto:py-10"
-    >
+    <section className="flex min-h-dvh w-full items-center justify-center bg-window px-6 py-16 font-sans md:px-12 corto:py-10">
       <div className="mx-auto w-full max-w-375">
         <div className="mb-8 flex flex-col items-center justify-between gap-4 sm:mb-12 sm:flex-row sm:gap-0">
           <h2 className="text-center text-4xl font-extrabold tracking-tighter text-fg uppercase sm:text-left sm:text-6xl">

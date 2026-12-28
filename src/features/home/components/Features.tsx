@@ -264,8 +264,9 @@ const Features = () => {
           <div className="flex flex-col">
             {FEATURES_DATA.map((feature, index) => (
               <div key={feature.id || index} className="feature-card group">
+                {/* Once huecos de `gap-x-20` suman 880 px: no caben hasta `lg`. */}
                 <div
-                  className={`grid grid-cols-1 items-start gap-y-8 py-14 md:grid-cols-12 md:gap-x-20 ${
+                  className={`grid grid-cols-1 items-start gap-y-8 py-14 md:grid-cols-12 md:gap-x-10 lg:gap-x-20 ${
                     index !== 0 ? "border-t border-border-subtle" : ""
                   }`}
                 >

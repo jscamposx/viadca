@@ -1,5 +1,6 @@
 import { Link, Navigate } from "react-router-dom";
 import { useAuth } from "@/app/AuthContext";
+import BackLink from "@/app/layout/BackLink";
 import {
   FiClock,
   FiMail,
@@ -9,7 +10,6 @@ import {
   FiLogOut,
   FiUser,
   FiCheckCircle,
-  FiArrowLeft,
   FiHelpCircle,
   FiAlertTriangle,
   FiChevronRight,
@@ -94,18 +94,8 @@ const PendingApprovalPage = () => {
       {/* Contenido principal */}
       <div className="flex min-h-[calc(100dvh-80px)] flex-1 items-center justify-center md:min-h-0">
         <div className="w-full max-w-[28rem] p-4 sm:max-w-md md:max-w-lg md:p-6">
-          {/* Volver al inicio - Mobile */}
-          <div className="mb-6 md:hidden">
-            <Link
-              to={ROUTES.home}
-              className="group inline-flex items-center gap-2 font-medium text-warning transition-colors hover:text-warning"
-            >
-              <FiArrowLeft
-                className="h-5 w-5 transition-transform group-hover:-translate-x-1"
-                aria-hidden="true"
-              />
-              <span>Volver al inicio</span>
-            </Link>
+          <div className="mb-6">
+            <BackLink respaldo={ROUTES.home} />
           </div>
 
           {/* Tarjeta principal */}

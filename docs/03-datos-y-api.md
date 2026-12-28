@@ -96,6 +96,7 @@ trampas como que Nominatim manda `lat`/`lon` **como texto**.
 | `desempaquetarLista`                     | La API devuelve a veces `[...]` y a veces `{ data: [...] }`              |
 | `desempaquetarPaginado`                  | Normaliza a `{ data, totalPages, totalItems }`                           |
 | `mensajeDeError(error, porDefecto)`      | Texto seguro para pintar a partir de cualquier error de axios/Query      |
+| `errorVisible(error, hayDatos)`          | El error que se enseña: con datos en memoria, solo si es un 4xx          |
 | `estadoDeError(error)`                   | El código HTTP (las páginas de sesión ramifican por 401, 403, 409 y 429) |
 | `cabeceraDeError`                        | Una cabecera de la respuesta de error, por ejemplo `retry-after`         |
 | `mensajeDeRespuesta`, `tokenDeRespuesta` | El `message` y el `access_token` de una respuesta correcta               |

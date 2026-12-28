@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import api from "@/shared/api";
 import {
+  errorVisible,
   estadoDeError,
   mensajeDeError,
   parseResponse,
@@ -48,7 +49,10 @@ export const usePackage = (
     // oxlint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion -- la firma de indice de `z.looseObject` hace que la regla no vea el ensanchamiento; sin ella son 12 errores de tipo en `PackageViewPage`
     paquete: (paquete ?? null) as PaqueteDetallado | null,
     loading: Boolean(identifier) && isPending,
-    error: mensajeDeError(error, "Error al cargar el paquete"),
+    error: mensajeDeError(
+      errorVisible(error, Boolean(paquete)),
+      "Error al cargar el paquete",
+    ),
     // Antes esto olfateaba el 403 de tres formas distintas porque nadie
     // confiaba en la forma del error. Query siempre entrega el error de
     // axios tal cual, así que basta con mirar la respuesta antes de formatear.

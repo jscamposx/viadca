@@ -2,6 +2,8 @@ import { useCallback, useState } from "react";
 import { Link } from "react-router-dom";
 import { useContactActions } from "@/shared/hooks/useContactActions"; // nuevo hook para unificar lógica
 import { ROUTES } from "@/app/routes";
+import { cn } from "@/shared/utils/cn";
+import { useEnVista } from "@/shared/hooks/useEnVista";
 import type { Contacto } from "@/shared/api/schemas/contacto";
 
 export type FooterProps = {
@@ -18,6 +20,8 @@ const Footer = ({ contactInfo, contactLoading }: FooterProps) => {
     useContactActions();
   const whatsappFooterMsg = "Hola, me gustaría planificar un viaje con Viadca.";
   const currentYear = new Date().getFullYear();
+  const [puntosRef, puntosEnVista] = useEnVista();
+  const [corazonRef, corazonEnVista] = useEnVista();
   const [mapNearViewport, setMapNearViewport] = useState(
     () => typeof IntersectionObserver === "undefined",
   );
@@ -54,7 +58,7 @@ const Footer = ({ contactInfo, contactLoading }: FooterProps) => {
       id="footer"
       role="contentinfo"
       aria-labelledby="footer-heading"
-      className="relative overflow-hidden bg-window pt-20 pb-8 text-fg"
+      className="relative overflow-hidden bg-window py-20 text-fg"
     >
       {/* Decorative Elements */}
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
@@ -63,12 +67,19 @@ const Footer = ({ contactInfo, contactLoading }: FooterProps) => {
         <div className="absolute bottom-20 left-1/3 h-48 w-48 rounded-full bg-accent/10 blur-2xl" />
 
         {/* Geometric patterns */}
-        <div className="absolute top-10 left-10 opacity-10" aria-hidden="true">
+        <div
+          ref={puntosRef}
+          className="absolute top-10 left-10 opacity-10"
+          aria-hidden="true"
+        >
           <div className="grid grid-cols-6 gap-2">
             {Array.from({ length: 24 }).map((_, i) => (
               <div
                 key={i}
-                className="h-1 w-1 animate-pulse rounded-full bg-accent-bg"
+                className={cn(
+                  "h-1 w-1 rounded-full bg-accent-bg",
+                  puntosEnVista && "animate-pulse",
+                )}
                 style={{ animationDelay: `${i * 0.1}s` }}
               />
             ))}
@@ -455,7 +466,11 @@ const Footer = ({ contactInfo, contactLoading }: FooterProps) => {
                 <div className="relative overflow-hidden rounded-card border-4 border-white bg-card">
                   <div ref={mapContainerRef} className="aspect-[4/3] w-full">
                     {shouldLoadMap ? (
+                      // Con `key`, otra dirección monta otro mapa. Cambiarle el
+                      // `src` a este añadiría una entrada al historial, y
+                      // "Volver" desharía el mapa en vez de cambiar de página.
                       <iframe
+                        key={direccionMapa}
                         title="Mapa de ubicación"
                         src={`https://www.google.com/maps?q=${encodeURIComponent(direccionMapa)}&output=embed`}
                         loading="lazy"
@@ -501,10 +516,16 @@ const Footer = ({ contactInfo, contactLoading }: FooterProps) => {
                 </span>
                 . Todos los derechos reservados.
               </p>
-              <div className="flex items-center gap-1 text-xs text-fg">
+              <div
+                ref={corazonRef}
+                className="flex items-center gap-1 text-xs text-fg"
+              >
                 <span>Hecho con</span>
                 <svg
-                  className="h-4 w-4 animate-pulse text-destructive"
+                  className={cn(
+                    "h-4 w-4 text-destructive",
+                    corazonEnVista && "animate-pulse",
+                  )}
                   fill="currentColor"
                   viewBox="0 0 24 24"
                   aria-hidden="true"

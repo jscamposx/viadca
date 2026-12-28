@@ -98,7 +98,6 @@ const ImageCarousel = ({
   emptyStateDescription,
   enableSnap = false,
   onRequestFullscreen, // (urls: string[], startIndex: number)
-  onSlideChange, // (index: number)
   disableMobileSwipe = false, // si true, en mobile se desactiva swipe horizontal y flechas
 }: {
   imagenes?: ImagenDePaquete[] | null;
@@ -106,7 +105,6 @@ const ImageCarousel = ({
   emptyStateDescription?: string;
   enableSnap?: boolean;
   onRequestFullscreen?: (urls: string[], startIndex: number) => void;
-  onSlideChange?: (index: number) => void;
   disableMobileSwipe?: boolean;
 }) => {
   const reducedMotion = usePrefersReducedMotion();
@@ -212,10 +210,7 @@ const ImageCarousel = ({
         swipeable={isMobile && disableMobileSwipe ? false : true}
         emulateTouch={isMobile && disableMobileSwipe ? false : true}
         selectedItem={currentSlide}
-        onChange={(index) => {
-          setCurrentSlide(index);
-          onSlideChange?.(index);
-        }}
+        onChange={setCurrentSlide}
         renderArrowPrev={(onClickHandler, hasPrev) =>
           isMobile && disableMobileSwipe ? null : (
             <CustomArrow

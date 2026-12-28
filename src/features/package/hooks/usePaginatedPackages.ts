@@ -13,6 +13,8 @@ import {
 import { ListaPaquetesSchema } from "@/shared/api/schemas/paquete";
 import { queryKeys } from "@/shared/api/queryKeys";
 import type { Paquete } from "@/shared/api/schemas/paquete";
+import { usePaginaQueExiste } from "@/shared/hooks/usePaginaQueExiste";
+import type { PaginaControlada } from "@/shared/hooks/useUrlState";
 
 /** Los filtros que el panel manda al backend, tal como viajan por la query. */
 export type FiltrosDePaquete = Record<string, string | number | boolean>;
@@ -27,7 +29,7 @@ export type FiltrosDePaquete = Record<string, string | number | boolean>;
  * se guarda bajo su propia clave, así que una petición vieja no puede
  * pisar a la nueva.
  */
-export type OpcionesControladasPaquetes = {
+export type OpcionesControladasPaquetes = Partial<PaginaControlada> & {
   search?: string;
   filters?: FiltrosDePaquete;
 };
@@ -38,10 +40,13 @@ export const usePaginatedPackages = (
   controlled?: OpcionesControladasPaquetes,
 ) => {
   const queryClient = useQueryClient();
-  const [page, setPage] = useState(initialPage);
+  const [internalPage, setPage] = useState(initialPage);
   const [limit, setLimit] = useState(initialLimit);
   const [internalSearch, setSearchState] = useState("");
   const [internalFilters, setFiltersState] = useState<FiltrosDePaquete>({});
+
+  const page = controlled?.page ?? internalPage;
+  const irA = controlled?.onPageChange ?? setPage;
 
   const search =
     controlled?.search !== undefined ? controlled.search : internalSearch;
@@ -64,12 +69,7 @@ export const usePaginatedPackages = (
     filters,
   });
 
-  const {
-    data,
-    isPending,
-    error,
-    refetch: refetchQuery,
-  } = useQuery({
+  const lista = useQuery({
     queryKey,
     queryFn: async () => {
       const paginado = desempaquetarPaginado(
@@ -89,6 +89,8 @@ export const usePaginatedPackages = (
     // en vez de vaciar la tabla y volver al esqueleto.
     placeholderData: keepPreviousData,
   });
+  usePaginaQueExiste(page, irA, lista);
+  const { data, isPending, error, refetch: refetchQuery } = lista;
 
   /**
    * Actualización optimista: la página de admin marca favoritos y borra
@@ -130,13 +132,14 @@ export const usePaginatedPackages = (
     });
   }, []);
 
-  const goToPage = useCallback((n: number) => setPage(Math.max(1, n)), []);
-  const nextPage = useCallback(() => setPage((p) => p + 1), []);
-  const prevPage = useCallback(() => setPage((p) => Math.max(1, p - 1)), []);
-  const setItemsPerPage = useCallback((n: number) => {
-    setLimit(n);
-    setPage(1);
-  }, []);
+  const goToPage = useCallback((n: number) => irA(Math.max(1, n)), [irA]);
+  const setItemsPerPage = useCallback(
+    (n: number) => {
+      setLimit(n);
+      irA(1);
+    },
+    [irA],
+  );
 
   // Ignora cualquier `true` posicional de consumidores heredados (`refetch(true)`).
   const refetch = useCallback(() => refetchQuery(), [refetchQuery]);
@@ -151,8 +154,8 @@ export const usePaginatedPackages = (
     totalPages: data?.totalPages ?? 0,
     totalItems: data?.totalItems ?? 0,
     goToPage,
-    nextPage,
-    prevPage,
+    nextPage: () => goToPage(page + 1),
+    prevPage: () => goToPage(page - 1),
     setItemsPerPage,
     refetch,
     search,
