@@ -17,8 +17,8 @@ flowchart TD
 ### En la URL
 
 Filtros, búsqueda y paginación van a la query string con los hooks de
-`src/shared/hooks/useUrlState.ts`. Hoy ningún modal va ahí: el visor de fotos y
-el detalle de una tarea son estado local.
+`src/shared/hooks/useUrlState.ts`. La foto abierta en la ficha de un paquete
+también, con `useFotoAbierta`. El detalle de una tarea sigue en estado local.
 
 ```ts
 const [search, setSearch] = useUrlParam("q", "");
@@ -34,7 +34,9 @@ const [categoria, setCategoria] = useUrlParam("cat", "todos");
 
 Así un filtro sobrevive a una recarga, sigue puesto al volver de una ficha y la
 vista se puede compartir. Se escribe con `replace`: "atrás" sale de la página en
-vez de deshacer el filtro letra a letra.
+vez de deshacer el filtro letra a letra. Abrir una foto hace lo contrario, añade
+una entrada, para que "atrás" la cierre
+([doc 6](06-navegacion-y-rendimiento.md#una-foto-abierta)).
 
 **Escribir dos parámetros en el mismo manejador funciona solo a través de
 estos hooks.** `setSearchParams` no es un `setState`: llama a `navigate`, y la

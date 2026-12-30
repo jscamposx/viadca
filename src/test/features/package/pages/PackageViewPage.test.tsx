@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
-import { MemoryRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 import {
   afterEach,
   beforeEach,
@@ -28,42 +28,42 @@ vi.mock("@/app/rastro", async (original) => ({
   indiceActual: () => 3,
   scrollDe: (indice: number) => (indice === 3 ? rastro.scroll : undefined),
 }));
+/** Siempre el mismo objeto, como lo da la caché: si no, `memo` no serviría de nada. */
+const paquete = vi.hoisted(() => ({
+  titulo: "Caribe a tu ritmo",
+  codigoUrl: "L7hki",
+  activo: true,
+  precio_total: "51900",
+  moneda: "MXN",
+  destinos: [{ ciudad: "Cancún", destino_lat: 21.1, destino_lng: -86.8 }],
+  itinerarios: [{ dia_numero: 1, descripcion: "Llegada" }],
+  hotel: {
+    nombre: "Hotel Coral",
+    estrellas: 5,
+    imagenes: ["cuarto", "alberca"].map((n) => ({
+      url: `https://fotos.test/${n}.jpg`,
+    })),
+  },
+  notas: "Trae bloqueador",
+  requisitos: "Identificación oficial",
+  incluye: "Vuelo redondo",
+  no_incluye: "Propinas",
+  imagenes: ["uno", "dos", "tres"].map((n) => ({
+    url: `https://fotos.test/${n}.jpg`,
+  })),
+}));
 vi.mock("@/features/package/hooks/usePackage", () => ({
   usePackage: () => ({
-    paquete: {
-      titulo: "Caribe a tu ritmo",
-      codigoUrl: "L7hki",
-      activo: true,
-      precio_total: "51900",
-      moneda: "MXN",
-      destinos: [{ ciudad: "Cancún", destino_lat: 21.1, destino_lng: -86.8 }],
-      itinerarios: [{ dia_numero: 1, descripcion: "Llegada" }],
-      hotel: {
-        nombre: "Hotel Coral",
-        estrellas: 5,
-        imagenes: ["cuarto", "alberca"].map((n) => ({
-          url: `https://fotos.test/${n}.jpg`,
-        })),
-      },
-      notas: "Trae bloqueador",
-      requisitos: "Identificación oficial",
-      incluye: "Vuelo redondo",
-      no_incluye: "Propinas",
-      imagenes: ["uno", "dos", "tres"].map((n) => ({
-        url: `https://fotos.test/${n}.jpg`,
-      })),
-    },
+    paquete,
     loading: false,
     error: consulta.error,
     accessDenied: false,
     refetch: vi.fn(),
   }),
 }));
+const contacto = vi.hoisted(() => ({ whatsapp: "+52 618 109 8565" }));
 vi.mock("@/shared/hooks/useContactInfo", () => ({
-  useContactInfo: () => ({
-    contactInfo: { whatsapp: "+52 618 109 8565" },
-    loading: false,
-  }),
+  useContactInfo: () => ({ contactInfo: contacto, loading: false }),
 }));
 vi.mock("@/features/package/components/ImageCarousel", () => ({
   default: ({
@@ -71,9 +71,9 @@ vi.mock("@/features/package/components/ImageCarousel", () => ({
     onRequestFullscreen,
   }: {
     emptyStateTitle: string;
-    onRequestFullscreen: (urls: string[], foto: number) => void;
+    onRequestFullscreen: (foto: number) => void;
   }) => {
-    ampliar[emptyStateTitle] = () => onRequestFullscreen([], 1);
+    ampliar[emptyStateTitle] = () => onRequestFullscreen(1);
     return null;
   },
 }));
@@ -96,15 +96,16 @@ vi.mock("@/shared/components/ui/TrustBar", () => ({ default: () => null }));
 vi.mock("@/app/layout/Footer", () => ({ default: () => <p>pie</p> }));
 
 const ficha = () => (
-  <MemoryRouter initialEntries={["/paquetes/L7hki"]}>
+  <BrowserRouter useTransitions={false}>
     <Routes>
       <Route path="/paquetes/:url" element={<PackageViewPage />} />
     </Routes>
-  </MemoryRouter>
+  </BrowserRouter>
 );
 const abrir = () => render(ficha());
 
 beforeEach(() => {
+  window.history.replaceState(null, "", "/paquetes/L7hki");
   rastro.scroll = undefined;
   consulta.error = null;
   contenido.mockReset();
@@ -185,6 +186,21 @@ describe("La ficha no se vuelve a calcular entera", () => {
     const alAbrir = contenido.mock.calls.length;
     for (const y of [40, 150, 900]) bajarA(y);
     expect(contenido).toHaveBeenCalledTimes(alAbrir);
+  });
+
+  it("al abrir una foto y pasar a otra, que cambian la dirección", () => {
+    rastro.scroll = 800;
+    abrir();
+    const alAbrir = contenido.mock.calls.length;
+    // Si se reescribiera el `<head>`, volvería el título. Lleva la hora, así que
+    // hay que moverla: con el reloj parado saldría igual y no se vería.
+    document.title = "sin tocar";
+    act(() => void vi.advanceTimersByTime(1000));
+    act(() => ampliar["Sin fotos del paquete"]!());
+    fireEvent.keyDown(document, { key: "ArrowRight" });
+    expect(window.location.search).toBe("?foto=3");
+    expect(contenido).toHaveBeenCalledTimes(alAbrir);
+    expect(document.title).toBe("sin tocar");
   });
 });
 

@@ -315,7 +315,7 @@ function AppRoutes() {
           <Route path={ROUTES.home} element={<HomePage />} />
           <Route path={ROUTES.packages} element={<DestinationsPage />} />
           {/* Con `key`, cada paquete monta su ficha. Sin ella, de uno a otro
-              se arrastraban el favorito y el visor de fotos abierto. */}
+              se arrastraba el favorito. */}
           <Route
             path={ROUTES.packageDetail}
             element={<PackageViewPage key={ubicacion.pathname} />}

@@ -6,9 +6,7 @@ export type BodyScrollLockOptions = {
 
 /**
  * Bloquea el scroll del `<body>` mientras `locked` es verdadero y restaura
- * los estilos previos al liberar o desmontar. Se mantiene aislado en un
- * efecto dedicado para evitar que cambios en handlers externos recapturen
- * `"hidden"` como valor original.
+ * los estilos previos al liberar o desmontar.
  */
 export function useBodyScrollLock(
   locked: boolean,

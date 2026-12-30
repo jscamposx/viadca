@@ -41,6 +41,7 @@ const abrir = async (url: string, { sesion = false } = {}) => {
     { useRecordado },
     { useAuthSessionStore },
     { perezosa },
+    { ENCIMA },
   ] = await Promise.all([
     import("@/app/layout/BackLink"),
     import("@/app/useNavegacionAnimada"),
@@ -48,6 +49,7 @@ const abrir = async (url: string, { sesion = false } = {}) => {
     import("@/shared/hooks/useRecordado"),
     import("@/app/authSessionStore"),
     import("@/app/perezosa"),
+    import("@/app/rastro"),
   ]);
   useAuthSessionStore.setState({ hasSession: sesion });
 
@@ -93,6 +95,10 @@ const abrir = async (url: string, { sesion = false } = {}) => {
             element={
               <>
                 <BackLink respaldo="/paquetes" />
+                <Link to="?foto=1" state={{ [ENCIMA]: true }}>
+                  una foto
+                </Link>
+                <Link to="?dia=2">otra parte</Link>
                 <AlNacer />
               </>
             }
@@ -157,14 +163,18 @@ const acabarEn = (url: string) => waitFor(() => expect(donde()).toBe(url));
 const sinTransiciones = () =>
   Reflect.deleteProperty(document, "startViewTransition");
 
+const ponerTransiciones = (alEmpezar: (actualizar: () => void) => void) => {
+  const nunca = new Promise<void>(() => {});
+  document.startViewTransition = ((actualizar: () => void) => {
+    alEmpezar(actualizar);
+    return { ready: nunca, finished: nunca, updateCallbackDone: nunca };
+  }) as unknown as typeof document.startViewTransition;
+};
+
 /** La foto de cada transición no acaba hasta llamar a lo que devuelve. */
 const retrasarFotos = () => {
   const pendientes: (() => void)[] = [];
-  const nunca = new Promise<void>(() => {});
-  document.startViewTransition = ((actualizar: () => void) => {
-    pendientes.push(actualizar);
-    return { ready: nunca, finished: nunca, updateCallbackDone: nunca };
-  }) as unknown as typeof document.startViewTransition;
+  ponerTransiciones((actualizar) => pendientes.push(actualizar));
   return () => {
     sinTransiciones();
     act(() => pendientes.forEach((actualizar) => actualizar()));
@@ -182,10 +192,18 @@ beforeEach(() => {
   );
 });
 
+/** Si el navegador ya enseñó la vuelta con su gesto. jsdom no lo dice. */
+const alVolverDice = (hasUAVisualTransition: boolean) =>
+  Object.defineProperty(PopStateEvent.prototype, "hasUAVisualTransition", {
+    configurable: true,
+    value: hasUAVisualTransition,
+  });
+
 afterEach(() => {
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
   sinTransiciones();
+  Reflect.deleteProperty(PopStateEvent.prototype, "hasUAVisualTransition");
 });
 
 describe("BackLink", () => {
@@ -370,6 +388,68 @@ describe("BackLink", () => {
     fireEvent.click(volver, { ctrlKey: true });
     expect(interceptado).toBe(false);
     expect(donde()).toBe("/paquetes/abc");
+  });
+});
+
+describe("Volver con el gesto del navegador", () => {
+  it.each([
+    ["deslizando no se anima, que ya se ha visto", true, 0],
+    ["con el botón sí", false, 1],
+  ])("%s", async (_, yaSeVio, veces) => {
+    await abrir("/");
+    await pulsar("lista");
+    await screen.findByText("ver");
+    const animar = vi.fn((actualizar: () => void) => actualizar());
+    ponerTransiciones(animar);
+    alVolverDice(yaSeVio);
+    window.history.back();
+    await screen.findByText("lista");
+    expect(animar).toHaveBeenCalledTimes(veces);
+  });
+});
+
+describe("Cerrar con «atrás» lo que se abrió en la misma página", () => {
+  it.each([
+    ["una foto va encima: la página no se mueve", "una foto", 300],
+    ["control: otra parte de la página recupera su altura", "otra parte", 420],
+  ])("%s", async (_, enlace, altura) => {
+    await abrir("/paquetes/abc");
+    await screen.findByText(enlace);
+    posicion = 420;
+    await pulsar(enlace);
+    // Lo que hace girar el teléfono: la misma sección queda a otra altura.
+    posicion = 300;
+    window.history.back();
+    await acabarEn("/paquetes/abc");
+    await act(async () => {});
+    expect(posicion).toBe(altura);
+  });
+
+  it("reabrir la foto con «adelante» tampoco la mueve", async () => {
+    await abrir("/paquetes/abc");
+    await pulsar("una foto");
+    posicion = 420;
+    window.history.back();
+    await acabarEn("/paquetes/abc");
+    await act(async () => {});
+    posicion = 300;
+    window.history.forward();
+    await acabarEn("/paquetes/abc?foto=1");
+    await act(async () => {});
+    expect(posicion).toBe(300);
+  });
+
+  it("saltar desde la foto a otra visita más atrás sí recupera la suya", async () => {
+    await abrir("/paquetes/abc");
+    await screen.findByText("otra parte");
+    posicion = 420;
+    await pulsar("otra parte");
+    posicion = 300;
+    await pulsar("una foto");
+    window.history.go(-2);
+    await acabarEn("/paquetes/abc");
+    await act(async () => {});
+    expect(posicion).toBe(420);
   });
 });
 

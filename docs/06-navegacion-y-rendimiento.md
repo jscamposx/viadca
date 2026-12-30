@@ -139,6 +139,7 @@ vuelve a calcular. Al añadir algo:
 | Si lo que añades es…                    | Haz esto                                                                                       | Y no esto                                     |
 | --------------------------------------- | ---------------------------------------------------------------------------------------------- | --------------------------------------------- |
 | Algo que depende del scroll             | Un componente propio (`PackageTopBar`), o escribir directo en el elemento (`useParalaje`)      | Guardar `scrollY` en el estado de la página   |
+| Algo que cambia la dirección            | Leerla solo donde se usa, y el resto en un `memo` (`Ficha`)                                    | Leerla en la página entera                    |
 | Una animación infinita                  | Que corra solo a la vista, con `useEnVista`                                                    | Dejar un `animate-pulse` siempre encendido    |
 | Una medida que cambia en cada fotograma | Leerla cuando haga falta                                                                       | Escribirla en una variable CSS de `<html>`    |
 | Mucho contenido fuera de pantalla       | `MontajeEscalonado`, en el orden del documento, y todo de golpe si hay un scroll que recuperar | Un `lazy` por sección                         |
@@ -255,8 +256,37 @@ un enlace no tiene por qué abrir las mismas preguntas.
 **Al guardar en el panel se vuelve a la lista como estaba.** "Editar" lleva la
 query de la lista en `state.busqueda`, y el formulario la usa al terminar.
 
+### Una foto abierta
+
+En la ficha de un paquete, abrir una foto **añade una entrada** al historial con
+su número en la dirección: `?foto=3`, o `?fotoHotel=2` en las del hotel. Por eso
+"atrás" cierra la foto y deja a la persona en la ficha. Lo hace
+`features/package/hooks/useFotoAbierta.ts`.
+
+- **Pasar a la siguiente reescribe la entrada**: "atrás" cierra, no repasa las
+  fotos una a una.
+- **La X retrocede, no escribe.** Con una entrada más, el siguiente "atrás"
+  volvería a abrir la foto.
+- **Con un enlace que ya trae la foto no hay ficha detrás**, así que la X solo la
+  quita de la dirección. Se distinguen por el `state` de la entrada.
+- **Con otra página en camino no toca el historial.** Mientras llega el archivo de
+  la que se ha pedido, la ficha sigue en pantalla, pero la dirección ya es la de
+  esa otra. Ampliar no hace nada; la X y las flechas solo cambian lo que se ve.
+- **Abrirla o cerrarla no mueve la página.** `useNavegacionAnimada` devuelve cada
+  entrada a su altura, y girando el teléfono con la foto abierta esa altura ya era
+  de otra sección. Las entradas que van encima se marcan con `ENCIMA`, en su `state`.
+  Un salto más largo sí la recoloca: lleva a otra visita.
+- **Los gestos son del visor** (`touch-none`). Sin eso, deslizar a la foto anterior
+  es además el "atrás" del navegador, que la cierra. A cambio, el visor pone también
+  el zoom: pinza, doble toque y botón.
+
 ### Detalles que no son optativos
 
+- **Ir atrás o adelante deslizando no se anima**, ni la página ni la foto. El
+  navegador ya lo enseña con el dedo, y con la nuestra detrás se veía dos veces. Lo
+  dice `hasUAVisualTransition`, en el `popstate`. Hay un solo oyente para las dos, y
+  se registra al cargar `rastro.ts`, no en un efecto: React pinta entre un oyente y
+  el siguiente, así que detrás del router llegaba tarde.
 - **No uses `document.referrer`**: en una SPA no cambia al navegar. Medido: de
   `/paquetes?q=europa` a una ficha, el "Volver" de antes acababa en la portada.
 - **De la dirección, el rastro solo guarda el `pathname`.** La búsqueda puede
@@ -285,7 +315,9 @@ query de la lista en `state.busqueda`, y el formulario la usa al terminar.
   llegado, y en la portada `ScrollTrigger.refresh()` recoloca la página y corta
   un scroll suave en marcha: pulsando el botón de subir justo al empezar a
   bajar, no subía (3 de 3). `sostener` reintenta cuando cambia el alto y en
-  cada `scrollend`, y **suelta en cuanto la persona toca algo**.
+  cada `scrollend`, y **suelta en cuanto la persona toca algo**. Con una foto
+  abierta no: debajo la página está bloqueada, y cerrarla nada más recargar la
+  dejaba 122 px más abajo.
 - **Un ancla nativa (`href="#…"`) crea una entrada sin estado**, y React Router
   pierde la cuenta en la siguiente navegación. `registrar` se la devuelve.
 - **Un ancla se lleva también el foco** (`irAlAncla`), como hace el navegador

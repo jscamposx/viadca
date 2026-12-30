@@ -138,25 +138,26 @@ antes de desmontar. Por eso el cierre se ve. Es justo la parte que el
 proyecto original resuelve a mano, porque ahí el `<dialog>` nativo se cierra
 de golpe y su `useAnimatedDialog` tiene que esperar a `getAnimations()` con
 un `flushSync` y un plazo de respaldo. **`LightboxModal` sí necesitó
-portar la espera entera**, y por eso es el caso interesante: es un portal
-propio con `if (!isOpen) return null`, así que en cuanto el padre voltea la
-bandera el nodo desaparece y no hay salida que ver — el mismo problema que
-el `<dialog>` nativo por otra vía. Sus tres vías de cierre pasan por un
-`cerrar` que se pone la clase de salida, espera a `getAnimations()` y
-entonces avisa al padre. Ahí el **fundido** va al contenedor (que pinta el
-fondo negro; escalarlo encogería el rectángulo) y la **escala** al
-envoltorio de la imagen, que no tiene transform propio porque el zoom se
-aplica al `<img>` de dentro.
+portar la espera**, y por eso es el caso interesante: es un portal propio,
+así que en cuanto `isOpen` pasa a falso el nodo desaparecería y no habría
+salida que ver — el mismo problema que el `<dialog>` nativo por otra vía.
+La lleva `useCierreAnimado`, la misma pieza que los menús: deja el nodo
+montado con la clase de salida, espera a `getAnimations()` y entonces lo
+quita. Ahí el **fundido** va al contenedor (que pinta el fondo negro;
+escalarlo encogería el rectángulo) y la **escala** al envoltorio de la
+imagen, que no tiene transform propio porque el zoom se aplica al `<img>`
+de dentro.
 
 Tres cosas de esa espera que conviene no re-descubrir:
 
-- **El `flushSync` no es optativo.** Leyendo `getAnimations()` sin haber
-  aplicado la clase de salida, lo que devuelve la lista es la animación de
-  **entrada** —sigue ahí porque va con `both`— y su `.finished` resuelve en
-  **0 ms**, porque ya acabó: la promesa cumpliría de inmediato y la salida
-  no se vería nunca. **En jsdom esto no se puede probar**, porque sin Web
-  Animations API el lector sale por su primer guard y las pruebas pasan con
-  `flushSync` y sin él. Se midió en el navegador.
+- **La clase de salida tiene que estar en el DOM antes de leer.** Sin ella,
+  lo que devuelve `getAnimations()` es la animación de **entrada** —sigue ahí
+  porque va con `both`— y su `.finished` resuelve en **0 ms**, porque ya
+  acabó: la promesa cumpliría de inmediato y la salida no se vería nunca. Lo
+  da el ciclo de React: `cerrando` se deriva del render y el efecto que lee
+  corre después. El visor lo hacía antes en un manejador, con `flushSync`, y
+  dejó de servir cuando "atrás" pasó a cerrarlo: ahí quien cierra es el
+  router, no un manejador suyo.
 - **El plazo de 400 ms no es hipotético.** Medido por accidente: con el
   panel oculto la animación se estrangula y los 167 ms declarados tardaron
   **1.195 ms**; visible dan 182. Una pestaña en segundo plano es el caso.
@@ -548,10 +549,10 @@ no había datos (gratis en la práctica, porque reducir una lista vacía no
 cuesta, y con datos la referencia sí era estable).
 
 De paso, **`LightboxModal` mezclaba dos cosas en un efecto**: el listener
-de teclado y el bloqueo del scroll de la página. Ahora van separados, y la
-razón es concreta: si el efecto se reejecutara al cambiar un manejador,
-`originalOverflow` se leería ya como `"hidden"` y la limpieza dejaría
-**la página bloqueada al cerrar el visor**. Hay una prueba que lo fija.
+de teclado y el bloqueo del scroll de la página. Ahora van separados, porque
+no duran lo mismo: el teclado atiende mientras el visor está abierto, y el
+bloqueo (`useBodyScrollLock`) sigue hasta que acaba la salida. Hay una prueba
+que fija que al cerrarlo **la página se desbloquea**.
 Ese efecto además llevaba un `eslint-disable` sin razón escrita; ya no
 lleva ninguno.
 
@@ -894,12 +895,7 @@ Portado de "Casa Inteligente". Tres cosas que no son obvias:
   pida. Hay dos pruebas, una por tipo de puntero.
 
 La salida se ve porque `useCierreAnimado` mantiene el nodo montado mientras
-dura. **Ahí no hace falta `flushSync`**, que `LightboxModal` sí necesita, y la
-diferencia merece quedar escrita: allí el cierre lo dispara un manejador que
-lee `getAnimations()` en la misma vuelta, antes de que React haya pintado la
-clase de salida; aquí `cerrando` se **deriva del render**, así que cuando el
-efecto corre el DOM ya la lleva puesta. Lo garantiza el ciclo de React, no una
-llamada explícita.
+dura, igual que en el visor de fotos (ver "Movimiento", en la sección 6).
 
 ### Precargar al apuntar, y el origen de vuelta en toda tarjeta
 
@@ -1047,7 +1043,11 @@ Las causas, y lo que se rompe si se deshacen:
    pasa sola cada ocho segundos: cada cambio recalculaba la ficha entera, mapa
    incluido. Ahora la barra y la portada son piezas aparte (`PackageTopBar`,
    `PackageHero`), el carrusel ya no avisa de cada foto y el paralaje se escribe
-   directo en el elemento, con `useParalaje`.
+   directo en el elemento, con `useParalaje`. La dirección cuenta igual: la foto
+   abierta en el visor va en ella, y leyéndola en la página, cada foto recalculaba
+   la ficha y reescribía el `<head>`, que lleva la hora. Con lo que se ve en un
+   `memo` (`Ficha`), en un teléfono con la CPU a ¼, abrir una foto baja de 120 a
+   79 ms y pasar a la siguiente, de 71 a 42.
 7. **El primer `Intl` con `es-MX` de cada visita cuesta 13–34 ms, y unos 55 con
    la CPU a ¼**, y da igual cuál sea: un número, una fecha o un día de la semana.
    Quitar solo uno pasa el coste al siguiente. Por eso los precios, las fechas y la
@@ -1623,12 +1623,11 @@ verificar. Todas las suites viven bajo `src/test/` espejando la estructura de
   pruebas pasan igual con el defecto puesto, porque el efecto solo se duplica
   ahí. Es la versión automática de haber contado los POST en la pestaña de
   red.
-- `LightboxModal`, por la misma razón que las de admin: vive en la ficha
-  de un paquete y sin API no se puede abrir a mano. Fija con qué se
-  cierra y con qué se amplía, que **pulsar la imagen no cierra**, y las
-  cinco del foco: que el ciclo envuelve por los dos lados, que vuelve
-  dentro si se escapa, y que al cerrar el foco regresa a lo que abrió el
-  visor.
+- `LightboxModal`: con qué se cierra y con qué se amplía, que **pulsar la
+  imagen no cierra**, los gestos con los dedos, y el foco: que el ciclo
+  envuelve por los dos lados, que vuelve dentro si se escapa, y que al cerrar
+  regresa a lo que abrió el visor. Que "atrás" lo cierra va en
+  `useFotoAbierta.test.tsx`, contra el router y el historial de verdad.
 - **`muelle`** (`spring.test.ts`), que hace dos trabajos: **es** el
   generador de los tokens de movimiento —sus snapshots son los valores del
   `:root`— y fija las invariantes de la curva, porque un `linear()` mal
@@ -1639,13 +1638,11 @@ verificar. Todas las suites viven bajo `src/test/` espejando la estructura de
   del consumidor no las pisa. Y dos de `cn()` sobre esas animaciones, con
   su control: fue el control, al fallar, el que destapó que a twMerge le
   faltaba la escala declarada.
-- **El cierre diferido del visor** (en `LightboxModal.test.tsx`): que al
-  cerrar se ponen las clases de salida **antes** de avisar al padre, que
-  cerrar dos veces avisa una, y que una animación que no acaba se rescata
-  con el plazo. Las tres de cierre que ya había **fallaron** al diferirlo y
-  ahora llevan `await`. Con una sonda que cierra de golpe fallan las tres
-  nuevas de diferido y **pasa** la de las clases de entrada: por eso esa va
-  aparte, porque habría pasado igual con la función desactivada.
+- **La salida del visor** (en `LightboxModal.test.tsx`): que al cerrarse se
+  ponen las clases de salida y se va cuando acaban, que sale con la foto que
+  tenía, que una animación que no acaba se rescata con el plazo, y que al
+  volver deslizando se va en el acto. Con una sonda que lo quita de golpe
+  fallan cuatro y **pasa** la de las clases de entrada: por eso esa va aparte.
 - Los cuatro subformularios del paquete que escriben campos
   (`BasicInfoForm`, `PricingForm`, `MayoristasForm`,
   `UsuariosVisibilidadForm`), montados sobre el mismo React Hook Form
@@ -1854,12 +1851,11 @@ campo. Pasan a `<span>`, que es lo que son. El de "Calificación", además,
 el valor por defecto del `<legend>` de `StarRating`); ahora se le pasa
 `label="Calificación"` y coinciden.
 
-**El visor se verificó en dos capas, porque no se puede recorrer a mano
-aquí** (vive en la ficha de un paquete y la API no responde):
-`LightboxModal.test.tsx` fija el comportamiento —Escape, el botón Cerrar,
-que el fondo cierra, que **la imagen no cierra**, el zoom por botón y por
-doble clic, y las flechas—; y el apilado se midió con
-`elementFromPoint` sobre el DOM real volcado contra el CSS del build.
+**El visor se verificó en dos capas**: `LightboxModal.test.tsx` fija el
+comportamiento —Escape, el botón Cerrar, que el fondo cierra, que **la imagen
+no cierra**, el zoom por botón y por doble clic, y las flechas—; y el apilado
+se midió con `elementFromPoint` sobre el DOM real volcado contra el CSS del
+build.
 
 **Ese apilado es la parte que no se podía razonar a ojo.** El envoltorio
 de la imagen es un hijo flex **estático**, y un estático pinta por debajo
@@ -1889,11 +1885,16 @@ atributos están bien puestos.
 
 **Por qué a mano y no con la primitiva `Dialog` de Radix**, que es lo que
 dice la excepción razonada 3: convertirlo es reestructurar un widget de
-gestos —pinza, arrastre y doble toque, con `addEventListener` y
-`preventDefault` sobre `imgWrapperRef`— y esos gestos **no se pueden
-verificar en este entorno**: piden un dispositivo táctil y la ficha de un
-paquete, que pide backend. Lo roto era el foco, no el resto. Si algún día
-el visor se lleva a Radix, ese efecto se borra entero.
+gestos —pinza, arrastre y doble toque—, y lo roto era el foco, no el resto.
+Si algún día el visor se lleva a Radix, ese efecto se borra entero.
+
+**Los gestos sí se pueden probar aquí**, y esta nota decía que no: con la API
+simulada, y dedos emulados por CDP (`Input.dispatchTouchEvent`). Así salieron
+cuatro defectos que con el ratón no se ven: deslizar a la foto anterior era
+además el "atrás" del navegador; juntar dos dedos pasaba de foto, porque el
+primero ya contaba como deslizar; ampliar en un teléfono partía del tamaño real
+de la foto (×9,4 con una de 1.600 px, en vez de ×2); y el doble toque se
+deshacía solo, con el `dblclick` que llega detrás.
 
 **Y lo que no se podía razonar leyendo: el filtro de visibilidad.** Las
 flechas están **duplicadas** —una pareja `hidden md:flex` y otra
@@ -1908,17 +1909,17 @@ hijo dentro de un padre con `display: none` devuelve el display **propio
 del hijo** —`flex`, no `none`—. Las dos flechas ocultas pasaban el
 filtro. Hay que **recorrer los ancestros**.
 `offsetParent === null` también lo resolvería en el navegador, pero en
-jsdom es **siempre** `null`: dejaría la lista vacía y las cinco pruebas
+jsdom es **siempre** `null`: dejaría la lista vacía y las pruebas
 del trap pasarían sin comprobar nada. El recorrido vale en los dos sitios
 — sin CSS cargado nada está oculto, así que en las pruebas pasan todos.
 
 **Verificado en los dos lados del breakpoint**, contra el build: 6 botones
 en el DOM y **4 paradas** a 1024 px (las dos móviles fuera) y **4** a
 375 px (las dos de escritorio fuera). Nunca una invisible.
-Las cinco pruebas fijan el ciclo —envuelve por los dos lados, devuelve el
+Las pruebas del foco fijan el ciclo —envuelve por los dos lados, devuelve el
 foco si se escapa fuera, y lo restituye a lo que abrió el visor— y
-**fallan las cinco** con el trap quitado; las ocho que ya había pasan en
-los dos casos.
+**fallan todas** con el trap quitado; las demás del visor pasan en los dos
+casos.
 
 ### La regla 2.5, medida: cero derivados en `useState`
 

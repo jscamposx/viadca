@@ -34,7 +34,7 @@ const favorito = () => screen.getByRole("button", { name: "favorito" });
 describe("De un paquete a otro", () => {
   it("cada uno monta su propia ficha", async () => {
     // Es la misma ruta, así que sin `key` React reutiliza la página: el segundo
-    // salía ya marcado como favorito, y con el visor de fotos abierto.
+    // salía ya marcado como favorito.
     window.history.pushState(null, "", toPackage("uno"));
     render(
       <BrowserRouter useTransitions={false}>

@@ -36,6 +36,14 @@ const abrirFicha = async (recuerdos: Recuerdos) => {
   return screen.getAllByRole("button", { name: /despejado/ });
 };
 
+/** Los colores pensados para un fondo neutro: sobre el acento no se leen. */
+const DE_FONDO_NEUTRO = /(text|border)-(accent(?!-fg)|fg|muted|destructive)\b/;
+
+const conColorNeutro = (tarjeta: HTMLElement) =>
+  [...tarjeta.querySelectorAll("*")].filter((e) =>
+    DE_FONDO_NEUTRO.test(e.getAttribute("class") ?? ""),
+  ).length;
+
 const abiertas = (tarjetas: HTMLElement[]) =>
   tarjetas.map((t) => t.getAttribute("aria-expanded") === "true");
 
@@ -66,5 +74,14 @@ describe("WeatherForecast", () => {
       false,
       false,
     ]);
+  });
+
+  it("en «Hoy», con fondo de acento, todo hereda el color de la tarjeta", async () => {
+    const [hoy, otro] = await abrirFicha({});
+    fireEvent.click(hoy!);
+    fireEvent.click(otro!);
+    expect(hoy).toHaveClass("bg-accent-bg", "text-accent-fg");
+    expect(conColorNeutro(hoy!)).toBe(0);
+    expect(conColorNeutro(otro!)).toBeGreaterThan(0);
   });
 });

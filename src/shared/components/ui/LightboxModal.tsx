@@ -6,9 +6,10 @@ import {
   useState,
 } from "react";
 import type { Touch as ReactTouch, TouchEvent as ReactTouchEvent } from "react";
-import { createPortal, flushSync } from "react-dom";
+import { createPortal } from "react-dom";
 
 import { useBodyScrollLock } from "@/shared/hooks/useBodyScrollLock";
+import useCierreAnimado from "@/shared/hooks/useCierreAnimado";
 import { cn } from "@/shared/utils/cn";
 import {
   FiX,
@@ -25,6 +26,7 @@ import {
 // - isOpen: boolean
 // - onClose: () => void
 // - onIndexChange?: (index: number) => void
+// - instantaneo?: boolean
 export type LightboxModalProps = {
   /** URLs ya resueltas. */
   images?: string[];
@@ -32,6 +34,8 @@ export type LightboxModalProps = {
   isOpen?: boolean;
   onClose?: () => void;
   onIndexChange?: (index: number) => void;
+  /** Se abre o se cierra sin animarse. Se mira solo cuando cambia `isOpen`. */
+  instantaneo?: boolean;
 };
 
 /**
@@ -63,73 +67,28 @@ const esVisible = (nodo: HTMLElement, tope: HTMLElement): boolean => {
   return true;
 };
 
-/**
- * Cuanto se espera, como mucho, a que la animacion de salida acabe.
- *
- * Es un respaldo, no la duracion: lo normal es que `getAnimations()` resuelva
- * en los 167 ms de `--vd-duration-cerrar`. El plazo existe para que el visor
- * **nunca se quede sin cerrar** si una animacion no termina — una infinita,
- * una que el navegador no corre, una pestaña en segundo plano.
- */
-const PLAZO_DE_CIERRE_MS = 400;
-
-/**
- * Espera a que las animaciones del nodo acaben, con tres salidas inmediatas.
- *
- * Portado de `useAnimatedDialog` del proyecto "Casa Inteligente", que es
- * donde esta espera es imprescindible: alli el `<dialog>` nativo se cierra de
- * golpe con `close()`, asi que sin esperar no se ve ninguna salida. Aqui el
- * problema es el mismo por otra via — este visor es un portal propio con
- * `if (!isOpen) return null`, asi que en cuanto el padre voltea la bandera el
- * nodo desaparece del DOM.
- *
- * Las tres salidas inmediatas no son defensa por si acaso; cada una es un
- * caso real:
- *
- * 1. **`getAnimations` no existe**: jsdom no implementa la Web Animations
- *    API, asi que en las pruebas `nodo.getAnimations` es `undefined` y
- *    llamarlo lanzaria. Sin este guard la promesa se rechaza, `onClose` no se
- *    llama nunca y **el visor no se cierra en ninguna prueba**.
- * 2. **La lista viene vacia**: es lo que pasa con `prefers-reduced-motion`,
- *    donde las cuatro clases van a `animation: none`. Sin este guard el
- *    cierre tardaria los 400 ms del plazo en vez de ser inmediato, que es
- *    justo lo contrario de lo que pide esa preferencia.
- * 3. **El plazo gana la carrera**: ver `PLAZO_DE_CIERRE_MS`. No es
- *    hipotetico — medido, una pestaña en segundo plano estrangula la
- *    animacion y los 167 ms declarados tardaron **1.195 ms**. Con la pagina
- *    visible dan 182.
- *
- * Se lee del contenedor y no del subarbol a proposito: las dos animaciones de
- * salida duran lo mismo —medido, 182 y 183 ms—, asi que cuando la del
- * contenedor acaba la de la imagen tambien. Con `{ subtree: true }` entraria
- * cualquier otra animacion de dentro, una infinita incluida, y el cierre
- * pasaria a costar los 400 ms del plazo.
- */
-const animacionesAsentadas = (nodo: HTMLElement): Promise<unknown> => {
-  if (typeof nodo.getAnimations !== "function") return Promise.resolve();
-  const enCurso = nodo.getAnimations().map((animacion) => animacion.finished);
-  if (enCurso.length === 0) return Promise.resolve();
-  return Promise.race([
-    Promise.allSettled(enCurso),
-    new Promise((listo) => setTimeout(listo, PLAZO_DE_CIERRE_MS)),
-  ]);
-};
-
 export default function LightboxModal({
   images = [],
   startIndex = 0,
   isOpen = false,
   onClose,
   onIndexChange,
+  instantaneo = false,
 }: LightboxModalProps) {
   const [index, setIndex] = useState(startIndex);
   const dialogoRef = useRef<HTMLDivElement>(null);
-  const imgRef = useRef<HTMLImageElement>(null);
-  const [cerrando, setCerrando] = useState(false);
+  const { montado, cerrando } = useCierreAnimado(isOpen, dialogoRef);
+  const [sinAnimar, setSinAnimar] = useState(instantaneo);
   const [scale, setScale] = useState(1);
   const [translate, setTranslate] = useState({ x: 0, y: 0 });
-  const lastTouchRef = useRef({ t: 0, x: 0, y: 0 });
-  const pinchRef = useRef({ active: false, dist: 0, startScale: 1 });
+  const lastTouchRef = useRef(0);
+  const pinchRef = useRef({
+    active: false,
+    dist: 0,
+    startScale: 1,
+    x: 0,
+    y: 0,
+  });
   const panRef = useRef({ dragging: false, x: 0, y: 0 });
   const gestureRef = useRef({
     startX: 0,
@@ -143,11 +102,9 @@ export default function LightboxModal({
   if (isOpen !== prevIsOpen || startIndex !== prevStartIndex) {
     setPrevIsOpen(isOpen);
     setPrevStartIndex(startIndex);
-    if (!isOpen) {
-      setCerrando(false);
-    } else {
-      setIndex(startIndex);
-    }
+    if (isOpen !== prevIsOpen) setSinAnimar(instantaneo);
+    // Al cerrarse, sale con la foto que tenía.
+    if (isOpen) setIndex(startIndex);
   }
 
   const goPrev = useCallback(() => {
@@ -164,48 +121,12 @@ export default function LightboxModal({
     onIndexChange?.(siguiente);
   }, [index, images.length, onIndexChange]);
 
-  useBodyScrollLock(isOpen);
-
-  /**
-   * Cerrar con la animacion de salida puesta.
-   *
-   * Las tres vias de cierre —Escape, el fondo y el boton— pasan por aqui en
-   * vez de llamar a `onClose` directo, porque el padre voltea su bandera y
-   * este componente devuelve `null`: sin diferir la llamada, la salida no se
-   * ve. Es el mismo trabajo que hace `useAnimatedDialog` en el proyecto de
-   * origen, y por el mismo motivo.
-   *
-   * **El `flushSync` no es optativo**, y esto se midio en el navegador en vez
-   * de razonarlo. Hay que tener la clase de salida aplicada en el DOM
-   * **antes** de leer `getAnimations()`. Leyendo sin aplicarla, lo que
-   * devuelve la lista es la animacion de **entrada** —`ventana-entra` sigue
-   * ahi porque va con `both`— y su `.finished` resuelve en **0 ms**, porque
-   * ya acabo. Asi que la promesa cumple de inmediato, `onClose` se llama en
-   * el acto y la salida no se ve nunca. Con la clase aplicada antes, la lista
-   * devuelve `ventana-sale` y espera sus 167 ms.
-   *
-   * En jsdom esto **no se puede probar**: sin Web Animations API el lector
-   * sale por su primer guard, asi que las pruebas pasan con `flushSync` y sin
-   * el. De ahi que la comprobacion sea la del navegador.
-   *
-   * **`cerrando` en las dependencias es el guard de doble cierre**: pulsar
-   * Escape dos veces, o el fondo mientras ya se cierra, no reinicia nada.
-   */
-  const cerrar = useCallback(() => {
-    if (cerrando) return;
-    const dialogo = dialogoRef.current;
-    if (!dialogo) {
-      onClose?.();
-      return;
-    }
-    flushSync(() => setCerrando(true));
-    void animacionesAsentadas(dialogo).then(() => {
-      onClose?.();
-    });
-  }, [cerrando, onClose]);
+  useBodyScrollLock(montado);
 
   const alPulsarTecla = useEffectEvent((e: KeyboardEvent) => {
-    if (e.key === "Escape") cerrar();
+    // Alt+← es «atrás» en el teclado, no la foto anterior.
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === "Escape") onClose?.();
     if (e.key === "ArrowRight") goNext();
     if (e.key === "ArrowLeft") goPrev();
   });
@@ -230,12 +151,9 @@ export default function LightboxModal({
    *
    * **Por que a mano y no con la primitiva `Dialog` de Radix**, que es lo
    * que dice la excepcion razonada 3: convertir este componente es
-   * reestructurar un widget de gestos —pinza, arrastre y doble toque, con
-   * `addEventListener` y `preventDefault` sobre `imgWrapperRef`— y esos
-   * gestos **no se pueden verificar en este entorno**: necesitan un
-   * dispositivo tactil y la ficha de un paquete, que pide backend. Lo que
-   * esta roto es el foco, no el resto. Si algun dia este visor se lleva a
-   * Radix, este efecto se borra entero.
+   * reestructurar un widget de gestos —pinza, arrastre y doble toque—, y lo
+   * que estaba roto era el foco, no el resto. Si algun dia este visor se
+   * lleva a Radix, este efecto se borra entero.
    *
    * **Filtra por estilo computado a proposito.** Las flechas estan
    * **duplicadas** —una pareja `hidden md:flex` y otra `md:hidden`—, asi
@@ -246,8 +164,9 @@ export default function LightboxModal({
    * navegador, y las pruebas fijan que el ciclo **envuelve**.
    */
   useEffect(() => {
-    if (!isOpen) return;
+    if (!montado) return;
     const previo = document.activeElement;
+    const ancho = window.innerWidth;
     const dialogo = dialogoRef.current;
 
     const enfocables = () => {
@@ -283,9 +202,13 @@ export default function LightboxModal({
     document.addEventListener("keydown", onKeyDown);
     return () => {
       document.removeEventListener("keydown", onKeyDown);
-      if (previo instanceof HTMLElement) previo.focus();
+      // Sin mover la página: puede estar en otro sitio que al abrirlo. Salvo si se
+      // giró el teléfono, que cambia el alto de todo lo que hay por encima.
+      if (previo instanceof HTMLElement) {
+        previo.focus({ preventScroll: window.innerWidth === ancho });
+      }
     };
-  }, [isOpen]);
+  }, [montado]);
 
   /**
    * Alternar zoom. Es la misma accion del doble clic y del boton de la
@@ -306,39 +229,48 @@ export default function LightboxModal({
   };
 
   const handleTouchStart = (e: ReactTouchEvent<HTMLDivElement>) => {
-    const dedo1 = e.touches[0];
-    const dedo2 = e.touches[1];
-    if (e.touches.length === 1 && dedo1) {
-      gestureRef.current = {
-        startX: dedo1.clientX,
-        startY: dedo1.clientY,
-        isSwiping: true,
-        moved: false,
-      };
-      panRef.current.dragging = scale > 1; // solo pan cuando zoom>1
-      panRef.current.x = translate.x;
-      panRef.current.y = translate.y;
-    } else if (dedo1 && dedo2) {
-      pinchRef.current.active = true;
-      pinchRef.current.dist = getTouchDistance(dedo1, dedo2);
-      pinchRef.current.startScale = scale;
-    }
+    pinchRef.current.active = false;
+    const dedo = e.touches[0];
+    if (!dedo) return;
+    // Con otro dedo puesto ni se desliza ni es un toque, aunque no se muevan.
+    const solo = e.touches.length === 1;
+    gestureRef.current = {
+      startX: dedo.clientX,
+      startY: dedo.clientY,
+      isSwiping: solo,
+      moved: !solo,
+    };
+    panRef.current.dragging = scale > 1; // solo pan cuando zoom>1
+    panRef.current.x = translate.x;
+    panRef.current.y = translate.y;
   };
 
   const handleTouchMove = (e: ReactTouchEvent<HTMLDivElement>) => {
     const dedo1 = e.touches[0];
     const dedo2 = e.touches[1];
-    if (pinchRef.current.active && dedo1 && dedo2) {
+    if (dedo1 && dedo2) {
       const newDist = getTouchDistance(dedo1, dedo2);
-      const newScale = Math.min(
-        3,
-        Math.max(
-          1,
-          (newDist / pinchRef.current.dist) * pinchRef.current.startScale,
-        ),
-      );
+      // La pinza empieza aqui y no en `handleTouchStart`, que no se entera del
+      // segundo dedo si cae fuera de la foto. Deja de ser deslizar: si no, al
+      // levantarlos cambiaba de foto.
+      if (!pinchRef.current.active) {
+        pinchRef.current = {
+          active: true,
+          dist: newDist,
+          startScale: scale,
+          ...translate,
+        };
+        gestureRef.current.isSwiping = false;
+        gestureRef.current.moved = true;
+      }
+      const { dist, startScale, x, y } = pinchRef.current;
+      const newScale = Math.min(3, Math.max(1, (newDist / dist) * startScale));
+      // Al encoger vuelve a su sitio a la vez que a su tamaño. Si no, arrastrada a
+      // una esquina se quedaba alli, casi sin verse.
+      const queda =
+        newScale < startScale ? (newScale - 1) / (startScale - 1) : 1;
       setScale(newScale);
-      gestureRef.current.moved = true;
+      setTranslate({ x: x * queda, y: y * queda });
       return;
     }
 
@@ -354,10 +286,8 @@ export default function LightboxModal({
       return;
     }
 
-    // Swipe horizontal para cambiar imagen
-    if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 30) {
-      gestureRef.current.moved = true;
-    }
+    // Hacia donde sea, ya no es un toque.
+    if (Math.hypot(dx, dy) > 30) gestureRef.current.moved = true;
   };
 
   const handleTouchEnd = (e: ReactTouchEvent<HTMLDivElement>) => {
@@ -366,30 +296,26 @@ export default function LightboxModal({
     }
 
     const soltado = e.changedTouches[0];
-    if (!gestureRef.current.moved && e.changedTouches.length === 1 && soltado) {
+    if (!gestureRef.current.moved && e.changedTouches.length === 1) {
       // Double tap para zoom toggle
       const now = Date.now();
-      const last = lastTouchRef.current;
-      const dt = now - last.t;
-      const x = soltado.clientX;
-      const y = soltado.clientY;
-      if (dt < 250) {
-        const nextScale = scale > 1 ? 1 : 2;
-        setScale(nextScale);
-        if (nextScale === 1) setTranslate({ x: 0, y: 0 });
+      if (now - lastTouchRef.current < 250) {
+        // El navegador manda despues un `dblclick`, que lo desharia.
+        e.preventDefault();
+        toggleZoom();
       }
-      lastTouchRef.current = { t: now, x, y };
+      lastTouchRef.current = now;
     }
 
     if (
       gestureRef.current.isSwiping &&
-      !pinchRef.current.active &&
       scale === 1 &&
       e.changedTouches.length === 1 &&
       soltado
     ) {
       const dx = soltado.clientX - gestureRef.current.startX;
-      if (Math.abs(dx) > 50) {
+      const dy = soltado.clientY - gestureRef.current.startY;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
         if (dx < 0) goNext();
         else goPrev();
       }
@@ -400,7 +326,7 @@ export default function LightboxModal({
   };
 
   // Importante: el guard debe ir después de declarar TODOS los hooks
-  if (!isOpen) return null;
+  if (!montado || (cerrando && sinAnimar)) return null;
 
   return createPortal(
     <div
@@ -409,12 +335,14 @@ export default function LightboxModal({
       aria-modal="true"
       aria-label="Visor de imágenes"
       className={cn(
-        "fixed inset-0 z-[100] flex items-center justify-center bg-black/90 backdrop-blur-sm",
+        // Sin `touch-none`, deslizar a la foto anterior es ademas el «atrás» del
+        // navegador y cierra el visor, y la pinza amplia tambien la pagina.
+        "fixed inset-0 z-[100] flex touch-none items-center justify-center bg-black/90 backdrop-blur-sm",
         // El contenedor es el que pinta el fondo, asi que le toca el
         // **fundido** y no la escala: escalar esto encogeria el rectangulo
         // negro, que es un efecto raro en un visor a pantalla completa.
         // La escala va en el envoltorio de la imagen, mas abajo.
-        cerrando ? "animate-velo-sale" : "animate-velo-entra",
+        cerrando ? "animate-velo-sale" : !sinAnimar && "animate-velo-entra",
       )}
     >
       {/*
@@ -428,14 +356,14 @@ export default function LightboxModal({
       <div
         role="presentation"
         className="absolute inset-0 z-0"
-        onClick={cerrar}
+        onClick={onClose}
       />
 
       {/* Controles */}
       <button
         aria-label="Cerrar"
-        onClick={cerrar}
-        className="absolute top-3 right-3 z-20 touch-manipulation rounded-full border border-white/20 bg-black/40 p-3 text-white backdrop-blur-sm hover:bg-black/50"
+        onClick={onClose}
+        className="absolute top-3 right-3 z-20 rounded-full border border-white/20 bg-black/40 p-3 text-white backdrop-blur-sm hover:bg-black/50"
       >
         <FiX className="h-6 w-6" />
       </button>
@@ -444,7 +372,7 @@ export default function LightboxModal({
         aria-label={scale > 1 ? "Restablecer tamaño" : "Ampliar imagen"}
         aria-pressed={scale > 1}
         onClick={toggleZoom}
-        className="absolute top-3 right-20 z-20 touch-manipulation rounded-full border border-white/20 bg-black/40 p-3 text-white backdrop-blur-sm hover:bg-black/50"
+        className="absolute top-3 right-20 z-20 rounded-full border border-white/20 bg-black/40 p-3 text-white backdrop-blur-sm hover:bg-black/50"
       >
         {scale > 1 ? (
           <FiZoomOut className="h-6 w-6" />
@@ -459,14 +387,14 @@ export default function LightboxModal({
           <button
             aria-label="Anterior"
             onClick={goPrev}
-            className="absolute top-1/2 left-3 z-20 hidden h-12 w-12 -translate-y-1/2 touch-manipulation items-center justify-center rounded-full border border-white/20 bg-black/40 text-white backdrop-blur-sm hover:bg-black/50 md:left-6 md:flex md:h-14 md:w-14"
+            className="absolute top-1/2 left-3 z-20 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/40 text-white backdrop-blur-sm hover:bg-black/50 md:left-6 md:flex md:h-14 md:w-14"
           >
             <FiChevronLeft className="h-7 w-7 md:h-8 md:w-8" />
           </button>
           <button
             aria-label="Siguiente"
             onClick={goNext}
-            className="absolute top-1/2 right-3 z-20 hidden h-12 w-12 -translate-y-1/2 touch-manipulation items-center justify-center rounded-full border border-white/20 bg-black/40 text-white backdrop-blur-sm hover:bg-black/50 md:right-6 md:flex md:h-14 md:w-14"
+            className="absolute top-1/2 right-3 z-20 hidden h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/40 text-white backdrop-blur-sm hover:bg-black/50 md:right-6 md:flex md:h-14 md:w-14"
           >
             <FiChevronRight className="h-7 w-7 md:h-8 md:w-8" />
           </button>
@@ -513,19 +441,18 @@ export default function LightboxModal({
           // `<img>` de dentro, asi que las dos escalas se componen por
           // anidamiento en vez de pisarse. Si el zoom subiera algun dia a
           // este nodo, el keyframe lo machacaria.
-          cerrando ? "animate-ventana-sale" : "animate-ventana-entra",
+          cerrando
+            ? "animate-ventana-sale"
+            : !sinAnimar && "animate-ventana-entra",
         )}
       >
         <img
-          ref={imgRef}
           src={images[index]}
           alt={`Imagen ${index + 1}`}
-          className="max-h-none max-w-none rounded-control object-contain"
+          className="max-h-full max-w-full rounded-control object-contain"
           draggable={false}
           style={{
             transform: `translate(${translate.x}px, ${translate.y}px) scale(${scale})`,
-            maxWidth: scale === 1 ? "100%" : "none",
-            maxHeight: scale === 1 ? "100%" : "none",
             transition: pinchRef.current.active
               ? "none"
               : "transform 150ms ease-out",

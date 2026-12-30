@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { memo, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { indiceActual, scrollDe } from "@/app/rastro";
 import { ROUTES } from "@/app/routes";
@@ -14,6 +14,8 @@ import {
 } from "@/features/package/components";
 import { RecommendedPackages } from "@/features/package/components";
 import WeatherForecast from "@/features/package/components/WeatherForecast";
+import type { PaqueteDetallado } from "@/features/package/packageTypes";
+import type { Contacto } from "@/shared/api/contactoPorDefecto";
 import type { ConfigSEO } from "@/shared/hooks/useSEO";
 import { useContactActions } from "@/shared/hooks/useContactActions";
 import { useContactInfo } from "@/shared/hooks/useContactInfo";
@@ -262,51 +264,33 @@ function AccessDeniedMessage() {
   );
 }
 
-function PackageViewPage() {
-  const { url } = useParams();
-  // Al volver a una ficha que se dejó a medias hace falta toda su altura.
-  const [tanda] = useState(() => (scrollDe(indiceActual()) ? Infinity : 1));
-  // Aquí y no en la barra, que se desmonta con toda la ficha si falla un refresco.
-  const [isLiked, setIsLiked] = useState(false);
-  const { paquete, loading, error, accessDenied, refetch } = usePackage(url);
+type FichaProps = {
+  paquete: PaqueteDetallado;
+  url: string | undefined;
+  tanda: number;
+  isLiked: boolean;
+  setIsLiked: (isLiked: boolean) => void;
+  contactInfo: Contacto;
+  contactLoading: boolean;
+};
+
+/**
+ * Todo lo que se ve de un paquete.
+ *
+ * Con `memo` y sin leer aquí la dirección, que cambia al abrir una foto y al pasar
+ * a la siguiente: en la página, cada foto volvía a calcular todas las secciones.
+ */
+const Ficha = memo(function Ficha({
+  paquete,
+  url,
+  tanda,
+  isLiked,
+  setIsLiked,
+  contactInfo,
+  contactLoading,
+}: FichaProps) {
   const { openWhatsApp, getPhoneHref, onPhoneClick, ToastPortal, showToast } =
     useContactActions();
-  const { contactInfo, loading: contactLoading } = useContactInfo();
-
-  // Preparar config SEO SIEMPRE antes de returns condicionales
-  let seoConfig: ConfigSEO;
-  if (paquete) {
-    seoConfig = {
-      title: generateSEOTitle(paquete),
-      description: generateSEODescription(paquete),
-      keywords: generatePackageKeywords(paquete),
-      canonical: `${SITE_ORIGIN}/paquetes/${url}`,
-      siteName: "Viadca Viajes",
-      robots: "index,follow",
-      googlebot:
-        "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
-      themeColor: "#2563eb",
-      locale: "es_MX",
-      addHreflangEsMx: true,
-      og: generatePackageOG(paquete, url),
-      ogExtra: generateOGExtras(paquete, url),
-      twitter: generatePackageTwitter(paquete),
-      jsonLd: generatePackageJsonLd(paquete, url),
-    };
-  } else if (loading) {
-    seoConfig = { title: "Cargando viaje | Viadca Viajes", noindex: true };
-  } else if (error) {
-    seoConfig = {
-      title: "Error al cargar viaje | Viadca Viajes",
-      noindex: true,
-    };
-  } else {
-    seoConfig = {
-      title: "Viaje no encontrado | Viadca Viajes",
-      noindex: true,
-    };
-  }
-  useSEO(seoConfig);
 
   const isMobile = () => {
     // `userAgentData` es Chromium y aun no esta en los tipos del DOM.
@@ -322,8 +306,6 @@ function PackageViewPage() {
   };
 
   const handleShare = async () => {
-    if (!paquete) return;
-
     const shareData = {
       title: paquete.titulo ?? "Viadca Viajes",
       text: `¡Echa un vistazo a este increíble paquete de viaje: ${paquete.titulo}!`,
@@ -372,25 +354,7 @@ function PackageViewPage() {
     }
   };
 
-  /*
-    Sin pantalla de carga: no se pinta nada hasta que el paquete está.
-    La navegación ya espera el chunk antes de cambiar de página, así que lo
-    único que se espera aquí es la petición, y un fantasma de la ficha decía
-    menos de lo que estorbaba.
-  */
-  if (loading) return null;
-  if (accessDenied) return <AccessDeniedMessage />;
-  if (error) {
-    const errorMessage = error || "Ocurrió un error al cargar el paquete.";
-
-    return (
-      <ErrorMessage message={errorMessage} onRetry={() => void refetch()} />
-    );
-  }
-  if (!paquete) return <NotFoundMessage />;
-  if (paquete.activo === false) return <InactivePackageMessage />;
-
-  // Moneda y precios SOLO después de asegurar paquete
+  // Moneda y precios
   const moneda = sanitizeMoneda(paquete?.moneda);
   const precioTotalFormatted = formatPrecio(paquete?.precio_total, moneda);
   const precioOriginalFormatted = formatPrecio(
@@ -947,6 +911,78 @@ function PackageViewPage() {
         {/* CTA pegajosa en móviles eliminada por preferencia de diseño */}
       </div>
     </>
+  );
+});
+
+function PackageViewPage() {
+  const { url } = useParams();
+  // Al volver a una ficha que se dejó a medias hace falta toda su altura.
+  const [tanda] = useState(() => (scrollDe(indiceActual()) ? Infinity : 1));
+  // Aquí y no en la barra, que se desmonta con toda la ficha si falla un refresco.
+  const [isLiked, setIsLiked] = useState(false);
+  const { paquete, loading, error, accessDenied, refetch } = usePackage(url);
+  const { contactInfo, loading: contactLoading } = useContactInfo();
+
+  // Con `useMemo` porque `og:updated_time` lleva la hora: calculados en cada
+  // render, los metadatos salían siempre distintos y se reescribía todo el `<head>`.
+  const seoConfig = useMemo((): ConfigSEO => {
+    if (paquete) {
+      return {
+        title: generateSEOTitle(paquete),
+        description: generateSEODescription(paquete),
+        keywords: generatePackageKeywords(paquete),
+        canonical: `${SITE_ORIGIN}/paquetes/${url}`,
+        siteName: "Viadca Viajes",
+        robots: "index,follow",
+        googlebot:
+          "index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1",
+        themeColor: "#2563eb",
+        locale: "es_MX",
+        addHreflangEsMx: true,
+        og: generatePackageOG(paquete, url),
+        ogExtra: generateOGExtras(paquete, url),
+        twitter: generatePackageTwitter(paquete),
+        jsonLd: generatePackageJsonLd(paquete, url),
+      };
+    }
+    if (loading) {
+      return { title: "Cargando viaje | Viadca Viajes", noindex: true };
+    }
+    if (error) {
+      return { title: "Error al cargar viaje | Viadca Viajes", noindex: true };
+    }
+    return { title: "Viaje no encontrado | Viadca Viajes", noindex: true };
+  }, [paquete, url, loading, error]);
+  useSEO(seoConfig);
+
+  /*
+    Sin pantalla de carga: no se pinta nada hasta que el paquete está.
+    La navegación ya espera el chunk antes de cambiar de página, así que lo
+    único que se espera aquí es la petición, y un fantasma de la ficha decía
+    menos de lo que estorbaba.
+  */
+  if (loading) return null;
+  if (accessDenied) return <AccessDeniedMessage />;
+  if (error) {
+    const errorMessage = error || "Ocurrió un error al cargar el paquete.";
+
+    return (
+      <ErrorMessage message={errorMessage} onRetry={() => void refetch()} />
+    );
+  }
+  if (!paquete) return <NotFoundMessage />;
+  if (paquete.activo === false) return <InactivePackageMessage />;
+
+  return (
+    <Ficha
+      paquete={paquete}
+      url={url}
+      tanda={tanda}
+      isLiked={isLiked}
+      setIsLiked={setIsLiked}
+      contactInfo={contactInfo}
+      contactLoading={contactLoading}
+    />
   );
 }
 

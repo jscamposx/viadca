@@ -33,6 +33,12 @@ type Entrada = {
 
 export type Previa = { ruta: string; indice: number };
 
+/**
+ * En el `state` de una entrada que se abrió encima de la página, como una foto.
+ * La de justo detrás es esa misma página, que sigue puesta debajo.
+ */
+export const ENCIMA = "encima";
+
 /** Las páginas de detrás de la que se ve, la más cercana primero. */
 export const RastroContext = createContext<Previa[]>([]);
 
@@ -116,6 +122,19 @@ const repararEstado = () => {
   return { indice, clave };
 };
 
+let conGesto = false;
+// Al cargar el módulo, y no en un efecto: así se entera antes que el router, y
+// React pinta entre un oyente y el siguiente.
+window.addEventListener("popstate", (evento) => {
+  conGesto = evento.hasUAVisualTransition;
+});
+
+/**
+ * Si el navegador ya enseñó este cambio con su gesto de deslizar. Animarlo
+ * además sería verlo dos veces.
+ */
+export const yaSeVio = () => conGesto;
+
 /**
  * Apunta la entrada en la que está el historial y devuelve su posición.
  *
@@ -130,6 +149,7 @@ export const registrar = (tipo: NavigationType, deLaVista?: Recuerdos) => {
       ? repararEstado()
       : { indice: estado.indice, clave: estado.clave };
   const esNueva = tipo !== NavigationType.Pop || estado.indice === null;
+  if (esNueva) conGesto = false;
 
   // Navegar tira lo que hubiera por delante, y el rastro con ello.
   if (esNueva && indice > actual) {

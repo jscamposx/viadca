@@ -10,6 +10,7 @@ import type { Location } from "react-router-dom";
 import { DIRECCIONES, prepararMovimientoDeRuta } from "@/app/navegacionAnimada";
 import { precargarRuta } from "@/app/perezosa";
 import {
+  ENCIMA,
   anotarScroll,
   guardarRastro,
   indiceActual,
@@ -17,9 +18,11 @@ import {
   recuerdosDe,
   registrar,
   scrollDe,
+  yaSeVio,
 } from "@/app/rastro";
 import { rutaLegible } from "@/app/routes";
 import { colocarScroll, irA, scrollActual } from "@/app/scrollDePagina";
+import { banderaDeEstado } from "@/shared/utils/estadoDeRuta";
 
 /**
  * La forma de navegar: **se espera, y luego se mueve.**
@@ -154,7 +157,16 @@ export default function useNavegacionAnimada() {
     if (sigueMontada) {
       cambiar();
       const vaAUnAncla = !vuelve && ubicacion.hash !== "";
-      const vuelveAOtraEntrada = cambiaDeEntrada && guardado !== undefined;
+      // Una foto se abre encima y la página no se mueve, así que no hay nada que
+      // reponer. Girando el teléfono con ella abierta, la altura guardada es la
+      // de otra sección. Solo de una a la de al lado: más lejos, es otra visita.
+      const esUnaFoto =
+        Math.abs(indice - anterior.indice) === 1 &&
+        [ubicacion, anterior.ubicacion].some(({ state }) =>
+          banderaDeEstado(state, ENCIMA),
+        );
+      const vuelveAOtraEntrada =
+        cambiaDeEntrada && guardado !== undefined && !esUnaFoto;
       if (vaAUnAncla || vuelveAOtraEntrada) colocarScroll(ubicacion, guardado);
       return;
     }
@@ -164,6 +176,7 @@ export default function useNavegacionAnimada() {
       desde: anterior.ubicacion.pathname,
       direccion:
         indice < anterior.indice ? DIRECCIONES.retroceso : DIRECCIONES.avance,
+      instantaneo: vuelve && yaSeVio(),
     });
 
     let cancelado = false;

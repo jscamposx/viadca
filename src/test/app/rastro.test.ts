@@ -134,6 +134,17 @@ describe("rastro", () => {
     ]);
   });
 
+  it("lo que el navegador enseñó al volver no cuenta para lo que se abra después", async () => {
+    const rastro = await abrir("/");
+    ir(rastro, "/paquetes", 1);
+    const aviso = new PopStateEvent("popstate");
+    window.dispatchEvent(Object.assign(aviso, { hasUAVisualTransition: true }));
+    volverA(rastro, "/", 0);
+    expect(rastro.yaSeVio()).toBe(true);
+    ir(rastro, "/paquetes", 1);
+    expect(rastro.yaSeVio()).toBe(false);
+  });
+
   it("un ancla nativa recupera su sitio en el historial", async () => {
     const rastro = await abrir("/preguntas-frecuentes");
     // El navegador crea la entrada sin estado; el router la numeraría con 1.

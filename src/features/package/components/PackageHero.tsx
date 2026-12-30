@@ -1,8 +1,8 @@
-import { useState } from "react";
 import { FaHandPointer } from "react-icons/fa";
 import { FiCalendar } from "react-icons/fi";
 
 import ImageCarousel from "@/features/package/components/ImageCarousel";
+import { useFotoAbierta } from "@/features/package/hooks/useFotoAbierta";
 import { useParalaje } from "@/features/package/hooks/useParalaje";
 import type { PaqueteDetallado } from "@/features/package/packageTypes";
 import LightboxModal from "@/shared/components/ui/LightboxModal";
@@ -23,8 +23,10 @@ const PackageHero = ({
 }) => {
   const isSmallScreen = useMediaQuery("(max-width: 767px)");
   const paralaje = useParalaje(0.2, !isSmallScreen);
-  const [lightboxOpen, setLightboxOpen] = useState(false);
-  const [lightboxIndex, setLightboxIndex] = useState(0);
+  const { abrir, visor } = useFotoAbierta(
+    "foto",
+    paquete.imagenes?.length ?? 0,
+  );
 
   return (
     <>
@@ -39,10 +41,7 @@ const PackageHero = ({
             emptyStateDescription="Las imágenes de este paquete turístico se cargarán próximamente"
             enableSnap={true}
             disableMobileSwipe={true}
-            onRequestFullscreen={(urls, index) => {
-              setLightboxIndex(index);
-              setLightboxOpen(true);
-            }}
+            onRequestFullscreen={abrir}
           />
           {/* Overlays no bloquean clics */}
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
@@ -127,10 +126,7 @@ const PackageHero = ({
                         : "";
           return u;
         })}
-        startIndex={lightboxIndex}
-        isOpen={lightboxOpen}
-        onClose={() => setLightboxOpen(false)}
-        onIndexChange={setLightboxIndex}
+        {...visor}
       />
     </>
   );

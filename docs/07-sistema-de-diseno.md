@@ -207,11 +207,11 @@ curva.
 - **`Dialog`** (Radix): se engancha por `data-state` con las clases
   `animate-ventana-entra/sale` y `animate-velo-entra/sale`. Radix espera el
   `animationend` antes de desmontar, así que la salida se ve sin código extra.
-- **`LightboxModal`**: portal propio, así que porta la espera a mano: pone la
-  clase de salida con `flushSync`, espera a `getAnimations()` del contenedor
-  (con un plazo de 400 ms) y entonces avisa al padre. El `flushSync` no es
-  optativo, y en jsdom no se puede probar.
-- **Menús al apuntar** (`useMenuConHover`, `useCierreAnimado`).
+- **`LightboxModal`** y los **menús al apuntar** (`useMenuConHover`): sin Radix,
+  la espera la lleva `useCierreAnimado`. Deja el nodo montado con la clase de
+  salida hasta que acaba su animación, con un plazo de 400 ms. El visor no se
+  anima, ni al abrirse ni al cerrarse, si se llega deslizando: el navegador ya lo
+  ha enseñado.
 - **La navegación entre páginas** ([doc 6](06-navegacion-y-rendimiento.md)).
 
 Con movimiento reducido las animaciones se anulan y los diálogos aparecen

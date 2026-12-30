@@ -22,13 +22,16 @@ const esDeRecargar = (evento: Event) =>
   (["F5", "Control", "Meta"].includes(evento.key) ||
     ((evento.ctrlKey || evento.metaKey) && evento.key.toLowerCase() === "r"));
 
+/** Debajo de un visor abierto la página no se mueve, se toque lo que se toque. */
+const estaBloqueada = () => document.body.style.overflow === "hidden";
+
 let enCurso: AbortController | null = null;
 let pendiente: number | null = null;
 
 const soltar = () => enCurso?.abort();
 
 const alInteractuar = (evento: Event) => {
-  if (!esDeRecargar(evento)) soltar();
+  if (!esDeRecargar(evento) && !estaBloqueada()) soltar();
 };
 
 /**

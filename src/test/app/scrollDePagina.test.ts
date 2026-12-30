@@ -100,6 +100,16 @@ describe("colocarScroll", () => {
     },
   );
 
+  it("cerrar una foto no es tocar la página: debajo está bloqueada", () => {
+    alto = 100;
+    colocarScroll(lugar(), 420);
+    document.body.style.overflow = "hidden";
+    window.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+    document.body.style.overflow = "";
+    crecerHasta(3000);
+    expect(posicion).toBe(420);
+  });
+
   it.each([
     ["F5", {}],
     ["Control", { ctrlKey: true }],
