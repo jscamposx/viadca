@@ -1,5 +1,10 @@
 import { useMemo } from "react";
-import { Navigate, useNavigate, useParams } from "react-router-dom";
+import {
+  Navigate,
+  useLocation,
+  useNavigate,
+  useParams,
+} from "react-router-dom";
 import {
   useMayorista,
   useMayoristas,
@@ -7,7 +12,6 @@ import {
 // import { useNotifications } from "@/features/admin/hooks/useNotifications";
 import {
   FiSave,
-  FiArrowLeft,
   FiUsers,
   FiType,
   FiTag,
@@ -15,8 +19,10 @@ import {
   FiCheckCircle,
   FiX,
 } from "react-icons/fi";
+import BackLink from "@/app/layout/BackLink";
 import { ROUTES } from "@/app/routes";
 import { cn } from "@/shared/utils/cn";
+import { textoDeEstado } from "@/shared/utils/estadoDeRuta";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { MayoristaFormSchema } from "@/features/admin/schemas";
@@ -24,6 +30,7 @@ import type { MayoristaFormInput } from "@/features/admin/schemas";
 
 const NewMayoristaPage = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const { id } = useParams();
   const isEditing = Boolean(id);
   const { createMayorista, updateMayorista } = useMayoristas();
@@ -85,23 +92,25 @@ const NewMayoristaPage = () => {
       const opKey = `mayorista:${isEditing ? "update" : "create"}:${Date.now()}`;
       setOperation(opKey, opPromise);
 
-      void navigate(ROUTES.adminWholesalers, {
-        state: {
-          pendingOperation: true,
-          operationType: isEditing ? "update" : "create",
-          mayoristaName: mayoristData.nombre,
-          opKey,
+      void navigate(
+        {
+          pathname: ROUTES.adminWholesalers,
+          search: textoDeEstado(location.state, "busqueda"),
         },
-      });
+        {
+          state: {
+            pendingOperation: true,
+            operationType: isEditing ? "update" : "create",
+            mayoristaName: mayoristData.nombre,
+            opKey,
+          },
+        },
+      );
     } catch (error) {
       if (import.meta.env.DEV) {
         console.error("❌ Error al guardar mayorista:", error);
       }
     }
-  };
-
-  const handleCancel = () => {
-    void navigate(ROUTES.adminWholesalers);
   };
 
   if (isLoadingData) return null;
@@ -115,14 +124,11 @@ const NewMayoristaPage = () => {
         {/* Header mejorado */}
         <div className="mb-4 rounded-card border border-accent/25 bg-card p-4 sm:mb-6 sm:p-6">
           <div className="flex items-center gap-3 sm:gap-4">
-            <button
-              type="button"
-              onClick={handleCancel}
-              aria-label="Volver a mayoristas"
-              className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-control transition-colors hover:bg-divider"
-            >
-              <FiArrowLeft className="h-4 w-4 text-muted sm:h-5 sm:w-5" />
-            </button>
+            <BackLink
+              respaldo={ROUTES.adminWholesalers}
+              className="h-10 w-10 shrink-0 justify-center rounded-control text-muted hover:bg-divider"
+              textoClassName="sr-only"
+            />
 
             <div className="min-w-0 flex-1">
               <h1 className="text-xl font-bold text-fg sm:text-2xl lg:text-3xl">
@@ -289,15 +295,13 @@ const NewMayoristaPage = () => {
             {/* Botones de acción mejorados */}
             <div className="border-t border-border-subtle bg-window p-4 sm:p-6">
               <div className="flex flex-col-reverse justify-end gap-3 sm:flex-row sm:gap-4">
-                <button
-                  type="button"
-                  onClick={handleCancel}
-                  className="group flex transform items-center justify-center gap-2 rounded-card border-2 border-border-subtle px-4 py-3 text-sm font-semibold text-fg transition-all duration-300 hover:-translate-y-1 hover:border-border-subtle hover:bg-card sm:gap-3 sm:rounded-card sm:px-6 sm:py-4 sm:text-base"
-                  disabled={isSubmitting}
+                <BackLink
+                  respaldo={ROUTES.adminWholesalers}
+                  className="flex transform justify-center gap-2 rounded-card border-2 border-border-subtle px-4 py-3 text-sm font-semibold text-fg transition-all duration-300 hover:-translate-y-1 hover:border-border-subtle hover:bg-card sm:gap-3 sm:rounded-card sm:px-6 sm:py-4 sm:text-base"
                 >
                   <FiX className="h-4 w-4 transition-transform duration-300 group-hover:rotate-90 sm:h-5 sm:w-5" />
                   <span>Cancelar</span>
-                </button>
+                </BackLink>
                 <button
                   type="submit"
                   disabled={isSubmitting}

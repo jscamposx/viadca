@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useSearchParams, Link, useNavigate } from "react-router-dom";
 import { useAuth } from "@/app/AuthContext";
+import BackLink from "@/app/layout/BackLink";
 import {
   FiLock,
   FiEye,
@@ -9,8 +10,8 @@ import {
   FiAlertCircle,
   FiSave,
   FiShield,
-  FiArrowLeft,
 } from "react-icons/fi";
+import { entradaActual } from "@/app/rastro";
 import { ROUTES } from "@/app/routes";
 import { usePageSeo } from "@/app/usePageSeo";
 import { cn } from "@/shared/utils/cn";
@@ -52,6 +53,7 @@ const ResetPasswordPage = () => {
     if (!token) return;
 
     setMessage("");
+    const entrada = entradaActual();
 
     try {
       const response = await resetPassword(token, password);
@@ -60,8 +62,9 @@ const ResetPasswordPage = () => {
         mensajeDeRespuesta(response, "Contraseña restablecida correctamente"),
       );
 
-      // Redirigir después de un momento
-      setTimeout(() => {
+      // Redirigir después de un momento, si la persona sigue aquí
+      window.setTimeout(() => {
+        if (entradaActual() !== entrada) return;
         void navigate(ROUTES.login, {
           state: {
             message:
@@ -86,15 +89,8 @@ const ResetPasswordPage = () => {
     return (
       <div className="flex min-h-dvh items-center justify-center bg-destructive/10 p-4">
         <div className="w-full max-w-[28rem] sm:max-w-md md:max-w-lg">
-          {/* Volver al inicio - Mobile */}
-          <div className="mb-6 sm:hidden">
-            <Link
-              to={ROUTES.home}
-              className="inline-flex items-center gap-2 text-accent transition-colors hover:text-accent"
-            >
-              <FiArrowLeft className="h-5 w-5" aria-hidden="true" />
-              <span className="font-medium">Volver al inicio</span>
-            </Link>
+          <div className="mb-6">
+            <BackLink respaldo={ROUTES.home} />
           </div>
 
           {/* Tarjeta de error */}
@@ -141,22 +137,11 @@ const ResetPasswordPage = () => {
                     to={ROUTES.login}
                     className="inline-block font-medium text-accent transition-colors hover:text-accent"
                   >
-                    Volver al inicio de sesión
+                    Iniciar sesión
                   </Link>
                 </div>
               </div>
             </div>
-          </div>
-
-          {/* Link al home - Desktop */}
-          <div className="mt-6 hidden text-center sm:block">
-            <Link
-              to={ROUTES.home}
-              className="inline-flex items-center gap-1 font-medium text-muted transition-colors hover:text-fg"
-            >
-              <FiArrowLeft className="h-4 w-4" aria-hidden="true" />
-              <span>Volver al inicio</span>
-            </Link>
           </div>
         </div>
       </div>
@@ -168,15 +153,8 @@ const ResetPasswordPage = () => {
     return (
       <div className="flex min-h-dvh items-center justify-center bg-success/10 p-4">
         <div className="w-full max-w-[28rem] sm:max-w-md md:max-w-lg">
-          {/* Volver al inicio - Mobile */}
-          <div className="mb-6 sm:hidden">
-            <Link
-              to={ROUTES.home}
-              className="inline-flex items-center gap-2 text-accent transition-colors hover:text-accent"
-            >
-              <FiArrowLeft className="h-5 w-5" aria-hidden="true" />
-              <span className="font-medium">Volver al inicio</span>
-            </Link>
+          <div className="mb-6">
+            <BackLink respaldo={ROUTES.home} />
           </div>
 
           {/* Tarjeta de éxito */}
@@ -216,17 +194,6 @@ const ResetPasswordPage = () => {
               </div>
             </div>
           </div>
-
-          {/* Link al home - Desktop */}
-          <div className="mt-6 hidden text-center sm:block">
-            <Link
-              to={ROUTES.home}
-              className="inline-flex items-center gap-1 font-medium text-muted transition-colors hover:text-fg"
-            >
-              <FiArrowLeft className="h-4 w-4" aria-hidden="true" />
-              <span>Volver al inicio</span>
-            </Link>
-          </div>
         </div>
       </div>
     );
@@ -239,15 +206,8 @@ const ResetPasswordPage = () => {
       className="flex min-h-dvh items-center justify-center bg-accent/10 p-4"
     >
       <div className="w-full max-w-[28rem] sm:max-w-md md:max-w-lg">
-        {/* Volver al inicio - Mobile */}
-        <div className="mb-6 sm:hidden">
-          <Link
-            to={ROUTES.home}
-            className="inline-flex items-center gap-2 text-accent transition-colors hover:text-accent"
-          >
-            <FiArrowLeft className="h-5 w-5" aria-hidden="true" />
-            <span className="font-medium">Volver al inicio</span>
-          </Link>
+        <div className="mb-6">
+          <BackLink respaldo={ROUTES.home} />
         </div>
 
         {/* Tarjeta principal */}
@@ -272,7 +232,7 @@ const ResetPasswordPage = () => {
             {/* Mensaje de estado */}
             {message && (
               <div
-                className="mb-6 flex items-start gap-3 rounded-card border border-destructive/25 bg-destructive/10 p-4 text-destructive-fg"
+                className="mb-6 flex items-start gap-3 rounded-card border border-destructive/25 bg-destructive/10 p-4 text-destructive"
                 role="alert"
                 aria-live="assertive"
               >
@@ -459,27 +419,16 @@ const ResetPasswordPage = () => {
               </button>
             </form>
 
-            {/* Enlace para volver al login */}
+            {/* Enlace al login */}
             <div className="mt-6 text-center">
               <Link
                 to={ROUTES.login}
                 className="font-medium text-accent transition-colors hover:text-accent"
               >
-                Volver al inicio de sesión
+                Iniciar sesión
               </Link>
             </div>
           </div>
-        </div>
-
-        {/* Link al home - Desktop */}
-        <div className="mt-6 hidden text-center sm:block">
-          <Link
-            to={ROUTES.home}
-            className="inline-flex items-center gap-1 font-medium text-muted transition-colors hover:text-fg"
-          >
-            <FiArrowLeft className="h-4 w-4" aria-hidden="true" />
-            <span>Volver al inicio</span>
-          </Link>
         </div>
       </div>
     </main>

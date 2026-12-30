@@ -1,47 +1,35 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vite-plus/test";
+import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 import LightboxModal from "@/shared/components/ui/LightboxModal";
+import type { LightboxModalProps } from "@/shared/components/ui/LightboxModal";
 
 const IMAGENES = ["/a.jpg", "/b.jpg", "/c.jpg"];
 
+const visor = (isOpen: boolean, props?: LightboxModalProps) => (
+  <LightboxModal images={IMAGENES} isOpen={isOpen} {...props} />
+);
 const abrir = (onClose = vi.fn()) => {
-  render(<LightboxModal images={IMAGENES} isOpen onClose={onClose} />);
+  render(visor(true, { onClose }));
   return onClose;
 };
 
-/**
- * El visor no se puede recorrer a mano en este entorno: vive en la ficha de
- * un paquete y la API no responde. Estas pruebas cubren justo lo que el
- * barrido de accesibilidad cambio, que es con que se puede cerrar y ampliar.
- */
-
-/**
- * Las tres pruebas de cierre llevan `await` porque **cerrar se difiere**: el
- * visor se pone la clase de salida y espera a que la animacion acabe antes de
- * llamar a `onClose`. En jsdom no hay Web Animations API, asi que la espera
- * resuelve en un microtick y basta con ceder el turno — no hace falta
- * adelantar temporizadores.
- *
- * Las tres **fallaron** al introducir el cierre diferido, que es como se
- * sabe que la espera de verdad esta puesta y no es decorativa.
- */
+/** Deja que se cumplan las promesas pendientes, como la de una animacion. */
 const cederTurno = () => act(() => Promise.resolve());
+
 describe("LightboxModal", () => {
-  it("cierra con Escape, sin tocar el raton", async () => {
+  it("cierra con Escape, sin tocar el raton", () => {
     const onClose = abrir();
     fireEvent.keyDown(document, { key: "Escape" });
-    await cederTurno();
     expect(onClose).toHaveBeenCalled();
   });
 
-  it("cierra desde el boton Cerrar", async () => {
+  it("cierra desde el boton Cerrar", () => {
     const onClose = abrir();
     fireEvent.click(screen.getByRole("button", { name: "Cerrar" }));
-    await cederTurno();
     expect(onClose).toHaveBeenCalled();
   });
 
-  it("cierra al pulsar el fondo", async () => {
+  it("cierra al pulsar el fondo", () => {
     const onClose = abrir();
     const dialogo = screen.getByRole("dialog");
     // El fondo es el primer hijo, presentacional. Antes el `onClick` estaba
@@ -49,7 +37,6 @@ describe("LightboxModal", () => {
     const fondo = dialogo.firstElementChild;
     expect(fondo).not.toBeNull();
     fireEvent.click(fondo!);
-    await cederTurno();
     expect(onClose).toHaveBeenCalled();
   });
 
@@ -68,9 +55,10 @@ describe("LightboxModal", () => {
 
     const reset = screen.getByRole("button", { name: "Restablecer tamaño" });
     expect(reset).toHaveAttribute("aria-pressed", "true");
-    expect(screen.getByRole("img", { name: "Imagen 1" })).toHaveStyle({
-      transform: "translate(0px, 0px) scale(2)",
-    });
+    const foto = screen.getByRole("img", { name: "Imagen 1" });
+    expect(foto).toHaveStyle({ transform: "translate(0px, 0px) scale(2)" });
+    // El doble de lo que se ve, no de lo que mide el archivo.
+    expect(foto).toHaveClass("max-h-full", "max-w-full");
   });
 
   it("el doble clic sigue funcionando y hace lo mismo", () => {
@@ -89,22 +77,221 @@ describe("LightboxModal", () => {
     expect(screen.getByRole("img", { name: "Imagen 1" })).toBeInTheDocument();
   });
 
-  it("bloquea el scroll de la pagina mientras esta abierto, y lo restituye", () => {
-    // El bloqueo vive en su propio efecto, con `[isOpen]` por unica
-    // dependencia. Si volviera a compartir efecto con el listener de
-    // teclado, al cambiar un manejador leeria `overflow` ya como
-    // "hidden" y la limpieza dejaria la pagina bloqueada al cerrar.
+  it("Alt+← es «atrás» en el teclado, no la foto anterior", () => {
+    abrir();
+    fireEvent.keyDown(document, { key: "ArrowLeft", altKey: true });
+    expect(screen.getByRole("img", { name: "Imagen 1" })).toBeInTheDocument();
+  });
+
+  it("bloquea el scroll de la pagina mientras esta abierto, y lo restituye", async () => {
     document.body.style.overflow = "";
-    const { unmount } = render(
-      <LightboxModal images={IMAGENES} isOpen onClose={vi.fn()} />,
-    );
+    const { rerender } = render(visor(true));
     expect(document.body.style.overflow).toBe("hidden");
-    unmount();
+    // Cerrarlo no lo desmonta: sigue en la ficha.
+    rerender(visor(false));
+    await cederTurno();
     expect(document.body.style.overflow).toBe("");
   });
 });
 
+/** Los gestos son del visor: `touch-none` se los quita al navegador. */
+describe("LightboxModal: con los dedos", () => {
+  const dedo = (identifier: number, clientX: number, clientY = 400) => ({
+    identifier,
+    clientX,
+    clientY,
+  });
+  const ampliada = "translate(0px, 0px) scale(2)";
+  const entera = "translate(0px, 0px) scale(1)";
+
+  const abrirLaSegunda = () => {
+    const alPasar = vi.fn();
+    render(visor(true, { startIndex: 1, onIndexChange: alPasar }));
+    return { alPasar, foto: screen.getByRole("img", { name: "Imagen 2" }) };
+  };
+  const ampliar = () =>
+    fireEvent.click(screen.getByRole("button", { name: "Ampliar imagen" }));
+
+  const deslizar = (foto: HTMLElement, x: number, y = 400) => {
+    const antes = dedo(0, 200);
+    const despues = dedo(0, x, y);
+    fireEvent.touchStart(foto, { touches: [antes], changedTouches: [antes] });
+    fireEvent.touchMove(foto, {
+      touches: [despues],
+      changedTouches: [despues],
+    });
+    fireEvent.touchEnd(foto, { touches: [], changedTouches: [despues] });
+  };
+
+  /** Dos dedos a `separacion` pixeles, el 0 a la izquierda. */
+  const dos = (separacion: number) =>
+    [dedo(0, 195 - separacion / 2), dedo(1, 195 + separacion / 2)] as const;
+
+  const apoyar = (
+    foto: HTMLElement,
+    separacion: number,
+    dondeCaeElSegundo = foto,
+  ) => {
+    const [uno, otro] = dos(separacion);
+    fireEvent.touchStart(foto, { touches: [uno], changedTouches: [uno] });
+    fireEvent.touchStart(dondeCaeElSegundo, {
+      touches: [uno, otro],
+      changedTouches: [otro],
+    });
+  };
+
+  const pellizcar = (
+    foto: HTMLElement,
+    [desde, hasta]: [number, number],
+    dondeCaeElSegundo = foto,
+  ) => {
+    apoyar(foto, desde, dondeCaeElSegundo);
+    for (const dedos of [dos(desde), dos(hasta)]) {
+      fireEvent.touchMove(foto, { touches: dedos, changedTouches: dedos });
+    }
+  };
+
+  /** De uno en uno, como en una mano. */
+  const soltar = (foto: HTMLElement, separacion: number, antes: 0 | 1) => {
+    const seVa = dos(separacion)[antes];
+    const queda = dos(separacion)[antes === 0 ? 1 : 0];
+    fireEvent.touchEnd(foto, { touches: [queda], changedTouches: [seVa] });
+    fireEvent.touchEnd(foto, { touches: [], changedTouches: [queda] });
+  };
+
+  /** Dice si el navegador sigue adelante con lo suyo. */
+  const tocar = (foto: HTMLElement) => {
+    const uno = [dedo(0, 200)];
+    fireEvent.touchStart(foto, { touches: uno, changedTouches: uno });
+    return fireEvent.touchEnd(foto, { touches: [], changedTouches: uno });
+  };
+
+  it("los del navegador, apagados: deslizar seria ademas «atrás»", () => {
+    abrir();
+    expect(screen.getByRole("dialog")).toHaveClass("touch-none");
+  });
+
+  it("con uno se pasa de foto", () => {
+    const { alPasar, foto } = abrirLaSegunda();
+    deslizar(foto, 320);
+    expect(alPasar).toHaveBeenLastCalledWith(0);
+    deslizar(foto, 80);
+    expect(alPasar).toHaveBeenLastCalledWith(1);
+  });
+
+  it("hacia abajo no hace nada, ni torcido ni dos veces seguidas", () => {
+    const { alPasar, foto } = abrirLaSegunda();
+    deslizar(foto, 270, 700);
+    deslizar(foto, 270, 700);
+    expect(alPasar).not.toHaveBeenCalled();
+    expect(foto).toHaveStyle({ transform: entera });
+  });
+
+  it.each([0, 1] as const)(
+    "dos sin moverse no hacen nada (se levanta antes el %s)",
+    (primeroEnIrse) => {
+      const { alPasar, foto } = abrirLaSegunda();
+      apoyar(foto, 120);
+      soltar(foto, 120, primeroEnIrse);
+      expect(alPasar).not.toHaveBeenCalled();
+      expect(foto).toHaveStyle({ transform: entera });
+    },
+  );
+
+  it("separar dos la amplia, hasta el triple", () => {
+    const { foto } = abrirLaSegunda();
+    pellizcar(foto, [50, 300]);
+    expect(foto).toHaveStyle({ transform: "translate(0px, 0px) scale(3)" });
+  });
+
+  it.each([0, 1] as const)(
+    "juntar dos la reduce y no pasa de foto (se levanta antes el %s)",
+    (primeroEnIrse) => {
+      const { alPasar, foto } = abrirLaSegunda();
+      ampliar();
+      pellizcar(foto, [300, 90]);
+      soltar(foto, 90, primeroEnIrse);
+      expect(foto).toHaveStyle({ transform: entera });
+      expect(alPasar).not.toHaveBeenCalled();
+    },
+  );
+
+  it("ampliada, arrastrarla la mueve desde donde estaba y no pasa de foto", () => {
+    const { alPasar, foto } = abrirLaSegunda();
+    ampliar();
+    deslizar(foto, 100);
+    deslizar(foto, 100);
+    expect(foto).toHaveStyle({ transform: "translate(-200px, 0px) scale(2)" });
+    expect(alPasar).not.toHaveBeenCalled();
+  });
+
+  it("al encoger vuelve a su sitio a la vez que a su tamaño", () => {
+    const { foto } = abrirLaSegunda();
+    ampliar();
+    deslizar(foto, 30, 550);
+    pellizcar(foto, [200, 300]);
+    expect(foto).toHaveStyle({
+      transform: "translate(-170px, 150px) scale(3)",
+    });
+    pellizcar(foto, [300, 200]);
+    expect(foto).toHaveStyle({ transform: "translate(-85px, 75px) scale(2)" });
+    pellizcar(foto, [300, 90]);
+    expect(foto).toHaveStyle({ transform: entera });
+  });
+
+  it("vale aunque el segundo dedo caiga fuera de la foto", () => {
+    const { alPasar, foto } = abrirLaSegunda();
+    const fuera = screen.getByRole("dialog");
+    pellizcar(foto, [120, 240], fuera);
+    expect(foto).toHaveStyle({ transform: ampliada });
+    pellizcar(foto, [300, 90], fuera);
+    soltar(foto, 90, 0);
+    expect(foto).toHaveStyle({ transform: entera });
+    expect(alPasar).not.toHaveBeenCalled();
+  });
+
+  it("si el sistema corta una pinza, la siguiente no da un salto", () => {
+    const { foto } = abrirLaSegunda();
+    pellizcar(foto, [120, 240]);
+    fireEvent.touchCancel(foto);
+    pellizcar(foto, [300, 300]);
+    expect(foto).toHaveStyle({ transform: ampliada });
+  });
+
+  it("levantar un dedo y volver a apoyarlo fuera de la foto, tampoco", () => {
+    const { foto } = abrirLaSegunda();
+    pellizcar(foto, [120, 240]);
+    const [uno, otro] = dos(240);
+    fireEvent.touchEnd(foto, { touches: [uno], changedTouches: [otro] });
+    // De ese apoyo el visor no se entera: solo ve moverse a los dos.
+    fireEvent.touchMove(foto, { touches: dos(300), changedTouches: dos(300) });
+    expect(foto).toHaveStyle({ transform: ampliada });
+  });
+
+  it("el doble toque la amplia, y para el `dblclick` que lo desharia", () => {
+    const { foto } = abrirLaSegunda();
+    expect(tocar(foto)).toBe(true);
+    expect(tocar(foto)).toBe(false);
+    expect(foto).toHaveStyle({ transform: ampliada });
+  });
+
+  it("dos toques sueltos no son un doble toque", () => {
+    vi.useFakeTimers();
+    try {
+      const { foto } = abrirLaSegunda();
+      tocar(foto);
+      vi.advanceTimersByTime(300);
+      tocar(foto);
+      expect(foto).toHaveStyle({ transform: entera });
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});
+
 describe("LightboxModal: el foco", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
   /**
    * El contenedor declaraba `role="dialog" aria-modal="true"` sin atrapar
    * el foco. `aria-modal` le dice a un lector de pantalla que lo de fuera
@@ -162,37 +349,58 @@ describe("LightboxModal: el foco", () => {
     fuera.remove();
   });
 
-  it("al cerrar, el foco vuelve a lo que lo abrio", () => {
-    const abridor = document.createElement("button");
-    abridor.textContent = "Ver a pantalla completa";
-    document.body.appendChild(abridor);
-    abridor.focus();
-    expect(document.activeElement).toBe(abridor);
+  it.each([
+    // «Adelante» lo puede reabrir con la pagina en otro sitio: la mueve si no.
+    ["sin mover la pagina", window.innerWidth, true],
+    // En horizontal todo mide otra cosa, y la foto se quedaba fuera de la vista.
+    ["y si se giro el telefono, la trae a la vista", 844, false],
+  ])(
+    "al cerrar, el foco vuelve a lo que lo abrio %s",
+    async (_, ancho, preventScroll) => {
+      const abridor = document.createElement("button");
+      abridor.textContent = "Ver a pantalla completa";
+      document.body.appendChild(abridor);
+      abridor.focus();
+      expect(document.activeElement).toBe(abridor);
 
-    const { unmount } = render(
-      <LightboxModal images={IMAGENES} isOpen onClose={vi.fn()} />,
-    );
-    expect(document.activeElement).not.toBe(abridor);
-    unmount();
-    expect(document.activeElement).toBe(abridor);
-    abridor.remove();
-  });
+      const { rerender } = render(visor(true));
+      expect(document.activeElement).not.toBe(abridor);
+      const enfocar = vi.spyOn(abridor, "focus");
+      vi.stubGlobal("innerWidth", ancho);
+      rerender(visor(false));
+      await cederTurno();
+      expect(document.activeElement).toBe(abridor);
+      expect(enfocar).toHaveBeenCalledWith({ preventScroll });
+      abridor.remove();
+    },
+  );
 });
 
 /**
  * El movimiento de ventana del visor. Lo que estas pruebas fijan no es el
- * aspecto —jsdom no ejecuta CSS— sino la **costura temporal**: que la llamada
- * a `onClose` se difiere hasta que la animacion acaba. Sin eso el visor se
- * desmonta en el acto (`if (!isOpen) return null`) y la salida no se ve nunca.
+ * aspecto —jsdom no ejecuta CSS— sino la **costura temporal**: que al dejar de
+ * estar abierto sigue en el DOM, con las clases de salida, hasta que acaba la
+ * animacion. Lo cierre quien lo cierre: con «atrás» nadie pulsa nada en el visor.
  */
 describe("LightboxModal: el movimiento de ventana", () => {
-  const nodos = () => {
+  const nodos = (foto = "Imagen 1") => {
     const dialogo = screen.getByRole("dialog");
-    const envoltorio = screen.getByRole("img", {
-      name: "Imagen 1",
-    }).parentElement;
+    const envoltorio = screen.getByRole("img", { name: foto }).parentElement;
     expect(envoltorio).not.toBeNull();
     return { dialogo, envoltorio: envoltorio! };
+  };
+
+  /** jsdom no trae Web Animations API. Esta acaba cuando se llama a lo que devuelve. */
+  const conAnimacion = () => {
+    let acabar = () => {};
+    const finished = new Promise<void>((listo) => {
+      acabar = listo;
+    });
+    Object.defineProperty(screen.getByRole("dialog"), "getAnimations", {
+      configurable: true,
+      value: () => [{ finished }],
+    });
+    return acabar;
   };
 
   it("abierto lleva las clases de entrada: fundido el fondo, escala la imagen", () => {
@@ -202,53 +410,66 @@ describe("LightboxModal: el movimiento de ventana", () => {
     expect(envoltorio.className).toContain("animate-ventana-entra");
   });
 
-  it("al cerrar cambia a las de salida **antes** de avisar al padre", () => {
-    const onClose = abrir();
-    fireEvent.click(screen.getByRole("button", { name: "Cerrar" }));
-
-    // Sin ceder el turno todavia. Esto es el nucleo del cambio: el nodo sigue
-    // en el DOM, ya con la salida puesta, y el padre aun no sabe nada — si
-    // `onClose` se llamara aqui, el padre voltearia su bandera y la animacion
-    // no se veria.
+  it("al cerrarse cambia a las de salida, y se va cuando acaban", async () => {
+    const { rerender } = render(visor(true));
+    const acabar = conAnimacion();
+    rerender(visor(false));
+    await cederTurno();
     const { dialogo, envoltorio } = nodos();
     expect(dialogo.className).toContain("animate-velo-sale");
     expect(envoltorio.className).toContain("animate-ventana-sale");
-    expect(onClose).not.toHaveBeenCalled();
+
+    acabar();
+    await cederTurno();
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
-  it("cerrar dos veces avisa una sola vez", async () => {
-    const onClose = abrir();
-    fireEvent.keyDown(document, { key: "Escape" });
-    fireEvent.keyDown(document, { key: "Escape" });
-    fireEvent.click(screen.getByRole("button", { name: "Cerrar" }));
-    await cederTurno();
-    expect(onClose).toHaveBeenCalledTimes(1);
+  it("sale con la foto que tenia, no con la primera", () => {
+    const { rerender } = render(visor(true, { startIndex: 1 }));
+    conAnimacion();
+    rerender(visor(false, { startIndex: 0 }));
+    expect(nodos("Imagen 2").dialogo).toBeInTheDocument();
   });
 
   it("una animacion que no acaba se rescata con el plazo, no cuelga el visor", async () => {
     vi.useFakeTimers();
     try {
-      const onClose = abrir();
-      const dialogo = screen.getByRole("dialog");
-      // jsdom no trae Web Animations API, asi que aqui se finge: una
-      // animacion cuya promesa **nunca** cumple. Es el caso de una animacion
-      // infinita o de una pestaña en segundo plano.
-      Object.defineProperty(dialogo, "getAnimations", {
-        configurable: true,
-        value: () => [{ finished: new Promise(() => undefined) }],
-      });
-
-      fireEvent.click(screen.getByRole("button", { name: "Cerrar" }));
-      await act(() => Promise.resolve());
-      expect(onClose).not.toHaveBeenCalled();
+      const { rerender } = render(visor(true));
+      // Una infinita, o una pestaña en segundo plano.
+      conAnimacion();
+      rerender(visor(false));
+      await cederTurno();
+      expect(screen.getByRole("dialog")).toBeInTheDocument();
 
       await act(async () => {
-        vi.advanceTimersByTime(400);
-        await Promise.resolve();
+        await vi.advanceTimersByTimeAsync(400);
       });
-      expect(onClose).toHaveBeenCalledTimes(1);
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     } finally {
       vi.useRealTimers();
     }
+  });
+
+  it("instantaneo, ni entra ni sale animado", () => {
+    const { rerender } = render(visor(false));
+    rerender(visor(true, { instantaneo: true }));
+    const { dialogo, envoltorio } = nodos();
+    expect(dialogo.className).not.toContain("animate-");
+    expect(envoltorio.className).not.toContain("animate-");
+
+    conAnimacion();
+    rerender(visor(false, { instantaneo: true }));
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+
+  it("eso se mira al abrir y al cerrar, no al pasar de foto", () => {
+    const { rerender } = render(visor(true, { instantaneo: true }));
+    // Al pasar ya no hay gesto que valga: la entrada correria con la foto puesta.
+    rerender(visor(true, { startIndex: 1 }));
+    expect(nodos("Imagen 2").dialogo.className).not.toContain("animate-");
+
+    conAnimacion();
+    rerender(visor(false));
+    expect(nodos("Imagen 2").dialogo.className).toContain("animate-velo-sale");
   });
 });

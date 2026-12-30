@@ -5,7 +5,7 @@ import path from "path";
 // Se importa el .ts directamente: Node >= 23.6 quita los tipos de serie
 // (>= 22.6 con --experimental-strip-types). `routes.ts` no exporta tipos,
 // asi que no hace falta nada mas.
-import { SITEMAP_ROUTES } from "../src/app/routes.ts";
+import { ROUTES, SITEMAP_ROUTES } from "../src/app/routes.ts";
 // Mismo motivo para el origen: estaba escrito aqui a mano y acabo en `www`,
 // que produccion redirige al apex. `siteOrigin.ts` no importa nada, asi que
 // Node lo carga igual que `routes.ts`.
@@ -32,6 +32,25 @@ async function fetchPackages() {
     console.error("Error fetching packages:", error);
     return [];
   }
+}
+
+/**
+ * Escapa un valor para meterlo en el texto de un elemento XML.
+ *
+ * Sin esto, un título como "Cancún & Riviera" —o la query de una URL de
+ * imagen, que lleva `&`— deja el sitemap mal formado, y un sitemap mal
+ * formado no da error en el build: se publica y Google lo descarta entero.
+ */
+const ESCAPES_XML = {
+  "&": "&amp;",
+  "<": "&lt;",
+  ">": "&gt;",
+  '"': "&quot;",
+  "'": "&apos;",
+};
+
+function escaparXml(valor) {
+  return String(valor ?? "").replace(/[&<>"']/g, (c) => ESCAPES_XML[c]);
 }
 
 function formatDate(date) {
@@ -71,14 +90,14 @@ function generateSitemap(packages = []) {
         const imageTag = pkg.primera_imagen
           ? `
     <image:image>
-      <image:loc>${pkg.primera_imagen}</image:loc>
-      <image:title>${pkg.titulo}</image:title>
-      <image:caption>Paquete de ${pkg.duracion_dias} días - ${pkg.titulo}</image:caption>
+      <image:loc>${escaparXml(pkg.primera_imagen)}</image:loc>
+      <image:title>${escaparXml(pkg.titulo)}</image:title>
+      <image:caption>${escaparXml(`Paquete de ${pkg.duracion_dias} días - ${pkg.titulo}`)}</image:caption>
     </image:image>`
           : "";
 
         return `  <url>
-    <loc>${DOMAIN}/paquetes/${pkg.codigoUrl}</loc>
+    <loc>${escaparXml(`${DOMAIN}/paquetes/${pkg.codigoUrl}`)}</loc>
     <lastmod>${formatDate(pkg.fecha_modificacion || pkg.fecha_creacion)}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>${imageTag}
@@ -91,6 +110,26 @@ function generateSitemap(packages = []) {
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${urls.join("\n")}
 </urlset>`;
+}
+
+/**
+ * El robots.txt, derivado de `ROUTES` como el sitemap.
+ *
+ * Antes era una plantilla escrita a mano que bloqueaba `/login` y
+ * `/dashboard` y permitía `/destinos`: tres rutas que esta app no tiene.
+ *
+ * Solo se bloquea el panel. Las páginas de sesión y de cuenta **no** van
+ * aquí a propósito: ya llevan `noindex`, y un `Disallow` impediría que el
+ * buscador las rastree y lea ese `noindex`, así que un enlace externo a
+ * ellas podría acabar indexado como URL sin contenido.
+ */
+function generateRobots() {
+  return `User-agent: *
+Allow: /
+Disallow: ${ROUTES.admin}
+
+Sitemap: ${DOMAIN}/sitemap.xml
+`;
 }
 
 async function main() {
@@ -107,24 +146,7 @@ async function main() {
     console.log(`✅ Sitemap generado: ${outputPath}`);
 
     // Generar robots.txt mejorado
-    const robotsTxt = `User-agent: *
-Allow: /
-
-# Sitemaps
-Sitemap: ${DOMAIN}/sitemap.xml
-
-# Disallow admin areas
-Disallow: /admin
-Disallow: /login
-Disallow: /dashboard
-
-# Allow important pages
-Allow: /paquetes
-Allow: /destinos
-Allow: /contacto
-
-# Crawl delay (optional)
-Crawl-delay: 1`;
+    const robotsTxt = generateRobots();
 
     const robotsPath = path.join(process.cwd(), "public", "robots.txt");
     fs.writeFileSync(robotsPath, robotsTxt, "utf-8");
@@ -139,4 +161,4 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   main();
 }
 
-export { generateSitemap, fetchPackages };
+export { generateSitemap, generateRobots, fetchPackages };

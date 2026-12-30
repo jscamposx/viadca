@@ -1,5 +1,6 @@
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { fireEvent, render, screen, within } from "@testing-library/react";
-import { MemoryRouter } from "react-router-dom";
+import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test";
 import AdminPackagesPage from "@/features/admin/pages/AdminPackagesPage";
 
@@ -16,14 +17,19 @@ import AdminPackagesPage from "@/features/admin/pages/AdminPackagesPage";
  */
 
 const refetch = vi.fn().mockResolvedValue(undefined);
-const registrarLlamadaPaquetes =
-  vi.fn<
-    (
-      _page?: number,
-      _limit?: number,
-      _controlled?: { search?: string; filters?: Record<string, unknown> },
-    ) => void
-  >();
+const registrarLlamadaPaquetes = vi.fn<
+  (
+    _page?: number,
+    _limit?: number,
+    _controlled?: {
+      search?: string;
+      filters?: Record<string, unknown>;
+      page?: number;
+    },
+  ) => void
+>();
+
+let totalPages = 1;
 
 const PAQUETES = [
   {
@@ -66,7 +72,7 @@ vi.mock("@/features/package", () => ({
       error: null,
       page: 1,
       limit: 9,
-      totalPages: 1,
+      totalPages,
       totalItems: 2,
       goToPage: vi.fn(),
       refetch,
@@ -118,11 +124,20 @@ vi.mock("@/features/admin/hooks/useNotifications", () => ({
   }),
 }));
 
+const Formulario = () => <p>{JSON.stringify(useLocation().state)}</p>;
+
+// Sin transiciones, como en la app: si no, página y filtro cambian a la vez aunque
+// uno de los dos no vaya diferido.
 const montar = (ruta = "/admin/paquetes") =>
   render(
-    <MemoryRouter initialEntries={[ruta]}>
-      <AdminPackagesPage />
-    </MemoryRouter>,
+    <QueryClientProvider client={new QueryClient()}>
+      <MemoryRouter initialEntries={[ruta]} useTransitions={false}>
+        <Routes>
+          <Route path="/admin/paquetes" element={<AdminPackagesPage />} />
+          <Route path="/admin/paquetes/editar/:id" element={<Formulario />} />
+        </Routes>
+      </MemoryRouter>
+    </QueryClientProvider>,
   );
 
 describe("AdminPackagesPage", () => {
@@ -170,6 +185,50 @@ describe("AdminPackagesPage", () => {
     expect(registrarLlamadaPaquetes.mock.lastCall?.[2]?.filters).toMatchObject({
       activo: false,
     });
+  });
+
+  it("la página va en la dirección, y filtrar vuelve a la primera", () => {
+    montar("/admin/paquetes?page=3");
+    expect(registrarLlamadaPaquetes.mock.lastCall?.[2]?.page).toBe(3);
+
+    fireEvent.click(screen.getByRole("button", { name: "Paquetes inactivos" }));
+    const pedidas = registrarLlamadaPaquetes.mock.calls.map(([, , pedido]) => [
+      pedido?.page,
+      pedido?.filters?.activo,
+    ]);
+    expect(pedidas.at(-1)).toEqual([1, false]);
+    // Sería una descarga de más: con un filtro se pide la lista entera.
+    expect(pedidas).not.toContainEqual([3, false]);
+  });
+
+  it("el precio filtra la página en la que se está, no la primera", () => {
+    montar("/admin/paquetes?page=3");
+    fireEvent.click(screen.getAllByRole("button", { name: /Filtros/ })[0]!);
+    fireEvent.change(screen.getByLabelText("Rango de precios"), {
+      target: { value: "10000" },
+    });
+    expect(screen.queryByText("Europa clásica")).not.toBeInTheDocument();
+    expect(registrarLlamadaPaquetes.mock.lastCall?.[2]?.page).toBe(3);
+  });
+
+  it("si en esta página no hay ninguno de ese precio, dice que es en esta", () => {
+    const aviso = /No hay paquetes en ese rango de precio( en esta página)?\./;
+    totalPages = 3;
+    const { unmount } = montar("/admin/paquetes?precioMin=90000");
+    expect(screen.getByText(aviso).textContent).toContain("en esta página.");
+    unmount();
+
+    totalPages = 1;
+    montar("/admin/paquetes?precioMin=90000");
+    expect(screen.getByText(aviso).textContent).not.toContain("en esta");
+  });
+
+  it("editar lleva apuntado cómo estaba la lista", () => {
+    montar("/admin/paquetes?estado=activo&page=3");
+    fireEvent.click(screen.getAllByRole("link", { name: "Editar" })[0]!);
+    expect(
+      screen.getByText('{"busqueda":"?estado=activo&page=3"}'),
+    ).toBeInTheDocument();
   });
 
   it("el mayorista viaja por nombre, no por id", () => {

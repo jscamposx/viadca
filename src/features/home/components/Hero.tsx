@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { ArrowUpRight, Check } from "lucide-react";
 import defaultVideo from "/videos/destinations-hero.mp4";
 
@@ -83,6 +84,8 @@ const Hero = () => {
   const [cargarVideo, setCargarVideo] = useState(false);
   const [videoListo, setVideoListo] = useState(false);
   const mostrarVideo = cargarVideo && !reducedMotion;
+  // El vídeo opaco encima: a partir de aquí el póster no se ve, pero se pinta.
+  const videoTapaPoster = mostrarVideo && videoListo;
   const containerRef = useRef(null);
   const rightSideWrapperRef = useRef(null);
   const videoInnerRef = useRef(null);
@@ -120,6 +123,30 @@ const Hero = () => {
         .then(([{ default: gsap }, { ScrollTrigger }]) => {
           if (cancelled || !containerRef.current) return;
           gsap.registerPlugin(ScrollTrigger);
+          /*
+            El pin y la animación van en dos disparadores. En uno solo, cada
+            `refresh()` renderiza la línea de tiempo entera hasta el final y de
+            vuelta, por si la animación moviera el elemento fijado. Esta mueve a
+            sus hijos, nunca al contenedor, así que ese trabajo se tiraba.
+
+            No hace falta un `ScrollTrigger.refresh()` al terminar: crear un pin
+            ya deja uno pedido para el fotograma siguiente.
+
+            `refreshPriority` los mide antes que a los de las secciones, que al
+            volver a la portada se crean primero: sin él se medían sin el hueco
+            del pin y sus entradas corrían 2.250 px antes, sin que nadie las viera.
+          */
+          const fijarYAnimar = (end: string) => {
+            const tramo = {
+              trigger: containerRef.current,
+              start: "top top",
+              end,
+              refreshPriority: 1,
+            };
+            const tl = gsap.timeline({ scrollTrigger: { ...tramo, scrub: 1 } });
+            ScrollTrigger.create({ ...tramo, pin: true });
+            return tl;
+          };
           ctx = gsap.context(() => {
             const mm = gsap.matchMedia();
             mm.add("(min-width: 1024px)", () => {
@@ -128,16 +155,7 @@ const Hero = () => {
                 height: "100%",
                 opacity: 0,
               });
-              const tl = gsap.timeline({
-                scrollTrigger: {
-                  trigger: containerRef.current,
-                  start: "top top",
-                  end: "+=250%",
-                  scrub: 1,
-                  pin: true,
-                  pinSpacing: true,
-                },
-              });
+              const tl = fijarYAnimar("+=250%");
               tl.to(videoInnerRef.current, {
                 width: "95vw",
                 height: "95vh",
@@ -188,7 +206,6 @@ const Hero = () => {
                   width: "100%",
                   height: "70vh",
                   borderRadius: "32px",
-                  boxShadow: "0 25px 50px -12px rgba(0,0,0,0.25)",
                   duration: 2,
                 },
                 "splitMove",
@@ -206,15 +223,7 @@ const Hero = () => {
                 height: "0%",
                 opacity: 0,
               });
-              const tl = gsap.timeline({
-                scrollTrigger: {
-                  trigger: containerRef.current,
-                  start: "top top",
-                  end: "+=200%",
-                  scrub: 1,
-                  pin: true,
-                },
-              });
+              const tl = fijarYAnimar("+=200%");
 
               tl.to(videoInnerRef.current, {
                 width: "100%",
@@ -280,7 +289,6 @@ const Hero = () => {
               );
             });
           }, containerRef);
-          ScrollTrigger.refresh();
         })
         .catch(() => {
           // Si falla la carga del chunk de animación, el hero sigue siendo usable sin scroll-pin.
@@ -421,7 +429,20 @@ const Hero = () => {
         >
           <div
             ref={leftContentInnerRef}
-            className="mx-auto flex h-full w-full max-w-xl flex-col justify-start px-6 py-8 lg:justify-center lg:px-12 lg:py-0"
+            /*
+              Con movimiento, el contenido mide desde el principio lo que medirá
+              al final (el panel acaba en el 65 % del alto en móvil y en el 50 %
+              del ancho en escritorio) y el panel, que recorta, lo destapa. Si
+              midiera lo que el panel, el texto se recolocaría línea a línea en
+              cada fotograma. El `0.5rem` es el hueco de la barra de scroll,
+              que `vw` cuenta y el contenedor no.
+            */
+            className={cn(
+              "mx-auto flex w-full max-w-xl flex-col justify-start px-6 py-8 lg:justify-center lg:px-12 lg:py-0",
+              reducedMotion
+                ? "h-full"
+                : "h-[65vh] shrink-0 lg:h-full lg:w-[calc(50vw-0.5rem)]",
+            )}
           >
             {/* TABS */}
             <div className="no-scrollbar mask-gradient -mx-2 mb-4 flex min-h-[56px] items-center gap-2 overflow-x-auto px-2 pb-3 lg:mb-8 lg:flex-wrap lg:pb-0">
@@ -478,13 +499,13 @@ const Hero = () => {
               </div>
 
               <div className="pt-2">
-                <a
-                  href={ROUTES.packages}
+                <Link
+                  to={ROUTES.packages}
                   className="group inline-flex items-center text-base font-bold text-fg transition-all hover:underline lg:text-lg"
                 >
                   Ver paquetes
                   <ArrowUpRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 lg:h-5 lg:w-5" />
-                </a>
+                </Link>
               </div>
             </div>
           </div>
@@ -516,7 +537,18 @@ const Hero = () => {
                 loading="eager"
                 decoding="async"
                 fetchPriority="high"
-                className="absolute inset-0 z-0 h-full w-full object-cover"
+                /*
+                  La caja cambia de tamaño en cada fotograma del recorrido, y con
+                  ella se volvía a escalar y rasterizar esta imagen **debajo de un
+                  vídeo que la tapa entera**. Se oculta cuando acaba el fundido del
+                  vídeo (500 ms), no antes, para que por detrás no asome el negro
+                  de la caja.
+                */
+                className={cn(
+                  "absolute inset-0 z-0 h-full w-full object-cover",
+                  videoTapaPoster &&
+                    "invisible transition-[visibility] delay-500 duration-0",
+                )}
               />
             ) : null}
             {mostrarVideo ? (
@@ -530,6 +562,8 @@ const Hero = () => {
                 poster={currentContent.poster}
                 aria-hidden="true"
                 onPlaying={() => setVideoListo(true)}
+                // Si se rompe ya empezado, deja de tapar y vuelve el póster.
+                onError={() => setVideoListo(false)}
                 className={cn(
                   "absolute inset-0 z-0 h-full w-full object-cover transition-opacity duration-500",
                   videoListo || !currentContent.poster
@@ -559,13 +593,21 @@ const Hero = () => {
               style={{ backdropFilter: "blur(0px)" }}
             ></div>
 
-            <div
-              ref={textRef}
-              className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center p-4 text-center opacity-0"
-            >
-              <h2 className="text-3xl leading-tight font-bold text-white drop-shadow-lg lg:text-6xl">
-                Planea tu siguiente viaje <br /> con Viadca.
-              </h2>
+            {/*
+              Centra el envoltorio, no el texto. La capa que anima GSAP mide así
+              siempre lo mismo y se rasteriza una vez; cuando ella misma era el
+              `inset-0`, heredaba el tamaño de la caja y se repintaba entera en
+              cada fotograma.
+            */}
+            <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center">
+              <div
+                ref={textRef}
+                className="w-max max-w-screen shrink-0 p-4 text-center opacity-0"
+              >
+                <h2 className="text-3xl leading-tight font-bold text-white drop-shadow-lg lg:text-6xl">
+                  Planea tu siguiente viaje <br /> con Viadca.
+                </h2>
+              </div>
             </div>
           </div>
         </div>

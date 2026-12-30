@@ -128,6 +128,41 @@ export const formatDateForDisplay = (dateString?: string | null): string => {
   }
 };
 
+/*
+  Las fechas que lee el visitante se escriben a mano, y no con `Intl`, por lo
+  mismo que `formatPrecio`. Las pruebas las comparan con `Intl`.
+*/
+const MESES = [
+  "enero",
+  "febrero",
+  "marzo",
+  "abril",
+  "mayo",
+  "junio",
+  "julio",
+  "agosto",
+  "septiembre",
+  "octubre",
+  "noviembre",
+  "diciembre",
+];
+const DIAS = ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"];
+
+/** `1 de mayo de 2027`. */
+export const formatFechaLarga = (fecha: Date): string =>
+  `${fecha.getDate()} de ${MESES[fecha.getMonth()]} de ${fecha.getFullYear()}`;
+
+/** `mié`. */
+export const formatDiaCorto = (fecha: Date): string =>
+  DIAS[fecha.getDay()] ?? "";
+
+/** `05:30 p.m.`. */
+export const formatHora = (fecha: Date): string => {
+  const dosCifras = (n: number) => String(n).padStart(2, "0");
+  const horas = fecha.getHours();
+  return `${dosCifras(horas % 12 || 12)}:${dosCifras(fecha.getMinutes())} ${horas < 12 ? "a.m." : "p.m."}`;
+};
+
 export const getDateDuration = (
   fechaInicio?: string | null,
   fechaFin?: string | null,

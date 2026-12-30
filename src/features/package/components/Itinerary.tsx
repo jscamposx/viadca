@@ -1,6 +1,6 @@
-import { useState } from "react";
 import { FiCalendar, FiChevronDown, FiChevronUp } from "react-icons/fi";
 import type { DiaDeItinerario } from "@/features/package/packageTypes";
+import { useRecordado } from "@/shared/hooks/useRecordado";
 
 const Itinerary = ({
   itinerario = [],
@@ -17,32 +17,27 @@ const Itinerary = ({
   const itemsPerPage = 3;
   const totalItems = normalizedItinerario.length;
 
-  // Inicializar visibleItems con el mínimo entre itemsPerPage y el total de días
-  const [expandedItems, setExpandedItems] = useState(
-    new Set<string | number>(),
+  const [expandedItems, setExpandedItems] = useRecordado<(string | number)[]>(
+    "itinerario-abiertos",
+    [],
   );
-  const [visibleItems, setVisibleItems] = useState(
-    Math.min(itemsPerPage, totalItems),
+  const [visibleItems, setVisibleItems] = useRecordado(
+    "itinerario-dias",
+    itemsPerPage,
   );
 
   const toggleExpanded = (id: string | number) => {
-    setExpandedItems((prev) => {
-      const newSet = new Set(prev);
-      if (newSet.has(id)) {
-        newSet.delete(id);
-      } else {
-        newSet.add(id);
-      }
-      return newSet;
-    });
+    setExpandedItems((prev) =>
+      prev.includes(id) ? prev.filter((otro) => otro !== id) : [...prev, id],
+    );
   };
 
   const showMoreItems = () => {
-    setVisibleItems((prev) => Math.min(prev + itemsPerPage, totalItems));
+    setVisibleItems((prev) => prev + itemsPerPage);
   };
 
   const showLessItems = () => {
-    setVisibleItems(Math.min(itemsPerPage, totalItems));
+    setVisibleItems(itemsPerPage);
   };
 
   const currentItems = normalizedItinerario.slice(0, visibleItems);
@@ -84,7 +79,7 @@ const Itinerary = ({
 
         <div className="space-y-4 sm:space-y-6">
           {currentItems.map((item, index) => {
-            const isExpanded = expandedItems.has(item.id);
+            const isExpanded = expandedItems.includes(item.id);
 
             return (
               <div
@@ -155,7 +150,7 @@ const Itinerary = ({
           <div className="mb-2 flex items-center justify-between text-xs text-muted sm:text-sm">
             <span>Días mostrados</span>
             <span className="font-semibold text-accent">
-              {visibleItems} de {totalItems}
+              {currentItems.length} de {totalItems}
             </span>
           </div>
 

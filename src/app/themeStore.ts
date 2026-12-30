@@ -163,8 +163,7 @@ export const useThemeStore = create<ThemeStore>((set) => ({
    * fotografiar.** `startViewTransition` saca la foto del "después" en cuanto
    * su callback retorna; si el `set` se deja a la agrupación normal de React,
    * el DOM todavía no ha cambiado en ese momento y las dos fotos salen
-   * iguales: la transición corre y no se ve nada. Es la misma razón que en el
-   * cierre del visor.
+   * iguales: la transición corre y no se ve nada.
    *
    * `aplicarTema` va dentro del mismo callback que el `set`, no antes: el
    * atributo del `<html>` es el cambio visible, y tiene que ocurrir entre las

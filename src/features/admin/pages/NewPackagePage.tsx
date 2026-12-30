@@ -1,4 +1,4 @@
-import { useParams, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { useId, useState } from "react";
 import { FormProvider } from "react-hook-form";
 import {
@@ -16,6 +16,7 @@ import {
   FiChevronRight,
 } from "react-icons/fi";
 import { usePackage } from "@/features/package";
+import { textoDeEstado } from "@/shared/utils/estadoDeRuta";
 import { comportamientoDeScroll } from "@/shared/utils/viewTransition";
 import type { FormEvent, ReactNode } from "react";
 import type { ErrorDeValidacion } from "@/features/admin/hooks/usePackageSubmit";
@@ -43,6 +44,7 @@ import UsuariosVisibilidadForm from "@/features/admin/components/UsuariosVisibil
 import ErrorState from "@/shared/components/ui/ErrorState";
 import PatchPreview from "@/features/admin/components/PatchPreview";
 import { setOperation } from "@/features/admin/utils/operationBus";
+import BackLink from "@/app/layout/BackLink";
 import { ROUTES } from "@/app/routes";
 
 // Página de creación y edición de paquetes
@@ -50,6 +52,7 @@ const NuevoPaquete = () => {
   const fieldId = useId();
   const { id } = useParams();
   const navigate = useNavigate();
+  const location = useLocation();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [activeSection, setActiveSection] = useState<IdDeSeccion>("basicos");
   // La lista que se enseña arriba. Los campos se marcan solos: cada
@@ -99,14 +102,20 @@ const NuevoPaquete = () => {
         const opKey = `package:${result.isEdit ? "update" : "create"}:${Date.now()}`;
         setOperation(opKey, result.operation);
 
-        void navigate(ROUTES.adminPackages, {
-          state: {
-            pendingOperation: true,
-            operationType: result.isEdit ? "update" : "create",
-            packageTitle: result.packageTitle,
-            opKey,
+        void navigate(
+          {
+            pathname: ROUTES.adminPackages,
+            search: textoDeEstado(location.state, "busqueda"),
           },
-        });
+          {
+            state: {
+              pendingOperation: true,
+              operationType: result.isEdit ? "update" : "create",
+              packageTitle: result.packageTitle,
+              opKey,
+            },
+          },
+        );
 
         // Continuar la operación en segundo plano (sin notificar aquí)
         result.operation.catch((err) => {
@@ -205,7 +214,14 @@ const NuevoPaquete = () => {
   };
 
   if (id && loading) return null;
-  if (id && error) return <ErrorState message={error} />;
+  if (id && error) {
+    return (
+      <div className="space-y-6 p-4 sm:p-6">
+        <BackLink respaldo={ROUTES.adminPackages} />
+        <ErrorState message={error} />
+      </div>
+    );
+  }
 
   const currentSection = sections.find((s) => s.id === activeSection);
   const progress = ((getCurrentSectionIndex() + 1) / sections.length) * 100;
@@ -215,19 +231,16 @@ const NuevoPaquete = () => {
   return (
     <>
       <div className="min-h-full bg-window">
-        <div className="sticky top-0 z-30 border-b border-border-subtle/60 bg-card">
+        <div className="sticky top-0 z-30 border-b border-border-subtle/60 bg-view">
           <div className="mx-auto max-w-7xl px-3 sm:px-4 lg:px-6 xl:px-8">
             <div className="flex h-14 items-center justify-between gap-2 sm:h-16 lg:grid lg:h-20 lg:grid-cols-3 lg:gap-4">
               {/* Sección izquierda - Botón atrás y título */}
               <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-4 lg:flex-initial">
-                <button
-                  type="button"
-                  onClick={() => navigate(ROUTES.adminPackages)}
-                  aria-label="Volver a paquetes"
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-control hover:bg-divider"
-                >
-                  <FiArrowLeft className="h-4 w-4 text-muted sm:h-5 sm:w-5" />
-                </button>
+                <BackLink
+                  respaldo={ROUTES.adminPackages}
+                  className="h-10 w-10 shrink-0 justify-center rounded-control text-muted hover:bg-divider"
+                  textoClassName="sr-only"
+                />
                 <div className="min-w-0 flex-1">
                   <h1 className="truncate text-lg font-bold text-fg sm:text-xl lg:text-2xl">
                     {id ? "Editar Paquete" : "Nuevo Paquete"}
@@ -459,7 +472,7 @@ const NuevoPaquete = () => {
                   noValidate
                   className="space-y-4 sm:space-y-6"
                 >
-                  <div className="rounded-card border border-border-subtle bg-card p-4 sm:rounded-card sm:p-6 lg:p-8">
+                  <div className="rounded-card border border-border-subtle bg-card px-4 pt-4 pb-10 sm:rounded-card sm:px-6 sm:pt-6 lg:px-8 lg:pt-8">
                     <div className="mb-4 flex items-center gap-3 sm:mb-6 sm:gap-4">
                       <div className="flex-shrink-0 rounded-control bg-accent/10 p-2 sm:rounded-card sm:p-3">
                         <span className="text-accent">
@@ -563,7 +576,10 @@ const NuevoPaquete = () => {
                     </div>
                   </div>
 
-                  <div className="sticky bottom-4 z-20 rounded-card border border-border-subtle bg-card p-3 sm:bottom-6 sm:rounded-card sm:p-4">
+                  <div
+                    data-barra-inferior
+                    className="sticky bottom-4 z-20 rounded-card border border-border-subtle bg-view p-3 sm:bottom-6 sm:rounded-card sm:p-4"
+                  >
                     <div className="flex items-center justify-between gap-2">
                       <button
                         type="button"

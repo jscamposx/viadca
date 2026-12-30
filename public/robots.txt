@@ -1,18 +1,5 @@
 User-agent: *
 Allow: /
-
-# Sitemaps
-Sitemap: https://viadca.app/sitemap.xml
-
-# Disallow admin areas
 Disallow: /admin
-Disallow: /login
-Disallow: /dashboard
 
-# Allow important pages
-Allow: /paquetes
-Allow: /destinos
-Allow: /contacto
-
-# Crawl delay (optional)
-Crawl-delay: 1
+Sitemap: https://viadca.app/sitemap.xml

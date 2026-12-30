@@ -1,5 +1,6 @@
 import { FiDollarSign, FiCalendar, FiAlertTriangle } from "react-icons/fi";
 import type { ReactNode } from "react";
+import { formatFechaLarga } from "@/shared/utils/dateHelpers";
 import { formatPrecio, sanitizeMoneda } from "@/shared/utils/priceUtils";
 import type { PaqueteDetallado } from "@/features/package/packageTypes";
 
@@ -77,11 +78,7 @@ const PackageInfo = ({ paquete }: { paquete: PaqueteDetallado }) => {
 
     if (isNaN(d.getTime())) return "Por confirmar";
 
-    return d.toLocaleDateString("es-MX", {
-      year: "numeric",
-      month: "long",
-      day: "numeric",
-    });
+    return formatFechaLarga(d);
   };
 
   const precioTotalFormatted = formatPrecio(paquete?.precio_total, moneda);

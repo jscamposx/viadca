@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { Link } from "react-router-dom";
 import {
   AnimatedSection,
   useSectionReveal,
@@ -7,6 +8,7 @@ import FaqSchema from "@/features/help/components/FaqSchema";
 import { useSEO } from "@/shared/hooks/useSEO";
 import Footer from "@/app/layout/Footer";
 import { useContactInfo } from "@/shared/hooks/useContactInfo";
+import { useRecordado } from "@/shared/hooks/useRecordado";
 import UnifiedNav from "@/app/layout/UnifiedNav";
 import { useContactActions } from "@/shared/hooks/useContactActions";
 import { SITE_ORIGIN } from "@/shared/siteOrigin";
@@ -215,7 +217,10 @@ export default function FaqPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
-      <main className="min-h-dvh bg-window px-4 pt-24 pb-12 sm:px-6 sm:pt-28 sm:pb-16 lg:px-8 lg:pt-28 lg:pb-20">
+      <main
+        id="main-content"
+        className="min-h-dvh bg-window px-4 pt-24 pb-12 sm:px-6 sm:pt-28 sm:pb-16 lg:px-8 lg:pt-28 lg:pb-20"
+      >
         <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-4">
           {/* Sidebar índice */}
           <aside className="hidden lg:col-span-1 lg:block">
@@ -226,12 +231,12 @@ export default function FaqPage() {
               <ul className="space-y-2 text-sm">
                 {toc.map((item) => (
                   <li key={item.id}>
-                    <a
-                      href={`#${item.id}`}
+                    <Link
+                      to={`#${item.id}`}
                       className="block rounded-control px-3 py-2 text-fg transition hover:bg-window hover:text-accent focus-visible:ring-2 focus-visible:ring-accent/30 focus-visible:outline-none"
                     >
                       {item.title}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -260,13 +265,13 @@ export default function FaqPage() {
             <div className="-mt-2 lg:hidden">
               <div className="no-scrollbar flex gap-2 overflow-x-auto py-2 pr-2">
                 {toc.map((item) => (
-                  <a
+                  <Link
                     key={item.id}
-                    href={`#${item.id}`}
+                    to={`#${item.id}`}
                     className="shrink-0 rounded-full bg-window px-3 py-1.5 text-sm text-fg ring-1 ring-border-subtle hover:bg-accent/10 hover:text-accent hover:ring-accent/30"
                   >
                     {item.title}
-                  </a>
+                  </Link>
                 ))}
               </div>
             </div>
@@ -377,6 +382,17 @@ function FaqCategorySection({
     threshold: 0.05,
     rootMargin: "0px 0px -10% 0px",
   });
+  const [abiertas, setAbiertas] = useRecordado<string[]>(`ayuda-${cat.id}`, []);
+  const alternar = (pregunta: string, abierta: boolean) => {
+    // Al volver nacen ya abiertas, y el navegador avisa igual: eso no es abrirlas.
+    if (abierta === abiertas.includes(pregunta)) return;
+    setAbiertas((previas) =>
+      abierta
+        ? [...previas, pregunta]
+        : previas.filter((otra) => otra !== pregunta),
+    );
+    if (abierta) onFaqClick(pregunta);
+  };
   return (
     <section
       ref={sectionRef}
@@ -408,9 +424,8 @@ function FaqCategorySection({
           >
             <details
               className="group overflow-hidden rounded-card border border-border-subtle bg-card transition-all duration-300 hover:border-accent/25"
-              onToggle={(e) =>
-                (e.target as HTMLDetailsElement).open && onFaqClick(f.q)
-              }
+              open={abiertas.includes(f.q)}
+              onToggle={(e) => alternar(f.q, e.currentTarget.open)}
             >
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 select-none focus-visible:outline-none sm:px-6">
                 <h3 className="text-base font-semibold text-fg transition-colors group-hover:text-accent sm:text-lg">

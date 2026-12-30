@@ -16,6 +16,9 @@ const ICONOS: Record<string, React.ComponentType<{ className?: string }>> = {
 /**
  * Panel de navegación en móvil: filas planas al estilo boxed list, en vez de
  * las tarjetas con sombra, degradado y escalado al hover que había antes.
+ *
+ * Cuelga de la cabecera (`top-full`) y llega hasta abajo de la pantalla, así que
+ * la sigue cuando se encoge sin que nadie tenga que medirla.
  */
 export type NavMobilePanelProps = DatosUsuarioNav & {
   abierto: boolean;
@@ -47,8 +50,7 @@ const NavMobilePanel = ({
     <nav
       id="nav-movil"
       aria-label="Navegación principal"
-      className="fixed inset-x-0 bottom-0 z-40 overflow-y-auto border-t border-border-subtle bg-view p-3 lg:hidden"
-      style={{ top: "var(--unified-nav-height, 4rem)" }}
+      className="absolute inset-x-0 top-full h-[calc(100dvh-100%)] overflow-y-auto border-t border-border-subtle bg-view p-3 lg:hidden"
     >
       {!hideNavLinks && (
         <ul className="space-y-1">

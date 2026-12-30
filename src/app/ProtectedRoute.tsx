@@ -1,8 +1,10 @@
-import { Navigate, useLocation, useNavigate } from "react-router-dom";
+import { Navigate, useLocation } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { useAuth } from "@/app/AuthContext";
 import type { ReactElement } from "react";
+import BackLink from "@/app/layout/BackLink";
 import { ROUTES } from "@/app/routes";
+import { buttonVariants } from "@/shared/components/ui/variants";
 import { queryKeys } from "@/shared/api/queryKeys";
 
 export type ProtectedRouteProps = {
@@ -16,7 +18,6 @@ const ProtectedRoute = ({
 }: ProtectedRouteProps) => {
   const { user, loading, isAuthenticated, updateProfile } = useAuth();
   const location = useLocation();
-  const navigate = useNavigate();
 
   // Verificación perezosa: si no hay usuario pero podría haber cookie válida, probar una vez
   const debeVerificar = !loading && !isAuthenticated();
@@ -41,14 +42,15 @@ const ProtectedRoute = ({
   }
 
   if (!isAuthenticated()) {
-    // Redirigir al login guardando la ubicación actual
-    return <Navigate to={ROUTES.login} state={{ from: location }} replace />;
+    // Sin `state`: un objeto nuevo en cada render hace que `Navigate` vuelva a
+    // navegar, y cada navegación pinta otra vez esta página. Era un bucle.
+    return <Navigate to={ROUTES.login} replace />;
   }
 
   // Verificar si el usuario está pre-autorizado - redirigir a página de espera
   if (
     user?.rol === "pre-autorizado" &&
-    location.pathname !== "/aprobacion-pendiente"
+    location.pathname !== ROUTES.pendingApproval
   ) {
     return <Navigate to={ROUTES.pendingApproval} replace />;
   }
@@ -77,12 +79,10 @@ const ProtectedRoute = ({
           <p className="mb-6 text-muted">
             No tienes permisos para acceder a esta página.
           </p>
-          <button
-            onClick={() => navigate(ROUTES.home)}
-            className="rounded-control bg-accent-bg px-4 py-2 font-semibold text-white transition-colors hover:bg-accent-bg"
-          >
-            Volver a Homepage
-          </button>
+          <BackLink
+            respaldo={ROUTES.home}
+            className={buttonVariants({ variant: "suggested" })}
+          />
         </div>
       </div>
     );

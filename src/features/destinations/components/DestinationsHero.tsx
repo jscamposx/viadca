@@ -1,85 +1,85 @@
-import { useCallback, useState } from "react";
-import { AnimatedSection } from "@/shared/hooks/useScrollAnimations";
+import { useEffect, useState } from "react";
+import { useMediaQuery } from "@/shared/hooks/useMediaQuery";
 import { usePrefersReducedMotion } from "@/shared/hooks/usePrefersReducedMotion";
+import { cn } from "@/shared/utils/cn";
+import { conexionLenta } from "@/shared/utils/conexionLenta";
 
-const fallbackImg = "/images/destinations-hero-fallback.jpg";
+const POSTER = "/videos/destinations-hero-poster.avif";
+const VIDEO = "/videos/destinations-hero.mp4";
 
+/**
+ * El héroe de `/paquetes`: a sangre, pero bajo, para que el buscador y las
+ * primeras tarjetas asomen sin hacer scroll.
+ *
+ * La foto se pinta siempre y desde el principio; el video (1,8 MB) es una
+ * mejora que se monta después del `load`, y solo en pantallas amplias, sin
+ * ahorro de datos y sin "reducir movimiento". El texto no lleva animación de
+ * entrada: retrasaba el LCP.
+ */
 const DestinationsHero = () => {
   const reducedMotion = usePrefersReducedMotion();
-  const [videoError, setVideoError] = useState(false);
-  const [canPlay, setCanPlay] = useState(false);
-
-  const videoRef = useCallback(
-    (vid: HTMLVideoElement | null) => {
-      if (vid && reducedMotion) {
-        vid.pause();
-      }
-    },
-    [reducedMotion],
+  const amplia = useMediaQuery("(min-width: 48rem) and (min-height: 34rem)");
+  const [cargado, setCargado] = useState(
+    () => document.readyState === "complete",
   );
+  const [reproduciendo, setReproduciendo] = useState(false);
+
+  useEffect(() => {
+    if (cargado) return;
+    const alCargar = () => setCargado(true);
+    window.addEventListener("load", alCargar, { once: true });
+    return () => window.removeEventListener("load", alCargar);
+  }, [cargado]);
+
+  const conVideo = cargado && amplia && !reducedMotion && !conexionLenta();
 
   return (
     <section
-      className="relative flex h-[55svh] min-h-[420px] w-full items-center justify-center overflow-hidden sm:h-[70svh] sm:min-h-[560px] lg:h-[80svh] lg:min-h-[680px]"
-      aria-label="Hero destinos"
+      className="relative flex h-[38svh] min-h-[260px] w-full items-end overflow-hidden bg-black sm:h-[44svh] sm:max-h-[460px] sm:min-h-[320px]"
+      aria-labelledby="titulo-paquetes"
     >
-      {/* Video / Imagen */}
-      {!videoError && (
+      <img
+        src={POSTER}
+        alt=""
+        width={1280}
+        height={720}
+        fetchPriority="high"
+        className="absolute inset-0 h-full w-full object-cover"
+      />
+      {conVideo && (
         <video
-          ref={videoRef}
-          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${canPlay ? "opacity-100" : "opacity-0"}`}
-          src="/videos/destinations-hero.mp4"
-          autoPlay={!reducedMotion}
+          className={cn(
+            "absolute inset-0 h-full w-full object-cover transition-opacity duration-700",
+            reproduciendo ? "opacity-100" : "opacity-0",
+          )}
+          src={VIDEO}
+          autoPlay
           muted
           loop
           playsInline
-          poster={fallbackImg}
-          onCanPlay={() => setCanPlay(true)}
-          onError={() => setVideoError(true)}
-          aria-label="Video de destinos destacados"
+          onPlaying={() => setReproduciendo(true)}
+          aria-hidden="true"
+          tabIndex={-1}
         />
       )}
-      {videoError && (
-        <img
-          src={fallbackImg}
-          alt="Destinos destacados"
-          className="absolute inset-0 h-full w-full object-cover"
-          loading="eager"
-        />
-      )}
+      <div
+        className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/45 to-black/30"
+        aria-hidden="true"
+      />
 
-      {/* Overlay simple y limpio - Sin degradados complejos */}
-      <div className="absolute inset-0 bg-black/40" aria-hidden="true" />
-
-      {/* Contenido */}
-      <div className="relative z-10 mx-auto max-w-7xl px-6 text-center text-white sm:px-6 lg:px-8">
-        <AnimatedSection animation="fadeUpPremium" delay={200}>
-          {/* Título principal */}
-          <h1 className="mb-5 text-[2.25rem] leading-[1.1] font-bold sm:mb-6 sm:text-5xl sm:leading-tight md:text-6xl lg:mb-8 lg:text-7xl xl:text-8xl">
-            <span className="mb-2 block text-white drop-shadow-lg sm:mb-3">
-              Descubre tu próximo
-            </span>
-            <span className="block text-accent-on-image drop-shadow-lg">
-              destino soñado
-            </span>
-          </h1>
-
-          {/* Descripción */}
-          <p className="mx-auto max-w-lg text-sm leading-relaxed font-light text-white/95 sm:max-w-xl sm:text-base lg:max-w-3xl lg:text-xl">
-            Encuentra experiencias únicas, filtra por tus intereses y diseña el
-            viaje perfecto.
-          </p>
-        </AnimatedSection>
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pb-7 text-center text-white sm:px-6 sm:pb-10 lg:px-8">
+        <h1
+          id="titulo-paquetes"
+          className="text-3xl leading-tight font-bold text-balance sm:text-4xl lg:text-5xl"
+        >
+          Descubre tu próximo{" "}
+          <span className="text-accent-on-image">destino soñado</span>
+        </h1>
+        <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-white/90 sm:text-base">
+          Compara destinos, duración y precios, y encuentra el viaje que va
+          contigo.
+        </p>
       </div>
-
-      {/* Mensaje de error del video */}
-      {videoError && (
-        <div className="absolute top-4 right-4 z-20 sm:top-6 sm:right-6">
-          <span className="rounded-control bg-destructive-bg/90 px-3 py-2 text-xs font-medium text-white backdrop-blur-sm sm:px-4 sm:text-sm">
-            Video no disponible
-          </span>
-        </div>
-      )}
     </section>
   );
 };

@@ -37,7 +37,8 @@ import type {
 
 /** Los campos por los que se puede ordenar la lista de usuarios. */
 type CampoDeOrden = "usuario" | "correo" | "rol" | "fechaCreacion";
-import { useUrlParam } from "@/shared/hooks/useUrlState";
+import { useRecordado } from "@/shared/hooks/useRecordado";
+import { useUrlPage, useUrlParam } from "@/shared/hooks/useUrlState";
 import ErrorScreen from "@/shared/components/ui/ErrorScreen";
 import { cn } from "@/shared/utils/cn";
 
@@ -45,8 +46,8 @@ const AdminUsersPage = () => {
   const fieldId = useId();
   const { user: currentUser } = useAuth();
   const { notify } = useNotifications();
-  // Búsqueda y filtros en la URL (regla 2.2): un filtrado del panel se
-  // puede recargar, deshacer con atrás y pasar a otro administrador.
+  // Búsqueda, filtros y página en la URL (regla 2.2): un filtrado del panel
+  // se puede recargar y pasar a otro administrador.
   const [searchTerm, setSearchTerm] = useUrlParam("q", "");
   const deferredSearch = useDeferredValue(searchTerm);
   const {
@@ -65,16 +66,19 @@ const AdminUsersPage = () => {
     totalItems,
     goToPage,
     isInitialized, // <-- añadido
-  } = useUsers(1, 10, deferredSearch);
-  const [roleFilter, setRoleFilter] = useUrlParam("rol", "todos");
+  } = useUsers(1, 10, deferredSearch, useUrlPage());
+  const [roleFilter, setRoleFilter] = useUrlParam("rol", "todos", {
+    conservaPagina: true,
+  });
   const [verificationFilter, setVerificationFilter] = useUrlParam(
     "verificacion",
     "todos",
+    { conservaPagina: true },
   );
-  const [sortConfig, setSortConfig] = useState<{
+  const [sortConfig, setSortConfig] = useRecordado<{
     key: CampoDeOrden;
     direction: "asc" | "desc";
-  }>({
+  }>("orden", {
     key: "usuario",
     direction: "asc",
   });
@@ -89,6 +93,9 @@ const AdminUsersPage = () => {
 
   // Estado de carga inicial para evitar bloquear el layout (mejora LCP)
   const isInitialLoading = loading && users.length === 0;
+
+  // El rol y la verificación filtran solo la página cargada.
+  const enEstaPagina = totalPages > 1 ? " en esta página" : "";
 
   // Función para limpiar todos los filtros
   const clearFilters = () => {
@@ -298,7 +305,7 @@ const AdminUsersPage = () => {
   }
 
   return (
-    <div className="min-h-full bg-window p-2 sm:p-4 md:p-5 lg:p-6 xl:p-8">
+    <div className="min-h-full bg-window px-2 pt-2 pb-20 sm:px-4 sm:pt-4 md:px-5 md:pt-5 lg:px-6 lg:pt-6 xl:px-8 xl:pt-8">
       <div className="mx-auto max-w-7xl">
         <AdminHeaderCard
           title="Gestión de Usuarios"
@@ -877,30 +884,19 @@ const AdminUsersPage = () => {
         {/* Lista de usuarios */}
         <div className="rounded-card sm:rounded-card">
           {!isInitialized || loading ? null : filteredUsers.length > 0 ? (
-            <>
-              <Suspense fallback={null}>
-                <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,300px),1fr))] gap-4 sm:gap-5 lg:gap-6">
-                  {filteredUsers.map((user) => (
-                    <UserCard
-                      key={user.id}
-                      user={user}
-                      currentUser={currentUser}
-                      handleRoleChange={handleRoleChange}
-                      setConfirmDialog={setConfirmDialog}
-                    />
-                  ))}
-                </div>
-              </Suspense>
-
-              {/* Paginación */}
-              <Pagination
-                currentPage={page}
-                totalPages={totalPages}
-                totalItems={totalItems || users.length}
-                itemsPerPage={limit}
-                onPageChange={goToPage}
-              />
-            </>
+            <Suspense fallback={null}>
+              <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,300px),1fr))] gap-4 sm:gap-5 lg:gap-6">
+                {filteredUsers.map((user) => (
+                  <UserCard
+                    key={user.id}
+                    user={user}
+                    currentUser={currentUser}
+                    handleRoleChange={handleRoleChange}
+                    setConfirmDialog={setConfirmDialog}
+                  />
+                ))}
+              </div>
+            </Suspense>
           ) : (
             // Estado vacío (solo cuando ya se inicializó y no hay resultados)
             <div className="rounded-card border border-border-subtle bg-card p-6 text-center sm:rounded-card sm:p-8 lg:p-12">
@@ -917,11 +913,11 @@ const AdminUsersPage = () => {
 
                 <p className="mb-6 text-sm leading-relaxed break-words text-muted sm:mb-8 sm:text-base">
                   {deferredSearch
-                    ? `No hay resultados para "${deferredSearch}".`
+                    ? `No hay resultados para "${deferredSearch}"${enEstaPagina}.`
                     : roleFilter !== "todos"
-                      ? `No hay usuarios con el rol "${roleFilter}".`
+                      ? `No hay usuarios con el rol "${roleFilter}"${enEstaPagina}.`
                       : verificationFilter !== "todos"
-                        ? `No hay usuarios ${verificationFilter === "verificado" ? "verificados" : "no verificados"}.`
+                        ? `No hay usuarios ${verificationFilter === "verificado" ? "verificados" : "no verificados"}${enEstaPagina}.`
                         : "Parece que no hay usuarios disponibles."}{" "}
                   Intenta ajustar los filtros de búsqueda o verifica que haya
                   usuarios registrados.
@@ -1008,6 +1004,15 @@ const AdminUsersPage = () => {
               </div>
             </div>
           )}
+
+          {/* También sin coincidencias: puede haberlas en otra página. */}
+          <Pagination
+            currentPage={page}
+            totalPages={totalPages}
+            totalItems={totalItems || users.length}
+            itemsPerPage={limit}
+            onPageChange={goToPage}
+          />
         </div>
 
         {/* Modal de confirmación */}

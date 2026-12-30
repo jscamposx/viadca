@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { parseResponse } from "@/shared/api/parseResponse";
+import { estadoDeError, parseResponse } from "@/shared/api/parseResponse";
 import { queryKeys } from "@/shared/api/queryKeys";
 
 export const obtenerPerfilValidado = async () => {
@@ -34,7 +34,10 @@ export const useProfileQuery = ({
       try {
         return await obtenerPerfilValidado();
       } catch (error) {
-        onUnauthorized?.();
+        // Solo un 401 dice que la sesión ya no vale. Un 500 o un corte de
+        // red dicen que la API falló: cerrar la sesión ahí obligaría a
+        // volver a entrar por una caída pasajera del backend.
+        if (estadoDeError(error) === 401) onUnauthorized?.();
         throw error;
       }
     },

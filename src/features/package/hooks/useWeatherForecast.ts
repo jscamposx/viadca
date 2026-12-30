@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import api from "@/shared/api";
 import { mensajeDeError } from "@/shared/api/parseResponse";
 import { queryKeys } from "@/shared/api/queryKeys";
+import { formatDiaCorto } from "@/shared/utils/dateHelpers";
 
 /** Una condición de OpenWeather, tal como la pinta la tarjeta. */
 export type CondicionDelClima = {
@@ -50,7 +51,9 @@ const agruparPronosticoPorDia = (
 
   list.forEach((reading) => {
     const date = new Date(reading.dt * 1000);
-    const dayKey = date.toISOString().split("T")[0] ?? "";
+    // El día local, que es con el que se rotula: el de UTC empieza en México a las
+    // seis de la tarde, y salían dos tarjetas con la fecha de hoy.
+    const dayKey = date.toDateString();
 
     if (!dailyData[dayKey]) {
       dailyData[dayKey] = {
@@ -80,7 +83,7 @@ const agruparPronosticoPorDia = (
 
     return {
       date: day.date,
-      day: day.date.toLocaleDateString("es-MX", { weekday: "short" }),
+      day: formatDiaCorto(day.date),
       dayNumber: day.date.getDate(),
       minTemp: Math.min(...day.temps),
       maxTemp: Math.max(...day.temps),

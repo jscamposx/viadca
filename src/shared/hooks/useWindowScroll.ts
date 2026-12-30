@@ -7,7 +7,6 @@ function suscribirScroll(onChange: () => void) {
 }
 
 const snapshotBoolServidor = () => false;
-const snapshotNumeroServidor = () => 0;
 
 /**
  * Indica si el desplazamiento vertical actual supera el umbral dado.
@@ -21,20 +20,5 @@ export function useScrolledPast(threshold: number): boolean {
     suscribirScroll,
     obtenerSnapshot,
     snapshotBoolServidor,
-  );
-}
-
-/**
- * Devuelve `window.scrollY` sincronizado mediante `useSyncExternalStore`.
- */
-export function useScrollY(): number {
-  const obtenerSnapshot = useCallback(
-    () => (typeof window !== "undefined" ? window.scrollY : 0),
-    [],
-  );
-  return useSyncExternalStore(
-    suscribirScroll,
-    obtenerSnapshot,
-    snapshotNumeroServidor,
   );
 }

@@ -20,7 +20,10 @@ const ContactMap = ({
     </div>
 
     <div className="flex flex-1 flex-col overflow-hidden rounded-card border border-border-subtle bg-card">
+      {/* Con `key`, otra dirección monta otro mapa. Cambiarle el `src` a este
+          añadiría una entrada al historial y "Volver" desharía solo el mapa. */}
       <iframe
+        key={mapaUrl}
         src={mapaUrl}
         className="min-h-[420px] w-full flex-1 border-0"
         loading="lazy"

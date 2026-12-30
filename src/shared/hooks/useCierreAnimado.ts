@@ -14,12 +14,11 @@ import { animacionesAsentadas } from "@/shared/utils/animacionesAsentadas";
  *
  *     {montado && <div className={cn("...", cerrando ? "animate-ventana-sale" : "animate-ventana-entra")} />}
  *
- * **Por que aqui no hace falta `flushSync`**, que `LightboxModal` si necesita:
- * alli el cierre lo dispara un manejador que lee `getAnimations()` en la misma
- * vuelta, antes de que React haya pintado la clase de salida. Aqui `cerrando`
- * se deriva del render (`montado && !abierto`), asi que cuando el efecto corre
- * el DOM **ya** lleva la clase puesta — React aplica las mutaciones antes de
- * los efectos. El orden lo garantiza el ciclo, no una llamada explicita.
+ * **Hay que leer `getAnimations()` con la clase de salida ya en el DOM.** Sin ella
+ * la lista trae la animacion de **entrada** —sigue ahi porque va con `both`—, que
+ * ya acabo: la espera cumple en 0 ms y la salida no se ve nunca. Aqui el orden lo
+ * da el ciclo de React: `cerrando` se deriva del render (`montado && !abierto`) y
+ * las mutaciones se aplican antes que los efectos.
  */
 export default function useCierreAnimado(
   abierto: boolean,

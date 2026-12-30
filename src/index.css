@@ -97,7 +97,11 @@
   background-color: rgb(148 163 184);
 }
 
-.leaflet-container {
+/* Con el `div`: `leaflet.css` llega con el mapa, después que esta hoja, y con la
+   misma especificidad ganaría. Buscar sus fuentes de sistema alarga el primer
+   layout del mapa. */
+div.leaflet-container,
+.leaflet-control-zoom a {
   font-family: inherit;
 }
 

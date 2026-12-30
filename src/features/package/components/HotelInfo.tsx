@@ -1,5 +1,5 @@
 import ImageCarousel from "./ImageCarousel";
-import { useState } from "react";
+import { useFotoAbierta } from "@/features/package/hooks/useFotoAbierta";
 import LightboxModal from "@/shared/components/ui/LightboxModal";
 import { FiStar } from "react-icons/fi";
 import type { HotelDePaquete } from "@/features/package/packageTypes";
@@ -21,8 +21,10 @@ const StarRatingDisplay = ({ rating }: { rating: number }) => {
 };
 
 const HotelInfo = ({ hotel }: { hotel?: HotelDePaquete | null }) => {
-  const [open, setOpen] = useState(false);
-  const [index, setIndex] = useState(0);
+  const { abrir, visor } = useFotoAbierta(
+    "fotoHotel",
+    hotel?.imagenes?.length ?? 0,
+  );
 
   // El corte va despues de los hooks: estaba antes, asi que al llegar el
   // hotel cambiaba el numero de hooks del componente entre dos renders.
@@ -53,8 +55,7 @@ const HotelInfo = ({ hotel }: { hotel?: HotelDePaquete | null }) => {
           emptyStateTitle="Sin fotos del hotel"
           emptyStateDescription="Las imágenes del hotel no están disponibles"
           enableSnap={true}
-          onRequestFullscreen={() => setOpen(true)}
-          onSlideChange={(i: number) => setIndex(i)}
+          onRequestFullscreen={abrir}
         />
       </div>
 
@@ -79,10 +80,7 @@ const HotelInfo = ({ hotel }: { hotel?: HotelDePaquete | null }) => {
                         ? `${import.meta.env.VITE_API_BASE_URL}${img.url}`
                         : "",
         )}
-        startIndex={index}
-        isOpen={open}
-        onClose={() => setOpen(false)}
-        onIndexChange={setIndex}
+        {...visor}
       />
     </div>
   );

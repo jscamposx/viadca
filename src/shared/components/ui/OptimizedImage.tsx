@@ -182,7 +182,11 @@ const OptimizedImage = ({
         } catch {
           // Silencioso; fallback sin versión
         }
-        const enrichedBase = { ...baseOptions, version };
+        const enrichedBase = {
+          ...baseOptions,
+          version,
+          cloudName: cloudinaryService.extractCloudName(effectiveSrc),
+        };
         return cloudinaryService.generateSrcSet(publicId, enrichedBase);
       }
     }
@@ -221,7 +225,9 @@ const OptimizedImage = ({
   const handleLoad = useCallback(
     (e: SyntheticEvent<HTMLImageElement>) => {
       setIsLoaded(true);
-      setHasError(false);
+      // `hasError` no se borra aquí: si lo que cargó es el respaldo, borrarlo
+      // vuelve a la URL optimizada que acaba de fallar y el ciclo
+      // 404 → respaldo → 404 no termina nunca.
       onLoad?.(e);
     },
     [onLoad],

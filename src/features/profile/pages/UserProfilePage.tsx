@@ -7,15 +7,14 @@ import {
   FiLock,
   FiRefreshCw,
   FiShield,
-  FiArrowLeft,
   FiActivity,
 } from "react-icons/fi";
-import { useLocation, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence, MotionConfig } from "framer-motion";
 import { useAuth } from "@/app/AuthContext";
 import { reducedMotionDe, useMotionStore } from "@/app/motionStore";
 import ProfilePreferencesCard from "@/features/profile/components/ProfilePreferencesCard";
 import authService from "@/shared/api/authService";
+import BackLink from "@/app/layout/BackLink";
 import { ROUTES } from "@/app/routes";
 import { usePageSeo } from "@/app/usePageSeo";
 import { cn } from "@/shared/utils/cn";
@@ -25,7 +24,6 @@ import { ProfileFormSchema } from "@/features/profile/schemas";
 import type { ProfileFormInput } from "@/features/profile/schemas";
 import { mensajeDeError } from "@/shared/api/parseResponse";
 import type { Usuario } from "@/shared/api/schemas/usuario";
-import { textoDeEstado } from "@/shared/utils/estadoDeRuta";
 
 /** Lo que se le enseña al administrador tras guardar. */
 type MensajeDeEstado = { type: "success" | "error" | "info"; text: string };
@@ -51,8 +49,6 @@ const UserProfilePage = () => {
   const preferenciaMovimiento = useMotionStore((estado) => estado.preferencia);
   const fieldId = useId();
   const { user, updateProfile } = useAuth();
-  const navigate = useNavigate();
-  const location = useLocation();
 
   // El perfil llega del backend con tres nombres posibles para lo mismo.
   const nombreGuardado = textoDe(
@@ -84,20 +80,6 @@ const UserProfilePage = () => {
   );
 
   // --- HANDLERS ---
-
-  const handleBack = () => {
-    const fromState = textoDeEstado(location.state, "from");
-    const referrer = document.referrer;
-    if (fromState) {
-      void navigate(fromState, { replace: true });
-      return;
-    }
-    if (referrer && new URL(referrer).origin === window.location.origin) {
-      void navigate(-1);
-      return;
-    }
-    void navigate(ROUTES.home, { replace: true });
-  };
 
   const enviar = async ({ nombre, correo }: ProfileFormInput) => {
     if (isInitialLoading) return;
@@ -208,19 +190,14 @@ const UserProfilePage = () => {
           <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
               {/* Botón Volver */}
-              <button
-                onClick={handleBack}
-                className="group mb-4 flex items-center gap-2 text-sm font-medium text-accent transition-colors hover:text-white"
-              >
-                <div className="rounded-full border border-accent/25 p-1 transition-colors group-hover:border-white">
-                  <FiArrowLeft />
-                </div>
-                Volver
-              </button>
+              <BackLink
+                respaldo={ROUTES.home}
+                className="-mt-3 mb-1 flex w-fit py-3 text-sm font-medium text-accent-fg hover:underline"
+              />
               <h1 className="text-3xl font-bold text-white md:text-4xl">
                 Mi Perfil
               </h1>
-              <p className="mt-2 text-sm text-accent">
+              <p className="mt-2 text-sm text-accent-fg">
                 Administra tu información personal, seguridad y preferencias.
               </p>
             </div>

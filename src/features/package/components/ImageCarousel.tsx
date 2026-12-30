@@ -97,16 +97,15 @@ const ImageCarousel = ({
   emptyStateTitle,
   emptyStateDescription,
   enableSnap = false,
-  onRequestFullscreen, // (urls: string[], startIndex: number)
-  onSlideChange, // (index: number)
+  onRequestFullscreen,
   disableMobileSwipe = false, // si true, en mobile se desactiva swipe horizontal y flechas
 }: {
   imagenes?: ImagenDePaquete[] | null;
   emptyStateTitle?: string;
   emptyStateDescription?: string;
   enableSnap?: boolean;
-  onRequestFullscreen?: (urls: string[], startIndex: number) => void;
-  onSlideChange?: (index: number) => void;
+  /** Recibe el sitio de la foto en `imagenes`. */
+  onRequestFullscreen?: (indice: number) => void;
   disableMobileSwipe?: boolean;
 }) => {
   const reducedMotion = usePrefersReducedMotion();
@@ -194,8 +193,12 @@ const ImageCarousel = ({
     : "";
   const snapSlide = snapEnabled ? "sm:snap-none snap-center" : "";
 
-  // Resolver URLs para fullscreen
-  const resolvedUrls = validImages.map((img) => getOptimizedImageUrl(img));
+  // Aquí faltan las que no han cargado, así que el número de la diapositiva no
+  // siempre es el de la foto.
+  const ampliar = (imagen?: ImagenDePaquete) => {
+    const indice = (imagenes ?? []).findIndex((otra) => otra === imagen);
+    onRequestFullscreen?.(Math.max(0, indice));
+  };
 
   return (
     <div className={`group relative h-full w-full ${snapWrapper}`}>
@@ -212,10 +215,7 @@ const ImageCarousel = ({
         swipeable={isMobile && disableMobileSwipe ? false : true}
         emulateTouch={isMobile && disableMobileSwipe ? false : true}
         selectedItem={currentSlide}
-        onChange={(index) => {
-          setCurrentSlide(index);
-          onSlideChange?.(index);
-        }}
+        onChange={setCurrentSlide}
         renderArrowPrev={(onClickHandler, hasPrev) =>
           isMobile && disableMobileSwipe ? null : (
             <CustomArrow
@@ -245,7 +245,7 @@ const ImageCarousel = ({
             <div
               key={imageId}
               role="presentation"
-              onClick={() => onRequestFullscreen?.(resolvedUrls, index)}
+              onClick={() => ampliar(imagen)}
               className={cn(
                 "relative h-full w-full",
                 snapSlide,
@@ -279,7 +279,8 @@ const ImageCarousel = ({
             aria-label="Ver a pantalla completa"
             onClick={(e) => {
               e.stopPropagation();
-              onRequestFullscreen?.(resolvedUrls, currentSlide);
+              // Si falla una estando en la última, el carrusel pasa a la primera.
+              ampliar(validImages[currentSlide] ?? validImages[0]);
             }}
             className="flex items-center justify-center rounded-full border border-white/20 bg-black/60 p-3 text-white hover:bg-black/70 sm:p-2"
           >

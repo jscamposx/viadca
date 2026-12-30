@@ -7,10 +7,11 @@ import {
   FiEye,
   FiEyeOff,
   FiLogIn,
-  FiArrowLeft,
   FiAlertCircle,
   FiCheckCircle,
 } from "react-icons/fi";
+import BackLink from "@/app/layout/BackLink";
+import { entradaActual } from "@/app/rastro";
 import { ROUTES } from "@/app/routes";
 import { usePageSeo } from "@/app/usePageSeo";
 import { useForm } from "react-hook-form";
@@ -60,9 +61,11 @@ const LoginPage = () => {
 
   const enviar = async (valores: LoginInput) => {
     setMessage("");
+    const entrada = entradaActual();
 
     try {
       const { usuario } = await login(valores);
+      if (entradaActual() !== entrada) return;
       if (usuario?.rol === "admin") {
         void navigate(ROUTES.admin, { replace: true });
       } else {
@@ -106,6 +109,7 @@ const LoginPage = () => {
   const isSuccessMessage =
     displayMessage.includes("verificación") ||
     displayMessage.includes("éxito") ||
+    displayMessage.includes("restablecida") ||
     displayMessage.includes("Bienvenido");
   const isDisabled = isSubmitting || cooldown > 0;
 
@@ -170,15 +174,8 @@ const LoginPage = () => {
             <p className="text-muted">Accede a tu cuenta</p>
           </div>
 
-          {/* Volver al inicio */}
           <div className="mb-6">
-            <Link
-              to={ROUTES.home}
-              className="group inline-flex items-center gap-2 font-medium text-muted transition-colors hover:text-fg"
-            >
-              <FiArrowLeft className="h-5 w-5 transition-transform group-hover:-translate-x-1" />
-              <span>Volver al inicio</span>
-            </Link>
+            <BackLink respaldo={ROUTES.home} />
           </div>
 
           {/* Contenedor del formulario con altura adaptable */}

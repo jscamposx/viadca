@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { useSEO } from "@/shared/hooks/useSEO";
 import { buttonVariants } from "@/shared/components/ui";
 import { cn } from "@/shared/utils/cn";
+import BackLink from "./layout/BackLink";
 import { ROUTES } from "./routes";
 
 /**
@@ -39,6 +40,9 @@ const NotFoundPage = () => {
         <Link to={ROUTES.packages} className={cn(buttonVariants())}>
           Ver paquetes
         </Link>
+      </div>
+      <div className="mt-6 empty:hidden">
+        <BackLink />
       </div>
     </main>
   );

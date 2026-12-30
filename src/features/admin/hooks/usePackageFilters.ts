@@ -69,8 +69,12 @@ export function usePackageFilters({ mayoristas }: Opciones) {
   const [mayorista, setMayorista] = useUrlParam<string>("mayorista", "");
   const [tipoProducto, setTipoProducto] = useUrlParam<string>("producto", "");
   const [soloFavoritos, setSoloFavoritos] = useUrlParam("favoritos", false);
-  const [precioMin, setPrecioMin] = useUrlParam<string>("precioMin", "");
-  const [precioMax, setPrecioMax] = useUrlParam<string>("precioMax", "");
+  const [precioMin, setPrecioMin] = useUrlParam<string>("precioMin", "", {
+    conservaPagina: true,
+  });
+  const [precioMax, setPrecioMax] = useUrlParam<string>("precioMax", "", {
+    conservaPagina: true,
+  });
   const [campoOrden, setCampoOrden] = useUrlParam<string>("orden", "");
   const [sentidoOrden, setSentidoOrden] = useUrlParam<string>("sentido", "");
 
@@ -181,7 +185,9 @@ export function usePackageFilters({ mayoristas }: Opciones) {
     orden,
     alternarOrden,
     tiposDeProducto,
-    filtrosDeBackend,
+    // Diferidos como la página, que cambia con ellos: si no, al filtrar desde la
+    // 3 se pediría antes la 3 de lo filtrado.
+    filtrosDeBackend: useDeferredValue(filtrosDeBackend),
     limpiar,
     hayFiltros,
   };

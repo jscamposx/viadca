@@ -138,25 +138,26 @@ antes de desmontar. Por eso el cierre se ve. Es justo la parte que el
 proyecto original resuelve a mano, porque ahí el `<dialog>` nativo se cierra
 de golpe y su `useAnimatedDialog` tiene que esperar a `getAnimations()` con
 un `flushSync` y un plazo de respaldo. **`LightboxModal` sí necesitó
-portar la espera entera**, y por eso es el caso interesante: es un portal
-propio con `if (!isOpen) return null`, así que en cuanto el padre voltea la
-bandera el nodo desaparece y no hay salida que ver — el mismo problema que
-el `<dialog>` nativo por otra vía. Sus tres vías de cierre pasan por un
-`cerrar` que se pone la clase de salida, espera a `getAnimations()` y
-entonces avisa al padre. Ahí el **fundido** va al contenedor (que pinta el
-fondo negro; escalarlo encogería el rectángulo) y la **escala** al
-envoltorio de la imagen, que no tiene transform propio porque el zoom se
-aplica al `<img>` de dentro.
+portar la espera**, y por eso es el caso interesante: es un portal propio,
+así que en cuanto `isOpen` pasa a falso el nodo desaparecería y no habría
+salida que ver — el mismo problema que el `<dialog>` nativo por otra vía.
+La lleva `useCierreAnimado`, la misma pieza que los menús: deja el nodo
+montado con la clase de salida, espera a `getAnimations()` y entonces lo
+quita. Ahí el **fundido** va al contenedor (que pinta el fondo negro;
+escalarlo encogería el rectángulo) y la **escala** al envoltorio de la
+imagen, que no tiene transform propio porque el zoom se aplica al `<img>`
+de dentro.
 
 Tres cosas de esa espera que conviene no re-descubrir:
 
-- **El `flushSync` no es optativo.** Leyendo `getAnimations()` sin haber
-  aplicado la clase de salida, lo que devuelve la lista es la animación de
-  **entrada** —sigue ahí porque va con `both`— y su `.finished` resuelve en
-  **0 ms**, porque ya acabó: la promesa cumpliría de inmediato y la salida
-  no se vería nunca. **En jsdom esto no se puede probar**, porque sin Web
-  Animations API el lector sale por su primer guard y las pruebas pasan con
-  `flushSync` y sin él. Se midió en el navegador.
+- **La clase de salida tiene que estar en el DOM antes de leer.** Sin ella,
+  lo que devuelve `getAnimations()` es la animación de **entrada** —sigue ahí
+  porque va con `both`— y su `.finished` resuelve en **0 ms**, porque ya
+  acabó: la promesa cumpliría de inmediato y la salida no se vería nunca. Lo
+  da el ciclo de React: `cerrando` se deriva del render y el efecto que lee
+  corre después. El visor lo hacía antes en un manejador, con `flushSync`, y
+  dejó de servir cuando "atrás" pasó a cerrarlo: ahí quien cierra es el
+  router, no un manejador suyo.
 - **El plazo de 400 ms no es hipotético.** Medido por accidente: con el
   panel oculto la animación se estrangula y los 167 ms declarados tardaron
   **1.195 ms**; visible dan 182. Una pestaña en segundo plano es el caso.
@@ -275,7 +276,7 @@ preview`), no solo en dev: `drop_console`, StrictMode y los chunks lazy solo se
 manifiestan ahí.
 
 1. `/` — héroe, carrusel, animaciones de scroll
-2. `/paquetes` — filtrar y paginar
+2. `/paquetes` — filtrar, ordenar y bajar hasta que salgan más tarjetas
 3. `/paquetes/<código-conocido>` — galería, mapa, clima
 4. `/contacto` — formulario
 5. `/preguntas-frecuentes` · `/terminos` · `/privacidad` · `/cookies`
@@ -487,11 +488,10 @@ incompleto era la única cosa que lo sostenía.
 Un efecto que no debe reejecutarse pero sí necesita el valor de ahora
 —un temporizador, una animación, una deduplicación— lee por ref.
 
-**Quedan tres `disable` en todo el repo**, cada uno con su razón escrita
-al lado: `useSEO` (ver abajo), `HotelFinder` (ver abajo) y
-`useHeaderHeight` en `useUnifiedNav`, que es el único **inevitable**:
-recibe el array de dependencias como parámetro, y la regla no puede
-analizar lo que llega de fuera.
+**Queda un `disable` de esta regla en todo el repo**, el de `useSEO` (ver
+abajo), con su razón escrita al lado. El de `HotelFinder` se fue al derivar
+su lista con `useMemo`, y el de `useHeaderHeight`, al quitarle el parámetro
+`deps`; ese hook ya no existe (ver "El coste de dibujar").
 Los dos que había sin razón escrita ya no están. El de `usePapelera`
 resultó evitable: el `useCallback` recorría `consultas` para llamar a las
 tres `refetch`, y `useQueries` devuelve un array nuevo en cada render.
@@ -539,7 +539,8 @@ depende de la _longitud_ de algo cuyo _contenido_ lee.
   mitad del valor de haberlo medido: la comprobación de fuera lee la lista
   vieja, pero la de dentro del `setAllHotels` —la "triple verificación"—
   reexamina contra `prev`, así que lo único que pasa es un `setState` que
-  se descarta. Ese es el segundo `disable`, con eso escrito al lado.
+  se descarta. Llevaba un `disable` con eso escrito al lado; hoy la lista se
+  deriva y ya no hay ni efecto ni `disable`.
 
 Y dos que eran ruido de verdad: una dependencia que el `useMemo` de
 `useNotifications` no usaba, y un `?? []` en `QueueStatusPanel` que creaba
@@ -548,10 +549,10 @@ no había datos (gratis en la práctica, porque reducir una lista vacía no
 cuesta, y con datos la referencia sí era estable).
 
 De paso, **`LightboxModal` mezclaba dos cosas en un efecto**: el listener
-de teclado y el bloqueo del scroll de la página. Ahora van separados, y la
-razón es concreta: si el efecto se reejecutara al cambiar un manejador,
-`originalOverflow` se leería ya como `"hidden"` y la limpieza dejaría
-**la página bloqueada al cerrar el visor**. Hay una prueba que lo fija.
+de teclado y el bloqueo del scroll de la página. Ahora van separados, porque
+no duran lo mismo: el teclado atiende mientras el visor está abierto, y el
+bloqueo (`useBodyScrollLock`) sigue hasta que acaba la salida. Hay una prueba
+que fija que al cerrarlo **la página se desbloquea**.
 Ese efecto además llevaba un `eslint-disable` sin razón escrita; ya no
 lleva ninguno.
 
@@ -763,14 +764,12 @@ Juntos dicen qué era: `React.lazy` **siempre** suspende la primera vez que se
 renderiza, aunque su módulo ya esté en memoria, y esa suspensión hacía que el
 `Suspense` de fuera reemplazara el `AnimatePresence` entero.
 
-Lo que **no** funcionó: `useDeferredValue` sobre la ubicación (307 y 303 ms —
-`<BrowserRouter>` navega con un `setState` normal; el `startTransition` de
-react-router 7.7 es de su router de datos); precargar los módulos a secas
-(309 ms, porque `lazy` tiene su propia caché); y mover el `Suspense` dentro de
-`AnimatePresence` (306 y 303 ms).
+Lo que **no** funcionó: `useDeferredValue` sobre la ubicación (307 y 303 ms);
+precargar los módulos a secas (309 ms, porque `lazy` tiene su propia caché); y
+mover el `Suspense` dentro de `AnimatePresence` (306 y 303 ms).
 
 Lo que sí: que `perezosa` **deje de pasar por `lazy`** en cuanto la precarga
-resuelve. Medido 0 ms en las cinco rutas públicas probadas, con los 11 chunks
+resuelve (se elige una vez por montaje, en `shared/utils/conPrecarga`). Medido 0 ms en las cinco rutas públicas probadas, con los 11 chunks
 de página todavía separados. De propina, la animación de salida de página
 **no llegaba a verse** en una primera visita; con esto sí corría (medido
 `translateY(-0.16px)` → `-3.17px`) — y hoy ese movimiento lo hace la
@@ -896,12 +895,7 @@ Portado de "Casa Inteligente". Tres cosas que no son obvias:
   pida. Hay dos pruebas, una por tipo de puntero.
 
 La salida se ve porque `useCierreAnimado` mantiene el nodo montado mientras
-dura. **Ahí no hace falta `flushSync`**, que `LightboxModal` sí necesita, y la
-diferencia merece quedar escrita: allí el cierre lo dispara un manejador que
-lee `getAnimations()` en la misma vuelta, antes de que React haya pintado la
-clase de salida; aquí `cerrando` se **deriva del render**, así que cuando el
-efecto corre el DOM ya la lleva puesta. Lo garantiza el ciclo de React, no una
-llamada explícita.
+dura, igual que en el visor de fotos (ver "Movimiento", en la sección 6).
 
 ### Precargar al apuntar, y el origen de vuelta en toda tarjeta
 
@@ -937,6 +931,10 @@ build, no solo por grep— ni un solo esqueleto. Esto se puede hacer **porque**
 la navegación espera: la página vieja cubre el hueco que antes tapaba un
 fantasma.
 
+Así quedó el 10 de diciembre. Desde el 17 hay tres excepciones: laten mientras
+llega su dato las fichas de cifras de `/admin` y las tarjetas de la portada, y
+gira el icono de "Actualizar" del panel.
+
 **Borrados**: `RouteFallback`, `Loading`, `FormSkeleton`, `PackageSkeleton`,
 `PackageListSkeleton`, `FaqPageSkeleton` (que ya no tenía importadores),
 `DestinationCardSkeleton`, los `renderSkeletonCards` de `/admin/usuarios` y
@@ -957,13 +955,14 @@ imágenes..." del carrusel, y las reglas `.skeleton-shimmer` y
    spinner y se queda el texto ("Guardando...", "Iniciando sesión..."), con el
    `aria-busy` que esos botones ya traían.
 
-**Lo que NO se quitó, y por qué.** Hay 31 `animate-pulse` vivos y **ninguno es
-una carga**: son puntos de 4 px que laten junto a un título, insignias y
-destellos decorativos. Casa Inteligente hace lo mismo —un ventilador que gira
-mientras está encendido, un icono de sincronía girando mientras comprueba—, así
-que la distinción es la del proyecto original: **animación de estado sí,
-animación de espera no.** Y el `aria-busy` del `<img>` que está cargando se
-queda: es invisible, es exacto, y no es una pantalla de carga.
+**Lo que NO se quitó, y por qué.** Hay 31 `animate-pulse` vivos y, salvo los de
+esas excepciones, **ninguno es una carga**: son puntos de 4 px que laten junto a
+un título, insignias y destellos decorativos. Casa Inteligente hace lo mismo —un
+ventilador que gira mientras está encendido, un icono de sincronía girando
+mientras comprueba—, así que la distinción es la del proyecto original:
+**animación de estado sí, animación de espera no.** Y el `aria-busy` del `<img>`
+que está cargando se queda: es invisible, es exacto, y no es una pantalla de
+carga.
 
 **Ojo con el método, que falló dos veces en esta misma pasada.** Un grep de
 `animate-pulse` con `-B4` **no** encuentra el fantasma cuyo `isLoading ?` está
@@ -987,6 +986,118 @@ De paso cayó un defecto: `refreshingVisual` en `/admin` se ponía a `true` y la
 línea siguiente llamaba a `window.location.reload()`, así que el estado no
 alcanzaba a hacer nada. Su único consumidor era el barrido de brillo de las
 fichas, y ese barrido además animaba un `@keyframes` que ya no existía.
+
+### El coste de dibujar: medido antes de tocar nada
+
+Medido con trazas del navegador sobre builds de producción, con el original y
+el cambio intercalados en la misma pasada. Escritorio es 1280×900; móvil,
+390×844.
+
+| Qué                                                   | Antes      | Ahora    |
+| ----------------------------------------------------- | ---------- | -------- |
+| GPU al recorrer el héroe, escritorio                  | 439 ms     | 239 ms   |
+| GPU al recorrer el héroe, móvil                       | 257 ms     | 180 ms   |
+| Estilo al recorrer el héroe, móvil                    | 194 ms     | 30 ms    |
+| Fotogramas perdidos en ese recorrido, escritorio      | 32         | 20       |
+| Tarea más larga del primer scroll, escritorio         | 49 ms      | 18 ms    |
+| Tarea más larga del primer scroll, móvil con CPU a ¼  | 112 ms     | 62 ms    |
+| Recálculos de estilo en 2 s, quieta y sin ver el pie  | 100–121    | 0–1      |
+| Tarea más larga al abrir la ficha de paquete, CPU a ¼ | 527 ms     | 232 ms   |
+| Bloqueo al bajar por la ficha, escritorio con CPU a ¼ | 329–348 ms | 46–53 ms |
+| JavaScript al bajar por la ficha, escritorio          | 839 ms     | 285 ms   |
+
+Las causas, y lo que se rompe si se deshacen:
+
+1. **Una animación CSS infinita no es gratis, se vea o no.** React escucha
+   `animationiteration` en la raíz, así que cada vuelta de cada una despierta al
+   hilo principal. Los 25 `animate-pulse` del pie recalculaban el estilo unas 50
+   veces por segundo en todas las páginas con pie; bloqueando ese oyente, cero, con
+   las 25 corriendo. Ahora laten solo a la vista, con `useEnVista`, y ahí cuestan
+   lo mismo que antes. `content-visibility` también las paraba, pero obliga a
+   estimar el alto del pie: en móvil la barra de progreso de `/paquetes` salía
+   adelantada.
+2. **Una variable CSS escrita en `<html>` recalcula la página entera.**
+   `--unified-nav-height` se reescribía en cada fotograma mientras la cabecera
+   se encogía: casi la mitad del coste de estilo al bajar por `/terminos`. Ya no
+   existe: el menú móvil cuelga de la cabecera (`top-full`) y quien necesita el
+   alto lo lee en el momento.
+3. **El pin y el `scrub` del héroe van en dos `ScrollTrigger`.** En uno solo,
+   cada `refresh()` renderiza la animación hasta el final y de vuelta, por si
+   moviera el elemento fijado. Esta mueve a sus hijos. Los dos llevan
+   `refreshPriority`: al volver a la portada se crean después que los de las
+   secciones, y sin él esas entradas corrían 2.250 px antes, sin verse.
+4. **Lo que cambia de tamaño en cada fotograma arrastra lo que lleva dentro.**
+   En el héroe crecen la caja del vídeo y el panel, y con ellos se repintaban un
+   póster que el vídeo ya tapaba y una capa de texto a pantalla completa, y se
+   recolocaba un párrafo línea a línea. El contenido mide ahora desde el
+   principio lo que medirá al final, y el panel lo destapa.
+5. **Las secciones de debajo del héroe entran de una en una**
+   (`MontajeEscalonado`). Juntas eran la tarea más larga de la portada, justo en
+   el primer gesto de scroll. Van en **un solo trozo y sin `lazy` por sección**:
+   con ocho `lazy` tardaban 2,8 s, porque cada tanda volvía a enseñar el
+   `fallback` y React tarda 300 ms en retirarlo. Cuando lo que falta es la altura
+   entran de golpe: con un `#ancla`, al volver a una portada a medias, o con una
+   tecla si el trozo ya está, que Fin baja hasta donde llegue la página.
+6. **Lo que cambia en cada fotograma no es estado de la página.** La ficha de
+   paquete guardaba en su raíz la posición del scroll y la foto del carrusel, que
+   pasa sola cada ocho segundos: cada cambio recalculaba la ficha entera, mapa
+   incluido. Ahora la barra y la portada son piezas aparte (`PackageTopBar`,
+   `PackageHero`), el carrusel ya no avisa de cada foto y el paralaje se escribe
+   directo en el elemento, con `useParalaje`. La dirección cuenta igual: la foto
+   abierta en el visor va en ella, y leyéndola en la página, cada foto recalculaba
+   la ficha y reescribía el `<head>`, que lleva la hora. Con lo que se ve en un
+   `memo` (`Ficha`), en un teléfono con la CPU a ¼, abrir una foto baja de 120 a
+   79 ms y pasar a la siguiente, de 71 a 42.
+7. **El primer `Intl` con `es-MX` de cada visita cuesta 13–34 ms, y unos 55 con
+   la CPU a ¼**, y da igual cuál sea: un número, una fecha o un día de la semana.
+   Quitar solo uno pasa el coste al siguiente. Por eso los precios, las fechas y la
+   hora que lee el visitante se escriben a mano (`priceUtils`, `dateHelpers`), y
+   sus pruebas los comparan con `Intl`. Quedan con `Intl` la pastilla del filtro de
+   precio de `/paquetes` y el "Miembro desde" de `/perfil`.
+8. **La ficha entra por tandas y en el orden del documento.** Con varios
+   `MontajeEscalonado` en paralelo, la tarjeta del precio entraba antes que las
+   secciones que lleva encima y saltaba con cada una: CLS de 0,356 al bajar nada
+   más abrir, en un teléfono. Anidados, el de fuera espera al de dentro. Y la
+   portada entra a la vez que la primera sección: si no, la barra de scroll sale
+   un fotograma tarde y corre el título 7 px. Entra de golpe si hay un scroll que
+   recuperar, con una tecla, y si en dos segundos no llega ningún fotograma: en
+   una pestaña de fondo el navegador no los pinta.
+9. **Cargar Leaflet y crear el mapa caían juntos en plena bajada**, a unos 100 ms
+   cada cosa con la CPU a ¼. Su código se pide ahora en un rato libre, salvo con una
+   red lenta (`RouteMapDeferred`). Y el mapa usa la fuente de la app: `index.css` ya lo
+   decía, pero `leaflet.css` llega después y ganaba, y en Linux buscar sus fuentes
+   de sistema alargaba su layout de 12 a 39 ms.
+
+**Se probó y no compensa**: quitar el `backdrop-blur` de las tarjetas de la ficha
+(la GPU sube de 190 a 208 ms), parar el paralaje cuando la portada ya no se ve,
+cambiar la lectura de `scrollY` de `useScrolledPast` por un
+`IntersectionObserver`, y aislar el mapa con `contain-strict`. No bajan nada que
+se distinga del ruido.
+
+**Elegir el componente una vez por montaje destapó otra cosa.** `conPrecarga` lo
+hace para no desmontar la página a media escritura, y ese desmontaje era lo único
+que limpiaba la ficha al pasar de un paquete a otro. Por eso su ruta lleva `key`.
+
+Seis trampas del banco de pruebas, todas sufridas:
+
+- **El vídeo del héroe puede estar muerto y no se nota**: se ve el póster y las
+  cifras salen buenas. Aquí hace falta `--disable-accelerated-video-decode`.
+- **El layout de la primera carga engaña en Linux**: 248 ms en un proceso nuevo
+  y 21 ms en la carga siguiente. Es la búsqueda de fuentes del sistema.
+- **El gesto táctil sintético de CDP no desplaza.** Hay que mandar los eventos
+  de un dedo, con `Input.dispatchTouchEvent`.
+- **Dos scripts con el mismo puerto de depuración se controlan el navegador
+  mutuamente**, y lo que sale son fallos que no existen.
+- **Una tarea larga suelta suele ser la máquina, no la página.** Se intercalan
+  las corridas, se comparan medianas y se anota la carga del equipo.
+- **Una ficha sin sus datos mide la pantalla de error**, y sale rapidísima. Hay que
+  servirle las respuestas de la API, grabadas.
+
+**Lo que queda está en la carga**, no en el dibujado. Con la CPU a ¼ la portada
+gasta unos 360 ms en JavaScript: 124 son React, unos 65 son cargar axios y Zod
+para pedir los datos de contacto, y 27, `tailwind-merge` al arrancar. En la ficha
+queda crear el mapa: unos 90 ms, una vez por visita, al acercarse. Medido solo en
+Chromium.
 
 ### Contar `<h1>` con grep no cuenta `<h1>` pintados
 
@@ -1236,9 +1347,9 @@ Deuda conocida, con dueño asignado por fase:
   que no está en el DOM de forma sincrónica, y **no pinta ningún nombre**
   —solo correo, rol, verificación y fechas—, que es lo que hizo fallar la
   primera versión de la prueba.
-  **Lo que no está verificado por render**: `AdminMayoristasPage`, que no
-  tiene prueba de página. Ahí el cambio es un intercambio de JSX que
-  sostienen `tsc`, el linter y el build.
+  **Lo que no está verificado por render**: el aviso de error de
+  `AdminMayoristasPage`, que su prueba de página no cubre. Ahí el cambio es un
+  intercambio de JSX que sostienen `tsc`, el linter y el build.
 - **`nginx.conf` es una plantilla, no está desplegada**: su `server_name` lleva
   el esquema `https://` (sintaxis inválida en nginx), los certificados están
   comentados y el `root` apunta a un nombre de proyecto viejo. **No hay nginx
@@ -1303,9 +1414,11 @@ Deuda conocida, con dueño asignado por fase:
     `<a>` es `inline`. **Medido**: con `block` + `text-center` la caja es
     idéntica —400×48, mismo fondo, mismo radio— y lo único que cambia es
     `display`.
-  - **Los tres respaldos de "volver atrás"** pasan a `navigate(ROUTES.home)`.
-    El `window.history.back()` de la rama buena **no era una infracción**: es
-    navegación de historial, no recarga, y react-router la oye por `popstate`.
+  - **Los tres respaldos de "volver atrás"** pasaron a `navigate(ROUTES.home)`,
+    y hoy todo "Volver" de la app es `app/layout/BackLink`, que retrocede hasta
+    la página de la que se vino. Mirar `document.referrer` no servía: en una
+    SPA no cambia al navegar. Ver "Volver y subir" en
+    `docs/06-navegacion-y-rendimiento.md`.
   - **El botón de reintentar** llamaba a `window.location.reload()`, que
     recargaba la aplicación entera para repetir **una** petición. Ahora es el
     `refetch` de la consulta, que `usePackage` no exponía; añadirlo es
@@ -1316,8 +1429,8 @@ Deuda conocida, con dueño asignado por fase:
     marcador **sobrevive** —con el título ciclando "Error → Cargando →
     Error"—. Esa rama sí es alcanzable sin backend, justo porque el backend
     está caído.
-    Los `window.location` que quedan en el archivo son **lecturas** (compartir,
-    copiar el enlace, comparar el origen del `referrer`), no navegaciones.
+    Los `window.location` que quedan en el archivo son **lecturas** (compartir
+    y copiar el enlace), no navegaciones.
 - **`max-lines` no existe, y la sección 3 habla como si existiera.** Esa
   sección dice "150 avisa (`warn`), 400 es techo duro (`error`)" y **no lo
   impone nada**: la regla nunca se configuró, y hoy hay **12 archivos sobre
@@ -1510,12 +1623,11 @@ verificar. Todas las suites viven bajo `src/test/` espejando la estructura de
   pruebas pasan igual con el defecto puesto, porque el efecto solo se duplica
   ahí. Es la versión automática de haber contado los POST en la pestaña de
   red.
-- `LightboxModal`, por la misma razón que las de admin: vive en la ficha
-  de un paquete y sin API no se puede abrir a mano. Fija con qué se
-  cierra y con qué se amplía, que **pulsar la imagen no cierra**, y las
-  cinco del foco: que el ciclo envuelve por los dos lados, que vuelve
-  dentro si se escapa, y que al cerrar el foco regresa a lo que abrió el
-  visor.
+- `LightboxModal`: con qué se cierra y con qué se amplía, que **pulsar la
+  imagen no cierra**, los gestos con los dedos, y el foco: que el ciclo
+  envuelve por los dos lados, que vuelve dentro si se escapa, y que al cerrar
+  regresa a lo que abrió el visor. Que "atrás" lo cierra va en
+  `useFotoAbierta.test.tsx`, contra el router y el historial de verdad.
 - **`muelle`** (`spring.test.ts`), que hace dos trabajos: **es** el
   generador de los tokens de movimiento —sus snapshots son los valores del
   `:root`— y fija las invariantes de la curva, porque un `linear()` mal
@@ -1526,13 +1638,11 @@ verificar. Todas las suites viven bajo `src/test/` espejando la estructura de
   del consumidor no las pisa. Y dos de `cn()` sobre esas animaciones, con
   su control: fue el control, al fallar, el que destapó que a twMerge le
   faltaba la escala declarada.
-- **El cierre diferido del visor** (en `LightboxModal.test.tsx`): que al
-  cerrar se ponen las clases de salida **antes** de avisar al padre, que
-  cerrar dos veces avisa una, y que una animación que no acaba se rescata
-  con el plazo. Las tres de cierre que ya había **fallaron** al diferirlo y
-  ahora llevan `await`. Con una sonda que cierra de golpe fallan las tres
-  nuevas de diferido y **pasa** la de las clases de entrada: por eso esa va
-  aparte, porque habría pasado igual con la función desactivada.
+- **La salida del visor** (en `LightboxModal.test.tsx`): que al cerrarse se
+  ponen las clases de salida y se va cuando acaban, que sale con la foto que
+  tenía, que una animación que no acaba se rescata con el plazo, y que al
+  volver deslizando se va en el acto. Con una sonda que lo quita de golpe
+  fallan cuatro y **pasa** la de las clases de entrada: por eso esa va aparte.
 - Los cuatro subformularios del paquete que escriben campos
   (`BasicInfoForm`, `PricingForm`, `MayoristasForm`,
   `UsuariosVisibilidadForm`), montados sobre el mismo React Hook Form
@@ -1741,12 +1851,11 @@ campo. Pasan a `<span>`, que es lo que son. El de "Calificación", además,
 el valor por defecto del `<legend>` de `StarRating`); ahora se le pasa
 `label="Calificación"` y coinciden.
 
-**El visor se verificó en dos capas, porque no se puede recorrer a mano
-aquí** (vive en la ficha de un paquete y la API no responde):
-`LightboxModal.test.tsx` fija el comportamiento —Escape, el botón Cerrar,
-que el fondo cierra, que **la imagen no cierra**, el zoom por botón y por
-doble clic, y las flechas—; y el apilado se midió con
-`elementFromPoint` sobre el DOM real volcado contra el CSS del build.
+**El visor se verificó en dos capas**: `LightboxModal.test.tsx` fija el
+comportamiento —Escape, el botón Cerrar, que el fondo cierra, que **la imagen
+no cierra**, el zoom por botón y por doble clic, y las flechas—; y el apilado
+se midió con `elementFromPoint` sobre el DOM real volcado contra el CSS del
+build.
 
 **Ese apilado es la parte que no se podía razonar a ojo.** El envoltorio
 de la imagen es un hijo flex **estático**, y un estático pinta por debajo
@@ -1776,11 +1885,16 @@ atributos están bien puestos.
 
 **Por qué a mano y no con la primitiva `Dialog` de Radix**, que es lo que
 dice la excepción razonada 3: convertirlo es reestructurar un widget de
-gestos —pinza, arrastre y doble toque, con `addEventListener` y
-`preventDefault` sobre `imgWrapperRef`— y esos gestos **no se pueden
-verificar en este entorno**: piden un dispositivo táctil y la ficha de un
-paquete, que pide backend. Lo roto era el foco, no el resto. Si algún día
-el visor se lleva a Radix, ese efecto se borra entero.
+gestos —pinza, arrastre y doble toque—, y lo roto era el foco, no el resto.
+Si algún día el visor se lleva a Radix, ese efecto se borra entero.
+
+**Los gestos sí se pueden probar aquí**, y esta nota decía que no: con la API
+simulada, y dedos emulados por CDP (`Input.dispatchTouchEvent`). Así salieron
+cuatro defectos que con el ratón no se ven: deslizar a la foto anterior era
+además el "atrás" del navegador; juntar dos dedos pasaba de foto, porque el
+primero ya contaba como deslizar; ampliar en un teléfono partía del tamaño real
+de la foto (×9,4 con una de 1.600 px, en vez de ×2); y el doble toque se
+deshacía solo, con el `dblclick` que llega detrás.
 
 **Y lo que no se podía razonar leyendo: el filtro de visibilidad.** Las
 flechas están **duplicadas** —una pareja `hidden md:flex` y otra
@@ -1795,23 +1909,25 @@ hijo dentro de un padre con `display: none` devuelve el display **propio
 del hijo** —`flex`, no `none`—. Las dos flechas ocultas pasaban el
 filtro. Hay que **recorrer los ancestros**.
 `offsetParent === null` también lo resolvería en el navegador, pero en
-jsdom es **siempre** `null`: dejaría la lista vacía y las cinco pruebas
+jsdom es **siempre** `null`: dejaría la lista vacía y las pruebas
 del trap pasarían sin comprobar nada. El recorrido vale en los dos sitios
 — sin CSS cargado nada está oculto, así que en las pruebas pasan todos.
 
 **Verificado en los dos lados del breakpoint**, contra el build: 6 botones
 en el DOM y **4 paradas** a 1024 px (las dos móviles fuera) y **4** a
 375 px (las dos de escritorio fuera). Nunca una invisible.
-Las cinco pruebas fijan el ciclo —envuelve por los dos lados, devuelve el
+Las pruebas del foco fijan el ciclo —envuelve por los dos lados, devuelve el
 foco si se escapa fuera, y lo restituye a lo que abrió el visor— y
-**fallan las cinco** con el trap quitado; las ocho que ya había pasan en
-los dos casos.
+**fallan todas** con el trap quitado; las demás del visor pasan en los dos
+casos.
 
 ### La regla 2.5, medida: cero derivados en `useState`
 
 Es la única regla de la sección 2 que ningún linter ve. Medida buscando
 efectos cuyo cuerpo es **solo** llamadas a `setX`, que es la forma del
-anti-patrón: seis candidatos, **ninguno** es un derivado.
+anti-patrón: seis candidatos, **ninguno** es un derivado. Hoy ya no son efectos:
+los tres de búsqueda usan `useDeferredValue` y el resto ajusta el estado en el
+render.
 
 - Dos cierran menús al navegar (`UnifiedNav`) y uno vacía una lista al
   cambiar de destino (`HotelFinder`): son **efectos secundarios**, no

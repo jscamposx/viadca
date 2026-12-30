@@ -1,6 +1,8 @@
-import { lazy } from "react";
 import type { ComponentType } from "react";
 import { matchPath } from "react-router-dom";
+
+import { rutaLegible } from "@/app/routes";
+import { conPrecarga } from "@/shared/utils/conPrecarga";
 
 /**
  * Las rutas perezosas, con su cargador apuntado por ruta.
@@ -14,63 +16,24 @@ import { matchPath } from "react-router-dom";
  * `await preloadRoute(...)` antes de correr el movimiento, y por eso su
  * fallback de ruta casi nunca llega a verse.
  */
-type CargadorDePagina = () => Promise<{ default: ComponentType }>;
-
 type Entrada = {
   ruta: string;
-  cargar: CargadorDePagina;
-  /** El componente, una vez cargado. Mientras es `null` se usa el `lazy`. */
-  resuelto: ComponentType | null;
-  enCurso: Promise<unknown> | null;
+  precargar: () => Promise<boolean>;
   /** Si entra en la precarga ociosa. El panel de admin no. */
   publica: boolean;
 };
 
 const entradas: Entrada[] = [];
 
-const iniciar = (entrada: Entrada) => {
-  entrada.enCurso ??= entrada
-    .cargar()
-    .then((modulo) => {
-      entrada.resuelto = modulo.default;
-    })
-    .catch(() => {
-      // Una precarga que falla no es un error: significa que esa navegación
-      // volverá a pasar por el `lazy`, que es el camino correcto de siempre.
-      entrada.enCurso = null;
-    });
-  return entrada.enCurso;
-};
-
-/**
- * `lazy`, pero que **deja de suspender** en cuanto su módulo está cargado.
- *
- * `React.lazy` suspende **siempre** la primera vez que se renderiza, aunque
- * el módulo ya esté en memoria. Eso está medido: era el origen del destello
- * de 306 ms al navegar, y dura lo mismo con el chunk precargado que sin él.
- * Así que lo que hace falta no es tener el módulo, es **no pasar por `lazy`**.
- */
+/** Una página en su propio trozo, apuntada en el registro. Ver `conPrecarga`. */
 export const perezosa = (
   ruta: string,
-  cargar: CargadorDePagina,
+  cargar: () => Promise<{ default: ComponentType }>,
   { publica = true }: { publica?: boolean } = {},
 ) => {
-  const entrada: Entrada = {
-    ruta,
-    cargar,
-    resuelto: null,
-    enCurso: null,
-    publica,
-  };
-  entradas.push(entrada);
-
-  const Perezoso = lazy(cargar);
-
-  const Pagina = () => {
-    const Resuelto = entrada.resuelto;
-    return Resuelto ? <Resuelto /> : <Perezoso />;
-  };
-  return Pagina;
+  const { Componente, precargar } = conPrecarga(cargar);
+  entradas.push({ ruta, precargar, publica });
+  return Componente;
 };
 
 /**
@@ -82,15 +45,20 @@ export const perezosa = (
  *
  * Si no hay entrada que case —una URL inventada, que cae en el 404— no hay
  * nada que esperar y resuelve de inmediato.
+ *
+ * Dice si llegó: `false` es que la página no se puede montar.
  */
 export const precargarRuta = async (pathname: string) => {
+  const ruta = rutaLegible(pathname);
   const casan = entradas.filter(
     (entrada) =>
-      matchPath({ path: entrada.ruta, end: true }, pathname) !== null ||
-      matchPath({ path: entrada.ruta, end: false }, pathname) !== null,
+      matchPath({ path: entrada.ruta, end: true }, ruta) !== null ||
+      matchPath({ path: entrada.ruta, end: false }, ruta) !== null,
   );
-  if (casan.length === 0) return;
-  await Promise.all(casan.map(iniciar));
+  const llegaron = await Promise.all(
+    casan.map((entrada) => entrada.precargar()),
+  );
+  return llegaron.every(Boolean);
 };
 
 /** Las públicas, para pedirlas en tiempo ocioso tras la carga inicial. */
@@ -98,6 +66,6 @@ export const precargarPublicas = () => {
   entradas
     .filter((entrada) => entrada.publica)
     .forEach((entrada) => {
-      void iniciar(entrada);
+      void entrada.precargar();
     });
 };

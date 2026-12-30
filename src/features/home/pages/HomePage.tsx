@@ -1,30 +1,19 @@
-import {
-  Suspense,
-  lazy,
-  useCallback,
-  useEffect,
-  useState,
-  type ReactNode,
-} from "react";
+import { Suspense, useCallback, useState } from "react";
 import { useLocation } from "react-router-dom";
+import type { FooterProps } from "@/app/layout/Footer";
 import UnifiedNav from "@/app/layout/UnifiedNav";
+import { indiceActual, scrollDe } from "@/app/rastro";
 import { useContactInfo } from "@/shared/hooks/useContactInfo";
 import { useSEO } from "@/shared/hooks/useSEO";
 import Hero from "@/features/home/components/Hero";
 import { SITE_ORIGIN } from "@/shared/siteOrigin";
+import { conPrecarga } from "@/shared/utils/conPrecarga";
 
-const Carousel = lazy(() => import("@/features/home/components/Carousel"));
-const Features = lazy(() => import("@/features/home/components/Features"));
-const GrowthSection = lazy(
-  () => import("@/features/home/components/GrowthSection"),
-);
-const Reviews = lazy(() => import("@/features/home/components/Reviews"));
-const GetStartedSection = lazy(
-  () => import("@/features/home/components/GetStartedSection"),
-);
-const LegalFoot = lazy(() => import("@/features/home/components/LegalFoot"));
-const Logos = lazy(() => import("@/features/home/components/Logos"));
-const Footer = lazy(() => import("@/app/layout/Footer"));
+const {
+  Componente: SeccionesDeInicio,
+  precargar: pedirSecciones,
+  cargado: hayTrozo,
+} = conPrecarga(() => import("@/features/home/components/SeccionesDeInicio"));
 
 const EVENTOS_DE_DESPLAZAMIENTO: Array<keyof WindowEventMap> = [
   "scroll",
@@ -33,61 +22,60 @@ const EVENTOS_DE_DESPLAZAMIENTO: Array<keyof WindowEventMap> = [
   "keydown",
 ];
 
-/** Recalcula ScrollTrigger cuando las secciones diferidas terminan de montarse. */
-const RefrescarScrollTrigger = () => {
-  useEffect(() => {
-    let cancelado = false;
-    void import("gsap/ScrollTrigger")
-      .then(({ ScrollTrigger }) => {
-        if (cancelado) return;
-        ScrollTrigger.refresh(true);
-      })
-      .catch(() => {});
-    return () => {
-      cancelado = true;
-    };
-  }, []);
-  return null;
-};
-
-/** Monta las secciones bajo el pliegue al interactuar, acercarse al viewport o abrir un `#ancla`. */
-const SeccionesBajoPliegue = ({ children }: { children: ReactNode }) => {
-  const [visible, setVisible] = useState(
+/**
+ * Monta las secciones bajo el pliegue al interactuar, al acercarse al viewport,
+ * al abrir un `#ancla` o al volver a una portada que se dejó a medias: sin
+ * ellas la página es más corta que la posición a la que hay que volver.
+ *
+ * Al interactuar o acercarse entran de una en una: todas juntas eran la tarea
+ * más larga de la home, y caía justo en el primer gesto de scroll. En los demás
+ * casos entran de golpe, porque ahí lo que falta es la altura.
+ */
+const SeccionesBajoPliegue = (pie: FooterProps) => {
+  const [conPrisa, setConPrisa] = useState(
     () =>
       typeof IntersectionObserver === "undefined" ||
-      (typeof window !== "undefined" &&
-        (window.location.hash.length > 0 || window.scrollY > 0)),
+      window.location.hash.length > 0 ||
+      window.scrollY > 0 ||
+      Boolean(scrollDe(indiceActual())),
   );
+  const [visible, setVisible] = useState(conPrisa);
 
-  const sentinelRef = useCallback(
-    (node: HTMLDivElement | null) => {
-      if (visible || !node || typeof IntersectionObserver === "undefined") {
+  const sentinelRef = useCallback((node: HTMLDivElement | null) => {
+    if (!node) return;
+    const activar = (ev?: Event) => {
+      // Fin baja hasta donde llegue la página cuando acabe este manejador. Con
+      // el trozo en memoria da tiempo a que estén todas.
+      if (ev?.type === "keydown" && hayTrozo()) {
+        setConPrisa(true);
+        setVisible(true);
         return;
       }
-      const activar = () => {
-        setVisible(true);
-      };
-      const observer = new IntersectionObserver(
-        (entries) => {
-          if (entries.some((entry) => entry.isIntersecting)) {
-            activar();
-          }
-        },
-        { rootMargin: "200px 0px" },
-      );
-      observer.observe(node);
-      for (const ev of EVENTOS_DE_DESPLAZAMIENTO) {
-        window.addEventListener(ev, activar, { passive: true, once: true });
-      }
-      return () => {
-        observer.disconnect();
-        for (const ev of EVENTOS_DE_DESPLAZAMIENTO) {
-          window.removeEventListener(ev, activar);
+      // Primero el trozo y luego el montaje, para no pasar por el `fallback`. Si
+      // no llega se queda el héroe, y el siguiente gesto lo vuelve a pedir.
+      void pedirSecciones().then((llego) => {
+        if (llego) setVisible(true);
+      });
+    };
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          activar();
         }
-      };
-    },
-    [visible],
-  );
+      },
+      { rootMargin: "200px 0px" },
+    );
+    observer.observe(node);
+    for (const ev of EVENTOS_DE_DESPLAZAMIENTO) {
+      window.addEventListener(ev, activar, { passive: true });
+    }
+    return () => {
+      observer.disconnect();
+      for (const ev of EVENTOS_DE_DESPLAZAMIENTO) {
+        window.removeEventListener(ev, activar);
+      }
+    };
+  }, []);
 
   if (!visible) {
     return (
@@ -97,8 +85,7 @@ const SeccionesBajoPliegue = ({ children }: { children: ReactNode }) => {
 
   return (
     <Suspense fallback={<div className="min-h-screen" aria-hidden="true" />}>
-      {children}
-      <RefrescarScrollTrigger />
+      <SeccionesDeInicio deGolpe={conPrisa} {...pie} />
     </Suspense>
   );
 };
@@ -201,16 +188,10 @@ const Home = () => {
         className="min-h-dvh overflow-x-hidden bg-window"
       >
         <Hero />
-        <SeccionesBajoPliegue>
-          <Carousel />
-          <Features />
-          <GrowthSection />
-          <Reviews />
-          <GetStartedSection />
-          <LegalFoot />
-          <Logos />
-          <Footer contactInfo={contactInfo} contactLoading={contactLoading} />
-        </SeccionesBajoPliegue>
+        <SeccionesBajoPliegue
+          contactInfo={contactInfo}
+          contactLoading={contactLoading}
+        />
       </main>
     </>
   );

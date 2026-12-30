@@ -4,6 +4,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { useTestimonials } from "@/features/home/hooks/useTestimonials";
+import MontajeEscalonado from "@/shared/components/MontajeEscalonado";
 import { usePrefersReducedMotion } from "@/shared/hooks/usePrefersReducedMotion";
 import { comportamientoDeScroll } from "@/shared/utils/viewTransition";
 
@@ -125,57 +126,59 @@ const Reviews = () => {
             ref={trackRef}
             className="review-track flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth pb-4 md:pb-6 lg:gap-8"
           >
-            {reviews.map((review) => (
-              <article
-                key={review.id}
-                className="review-card relative flex w-[88vw] flex-none snap-start flex-col gap-6 rounded-card border border-black/10 bg-card p-7 sm:w-90 md:p-8 lg:w-105"
-              >
-                <Quote
-                  className="absolute top-6 right-6 h-6 w-6 fill-black text-fg"
-                  aria-hidden="true"
-                />
+            <MontajeEscalonado tanda={4}>
+              {reviews.map((review) => (
+                <article
+                  key={review.id}
+                  className="review-card relative flex w-[88vw] flex-none snap-start flex-col gap-6 rounded-card border border-black/10 bg-card p-7 sm:w-90 md:p-8 lg:w-105"
+                >
+                  <Quote
+                    className="absolute top-6 right-6 h-6 w-6 fill-black text-fg"
+                    aria-hidden="true"
+                  />
 
-                <div className="flex items-center gap-4">
-                  {review.avatar ? (
-                    <img
-                      src={review.avatar}
-                      alt={review.name}
-                      className="h-12 w-12 rounded-full object-cover"
-                      loading="lazy"
-                    />
-                  ) : (
-                    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-black/5 text-sm font-semibold text-fg">
-                      {initials(review.name)}
-                    </div>
-                  )}
-                  <div className="flex-1">
-                    <p className="text-base leading-tight font-semibold text-fg">
-                      {review.name}
-                    </p>
-                    {review.role && (
-                      <p className="mt-0.5 text-sm leading-snug text-fg">
-                        {review.role}
-                      </p>
+                  <div className="flex items-center gap-4">
+                    {review.avatar ? (
+                      <img
+                        src={review.avatar}
+                        alt={review.name}
+                        className="h-12 w-12 rounded-full object-cover"
+                        loading="lazy"
+                      />
+                    ) : (
+                      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-black/5 text-sm font-semibold text-fg">
+                        {initials(review.name)}
+                      </div>
                     )}
+                    <div className="flex-1">
+                      <p className="text-base leading-tight font-semibold text-fg">
+                        {review.name}
+                      </p>
+                      {review.role && (
+                        <p className="mt-0.5 text-sm leading-snug text-fg">
+                          {review.role}
+                        </p>
+                      )}
+                    </div>
                   </div>
-                </div>
 
-                <p className="flex-1 text-[17px] leading-relaxed text-fg">
-                  {review.quote}
-                </p>
+                  <p className="flex-1 text-[17px] leading-relaxed text-fg">
+                    {review.quote}
+                  </p>
 
-                <div className="flex items-center gap-2 text-sm font-semibold text-fg">
-                  <div
-                    className="flex items-center gap-1"
-                    role="img"
-                    aria-label={`Calificación ${review.score} de 5`}
-                  >
-                    {renderStars(review.score)}
+                  <div className="flex items-center gap-2 text-sm font-semibold text-fg">
+                    <div
+                      className="flex items-center gap-1"
+                      role="img"
+                      aria-label={`Calificación ${review.score} de 5`}
+                    >
+                      {renderStars(review.score)}
+                    </div>
+                    <span className="ml-1 text-fg">{review.score}</span>
                   </div>
-                  <span className="ml-1 text-fg">{review.score}</span>
-                </div>
-              </article>
-            ))}
+                </article>
+              ))}
+            </MontajeEscalonado>
           </div>
         </div>
       </div>

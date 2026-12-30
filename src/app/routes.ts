@@ -60,6 +60,22 @@ export const ASCII_ALIASES = {
   "/restablecer-contrasena": ROUTES.resetPassword,
 };
 
+/**
+ * El `pathname` como está escrito en `ROUTES`: con sus tildes y sin barra final.
+ *
+ * El navegador devuelve `/recuperar-contrase%C3%B1a`, y `matchPath` compara con
+ * la ruta tal como está declarada, con su ñ: sin esto, esas dos no casan nunca.
+ * Y `/paquetes/` es la misma página que `/paquetes`, no otra a la que volver.
+ */
+export const rutaLegible = (pathname: string) => {
+  const sinBarra = pathname.replace(/(.)\/+$/, "$1");
+  try {
+    return decodeURI(sinBarra);
+  } catch {
+    return sinBarra;
+  }
+};
+
 /** Builders para las rutas con parámetros. */
 export const toPackage = (url: string) => `/paquetes/${url}`;
 export const toAdminPackageEdit = (id: string | number) =>
